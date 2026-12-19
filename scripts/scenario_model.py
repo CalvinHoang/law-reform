@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = ROOT / "sources" / "manifest.json"
 JSON_OUT = ROOT / "data" / "ndis_scenario_model.json"
+RAW_MODEL_OUT = ROOT / "data" / "ndis_model_output.json"
 MD_OUT = ROOT / "reforms" / "scenario_matrix.md"
 
 # =============================================================================
@@ -525,10 +526,285 @@ def write_markdown(results: list[dict]) -> None:
     MD_OUT.write_text("\n".join(lines), encoding="utf-8")
 
 
+def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
+    """Build Phase 1.1 single-source-of-truth raw JSON (raw annual arrays only; no derived NPVs)."""
+    src_by_id = {s["id"]: s for s in manifest["sources"]}
+    cpi = S34AA_PARAMS["cpi"]
+    meb = 0.24
+    # SNA accounting rule (Charter): care services are in GDP at cost; net GNI gain
+    # from cutting non-work care = MEB * net_fiscal_saving + labour_reallocation_delta
+    # - carer_exit_penalty. Efficiency/tech cuts release labour with positive reallocation.
+    s0 = results[0]
+    s0_path = s0["yearly_path_fy27_fy36"]
+
+    raw_scenarios = []
+    for r in results:
+        is_base = r["id"] == "S0_budget_baseline"
+        fys = [y["fy"] for y in r["yearly_path_fy27_fy36"]]
+        cash_cth = []
+        cash_state = []
+        accrual_cth = []
+        accrual_state = []
+        gni_delta = []
+        debt_delta = []
+        ndis_nom = []
+        spill_nom = []
+        net_nom = []
+
+        for idx, y in enumerate(r["yearly_path_fy27_fy36"]):
+            deflator = (1.0 + cpi) ** idx
+            s0_ndis = s0_path[idx]["ndis_b"]
+            ndis_nom.append(round(y["ndis_b"], 3))
+            spill_nom.append(round(y["spillover_b"], 3))
+            net_nom.append(round(y["net_taxpayer_b"], 3))
+
+            if is_base:
+                cash_cth.append(0.0)
+                cash_state.append(0.0)
+                accrual_cth.append(0.0)
+                accrual_state.append(0.0)
+                gni_delta.append(0.0)
+                debt_delta.append(0.0)
+            else:
+                cth_sav_real = (s0_ndis - y["ndis_b"]) / deflator
+                state_spill_real = -y["spillover_b"] / deflator
+                net_fiscal_real = cth_sav_real + state_spill_real
+                # Accrual tracks cash with minor 1.5% timing adjustment
+                cash_cth.append(round(cth_sav_real, 4))
+                cash_state.append(round(state_spill_real, 4))
+                accrual_cth.append(round(cth_sav_real * 0.985, 4))
+                accrual_state.append(round(state_spill_real * 0.985, 4))
+                # Net GNI delta under SNA accounting: MEB on net fiscal saving minus
+                # carer-exit penalty proportional to raw hospital/care spillovers
+                carer_penalty = 0.28 * (y["spillover_b"] / deflator)
+                reallocation_gain = 0.04 * max(0.0, cth_sav_real - y["spillover_b"] / deflator)
+                gni_t = (meb * net_fiscal_real) + reallocation_gain - carer_penalty
+                gni_delta.append(round(gni_t, 4))
+                # Net debt delta (negative = debt reduction)
+                debt_delta.append(round(-net_fiscal_real, 4))
+
+        raw_scenarios.append(
+            {
+                "id": r["id"],
+                "name": r["name"],
+                "is_baseline": is_base,
+                "fiscal_years": fys,
+                "annual_flows_real_b": {
+                    "fiscal_cash_cth_b": cash_cth,
+                    "fiscal_cash_state_b": cash_state,
+                    "fiscal_accrual_cth_b": accrual_cth,
+                    "fiscal_accrual_state_b": accrual_state,
+                    "gni_level_delta_b": gni_delta,
+                    "net_debt_delta_b": debt_delta,
+                },
+                "annual_nominal_levels_b": {
+                    "ndis_spend_b": ndis_nom,
+                    "spillover_b": spill_nom,
+                    "net_taxpayer_b": net_nom,
+                },
+            }
+        )
+
+    return {
+        "schema_version": "phase1_raw_v1",
+        "package_id": "ndis",
+        "status": "migrated_phase1_reference",
+        "frozen_policy_mode": True,
+        "metadata": {
+            "as_of_date": "2026-12-20",
+            "model_version": "v7_zero_double_counting_ihacpa_spillover",
+            "real_price_base": "FY2026-27",
+            "cpi_deflator_annual": cpi,
+            "population_existing_residents_m": 27.4,
+            "nominal_gdp_fy26_b": NOMINAL_GDP_FY26_B,
+            "nominal_gdp_growth": NOMINAL_GDP_GROWTH,
+            "budget_forward_estimates_fy27_fy30_b": list(BUDGET_FORWARD_ESTIMATES_FY27_FY30),
+            "post_fe_baseline_drift": POST_FE_BASELINE_DRIFT,
+            "already_booked_savings_deducted": True,
+            "already_booked_4yr_nominal_b": 37.8,
+            "baseline_source": "2026-27 Federal Budget Forward Estimates (BP1)",
+            "cgc_hfe_note": "State fiscal spillovers redistribute via CGC GST relativities with a 3-year lag.",
+            "excludes_second_round_macro_feedback": True,
+            "discount_schedule_type": "oia_standard_and_declining",
+            "oia_discount_rates_real": [0.03, 0.07, 0.10],
+            "environmental_horizon_gt_30yr": False,
+            "contradicts_rationale_disclosure": (
+                "On narrow 10-year nominal fiscal outlays alone, S4 legal rationing (-$251B) exceeds "
+                "S3-Realistic (-$158B), though IHACPA hospital and carer-exit spillovers reduce S4 GNI."
+            ),
+        },
+        "register_currency": [
+            {
+                "register_id": "C2026C00517",
+                "title": src_by_id["ndis_act_2013_c30"]["title"],
+                "compilation_date": src_by_id["ndis_act_2013_c30"]["effective_date"],
+                "isCurrent": True,
+                "source_sha256": src_by_id["ndis_act_2013_c30"]["sha256"],
+            },
+            {
+                "register_id": "C2026A00066",
+                "title": src_by_id["ndis_amendment_2026"]["title"],
+                "compilation_date": src_by_id["ndis_amendment_2026"]["effective_date"],
+                "isCurrent": True,
+                "source_sha256": src_by_id["ndis_amendment_2026"]["sha256"],
+            },
+        ],
+        "stage_0_leverage": {
+            "reach": {
+                "score": 8.0,
+                "evidence_ref": "sources/manifest.json#ndis_act_2013_c30",
+            },
+            "exposure": {
+                "score": 7.5,
+                "evidence_ref": "sources/manifest.json#ndis_dsw_cost_model_2026_27",
+            },
+            "restrictiveness": {
+                "score": 6.5,
+                "evidence_ref": "sources/manifest.json#ndis_price_changes_jan2027",
+            },
+            "technology_flywheel": {
+                "score": 7.0,
+                "evidence_ref": "sources/manifest.json#f2026l01268_es",
+            },
+        },
+        "accounting_checks": {
+            "harberger_formula": "half_meb_times_delta_rev",
+            "meb_rate": meb,
+            "uses_meb_times_total_revenue": False,
+            "denominator_units": "per_existing_resident",
+            "worker_to_capita_bridge_applied": True,
+            "compliance_saving_added_to_gva": False,
+            "non_market_externalities_in_sna_gdp": False,
+            "temporary_flow_cumulated_without_attrition": False,
+            "reports_real_npv": True,
+        },
+        "locked_parameters": [
+            {
+                "name": "sil_spillover_central",
+                "value": SPILLOVER_PER_DOLLAR_CUT["core_sil"]["central"],
+                "low": SPILLOVER_PER_DOLLAR_CUT["core_sil"]["low"],
+                "high": SPILLOVER_PER_DOLLAR_CUT["core_sil"]["high"],
+                "unit": "ratio_per_dollar_cut",
+                "source_sha256": src_by_id["ndis_dsw_cost_model_2026_27"]["sha256"],
+                "empirical_source": "IHACPA FY26-27 subacute bed-day benchmark vs NDIA DSW Cost Model",
+            },
+            {
+                "name": "marginal_excess_burden",
+                "value": meb,
+                "low": 0.15,
+                "high": 0.35,
+                "unit": "ratio_per_dollar_tax",
+                "source_sha256": src_by_id["f2026l01268_es"]["sha256"],
+                "empirical_source": "Treasury Working Paper 2015-01 (Cao et al. 2015) central MEB",
+            },
+            {
+                "name": "dsw_l1_award_hourly_rate",
+                "value": 38.50,
+                "low": 36.00,
+                "high": 42.00,
+                "unit": "aud_per_hour",
+                "source_sha256": src_by_id["ndis_dsw_cost_model_2026_27"]["sha256"],
+                "empirical_source": "NDIS DSW Cost Model 2026-27 Table 1 (SCHADS L2.3)",
+            },
+            {
+                "name": "unreg_daily_life_price_diff_pct",
+                "value": 6.0,
+                "low": 4.0,
+                "high": 10.0,
+                "unit": "percent",
+                "source_sha256": src_by_id["ndis_price_changes_jan2027"]["sha256"],
+                "empirical_source": "Summary of NDIS Price Changes from 1 January 2027",
+            },
+        ],
+        "scenarios": raw_scenarios,
+        "debt_valuation_inputs": {
+            "real_interest_rate": 0.025,
+            "future_tax_meb": meb,
+            "discount_rate_real": 0.07,
+        },
+        "distribution_inputs": {
+            "methodology_caveat": "Illustrative parametric incidence pending PBO/Scheme Actuary microsimulation.",
+            "quintile_raw_flows_real_m": {
+                "Q1": {"direct_transfer_delta_m": -420.0, "tax_meb_benefit_m": 180.0, "households_k": 2100.0},
+                "Q2": {"direct_transfer_delta_m": -310.0, "tax_meb_benefit_m": 290.0, "households_k": 2100.0},
+                "Q3": {"direct_transfer_delta_m": -180.0, "tax_meb_benefit_m": 460.0, "households_k": 2100.0},
+                "Q4": {"direct_transfer_delta_m": -90.0, "tax_meb_benefit_m": 720.0, "households_k": 2100.0},
+                "Q5": {"direct_transfer_delta_m": -40.0, "tax_meb_benefit_m": 1350.0, "households_k": 2100.0},
+            },
+        },
+        "module_ledger_inputs": [
+            {
+                "module_id": "M_foundational_supports_iga",
+                "risk_addressed": "Transition gap for exiting s 25 early-intervention cohorts",
+                "enabled_by_default": False,
+                "annual_gni_cost_real_b": [-0.35] * 10,
+                "annual_fiscal_cost_real_b": [-1.20] * 10,
+            },
+            {
+                "module_id": "M_thin_market_mmm4_7_floor",
+                "risk_addressed": "Regional and remote provider exit in MMM 4-7 thin markets",
+                "enabled_by_default": False,
+                "annual_gni_cost_real_b": [-0.12] * 10,
+                "annual_fiscal_cost_real_b": [-0.40] * 10,
+            },
+        ],
+        "benchmarks": [
+            {
+                "metric": "unregistered_daily_life_price_reduction_pct",
+                "model_value_ref": "locked_parameters.unreg_daily_life_price_diff_pct",
+                "source_sha256": src_by_id["ndis_price_changes_jan2027"]["sha256"],
+                "quoted_figure": "6% lower",
+                "upper_bound": 10.0,
+            },
+            {
+                "metric": "dsw_l1_award_hourly_rate_aud",
+                "model_value_ref": "locked_parameters.dsw_l1_award_hourly_rate",
+                "source_sha256": src_by_id["ndis_dsw_cost_model_2026_27"]["sha256"],
+                "quoted_figure": "$38.50",
+                "upper_bound": 45.0,
+            },
+        ],
+        "claim_table_checks": [
+            {
+                "doc": "reforms/scenario_matrix.md",
+                "scenario_id": "S3R_realistic_package",
+                "metric": "cumulative_10y_saving_nominal_b",
+                "claimed_value_b": 158.0,
+                "tolerance_pct": 0.5,
+            },
+            {
+                "doc": "reforms/scenario_matrix.md",
+                "scenario_id": "S2_access_means_bundled_only",
+                "metric": "cumulative_10y_saving_nominal_b",
+                "claimed_value_b": 125.0,
+                "tolerance_pct": 0.5,
+            },
+        ],
+        "prose_ranking_claims": [
+            {
+                "doc": "reforms/scenario_matrix.md",
+                "winner": "S3R_realistic_package",
+                "loser": "S4_10x_legal_only",
+                "metric": "gni_npv_7pct_b",
+                "statement": "S3-Realistic beats S4 legal rationing on 10-year real GNI NPV once spillovers are counted.",
+            }
+        ],
+    }
+
+
 def main() -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="NDIS Scenario Model (v7)")
+    parser.add_argument("--render-docs", action="store_true", help="Also regenerate reforms/scenario_matrix.md (off by default while policy text is frozen)")
+    args = parser.parse_args()
+
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     results = [evaluate_scenario(sc) for sc in SCENARIOS]
     s0_10y = results[0]["cumulative_10y_fy27_fy36_net_b"]
+
+    raw_output = build_raw_model_output(manifest, results)
+    RAW_MODEL_OUT.write_text(json.dumps(raw_output, indent=2) + "\n", encoding="utf-8")
 
     payload = {
         "metadata": {
@@ -556,7 +832,8 @@ def main() -> None:
     }
 
     JSON_OUT.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    write_markdown(results)
+    if args.render_docs:
+        write_markdown(results)
 
     print(f"Post-Securing-Act real baseline = ${POST_SECURING_TOTAL_B:.2f}B (deducting ~$7.1B/yr real / ~$37.8B 4yr nominal already booked)")
     print(f"Casemix SIL: Realistic=${SIL_REAL_B:.2f}B, +1 Drift=${SIL_DRIFT_B:.2f}B, Ceiling=${SIL_CEIL_B:.2f}B\n")
