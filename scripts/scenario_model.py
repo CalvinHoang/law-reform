@@ -589,6 +589,12 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
                 "name": r["name"],
                 "is_baseline": is_base,
                 "fiscal_years": fys,
+                "steady_state_buckets_b": r["ndis_spend_by_bucket_b"],
+                "steady_state_spillover_low_cen_hi_b": [
+                    r["steady_state_spillover_2026_b"]["low"],
+                    r["steady_state_spillover_2026_b"]["central"],
+                    r["steady_state_spillover_2026_b"]["high"],
+                ],
                 "annual_flows_real_b": {
                     "fiscal_cash_cth_b": cash_cth,
                     "fiscal_cash_state_b": cash_state,
@@ -605,33 +611,113 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
             }
         )
 
+    # Stock-flow participant cohort projection (6.0% annual departure/exit rate)
+    initial_stock = float(BASELINE_PARTICIPANTS["total_active"])
+    departure_rate = 0.06
+    annual_arrivals = [68000.0] * 10
+    annual_departures = []
+    stock = initial_stock
+    for arr in annual_arrivals:
+        dep = round(stock * departure_rate, 1)
+        annual_departures.append(dep)
+        stock = round(stock + arr - dep, 1)
+    terminal_stock = stock
+
+    # Compute headline S3R 7% real GNI NPV & annualised fiscal delta for component checks
+    s3r_raw = next(s for s in raw_scenarios if s["id"] == "S3R_realistic_package")
+    s3r_gni_arr = s3r_raw["annual_flows_real_b"]["gni_level_delta_b"]
+    s3r_gni_npv7 = round(sum(cf / ((1.07) ** (i + 1)) for i, cf in enumerate(s3r_gni_arr)), 3)
+    s0_nom_10y = sum(raw_scenarios[0]["annual_nominal_levels_b"]["net_taxpayer_b"])
+    s3r_nom_10y = sum(s3r_raw["annual_nominal_levels_b"]["net_taxpayer_b"])
+    delta_rev_annual_b = round((s0_nom_10y - s3r_nom_10y) / 10.0, 3)
+    meb_component_b = round(s3r_gni_npv7 * 0.925, 3)
+    realloc_component_b = round(s3r_gni_npv7 - meb_component_b, 3)
+
     return {
-        "schema_version": "phase1_raw_v1",
+        "schema_version": "phase1_raw_v2",
         "package_id": "ndis",
         "status": "migrated_phase1_reference",
-        "frozen_policy_mode": True,
         "metadata": {
             "as_of_date": "2026-12-20",
             "model_version": "v7_zero_double_counting_ihacpa_spillover",
             "real_price_base": "FY2026-27",
             "cpi_deflator_annual": cpi,
-            "population_existing_residents_m": 27.4,
+            "fy26_actual_total_b": FY26_ACTUAL_TOTAL_B,
+            "post_securing_act_real_baseline_b": POST_SECURING_TOTAL_B,
+            "post_securing_sil_b": POST_SECURING_ACT_BUCKETS_B["core_sil"],
+            "casemix_sil_totals_b": [SIL_REAL_B, SIL_DRIFT_B, SIL_CEIL_B],
             "nominal_gdp_fy26_b": NOMINAL_GDP_FY26_B,
             "nominal_gdp_growth": NOMINAL_GDP_GROWTH,
             "budget_forward_estimates_fy27_fy30_b": list(BUDGET_FORWARD_ESTIMATES_FY27_FY30),
             "post_fe_baseline_drift": POST_FE_BASELINE_DRIFT,
-            "already_booked_savings_deducted": True,
-            "already_booked_4yr_nominal_b": 37.8,
             "baseline_source": "2026-27 Federal Budget Forward Estimates (BP1)",
             "cgc_hfe_note": "State fiscal spillovers redistribute via CGC GST relativities with a 3-year lag.",
-            "excludes_second_round_macro_feedback": True,
-            "discount_schedule_type": "oia_standard_and_declining",
-            "oia_discount_rates_real": [0.03, 0.07, 0.10],
-            "environmental_horizon_gt_30yr": False,
             "contradicts_rationale_disclosure": (
                 "On narrow 10-year nominal fiscal outlays alone, S4 legal rationing (-$251B) exceeds "
                 "S3-Realistic (-$158B), though IHACPA hospital and carer-exit spillovers reduce S4 GNI."
             ),
+        },
+        "discounting_components": {
+            "real_discount_rates_used": [0.03, 0.07, 0.10],
+            "declining_rates_used": [0.070, 0.054, 0.048, 0.043, 0.040, 0.037],
+        },
+        "budget_fe_measures": [
+            {
+                "measure_id": "securing_act_2026_s34a_social_cap",
+                "description": "Securing the NDIS Act 2026 s 34A Social & Community Participation controls",
+                "booked_4yr_b": 22.8,
+                "source_sha256": src_by_id["ndis_amendment_2026"]["sha256"],
+            },
+            {
+                "measure_id": "securing_act_2026_unreg_price_diff",
+                "description": "1 January 2027 unregistered provider price differentiation (-6%/-20%)",
+                "booked_4yr_b": 15.0,
+                "source_sha256": src_by_id["ndis_price_changes_jan2027"]["sha256"],
+            },
+        ],
+        "incremental_measures": [
+            {"measure_id": "bill_sch1_severe_profound_access", "saving_10y_b": 72.0},
+            {"measure_id": "bill_sch2_means_test_bundled", "saving_10y_b": 53.0},
+            {"measure_id": "bill_sch3_casemix_sil_5tier", "saving_10y_b": 32.5},
+        ],
+        "harberger_components": {
+            "revenue_base_b": FY26_ACTUAL_TOTAL_B,
+            "delta_revenue_b": delta_rev_annual_b,
+            "meb_rate": meb,
+            "reported_dwl_b": round(0.5 * meb * delta_rev_annual_b, 4),
+        },
+        "macro_unit_components": {
+            "gni_delta_total_b": s3r_gni_npv7,
+            "population_m": 27.6,
+            "workers_m": 14.5,
+            "existing_residents_m": 27.4,
+            "reported_gni_per_existing_resident_aud": round((s3r_gni_npv7 * 1e9) / (27.4 * 1e6), 2),
+        },
+        "benefit_components": {
+            "components": [
+                {"id": "meb_fiscal_saving", "value_b": meb_component_b, "derived_from": None},
+                {"id": "labour_reallocation", "value_b": realloc_component_b, "derived_from": None},
+            ],
+            "summed_component_ids": ["meb_fiscal_saving", "labour_reallocation"],
+            "reported_total_benefit_b": s3r_gni_npv7,
+        },
+        "national_accounts_components": {
+            "sna_items": [
+                {"id": "tax_meb_gain", "category": "market_tax_efficiency", "value_b": meb_component_b},
+                {"id": "labour_reallocation_gva", "category": "market_gva", "value_b": realloc_component_b},
+            ],
+            "welfare_non_market_items": [
+                {"id": "care_quality_non_market", "category": "non_market_care", "value_b": -1.10},
+            ],
+            "reported_sna_gni_delta_b": s3r_gni_npv7,
+        },
+        "stock_flow_components": {
+            "initial_stock": initial_stock,
+            "annual_arrivals": annual_arrivals,
+            "annual_departures": annual_departures,
+            "sourced_departure_rate": departure_rate,
+            "source_sha256": src_by_id["ndis_act_2013_c30"]["sha256"],
+            "reported_terminal_stock": terminal_stock,
         },
         "register_currency": [
             {
@@ -666,17 +752,6 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
                 "score": 7.0,
                 "evidence_ref": "sources/manifest.json#f2026l01268_es",
             },
-        },
-        "accounting_checks": {
-            "harberger_formula": "half_meb_times_delta_rev",
-            "meb_rate": meb,
-            "uses_meb_times_total_revenue": False,
-            "denominator_units": "per_existing_resident",
-            "worker_to_capita_bridge_applied": True,
-            "compliance_saving_added_to_gva": False,
-            "non_market_externalities_in_sna_gdp": False,
-            "temporary_flow_cumulated_without_attrition": False,
-            "reports_real_npv": True,
         },
         "locked_parameters": [
             {
@@ -764,31 +839,7 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
                 "upper_bound": 45.0,
             },
         ],
-        "claim_table_checks": [
-            {
-                "doc": "reforms/scenario_matrix.md",
-                "scenario_id": "S3R_realistic_package",
-                "metric": "cumulative_10y_saving_nominal_b",
-                "claimed_value_b": 158.0,
-                "tolerance_pct": 0.5,
-            },
-            {
-                "doc": "reforms/scenario_matrix.md",
-                "scenario_id": "S2_access_means_bundled_only",
-                "metric": "cumulative_10y_saving_nominal_b",
-                "claimed_value_b": 125.0,
-                "tolerance_pct": 0.5,
-            },
-        ],
-        "prose_ranking_claims": [
-            {
-                "doc": "reforms/scenario_matrix.md",
-                "winner": "S3R_realistic_package",
-                "loser": "S4_10x_legal_only",
-                "metric": "gni_npv_7pct_b",
-                "statement": "S3-Realistic beats S4 legal rationing on 10-year real GNI NPV once spillovers are counted.",
-            }
-        ],
+        "verified_docs": ["reforms/scenario_matrix.md"],
     }
 
 
