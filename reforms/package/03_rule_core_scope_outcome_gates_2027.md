@@ -22,9 +22,9 @@ This instrument is the *National Disability Insurance Scheme (Core Scope, Outcom
    - **(b) Clinically verified prevention of acute functional deterioration** for progressive neurological/degenerative conditions (e.g., MND, MS, Huntington's disease, muscular dystrophy).
 3. Where two consecutive 6-month blocks show **zero measurable functional gain** (outside degenerative maintenance under paragraph (2)(b)), ongoing 1:1 clinician-delivered therapy must cease and transition to a **carer-led or digital home-maintenance program**.
 
-### 3  Digital, group, and AI-assisted practice substitution rule
+### 3  Digital, group, and self-directed practice substitution rule
 For the purposes of paragraph 34(1)(b) and subsection 32K(3F)(c) of the Act, 1:1 face-to-face therapy hours must not be funded to the extent that the therapeutic activity consists of repetitive drill, articulation practice, cognitive prompting, or behavioural coaching that can be delivered at lower cost via:
-- (a) TGA-listed or evidence-backed digital/AI-assisted home-practice platforms supervised asynchronously by a clinician; or
+- (a) TGA-listed or clinically validated digital or self-directed home-based programs supervised asynchronously by a clinician; or
 - (b) small-group therapy sessions (1:3 to 1:6 ratio).
 
 ---

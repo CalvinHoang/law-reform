@@ -1,15 +1,12 @@
-# Hardened Draft Bill: *National Disability Insurance Scheme Amendment (Optimal Sustainability and Net Taxpayer Cost) Bill 2027* (Scenario `S3`)
+# Exposure Draft Bill: *National Disability Insurance Scheme Amendment (Sustainability and Net Fiscal Cost) Bill 2027*
 
-> **Fiscal Outcome Range (Verified in [`scripts/scenario_model.py`](../scripts/scenario_model.py) & [`reforms/scenario_matrix.md`](scenario_matrix.md)):**
-> - **Realistic Stress-Tested Steady State (`S3-Realistic` — accounting for ART exception creep, partial dilution & higher state swap):** NDIS **\$51.48B → \$23.57B/yr** (**2.2× cut**); Net Taxpayer Cost **\$51.48B → \$27.55B/yr** (**-46.5% / 1.9× net cut**; 10-yr net spend **\$801B → \$346B**, saving **~\$455B**).
-> - **Theoretical Un-Diluted Ceiling (`S3-Ceiling`):** NDIS **\$51.48B → \$13.48B/yr** (**3.8× cut**); Net Taxpayer Cost **\$51.48B → \$17.09B/yr** (**-66.8% / 3.0× net cut**; 10-yr net spend **\$801B → \$207B**, saving **~\$594B**).
->
-> **Principal Act Baseline:** *National Disability Insurance Scheme Act 2013* (Cth), Compilation No. 30 (`C2026C00517`, SHA-256 `f1d523183ad4...`, [`sources/extracted/ndis_act_2013_c30.txt`](../sources/extracted/ndis_act_2013_c30.txt)).  
-> **Future-Law Collision Audit:** Deterministically reconciled against all uncommenced 2027–2028 schedules of *Securing the NDIS for Future Generations Act 2026* (`C2026A00066`, SHA-256 `4a8003d78c5d...`, [`data/bill_collision_audit.json`](../data/bill_collision_audit.json)).
+> **Drafting Baseline:** *National Disability Insurance Scheme Act 2013* (Cth), Compilation No. 30 (`C2026C00517`, SHA-256 `f1d523183ad4...`, [`sources/extracted/ndis_act_2013_c30.txt`](../sources/extracted/ndis_act_2013_c30.txt)), reconciled against uncommenced 2027–2028 schedules of the *National Disability Insurance Scheme Amendment (Securing the NDIS for Future Generations) Act 2026* (`C2026A00066`, SHA-256 `4a8003d78c5d...`, [`data/bill_collision_audit.json`](../data/bill_collision_audit.json)).  
+> **Illustrative Parametric Fiscal Range:** See [`reforms/scenario_matrix.md`](scenario_matrix.md) and [`reforms/package/05_explanatory_memorandum.md`](package/05_explanatory_memorandum.md) (parametric scenario estimates based on FY 2025–26 NDIA aggregate spend buckets and stated assumptions; formal Budget costing requires PBO/Scheme Actuary microdata).  
+> **Modularity Note:** Schedules 1 to 5 are drafted as modular reform blocks that Parliament may enact together or independently.
 
 ---
 
-## Preliminary Clauses (OPC Commonwealth Bill Format, Matched to `C2026A00066`)
+## Preliminary Clauses (Commonwealth Bill Format)
 
 ```text
 A Bill for an Act to amend the National Disability Insurance Scheme Act 2013, and for
@@ -18,8 +15,8 @@ related purposes
 The Parliament of Australia enacts:
 
 1  Short title
-This Act is the National Disability Insurance Scheme Amendment (Optimal Sustainability
-and Net Taxpayer Cost) Act 2027.
+This Act is the National Disability Insurance Scheme Amendment (Sustainability and Net
+Fiscal Cost) Act 2027.
 
 2  Commencement
 (1) Each provision of this Act specified in column 1 of the table commences, or is
@@ -37,7 +34,8 @@ and Net Taxpayer Cost) Act 2027.
     4. Schedule 1                                  | A single day to be fixed by             |
                                                    | Proclamation (not earlier than 1 July   |
                                                    | 2028 and following certification under  |
-                                                   | the s 96 Foundational Supports Compact).|
+                                                   | an intergovernmental agreement for      |
+                                                   | Foundational Supports).                 |
     5. Schedule 6                                  | The day this Act receives the Royal     |
                                                    | Assent.                                 |
 
@@ -75,24 +73,23 @@ to this Act has effect according to its terms.
 
 ## 0. Future-Law Collision Reconciliation (`C2026A00066` 2027–2028 Schedules)
 
-Every item in this Bill is numbered and sequenced to commence **after** or **harmoniously with** uncommenced provisions of `C2026A00066`:
-
-| Uncommenced `C2026A00066` Provision | Commences | Sections Touched | How This Bill Avoids Collision |
+| Uncommenced `C2026A00066` Provision | Commences | Sections Touched | Reconciliation in This Bill |
 | :--- | :--- | :--- | :--- |
-| **Sch 1, Pt 5** (Plan renewal) | 1 Feb 2027 | `s 34A` | Bill amends `s 34A(1)` after 1 Feb 2027 commencement. |
-| **Sch 1, Pt 6** (Reasonable & necessary) | 1 Feb 2027 | `s 32K(6)`, `s 33(2EA)`, `s 34(1)(g)`, `s 34(1A)–(1K)` | Bill inserts **`s 34(1)(h)`** and **`s 34(1L)`** (zero collision with `34(1)(g)` or `34(1A)–(1K)`), and builds `s 32HA` directly on `s 33(2EA)(c)` (*maximum worker-to-participant ratio*). |
-| **Sch 1, Pts 8–9** (Permanence & Alternative Supports) | 1 Jan 2028 | `s 24(5)–(6)`, `s 25(1B)–(1C)`, `ss 25A, 25B`, `s 30(1)(c)` | Bill leverages **`s 25B(4)`** (*declared alternative supports*) for Foundational Supports instead of duplicating `s 24(1)(f)`, and inserts early-intervention expiry at **`s 25(3)–(4)`** (zero collision with `25(1B)–(1C)`). |
-| **Sch 2, Pt 6** (Registered plan managers) | Proclamation | `ss 73E(2A)–(2B), 73EA–73EB` | Bill preserves `s 73EA` integrity deeds for the remaining complex-needs plan managers permitted under `s 43(1B)`. |
-| **Sch 3, Pt 5** (Debt recovery) | 21 Feb 2027 | `ss 32E, 32H, 32K, 32L, 182` | Bill inserts new subsections (`s 32EA`, `s 32HA`, `s 32K(3F)`, `s 32L(6)(aa)`) that do not disturb `Sch 3 Pt 5` debt-recovery hooks. |
+| **Sch 1, Pt 5** (Plan renewal) | 1 Feb 2027 | `s 34A` | Amends `s 34A(1)` after 1 Feb 2027 commencement. |
+| **Sch 1, Pt 6** (Reasonable & necessary) | 1 Feb 2027 | `s 32K(6)`, `s 33(2EA)`, `s 34(1)(g)`, `s 34(1A)–(1K)` | Inserts **`s 34(1)(h)`** and **`s 34(1L)`** after `34(1)(g)` and `34(1A)–(1K)`; anchors `s 32HA` to `s 33(2EA)(c)`. |
+| **Sch 1, Pts 8–9** (Permanence & Alternative Supports) | 1 Jan 2028 | `s 24(5)–(6)`, `s 25(1B)–(1C)`, `ss 25A, 25B`, `s 30(1)(c)` | Uses **`s 25B(4)`** (*declared alternative supports*) for Foundational Supports; inserts early-intervention expiry at **`s 25(3)–(4)`**. |
+| **Sch 2, Pt 6** (Registered plan managers) | Proclamation | `ss 73E(2A)–(2B), 73EA–73EB` | Preserves `s 73EA` deeds for complex-needs plan managers under `s 43(1B)`. |
+| **Sch 3, Pt 5** (Debt recovery) | 21 Feb 2027 | `ss 32E, 32H, 32K, 32L, 182` | Inserts new subsections (`s 32EA`, `s 32HA`, `s 32K(3F)`, `s 32L(6)(aa)`) without disturbing `Sch 3 Pt 5`. |
 
 ---
 
-## Schedule 1—Access Criteria, Time-Limited Early Intervention & Alternative Supports
+## Schedule 1—Access Criteria, Time-Limited Early Intervention and Alternative Supports
 
-**Verified Anchors:** `C2026C00517` lines 1047–1084 (`ss 24–25`), line 1114 (`s 29`), line 1133 (`s 30`); `C2026A00066` lines 717–754 (`s 25B`).
+*National Disability Insurance Scheme Act 2013*  
+*(Baseline anchors: `C2026C00517` lines 1047–1084, 1114, 1133; `C2026A00066` lines 717–754.)*
 
 ```text
-Item 1 — Paragraph 24(1)(c) (C2026C00517, lines 1051–1057)
+1  Paragraph 24(1)(c)
 Omit "substantially reduced functional capacity in relation to one or more of the
 following activities (considering each activity as a whole):",
 substitute:
@@ -102,15 +99,13 @@ standardised functional assessment, in relation to:
   (B) at least two of the following activities (considering each activity as a whole),
       resulting in a substantial ongoing need for daily personal assistance:".
 
-Item 2 — Subparagraph 25(1)(a)(iii) (C2026C00517, line 1071)
-Repeal the subparagraph (transitioning non-permanent childhood developmental delay
-from individualised NDIS plans to block-funded Foundational Supports declared under
-subsection 25B(4)).
+2  Subparagraph 25(1)(a)(iii)
+Repeal the subparagraph.
 
-Item 3 — Subsection 25(2) (C2026C00517, line 1082)
-Repeal the subsection (abolishing automatic diagnosis-list deemed satisfaction).
+3  Subsection 25(2)
+Repeal the subsection.
 
-Item 4 — At the end of section 25 (after s 25(1C) as inserted by C2026A00066 Sch 1 Pt 8)
+4  At the end of section 25 (after subsection 25(1C) as inserted by C2026A00066 Sch 1 Pt 8)
 Add:
   "(3) A person who becomes a participant solely by meeting the early intervention
        requirements under this section ceases to be eligible for early intervention
@@ -122,12 +117,12 @@ Add:
        give written notice to the person and the person ceases to be a participant at
        the end of the early intervention period."
 
-Item 5 — Subsection 25B(4) (as inserted by C2026A00066 Sch 1 Pt 9, lines 740–743)
+5  Subsection 25B(4) (as inserted by C2026A00066 Sch 1 Pt 9)
 After "alternative support for the impairment", insert "(including a block-funded
 Foundational Support funded under an intergovernmental agreement with a host
 jurisdiction)".
 
-Item 6 — After paragraph 29(1)(c) (C2026C00517, line 1115)
+6  After paragraph 29(1)(c)
 Insert:
   "(ca) the person's early intervention period ends under subsection 25(4) and the
         CEO has not decided that the person meets the disability requirements in
@@ -136,12 +131,13 @@ Insert:
 
 ---
 
-## Schedule 2—Means-Testing, New & Old Framework Scope Parity, Outcome Gates & Annual Envelope
+## Schedule 2—Means-Testing, New and Old Framework Scope Parity, Outcome Gates and Fiscal Sustainability Review Trigger
 
-**Verified Anchors:** `C2026C00517` lines 1362–1387 (`s 32E`), lines 1450–1540 (`ss 32K–32L`), lines 1631–1678 (`ss 34–34A`); `C2026A00066` lines 518–572 (`s 34(1)(g)`, `s 34(1A)–(1K)`).
+*National Disability Insurance Scheme Act 2013*  
+*(Baseline anchors: `C2026C00517` lines 1362–1387, 1450–1540, 1631–1678; `C2026A00066` lines 518–572.)*
 
 ```text
-Item 7 — Section 9 (Definitions)
+7  Section 9
 Insert:
   "assessable household income has the meaning given by the National Disability
    Insurance Scheme rules, aligned with adjusted taxable income under Schedule 3 to
@@ -150,7 +146,7 @@ Insert:
    Insurance Scheme rules, aligned with Part 3.12 of the Social Security Act 1991
    (excluding the participant's principal home)."
 
-Item 8 — After section 32E (C2026C00517, after line 1387)
+8  After section 32E
 Insert:
   "32EA  Household means and asset co-payment for reasonable and necessary budgets
    (1) Subject to subsection (2), a participant's total funding amount under a new
@@ -168,67 +164,75 @@ Insert:
        up to a maximum co-payment of 50% of non-catastrophic supports for households
        above 300% of median income or $2.5 million in net non-principal-residence assets."
 
-Item 9 — After subsection 32K(3E) (C2026C00517, after line 1465 — NEW FRAMEWORK PARITY)
+9  After subsection 32K(3E)
 Insert:
   "(3F) A method specified in National Disability Insurance Scheme rules made for the
         purposes of subsection (1) must give effect to:
         (a) the Shared and Technology-Enabled Living Benchmark under section 32HA;
-        (b) the household means and asset co-payment under section 32EA;
+        (b) the household means and asset co-payment under section 32EA; and
         (c) the 6-month measurable functional outcome gate and basic community access
-            cap equivalent to subsection 34(1L); and
-        (d) the Annual Scheme Financial Sustainability Envelope under section 34AA."
+            cap equivalent to paragraph 34(1)(b) and subsection 34(1L)."
 
-Item 10 — After paragraph 32L(6)(a) (C2026C00517, after line 1521 — NEEDS ASSESSMENT PARITY)
+10  After paragraph 32L(6)(a)
 Insert:
   "(aa) record the participant's verified functional severity band and suitability for
         shared living and assistive-technology substitution under section 32HA; and".
 
-Item 11 — Paragraphs 34(1)(a) and (b) (C2026C00517, lines 1634–1635 — OLD FRAMEWORK)
-Omit paragraphs (a) and (b), substitute:
+11  Paragraphs 34(1)(a) and (b)
+Repeal the paragraphs, substitute:
   "(a) the support is directly required to maintain the participant's essential
        personal care, physical safety, mobility, or functional communication;
    (b) where the support is a capacity building or allied health therapy support,
        the support is time-limited and subject to a 6-month measurable functional
        outcome gate, and cannot be delivered at lower cost through clinically
-       equivalent digital, group, or AI-assisted home practice;".
+       validated digital, group, or self-directed home-based programs;".
 
-Item 12 — After paragraph 34(1)(g) (as inserted by C2026A00066 Sch 1 Pt 6, line 524)
+12  After paragraph 34(1)(g) (as inserted by C2026A00066 Sch 1 Pt 6)
 Insert:
   "; and (h) any applicable household means-tested co-payment reduction under
              section 32EA has been applied."
 
-Item 13 — After subsection 34(1K) (as inserted by C2026A00066 Sch 1 Pt 6, line 571)
+13  After subsection 34(1K) (as inserted by C2026A00066 Sch 1 Pt 6)
 Insert:
   "(1L) For the purposes of subsection (1), a support is not a reasonable and
         necessary support to the extent that it consists of general social,
         recreational, or lifestyle companionship exceeding the basic community
         access cap prescribed by the National Disability Insurance Scheme rules."
 
-Item 14 — Subsection 34A(1) (C2026C00517, lines 1643–1647)
+14  Subsection 34A(1)
 Omit "old framework plans", substitute "participants' plans (whether new framework
 plans or old framework plans)".
 
-Item 15 — After section 34A (C2026C00517, after line 1678)
+15  After section 34A
 Insert:
-  "34AA  Annual Scheme Financial Sustainability Envelope
-   (1) Total annual NDIS payments in each financial year commencing on or after
-       1 July 2027 must be managed within an annual funding envelope whose steady-state
-       nominal year-on-year growth does not exceed:
+  "34AA  Fiscal Sustainability Benchmark and Parliamentary Remediation Trigger
+   (1) For each financial year commencing on or after 1 July 2027, the Scheme Actuary
+       must assess in each quarterly financial sustainability report whether projected
+       annual nominal Scheme payment growth exceeds the Fiscal Sustainability Benchmark
+       of:
          CPI + Australian Population Growth + Weighted Modern Award Wage Indexation
-         (capped at 4.0% nominal per annum once steady-state transition is complete).
-   (2) If projected quarterly payments exceed the annual envelope by more than 2%,
-       the Minister must table a remedial determination under section 34A or 45C
-       within 30 days."
+         (with a steady-state reference benchmark of 4.0% to 5.0% nominal per annum).
+   (2) If the Scheme Actuary reports that projected annual Scheme payments exceed the
+       Fiscal Sustainability Benchmark by more than 2 percentage points, the Minister
+       must, within 30 sitting days:
+       (a) table a Financial Sustainability Remediation Statement in each House of the
+           Parliament explaining the drivers of the variance; and
+       (b) consider whether to make a prospective determination under section 34A or
+           section 45C, or introduce amending legislation, to restore sustainability.
+   (3) To avoid doubt, nothing in this section operates as an aggregate funding cap
+       limiting an individual participant's statutory entitlement under section 32E,
+       section 34, or on review under section 103."
 ```
 
 ---
 
-## Schedule 3—Shared Supported Independent Living (1:3/1:4) & Smart-Home / AT Substitution
+## Schedule 3—Shared Supported Independent Living and Assistive-Technology Substitution
 
-**Verified Anchors:** `C2026C00517` lines 1373–1387 (`s 32E(3)`), line 1435 (`s 32H`), line 1636 (`s 34(1)(c)`); `C2026A00066` lines 510–516 (`s 33(2EA)`).
+*National Disability Insurance Scheme Act 2013*  
+*(Baseline anchors: `C2026C00517` lines 1373–1387, 1435, 1636; `C2026A00066` lines 510–516.)*
 
 ```text
-Item 16 — After section 32H (C2026C00517, after line 1449)
+16  After section 32H
 Insert:
   "32HA  Value-for-money benchmark for High Core Supports and Supported Independent Living
    (1) In determining a reasonable and necessary budget under section 32K (or a
@@ -239,9 +243,9 @@ Insert:
    (2) Under the Shared and Technology-Enabled Living Benchmark:
        (a) active daytime and evening support funding is benchmarked to a shared
            staffing ratio of 1:3 or 1:4 in congregate or clustered living settings;
-       (b) passive overnight sleepover funding ($311.79/night) is substituted by
-           ambient fall-detection, vital-sign, and smart-home remote monitoring with
-           shared on-call rapid response where clinically safe; and
+       (b) passive overnight sleepover funding is substituted by ambient fall-detection,
+           vital-sign, and smart-home remote monitoring with shared on-call rapid
+           response where clinically safe; and
        (c) 1:1 or 2:1 continuous human staffing may be funded only where an
            independent clinical and behavioural risk panel certifies in writing,
            applying objective risk criteria prescribed by the rules, that shared or
@@ -262,16 +266,17 @@ Insert:
 
 ---
 
-## Schedule 4—Digital Direct-Pay (Intermediary Phase-Out) & `s 45C` Pricing Guardrails
+## Schedule 4—Digital Direct-Pay and Section 45C Pricing Guardrails
 
-**Verified Anchors:** `C2026C00517` lines 1814–1882 (`s 43`), lines 2010–2054 (`s 45C`), line 2627 (`s 59C(1)(d)`); `C2026A00066` lines 1497–1515 (`ss 73EA–73EB`).
+*National Disability Insurance Scheme Act 2013*  
+*(Baseline anchors: `C2026C00517` lines 1479, 1490, 1680, 1814–1882, 2010–2054, 2627; `C2026A00066` lines 1497–1515.)*
 
 ```text
-Item 17 — Paragraph 43(1)(b) (C2026C00517, line 1817)
+17  Paragraph 43(1)(b)
 After "registered plan management provider", insert "(only if the participant meets
 the complex-support criteria under subsection (1B))".
 
-Item 18 — After subsection 43(1) (C2026C00517, after line 1818)
+18  After subsection 43(1)
 Insert:
   "(1A) From 1 July 2027, standard plans must default to Agency Digital Direct-Pay
         (real-time automated invoice clearing with automated section 45C price-cap
@@ -282,25 +287,90 @@ Insert:
         plan only where the participant has severe cognitive, psychosocial, or complex
         multi-system needs and lacks an informal nominee."
 
-Item 19 — Section 45C (incorporating Verified Dossier 01 Redlines 1A–1C)
-Amend section 45C as set out in reforms/01_s45c_pricing_reform_dossier.md:
-  (a) Insert s 45C(1A): Mandatory publication of trailing 12-month regional median
-      Market Reference Prices alongside maximum caps;
-  (b) Insert s 45C(2A): Written above-cap price-disclosure notice for self-managed
-      invoices;
-  (c) Insert ss 45C(9A)–(9B): Statutory Modern-Award Direct Cost Floor;
-  (d) Insert s 45C(11A) & amend s 45C(16B) / ss 32KA, 32KB, 34B: Close unchecked
-      ambulatory subdelegation for material downward price cuts (>2%).
+19  After subsection 45C(1)
+Insert:
+  "(1A) For each support or class of supports for which a maximum amount is determined
+        under subsection (1), the Agency must publish, alongside the maximum amount in
+        the relevant pricing document, the trailing 12-month regional median price paid
+        under the Scheme (the Market Reference Price) where sufficient transaction data
+        exists."
+
+19A  After subsection 45C(2)
+Insert:
+  "(2A) Although a determination under subsection (1) does not cap the amount payable
+        for self-managed funding under subsection (2), an NDIS provider who proposes to
+        charge a self-managed participant more than the applicable maximum amount
+        determined under subsection (1) for an NDIS support must, before providing the
+        support, give the participant a written price-disclosure notice stating:
+        (a) the applicable maximum amount under subsection (1);
+        (b) the Market Reference Price published under subsection (1A); and
+        (c) the dollar and percentage premium above the maximum amount.
+        Note: Failure to provide a notice under this subsection is a breach of the NDIS
+              Code of Conduct enforceable by the Commissioner under section 73V."
+
+19B  After subsection 45C(9)
+Insert:
+  "(9A) Where a determination under subsection (1) makes different provision under
+        subparagraph (9)(b)(ii) between registered NDIS providers and unregistered NDIS
+        providers for a support delivered primarily by disability support workers:
+        (a) the maximum amount for an unregistered NDIS provider must not be set below
+            the Award Direct Cost Floor for the relevant shift and classification; and
+        (b) the percentage differential between registered and unregistered maximum
+            amounts must not exceed the Agency's published estimate of incremental
+            registration, audit, and NDIS Commission compliance costs per billable hour.
+   (9B) In subsection (9A), Award Direct Cost Floor means the sum of:
+        (a) the applicable minimum hourly base rate (including shift, weekend, public
+            holiday, or casual loading) under the relevant modern award made under the
+            Fair Work Act 2009;
+        (b) statutory superannuation, leave accruals, and award allowances; and
+        (c) a minimum non-discretionary statutory on-cost loading (comprising workers'
+            compensation insurance, public liability insurance, and payroll tax where
+            applicable) as published in the Agency's cost model."
+
+19C  Subsection 45C(11)
+Omit "with or without modification, any matter contained in an instrument or other
+writing as in force or existing from time to time.",
+substitute:
+"with or without modification, any matter contained in an instrument or other writing
+as in force or existing from time to time, subject to subsection (11A)."
+
+19D  After subsection 45C(11)
+Insert:
+  "(11A) An amendment to an instrument or other writing incorporated under
+         subsection (11) does not have effect for the purposes of this section to the
+         extent that it:
+         (a) reduces the maximum amount (or alters a method so as to reduce the maximum
+             amount) for an NDIS support or class of NDIS supports by more than 2% in
+             any 12-month period; or
+         (b) introduces or widens a differential maximum amount under
+             subparagraph (9)(b)(ii) between registered and unregistered NDIS providers
+             by more than 2 percentage points;
+         unless the Minister varies the determination under subsection (1) by
+         disallowable legislative instrument to adopt the amendment."
+
+19E  Paragraph 45C(14)(a)
+After "value for money", insert "(including compliance with applicable modern awards
+under the Fair Work Act 2009 and the Award Direct Cost Floor under subsection (9A))".
+
+19F  Subsection 45C(16B)
+After "makes", insert "or varies". At the end of subsection 45C(16B), add:
+"If the determination or variation reduces any maximum amount or introduces a
+differential maximum amount under subparagraph (9)(b)(ii), the tabled advice must
+include the Agency's itemised cost-model build-up and modern award wage benchmark."
+
+19G  Subsections 32KA(1), 32KB(1) and 34B(1)
+After "under section 45C", insert "(including by an upward wage-indexation update to
+an incorporated document under subsection 45C(11))".
 ```
 
 ---
 
-## Schedule 5—Administrative Review (`s 99`), External Consequentials & Intergovernmental Alignment (`s 209`)
+## Schedule 5—Administrative Review, Consequential Amendments and Intergovernmental Funding Authority
 
-**Verified Anchors:** `C2026C00517` lines 4467–4555 (`ss 99–100`), lines 6051–6165 (`ss 209–209C`).
+*National Disability Insurance Scheme Act 2013*
 
 ```text
-Item 20 — Subsection 99(1) (Reviewable decisions table, C2026C00517, lines 4472–4487)
+20  Subsection 99(1) (table)
 Insert the following table items:
   Item 3B | a decision that a person's early intervention period ends without meeting
             section 24 | subsection 25(4) | CEO
@@ -311,46 +381,66 @@ Insert the following table items:
   Item 4D | a decision refusing separately funded plan management or support
             coordination | subsection 43(1B) | CEO
 
-Item 21 — At the end of section 103 (Applications to the Administrative Review Tribunal)
+21  At the end of section 103
 Add:
   "(2) In reviewing a decision covered by table item 4B or 4C of subsection 99(1),
-       the Administrative Review Tribunal is bound by the objective Means-Test
-       Threshold in section 32EA and the objective clinical risk criteria prescribed
-       for paragraph 32HA(2)(c), and may not override the Annual Scheme Financial
-       Sustainability Envelope under section 34AA."
+       the Administrative Review Tribunal must apply the objective Means-Test
+       Threshold prescribed for section 32EA and the objective clinical risk criteria
+       prescribed for paragraph 32HA(2)(c)."
 
-Item 22 — Consequential Amendment: Taxation Administration Act 1953 (Cth)
-Schedule 1, subsection 355-65(8) (table):
-Add a table item authorising a taxation officer to disclose protected information
-(adjusted taxable income) to the CEO of the NDIA for the sole purpose of administering
-household means-testing under section 32EA of the National Disability Insurance Scheme
-Act 2013.
+24  Subsection 209(8) (table item 1, column headed "Description")
+Omit "(cha) subsection 32K(1); (ci) subsection 32L(2), paragraphs 32L(4)(b) and (c)
+and subsections 32L(6) and (7A);" and "(eab) paragraph 43(2C)(c) and
+subsection 43(2D);", and insert those provisions into table item 3 (Category C rules).
+```
 
-Item 23 — Consequential Amendment: Social Security (Administration) Act 1999 (Cth)
-Subsection 202(2):
-Insert paragraph authorising disclosure of Disability Support Pension, Age Pension,
-and assessable asset status by Services Australia to the CEO of the NDIA for the
-purpose of verifying exemptions and asset thresholds under section 32EA.
+*Taxation Administration Act 1953*
 
-Item 24 — Subsection 209(8), Table Item 1 (Category A rules, C2026C00517, line 6089)
-Move operational budget-methodology and plan-management rule powers (ss 32K(1),
-32L(2), 43(2D)) from Table Item 1 (Category A) to Table Item 3 (Category C — majority
-host-jurisdiction agreement). Primary access rules (ss 24, 25, 25B, 27) remain
-Category A (subject to the Prime Ministerial majority override in s 209C(8)).
+```text
+22  Schedule 1, subsection 355-65(8) (table)
+Add at the end of the table [ITEM NUMBER TO BE CONFIRMED AGAINST CURRENT COMPILATION]:
+  Column 1 (Entity): The Chief Executive Officer of the National Disability Insurance
+  Launch Transition Agency.
+  Column 2 (Purpose): Administering household means and asset co-payment verification
+  under section 32EA of the National Disability Insurance Scheme Act 2013 (limited to
+  confirmation of adjusted taxable income band).
+```
 
-Item 25 — National Foundational Supports Tied Grant (Constitution s 96)
-Appropriate $3.61B–$6.50B/yr (indexed to CPI + population) from Consolidated Revenue
-as tied grants to States and Territories under section 96 of the Constitution to fund
-block-funded school developmental-delay support, community psychosocial hubs, and
-mainstream community participation for cohorts transitioned under Schedule 1.
+*Social Security (Administration) Act 1999*
+
+```text
+23  Subsection 202(2)
+Insert after paragraph (df) [PARAGRAPH LETTER TO BE CONFIRMED AGAINST CURRENT COMPILATION]:
+  "(dg) for the purposes of verifying Disability Support Pension, Age Pension, Carer
+        Payment, or assessable asset status for section 32EA of the National Disability
+        Insurance Scheme Act 2013; or".
+```
+
+*Federal Financial Relations Act 2009*
+
+```text
+25  Funding Authority for Foundational Supports Intergovernmental Agreement
+[TO BE DRAFTED AS SCHEDULE ITEM TO FEDERAL FINANCIAL RELATIONS ACT 2009 / ANNUAL
+APPROPRIATION BILL:]
+(1) The Treasurer may, under section 16 of the Federal Financial Relations Act 2009,
+    determine financial assistance to a State or Territory for the purpose of a signed
+    Federation Funding Agreement Schedule for National Foundational Supports.
+(2) The total amount payable under this section in the 2028-29 financial year must not
+    exceed $6,500,000,000 (indexed in each subsequent financial year by CPI plus
+    Australian population growth), debited to the COAG Reform Fund / Consolidated
+    Revenue Fund under a fixed statutory appropriation ceiling.
+    Note: This section provides Commonwealth funding authority only; substantive
+          delivery obligations and milestones are governed by a separate executed
+          Federation Funding Agreement Schedule with participating States and
+          Territories.
 ```
 
 ---
 
-## Schedule 6—Transitional and Savings Provisions (782,013 Existing Plans)
+## Schedule 6—Transitional and Savings Provisions
 
 ```text
-Item 26 — Continuity of existing plans on commencement day
+26  Continuity of existing plans on commencement day
 (1) A participant's plan in effect immediately before commencement day continues in
     force according to its existing terms until the earlier of:
       (a) the plan's scheduled reassessment date; or
@@ -362,14 +452,14 @@ Item 26 — Continuity of existing plans on commencement day
       (c) confirmed handover to a state/territory Foundational Support (where
           applicable) or capital smart-home installation (for SIL transitions).
 
-Item 27 — Preservation of accrued debts and in-flight reviews
+27  Preservation of accrued debts and in-flight reviews
 (1) Accrued debts due to the Agency under section 182 before commencement day remain
     recoverable as if this Act had not been enacted.
 (2) Applications for internal review (section 100) or Administrative Review Tribunal
     review (section 103) lodged before commencement day are determined under the law
     in force on the day the application was lodged.
 
-Item 28 — Existing provider service agreements
+28  Existing provider service agreements
 Where a participant's funding is adjusted under Schedule 2 or 3 during the transition
 window, a registered or unregistered provider's existing service agreement is deemed
 varied without early-termination penalty upon 30 days' written notice.
@@ -377,10 +467,10 @@ varied without early-termination penalty upon 30 days' written notice.
 
 ---
 
-## Constitutional Head-of-Power & Human Rights Compatibility Check
+## Constitutional Risk & AGS Pre-Introduction Clearance Note
 
-1. **Constitutional Footing:**
-   - Tightening `ss 24` and `34` reduces reliance on the UN CRPD (*external affairs*, **s 51(xxix)**), so the Bill anchors squarely on **s 51(xxiiiA)** (*invalid pensions / sickness & hospital benefits*), **s 51(xx)** (*trading corporations* — regulating corporate NDIS providers under `s 45C`), and **s 96** (*tied financial assistance to States* for the Foundational Supports Block Grant).
-2. **Statement of Compatibility with Human Rights (*Human Rights (Parliamentary Scrutiny) Act 2011*, Part 3):**
-   - Engages Articles 19 (independent living) and 28 (adequate standard of living) of the UN CRPD.
-   - Limitations on open-ended individualised budgets are **reasonable, necessary, and proportionate** to the legitimate objective of preserving the long-term fiscal sustainability of the NDIS for Australians with severe and profound disability, safeguarded by: (a) 100% DSP/low-income means-test exemption (`s 32EA(2)`), (b) mandatory clinical risk exemptions for 1:1 SIL (`s 32HA(2)(c)`), (c) a guaranteed block-funded Foundational Supports handover (`Schedule 5 Item 25`), and (d) full ART merits review (`s 99` Items `3B, 4B, 4C, 4D`).
+1. **Unsettled Constitutional Footing (`s 51(xxiiiA)` vs. `s 51(xxix)`):**
+   - The *NDIS Act 2013* currently relies heavily on **s 51(xxix)** (*external affairs* / UN CRPD), supplemented by **s 51(xxiiiA)** (*invalid pensions / pharmaceutical, sickness & hospital benefits*), **s 51(xx)** (*trading corporations*), and **s 96** (*tied state grants*).
+   - Because Schedule 1 and Schedule 2 narrow statutory alignment with broad CRPD participation rights, reliance on `s 51(xxix)` weakens. Whether individualised disability *service* funding (as distinct from cash invalid pensions) can rest independently on `s 51(xxiiiA)`—and whether `s 32HA` staffing ratios or `s 45C` caps engage the *civil conscription* prohibition in `s 51(xxiiiA)`—is **unsettled constitutional law** requiring formal Solicitor-General / AGS clearance before introduction.
+2. **Administrative Law (`s 103(2)`):**
+   - Removing `s 34AA` from `s 103(2)` resolves the demand-driven entitlement incoherence; AGS clearance is still required to confirm that binding the ART to prescribed objective clinical/means-test criteria under `s 103(2)` operates cleanly within Chapter III and *Administrative Review Tribunal Act 2024* principles.

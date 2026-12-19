@@ -77,11 +77,17 @@ Draft all four companion artifacts **together** in exact official jurisdiction f
 
 ---
 
-## Stage 6 — Automated Verification & Bi-Directional Sync Gate *(Mandatory Gate)*
-Before declaring the package complete, verify programmatically:
+## Stage 6 — Automated Verification, Drafting Discipline & Bi-Directional Sync Gate *(Mandatory Gate)*
+Before declaring the package complete, verify programmatically and editorially:
 1. **Provenance & Hash Integrity:** Every SHA-256 hash matches raw files on disk; every cited line/row is in bounds and contains the exact expected statutory text.
-2. **Arithmetic & Graph Integrity:** All scenario sums, spillover bounds, and unit-rate margin equations pass automated assertions.
-3. **Bi-Directional EM ↔ Bill ↔ Rules Sync:** Confirm that **every safeguard, privacy restriction, review right, and monitoring duty promised in the EM** is written into the operative legal text of the Primary Bill and Rules.
+2. **Strict Separation of Verified Facts vs. Parametric Estimates:** Reserve *"verified"* strictly for primary-source hashes, statutory citations, and exact unit-rate arithmetic. Present fiscal savings as **illustrative parametric scenario ranges** with assumptions stated—never open a Bill with a savings banner or self-praising adjectives (*"Hardened", "Optimal", "proves"*).
+3. **Zero Placeholder Drafting & Legal Coherence:**
+   - Never reference external markdown files inside statutory items—inline all operative amendments verbatim (or tag unverified external Act item numbers `[TO BE CONFIRMED AGAINST CURRENT COMPILATION]`).
+   - Never draft an appropriation as a dollar range (use a fixed statutory ceiling / standing funding authority) and never purport to *create* an intergovernmental agreement via a unilateral statute.
+   - Inside a demand-driven statutory entitlement, draft fiscal envelopes as **prospective parliamentary remediation triggers**, never as aggregate caps overriding individual tribunal merits review.
+   - Use **technology-neutral** statutory language (avoid buzzwords like *"AI-assisted"* in primary Acts).
+   - Frame unsettled constitutional heads of power honestly as **risks requiring Solicitor-General clearance**, never as settled certainty.
+4. **Bi-Directional EM ↔ Bill ↔ Rules Sync:** Confirm that **every safeguard, privacy restriction, review right, and monitoring duty promised in the EM** is written into the operative legal text of the Primary Bill and Rules, and state deliberate policy trade-offs candidly.
 
 ---
 
