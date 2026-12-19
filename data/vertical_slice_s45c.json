@@ -1,0 +1,2783 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "vertical_slice": "bottleneck_1_s45c_pricing",
+    "generated_at": "2026-12-19T12:09:16.609010+00:00",
+    "as_of_date": "2026-12-19",
+    "description": "End-to-end verified legal-economic graph tracing NDIS Act 2013 s 45C -> F2026L01268 -> NDIS Pricing Schedule 2026-27 & Support Catalogue -> NDIA DSW Cost Model / SCHADS Award [MA000100] -> 1 Jan 2027 registered vs. unregistered margin math -> concrete clause-level reform proposals."
+  },
+  "sources": [
+    {
+      "id": "ndis_act_2013_c30",
+      "title": "National Disability Insurance Scheme Act 2013 (Compilation No. 30)",
+      "register_id": "C2026C00517",
+      "source_url": "https://api.prod.legislation.gov.au/v1/documents/find(registerId='C2026C00517',type='Primary',format='Word',uniqueTypeNumber=0,volumeNumber=0,rectificationVersionNumber=0)",
+      "local_path": "sources/raw/C2026C00517_ndis_act_2013_comp30.docx",
+      "extracted_path": "sources/extracted/ndis_act_2013_c30.txt",
+      "sha256": "f1d523183ad4a18414d488a0109fa276ac49453e631275f399c05fe6ff34edce",
+      "bytes": 483652,
+      "format": "docx",
+      "effective_date": "2026-12-01",
+      "retrieved_at": "2026-12-19T12:06:37.105603+00:00",
+      "extracted_lines": 6817
+    },
+    {
+      "id": "ndis_amendment_2026",
+      "title": "National Disability Insurance Scheme Amendment (Securing the NDIS for Future Generations) Act 2026 (No. 66, 2026)",
+      "register_id": "C2026A00066",
+      "source_url": "https://api.prod.legislation.gov.au/v1/documents/find(registerId='C2026A00066',type='Primary',format='Word',uniqueTypeNumber=0,volumeNumber=0,rectificationVersionNumber=0)",
+      "local_path": "sources/raw/C2026A00066_securing_ndis_2026.docx",
+      "extracted_path": "sources/extracted/ndis_amendment_2026.txt",
+      "sha256": "4a8003d78c5dd23692614f9bc08fee824909a83921c89714be194b0e29eeadcc",
+      "bytes": 213678,
+      "format": "docx",
+      "effective_date": "2026-08-20",
+      "retrieved_at": "2026-12-19T12:06:37.105603+00:00",
+      "extracted_lines": 2336
+    },
+    {
+      "id": "f2026l01268_determination",
+      "title": "National Disability Insurance Scheme (Pricing Arrangements) Determination 2026",
+      "register_id": "F2026L01268",
+      "source_url": "https://api.prod.legislation.gov.au/v1/documents/find(registerId='F2026L01268',type='Primary',format='Word',uniqueTypeNumber=0,volumeNumber=0,rectificationVersionNumber=0)",
+      "local_path": "sources/raw/F2026L01268_pricing_arrangements_determination_2026.docx",
+      "extracted_path": "sources/extracted/f2026l01268_determination.txt",
+      "sha256": "973afdf558e13b8edfc13ec2c2f90e7b86107f927c2a376b09142a227e73af3a",
+      "bytes": 123548,
+      "format": "docx",
+      "effective_date": "2026-09-24",
+      "retrieved_at": "2026-12-19T12:06:37.105603+00:00",
+      "extracted_lines": 38
+    },
+    {
+      "id": "f2026l01268_es",
+      "title": "Explanatory Statement - National Disability Insurance Scheme (Pricing Arrangements) Determination 2026",
+      "register_id": "F2026L01268",
+      "source_url": "https://api.prod.legislation.gov.au/v1/documents/find(registerId='F2026L01268',type='ES',format='Word',uniqueTypeNumber=0,volumeNumber=0,rectificationVersionNumber=0)",
+      "local_path": "sources/raw/F2026L01268_explanatory_statement.docx",
+      "extracted_path": "sources/extracted/f2026l01268_es.txt",
+      "sha256": "b5ad6284938902fbb3dd90938c82e69a4edd3b646e06f671fc4083a3629da123",
+      "bytes": 62525,
+      "format": "docx",
+      "effective_date": "2026-09-23",
+      "retrieved_at": "2026-12-19T12:06:37.105603+00:00",
+      "extracted_lines": 109
+    },
+    {
+      "id": "ndis_support_catalogue_2026_27",
+      "title": "NDIS Support Catalogue 2026-27 v1.2",
+      "register_id": null,
+      "source_url": "https://www.ndis.gov.au/media/8955/download?attachment",
+      "local_path": "sources/raw/NDIS-Support-Catalogue-2026-27-v1.2.xlsx",
+      "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+      "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+      "bytes": 129247,
+      "format": "xlsx",
+      "effective_date": "2026-12-01",
+      "retrieved_at": "2026-12-19T12:06:37.105603+00:00",
+      "sheet_name": "Current Support Items",
+      "extracted_rows": 999
+    },
+    {
+      "id": "ndis_pricing_schedule_dec2026",
+      "title": "NDIS Pricing Schedule (effective 1 December 2026)",
+      "register_id": null,
+      "source_url": "https://www.ndis.gov.au/media/8950/download?attachment",
+      "local_path": "sources/raw/NDIS-Pricing-Schedule-effective-1-December-2026.docx",
+      "extracted_path": "sources/extracted/ndis_pricing_schedule_dec2026.txt",
+      "sha256": "f303bac72289d729ecbe8d4a7f232c787bc7b8e2458e112cb161dad79158f507",
+      "bytes": 560822,
+      "format": "docx",
+      "effective_date": "2026-12-01",
+      "retrieved_at": "2026-12-19T12:06:37.105603+00:00",
+      "extracted_lines": 979
+    },
+    {
+      "id": "ndis_price_changes_jan2027",
+      "title": "Summary of NDIS Price Changes from 1 January 2027",
+      "register_id": null,
+      "source_url": "https://www.ndis.gov.au/media/9003/download?attachment",
+      "local_path": "sources/raw/Summary-NDIS-price-changes-1-January-2027.docx",
+      "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+      "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+      "bytes": 231273,
+      "format": "docx",
+      "effective_date": "2027-01-01",
+      "retrieved_at": "2026-12-19T12:06:37.105603+00:00",
+      "extracted_lines": 112
+    },
+    {
+      "id": "ndis_pricing_schedule_draft_jan2027",
+      "title": "DRAFT NDIS Pricing Schedule 2026-27 v1.2 (1 January 2027)",
+      "register_id": null,
+      "source_url": "https://www.ndis.gov.au/media/9000/download?attachment",
+      "local_path": "sources/raw/DRAFT-NDIS-Pricing-Schedule-2026-27-v1.2.docx",
+      "extracted_path": "sources/extracted/ndis_pricing_schedule_draft_jan2027.txt",
+      "sha256": "f177a4cf8dc17c9c9a888b26dbea767f3bc17d724ead810c1563d2eeb8137601",
+      "bytes": 595636,
+      "format": "docx",
+      "effective_date": "2027-01-01",
+      "retrieved_at": "2026-12-19T12:06:37.105603+00:00",
+      "extracted_lines": 997
+    },
+    {
+      "id": "ndis_dsw_cost_model_2026_27",
+      "title": "NDIS Disability Support Worker Cost Model 2026-27",
+      "register_id": null,
+      "source_url": "https://www.ndis.gov.au/media/8725/download?attachment",
+      "local_path": "sources/raw/NDIS-Disability-Support-Worker-Cost-Model-2026-27.docx",
+      "extracted_path": "sources/extracted/ndis_dsw_cost_model_2026_27.txt",
+      "sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36",
+      "bytes": 125598,
+      "format": "docx",
+      "effective_date": "2026-07-01",
+      "retrieved_at": "2026-12-19T12:06:37.105603+00:00",
+      "extracted_lines": 285
+    }
+  ],
+  "nodes": [
+    {
+      "id": "statute_ndis_act_2013",
+      "type": "statute",
+      "label": "National Disability Insurance Scheme Act 2013 (Cth) \u2014 Compilation No. 30",
+      "citation": "C2026C00517",
+      "summary": "Principal Act governing the NDIS, in force 1 December 2026, incorporating Schedule 3 Part 1 pricing reforms from Act No. 66 of 2026.",
+      "attributes": {
+        "register_id": "C2026C00517",
+        "compilation_number": 30,
+        "effective_date": "2026-12-01"
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_act_2013_c30",
+          "sha256": "f1d523183ad4a18414d488a0109fa276ac49453e631275f399c05fe6ff34edce",
+          "extracted_path": "sources/extracted/ndis_act_2013_c30.txt",
+          "line_start": 1,
+          "line_end": 15,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "National Disability Insurance Scheme Act 2013\nNo.\u00a020, 2013\nCompilation No.\u00a030\nCompilation date:\t1 December 2026\nIncludes amendments:\tAct No. 66, 2026\nAbout this compilation"
+        }
+      ]
+    },
+    {
+      "id": "statute_amend_2026",
+      "type": "statute",
+      "label": "NDIS Amendment (Securing the NDIS for Future Generations) Act 2026",
+      "citation": "Act No. 66 of 2026 (C2026A00066)",
+      "summary": "Inserted s 45C (Schedule 3, Part 1), commencing 27 August 2026 (7th day after Royal Assent on 20 August 2026).",
+      "attributes": {
+        "royal_assent": "2026-08-20",
+        "schedule_3_part_1_commencement": "2026-08-27"
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_amendment_2026",
+          "sha256": "4a8003d78c5dd23692614f9bc08fee824909a83921c89714be194b0e29eeadcc",
+          "extracted_path": "sources/extracted/ndis_amendment_2026.txt",
+          "line_start": 88,
+          "line_end": 88,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "10.  Schedule\u00a03, Parts\u00a01 to 3 | The seventh day after this Act receives the Royal Assent. | 27 August 2026"
+        }
+      ]
+    },
+    {
+      "id": "sec_45c_1",
+      "type": "statute_section",
+      "label": "NDIS Act 2013 s 45C(1) \u2014 Ministerial Pricing Determination Power",
+      "citation": "NDIS Act 2013 (Cth) s 45C(1)",
+      "summary": "Empowers the Minister by legislative instrument (exempt from sunsetting under LEOMR item 42AC) to determine maximum amounts or methods for NDIS supports, bypassing s 209 state-consent rules.",
+      "attributes": {
+        "sunsetting_exempt": true,
+        "state_consent_required": false
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_act_2013_c30",
+          "sha256": "f1d523183ad4a18414d488a0109fa276ac49453e631275f399c05fe6ff34edce",
+          "extracted_path": "sources/extracted/ndis_act_2013_c30.txt",
+          "line_start": 2010,
+          "line_end": 2012,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "45C  Maximum amounts payable under the National Disability Insurance Scheme\u2014funding not managed by participants\n(1)\tThe Minister may, by legislative instrument, determine the maximum amount, or the method for determining the maximum amount, for the acquisition or provision of an NDIS support or class of NDIS supports.\nNote:\tPart\u00a04 of Chapter\u00a03 (sunsetting) of the Legislation Act 2003 does not apply to the determination (see regulations made for the purposes of paragraph\u00a054(2)(b) of that Act)."
+        },
+        {
+          "source_id": "f2026l01268_es",
+          "sha256": "b5ad6284938902fbb3dd90938c82e69a4edd3b646e06f671fc4083a3629da123",
+          "extracted_path": "sources/extracted/f2026l01268_es.txt",
+          "line_start": 23,
+          "line_end": 23,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "Part 4 of Chapter 3 of the Legislation Act 2013, relating to sunsetting, does not apply to the determination. This is due to the Legislation (Exemptions and Other Matters) Regulation 2015 (LEOMR) which provides that instruments made under the NDIS Act are exem"
+        }
+      ]
+    },
+    {
+      "id": "sec_45c_2",
+      "type": "statute_section",
+      "label": "NDIS Act 2013 s 45C(2) \u2014 Self-Managed Funding Carve-Out",
+      "citation": "NDIS Act 2013 (Cth) s 45C(2)",
+      "summary": "Limits s 45C maximum amounts strictly to agency-managed and plan-managed funding, completely exempting self-managed participants and creating an uncapped escape valve.",
+      "attributes": {
+        "applies_to": [
+          "agency_managed",
+          "plan_managed"
+        ],
+        "exempts": [
+          "self_managed"
+        ]
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_act_2013_c30",
+          "sha256": "f1d523183ad4a18414d488a0109fa276ac49453e631275f399c05fe6ff34edce",
+          "extracted_path": "sources/extracted/ndis_act_2013_c30.txt",
+          "line_start": 2013,
+          "line_end": 2015,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "(2)\tA determination under subsection\u00a0(1) does not apply in relation to the acquisition or provision of a support or class of supports under a participant\u2019s plan unless the funding for the support or class of supports is managed by:\n(a)\ta registered plan management provider; or\n(b)\tthe Agency."
+        }
+      ]
+    },
+    {
+      "id": "sec_45c_7",
+      "type": "statute_section",
+      "label": "NDIS Act 2013 s 45C(7) \u2014 Provider Prohibition & Automated Enforcement",
+      "citation": "NDIS Act 2013 (Cth) s 45C(3)-(7), s 59C(1)(d)",
+      "summary": "Prohibits providers from charging above maximum amounts, makes excess claims non-payable or a s 182 debt, and designates s 45C for automated computer-program enforcement under s 59C(1)(d).",
+      "attributes": {
+        "automated_enforcement": true,
+        "debt_recovery_section": "s 182"
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_act_2013_c30",
+          "sha256": "f1d523183ad4a18414d488a0109fa276ac49453e631275f399c05fe6ff34edce",
+          "extracted_path": "sources/extracted/ndis_act_2013_c30.txt",
+          "line_start": 2024,
+          "line_end": 2024,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "(7)\tAn NDIS provider must not charge more than the maximum amount determined under subsection\u00a0(1) for the acquisition or provision of a support in circumstances where the determination applies in relation to the acquisition or provision."
+        },
+        {
+          "source_id": "ndis_act_2013_c30",
+          "sha256": "f1d523183ad4a18414d488a0109fa276ac49453e631275f399c05fe6ff34edce",
+          "extracted_path": "sources/extracted/ndis_act_2013_c30.txt",
+          "line_start": 2627,
+          "line_end": 2633,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "59C  Designated provisions\nListed provisions\n(1)\tFor the purposes of paragraph\u00a059B(1)(a), the following provisions of this Act are specified:\n(a)\tsection\u00a033;\n(b)\tsection\u00a045;\n(c)\tsection\u00a045A;\n(d)\tsection\u00a045C."
+        }
+      ]
+    },
+    {
+      "id": "sec_45c_9_b_ii",
+      "type": "statute_section",
+      "label": "NDIS Act 2013 s 45C(9)(b)(ii) \u2014 Registration-Based Differential Pricing",
+      "citation": "NDIS Act 2013 (Cth) s 45C(9)(b)(ii)",
+      "summary": "Authorises different maximum amounts based on whether a provider is registered, with zero statutory floor tying unregistered caps to Fair Work modern award (SCHADS) direct labour costs.",
+      "attributes": {
+        "has_award_floor_guardrail": false
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_act_2013_c30",
+          "sha256": "f1d523183ad4a18414d488a0109fa276ac49453e631275f399c05fe6ff34edce",
+          "extracted_path": "sources/extracted/ndis_act_2013_c30.txt",
+          "line_start": 2027,
+          "line_end": 2034,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "(9)\tWithout limiting subsection\u00a033(3A) of the Acts Interpretation Act 1901, a determination under subsection\u00a0(1) of this section may make different provision in relation to the following:\n(a)\tdifferent kinds of supports or classes of supports, including, without limitation, in relation to:\n(i)\tthe intensity of the provision of the supports; or\n(ii)\twhether the costs of providing the supports or classes of supports are greater due to the remoteness of the location in which they are provided; or\n(iii)\twhether the supports or classes of supports are provided remotely or in person;\n(b)\tdifferent kinds of providers, including, without limitation, in relation to:\n(i)\tqualifications or experience; or\n(ii)\twhether the providers are registered NDIS providers;"
+        }
+      ]
+    },
+    {
+      "id": "sec_45c_11_13",
+      "type": "statute_section",
+      "label": "NDIS Act 2013 s 45C(11)-(13) \u2014 Ambulatory Incorporation & Subdelegation",
+      "citation": "NDIS Act 2013 (Cth) s 45C(11)-(13)",
+      "summary": "Overrides s 14(2) Legislation Act 2003 to allow ambulatory incorporation of NDIA website documents as non-legislative instruments and expressly authorises subdelegation, enabling NDIA to alter binding price caps without parliamentary disallowance or s 45C(16B) tabling.",
+      "attributes": {
+        "overrides_legislation_act_s14_2": true,
+        "incorporated_doc_is_legislative_instrument": false
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_act_2013_c30",
+          "sha256": "f1d523183ad4a18414d488a0109fa276ac49453e631275f399c05fe6ff34edce",
+          "extracted_path": "sources/extracted/ndis_act_2013_c30.txt",
+          "line_start": 2038,
+          "line_end": 2042,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "(11)\tDespite subsection\u00a014(2) of the Legislation Act 2003, a determination under subsection\u00a0(1) of this section may make provision for or in relation to a matter by applying, adopting or incorporating, with or without modification, any matter contained in an instrument or other writing as in force or existing from time to time.\n(12)\tWithout limiting subsection\u00a0(11), that subsection applies even if the instrument or other writing was created for the purpose of being applied, adopted or incorporated by the determination. If the determination makes provision as mentioned in subsection\u00a0(11) in relation to a matter contained in an instrument or other writing created for that purpose:\n(a)\tthe Minister must ensure that the instrument or other writing is published on the Agency\u2019s website; and\n(b)\tthe instrument or other writing is not a legislative instrument.\n(13)\tTo the extent that the determination making provision as mentioned in subsection\u00a0(11) constitutes a subdelegation of the Minister\u2019s power to make such determinations, that subdelegation is authorised."
+        }
+      ]
+    },
+    {
+      "id": "sec_45c_14_17",
+      "type": "statute_section",
+      "label": "NDIS Act 2013 s 45C(14)-(17) & ss 32KA/32KB/34B \u2014 Advice, Tabling & Plan Indexation",
+      "citation": "NDIS Act 2013 (Cth) ss 45C(14)-(17), 32KA, 32KB, 34B",
+      "summary": "Requires NDIA pricing advice and parliamentary tabling within 5 sitting days (s 45C(16B)) and plan indexation consideration (ss 32KA/32KB/34B), but ONLY when the Minister makes or varies a s 45C determination\u2014not when NDIA republishes an incorporated website document.",
+      "attributes": {
+        "tabling_days": 5,
+        "triggered_by_website_update": false
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_act_2013_c30",
+          "sha256": "f1d523183ad4a18414d488a0109fa276ac49453e631275f399c05fe6ff34edce",
+          "extracted_path": "sources/extracted/ndis_act_2013_c30.txt",
+          "line_start": 2043,
+          "line_end": 2054,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "(14)\tThe Agency must, from time to time (on its own initiative or in response to a request from the Minister), provide advice about pricing of NDIS supports and classes of NDIS supports for the purposes of the Minister making determinations under subsection\u00a0(1). The advice must have regard to the following considerations:\n(a)\tthe cost of safe, efficient, highquality acquisition or provision of supports and value for money;\n(b)\tsupporting diversity and competition in the NDIS market, as far as practicable;\n(c)\tsupporting the financial sustainability of the National Disability Insurance Scheme.\n(15)\tThe advice must deal with any other matter relating to pricing of NDIS supports and classes of NDIS supports that the Minister has requested be dealt with.\n(16)\tThe advice may also deal with any other matter the CEO considers relevant to pricing of NDIS supports and classes of NDIS supports.\n(16A)\tIf the Agency provides advice to the Minister under subsection\u00a0(14), the Agency must at the same time provide a summary of the advice to the Minister.\n(16B)\tThe Minister must cause a copy of advice provided to the Minister under subsection\u00a0(14), or the summary of the advice provided under subsection\u00a0(16A), to be tabled in each House of the Parliament within 5 sitting days after the Minister makes the determination to which the advice relates.\n(17)\tWhen making a determination under subsection\u00a0(1), the Minister must have regard to:\n(a)\tany relevant advice provided by the Agency under subsection\u00a0(14); and\n(b)\tthe need to ensure the financial sustainability of the National Disability Insurance Scheme; and\n(c)\tthe objects and principles of this Act."
+        },
+        {
+          "source_id": "ndis_act_2013_c30",
+          "sha256": "f1d523183ad4a18414d488a0109fa276ac49453e631275f399c05fe6ff34edce",
+          "extracted_path": "sources/extracted/ndis_act_2013_c30.txt",
+          "line_start": 1478,
+          "line_end": 1479,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "32KA  Increasing funding for stated supports under new framework plans to reflect changes in maximum amounts under section\u00a045C\n(1)\tIf the Minister makes or varies a determination under section\u00a045C, the Minister may also consider whether to make a determination under this section. The Minister must not make a determination under this section in any other circumstances."
+        },
+        {
+          "source_id": "ndis_act_2013_c30",
+          "sha256": "f1d523183ad4a18414d488a0109fa276ac49453e631275f399c05fe6ff34edce",
+          "extracted_path": "sources/extracted/ndis_act_2013_c30.txt",
+          "line_start": 1679,
+          "line_end": 1680,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "34B  Increasing funding under old framework plans to reflect changes in maximum amounts under section\u00a045C\n(1)\tIf the Minister makes or varies a determination under section\u00a045C, the Minister must also consider whether to make a determination under this section. The Minister must not make a determination under this section in any other circumstances."
+        }
+      ]
+    },
+    {
+      "id": "sec_209_rules",
+      "type": "statute_section",
+      "label": "NDIS Act 2013 s 209 \u2014 State-Consent NDIS Rules (Contrast Benchmark)",
+      "citation": "NDIS Act 2013 (Cth) s 209",
+      "summary": "Requires intergovernmental agreement/consultation for NDIS Rules, explaining why the Commonwealth shifted enforceable pricing power into unilateral Ministerial determinations under s 45C.",
+      "attributes": {
+        "intergovernmental_consent": true
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_act_2013_c30",
+          "sha256": "f1d523183ad4a18414d488a0109fa276ac49453e631275f399c05fe6ff34edce",
+          "extracted_path": "sources/extracted/ndis_act_2013_c30.txt",
+          "line_start": 6051,
+          "line_end": 6053,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "209  The National Disability Insurance Scheme rules\n(1)\tThe Minister may, by legislative instrument, make rules called the National Disability Insurance Scheme rules prescribing matters:\n(a)\trequired or permitted by this Act to be prescribed by the National Disability Insurance Scheme rules; or"
+        }
+      ]
+    },
+    {
+      "id": "inst_f2026l01268",
+      "type": "legislative_instrument",
+      "label": "NDIS (Pricing Arrangements) Determination 2026 (F2026L01268)",
+      "citation": "F2026L01268",
+      "summary": "38-line shell instrument (registered 23 Sep 2026, commenced 24 Sep 2026) containing zero dollar figures; delegates all binding price limits to NDIA's website documents 'as in force or existing from time to time' via s 4 and s 5.",
+      "attributes": {
+        "registered_date": "2026-09-23",
+        "commenced_date": "2026-09-24",
+        "contains_dollar_rates": false
+      },
+      "provenance": [
+        {
+          "source_id": "f2026l01268_determination",
+          "sha256": "973afdf558e13b8edfc13ec2c2f90e7b86107f927c2a376b09142a227e73af3a",
+          "extracted_path": "sources/extracted/f2026l01268_determination.txt",
+          "line_start": 10,
+          "line_end": 38,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "4  Definitions\t1\n5  Maximum amounts for NDIS supports\t2\n1  Name\nThis instrument is the National Disability Insurance Scheme (Pricing Arrangements) Determination 2026.\n2  Commencement\n(1) \tEach provision of this instrument specified in column 1 of the table commences, or is taken to have commenced, in accordance with column 2 of the table. Any other statement in column 2 has effect according to its terms.\nCommencement information\nColumn 1 | Column 2 | Column 3\nProvisions | Commencement | Date/Details\nThe whole of this instrument | The day after this instrument is registered. | \nNote:\tThis table relates only to the provisions of this instrument as originally made. It will not be amended to deal with any later amendments of this instrument.\n(2)\tAny information in column 3 of the table is not part of this instrument. Information may be inserted in this column, or information in it may be edited, in any published version of this instrument.\n3  Authority\nThis instrument is made under section 45C of the National Disability Insurance Scheme Act 2013.\n4  Definitions\nNote:\tA number of expressions used in this instrument are defined in definitions section of the Act, including the following:\n(a)\tNDIS support;\n(b)\tParticipant.\nIn this instrument:\nAct means the National Disability Insurance Scheme Act 2013.\nNDIS pricing document means either of the following documents published on the National Disability Insurance Agency\u2019s website, as in force or existing from time to time:\n(a)\tNDIS Pricing Schedule 2026-27;\n(b)\tNDIS Pricing Schedule for Specialist Disability Accommodation 2026-27\nNote 1:\tThese documents could in 2026 be viewed on the Agency\u2019s website (www.ndis.gov.au).\nNote 2:\tDocuments may be incorporated into a legislative instrument made under subsection 45C(1) of the Act as in force from time to time: subsection 45C(11).\n5  Maximum amounts for NDIS supports\n(1)\tFor the purposes of subsection 45C(1) of the Act, the maximum amount for the acquisition or provision of an NDIS support, or a class of NDIS supports, is:\n(a)\t\tif a maximum amount is specified for the NDIS support or class of NDIS supports in an NDIS pricing document \u2013 that amount; or\n(b)\t\tif a method for determining a maximum amount is specified for an NDIS support or class of NDIS supports in an NDIS pricing document \u2013 the maximum amount worked out using that method."
+        }
+      ]
+    },
+    {
+      "id": "sched_ndis_pricing_2026_27",
+      "type": "pricing_schedule",
+      "label": "NDIS Pricing Schedule 2026-27 & 1 Jan 2027 Differentiated Caps",
+      "citation": "NDIS Pricing Schedule 2026-27 (Dec 2026 & Draft Jan 2027)",
+      "summary": "Incorporated non-legislative NDIA documents setting registered price limits (DSW 1 = $73.58/hr, DSW 2 = $79.60/hr) and imposing -6% (Daily Living) and -20% (Community Participation) unregistered caps from 1 January 2027 without a new legislative instrument.",
+      "attributes": {
+        "jan2027_daily_living_unreg_cut_pct": -6.0,
+        "jan2027_community_part_unreg_cut_pct": -20.0,
+        "excluded_categories": [
+          "SIL",
+          "Disability-related health",
+          "Group Community Participation",
+          "Therapy",
+          "Plan Management",
+          "Support Coordination",
+          "Domestic/Household"
+        ]
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 5,
+          "line_end": 24,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "What are the changes?\nFrom 1 January 2027, some NDIS supports for NDIA and plan-managed participants will have different price limits for unregistered providers.\nFor affected supports, the price for an unregistered provider will be lower.\nFor some Assistance with Daily Life supports, it will be 6% lower.\nFor some Social, Economic and Community Participation supports, it will be 20% lower.\nThere are no changes to price limits for registered providers.\nThis document shows which support items will have price changes and what the price limits will be from 1 January 2027.\nWhat supports are excluded?\nDifferent price limits for unregistered providers do not apply to the following supports:\nSupported Independent Living\nDisability-related health supports\nGroup Social, Economic and Community Participation supports\nTherapy supports\nOther Capacity Building supports such as daily living, relationships, employment, lifelong learning, choice and control\nSupport Coordination\nPlan Management\nHouse and yard maintenance, house cleaning and other household activities, assistance with personal domestic activities and specialised home-based assistance for a child.\nWhat happens on 1 January 2027?\nWe have published a draft NDIS Pricing Schedule on our website: https://www.ndis.gov.au/providers/pricing-and-payments/pricing/pricing-arrangements\nThe final NDIS Pricing Schedule will be republished on 1 January 2027. The updated Support Catalogue will also be published on this day."
+        }
+      ]
+    },
+    {
+      "id": "award_schads_dsw1",
+      "type": "award_classification",
+      "label": "SCHADS Award [MA000100] SACS Level 2.3 (NDIA DSW Level 1)",
+      "citation": "MA000100 SACS Level 2 Pay Point 3 (1 July 2026)",
+      "summary": "Base $38.50/hr; NDIA direct on-costs (+37.51% leave, 12% super, 1% allowances) = $52.94/hr; operational overheads (+21.65%) = $64.41/hr; corporate overheads (+12.00%) = $72.13/hr; margin (+2.00%) = $73.58/hr.",
+      "attributes": {
+        "schads_classification": "SCHADS SACS Level 2.3",
+        "base_hourly": 38.5,
+        "table1_line": 51,
+        "weekday_direct_cost": 52.94,
+        "direct_oncost_multiplier": 1.3751,
+        "op_overhead_pct": 0.2165,
+        "corp_overhead_pct": 0.12,
+        "margin_pct": 0.02,
+        "weekday_model_price": 73.58,
+        "lines": {
+          "direct": 109,
+          "op_overhead": 117,
+          "corp_overhead": 127,
+          "margin": 136,
+          "final": 138
+        }
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_dsw_cost_model_2026_27",
+          "sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36",
+          "extracted_path": "sources/extracted/ndis_dsw_cost_model_2026_27.txt",
+          "line_start": 49,
+          "line_end": 54,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "Table 1: Assumed SCHADS Industry Award Classifications and Pay Rates, 1 July 2026\n | Assumed SCHADS Classification | Award Hourly Rate\nDSW Level 1 | 2.3 | $38.50\nDSW Level 2 | 2.4/3.1 | $40.01\nDSW Level 3 | 3.2 | $41.66\nDSW Level 4 | 4.4 | $50.25"
+        },
+        {
+          "source_id": "ndis_dsw_cost_model_2026_27",
+          "sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36",
+          "extracted_path": "sources/extracted/ndis_dsw_cost_model_2026_27.txt",
+          "line_start": 109,
+          "line_end": 139,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "Cumulative cost/hour, after Direct On-costs | $52.94 | $55.01 | $57.29 | $69.10\nCumulative increase from standard hourly rate | 37.51% | 37.51% | 37.51% | 37.51%\nOperational Overheads\nOperational Overheads include those costs which are in the operational control of the provider such as workers compensation costs, utilisation costs, supervision costs and workforce rostering and balance measures such as the share of the workforce that is permanent or casual, and the extent to which overtime is used by the business.\nThe Cost Model expresses Operational Overheads as a percentage of direct costs and assumes that they increase as the complexity of the support increases (Table 4).\nTable 4: Impact of Operational Overheads on the Cost per Billable Hour of a DSW\n | DSW 1 | DSW 2 | DSW 3 | DSW 4\nCumulative cost/hour, before Operational Overheads | $52.94 | $55.01 | $57.29 | $69.10\nOperational Overheads (%) | 21.65% | 26.65% | 28.15% | 39.90%\nOperational Overheads ($) | $11.46 | $14.66 | $16.13 | $27.57\nCumulative cost/hour, after Operational Overheads | $64.41 | $69.67 | $73.42 | $96.67\nCumulative increase from standard hourly rate | 67.29% | 74.18% | 76.24% | 92.39%\nCorporate Overheads\nCorporate Overheads include the costs incurred to run the administrative side of a business. These costs include the accounting, human resources, legal, marketing, and technology functions.\nThe Cost Model assumes that Corporate Overheads are 12.00% of direct costs (including Operational Overheads) (Table 5).\nTable 5: Impact of Corporate Overheads on the Cost per Billable Hour of a DSW\n | DSW 1 | DSW 2 | DSW 3 | DSW 4\nCumulative cost/hour, before Corporate Overheads | $64.41 | $69.67 | $73.42 | $96.67\nCorporate Overheads (%) | 12.00% | 12.00% | 12.00% | 12.00%\nCorporate Overheads ($) | $7.73 | $8.36 | $8.81 | $11.60\nCumulative cost/hour, after Corporate Overheads | $72.13 | $78.03 | $82.23 | $108.27\nCumulative increase from standard hourly rate | 87.37% | 95.08% | 97.38% | 115.47%\nMargin\nThe Cost Model assumes a 2.00% margin on all costs. This equates to a rate of return of 8.0% against working capital that is equivalent to three month\u2019s wages and entitlements (Table 6).\nTable 6: Impact of Margins on the Cost per Billable Hour of a DSW\n | DSW 1 | DSW 2 | DSW 3 | DSW 4\nCumulative cost/ hour, before Margin | $72.13 | $78.03 | $82.23 | $108.27\nMargin (%) | 2.00% | 2.00% | 2.00% | 2.00%\nMargin ($) | $1.44 | $1.56 | $1.64 | $2.17\nCumulative cost/hour, after Margin | $73.58 | $79.60 | $83.87 | $110.44\nCumulative increase from standard hourly rate | 91.10% | 98.95% | 101.31% | 119.78%"
+        }
+      ]
+    },
+    {
+      "id": "award_schads_dsw2",
+      "type": "award_classification",
+      "label": "SCHADS Award [MA000100] SACS Level 2.4/3.1 (NDIA DSW Level 2)",
+      "citation": "MA000100 SACS Level 2.4/3.1 (1 July 2026)",
+      "summary": "Base $40.01/hr; NDIA direct on-costs (+37.51%) = $55.01/hr; operational overheads (+26.65%) = $69.67/hr; corporate overheads (+12.00%) = $78.03/hr; margin (+2.00%) = $79.60/hr.",
+      "attributes": {
+        "schads_classification": "SCHADS SACS Level 2.4/3.1",
+        "base_hourly": 40.01,
+        "table1_line": 52,
+        "weekday_direct_cost": 55.01,
+        "direct_oncost_multiplier": 1.3749,
+        "op_overhead_pct": 0.26649999999999996,
+        "corp_overhead_pct": 0.12,
+        "margin_pct": 0.02,
+        "weekday_model_price": 79.6,
+        "lines": {
+          "direct": 109,
+          "op_overhead": 117,
+          "corp_overhead": 127,
+          "margin": 136,
+          "final": 138
+        }
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_dsw_cost_model_2026_27",
+          "sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36",
+          "extracted_path": "sources/extracted/ndis_dsw_cost_model_2026_27.txt",
+          "line_start": 49,
+          "line_end": 54,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "Table 1: Assumed SCHADS Industry Award Classifications and Pay Rates, 1 July 2026\n | Assumed SCHADS Classification | Award Hourly Rate\nDSW Level 1 | 2.3 | $38.50\nDSW Level 2 | 2.4/3.1 | $40.01\nDSW Level 3 | 3.2 | $41.66\nDSW Level 4 | 4.4 | $50.25"
+        },
+        {
+          "source_id": "ndis_dsw_cost_model_2026_27",
+          "sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36",
+          "extracted_path": "sources/extracted/ndis_dsw_cost_model_2026_27.txt",
+          "line_start": 109,
+          "line_end": 139,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "Cumulative cost/hour, after Direct On-costs | $52.94 | $55.01 | $57.29 | $69.10\nCumulative increase from standard hourly rate | 37.51% | 37.51% | 37.51% | 37.51%\nOperational Overheads\nOperational Overheads include those costs which are in the operational control of the provider such as workers compensation costs, utilisation costs, supervision costs and workforce rostering and balance measures such as the share of the workforce that is permanent or casual, and the extent to which overtime is used by the business.\nThe Cost Model expresses Operational Overheads as a percentage of direct costs and assumes that they increase as the complexity of the support increases (Table 4).\nTable 4: Impact of Operational Overheads on the Cost per Billable Hour of a DSW\n | DSW 1 | DSW 2 | DSW 3 | DSW 4\nCumulative cost/hour, before Operational Overheads | $52.94 | $55.01 | $57.29 | $69.10\nOperational Overheads (%) | 21.65% | 26.65% | 28.15% | 39.90%\nOperational Overheads ($) | $11.46 | $14.66 | $16.13 | $27.57\nCumulative cost/hour, after Operational Overheads | $64.41 | $69.67 | $73.42 | $96.67\nCumulative increase from standard hourly rate | 67.29% | 74.18% | 76.24% | 92.39%\nCorporate Overheads\nCorporate Overheads include the costs incurred to run the administrative side of a business. These costs include the accounting, human resources, legal, marketing, and technology functions.\nThe Cost Model assumes that Corporate Overheads are 12.00% of direct costs (including Operational Overheads) (Table 5).\nTable 5: Impact of Corporate Overheads on the Cost per Billable Hour of a DSW\n | DSW 1 | DSW 2 | DSW 3 | DSW 4\nCumulative cost/hour, before Corporate Overheads | $64.41 | $69.67 | $73.42 | $96.67\nCorporate Overheads (%) | 12.00% | 12.00% | 12.00% | 12.00%\nCorporate Overheads ($) | $7.73 | $8.36 | $8.81 | $11.60\nCumulative cost/hour, after Corporate Overheads | $72.13 | $78.03 | $82.23 | $108.27\nCumulative increase from standard hourly rate | 87.37% | 95.08% | 97.38% | 115.47%\nMargin\nThe Cost Model assumes a 2.00% margin on all costs. This equates to a rate of return of 8.0% against working capital that is equivalent to three month\u2019s wages and entitlements (Table 6).\nTable 6: Impact of Margins on the Cost per Billable Hour of a DSW\n | DSW 1 | DSW 2 | DSW 3 | DSW 4\nCumulative cost/ hour, before Margin | $72.13 | $78.03 | $82.23 | $108.27\nMargin (%) | 2.00% | 2.00% | 2.00% | 2.00%\nMargin ($) | $1.44 | $1.56 | $1.64 | $2.17\nCumulative cost/hour, after Margin | $73.58 | $79.60 | $83.87 | $110.44\nCumulative increase from standard hourly rate | 91.10% | 98.95% | 101.31% | 119.78%"
+        }
+      ]
+    },
+    {
+      "id": "bottleneck_1_s45c_pricing",
+      "type": "economic_bottleneck",
+      "label": "Bottleneck 1: s 45C Unchecked Subdelegation, Price-Cap-as-Floor & Sub-Award Unregistered Compression",
+      "citation": "NDIS Act 2013 ss 45C(2), 45C(9)(b)(ii), 45C(11)-(13), 45C(16B)",
+      "summary": "Three compounding distortions: (1) ambulatory subdelegation lets NDIA slash binding prices via website PDFs without parliamentary disallowance, s 45C(16B) tabling, or ss 32KA/34B indexation; (2) single registered caps built on 36.2% combined overheads act as focal-point floors; (3) the -20% unregistered cut in Community Participation ($58.86/hr) compresses unregistered providers to $5.92/hr above permanent direct labour ($52.94/hr) and $4.57/hr above casual direct wage+super ($54.29/hr), driving arbitrage into uncapped self-management (s 45C(2)) or excluded group/SIL codes.",
+      "attributes": {
+        "severity": "critical",
+        "affected_spend": "Core Daily Living & Community Participation"
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_act_2013_c30",
+          "sha256": "f1d523183ad4a18414d488a0109fa276ac49453e631275f399c05fe6ff34edce",
+          "extracted_path": "sources/extracted/ndis_act_2013_c30.txt",
+          "line_start": 2038,
+          "line_end": 2042,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "(11)\tDespite subsection\u00a014(2) of the Legislation Act 2003, a determination under subsection\u00a0(1) of this section may make provision for or in relation to a matter by applying, adopting or incorporating, with or without modification, any matter contained in an instrument or other writing as in force or existing from time to time.\n(12)\tWithout limiting subsection\u00a0(11), that subsection applies even if the instrument or other writing was created for the purpose of being applied, adopted or incorporated by the determination. If the determination makes provision as mentioned in subsection\u00a0(11) in relation to a matter contained in an instrument or other writing created for that purpose:\n(a)\tthe Minister must ensure that the instrument or other writing is published on the Agency\u2019s website; and\n(b)\tthe instrument or other writing is not a legislative instrument.\n(13)\tTo the extent that the determination making provision as mentioned in subsection\u00a0(11) constitutes a subdelegation of the Minister\u2019s power to make such determinations, that subdelegation is authorised."
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 83,
+          "line_end": 95,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "Social, Economic and Community Participation\nWhen delivered by an unregistered provider, price limits for some Social, Economic and Community Participation supports will be 20% lower.\nGroup-based Social, Economic and Community Participation supports are excluded from the pricing changes to encourage genuine community participation.\nTable 2: Maximum amounts from 1 January 2027 for supports in the Social, Economic and Community Participation support category subject to registration-based price differentiation\nSupport Item Number | Support Item Name | Unit | National Registered | Remote Registered | Very Remote Registered | National Unregistered | Remote Unregistered | Very Remote Unregistered\n04_049_0104_1_1 | Establishment Fee For Personal Care/Participation | Each | $735.80 | $1,030.12 | $1,103.70 | $588.64 | $824.10 | $882.96\n04_049_0125_1_1 | Establishment Fee For Personal Care/Participation | Each | $735.80 | $1,030.12 | $1,103.70 | $588.64 | $824.10 | $882.96\n04_049_0133_5_1 | Establishment Fee For Personal Care/Participation | Each | $735.80 | $1,030.12 | $1,103.70 | $588.64 | $824.10 | $882.96\n04_102_0125_6_1 | Access Community Social and Rec Activ - Standard - Public Holiday | Hour | $163.46 | $228.84 | $245.19 | $130.77 | $183.08 | $196.16\n04_103_0125_6_1 | Access Community Social and Rec Activ - Standard - Weekday Evening | Hour | $81.07 | $113.50 | $121.61 | $64.86 | $90.80 | $97.29\n04_104_0125_6_1 | Access Community Social and Rec Activ - Standard - Weekday Daytime | Hour | $73.58 | $103.01 | $110.37 | $58.86 | $82.40 | $88.29\n04_105_0125_6_1 | Access Community Social and Rec Activ - Standard - Saturday | Hour | $103.54 | $144.96 | $155.31 | $82.83 | $115.96 | $124.25\n04_106_0125_6_1 | Access Community Social and Rec Activ - Standard - Sunday | Hour | $133.50 | $186.90 | $200.25 | $106.80 | $149.52 | $160.20"
+        }
+      ]
+    },
+    {
+      "id": "reform_1_subdelegation_guardrail",
+      "type": "reform_proposal",
+      "label": "Reform 1A: Repeal Unchecked Ambulatory Price Cuts (Amend s 45C(11)-(13) & s 45C(16B))",
+      "citation": "Proposed NDIS Act 2013 ss 45C(11A), 45C(12)(aa), 45C(16B)(b)",
+      "summary": "Restrict ambulatory incorporation under s 45C(11) to technical code maintenance and upward Fair Work award pass-throughs; require a disallowable Ministerial variation, published cost-model impact statement, and s 45C(16B) parliamentary tabling for any downward price change or differential registration discount exceeding 2%.",
+      "attributes": {
+        "target_clauses": [
+          "s 45C(11)",
+          "s 45C(12)",
+          "s 45C(13)",
+          "s 45C(16B)",
+          "ss 32KA/32KB/34B"
+        ]
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_act_2013_c30",
+          "sha256": "f1d523183ad4a18414d488a0109fa276ac49453e631275f399c05fe6ff34edce",
+          "extracted_path": "sources/extracted/ndis_act_2013_c30.txt",
+          "line_start": 2038,
+          "line_end": 2050,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "(11)\tDespite subsection\u00a014(2) of the Legislation Act 2003, a determination under subsection\u00a0(1) of this section may make provision for or in relation to a matter by applying, adopting or incorporating, with or without modification, any matter contained in an instrument or other writing as in force or existing from time to time.\n(12)\tWithout limiting subsection\u00a0(11), that subsection applies even if the instrument or other writing was created for the purpose of being applied, adopted or incorporated by the determination. If the determination makes provision as mentioned in subsection\u00a0(11) in relation to a matter contained in an instrument or other writing created for that purpose:\n(a)\tthe Minister must ensure that the instrument or other writing is published on the Agency\u2019s website; and\n(b)\tthe instrument or other writing is not a legislative instrument.\n(13)\tTo the extent that the determination making provision as mentioned in subsection\u00a0(11) constitutes a subdelegation of the Minister\u2019s power to make such determinations, that subdelegation is authorised.\n(14)\tThe Agency must, from time to time (on its own initiative or in response to a request from the Minister), provide advice about pricing of NDIS supports and classes of NDIS supports for the purposes of the Minister making determinations under subsection\u00a0(1). The advice must have regard to the following considerations:\n(a)\tthe cost of safe, efficient, highquality acquisition or provision of supports and value for money;\n(b)\tsupporting diversity and competition in the NDIS market, as far as practicable;\n(c)\tsupporting the financial sustainability of the National Disability Insurance Scheme.\n(15)\tThe advice must deal with any other matter relating to pricing of NDIS supports and classes of NDIS supports that the Minister has requested be dealt with.\n(16)\tThe advice may also deal with any other matter the CEO considers relevant to pricing of NDIS supports and classes of NDIS supports.\n(16A)\tIf the Agency provides advice to the Minister under subsection\u00a0(14), the Agency must at the same time provide a summary of the advice to the Minister.\n(16B)\tThe Minister must cause a copy of advice provided to the Minister under subsection\u00a0(14), or the summary of the advice provided under subsection\u00a0(16A), to be tabled in each House of the Parliament within 5 sitting days after the Minister makes the determination to which the advice relates."
+        }
+      ]
+    },
+    {
+      "id": "reform_2_award_floor_and_registration_tier",
+      "type": "reform_proposal",
+      "label": "Reform 1B: Statutory Award-Cost Floor & Evidence-Based Registration Differential (Amend s 45C(9)(b)(ii) & s 45C(14))",
+      "citation": "Proposed NDIS Act 2013 ss 45C(9A), 45C(14)(aa)",
+      "summary": "Insert s 45C(9A) prohibiting any differential price limit under s 45C(9)(b)(ii) from being set below verified modern award direct employment cost plus statutory on-costs and minimum workers' compensation/insurance loading (eliminating the sub-viable -20% cliff in Cat 04 while retaining an evidence-based ~6-8% compliance-cost differential).",
+      "attributes": {
+        "target_clauses": [
+          "s 45C(9)(b)(ii)",
+          "s 45C(14)(a)"
+        ]
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_act_2013_c30",
+          "sha256": "f1d523183ad4a18414d488a0109fa276ac49453e631275f399c05fe6ff34edce",
+          "extracted_path": "sources/extracted/ndis_act_2013_c30.txt",
+          "line_start": 2027,
+          "line_end": 2034,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "(9)\tWithout limiting subsection\u00a033(3A) of the Acts Interpretation Act 1901, a determination under subsection\u00a0(1) of this section may make different provision in relation to the following:\n(a)\tdifferent kinds of supports or classes of supports, including, without limitation, in relation to:\n(i)\tthe intensity of the provision of the supports; or\n(ii)\twhether the costs of providing the supports or classes of supports are greater due to the remoteness of the location in which they are provided; or\n(iii)\twhether the supports or classes of supports are provided remotely or in person;\n(b)\tdifferent kinds of providers, including, without limitation, in relation to:\n(i)\tqualifications or experience; or\n(ii)\twhether the providers are registered NDIS providers;"
+        },
+        {
+          "source_id": "ndis_dsw_cost_model_2026_27",
+          "sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36",
+          "extracted_path": "sources/extracted/ndis_dsw_cost_model_2026_27.txt",
+          "line_start": 109,
+          "line_end": 139,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "Cumulative cost/hour, after Direct On-costs | $52.94 | $55.01 | $57.29 | $69.10\nCumulative increase from standard hourly rate | 37.51% | 37.51% | 37.51% | 37.51%\nOperational Overheads\nOperational Overheads include those costs which are in the operational control of the provider such as workers compensation costs, utilisation costs, supervision costs and workforce rostering and balance measures such as the share of the workforce that is permanent or casual, and the extent to which overtime is used by the business.\nThe Cost Model expresses Operational Overheads as a percentage of direct costs and assumes that they increase as the complexity of the support increases (Table 4).\nTable 4: Impact of Operational Overheads on the Cost per Billable Hour of a DSW\n | DSW 1 | DSW 2 | DSW 3 | DSW 4\nCumulative cost/hour, before Operational Overheads | $52.94 | $55.01 | $57.29 | $69.10\nOperational Overheads (%) | 21.65% | 26.65% | 28.15% | 39.90%\nOperational Overheads ($) | $11.46 | $14.66 | $16.13 | $27.57\nCumulative cost/hour, after Operational Overheads | $64.41 | $69.67 | $73.42 | $96.67\nCumulative increase from standard hourly rate | 67.29% | 74.18% | 76.24% | 92.39%\nCorporate Overheads\nCorporate Overheads include the costs incurred to run the administrative side of a business. These costs include the accounting, human resources, legal, marketing, and technology functions.\nThe Cost Model assumes that Corporate Overheads are 12.00% of direct costs (including Operational Overheads) (Table 5).\nTable 5: Impact of Corporate Overheads on the Cost per Billable Hour of a DSW\n | DSW 1 | DSW 2 | DSW 3 | DSW 4\nCumulative cost/hour, before Corporate Overheads | $64.41 | $69.67 | $73.42 | $96.67\nCorporate Overheads (%) | 12.00% | 12.00% | 12.00% | 12.00%\nCorporate Overheads ($) | $7.73 | $8.36 | $8.81 | $11.60\nCumulative cost/hour, after Corporate Overheads | $72.13 | $78.03 | $82.23 | $108.27\nCumulative increase from standard hourly rate | 87.37% | 95.08% | 97.38% | 115.47%\nMargin\nThe Cost Model assumes a 2.00% margin on all costs. This equates to a rate of return of 8.0% against working capital that is equivalent to three month\u2019s wages and entitlements (Table 6).\nTable 6: Impact of Margins on the Cost per Billable Hour of a DSW\n | DSW 1 | DSW 2 | DSW 3 | DSW 4\nCumulative cost/ hour, before Margin | $72.13 | $78.03 | $82.23 | $108.27\nMargin (%) | 2.00% | 2.00% | 2.00% | 2.00%\nMargin ($) | $1.44 | $1.56 | $1.64 | $2.17\nCumulative cost/hour, after Margin | $73.58 | $79.60 | $83.87 | $110.44\nCumulative increase from standard hourly rate | 91.10% | 98.95% | 101.31% | 119.78%"
+        }
+      ]
+    },
+    {
+      "id": "reform_3_reference_pricing_and_self_managed_transparency",
+      "type": "reform_proposal",
+      "label": "Reform 1C: Break Price-Cap-as-Floor & Close Self-Managed Arbitrage (Amend s 45C(1), s 45C(2), F2026L01268 s 5)",
+      "citation": "Proposed NDIS Act 2013 ss 45C(1A), 45C(2A), 45C(14)(d)",
+      "summary": "Mandate publication of median market-clearing prices alongside maximum caps (breaking focal-point ceiling clustering), allow shared-savings plan flexibility when participants procure below reference price, and introduce a s 45C(2A) informed-consent disclosure rule for self-managed invoices exceeding the s 45C cap rather than a blunt cap that destroys choice.",
+      "attributes": {
+        "target_clauses": [
+          "s 45C(1)",
+          "s 45C(2)",
+          "F2026L01268 s 5"
+        ]
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_act_2013_c30",
+          "sha256": "f1d523183ad4a18414d488a0109fa276ac49453e631275f399c05fe6ff34edce",
+          "extracted_path": "sources/extracted/ndis_act_2013_c30.txt",
+          "line_start": 2010,
+          "line_end": 2015,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "45C  Maximum amounts payable under the National Disability Insurance Scheme\u2014funding not managed by participants\n(1)\tThe Minister may, by legislative instrument, determine the maximum amount, or the method for determining the maximum amount, for the acquisition or provision of an NDIS support or class of NDIS supports.\nNote:\tPart\u00a04 of Chapter\u00a03 (sunsetting) of the Legislation Act 2003 does not apply to the determination (see regulations made for the purposes of paragraph\u00a054(2)(b) of that Act).\n(2)\tA determination under subsection\u00a0(1) does not apply in relation to the acquisition or provision of a support or class of supports under a participant\u2019s plan unless the funding for the support or class of supports is managed by:\n(a)\ta registered plan management provider; or\n(b)\tthe Agency."
+        },
+        {
+          "source_id": "f2026l01268_determination",
+          "sha256": "973afdf558e13b8edfc13ec2c2f90e7b86107f927c2a376b09142a227e73af3a",
+          "extracted_path": "sources/extracted/f2026l01268_determination.txt",
+          "line_start": 11,
+          "line_end": 38,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "5  Maximum amounts for NDIS supports\t2\n1  Name\nThis instrument is the National Disability Insurance Scheme (Pricing Arrangements) Determination 2026.\n2  Commencement\n(1) \tEach provision of this instrument specified in column 1 of the table commences, or is taken to have commenced, in accordance with column 2 of the table. Any other statement in column 2 has effect according to its terms.\nCommencement information\nColumn 1 | Column 2 | Column 3\nProvisions | Commencement | Date/Details\nThe whole of this instrument | The day after this instrument is registered. | \nNote:\tThis table relates only to the provisions of this instrument as originally made. It will not be amended to deal with any later amendments of this instrument.\n(2)\tAny information in column 3 of the table is not part of this instrument. Information may be inserted in this column, or information in it may be edited, in any published version of this instrument.\n3  Authority\nThis instrument is made under section 45C of the National Disability Insurance Scheme Act 2013.\n4  Definitions\nNote:\tA number of expressions used in this instrument are defined in definitions section of the Act, including the following:\n(a)\tNDIS support;\n(b)\tParticipant.\nIn this instrument:\nAct means the National Disability Insurance Scheme Act 2013.\nNDIS pricing document means either of the following documents published on the National Disability Insurance Agency\u2019s website, as in force or existing from time to time:\n(a)\tNDIS Pricing Schedule 2026-27;\n(b)\tNDIS Pricing Schedule for Specialist Disability Accommodation 2026-27\nNote 1:\tThese documents could in 2026 be viewed on the Agency\u2019s website (www.ndis.gov.au).\nNote 2:\tDocuments may be incorporated into a legislative instrument made under subsection 45C(1) of the Act as in force from time to time: subsection 45C(11).\n5  Maximum amounts for NDIS supports\n(1)\tFor the purposes of subsection 45C(1) of the Act, the maximum amount for the acquisition or provision of an NDIS support, or a class of NDIS supports, is:\n(a)\t\tif a maximum amount is specified for the NDIS support or class of NDIS supports in an NDIS pricing document \u2013 that amount; or\n(b)\t\tif a method for determining a maximum amount is specified for an NDIS support or class of NDIS supports in an NDIS pricing document \u2013 the maximum amount worked out using that method."
+        }
+      ]
+    },
+    {
+      "id": "item_01_011_0107_1_1",
+      "type": "support_item",
+      "label": "01_011_0107_1_1 \u2014 Assistance With Self-Care Activities - Standard - Weekday Daytime",
+      "citation": "Support Catalogue 2026-27 Row 6",
+      "summary": "National Registered: $73.58/hr; 1 Jan 2027 Unregistered: $69.17/hr (-6.0%).",
+      "attributes": {
+        "support_item_number": "01_011_0107_1_1",
+        "category": "Daily Living",
+        "dsw_level": "DSW 1",
+        "national_registered": 73.58,
+        "remote_registered": 103.01,
+        "very_remote_registered": 110.37,
+        "national_unregistered_jan2027": 69.17,
+        "unregistered_discount_pct": -5.99
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 6,
+          "excerpt": "01_011_0107_1_1 | Assistance With Self-Care Activities - Standard - Weekday Daytime | National=$73.58"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 41,
+          "line_end": 41,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "01_011_0107_1_1 | Assistance With Self-Care Activities - Standard - Weekday Daytime | Hour | $73.58 | $103.01 | $110.37 | $69.17 | $96.84 | $103.76"
+        }
+      ]
+    },
+    {
+      "id": "item_01_015_0107_1_1",
+      "type": "support_item",
+      "label": "01_015_0107_1_1 \u2014 Assistance With Self-Care Activities - Standard - Weekday Evening",
+      "citation": "Support Catalogue 2026-27 Row 10",
+      "summary": "National Registered: $81.07/hr; 1 Jan 2027 Unregistered: $76.21/hr (-6.0%).",
+      "attributes": {
+        "support_item_number": "01_015_0107_1_1",
+        "category": "Daily Living",
+        "dsw_level": "DSW 1",
+        "national_registered": 81.07,
+        "remote_registered": 113.5,
+        "very_remote_registered": 121.61,
+        "national_unregistered_jan2027": 76.21,
+        "unregistered_discount_pct": -5.99
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 10,
+          "excerpt": "01_015_0107_1_1 | Assistance With Self-Care Activities - Standard - Weekday Evening | National=$81.07"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 45,
+          "line_end": 45,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "01_015_0107_1_1 | Assistance With Self-Care Activities - Standard - Weekday Evening | Hour | $81.07 | $113.50 | $121.61 | $76.21 | $106.69 | $114.32"
+        }
+      ]
+    },
+    {
+      "id": "item_01_002_0107_1_1",
+      "type": "support_item",
+      "label": "01_002_0107_1_1 \u2014 Assistance With Self-Care Activities - Standard - Weekday Night",
+      "citation": "Support Catalogue 2026-27 Row 2",
+      "summary": "National Registered: $82.57/hr; 1 Jan 2027 Unregistered: $77.62/hr (-6.0%).",
+      "attributes": {
+        "support_item_number": "01_002_0107_1_1",
+        "category": "Daily Living",
+        "dsw_level": "DSW 1",
+        "national_registered": 82.57,
+        "remote_registered": 115.6,
+        "very_remote_registered": 123.86,
+        "national_unregistered_jan2027": 77.62,
+        "unregistered_discount_pct": -5.99
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 2,
+          "excerpt": "01_002_0107_1_1 | Assistance With Self-Care Activities - Standard - Weekday Night | National=$82.57"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 39,
+          "line_end": 39,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "01_002_0107_1_1 | Assistance With Self-Care Activities - Standard - Weekday Night | Hour | $82.57 | $115.60 | $123.86 | $77.62 | $108.67 | $116.43"
+        }
+      ]
+    },
+    {
+      "id": "item_01_013_0107_1_1",
+      "type": "support_item",
+      "label": "01_013_0107_1_1 \u2014 Assistance With Self-Care Activities - Standard - Saturday",
+      "citation": "Support Catalogue 2026-27 Row 8",
+      "summary": "National Registered: $103.54/hr; 1 Jan 2027 Unregistered: $97.33/hr (-6.0%).",
+      "attributes": {
+        "support_item_number": "01_013_0107_1_1",
+        "category": "Daily Living",
+        "dsw_level": "DSW 1",
+        "national_registered": 103.54,
+        "remote_registered": 144.96,
+        "very_remote_registered": 155.31,
+        "national_unregistered_jan2027": 97.33,
+        "unregistered_discount_pct": -6.0
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 8,
+          "excerpt": "01_013_0107_1_1 | Assistance With Self-Care Activities - Standard - Saturday | National=$103.54"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 43,
+          "line_end": 43,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "01_013_0107_1_1 | Assistance With Self-Care Activities - Standard - Saturday | Hour | $103.54 | $144.96 | $155.31 | $97.33 | $136.26 | $146.00"
+        }
+      ]
+    },
+    {
+      "id": "item_01_014_0107_1_1",
+      "type": "support_item",
+      "label": "01_014_0107_1_1 \u2014 Assistance With Self-Care Activities - Standard - Sunday",
+      "citation": "Support Catalogue 2026-27 Row 9",
+      "summary": "National Registered: $133.50/hr; 1 Jan 2027 Unregistered: $125.49/hr (-6.0%).",
+      "attributes": {
+        "support_item_number": "01_014_0107_1_1",
+        "category": "Daily Living",
+        "dsw_level": "DSW 1",
+        "national_registered": 133.5,
+        "remote_registered": 186.9,
+        "very_remote_registered": 200.25,
+        "national_unregistered_jan2027": 125.49,
+        "unregistered_discount_pct": -6.0
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 9,
+          "excerpt": "01_014_0107_1_1 | Assistance With Self-Care Activities - Standard - Sunday | National=$133.50"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 44,
+          "line_end": 44,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "01_014_0107_1_1 | Assistance With Self-Care Activities - Standard - Sunday | Hour | $133.50 | $186.90 | $200.25 | $125.49 | $175.69 | $188.24"
+        }
+      ]
+    },
+    {
+      "id": "item_01_012_0107_1_1",
+      "type": "support_item",
+      "label": "01_012_0107_1_1 \u2014 Assistance With Self-Care Activities - Standard - Public Holiday",
+      "citation": "Support Catalogue 2026-27 Row 7",
+      "summary": "National Registered: $163.46/hr; 1 Jan 2027 Unregistered: $153.65/hr (-6.0%).",
+      "attributes": {
+        "support_item_number": "01_012_0107_1_1",
+        "category": "Daily Living",
+        "dsw_level": "DSW 1",
+        "national_registered": 163.46,
+        "remote_registered": 228.84,
+        "very_remote_registered": 245.19,
+        "national_unregistered_jan2027": 153.65,
+        "unregistered_discount_pct": -6.0
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 7,
+          "excerpt": "01_012_0107_1_1 | Assistance With Self-Care Activities - Standard - Public Holiday | National=$163.46"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 42,
+          "line_end": 42,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "01_012_0107_1_1 | Assistance With Self-Care Activities - Standard - Public Holiday | Hour | $163.46 | $228.84 | $245.19 | $153.65 | $215.11 | $230.48"
+        }
+      ]
+    },
+    {
+      "id": "item_01_400_0104_1_1",
+      "type": "support_item",
+      "label": "01_400_0104_1_1 \u2014 Assistance With Self-Care Activities - High Intensity - Weekday Daytime",
+      "citation": "Support Catalogue 2026-27 Row 41",
+      "summary": "National Registered: $79.60/hr; 1 Jan 2027 Unregistered: $74.82/hr (-6.0%).",
+      "attributes": {
+        "support_item_number": "01_400_0104_1_1",
+        "category": "Daily Living",
+        "dsw_level": "DSW 2",
+        "national_registered": 79.6,
+        "remote_registered": 111.44,
+        "very_remote_registered": 119.4,
+        "national_unregistered_jan2027": 74.82,
+        "unregistered_discount_pct": -6.01
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 41,
+          "excerpt": "01_400_0104_1_1 | Assistance With Self-Care Activities - High Intensity - Weekday Daytime | National=$79.60"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 65,
+          "line_end": 65,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "01_400_0104_1_1 | Assistance With Self-Care Activities - High Intensity - Weekday Daytime | Hour | $79.60 | $111.44 | $119.40 | $74.82 | $104.75 | $112.23"
+        }
+      ]
+    },
+    {
+      "id": "item_01_401_0104_1_1",
+      "type": "support_item",
+      "label": "01_401_0104_1_1 \u2014 Assistance With Self-Care Activities - High Intensity - Weekday Evening",
+      "citation": "Support Catalogue 2026-27 Row 42",
+      "summary": "National Registered: $87.70/hr; 1 Jan 2027 Unregistered: $82.44/hr (-6.0%).",
+      "attributes": {
+        "support_item_number": "01_401_0104_1_1",
+        "category": "Daily Living",
+        "dsw_level": "DSW 2",
+        "national_registered": 87.7,
+        "remote_registered": 122.78,
+        "very_remote_registered": 131.55,
+        "national_unregistered_jan2027": 82.44,
+        "unregistered_discount_pct": -6.0
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 42,
+          "excerpt": "01_401_0104_1_1 | Assistance With Self-Care Activities - High Intensity - Weekday Evening | National=$87.70"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 66,
+          "line_end": 66,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "01_401_0104_1_1 | Assistance With Self-Care Activities - High Intensity - Weekday Evening | Hour | $87.70 | $122.78 | $131.55 | $82.44 | $115.42 | $123.66"
+        }
+      ]
+    },
+    {
+      "id": "item_01_405_0104_1_1",
+      "type": "support_item",
+      "label": "01_405_0104_1_1 \u2014 Assistance With Self-Care Activities - High Intensity - Weekday Night",
+      "citation": "Support Catalogue 2026-27 Row 46",
+      "summary": "National Registered: $89.32/hr; 1 Jan 2027 Unregistered: $83.96/hr (-6.0%).",
+      "attributes": {
+        "support_item_number": "01_405_0104_1_1",
+        "category": "Daily Living",
+        "dsw_level": "DSW 2",
+        "national_registered": 89.32,
+        "remote_registered": 125.05,
+        "very_remote_registered": 133.98,
+        "national_unregistered_jan2027": 83.96,
+        "unregistered_discount_pct": -6.0
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 46,
+          "excerpt": "01_405_0104_1_1 | Assistance With Self-Care Activities - High Intensity - Weekday Night | National=$89.32"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 70,
+          "line_end": 70,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "01_405_0104_1_1 | Assistance With Self-Care Activities - High Intensity - Weekday Night | Hour | $89.32 | $125.05 | $133.98 | $83.96 | $117.54 | $125.94"
+        }
+      ]
+    },
+    {
+      "id": "item_01_402_0104_1_1",
+      "type": "support_item",
+      "label": "01_402_0104_1_1 \u2014 Assistance With Self-Care Activities - High Intensity - Saturday",
+      "citation": "Support Catalogue 2026-27 Row 43",
+      "summary": "National Registered: $112.01/hr; 1 Jan 2027 Unregistered: $105.29/hr (-6.0%).",
+      "attributes": {
+        "support_item_number": "01_402_0104_1_1",
+        "category": "Daily Living",
+        "dsw_level": "DSW 2",
+        "national_registered": 112.01,
+        "remote_registered": 156.81,
+        "very_remote_registered": 168.02,
+        "national_unregistered_jan2027": 105.29,
+        "unregistered_discount_pct": -6.0
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 43,
+          "excerpt": "01_402_0104_1_1 | Assistance With Self-Care Activities - High Intensity - Saturday | National=$112.01"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 67,
+          "line_end": 67,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "01_402_0104_1_1 | Assistance With Self-Care Activities - High Intensity - Saturday | Hour | $112.01 | $156.81 | $168.02 | $105.29 | $147.41 | $157.94"
+        }
+      ]
+    },
+    {
+      "id": "item_01_403_0104_1_1",
+      "type": "support_item",
+      "label": "01_403_0104_1_1 \u2014 Assistance With Self-Care Activities - High Intensity - Sunday",
+      "citation": "Support Catalogue 2026-27 Row 44",
+      "summary": "National Registered: $144.42/hr; 1 Jan 2027 Unregistered: $135.75/hr (-6.0%).",
+      "attributes": {
+        "support_item_number": "01_403_0104_1_1",
+        "category": "Daily Living",
+        "dsw_level": "DSW 2",
+        "national_registered": 144.42,
+        "remote_registered": 202.19,
+        "very_remote_registered": 216.63,
+        "national_unregistered_jan2027": 135.75,
+        "unregistered_discount_pct": -6.0
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 44,
+          "excerpt": "01_403_0104_1_1 | Assistance With Self-Care Activities - High Intensity - Sunday | National=$144.42"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 68,
+          "line_end": 68,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "01_403_0104_1_1 | Assistance With Self-Care Activities - High Intensity - Sunday | Hour | $144.42 | $202.19 | $216.63 | $135.75 | $190.05 | $203.63"
+        }
+      ]
+    },
+    {
+      "id": "item_01_404_0104_1_1",
+      "type": "support_item",
+      "label": "01_404_0104_1_1 \u2014 Assistance With Self-Care Activities - High Intensity - Public Holiday",
+      "citation": "Support Catalogue 2026-27 Row 45",
+      "summary": "National Registered: $176.84/hr; 1 Jan 2027 Unregistered: $166.23/hr (-6.0%).",
+      "attributes": {
+        "support_item_number": "01_404_0104_1_1",
+        "category": "Daily Living",
+        "dsw_level": "DSW 2",
+        "national_registered": 176.84,
+        "remote_registered": 247.58,
+        "very_remote_registered": 265.26,
+        "national_unregistered_jan2027": 166.23,
+        "unregistered_discount_pct": -6.0
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 45,
+          "excerpt": "01_404_0104_1_1 | Assistance With Self-Care Activities - High Intensity - Public Holiday | National=$176.84"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 69,
+          "line_end": 69,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "01_404_0104_1_1 | Assistance With Self-Care Activities - High Intensity - Public Holiday | Hour | $176.84 | $247.58 | $265.26 | $166.23 | $232.72 | $249.35"
+        }
+      ]
+    },
+    {
+      "id": "item_04_104_0125_6_1",
+      "type": "support_item",
+      "label": "04_104_0125_6_1 \u2014 Access Community Social and Rec Activ - Standard - Weekday Daytime",
+      "citation": "Support Catalogue 2026-27 Row 301",
+      "summary": "National Registered: $73.58/hr; 1 Jan 2027 Unregistered: $58.86/hr (-20.0%).",
+      "attributes": {
+        "support_item_number": "04_104_0125_6_1",
+        "category": "Community Participation",
+        "dsw_level": "DSW 1",
+        "national_registered": 73.58,
+        "remote_registered": 103.01,
+        "very_remote_registered": 110.37,
+        "national_unregistered_jan2027": 58.86,
+        "unregistered_discount_pct": -20.01
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 301,
+          "excerpt": "04_104_0125_6_1 | Access Community Social and Rec Activ - Standard - Weekday Daytime | National=$73.58"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 93,
+          "line_end": 93,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "04_104_0125_6_1 | Access Community Social and Rec Activ - Standard - Weekday Daytime | Hour | $73.58 | $103.01 | $110.37 | $58.86 | $82.40 | $88.29"
+        }
+      ]
+    },
+    {
+      "id": "item_04_103_0125_6_1",
+      "type": "support_item",
+      "label": "04_103_0125_6_1 \u2014 Access Community Social and Rec Activ - Standard - Weekday Evening",
+      "citation": "Support Catalogue 2026-27 Row 299",
+      "summary": "National Registered: $81.07/hr; 1 Jan 2027 Unregistered: $64.86/hr (-20.0%).",
+      "attributes": {
+        "support_item_number": "04_103_0125_6_1",
+        "category": "Community Participation",
+        "dsw_level": "DSW 1",
+        "national_registered": 81.07,
+        "remote_registered": 113.5,
+        "very_remote_registered": 121.61,
+        "national_unregistered_jan2027": 64.86,
+        "unregistered_discount_pct": -20.0
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 299,
+          "excerpt": "04_103_0125_6_1 | Access Community Social and Rec Activ - Standard - Weekday Evening | National=$81.07"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 92,
+          "line_end": 92,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "04_103_0125_6_1 | Access Community Social and Rec Activ - Standard - Weekday Evening | Hour | $81.07 | $113.50 | $121.61 | $64.86 | $90.80 | $97.29"
+        }
+      ]
+    },
+    {
+      "id": "item_04_105_0125_6_1",
+      "type": "support_item",
+      "label": "04_105_0125_6_1 \u2014 Access Community Social and Rec Activ - Standard - Saturday",
+      "citation": "Support Catalogue 2026-27 Row 303",
+      "summary": "National Registered: $103.54/hr; 1 Jan 2027 Unregistered: $82.83/hr (-20.0%).",
+      "attributes": {
+        "support_item_number": "04_105_0125_6_1",
+        "category": "Community Participation",
+        "dsw_level": "DSW 1",
+        "national_registered": 103.54,
+        "remote_registered": 144.96,
+        "very_remote_registered": 155.31,
+        "national_unregistered_jan2027": 82.83,
+        "unregistered_discount_pct": -20.0
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 303,
+          "excerpt": "04_105_0125_6_1 | Access Community Social and Rec Activ - Standard - Saturday | National=$103.54"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 94,
+          "line_end": 94,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "04_105_0125_6_1 | Access Community Social and Rec Activ - Standard - Saturday | Hour | $103.54 | $144.96 | $155.31 | $82.83 | $115.96 | $124.25"
+        }
+      ]
+    },
+    {
+      "id": "item_04_106_0125_6_1",
+      "type": "support_item",
+      "label": "04_106_0125_6_1 \u2014 Access Community Social and Rec Activ - Standard - Sunday",
+      "citation": "Support Catalogue 2026-27 Row 305",
+      "summary": "National Registered: $133.50/hr; 1 Jan 2027 Unregistered: $106.80/hr (-20.0%).",
+      "attributes": {
+        "support_item_number": "04_106_0125_6_1",
+        "category": "Community Participation",
+        "dsw_level": "DSW 1",
+        "national_registered": 133.5,
+        "remote_registered": 186.9,
+        "very_remote_registered": 200.25,
+        "national_unregistered_jan2027": 106.8,
+        "unregistered_discount_pct": -20.0
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 305,
+          "excerpt": "04_106_0125_6_1 | Access Community Social and Rec Activ - Standard - Sunday | National=$133.50"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 95,
+          "line_end": 95,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "04_106_0125_6_1 | Access Community Social and Rec Activ - Standard - Sunday | Hour | $133.50 | $186.90 | $200.25 | $106.80 | $149.52 | $160.20"
+        }
+      ]
+    },
+    {
+      "id": "item_04_102_0125_6_1",
+      "type": "support_item",
+      "label": "04_102_0125_6_1 \u2014 Access Community Social and Rec Activ - Standard - Public Holiday",
+      "citation": "Support Catalogue 2026-27 Row 297",
+      "summary": "National Registered: $163.46/hr; 1 Jan 2027 Unregistered: $130.77/hr (-20.0%).",
+      "attributes": {
+        "support_item_number": "04_102_0125_6_1",
+        "category": "Community Participation",
+        "dsw_level": "DSW 1",
+        "national_registered": 163.46,
+        "remote_registered": 228.84,
+        "very_remote_registered": 245.19,
+        "national_unregistered_jan2027": 130.77,
+        "unregistered_discount_pct": -20.0
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 297,
+          "excerpt": "04_102_0125_6_1 | Access Community Social and Rec Activ - Standard - Public Holiday | National=$163.46"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 91,
+          "line_end": 91,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "04_102_0125_6_1 | Access Community Social and Rec Activ - Standard - Public Holiday | Hour | $163.46 | $228.84 | $245.19 | $130.77 | $183.08 | $196.16"
+        }
+      ]
+    },
+    {
+      "id": "item_04_400_0104_1_1",
+      "type": "support_item",
+      "label": "04_400_0104_1_1 \u2014 Access Community Social and Rec Activ - High Intensity - Weekday Daytime",
+      "citation": "Support Catalogue 2026-27 Row 308",
+      "summary": "National Registered: $79.60/hr; 1 Jan 2027 Unregistered: $63.68/hr (-20.0%).",
+      "attributes": {
+        "support_item_number": "04_400_0104_1_1",
+        "category": "Community Participation",
+        "dsw_level": "DSW 2",
+        "national_registered": 79.6,
+        "remote_registered": 111.44,
+        "very_remote_registered": 119.4,
+        "national_unregistered_jan2027": 63.68,
+        "unregistered_discount_pct": -20.0
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 308,
+          "excerpt": "04_400_0104_1_1 | Access Community Social and Rec Activ - High Intensity - Weekday Daytime | National=$79.60"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 96,
+          "line_end": 96,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "04_400_0104_1_1 | Access Community Social and Rec Activ - High Intensity - Weekday Daytime | Hour | $79.60 | $111.44 | $119.40 | $63.68 | $89.15 | $95.52"
+        }
+      ]
+    },
+    {
+      "id": "item_04_401_0104_1_1",
+      "type": "support_item",
+      "label": "04_401_0104_1_1 \u2014 Access Community Social and Rec Activ - High Intensity - Weekday Evening",
+      "citation": "Support Catalogue 2026-27 Row 309",
+      "summary": "National Registered: $87.70/hr; 1 Jan 2027 Unregistered: $70.16/hr (-20.0%).",
+      "attributes": {
+        "support_item_number": "04_401_0104_1_1",
+        "category": "Community Participation",
+        "dsw_level": "DSW 2",
+        "national_registered": 87.7,
+        "remote_registered": 122.78,
+        "very_remote_registered": 131.55,
+        "national_unregistered_jan2027": 70.16,
+        "unregistered_discount_pct": -20.0
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 309,
+          "excerpt": "04_401_0104_1_1 | Access Community Social and Rec Activ - High Intensity - Weekday Evening | National=$87.70"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 97,
+          "line_end": 97,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "04_401_0104_1_1 | Access Community Social and Rec Activ - High Intensity - Weekday Evening | Hour | $87.70 | $122.78 | $131.55 | $70.16 | $98.22 | $105.24"
+        }
+      ]
+    },
+    {
+      "id": "item_04_402_0104_1_1",
+      "type": "support_item",
+      "label": "04_402_0104_1_1 \u2014 Access Community Social and Rec Activ - High Intensity - Saturday",
+      "citation": "Support Catalogue 2026-27 Row 310",
+      "summary": "National Registered: $112.01/hr; 1 Jan 2027 Unregistered: $89.61/hr (-20.0%).",
+      "attributes": {
+        "support_item_number": "04_402_0104_1_1",
+        "category": "Community Participation",
+        "dsw_level": "DSW 2",
+        "national_registered": 112.01,
+        "remote_registered": 156.81,
+        "very_remote_registered": 168.02,
+        "national_unregistered_jan2027": 89.61,
+        "unregistered_discount_pct": -20.0
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 310,
+          "excerpt": "04_402_0104_1_1 | Access Community Social and Rec Activ - High Intensity - Saturday | National=$112.01"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 98,
+          "line_end": 98,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "04_402_0104_1_1 | Access Community Social and Rec Activ - High Intensity - Saturday | Hour | $112.01 | $156.81 | $168.02 | $89.61 | $125.45 | $134.42"
+        }
+      ]
+    },
+    {
+      "id": "item_04_403_0104_1_1",
+      "type": "support_item",
+      "label": "04_403_0104_1_1 \u2014 Access Community Social and Rec Activ - High Intensity - Sunday",
+      "citation": "Support Catalogue 2026-27 Row 311",
+      "summary": "National Registered: $144.42/hr; 1 Jan 2027 Unregistered: $115.54/hr (-20.0%).",
+      "attributes": {
+        "support_item_number": "04_403_0104_1_1",
+        "category": "Community Participation",
+        "dsw_level": "DSW 2",
+        "national_registered": 144.42,
+        "remote_registered": 202.19,
+        "very_remote_registered": 216.63,
+        "national_unregistered_jan2027": 115.54,
+        "unregistered_discount_pct": -20.0
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 311,
+          "excerpt": "04_403_0104_1_1 | Access Community Social and Rec Activ - High Intensity - Sunday | National=$144.42"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 99,
+          "line_end": 99,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "04_403_0104_1_1 | Access Community Social and Rec Activ - High Intensity - Sunday | Hour | $144.42 | $202.19 | $216.63 | $115.54 | $161.76 | $173.31"
+        }
+      ]
+    },
+    {
+      "id": "item_04_404_0104_1_1",
+      "type": "support_item",
+      "label": "04_404_0104_1_1 \u2014 Access Community Social and Rec Activ - High Intensity - Public Holiday",
+      "citation": "Support Catalogue 2026-27 Row 312",
+      "summary": "National Registered: $176.84/hr; 1 Jan 2027 Unregistered: $141.47/hr (-20.0%).",
+      "attributes": {
+        "support_item_number": "04_404_0104_1_1",
+        "category": "Community Participation",
+        "dsw_level": "DSW 2",
+        "national_registered": 176.84,
+        "remote_registered": 247.58,
+        "very_remote_registered": 265.26,
+        "national_unregistered_jan2027": 141.47,
+        "unregistered_discount_pct": -20.0
+      },
+      "provenance": [
+        {
+          "source_id": "ndis_support_catalogue_2026_27",
+          "sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+          "extracted_path": "sources/extracted/ndis_support_catalogue_2026_27.csv",
+          "line_start": null,
+          "line_end": null,
+          "sheet_name": "Current Support Items",
+          "row_number": 312,
+          "excerpt": "04_404_0104_1_1 | Access Community Social and Rec Activ - High Intensity - Public Holiday | National=$176.84"
+        },
+        {
+          "source_id": "ndis_price_changes_jan2027",
+          "sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+          "extracted_path": "sources/extracted/ndis_price_changes_jan2027.txt",
+          "line_start": 100,
+          "line_end": 100,
+          "sheet_name": null,
+          "row_number": null,
+          "excerpt": "04_404_0104_1_1 | Access Community Social and Rec Activ - High Intensity - Public Holiday | Hour | $176.84 | $247.58 | $265.26 | $141.47 | $198.06 | $212.21"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "statute_amend_2026",
+      "target": "sec_45c_1",
+      "relation": "amends",
+      "description": "Schedule 3 Part 1 of Act No. 66 of 2026 inserted s 45C into the NDIS Act 2013 (commenced 27 August 2026).",
+      "provenance_source_id": "ndis_amendment_2026"
+    },
+    {
+      "id": "e2",
+      "source": "sec_45c_1",
+      "target": "inst_f2026l01268",
+      "relation": "authorises",
+      "description": "s 45C(1) authorises the Minister to make F2026L01268 without s 209 state consent and exempt from sunsetting.",
+      "provenance_source_id": "f2026l01268_determination"
+    },
+    {
+      "id": "e3",
+      "source": "sec_45c_11_13",
+      "target": "inst_f2026l01268",
+      "relation": "authorises",
+      "description": "s 45C(11)-(13) authorise F2026L01268 s 4 to incorporate NDIA website documents as in force from time to time.",
+      "provenance_source_id": "ndis_act_2013_c30"
+    },
+    {
+      "id": "e4",
+      "source": "inst_f2026l01268",
+      "target": "sched_ndis_pricing_2026_27",
+      "relation": "incorporates",
+      "description": "F2026L01268 s 4-5 incorporates NDIS Pricing Schedule 2026-27 as in force from time to time.",
+      "provenance_source_id": "f2026l01268_determination"
+    },
+    {
+      "id": "e5",
+      "source": "sec_45c_9_b_ii",
+      "target": "sched_ndis_pricing_2026_27",
+      "relation": "authorises",
+      "description": "s 45C(9)(b)(ii) underpins the 1 Jan 2027 -6% (Daily Living) and -20% (Community Participation) unregistered caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e6",
+      "source": "sec_45c_2",
+      "target": "bottleneck_1_s45c_pricing",
+      "relation": "causes_distortion",
+      "description": "Complete exemption of self-managed funding creates an uncapped escape valve when unregistered plan-managed caps fall below award viability.",
+      "provenance_source_id": "ndis_act_2013_c30"
+    },
+    {
+      "id": "e7",
+      "source": "sec_45c_11_13",
+      "target": "bottleneck_1_s45c_pricing",
+      "relation": "causes_distortion",
+      "description": "Ambulatory subdelegation allows NDIA to enact -20% price cuts via website PDF update without parliamentary disallowance or s 45C(16B) tabling.",
+      "provenance_source_id": "ndis_act_2013_c30"
+    },
+    {
+      "id": "e8",
+      "source": "reform_1_subdelegation_guardrail",
+      "target": "sec_45c_11_13",
+      "relation": "amends_clause",
+      "description": "Narrows ambulatory incorporation and closes the s 45C(16B) / ss 32KA/34B bypass.",
+      "provenance_source_id": "ndis_act_2013_c30"
+    },
+    {
+      "id": "e9",
+      "source": "reform_2_award_floor_and_registration_tier",
+      "target": "sec_45c_9_b_ii",
+      "relation": "amends_clause",
+      "description": "Inserts statutory award-cost floor s 45C(9A) to prevent sub-viable unregistered price compression.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e10",
+      "source": "reform_3_reference_pricing_and_self_managed_transparency",
+      "target": "sec_45c_2",
+      "relation": "amends_clause",
+      "description": "Adds market-median reference pricing and self-managed above-cap disclosure without destroying participant choice.",
+      "provenance_source_id": "ndis_act_2013_c30"
+    },
+    {
+      "id": "e11",
+      "source": "reform_1_subdelegation_guardrail",
+      "target": "bottleneck_1_s45c_pricing",
+      "relation": "mitigates_bottleneck",
+      "description": "Restores parliamentary accountability and cost-evidence transparency to material price cuts.",
+      "provenance_source_id": "ndis_act_2013_c30"
+    },
+    {
+      "id": "e12",
+      "source": "reform_2_award_floor_and_registration_tier",
+      "target": "bottleneck_1_s45c_pricing",
+      "relation": "mitigates_bottleneck",
+      "description": "Eliminates the -20% sub-award cliff in Community Participation while keeping an evidence-based registration differential.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e13",
+      "source": "reform_3_reference_pricing_and_self_managed_transparency",
+      "target": "bottleneck_1_s45c_pricing",
+      "relation": "mitigates_bottleneck",
+      "description": "Breaks focal-point price clustering at the ceiling and curbs opportunistic self-managed arbitrage.",
+      "provenance_source_id": "ndis_act_2013_c30"
+    },
+    {
+      "id": "e_price_01_011_0107_1_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_01_011_0107_1_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($73.58/hr) and Jan 2027 unregistered ($69.17/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_01_011_0107_1_1",
+      "source": "item_01_011_0107_1_1",
+      "target": "award_schads_dsw1",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.3 (DSW 1) with 0% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e_price_01_015_0107_1_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_01_015_0107_1_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($81.07/hr) and Jan 2027 unregistered ($76.21/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_01_015_0107_1_1",
+      "source": "item_01_015_0107_1_1",
+      "target": "award_schads_dsw1",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.3 (DSW 1) with 12% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e_price_01_002_0107_1_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_01_002_0107_1_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($82.57/hr) and Jan 2027 unregistered ($77.62/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_01_002_0107_1_1",
+      "source": "item_01_002_0107_1_1",
+      "target": "award_schads_dsw1",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.3 (DSW 1) with 15% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e_price_01_013_0107_1_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_01_013_0107_1_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($103.54/hr) and Jan 2027 unregistered ($97.33/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_01_013_0107_1_1",
+      "source": "item_01_013_0107_1_1",
+      "target": "award_schads_dsw1",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.3 (DSW 1) with 50% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e_price_01_014_0107_1_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_01_014_0107_1_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($133.50/hr) and Jan 2027 unregistered ($125.49/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_01_014_0107_1_1",
+      "source": "item_01_014_0107_1_1",
+      "target": "award_schads_dsw1",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.3 (DSW 1) with 100% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e_price_01_012_0107_1_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_01_012_0107_1_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($163.46/hr) and Jan 2027 unregistered ($153.65/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_01_012_0107_1_1",
+      "source": "item_01_012_0107_1_1",
+      "target": "award_schads_dsw1",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.3 (DSW 1) with 150% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e_price_01_400_0104_1_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_01_400_0104_1_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($79.60/hr) and Jan 2027 unregistered ($74.82/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_01_400_0104_1_1",
+      "source": "item_01_400_0104_1_1",
+      "target": "award_schads_dsw2",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.4/3.1 (DSW 2) with 0% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e_price_01_401_0104_1_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_01_401_0104_1_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($87.70/hr) and Jan 2027 unregistered ($82.44/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_01_401_0104_1_1",
+      "source": "item_01_401_0104_1_1",
+      "target": "award_schads_dsw2",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.4/3.1 (DSW 2) with 12% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e_price_01_405_0104_1_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_01_405_0104_1_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($89.32/hr) and Jan 2027 unregistered ($83.96/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_01_405_0104_1_1",
+      "source": "item_01_405_0104_1_1",
+      "target": "award_schads_dsw2",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.4/3.1 (DSW 2) with 15% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e_price_01_402_0104_1_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_01_402_0104_1_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($112.01/hr) and Jan 2027 unregistered ($105.29/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_01_402_0104_1_1",
+      "source": "item_01_402_0104_1_1",
+      "target": "award_schads_dsw2",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.4/3.1 (DSW 2) with 50% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e_price_01_403_0104_1_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_01_403_0104_1_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($144.42/hr) and Jan 2027 unregistered ($135.75/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_01_403_0104_1_1",
+      "source": "item_01_403_0104_1_1",
+      "target": "award_schads_dsw2",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.4/3.1 (DSW 2) with 100% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e_price_01_404_0104_1_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_01_404_0104_1_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($176.84/hr) and Jan 2027 unregistered ($166.23/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_01_404_0104_1_1",
+      "source": "item_01_404_0104_1_1",
+      "target": "award_schads_dsw2",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.4/3.1 (DSW 2) with 150% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e_price_04_104_0125_6_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_04_104_0125_6_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($73.58/hr) and Jan 2027 unregistered ($58.86/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_04_104_0125_6_1",
+      "source": "item_04_104_0125_6_1",
+      "target": "award_schads_dsw1",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.3 (DSW 1) with 0% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e_price_04_103_0125_6_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_04_103_0125_6_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($81.07/hr) and Jan 2027 unregistered ($64.86/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_04_103_0125_6_1",
+      "source": "item_04_103_0125_6_1",
+      "target": "award_schads_dsw1",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.3 (DSW 1) with 12% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e_price_04_105_0125_6_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_04_105_0125_6_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($103.54/hr) and Jan 2027 unregistered ($82.83/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_04_105_0125_6_1",
+      "source": "item_04_105_0125_6_1",
+      "target": "award_schads_dsw1",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.3 (DSW 1) with 50% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e_price_04_106_0125_6_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_04_106_0125_6_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($133.50/hr) and Jan 2027 unregistered ($106.80/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_04_106_0125_6_1",
+      "source": "item_04_106_0125_6_1",
+      "target": "award_schads_dsw1",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.3 (DSW 1) with 100% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e_price_04_102_0125_6_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_04_102_0125_6_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($163.46/hr) and Jan 2027 unregistered ($130.77/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_04_102_0125_6_1",
+      "source": "item_04_102_0125_6_1",
+      "target": "award_schads_dsw1",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.3 (DSW 1) with 150% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e_price_04_400_0104_1_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_04_400_0104_1_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($79.60/hr) and Jan 2027 unregistered ($63.68/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_04_400_0104_1_1",
+      "source": "item_04_400_0104_1_1",
+      "target": "award_schads_dsw2",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.4/3.1 (DSW 2) with 0% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e_price_04_401_0104_1_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_04_401_0104_1_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($87.70/hr) and Jan 2027 unregistered ($70.16/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_04_401_0104_1_1",
+      "source": "item_04_401_0104_1_1",
+      "target": "award_schads_dsw2",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.4/3.1 (DSW 2) with 12% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e_price_04_402_0104_1_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_04_402_0104_1_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($112.01/hr) and Jan 2027 unregistered ($89.61/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_04_402_0104_1_1",
+      "source": "item_04_402_0104_1_1",
+      "target": "award_schads_dsw2",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.4/3.1 (DSW 2) with 50% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e_price_04_403_0104_1_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_04_403_0104_1_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($144.42/hr) and Jan 2027 unregistered ($115.54/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_04_403_0104_1_1",
+      "source": "item_04_403_0104_1_1",
+      "target": "award_schads_dsw2",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.4/3.1 (DSW 2) with 100% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    },
+    {
+      "id": "e_price_04_404_0104_1_1",
+      "source": "sched_ndis_pricing_2026_27",
+      "target": "item_04_404_0104_1_1",
+      "relation": "sets_price_limit_for",
+      "description": "Sets national registered ($176.84/hr) and Jan 2027 unregistered ($141.47/hr) caps.",
+      "provenance_source_id": "ndis_price_changes_jan2027"
+    },
+    {
+      "id": "e_bench_04_404_0104_1_1",
+      "source": "item_04_404_0104_1_1",
+      "target": "award_schads_dsw2",
+      "relation": "benchmarks_cost_against",
+      "description": "Benchmarked against SCHADS SACS Level 2.4/3.1 (DSW 2) with 150% shift loading.",
+      "provenance_source_id": "ndis_dsw_cost_model_2026_27"
+    }
+  ],
+  "margin_analyses": [
+    {
+      "id": "margin_01_011_0107_1_1",
+      "support_item_number": "01_011_0107_1_1",
+      "support_item_name": "Assistance With Self-Care Activities - Standard - Weekday Daytime",
+      "category": "Daily Living",
+      "shift_type": "Standard - Weekday Daytime",
+      "ndis_price_limit_registered": 73.58,
+      "ndis_price_limit_unregistered_jan2027": 69.17,
+      "unregistered_discount_pct": -5.99,
+      "schads_classification": "SCHADS SACS Level 2.3",
+      "schads_base_hourly": 38.5,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 1",
+        "weekday_base_hourly": 38.5,
+        "shift_loading_pct": 0.0,
+        "leave_accrual_per_hr": 8.43,
+        "super_12pct_per_hr": 5.63,
+        "allowances_1pct_per_hr": 0.39,
+        "casual_hourly_wage_25pct_additive": 48.12,
+        "casual_direct_loaded_wage_super_allow": 54.28,
+        "gross_margin_unregistered_vs_casual_dollars": 14.89,
+        "gross_margin_unregistered_vs_casual_pct": 21.53
+      },
+      "schads_loaded_hourly": 52.95,
+      "gross_margin_registered_dollars": 20.63,
+      "gross_margin_registered_pct": 28.04,
+      "gross_margin_unregistered_jan2027_dollars": 16.22,
+      "gross_margin_unregistered_jan2027_pct": 23.45,
+      "provenance": {
+        "support_catalogue_row": 6,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 41,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    },
+    {
+      "id": "margin_01_015_0107_1_1",
+      "support_item_number": "01_015_0107_1_1",
+      "support_item_name": "Assistance With Self-Care Activities - Standard - Weekday Evening",
+      "category": "Daily Living",
+      "shift_type": "Standard - Weekday Evening",
+      "ndis_price_limit_registered": 81.07,
+      "ndis_price_limit_unregistered_jan2027": 76.21,
+      "unregistered_discount_pct": -5.99,
+      "schads_classification": "SCHADS SACS Level 2.3",
+      "schads_base_hourly": 43.31,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 1",
+        "weekday_base_hourly": 38.5,
+        "shift_loading_pct": 12.5,
+        "leave_accrual_per_hr": 8.43,
+        "super_12pct_per_hr": 6.21,
+        "allowances_1pct_per_hr": 0.39,
+        "casual_hourly_wage_25pct_additive": 52.94,
+        "casual_direct_loaded_wage_super_allow": 59.68,
+        "gross_margin_unregistered_vs_casual_dollars": 16.53,
+        "gross_margin_unregistered_vs_casual_pct": 21.69
+      },
+      "schads_loaded_hourly": 58.33,
+      "gross_margin_registered_dollars": 22.74,
+      "gross_margin_registered_pct": 28.05,
+      "gross_margin_unregistered_jan2027_dollars": 17.88,
+      "gross_margin_unregistered_jan2027_pct": 23.46,
+      "provenance": {
+        "support_catalogue_row": 10,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 45,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    },
+    {
+      "id": "margin_01_002_0107_1_1",
+      "support_item_number": "01_002_0107_1_1",
+      "support_item_name": "Assistance With Self-Care Activities - Standard - Weekday Night",
+      "category": "Daily Living",
+      "shift_type": "Standard - Weekday Night",
+      "ndis_price_limit_registered": 82.57,
+      "ndis_price_limit_unregistered_jan2027": 77.62,
+      "unregistered_discount_pct": -5.99,
+      "schads_classification": "SCHADS SACS Level 2.3",
+      "schads_base_hourly": 44.27,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 1",
+        "weekday_base_hourly": 38.5,
+        "shift_loading_pct": 15.0,
+        "leave_accrual_per_hr": 8.43,
+        "super_12pct_per_hr": 6.32,
+        "allowances_1pct_per_hr": 0.39,
+        "casual_hourly_wage_25pct_additive": 53.9,
+        "casual_direct_loaded_wage_super_allow": 60.75,
+        "gross_margin_unregistered_vs_casual_dollars": 16.87,
+        "gross_margin_unregistered_vs_casual_pct": 21.73
+      },
+      "schads_loaded_hourly": 59.41,
+      "gross_margin_registered_dollars": 23.16,
+      "gross_margin_registered_pct": 28.05,
+      "gross_margin_unregistered_jan2027_dollars": 18.21,
+      "gross_margin_unregistered_jan2027_pct": 23.46,
+      "provenance": {
+        "support_catalogue_row": 2,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 39,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    },
+    {
+      "id": "margin_01_013_0107_1_1",
+      "support_item_number": "01_013_0107_1_1",
+      "support_item_name": "Assistance With Self-Care Activities - Standard - Saturday",
+      "category": "Daily Living",
+      "shift_type": "Standard - Saturday",
+      "ndis_price_limit_registered": 103.54,
+      "ndis_price_limit_unregistered_jan2027": 97.33,
+      "unregistered_discount_pct": -6.0,
+      "schads_classification": "SCHADS SACS Level 2.3",
+      "schads_base_hourly": 57.75,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 1",
+        "weekday_base_hourly": 38.5,
+        "shift_loading_pct": 50.0,
+        "leave_accrual_per_hr": 8.43,
+        "super_12pct_per_hr": 7.94,
+        "allowances_1pct_per_hr": 0.39,
+        "casual_hourly_wage_25pct_additive": 67.38,
+        "casual_direct_loaded_wage_super_allow": 75.85,
+        "gross_margin_unregistered_vs_casual_dollars": 21.48,
+        "gross_margin_unregistered_vs_casual_pct": 22.07
+      },
+      "schads_loaded_hourly": 74.51,
+      "gross_margin_registered_dollars": 29.03,
+      "gross_margin_registered_pct": 28.04,
+      "gross_margin_unregistered_jan2027_dollars": 22.82,
+      "gross_margin_unregistered_jan2027_pct": 23.45,
+      "provenance": {
+        "support_catalogue_row": 8,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 43,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    },
+    {
+      "id": "margin_01_014_0107_1_1",
+      "support_item_number": "01_014_0107_1_1",
+      "support_item_name": "Assistance With Self-Care Activities - Standard - Sunday",
+      "category": "Daily Living",
+      "shift_type": "Standard - Sunday",
+      "ndis_price_limit_registered": 133.5,
+      "ndis_price_limit_unregistered_jan2027": 125.49,
+      "unregistered_discount_pct": -6.0,
+      "schads_classification": "SCHADS SACS Level 2.3",
+      "schads_base_hourly": 77.0,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 1",
+        "weekday_base_hourly": 38.5,
+        "shift_loading_pct": 100.0,
+        "leave_accrual_per_hr": 8.43,
+        "super_12pct_per_hr": 10.25,
+        "allowances_1pct_per_hr": 0.39,
+        "casual_hourly_wage_25pct_additive": 86.62,
+        "casual_direct_loaded_wage_super_allow": 97.4,
+        "gross_margin_unregistered_vs_casual_dollars": 28.09,
+        "gross_margin_unregistered_vs_casual_pct": 22.38
+      },
+      "schads_loaded_hourly": 96.07,
+      "gross_margin_registered_dollars": 37.43,
+      "gross_margin_registered_pct": 28.04,
+      "gross_margin_unregistered_jan2027_dollars": 29.42,
+      "gross_margin_unregistered_jan2027_pct": 23.44,
+      "provenance": {
+        "support_catalogue_row": 9,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 44,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    },
+    {
+      "id": "margin_01_012_0107_1_1",
+      "support_item_number": "01_012_0107_1_1",
+      "support_item_name": "Assistance With Self-Care Activities - Standard - Public Holiday",
+      "category": "Daily Living",
+      "shift_type": "Standard - Public Holiday",
+      "ndis_price_limit_registered": 163.46,
+      "ndis_price_limit_unregistered_jan2027": 153.65,
+      "unregistered_discount_pct": -6.0,
+      "schads_classification": "SCHADS SACS Level 2.3",
+      "schads_base_hourly": 96.25,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 1",
+        "weekday_base_hourly": 38.5,
+        "shift_loading_pct": 150.0,
+        "leave_accrual_per_hr": 8.43,
+        "super_12pct_per_hr": 12.56,
+        "allowances_1pct_per_hr": 0.39,
+        "casual_hourly_wage_25pct_additive": 105.88,
+        "casual_direct_loaded_wage_super_allow": 118.97,
+        "gross_margin_unregistered_vs_casual_dollars": 34.68,
+        "gross_margin_unregistered_vs_casual_pct": 22.57
+      },
+      "schads_loaded_hourly": 117.63,
+      "gross_margin_registered_dollars": 45.83,
+      "gross_margin_registered_pct": 28.04,
+      "gross_margin_unregistered_jan2027_dollars": 36.02,
+      "gross_margin_unregistered_jan2027_pct": 23.44,
+      "provenance": {
+        "support_catalogue_row": 7,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 42,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    },
+    {
+      "id": "margin_01_400_0104_1_1",
+      "support_item_number": "01_400_0104_1_1",
+      "support_item_name": "Assistance With Self-Care Activities - High Intensity - Weekday Daytime",
+      "category": "Daily Living",
+      "shift_type": "High Intensity - Weekday Daytime",
+      "ndis_price_limit_registered": 79.6,
+      "ndis_price_limit_unregistered_jan2027": 74.82,
+      "unregistered_discount_pct": -6.01,
+      "schads_classification": "SCHADS SACS Level 2.4/3.1",
+      "schads_base_hourly": 40.01,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 2",
+        "weekday_base_hourly": 40.01,
+        "shift_loading_pct": 0.0,
+        "leave_accrual_per_hr": 8.76,
+        "super_12pct_per_hr": 5.85,
+        "allowances_1pct_per_hr": 0.4,
+        "casual_hourly_wage_25pct_additive": 50.01,
+        "casual_direct_loaded_wage_super_allow": 56.41,
+        "gross_margin_unregistered_vs_casual_dollars": 18.41,
+        "gross_margin_unregistered_vs_casual_pct": 24.61
+      },
+      "schads_loaded_hourly": 55.02,
+      "gross_margin_registered_dollars": 24.58,
+      "gross_margin_registered_pct": 30.88,
+      "gross_margin_unregistered_jan2027_dollars": 19.8,
+      "gross_margin_unregistered_jan2027_pct": 26.46,
+      "provenance": {
+        "support_catalogue_row": 41,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 65,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    },
+    {
+      "id": "margin_01_401_0104_1_1",
+      "support_item_number": "01_401_0104_1_1",
+      "support_item_name": "Assistance With Self-Care Activities - High Intensity - Weekday Evening",
+      "category": "Daily Living",
+      "shift_type": "High Intensity - Weekday Evening",
+      "ndis_price_limit_registered": 87.7,
+      "ndis_price_limit_unregistered_jan2027": 82.44,
+      "unregistered_discount_pct": -6.0,
+      "schads_classification": "SCHADS SACS Level 2.4/3.1",
+      "schads_base_hourly": 45.01,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 2",
+        "weekday_base_hourly": 40.01,
+        "shift_loading_pct": 12.5,
+        "leave_accrual_per_hr": 8.76,
+        "super_12pct_per_hr": 6.45,
+        "allowances_1pct_per_hr": 0.4,
+        "casual_hourly_wage_25pct_additive": 55.01,
+        "casual_direct_loaded_wage_super_allow": 62.01,
+        "gross_margin_unregistered_vs_casual_dollars": 20.43,
+        "gross_margin_unregistered_vs_casual_pct": 24.78
+      },
+      "schads_loaded_hourly": 60.62,
+      "gross_margin_registered_dollars": 27.08,
+      "gross_margin_registered_pct": 30.88,
+      "gross_margin_unregistered_jan2027_dollars": 21.82,
+      "gross_margin_unregistered_jan2027_pct": 26.47,
+      "provenance": {
+        "support_catalogue_row": 42,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 66,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    },
+    {
+      "id": "margin_01_405_0104_1_1",
+      "support_item_number": "01_405_0104_1_1",
+      "support_item_name": "Assistance With Self-Care Activities - High Intensity - Weekday Night",
+      "category": "Daily Living",
+      "shift_type": "High Intensity - Weekday Night",
+      "ndis_price_limit_registered": 89.32,
+      "ndis_price_limit_unregistered_jan2027": 83.96,
+      "unregistered_discount_pct": -6.0,
+      "schads_classification": "SCHADS SACS Level 2.4/3.1",
+      "schads_base_hourly": 46.01,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 2",
+        "weekday_base_hourly": 40.01,
+        "shift_loading_pct": 15.0,
+        "leave_accrual_per_hr": 8.76,
+        "super_12pct_per_hr": 6.57,
+        "allowances_1pct_per_hr": 0.4,
+        "casual_hourly_wage_25pct_additive": 56.01,
+        "casual_direct_loaded_wage_super_allow": 63.13,
+        "gross_margin_unregistered_vs_casual_dollars": 20.83,
+        "gross_margin_unregistered_vs_casual_pct": 24.81
+      },
+      "schads_loaded_hourly": 61.74,
+      "gross_margin_registered_dollars": 27.58,
+      "gross_margin_registered_pct": 30.88,
+      "gross_margin_unregistered_jan2027_dollars": 22.22,
+      "gross_margin_unregistered_jan2027_pct": 26.46,
+      "provenance": {
+        "support_catalogue_row": 46,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 70,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    },
+    {
+      "id": "margin_01_402_0104_1_1",
+      "support_item_number": "01_402_0104_1_1",
+      "support_item_name": "Assistance With Self-Care Activities - High Intensity - Saturday",
+      "category": "Daily Living",
+      "shift_type": "High Intensity - Saturday",
+      "ndis_price_limit_registered": 112.01,
+      "ndis_price_limit_unregistered_jan2027": 105.29,
+      "unregistered_discount_pct": -6.0,
+      "schads_classification": "SCHADS SACS Level 2.4/3.1",
+      "schads_base_hourly": 60.02,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 2",
+        "weekday_base_hourly": 40.01,
+        "shift_loading_pct": 50.0,
+        "leave_accrual_per_hr": 8.76,
+        "super_12pct_per_hr": 8.25,
+        "allowances_1pct_per_hr": 0.4,
+        "casual_hourly_wage_25pct_additive": 70.02,
+        "casual_direct_loaded_wage_super_allow": 78.82,
+        "gross_margin_unregistered_vs_casual_dollars": 26.47,
+        "gross_margin_unregistered_vs_casual_pct": 25.14
+      },
+      "schads_loaded_hourly": 77.43,
+      "gross_margin_registered_dollars": 34.58,
+      "gross_margin_registered_pct": 30.87,
+      "gross_margin_unregistered_jan2027_dollars": 27.86,
+      "gross_margin_unregistered_jan2027_pct": 26.46,
+      "provenance": {
+        "support_catalogue_row": 43,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 67,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    },
+    {
+      "id": "margin_01_403_0104_1_1",
+      "support_item_number": "01_403_0104_1_1",
+      "support_item_name": "Assistance With Self-Care Activities - High Intensity - Sunday",
+      "category": "Daily Living",
+      "shift_type": "High Intensity - Sunday",
+      "ndis_price_limit_registered": 144.42,
+      "ndis_price_limit_unregistered_jan2027": 135.75,
+      "unregistered_discount_pct": -6.0,
+      "schads_classification": "SCHADS SACS Level 2.4/3.1",
+      "schads_base_hourly": 80.02,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 2",
+        "weekday_base_hourly": 40.01,
+        "shift_loading_pct": 100.0,
+        "leave_accrual_per_hr": 8.76,
+        "super_12pct_per_hr": 10.65,
+        "allowances_1pct_per_hr": 0.4,
+        "casual_hourly_wage_25pct_additive": 90.02,
+        "casual_direct_loaded_wage_super_allow": 101.22,
+        "gross_margin_unregistered_vs_casual_dollars": 34.53,
+        "gross_margin_unregistered_vs_casual_pct": 25.44
+      },
+      "schads_loaded_hourly": 99.83,
+      "gross_margin_registered_dollars": 44.59,
+      "gross_margin_registered_pct": 30.88,
+      "gross_margin_unregistered_jan2027_dollars": 35.92,
+      "gross_margin_unregistered_jan2027_pct": 26.46,
+      "provenance": {
+        "support_catalogue_row": 44,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 68,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    },
+    {
+      "id": "margin_01_404_0104_1_1",
+      "support_item_number": "01_404_0104_1_1",
+      "support_item_name": "Assistance With Self-Care Activities - High Intensity - Public Holiday",
+      "category": "Daily Living",
+      "shift_type": "High Intensity - Public Holiday",
+      "ndis_price_limit_registered": 176.84,
+      "ndis_price_limit_unregistered_jan2027": 166.23,
+      "unregistered_discount_pct": -6.0,
+      "schads_classification": "SCHADS SACS Level 2.4/3.1",
+      "schads_base_hourly": 100.02,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 2",
+        "weekday_base_hourly": 40.01,
+        "shift_loading_pct": 150.0,
+        "leave_accrual_per_hr": 8.76,
+        "super_12pct_per_hr": 13.05,
+        "allowances_1pct_per_hr": 0.4,
+        "casual_hourly_wage_25pct_additive": 110.03,
+        "casual_direct_loaded_wage_super_allow": 123.63,
+        "gross_margin_unregistered_vs_casual_dollars": 42.6,
+        "gross_margin_unregistered_vs_casual_pct": 25.63
+      },
+      "schads_loaded_hourly": 122.23,
+      "gross_margin_registered_dollars": 54.61,
+      "gross_margin_registered_pct": 30.88,
+      "gross_margin_unregistered_jan2027_dollars": 44.0,
+      "gross_margin_unregistered_jan2027_pct": 26.47,
+      "provenance": {
+        "support_catalogue_row": 45,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 69,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    },
+    {
+      "id": "margin_04_104_0125_6_1",
+      "support_item_number": "04_104_0125_6_1",
+      "support_item_name": "Access Community Social and Rec Activ - Standard - Weekday Daytime",
+      "category": "Community Participation",
+      "shift_type": "Standard - Weekday Daytime",
+      "ndis_price_limit_registered": 73.58,
+      "ndis_price_limit_unregistered_jan2027": 58.86,
+      "unregistered_discount_pct": -20.01,
+      "schads_classification": "SCHADS SACS Level 2.3",
+      "schads_base_hourly": 38.5,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 1",
+        "weekday_base_hourly": 38.5,
+        "shift_loading_pct": 0.0,
+        "leave_accrual_per_hr": 8.43,
+        "super_12pct_per_hr": 5.63,
+        "allowances_1pct_per_hr": 0.39,
+        "casual_hourly_wage_25pct_additive": 48.12,
+        "casual_direct_loaded_wage_super_allow": 54.28,
+        "gross_margin_unregistered_vs_casual_dollars": 4.58,
+        "gross_margin_unregistered_vs_casual_pct": 7.78
+      },
+      "schads_loaded_hourly": 52.95,
+      "gross_margin_registered_dollars": 20.63,
+      "gross_margin_registered_pct": 28.04,
+      "gross_margin_unregistered_jan2027_dollars": 5.91,
+      "gross_margin_unregistered_jan2027_pct": 10.04,
+      "provenance": {
+        "support_catalogue_row": 301,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 93,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    },
+    {
+      "id": "margin_04_103_0125_6_1",
+      "support_item_number": "04_103_0125_6_1",
+      "support_item_name": "Access Community Social and Rec Activ - Standard - Weekday Evening",
+      "category": "Community Participation",
+      "shift_type": "Standard - Weekday Evening",
+      "ndis_price_limit_registered": 81.07,
+      "ndis_price_limit_unregistered_jan2027": 64.86,
+      "unregistered_discount_pct": -20.0,
+      "schads_classification": "SCHADS SACS Level 2.3",
+      "schads_base_hourly": 43.31,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 1",
+        "weekday_base_hourly": 38.5,
+        "shift_loading_pct": 12.5,
+        "leave_accrual_per_hr": 8.43,
+        "super_12pct_per_hr": 6.21,
+        "allowances_1pct_per_hr": 0.39,
+        "casual_hourly_wage_25pct_additive": 52.94,
+        "casual_direct_loaded_wage_super_allow": 59.68,
+        "gross_margin_unregistered_vs_casual_dollars": 5.18,
+        "gross_margin_unregistered_vs_casual_pct": 7.99
+      },
+      "schads_loaded_hourly": 58.33,
+      "gross_margin_registered_dollars": 22.74,
+      "gross_margin_registered_pct": 28.05,
+      "gross_margin_unregistered_jan2027_dollars": 6.53,
+      "gross_margin_unregistered_jan2027_pct": 10.07,
+      "provenance": {
+        "support_catalogue_row": 299,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 92,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    },
+    {
+      "id": "margin_04_105_0125_6_1",
+      "support_item_number": "04_105_0125_6_1",
+      "support_item_name": "Access Community Social and Rec Activ - Standard - Saturday",
+      "category": "Community Participation",
+      "shift_type": "Standard - Saturday",
+      "ndis_price_limit_registered": 103.54,
+      "ndis_price_limit_unregistered_jan2027": 82.83,
+      "unregistered_discount_pct": -20.0,
+      "schads_classification": "SCHADS SACS Level 2.3",
+      "schads_base_hourly": 57.75,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 1",
+        "weekday_base_hourly": 38.5,
+        "shift_loading_pct": 50.0,
+        "leave_accrual_per_hr": 8.43,
+        "super_12pct_per_hr": 7.94,
+        "allowances_1pct_per_hr": 0.39,
+        "casual_hourly_wage_25pct_additive": 67.38,
+        "casual_direct_loaded_wage_super_allow": 75.85,
+        "gross_margin_unregistered_vs_casual_dollars": 6.98,
+        "gross_margin_unregistered_vs_casual_pct": 8.43
+      },
+      "schads_loaded_hourly": 74.51,
+      "gross_margin_registered_dollars": 29.03,
+      "gross_margin_registered_pct": 28.04,
+      "gross_margin_unregistered_jan2027_dollars": 8.32,
+      "gross_margin_unregistered_jan2027_pct": 10.04,
+      "provenance": {
+        "support_catalogue_row": 303,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 94,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    },
+    {
+      "id": "margin_04_106_0125_6_1",
+      "support_item_number": "04_106_0125_6_1",
+      "support_item_name": "Access Community Social and Rec Activ - Standard - Sunday",
+      "category": "Community Participation",
+      "shift_type": "Standard - Sunday",
+      "ndis_price_limit_registered": 133.5,
+      "ndis_price_limit_unregistered_jan2027": 106.8,
+      "unregistered_discount_pct": -20.0,
+      "schads_classification": "SCHADS SACS Level 2.3",
+      "schads_base_hourly": 77.0,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 1",
+        "weekday_base_hourly": 38.5,
+        "shift_loading_pct": 100.0,
+        "leave_accrual_per_hr": 8.43,
+        "super_12pct_per_hr": 10.25,
+        "allowances_1pct_per_hr": 0.39,
+        "casual_hourly_wage_25pct_additive": 86.62,
+        "casual_direct_loaded_wage_super_allow": 97.4,
+        "gross_margin_unregistered_vs_casual_dollars": 9.4,
+        "gross_margin_unregistered_vs_casual_pct": 8.8
+      },
+      "schads_loaded_hourly": 96.07,
+      "gross_margin_registered_dollars": 37.43,
+      "gross_margin_registered_pct": 28.04,
+      "gross_margin_unregistered_jan2027_dollars": 10.73,
+      "gross_margin_unregistered_jan2027_pct": 10.05,
+      "provenance": {
+        "support_catalogue_row": 305,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 95,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    },
+    {
+      "id": "margin_04_102_0125_6_1",
+      "support_item_number": "04_102_0125_6_1",
+      "support_item_name": "Access Community Social and Rec Activ - Standard - Public Holiday",
+      "category": "Community Participation",
+      "shift_type": "Standard - Public Holiday",
+      "ndis_price_limit_registered": 163.46,
+      "ndis_price_limit_unregistered_jan2027": 130.77,
+      "unregistered_discount_pct": -20.0,
+      "schads_classification": "SCHADS SACS Level 2.3",
+      "schads_base_hourly": 96.25,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 1",
+        "weekday_base_hourly": 38.5,
+        "shift_loading_pct": 150.0,
+        "leave_accrual_per_hr": 8.43,
+        "super_12pct_per_hr": 12.56,
+        "allowances_1pct_per_hr": 0.39,
+        "casual_hourly_wage_25pct_additive": 105.88,
+        "casual_direct_loaded_wage_super_allow": 118.97,
+        "gross_margin_unregistered_vs_casual_dollars": 11.8,
+        "gross_margin_unregistered_vs_casual_pct": 9.02
+      },
+      "schads_loaded_hourly": 117.63,
+      "gross_margin_registered_dollars": 45.83,
+      "gross_margin_registered_pct": 28.04,
+      "gross_margin_unregistered_jan2027_dollars": 13.14,
+      "gross_margin_unregistered_jan2027_pct": 10.05,
+      "provenance": {
+        "support_catalogue_row": 297,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 91,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    },
+    {
+      "id": "margin_04_400_0104_1_1",
+      "support_item_number": "04_400_0104_1_1",
+      "support_item_name": "Access Community Social and Rec Activ - High Intensity - Weekday Daytime",
+      "category": "Community Participation",
+      "shift_type": "High Intensity - Weekday Daytime",
+      "ndis_price_limit_registered": 79.6,
+      "ndis_price_limit_unregistered_jan2027": 63.68,
+      "unregistered_discount_pct": -20.0,
+      "schads_classification": "SCHADS SACS Level 2.4/3.1",
+      "schads_base_hourly": 40.01,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 2",
+        "weekday_base_hourly": 40.01,
+        "shift_loading_pct": 0.0,
+        "leave_accrual_per_hr": 8.76,
+        "super_12pct_per_hr": 5.85,
+        "allowances_1pct_per_hr": 0.4,
+        "casual_hourly_wage_25pct_additive": 50.01,
+        "casual_direct_loaded_wage_super_allow": 56.41,
+        "gross_margin_unregistered_vs_casual_dollars": 7.27,
+        "gross_margin_unregistered_vs_casual_pct": 11.42
+      },
+      "schads_loaded_hourly": 55.02,
+      "gross_margin_registered_dollars": 24.58,
+      "gross_margin_registered_pct": 30.88,
+      "gross_margin_unregistered_jan2027_dollars": 8.66,
+      "gross_margin_unregistered_jan2027_pct": 13.6,
+      "provenance": {
+        "support_catalogue_row": 308,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 96,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    },
+    {
+      "id": "margin_04_401_0104_1_1",
+      "support_item_number": "04_401_0104_1_1",
+      "support_item_name": "Access Community Social and Rec Activ - High Intensity - Weekday Evening",
+      "category": "Community Participation",
+      "shift_type": "High Intensity - Weekday Evening",
+      "ndis_price_limit_registered": 87.7,
+      "ndis_price_limit_unregistered_jan2027": 70.16,
+      "unregistered_discount_pct": -20.0,
+      "schads_classification": "SCHADS SACS Level 2.4/3.1",
+      "schads_base_hourly": 45.01,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 2",
+        "weekday_base_hourly": 40.01,
+        "shift_loading_pct": 12.5,
+        "leave_accrual_per_hr": 8.76,
+        "super_12pct_per_hr": 6.45,
+        "allowances_1pct_per_hr": 0.4,
+        "casual_hourly_wage_25pct_additive": 55.01,
+        "casual_direct_loaded_wage_super_allow": 62.01,
+        "gross_margin_unregistered_vs_casual_dollars": 8.15,
+        "gross_margin_unregistered_vs_casual_pct": 11.62
+      },
+      "schads_loaded_hourly": 60.62,
+      "gross_margin_registered_dollars": 27.08,
+      "gross_margin_registered_pct": 30.88,
+      "gross_margin_unregistered_jan2027_dollars": 9.54,
+      "gross_margin_unregistered_jan2027_pct": 13.6,
+      "provenance": {
+        "support_catalogue_row": 309,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 97,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    },
+    {
+      "id": "margin_04_402_0104_1_1",
+      "support_item_number": "04_402_0104_1_1",
+      "support_item_name": "Access Community Social and Rec Activ - High Intensity - Saturday",
+      "category": "Community Participation",
+      "shift_type": "High Intensity - Saturday",
+      "ndis_price_limit_registered": 112.01,
+      "ndis_price_limit_unregistered_jan2027": 89.61,
+      "unregistered_discount_pct": -20.0,
+      "schads_classification": "SCHADS SACS Level 2.4/3.1",
+      "schads_base_hourly": 60.02,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 2",
+        "weekday_base_hourly": 40.01,
+        "shift_loading_pct": 50.0,
+        "leave_accrual_per_hr": 8.76,
+        "super_12pct_per_hr": 8.25,
+        "allowances_1pct_per_hr": 0.4,
+        "casual_hourly_wage_25pct_additive": 70.02,
+        "casual_direct_loaded_wage_super_allow": 78.82,
+        "gross_margin_unregistered_vs_casual_dollars": 10.79,
+        "gross_margin_unregistered_vs_casual_pct": 12.04
+      },
+      "schads_loaded_hourly": 77.43,
+      "gross_margin_registered_dollars": 34.58,
+      "gross_margin_registered_pct": 30.87,
+      "gross_margin_unregistered_jan2027_dollars": 12.18,
+      "gross_margin_unregistered_jan2027_pct": 13.59,
+      "provenance": {
+        "support_catalogue_row": 310,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 98,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    },
+    {
+      "id": "margin_04_403_0104_1_1",
+      "support_item_number": "04_403_0104_1_1",
+      "support_item_name": "Access Community Social and Rec Activ - High Intensity - Sunday",
+      "category": "Community Participation",
+      "shift_type": "High Intensity - Sunday",
+      "ndis_price_limit_registered": 144.42,
+      "ndis_price_limit_unregistered_jan2027": 115.54,
+      "unregistered_discount_pct": -20.0,
+      "schads_classification": "SCHADS SACS Level 2.4/3.1",
+      "schads_base_hourly": 80.02,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 2",
+        "weekday_base_hourly": 40.01,
+        "shift_loading_pct": 100.0,
+        "leave_accrual_per_hr": 8.76,
+        "super_12pct_per_hr": 10.65,
+        "allowances_1pct_per_hr": 0.4,
+        "casual_hourly_wage_25pct_additive": 90.02,
+        "casual_direct_loaded_wage_super_allow": 101.22,
+        "gross_margin_unregistered_vs_casual_dollars": 14.32,
+        "gross_margin_unregistered_vs_casual_pct": 12.39
+      },
+      "schads_loaded_hourly": 99.83,
+      "gross_margin_registered_dollars": 44.59,
+      "gross_margin_registered_pct": 30.88,
+      "gross_margin_unregistered_jan2027_dollars": 15.71,
+      "gross_margin_unregistered_jan2027_pct": 13.6,
+      "provenance": {
+        "support_catalogue_row": 311,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 99,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    },
+    {
+      "id": "margin_04_404_0104_1_1",
+      "support_item_number": "04_404_0104_1_1",
+      "support_item_name": "Access Community Social and Rec Activ - High Intensity - Public Holiday",
+      "category": "Community Participation",
+      "shift_type": "High Intensity - Public Holiday",
+      "ndis_price_limit_registered": 176.84,
+      "ndis_price_limit_unregistered_jan2027": 141.47,
+      "unregistered_discount_pct": -20.0,
+      "schads_classification": "SCHADS SACS Level 2.4/3.1",
+      "schads_base_hourly": 100.02,
+      "schads_oncost_assumptions": {
+        "dsw_level": "DSW 2",
+        "weekday_base_hourly": 40.01,
+        "shift_loading_pct": 150.0,
+        "leave_accrual_per_hr": 8.76,
+        "super_12pct_per_hr": 13.05,
+        "allowances_1pct_per_hr": 0.4,
+        "casual_hourly_wage_25pct_additive": 110.03,
+        "casual_direct_loaded_wage_super_allow": 123.63,
+        "gross_margin_unregistered_vs_casual_dollars": 17.84,
+        "gross_margin_unregistered_vs_casual_pct": 12.61
+      },
+      "schads_loaded_hourly": 122.23,
+      "gross_margin_registered_dollars": 54.61,
+      "gross_margin_registered_pct": 30.88,
+      "gross_margin_unregistered_jan2027_dollars": 19.24,
+      "gross_margin_unregistered_jan2027_pct": 13.6,
+      "provenance": {
+        "support_catalogue_row": 312,
+        "support_catalogue_sha256": "40bba04fa929034188168811cd52c5203e0bcf7d262a96c4c973b4c74a126fc5",
+        "jan2027_changes_line": 100,
+        "jan2027_changes_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+        "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      }
+    }
+  ]
+}

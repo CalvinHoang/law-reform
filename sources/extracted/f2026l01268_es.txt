@@ -1,0 +1,109 @@
+EXPLANATORY STATEMENT
+Issued by the authority of the Minister for Disability and the National Disability Insurance Scheme
+National Disability Insurance Scheme Act 2013
+National Disability Insurance Scheme (Pricing Arrangements) Determination 2026
+Purpose
+The National Disability Insurance Scheme (Pricing Arrangements) Determination 2026 (the Determination) operationalises the pricing framework in section 45C of the National Disability Insurance Scheme Act 2013 (NDIS Act), inserted by the National Disability Insurance Scheme Amendment (Securing the NDIS for Future Generations) Act 2026 (Amending Act).
+The Determination is made under subsection 45C(1) of the NDIS Act and sets maximum amounts (or prices) for supports under the NDIS. It incorporates two pricing documents by reference as in force from time to time. The pricing documents:
+specify maximum amounts for the acquisition or provision of NDIS supports or classes of NDIS supports;
+specify methods for determining maximum amounts based on the location in which a support is delivered.
+Background
+The Amending Act
+The Amending Act made changes to National Disability Insurance Scheme (NDIS) governance, including the establishment of a more transparent mechanism to set and enforce prices under the NDIS. By establishing transparent maximum amounts, this new pricing framework is intended to protect participants from unreasonable costs, support the continued provision of safe and high-quality supports, promote a diverse and sustainable NDIS market, and contribute to the long-term financial sustainability of the Scheme so that it remains available to support current and future generations of Australians with disability.
+Central to this new pricing framework is the ability to make a legislative instrument under subsection 45C(1) setting maximum amounts, or methods for determining maximum amounts, that may be charged for the provision or acquisition of NDIS supports. This is the first Determination to be made under subsection 45C(1) since the commencement of the Amending Act.
+The maximum amount is a limit on the amount that may be charged and paid from NDIS funding in the circumstances in which the determination applies; it is not an amount that a provider is automatically entitled to charge or receive. Providers and participants may agree to a lower amount.
+Subsection 45C(2) of the NDIS Act provides that a maximum amount determined under subsection 45C(1) only applies to the provision or acquisition of supports if funding for those supports is managed by either a registered plan management provider or the National Disability Insurance Agency (Agency). The maximum amounts do not apply to self-managed participants.
+An NDIS provider must not charge more than the maximum amount for an NDIS support in circumstances where the determination applies. If a claim exceeds the maximum amount, the Agency may refuse the claim or pay only the maximum amount. A person is not entitled to payment from the Agency of the part of an amount that exceeds the maximum, and an overpayment may become a debt due to the Agency.
+The pricing framework and Determination are not relevant to whether a participant is eligible for the NDIS, what supports are reasonable and necessary, or whether a particular support may be purchased using that funding. Those matters are determined under other provisions of the NDIS Act. The Determination operates after those decisions by limiting the amount payable for a support where an applicable maximum amount has been determined. A maximum amount also does not guarantee that the participant’s plan contains sufficient funding to acquire a particular quantity of the support.
+Power to make the Determination
+The Determination is made under subsection 45C(1) of the NDIS Act. Subsection 45C(1) provides that the Minister may, by legislative instrument, determine:
+the maximum amount for the acquisition or provision of an NDIS support or a class of NDIS supports; or
+a method for determining that maximum amount.
+Subsection 45C(11) provides that, despite subsection 14(2) of the Legislation Act 2003, a determination under subsection 45C(1) may make provision for, or in relation to, a matter by applying, adopting or incorporating any matter contained in an instrument or other writing as in force or existing from time to time. This enables the Determination to incorporate the relevant NDIS pricing documents as in force from time to time. Documents incorporated into the Determination may be updated to reflect changing market conditions, such as decisions of the Fair Work Commission that impact wages of NDIS workers.
+Part 4 of Chapter 3 of the Legislation Act 2013, relating to sunsetting, does not apply to the determination. This is due to the Legislation (Exemptions and Other Matters) Regulation 2015 (LEOMR) which provides that instruments made under the NDIS Act are exempt from sunsetting (see table item 42AC in section 12 of those Regulations). The LEOMR was amended to exempt legislative instruments made under the NDIS Act from sunsetting by the National Disability Insurance Scheme Amendment (Getting the NDIS Back on Track No. 1) Act 2024. It is appropriate for all legislative instruments made under the NDIS Act to be exempt from sunsetting as they form part of an intergovernmental scheme, as provided in the AttorneyGeneral’s Department’s Guide to managing sunsetting of legislative instruments.
+Although the Determination is exempt from sunsetting, it is intended that pricing determinations will be made or reviewed at least annually, to account for changes in the cost of delivering supports and changing market conditions. The Determination also remains subject to parliamentary disallowance.
+Outline of instrument
+The Determination operationalises the new NDIS pricing framework by incorporating pricing documents, as in force from time to time. For a support or class of supports, the applicable maximum amount is the amount specified in the relevant pricing document or, where the document specifies a method, the amount worked out using that method. The amount may vary according to factors specified in the pricing documents, for example complexity, location or mode of delivery of the support.
+The Determination does not determine eligibility for the NDIS, the reasonable and necessary supports funded under a participant’s plan, the amount of plan funding or whether that funding may be used to purchase a particular support. It operates after those matters have been determined by limiting the amount payable for relevant supports. This protects participants from unreasonable costs, supports consistent claiming and payment arrangements, and assists the Agency to steward the NDIS market.
+Matters considered by the Minister
+Subsection 45C(17) of the NDIS Act requires the Minister to have regard to a number of matters when making a determination under subsection 45C(1). Specifically, the Minister must have regard to
+any relevant advice provided by the Agency under subsection 45C(14)
+the need to ensure the financial sustainability of the NDIS
+the objects and principles of the NDIS Act
+Before making the determination, the Agency provided advice to the Minister about the pricing of NDIS supports in accordance with subsection 45C(14).
+The advice to the Minister included the Annual Pricing Review (APR) for the 2026-27 prices report, effective 1 July 2026 and advice on Specialist Disability Accommodation (SDA) prices, effective 1 July 2026, in line with the recommendations of the SDA Pricing Review 2022–2023
+Each year, the NDIA conducts the APR to assess whether current NDIS price guidance remains appropriate and to make recommendations on pricing for the upcoming financial year. The APR applies consistent, evidence-based methodology so that NDIS prices continue to:
+support the acquisition or provision of safe, efficient, high-quality supports
+achieve value for money for participants
+support diversity and competition in the NDIS market, as far as practicable
+support the financial sustainability of the National Disability Insurance Scheme
+The APR for 2026–27 prices makes recommendations on NDIS price settings, including supporting analysis. Evidence informing the APR for 2026–27 prices includes administrative and claiming data, consultation data, expanded benchmarking against broader health and social services markets, and insights from the Agency’s Quality Supports Program pilots. The Agency made 19 recommendations as part of the APR for 2026-27.
+The Minister has considered this advice in making the Determination.
+In accordance with subsections 45C(16A) and (16B) of the Act, the Minister will table a summary of the advice provided by the Agency in each House of the Parliament within five sitting days of making the Determination.
+Subsection 45C(17) provides that the Minister must have regard to the objects and principles of the NDIS Act when making a determination. The Determination gives legislative effect to the price limits applying from 1 July 2026 and does not change the rules governing participants’ eligibility, plan funding or the supports that may be purchased with that funding.
+Consistent with the principle in subsection 4(15) of the NDIS Act, the setting of maximum amounts supports participants’ access to a diverse and sustainable market for disability supports. This is intended to ensure affordability where competition is absent or ineffective in driving prices down and help reduce the risk of financial exploitation by limiting what participants are charged. Price controls also play an important role in supporting the consideration of factors such as quality and safety in the acquisition or provision of NDIS supports.
+These outcomes are relevant to several of the objects in subsection 3(1) of the NDIS Act, including to:
+support the independence and social and economic participation of people with disability.
+enable people with disability to exercise choice and control in the pursuit of their goals and the planning and delivery of their supports; and
+protect and prevent people with disability from experiencing harm arising from poor quality or unsafe supports or services provided under the National Disability Insurance Scheme.
+Consultation
+The Agency was consulted in the preparation of the Determination.
+In addition, the APR included a formal consultation process with participants, providers, peak bodies, professional associations and other stakeholders. The consultation received 3,243 responses, the highest response rate in APR history. This provides a broad evidence base on how current prices are affecting market conditions, service delivery and participant experience.
+The Agency collaborated with 16 Commonwealth, state and territory schemes to establish comparable therapy pricing. The schemes include:
+Catastrophic Injuries Support (CIS) Scheme
+Comcare
+Department of Veterans’ Affairs
+ReturnToWorkSA
+State Insurance Regulatory Authority
+Victorian Transport Accident Commission
+WorkCover Queensland
+WorkCover WA
+WorkSafe Victoria.
+The Pricing Interdepartmental Committee, established in November 2022, supports a strategic, joint approach to NDIS pricing. It serves as a key mechanism for aligning pricing policy with broader government, economic, regulatory, and social objectives.
+The IDC includes senior representatives from the:
+Department of Health, Disability and Ageing
+Department of Finance
+Department of the Prime Minister and Cabinet
+NDIS Quality and Safeguards Commission
+The Treasury
+The APR was informed by advice and peer review from the NDIA’s Pricing Arrangement Reference Group, which provides expert advice on pricing arrangements. This advisory process helps ensure pricing guidance is transparent, evidence-based, and supports participant outcomes and strengthen market stewardship.
+Documents incorporated by reference
+Section 4 of the Determination defines NDIS pricing document to mean either the NDIS Pricing Schedule 2026-27 or the NDIS Pricing Schedule for Specialist Disability Accommodation 2026-27, as in force from time to time. The documents are published on the Agency’s website (www.ndis.gov.au).
+Subsection 45C(11) of the NDIS Act provides that despite subsection 14(2) of the Legislation Act 2003, a determination made under subsection 45C(1) can incorporate any matter contained in an instrument or other written documents by reference as in force or existing from time to time. This is necessary to allow incorporated documents to be updated at short notice to respond to changes in market conditions. For example, where a Fair Work Commission decision impacts the wages of NDIS workers, it is important that the pricing documents can be rapidly updated to reflect an increase in wages.
+Subsection 45C(12) provides that documents may be incorporated by reference even if they are created for the sole purpose of being applied, adopted or incorporated.
+Details
+Details of the instrument are set out in Attachment A.
+Commencement
+The Determination commences on the day after it is registered on the Federal Register of Legislation.
+Attachment A
+National Disability Insurance Scheme (Pricing Arrangements) Determination 2026
+Section 1—Name
+This section provides that the name of the instrument is the National Disability Insurance Scheme (Pricing Arrangements) Determination 2026.
+Section 2—Commencement
+This section provides that the instrument commences on the day after it is registered.
+Section 3—Authority
+This section provides that the instrument is made under section 45C of the National Disability Insurance Scheme Act 2013.
+Section 4—Definitions
+This section defines Act and NDIS pricing document. An NDIS pricing document is either the NDIS Pricing Schedule 2026-27 or the NDIS Pricing Schedule for Specialist Disability Accommodation 2026-27, published on the National Disability Insurance Agency’s website, as in force from time to time.
+The section also notes that expressions used in the instrument are defined in the Act, including NDIS support and participant. Notes identify where the incorporated documents could be viewed in 2026 and the authority in subsection 45C(11) of the Act for incorporation as in force from time to time.
+Section 5—Maximum amounts for NDIS supports
+This section determines, for the purposes of subsection 45C(1) of the Act, the maximum amount payable for the acquisition or provision of an NDIS support, or class of NDIS supports. It gives legal effect to the maximum amounts and methods specified in the NDIS pricing documents incorporated by the instrument. The statutory pricing framework is intended to protect participants from unreasonable costs, support market stewardship and contribute to the financial sustainability of the NDIS.
+Paragraph 5(1)(a) provides that where a pricing document specifies a fixed maximum amount for a support or class of supports, then that is the maximum amount for the acquisition or provision of an NDIS support, or class of NDIS supports. The amount may be expressed by reference to a unit of measure, such as an hour, item or session, and may differ according to matters identified in the pricing document, including the type or complexity of the support, the time or location of delivery, the mode of delivery, and relevant provider qualifications or registration requirements.
+Paragraph 5(1)(b) provides that where a pricing document specifies a method for determining the maximum amount, the maximum amount is worked out using that method. For example, the NDIS Pricing Schedule for Specialist Disability Accommodation 2026-27 uses this approach by applying a location factor to determine the maximum amount for Specialist Disability Accommodation in particular locations. In those circumstances, the legally applicable maximum amount is the amount worked out by applying the relevant location loading to the relevant base price.
+Statement of Compatibility with Human Rights
+Prepared in accordance with Part 3 of the Human Rights (Parliamentary Scrutiny) Act 2011
+National Disability Insurance Scheme (Pricing Arrangements) Determination 2026
+The legislative instrument is compatible with the human rights and freedoms recognised or declared in the international instruments listed in section 3 of the Human Rights (Parliamentary Scrutiny) Act 2011.
+Overview of legislative instrument
+The National Disability Insurance Scheme (Pricing Arrangements) Determination 2026 (the Determination) operationalises the pricing framework in section 45C of the National Disability Insurance Scheme Act 2013 (NDIS Act), inserted by the National Disability Insurance Scheme Amendment (Securing the NDIS for Future Generations) Act 2026 (Amending Act).
+The Determination is made under subsection 45C(1) of the NDIS Act. It incorporates two pricing documents by reference as in force from time to time. The pricing documents:
+specify maximum amounts for the acquisition or provision of NDIS supports or classes of NDIS supports;
+specify methods for determining maximum amounts based on the location in which a support is delivered.
+Human rights implications
+The Determination engages the rights to equality and non-discrimination under Articles 3, 4 and 5 of the Convention on the Rights of Persons with Disabilities (CRPD) and Articles 2 and 26 of the International Covenant on Civil and Political Rights. It also engages the rights of persons with disability to live independently and be included in the community under Article 19 of the CRPD, and to social protection and an adequate standard of living under Article 28 of the CRPD and Articles 9 and 11 of the International Covenant on Economic, Social and Cultural Rights.
+The Determination promotes these rights by establishing transparent and consistently applicable maximum amounts, and methods for determining maximum amounts, for NDIS supports. This protects participants from unreasonable costs and supports the availability, affordability and continuity of supports.
+The pricing arrangements recognise differences in the cost of delivering supports, including through adjustments for certain supports delivered in regional, remote and very remote areas. These arrangements recognise the additional delivery costs of delivering supports in those locations and help ensure that participants can access supports regardless of where they live. In this way, the Determination supports the continuity and availability of supports for participants across Australia.
+By supporting a viable and sustainable market for NDIS supports, the Determination assists participants to access supports that enable independence and participation in the community. It also supports the effective and financially sustainable operation of the NDIS for current and future participants.
+To the extent that maximum prices limit the amount a provider may charge for an Agency-managed or plan-managed support, the limitation is reasonable, necessary and proportionate to the legitimate objectives of protecting participants, promoting transparent and consistent pricing, supporting market stewardship and ensuring the financial sustainability of the NDIS. The Determination sets maximum rather than prescribed prices, does not apply to self-managed funding, and does not determine eligibility, reasonable and necessary supports or plan funding.
+Conclusion
+This legislative instrument is compatible with human rights because it promotes the rights of persons with disability.

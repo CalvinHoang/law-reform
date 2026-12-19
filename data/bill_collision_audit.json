@@ -1,0 +1,407 @@
+{
+  "generated_at": "2026-12-19T12:45:12.693800+00:00",
+  "act_audit": {
+    "section_start_lines": {
+      "24": 1047,
+      "25": 1066,
+      "29": 1114,
+      "30": 1133,
+      "30A": 1187,
+      "32E": 1362,
+      "32H": 1435,
+      "32K": 1450,
+      "32L": 1502,
+      "34": 1631,
+      "34A": 1642,
+      "43": 1814,
+      "45C": 2010,
+      "99": 4467,
+      "182": 5704,
+      "209": 6051
+    },
+    "cross_references_summary": {
+      "24": {
+        "referenced_in_sections": [
+          "21",
+          "27",
+          "30",
+          "34",
+          "47B",
+          "48A",
+          "9"
+        ],
+        "sample_count": 7
+      },
+      "25": {
+        "referenced_in_sections": [
+          "209",
+          "21",
+          "30",
+          "32BA",
+          "34",
+          "47B",
+          "48A",
+          "9"
+        ],
+        "sample_count": 9
+      },
+      "29": {
+        "referenced_in_sections": [
+          "138",
+          "165",
+          "167",
+          "209"
+        ],
+        "sample_count": 5
+      },
+      "30": {
+        "referenced_in_sections": [
+          "134",
+          "181T",
+          "19",
+          "209",
+          "29",
+          "99"
+        ],
+        "sample_count": 7
+      },
+      "30A": {
+        "referenced_in_sections": [
+          "19",
+          "29",
+          "30",
+          "99"
+        ],
+        "sample_count": 5
+      },
+      "32E": {
+        "referenced_in_sections": [
+          "209",
+          "32D",
+          "32K",
+          "45",
+          "9"
+        ],
+        "sample_count": 7
+      },
+      "32H": {
+        "referenced_in_sections": [
+          "32E",
+          "32G",
+          "47A"
+        ],
+        "sample_count": 4
+      },
+      "32K": {
+        "referenced_in_sections": [
+          "209",
+          "209B",
+          "32E",
+          "32G"
+        ],
+        "sample_count": 4
+      },
+      "32L": {
+        "referenced_in_sections": [
+          "209",
+          "32",
+          "32D",
+          "32K",
+          "36",
+          "41",
+          "9"
+        ],
+        "sample_count": 10
+      },
+      "34": {
+        "referenced_in_sections": [
+          "33",
+          "47A"
+        ],
+        "sample_count": 2
+      },
+      "34A": {
+        "referenced_in_sections": [
+          "47B",
+          "FrontMatter"
+        ],
+        "sample_count": 5
+      },
+      "43": {
+        "referenced_in_sections": [
+          "209",
+          "44",
+          "46",
+          "47A",
+          "9"
+        ],
+        "sample_count": 8
+      },
+      "45C": {
+        "referenced_in_sections": [
+          "32KA",
+          "32KB",
+          "34B",
+          "59C",
+          "FrontMatter"
+        ],
+        "sample_count": 13
+      },
+      "99": {
+        "referenced_in_sections": [
+          "201A",
+          "209",
+          "40A",
+          "9"
+        ],
+        "sample_count": 5
+      },
+      "182": {
+        "referenced_in_sections": [
+          "209",
+          "45B",
+          "45C",
+          "46"
+        ],
+        "sample_count": 6
+      },
+      "209": {
+        "referenced_in_sections": [
+          "201",
+          "201A",
+          "209A",
+          "209D",
+          "211",
+          "32K",
+          "32L",
+          "9"
+        ],
+        "sample_count": 13
+      }
+    }
+  },
+  "uncommenced_2026_collisions": [
+    {
+      "schedule": "Schedule 1",
+      "part": "Part 5",
+      "title": "Plan renewal",
+      "commencement": "2027-02-01",
+      "line_range": [
+        338,
+        474
+      ],
+      "touched_s3_sections": [
+        {
+          "section": "34A",
+          "lines": [
+            379,
+            399
+          ],
+          "hit_count": 2
+        }
+      ]
+    },
+    {
+      "schedule": "Schedule 1",
+      "part": "Part 6",
+      "title": "Reasonable and necessary supports",
+      "commencement": "2027-02-01",
+      "line_range": [
+        475,
+        579
+      ],
+      "touched_s3_sections": [
+        {
+          "section": "24",
+          "lines": [
+            547
+          ],
+          "hit_count": 1
+        },
+        {
+          "section": "32K",
+          "lines": [
+            505
+          ],
+          "hit_count": 1
+        },
+        {
+          "section": "34",
+          "lines": [
+            517,
+            520,
+            525,
+            527,
+            530
+          ],
+          "hit_count": 5
+        },
+        {
+          "section": "209",
+          "lines": [
+            507
+          ],
+          "hit_count": 1
+        }
+      ]
+    },
+    {
+      "schedule": "Schedule 1",
+      "part": "Part 8",
+      "title": "Tightening meaning of permanence to reduce access where an impairment can be treated",
+      "commencement": "2028-01-01",
+      "line_range": [
+        656,
+        703
+      ],
+      "touched_s3_sections": [
+        {
+          "section": "24",
+          "lines": [
+            661
+          ],
+          "hit_count": 1
+        },
+        {
+          "section": "25",
+          "lines": [
+            671,
+            679
+          ],
+          "hit_count": 2
+        },
+        {
+          "section": "209",
+          "lines": [
+            696,
+            699
+          ],
+          "hit_count": 2
+        }
+      ]
+    },
+    {
+      "schedule": "Schedule 1",
+      "part": "Part 9",
+      "title": "Eligibility based on access to other services",
+      "commencement": "2028-01-01",
+      "line_range": [
+        704,
+        755
+      ],
+      "touched_s3_sections": [
+        {
+          "section": "30",
+          "lines": [
+            745
+          ],
+          "hit_count": 1
+        },
+        {
+          "section": "209",
+          "lines": [
+            748
+          ],
+          "hit_count": 1
+        }
+      ]
+    },
+    {
+      "schedule": "Schedule 2",
+      "part": "Part 6",
+      "title": "Registered plan management providers",
+      "commencement": "Proclamation (uncommenced)",
+      "line_range": [
+        1469,
+        1536
+      ],
+      "touched_s3_sections": [
+        {
+          "section": "209",
+          "lines": [
+            1522
+          ],
+          "hit_count": 1
+        }
+      ]
+    },
+    {
+      "schedule": "Schedule 3",
+      "part": "Part 4",
+      "title": "Whistleblower protections",
+      "commencement": "2027-07-01",
+      "line_range": [
+        2064,
+        2160
+      ],
+      "touched_s3_sections": []
+    },
+    {
+      "schedule": "Schedule 3",
+      "part": "Part 5",
+      "title": "Debt recovery",
+      "commencement": "2027-02-21",
+      "line_range": [
+        2161,
+        2336
+      ],
+      "touched_s3_sections": [
+        {
+          "section": "32E",
+          "lines": [
+            2226
+          ],
+          "hit_count": 1
+        },
+        {
+          "section": "32H",
+          "lines": [
+            2220,
+            2275
+          ],
+          "hit_count": 2
+        },
+        {
+          "section": "32K",
+          "lines": [
+            2223,
+            2232,
+            2242,
+            2295,
+            2296
+          ],
+          "hit_count": 6
+        },
+        {
+          "section": "32L",
+          "lines": [
+            2228,
+            2249,
+            2252,
+            2254,
+            2257
+          ],
+          "hit_count": 9
+        },
+        {
+          "section": "182",
+          "lines": [
+            2168
+          ],
+          "hit_count": 1
+        },
+        {
+          "section": "209",
+          "lines": [
+            2204,
+            2229,
+            2230,
+            2256,
+            2274
+          ],
+          "hit_count": 7
+        }
+      ]
+    }
+  ]
+}

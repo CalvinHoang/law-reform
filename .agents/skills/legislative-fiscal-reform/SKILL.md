@@ -1,0 +1,91 @@
+---
+name: legislative-fiscal-reform
+description: >-
+  End-to-end deterministic workflow for reviewing public legislation and drafting
+  economically and fiscally optimal, floor-ready Exposure Draft legislative packages.
+  Use when the user asks to review a statute or government program, model 2x-100x
+  cost/growth reductions with spillover analysis, or produce collision-free primary
+  Bills, companion subordinate Rules, Intergovernmental Agreements, and Explanatory
+  Memoranda grounded in SHA-256-verified primary sources.
+---
+
+# Deterministic Legislative & Fiscal Reform Workflow
+
+A repeatable, evidence-verified 7-stage process for taking a public statute or spending program from macro economic diagnosis to a hardened, collision-free **Exposure Draft Legislative Package** optimised for **Net Total Taxpayer Cost** (not naive single-line-item cuts).
+
+> **Core Discipline:** Never rely on model memory for statutory citations, commencement dates, or unit-cost math. Every clause, dollar figure, and trade-off must trace deterministically to a SHA-256-hashed primary source file and exact line/row number.
+
+---
+
+## Stage 1 — Objective Function & Scope Lock
+1. **Define the Objective Function & Spillover Boundary** before touching any statute:
+   - Default target: **Minimise Net Total Taxpayer Cost** (Program Direct Spend + Hospital, Welfare, Justice, and Lost-Tax Spillovers), subject to explicit safety/continuity floors.
+   - Never optimise a single budget line item in isolation without pricing cross-budget bounce-back.
+2. **Lock Scope Discipline:** Identify the **3–5 structural economic bottlenecks** driving spend and growth. Explicitly exclude boilerplate governance/administrative sections.
+3. **Prove One Vertical Slice First:** Before scaling across an entire Act, verify one end-to-end chain (Primary Section → Subordinate Instrument → Cost Catalogue → Margin/Unit-Cost Math → Verified JSON Graph).
+
+---
+
+## Stage 2 — Canonical Source Ingestion & SHA-256 Provenance
+1. **Fetch Official Primary Sources** into `sources/raw/` via an automated script (`scripts/ingest_sources.py`):
+   - Latest compiled Principal Act + recent Amending Acts (**including uncommenced future-law schedules**).
+   - Active subordinate legislative instruments + Explanatory Statements.
+   - Official cost/pricing schedules (`.xlsx`/`.docx`), wage/award benchmarks, and **multi-year historical actuals** (at least 3–4 financial years).
+2. **Hash & Line-Index Deterministically:**
+   - Compute SHA-256 hashes for every raw file and record them in `sources/manifest.json`.
+   - Extract `.docx` files into line-numbered plain text (`sources/extracted/*.txt`) and `.xlsx` into normalized `.csv`.
+3. **Respect Access Controls:** Never bypass WAF/anti-bot blocks (e.g., HTTP 403). If a portal blocks automated download, note the gap transparently and benchmark against openly accessible official documents.
+
+---
+
+## Stage 3 — Multi-Year Actuals, First-Principles Cost Decomposition & Scenario Frontier
+1. **Audit Multi-Year Actuals First:** Compare 3–4 years of actual outlays and participant/user counts to verify what prior reforms actually improved vs. what failed to budge (and *why*—political economy vs. statutory gaps).
+2. **Decompose the Governing Cost Equation:**
+   $$\text{Total Spend} = N_{\text{cohort}} \times H_{\text{units / person}} \times P_{\text{price / unit}} + \text{Admin / Intermediaries}$$
+   - Identify hard physical/legal floors (e.g., statutory award wages as a % of hourly price caps) so you know mathematically why pure pricing/admin tweaks hit a ceiling.
+3. **Run an Order-of-Magnitude Scenario Simulator (`scripts/scenario_model.py`):**
+   - Model scenarios spanning **1.2× → 2×–3× → Optimal Frontier → 10× (Legal-Only vs. Tech-Enabled) → 100×** with **Low / Central / High spillover coefficients**.
+   - Locate the **Spillover Inflection Point** (where cutting direct spend further bounces back onto hospitals/welfare and *raises* net taxpayer cost).
+   - Always publish **both** a **Theoretical Ceiling** and a **Friction-Adjusted Realistic** scenario (accounting for tribunal exception creep, grandfathering lags, and intergovernmental bargaining).
+
+---
+
+## Stage 4 — Full-Act Cross-Reference & Future-Law Collision Audit *(Mandatory Gate)*
+> **HARD GATE:** Do **not** draft a single statutory clause until this audit script has run and its output is inspected.
+
+1. Run a deterministic audit script (`scripts/audit_bill_collisions.py`) across:
+   - Every internal cross-reference to every target section in the Principal Act.
+   - Every **uncommenced future-law schedule** in recent Amending Acts to prevent numbering or substantive collisions.
+2. Read the **exact verbatim text** of every target section (and any parallel Old vs. New Framework equivalents, reviewable-decisions tables, and intergovernmental rule-consent tables) directly from `sources/extracted/`.
+3. Check **external statutory hooks** required for operation (e.g., Tax/Social Security data-matching provisions for means-testing).
+
+---
+
+## Stage 5 — Full Exposure Draft Package *(Zero Blank-Cheque Delegation)*
+Draft all four companion artifacts **together** in exact official jurisdiction format (for Australian Commonwealth law, see [Verification Gates & OPC Checklists](./references/gates_and_checklists.md)):
+
+1. **Primary Amendment Bill (`reforms/*_amendment_bill.md`):**
+   - Long Title, Enacting Formula, Preliminary Clauses (Short Title, 3-column Commencement Table + `s 2(2)` note, Schedules clause, and Standalone Statutory Review/Monitoring Clause).
+   - Future-Law Collision Reconciliation Table.
+   - Numbered Schedules & Items with exact verbatim anchors, parallel Old/New framework parity, administrative tribunal review wiring, external statute consequentials, privacy/safety guardrails, and a **Transitional & Savings Schedule**.
+2. **Companion Subordinate Rules (`reforms/package/01_rule_*.md` ...):**
+   - Draft every load-bearing threshold, taper table, clinical risk rubric, and cap delegated by the Bill so Parliament never votes on an empty shell.
+3. **Intergovernmental Funding Agreement (`reforms/package/*_iga_*.md`, where federal/state):**
+   - Use official Federation Funding Agreement (FFA) Schedule structure (*Preliminaries, Outputs & 4-Year Financial Table, Performance Milestones & Payment Triggers, Signatories*) with a **binding readiness milestone gate** preventing eligibility cuts before alternative services are certified operational.
+4. **Formal Explanatory Memorandum (`reforms/package/*_explanatory_memorandum.md`):**
+   - Abbreviations, General Outline, Financial Impact Statement (Ceiling + Realistic), Regulation Impact & Consultation Protocol, Post-Implementation Monitoring, Scrutiny of Bills & Constitutional Flags, full Human Rights Compatibility Statement (including Privacy & Children's Rights), and Item-by-Item Notes on Clauses.
+
+---
+
+## Stage 6 — Automated Verification & Bi-Directional Sync Gate *(Mandatory Gate)*
+Before declaring the package complete, verify programmatically:
+1. **Provenance & Hash Integrity:** Every SHA-256 hash matches raw files on disk; every cited line/row is in bounds and contains the exact expected statutory text.
+2. **Arithmetic & Graph Integrity:** All scenario sums, spillover bounds, and unit-rate margin equations pass automated assertions.
+3. **Bi-Directional EM ↔ Bill ↔ Rules Sync:** Confirm that **every safeguard, privacy restriction, review right, and monitoring duty promised in the EM** is written into the operative legal text of the Primary Bill and Rules.
+
+---
+
+## Stage 7 — Honest Institutional Handoff Ledger
+Always close with an explicit two-column readiness ledger distinguishing:
+- **Complete & Verified Locally (Exposure-Draft Ready):** What is fully drafted, collision-checked, and reproducible in the repository.
+- **External Institutional Sign-Offs Required Before a Live Floor Vote:** Microdata actuarial costing (e.g., PBO / Scheme Actuary), formal constitutional clearance (e.g., AGS / Solicitor-General), and political/intergovernmental signatures.

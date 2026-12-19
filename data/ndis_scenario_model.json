@@ -1,0 +1,430 @@
+{
+  "metadata": {
+    "generated_at": "2026-12-19T12:38:19.539129+00:00",
+    "as_of_date": "2026-12-19",
+    "baseline_period": "FY 2025-26 (NDIA Q4 2025-26 Quarterly Report, year ending 30 June 2026)",
+    "baseline_total_spend_b": 51.475,
+    "baseline_participants": {
+      "total_active": 782013,
+      "sil": 36874,
+      "non_sil": 745139
+    },
+    "ndis_act_sha256": "f1d523183ad4a18414d488a0109fa276ac49453e631275f399c05fe6ff34edce",
+    "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+  },
+  "baseline_spend_b": {
+    "core_sil": 16.6,
+    "core_daily_non_sil": 10.222,
+    "core_social_civic": 12.209,
+    "core_transport_consumables": 1.502,
+    "cb_therapy": 5.964,
+    "cb_relationships": 1.068,
+    "cb_intermediaries": 1.884,
+    "cb_other": 0.509,
+    "capital_at_sda": 1.517
+  },
+  "spillover_coefficients": {
+    "core_sil": {
+      "low": 0.65,
+      "central": 0.9,
+      "high": 1.25
+    },
+    "core_daily_non_sil": {
+      "low": 0.25,
+      "central": 0.42,
+      "high": 0.6
+    },
+    "core_social_civic": {
+      "low": 0.05,
+      "central": 0.1,
+      "high": 0.18
+    },
+    "core_transport_consumables": {
+      "low": 0.1,
+      "central": 0.18,
+      "high": 0.28
+    },
+    "cb_therapy": {
+      "low": 0.1,
+      "central": 0.18,
+      "high": 0.28
+    },
+    "cb_relationships": {
+      "low": 0.25,
+      "central": 0.4,
+      "high": 0.6
+    },
+    "cb_intermediaries": {
+      "low": 0.0,
+      "central": 0.02,
+      "high": 0.05
+    },
+    "cb_other": {
+      "low": 0.05,
+      "central": 0.12,
+      "high": 0.2
+    },
+    "capital_at_sda": {
+      "low": 0.3,
+      "central": 0.5,
+      "high": 0.75
+    }
+  },
+  "scenarios": [
+    {
+      "id": "S0_baseline",
+      "name": "S0: Status Quo Baseline",
+      "target_band": "1.0x (Baseline)",
+      "description": "Current NDIS trajectory (FY 2025-26 actuals: $51.48B, 782k participants) projecting ~9.5% nominal annual growth (above National Cabinet 8% target).",
+      "ndis_spend_by_bucket_b": {
+        "core_sil": 16.6,
+        "core_daily_non_sil": 10.222,
+        "core_social_civic": 12.209,
+        "core_transport_consumables": 1.502,
+        "cb_therapy": 5.964,
+        "cb_relationships": 1.068,
+        "cb_intermediaries": 1.884,
+        "cb_other": 0.509,
+        "capital_at_sda": 1.517
+      },
+      "ndis_spend_yr1_b": 51.48,
+      "ndis_cut_pct": -0.0,
+      "ndis_reduction_factor": 1.0,
+      "spillover_yr1_b": {
+        "low": 0.0,
+        "central": 0.0,
+        "high": 0.0
+      },
+      "net_taxpayer_cost_yr1_b": {
+        "low": 51.48,
+        "central": 51.48,
+        "high": 51.48
+      },
+      "net_taxpayer_savings_yr1_b": -0.0,
+      "net_taxpayer_cut_pct": -0.0,
+      "net_reduction_factor": 1.0,
+      "nominal_cagr_pct": 9.5,
+      "ndis_spend_yr10_b": 127.6,
+      "cumulative_10y_ndis_b": 801.0,
+      "cumulative_10y_net_taxpayer_b": 801.0,
+      "statutory_clauses": [],
+      "requires_state_consent_s209": false,
+      "requires_unproven_tech": false
+    },
+    {
+      "id": "S1_market_pricing_admin",
+      "name": "S1: Market, Pricing & Intermediary Reform Only",
+      "target_band": "~1.25x cut (-20%)",
+      "description": "Keeps current eligibility & care levels intact. Breaks s 45C price-cap-as-floor via reference pricing & competition (-10-15% unit prices), automates Plan Management/Support Coordination via digital direct-pay (-55%), and closes self-managed arbitrage.",
+      "ndis_spend_by_bucket_b": {
+        "core_sil": 14.608,
+        "core_daily_non_sil": 8.689,
+        "core_social_civic": 9.157,
+        "core_transport_consumables": 1.277,
+        "cb_therapy": 4.89,
+        "cb_relationships": 0.94,
+        "cb_intermediaries": 0.848,
+        "cb_other": 0.382,
+        "capital_at_sda": 1.396
+      },
+      "ndis_spend_yr1_b": 42.19,
+      "ndis_cut_pct": 18.0,
+      "ndis_reduction_factor": 1.22,
+      "spillover_yr1_b": {
+        "low": 0.2,
+        "central": 0.31,
+        "high": 0.46
+      },
+      "net_taxpayer_cost_yr1_b": {
+        "low": 42.39,
+        "central": 42.5,
+        "high": 42.65
+      },
+      "net_taxpayer_savings_yr1_b": 8.98,
+      "net_taxpayer_cut_pct": 17.4,
+      "net_reduction_factor": 1.21,
+      "nominal_cagr_pct": 6.8,
+      "ndis_spend_yr10_b": 81.5,
+      "cumulative_10y_ndis_b": 577.4,
+      "cumulative_10y_net_taxpayer_b": 581.3,
+      "statutory_clauses": [
+        "NDIS Act 2013 s 45C (Ministerial Pricing Determinations, lines 2010-2054)",
+        "NDIS Act 2013 ss 43-45 (Plan Management & Self-Management, lines 1814-2009)"
+      ],
+      "requires_state_consent_s209": false,
+      "requires_unproven_tech": false
+    },
+    {
+      "id": "S2_statutory_entitlement_reset",
+      "name": "S2: Statutory Eligibility, Means-Testing & Basic-Care Reset",
+      "target_band": "~2.3x cut (-57%)",
+      "description": "Amends ss 24-25 & s 34: moves mild/moderate Autism L1-2, developmental delay & non-acute psychosocial to block-funded Foundational Supports; introduces means/asset testing; caps plans at basic daily care + time-limited therapy; keeps full SIL for profound/severe cohort.",
+      "ndis_spend_by_bucket_b": {
+        "core_sil": 13.612,
+        "core_daily_non_sil": 4.293,
+        "core_social_civic": 1.831,
+        "core_transport_consumables": 0.526,
+        "cb_therapy": 1.193,
+        "cb_relationships": 0.481,
+        "cb_intermediaries": 0.377,
+        "cb_other": 0.076,
+        "capital_at_sda": 1.138
+      },
+      "ndis_spend_yr1_b": 23.53,
+      "ndis_cut_pct": 54.3,
+      "ndis_reduction_factor": 2.19,
+      "spillover_yr1_b": {
+        "low": 2.17,
+        "central": 3.73,
+        "high": 5.69
+      },
+      "net_taxpayer_cost_yr1_b": {
+        "low": 25.7,
+        "central": 27.26,
+        "high": 29.22
+      },
+      "net_taxpayer_savings_yr1_b": 24.21,
+      "net_taxpayer_cut_pct": 47.0,
+      "net_reduction_factor": 1.89,
+      "nominal_cagr_pct": 4.8,
+      "ndis_spend_yr10_b": 37.6,
+      "cumulative_10y_ndis_b": 293.2,
+      "cumulative_10y_net_taxpayer_b": 340.1,
+      "statutory_clauses": [
+        "NDIS Act 2013 ss 24-25 (Access & Early Intervention, lines 1047-1095)",
+        "NDIS Act 2013 s 32E (New Framework Reasonable & Necessary Budgets, line 1362)",
+        "NDIS Act 2013 ss 33-34 (Plan Contents & Reasonable/Necessary Entitlement, lines 1545-1660)",
+        "NDIS Act 2013 s 45C (Ministerial Pricing Determinations, lines 2010-2054)",
+        "NDIS Act 2013 s 209 (Intergovernmental State-Consent Rules, line 6051)"
+      ],
+      "requires_state_consent_s209": true,
+      "requires_unproven_tech": false
+    },
+    {
+      "id": "S3R_realistic_frontier",
+      "name": "S3-Realistic: Stress-Tested S3 (ART Creep + State Bargaining)",
+      "target_band": "~2.3x NDIS / ~1.9x Net",
+      "description": "Stress-tests S3 for real-world political & legal friction: ART 1:1 SIL exception creep (SIL cut 32% instead of 58%), partial Senate dilution of means-testing/eligibility, and higher state Foundational Supports bargaining (~$6.5B/yr spillover). Represents realistic steady-state net savings (~47% / 1.9x).",
+      "ndis_spend_by_bucket_b": {
+        "core_sil": 11.288,
+        "core_daily_non_sil": 4.907,
+        "core_social_civic": 2.686,
+        "core_transport_consumables": 0.601,
+        "cb_therapy": 1.67,
+        "cb_relationships": 0.534,
+        "cb_intermediaries": 0.471,
+        "cb_other": 0.127,
+        "capital_at_sda": 1.289
+      },
+      "ndis_spend_yr1_b": 23.57,
+      "ndis_cut_pct": 54.2,
+      "ndis_reduction_factor": 2.18,
+      "spillover_yr1_b": {
+        "low": 2.45,
+        "central": 3.98,
+        "high": 5.96
+      },
+      "net_taxpayer_cost_yr1_b": {
+        "low": 26.02,
+        "central": 27.55,
+        "high": 29.53
+      },
+      "net_taxpayer_savings_yr1_b": 23.93,
+      "net_taxpayer_cut_pct": 46.5,
+      "net_reduction_factor": 1.87,
+      "nominal_cagr_pct": 5.0,
+      "ndis_spend_yr10_b": 38.4,
+      "cumulative_10y_ndis_b": 296.5,
+      "cumulative_10y_net_taxpayer_b": 346.5,
+      "statutory_clauses": [
+        "NDIS Act 2013 ss 24-25 (Access & Early Intervention, lines 1047-1095)",
+        "NDIS Act 2013 s 32E (New Framework Reasonable & Necessary Budgets, line 1362)",
+        "NDIS Act 2013 ss 33-34 (Plan Contents & Reasonable/Necessary Entitlement, lines 1545-1660)",
+        "NDIS Act 2013 ss 43-45 (Plan Management & Self-Management, lines 1814-2009)",
+        "NDIS Act 2013 s 45C (Ministerial Pricing Determinations, lines 2010-2054)",
+        "NDIS Act 2013 s 209 (Intergovernmental State-Consent Rules, line 6051)"
+      ],
+      "requires_state_consent_s209": true,
+      "requires_unproven_tech": false
+    },
+    {
+      "id": "S3_optimal_net_frontier",
+      "name": "S3-Ceiling: Optimal Frontier (Full Reset + 1:N Shared + AI/Tech)",
+      "target_band": "~4.0x cut (-75%)",
+      "description": "S2 statutory reset PLUS transforming SIL & Daily Care via 1:3/1:4 shared living + smart-home/overnight sensors (-50% SIL hours without institutionalisation), AI-assisted therapy/coaching (-85% CB therapy), and digital direct-pay (-85% intermediaries). Minimises NET taxpayer cost using today's proven technology.",
+      "ndis_spend_by_bucket_b": {
+        "core_sil": 6.972,
+        "core_daily_non_sil": 2.555,
+        "core_social_civic": 0.977,
+        "core_transport_consumables": 0.376,
+        "cb_therapy": 0.716,
+        "cb_relationships": 0.32,
+        "cb_intermediaries": 0.226,
+        "cb_other": 0.051,
+        "capital_at_sda": 1.289
+      },
+      "ndis_spend_yr1_b": 13.48,
+      "ndis_cut_pct": 73.8,
+      "ndis_reduction_factor": 3.82,
+      "spillover_yr1_b": {
+        "low": 2.21,
+        "central": 3.61,
+        "high": 5.43
+      },
+      "net_taxpayer_cost_yr1_b": {
+        "low": 15.69,
+        "central": 17.09,
+        "high": 18.91
+      },
+      "net_taxpayer_savings_yr1_b": 34.39,
+      "net_taxpayer_cut_pct": 66.8,
+      "net_reduction_factor": 3.01,
+      "nominal_cagr_pct": 4.0,
+      "ndis_spend_yr10_b": 20.0,
+      "cumulative_10y_ndis_b": 161.8,
+      "cumulative_10y_net_taxpayer_b": 207.2,
+      "statutory_clauses": [
+        "NDIS Act 2013 ss 24-25 (Access & Early Intervention, lines 1047-1095)",
+        "NDIS Act 2013 s 32E (New Framework Reasonable & Necessary Budgets, line 1362)",
+        "NDIS Act 2013 ss 33-34 (Plan Contents & Reasonable/Necessary Entitlement, lines 1545-1660)",
+        "NDIS Act 2013 ss 43-45 (Plan Management & Self-Management, lines 1814-2009)",
+        "NDIS Act 2013 s 45C (Ministerial Pricing Determinations, lines 2010-2054)",
+        "NDIS Act 2013 s 209 (Intergovernmental State-Consent Rules, line 6051)"
+      ],
+      "requires_state_consent_s209": true,
+      "requires_unproven_tech": false
+    },
+    {
+      "id": "S4_10x_legal_only",
+      "name": "S4: 10x NDIS Cut \u2014 Legal/Fiscal Rationing Only (No Robotics)",
+      "target_band": "10.0x cut (-90%)",
+      "description": "Hard statutory cap shrinking NDIS to ~$5.15B/yr by cutting even profound SIL (-78%) and non-SIL daily care (-90%) without physical automation. Demonstrates the severe hospital & carer-welfare spillover wall.",
+      "ndis_spend_by_bucket_b": {
+        "core_sil": 3.652,
+        "core_daily_non_sil": 0.818,
+        "core_social_civic": 0.0,
+        "core_transport_consumables": 0.075,
+        "cb_therapy": 0.119,
+        "cb_relationships": 0.053,
+        "cb_intermediaries": 0.057,
+        "cb_other": 0.0,
+        "capital_at_sda": 0.455
+      },
+      "ndis_spend_yr1_b": 5.23,
+      "ndis_cut_pct": 89.8,
+      "ndis_reduction_factor": 9.84,
+      "spillover_yr1_b": {
+        "low": 10.32,
+        "central": 15.56,
+        "high": 22.43
+      },
+      "net_taxpayer_cost_yr1_b": {
+        "low": 15.55,
+        "central": 20.79,
+        "high": 27.66
+      },
+      "net_taxpayer_savings_yr1_b": 30.69,
+      "net_taxpayer_cut_pct": 59.6,
+      "net_reduction_factor": 2.48,
+      "nominal_cagr_pct": 3.5,
+      "ndis_spend_yr10_b": 7.4,
+      "cumulative_10y_ndis_b": 61.4,
+      "cumulative_10y_net_taxpayer_b": 257.1,
+      "statutory_clauses": [
+        "NDIS Act 2013 ss 24-25 (Access & Early Intervention, lines 1047-1095)",
+        "NDIS Act 2013 ss 33-34 (Plan Contents & Reasonable/Necessary Entitlement, lines 1545-1660)",
+        "New hard Parliamentary Appropriation Cap repealing uncapped s 34 entitlement"
+      ],
+      "requires_state_consent_s209": true,
+      "requires_unproven_tech": false
+    },
+    {
+      "id": "S5_10x_robotics_ai",
+      "name": "S5: 10x NDIS Cut \u2014 Autonomous Physical Robotics + Ambient AI",
+      "target_band": "10.0x cut (-90%)",
+      "description": "Same ~$5.15B NDIS spend as S4, but achieved via autonomous physical care robotics + ambient AI substituting 85% of 1:1 human daily & SIL care hours at ~$1.50/hr marginal cost (requires future commercial care robotics).",
+      "ndis_spend_by_bucket_b": {
+        "core_sil": 2.49,
+        "core_daily_non_sil": 1.022,
+        "core_social_civic": 0.488,
+        "core_transport_consumables": 0.225,
+        "cb_therapy": 0.298,
+        "cb_relationships": 0.128,
+        "cb_intermediaries": 0.094,
+        "cb_other": 0.025,
+        "capital_at_sda": 0.758
+      },
+      "ndis_spend_yr1_b": 5.53,
+      "ndis_cut_pct": 89.3,
+      "ndis_reduction_factor": 9.31,
+      "spillover_yr1_b": {
+        "low": 1.06,
+        "central": 1.59,
+        "high": 2.28
+      },
+      "net_taxpayer_cost_yr1_b": {
+        "low": 6.59,
+        "central": 7.12,
+        "high": 7.81
+      },
+      "net_taxpayer_savings_yr1_b": 44.36,
+      "net_taxpayer_cut_pct": 86.2,
+      "net_reduction_factor": 7.23,
+      "nominal_cagr_pct": 2.5,
+      "ndis_spend_yr10_b": 7.1,
+      "cumulative_10y_ndis_b": 62.0,
+      "cumulative_10y_net_taxpayer_b": 82.0,
+      "statutory_clauses": [
+        "NDIS Act 2013 s 32E (New Framework Reasonable & Necessary Budgets, line 1362)",
+        "NDIS Act 2013 ss 33-34 (Plan Contents & Reasonable/Necessary Entitlement, lines 1545-1660)",
+        "NDIS Act 2013 s 45C (Ministerial Pricing Determinations, lines 2010-2054)",
+        "New Capital/Robotics Leasing Framework replacing hourly DSW billing"
+      ],
+      "requires_state_consent_s209": true,
+      "requires_unproven_tech": true
+    },
+    {
+      "id": "S6_100x_repeal_equipment_only",
+      "name": "S6: 100x NDIS Cut \u2014 Repeal Chapter 3 (Equipment-Only Grant Fund)",
+      "target_band": "100.0x cut (-99%)",
+      "description": "Repeals Chapter 3 individualised NDIS plans entirely, leaving a ~$0.51B/yr federal Assistive Technology & Home Modification grant fund. All personal care returns to hospitals, aged care, DSP, and unpaid families.",
+      "ndis_spend_by_bucket_b": {
+        "core_sil": 0.0,
+        "core_daily_non_sil": 0.0,
+        "core_social_civic": 0.0,
+        "core_transport_consumables": 0.0,
+        "cb_therapy": 0.0,
+        "cb_relationships": 0.0,
+        "cb_intermediaries": 0.019,
+        "cb_other": 0.0,
+        "capital_at_sda": 0.496
+      },
+      "ndis_spend_yr1_b": 0.52,
+      "ndis_cut_pct": 99.0,
+      "ndis_reduction_factor": 98.99,
+      "spillover_yr1_b": {
+        "low": 13.93,
+        "central": 20.7,
+        "high": 29.63
+      },
+      "net_taxpayer_cost_yr1_b": {
+        "low": 14.45,
+        "central": 21.22,
+        "high": 30.15
+      },
+      "net_taxpayer_savings_yr1_b": 30.26,
+      "net_taxpayer_cut_pct": 58.8,
+      "net_reduction_factor": 2.43,
+      "nominal_cagr_pct": 3.0,
+      "ndis_spend_yr10_b": 0.7,
+      "cumulative_10y_ndis_b": 6.0,
+      "cumulative_10y_net_taxpayer_b": 266.3,
+      "statutory_clauses": [
+        "Repeal Chapter 3 (ss 18-73) of NDIS Act 2013",
+        "Replace with narrow Federal Assistive Equipment & Home Modification Grants Act"
+      ],
+      "requires_state_consent_s209": true,
+      "requires_unproven_tech": false
+    }
+  ]
+}
