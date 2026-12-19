@@ -37,8 +37,8 @@ No State or Territory framework may be accredited under new **section 46D** of t
 | --- | --- | ---: | --- |
 | **M1 — Digital REZ Ecological Baseline** | High-resolution spatial mapping (vegetation condition, threatened species habitat, `s 134AA` no-go exclusion polygons) published in open EIA schema covering 100% of priority REZs and transmission corridors. | 30% | Prerequisite for M3 |
 | **M2 — Statutory NES Alignment** | State/Territory planning legislation amended or certified by the State Solicitor-General as legally consistent with the *National Environmental Standard (MNES) 2026* and *National Environmental Standard (Environmental Offsets) 2026*, including mandatory no-go protection for World Heritage, Ramsar, and `s 134AA` matters. | 30% | Prerequisite for M3 |
-| **M3 — Independent Audit & Single-Touch Go-Live** | State regulator demonstrates 6-month shadow-run compliance with 60-business-day assessment timelines and executes an independent 24-month audit protocol with the Head of EIA. | 25% | **Triggers `s 46D` Proclamation & Single-Touch Accreditation** |
-| **M4 — Post-Accreditation Ecological Integrity Retention** | Biennial independent EIA spatial audit confirms zero systemic breach of net-gain restoration outcomes (`s 527K`) and no-go boundaries (`s 46D(4)`). | 15% | Withheld / triggers `s 46D(4)` remediation notice on systemic breach |
+| **M3 — Independent Audit & Single-Touch Go-Live** | State regulator demonstrates 6-month shadow-run compliance with 60 business days assessment timelines and executes an independent 24-month audit protocol with the Head of EIA. | 25% | **Triggers `s 46D` Proclamation & Single-Touch Accreditation** |
+| **M4 — Post-Accreditation Ecological Integrity Retention** | Biennial independent EIA spatial audit confirms zero systemic breach of net-gain restoration outcomes (`s 527K`) and no-go boundaries (`s 46D(4)`). | 15% | Withheld / triggers `s 46D(4)` 90 days remediation notice on systemic breach |
 
 ---
 

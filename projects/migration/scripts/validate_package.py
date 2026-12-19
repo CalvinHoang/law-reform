@@ -71,26 +71,36 @@ def main():
             failures.append(f"PROPOSED SECTION COLLISION: s {sec} has count={cnt}")
     print("[CHECK 3] Zero Collision Audit: all 6 inserted sections (85A, 85B, 93A, 140GBAA, 140GBAB, 140GBAC) have 0 collisions.")
 
-    # 4. Cross-File Adversarial Drafting & Banned Buzzword Grep
+    # 4. Cross-File Adversarial Drafting & Banned Buzzword Grep (case-insensitive across ALL .md files)
+    all_md_files = sorted(ROOT.rglob("*.md"))
     banned_patterns = [
         (r"\bAI-assisted\b", "Technology-specific buzzword 'AI-assisted'"),
-        (r"\bHardened\b", "Self-praising adjective 'Hardened'"),
-        (r"\bOptimal\b", "Self-praising adjective 'Optimal'"),
+        (r"\bhardened\b", "Self-praising adjective 'hardened'"),
+        (r"\boptimal\b", "Self-praising adjective 'optimal'"),
         (r"\bmathematical optimum\b", "Self-praising phrase 'mathematical optimum'"),
         (r"\bproves\b", "Overclaiming verb 'proves'"),
         (r"\bAAT\b", "Outdated tribunal name 'AAT' (must be 'ART')"),
         (r"CPI\s*\+\s*AWOTE", "Inflation double-counting 'CPI + AWOTE'"),
     ]
-    for fp in ALL_DRAFT_FILES:
+    for fp in all_md_files:
         txt = fp.read_text(encoding="utf-8")
         for pat, desc in banned_patterns:
-            if re.search(pat, txt):
-                failures.append(f"BANNED PATTERN ({desc}) in {fp.name}")
-    print(f"[CHECK 4] Adversarial Drafting Grep: scanned {len(ALL_DRAFT_FILES)} draft files for banned terms & inflation double-counting.")
+            flags = 0 if pat == r"\bAAT\b" else re.I
+            if re.search(pat, txt, flags):
+                failures.append(f"BANNED PATTERN ({desc}) in {fp.relative_to(ROOT)}")
+    print(f"[CHECK 4] Adversarial Drafting Grep: scanned {len(all_md_files)} markdown files (case-insensitive) for banned terms & inflation double-counting.")
 
-    # 5. Zero Hand-Typed Numbers Sync Check (scenario_results.json -> EM)
+    # 5. Zero Hand-Typed Numbers, S0 == 0 Baseline Check, FIONA Reconciliation & Dimension Check
     sc = json.loads(SCENARIO_JSON.read_text(encoding="utf-8"))
     em_txt = EM_PATH.read_text(encoding="utf-8")
+    summary_txt = (ROOT / "data" / "scenario_summary.md").read_text(encoding="utf-8")
+    if sc.get("baseline_zero_delta_check") != "PASS":
+        failures.append("BASELINE ZERO DELTA CHECK (S0 == 0) FAILED OR MISSING")
+    s0_hi_net = sc.get("reconciliation_high_skilled_direct_annual_net_aud")
+    if f"{s0_hi_net:,.0f}" not in em_txt or f"{s0_hi_net:,.0f}" not in summary_txt:
+        failures.append(f"FIONA RECONCILIATION FIGURE ({s0_hi_net:,.0f}) missing in EM or scenario_summary.md")
+    if "Methodological Reconciliation" not in em_txt or "Methodological Reconciliation" not in summary_txt:
+        failures.append("FIONA RECONCILIATION SECTION missing in EM or scenario_summary.md")
     s2_c = sc["scenarios"]["S2_WAGE_TIER_FRONTIER"]["theoretical_ceiling"]["central_spillover"]
     s2_r = sc["scenarios"]["S2_WAGE_TIER_FRONTIER"]["friction_adjusted_realistic"]["central_spillover"]
     s2_r_low = sc["scenarios"]["S2_WAGE_TIER_FRONTIER"]["friction_adjusted_realistic"]["low_spillover"]

@@ -152,7 +152,8 @@ def run_scenarios(base):
     cit_2425 = base["bp1"]["Company tax"]["2024-25"]
     gst_2425 = base["bp1"]["Goods and services tax"]["2024-25"]
 
-    # Empirical MEB ranking table (2024-25 actuals * Central MEB)
+    # Empirical MEB ranking table (2024-25 actuals * Harberger Average Excess Burden = 0.5 * Central MEB)
+    # Under a Harberger quadratic DWL triangle, total DWL of a tax = 0.5 * MEB * Revenue (AEB ~= 0.5 * MEB).
     meb_ranking = [
         {
             "tax": "Stamp duties on conveyances (State)",
@@ -160,7 +161,7 @@ def run_scenarios(base):
             "meb_low": MEB_PARAMS["stamp_duty_conveyances"]["low"],
             "meb_central": MEB_PARAMS["stamp_duty_conveyances"]["central"],
             "meb_high": MEB_PARAMS["stamp_duty_conveyances"]["high"],
-            "implied_marginal_dwl_bn": round((sd_2425 / 1000.0) * MEB_PARAMS["stamp_duty_conveyances"]["central"], 2),
+            "implied_harberger_total_dwl_bn": round(0.5 * (sd_2425 / 1000.0) * MEB_PARAMS["stamp_duty_conveyances"]["central"], 2),
             "source_ref": "ABS 55060DO001 Table_10 R35",
         },
         {
@@ -169,7 +170,7 @@ def run_scenarios(base):
             "meb_low": MEB_PARAMS["insurance_taxes"]["low"],
             "meb_central": MEB_PARAMS["insurance_taxes"]["central"],
             "meb_high": MEB_PARAMS["insurance_taxes"]["high"],
-            "implied_marginal_dwl_bn": round((ins_2425 / 1000.0) * MEB_PARAMS["insurance_taxes"]["central"], 2),
+            "implied_harberger_total_dwl_bn": round(0.5 * (ins_2425 / 1000.0) * MEB_PARAMS["insurance_taxes"]["central"], 2),
             "source_ref": "ABS 55060DO001 Table_10 R32",
         },
         {
@@ -178,7 +179,7 @@ def run_scenarios(base):
             "meb_low": MEB_PARAMS["company_income_tax"]["low"],
             "meb_central": MEB_PARAMS["company_income_tax"]["central"],
             "meb_high": MEB_PARAMS["company_income_tax"]["high"],
-            "implied_marginal_dwl_bn": round((cit_2425 / 1000.0) * MEB_PARAMS["company_income_tax"]["central"], 2),
+            "implied_harberger_total_dwl_bn": round(0.5 * (cit_2425 / 1000.0) * MEB_PARAMS["company_income_tax"]["central"], 2),
             "source_ref": "Budget 2026-27 BP1 s5 t1",
         },
         {
@@ -187,7 +188,7 @@ def run_scenarios(base):
             "meb_low": MEB_PARAMS["payroll_tax_narrow"]["low"],
             "meb_central": MEB_PARAMS["payroll_tax_narrow"]["central"],
             "meb_high": MEB_PARAMS["payroll_tax_narrow"]["high"],
-            "implied_marginal_dwl_bn": round((pay_2425 / 1000.0) * MEB_PARAMS["payroll_tax_narrow"]["central"], 2),
+            "implied_harberger_total_dwl_bn": round(0.5 * (pay_2425 / 1000.0) * MEB_PARAMS["payroll_tax_narrow"]["central"], 2),
             "source_ref": "ABS 55060DO001 Table_10 R07",
         },
         {
@@ -196,7 +197,7 @@ def run_scenarios(base):
             "meb_low": MEB_PARAMS["personal_bracket_creep"]["low"],
             "meb_central": MEB_PARAMS["personal_bracket_creep"]["central"],
             "meb_high": MEB_PARAMS["personal_bracket_creep"]["high"],
-            "implied_marginal_dwl_bn": round((pit_2425 / 1000.0) * MEB_PARAMS["personal_bracket_creep"]["central"], 2),
+            "implied_harberger_total_dwl_bn": round(0.5 * (pit_2425 / 1000.0) * MEB_PARAMS["personal_bracket_creep"]["central"], 2),
             "source_ref": "Budget 2026-27 BP1 s5 t1",
         },
         {
@@ -205,7 +206,7 @@ def run_scenarios(base):
             "meb_low": MEB_PARAMS["gst_broad"]["low"],
             "meb_central": MEB_PARAMS["gst_broad"]["central"],
             "meb_high": MEB_PARAMS["gst_broad"]["high"],
-            "implied_marginal_dwl_bn": round((gst_2425 / 1000.0) * MEB_PARAMS["gst_broad"]["central"], 2),
+            "implied_harberger_total_dwl_bn": round(0.5 * (gst_2425 / 1000.0) * MEB_PARAMS["gst_broad"]["central"], 2),
             "source_ref": "Budget 2026-27 BP1 s5 t1",
         },
         {
@@ -214,7 +215,7 @@ def run_scenarios(base):
             "meb_low": MEB_PARAMS["broad_land_tax"]["low"],
             "meb_central": MEB_PARAMS["broad_land_tax"]["central"],
             "meb_high": MEB_PARAMS["broad_land_tax"]["high"],
-            "implied_marginal_dwl_bn": round((land_2425 / 1000.0) * MEB_PARAMS["broad_land_tax"]["central"], 2),
+            "implied_harberger_total_dwl_bn": round(0.5 * (land_2425 / 1000.0) * MEB_PARAMS["broad_land_tax"]["central"], 2),
             "source_ref": "ABS 55060DO001 Table_10 R11",
         },
     ]
@@ -322,21 +323,36 @@ def run_scenarios(base):
             cth_static_net = d_corp + d_pit - ffa_grant + d_mre_cap + d_super_trim + d_gst_broad
             consolidated_static_net = cth_static_net + state_post_grant
 
-            # --- DEADWEIGHT LOSS CHANGE (Negative = Welfare Gain / DWL Reduction!) ---
-            # DWL_change = sum(delta_revenue_i * MEB_i)
-            # Cutting a high-MEB tax (d_rev < 0, MEB > 0) gives negative DWL_change (= welfare GAIN!).
-            # Raising a low-MEB tax (d_rev > 0, MEB small or negative) adds tiny DWL or further gain!
+            # --- DEADWEIGHT LOSS CHANGE (Harberger Quadratic Triangle / Trapezoid Formula) ---
+            # Marginal excess burden (MEB_0) applies only to the *last* dollar raised.
+            # Under the Harberger quadratic DWL triangle (DWL ~ t^2), reducing a tax by fraction f in [0, 1]
+            # lowers marginal distortion from MEB_0 to (1 - f) * MEB_0, so the trapezoid average MEB
+            # over the cut is (1 - 0.5 * f) * MEB_0.
+            # Boundary check: f -> 0 gives MEB_0; full repeal f = 1 gives 0.5 * MEB_0 (exact Harberger triangle).
+            # For newly expanded bases (broad land tax / GST broadening), quadratic expansion gives 0.5 * MEB * dR.
+            def trap_cut(d_rev, base_rev, meb_0):
+                if d_rev == 0.0 or base_rev <= 0.0:
+                    return 0.0
+                f = min(1.0, max(0.0, abs(d_rev) / base_rev))
+                return d_rev * (1.0 - 0.5 * f) * meb_0
+
+            def trap_concession_trim(d_rev, frac_trimmed, meb_0):
+                if d_rev == 0.0:
+                    return 0.0
+                f = min(1.0, max(0.0, frac_trimmed))
+                return d_rev * (1.0 - 0.5 * f) * meb_0
+
             def calc_dwl(bound):
                 return (
-                    d_stamp * MEB_PARAMS["stamp_duty_conveyances"][bound]
-                    + d_ins * MEB_PARAMS["insurance_taxes"][bound]
-                    + d_corp * MEB_PARAMS["company_income_tax"][bound]
-                    + d_pit * MEB_PARAMS["personal_bracket_creep"][bound]
-                    + d_payroll * MEB_PARAMS["payroll_tax_narrow"][bound]
-                    + d_land_net * MEB_PARAMS["broad_land_tax"][bound]
-                    + d_mre_cap * MEB_PARAMS["main_res_cgt_cap"][bound]
-                    + d_super_trim * MEB_PARAMS["super_concession_trim"][bound]
-                    + d_gst_broad * MEB_PARAMS["gst_broad"][bound]
+                    trap_cut(d_stamp, sd_base, MEB_PARAMS["stamp_duty_conveyances"][bound])
+                    + trap_cut(d_ins, ins_base, MEB_PARAMS["insurance_taxes"][bound])
+                    + trap_cut(d_corp, cit_base, MEB_PARAMS["company_income_tax"][bound])
+                    + trap_cut(d_pit, pit_base, MEB_PARAMS["personal_bracket_creep"][bound])
+                    + trap_cut(d_payroll, pay_base, MEB_PARAMS["payroll_tax_narrow"][bound])
+                    + 0.5 * d_land_net * MEB_PARAMS["broad_land_tax"][bound]
+                    + trap_concession_trim(d_mre_cap, cfg["mre_cap_capture"][idx] * friction, MEB_PARAMS["main_res_cgt_cap"][bound])
+                    + trap_concession_trim(d_super_trim, cfg["super_trim_capture"][idx] * friction, MEB_PARAMS["super_concession_trim"][bound])
+                    + 0.5 * d_gst_broad * MEB_PARAMS["gst_broad"][bound]
                 )
 
             dwl_low = -calc_dwl("low")    # Positive = Net Economic Welfare Gain ($bn)
@@ -536,16 +552,17 @@ def write_summary_md(meb_ranking, scenarios, base):
     lines = [
         "# Stage 3 Quantitative Summary — Empirical MEB Ranking & 10-Year Revenue-Neutral Swap Scenarios",
         "",
-        "> **Machine-Generated Output:** All figures in this document are computed deterministically by `scripts/scenario_model.py` from SHA-256-verified primary sources (`ABS 55060DO001_202425.xlsx`, `Budget_2026_27_BP1_s5_t1.csv`, `Budget_2026_27_BP1_s2_nominal_GDP.xlsx`, `Treasury_TEIS_2024_25_chart_data.xlsx`, `ABS_643201_Dwellings_Sep2026.xlsx`). MEB welfare gains are illustrative parametric CGE scenario ranges (Low / Central / High) calibrated to Cao et al. (2015) and Murphy (2016).",
+        "> **Machine-Generated Output (v2 — Harberger Triangle / Trapezoid Welfare Calibration):** All figures in this document are computed deterministically by `scripts/scenario_model.py` from SHA-256-verified primary sources (`ABS 55060DO001_202425.xlsx`, `Budget_2026_27_BP1_s5_t1.csv`, `Budget_2026_27_BP1_s2_nominal_GDP.xlsx`, `Treasury_TEIS_2024_25_chart_data.xlsx`, `ABS_643201_Dwellings_Sep2026.xlsx`). Welfare gains use the Harberger quadratic triangle / trapezoid rule ($\\overline{\\text{MEB}}(f) = (1 - f/2)\\text{MEB}_0$, so full repeal evaluates at $0.5 \\times \\text{MEB}_0$ rather than marginal MEB) calibrated to Cao et al. (2015) and Murphy (2016).",
+        "> **State Repeal Conditionality:** A Commonwealth Bill can only authorise and fund voluntary transition grants under Part 3D of the *Federal Financial Relations Act 2009* and s 96 of the Constitution. Actual repeal of conveyancing stamp duty and insurance taxes requires voluntary State and Territory legislation; `S3_Integrated_Ceiling` (100% national State participation) is a conditional ceiling, not a unilateral Commonwealth certainty.",
         "",
         "## 1. Empirical Deadweight Loss Ranking of Major Australian Taxes (2024-25 Actuals)",
         "",
-        "| Rank | Tax Instrument | 2024-25 Actual ($B) | MEB Low (¢/$) | MEB Central (¢/$) | MEB High (¢/$) | Implied Marginal DWL ($B/yr, Central) | Primary Source |",
+        "| Rank | Tax Instrument | 2024-25 Actual ($B) | MEB Low (¢/$) | MEB Central (¢/$) | MEB High (¢/$) | Implied Harberger Total DWL ($B/yr, 0.5×MEB) | Primary Source |",
         "|---:|---|---:|---:|---:|---:|---:|---|",
     ]
     for i, r in enumerate(meb_ranking, 1):
         lines.append(
-            f"| {i} | {r['tax']} | {r['revenue_2024_25_bn']:.2f} | {r['meb_low']*100:.0f} | {r['meb_central']*100:.0f} | {r['meb_high']*100:.0f} | {r['implied_marginal_dwl_bn']:.2f} | {r['source_ref']} |"
+            f"| {i} | {r['tax']} | {r['revenue_2024_25_bn']:.2f} | {r['meb_low']*100:.0f} | {r['meb_central']*100:.0f} | {r['meb_high']*100:.0f} | {r['implied_harberger_total_dwl_bn']:.2f} | {r['source_ref']} |"
         )
 
     lines += [
@@ -592,6 +609,17 @@ def write_summary_md(meb_ranking, scenarios, base):
 def main():
     base = load_verified_baselines()
     meb_ranking, scenarios = run_scenarios(base)
+
+    # Mandatory baseline sanity assertion: S0_Baseline must be strictly 0.0 in all incremental columns
+    s0 = next(s for s in scenarios if s["name"] == "S0_Baseline")
+    for k, v in s0["cumulative_10yr"].items():
+        if k not in ("gdp_window_bn", "distributional_profile"):
+            assert v == 0.0, f"S0_Baseline cumulative_10yr[{k!r}] must be 0.0, got {v}"
+    for y in s0["yearly"]:
+        for k, v in y.items():
+            if k not in ("year", "gdp_bn"):
+                assert v == 0.0, f"S0_Baseline yearly {y['year']}[{k!r}] must be 0.0, got {v}"
+
     out = {
         "verified_baselines": {
             "abs_2024_25_m": {k: v["val_2024_25_m"] for k, v in base["abs"].items()},

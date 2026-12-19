@@ -551,6 +551,62 @@
       }
     },
     "fair_work_act_2009_v2": {
+      "327A": {
+        "found": true,
+        "start_line": 1975,
+        "heading": "L01975: 327A  Offence\u2014failing to pay certain amounts as required",
+        "xref_count": 17,
+        "verbatim_lines": [
+          "L01975: 327A  Offence\u2014failing to pay certain amounts as required",
+          "L01976: (1)An employer commits an offence if:",
+          "L01977: (a)the employer is required to pay an amount (a required amount) to, on behalf of, or for the benefit of, an employee under:",
+          "L01978: (i)this Act; or",
+          "L01979: (ii)a fair work instrument; or",
+          "L01980: (iii)a transitional instrument (as continued in existence by Schedule\u00a03 to the Transitional Act); and",
+          "L01981: (b)the required amount is not an amount covered by subsection\u00a0(2); and",
+          "L01982: (c)the employer engages in conduct; and",
+          "L01983: (d)the conduct results in a failure to pay the required amount to, on behalf of, or for the benefit of, the employee in full on or before the day when the required amount is due for payment.",
+          "L01984: Note 1:For the penalty for an offence against this subsection, see subsection\u00a0(5).",
+          "L01985: Note 2:A single payment to, on behalf of, or for the benefit of, an employee in relation to a particular period may comprise more than one required amount. For example, a single payment consisting of:",
+          "L01986: (a)a required amount referable to wages earned during the period; and",
+          "L01987: (b)a required amount referable to paid leave taken during the period.",
+          "L01988: (2)For the purposes of paragraph\u00a0(1)(b), an amount is covered by this subsection if:",
+          "L01989: (a)either of the following apply:",
+          "L01990: (i)the employee is a national system employee only because of section\u00a030C or 30M (which extend the meaning of national system employee);",
+          "L01991: (ii)the employer is a national system employer only because of section\u00a030D or 30N (which extend the meaning of national system employer); and",
+          "L01992: (b)the amount is:",
+          "L01993: (i)a contribution payable to a superannuation fund for the benefit of the employee; or",
+          "L01994: (ii)referable to the employee taking a period of long service leave; or"
+        ]
+      },
+      "327B": {
+        "found": true,
+        "start_line": 2028,
+        "heading": "L02028: 327B  The Voluntary Small Business Wage Compliance Code",
+        "xref_count": 2,
+        "verbatim_lines": [
+          "L02028: 327B  The Voluntary Small Business Wage Compliance Code",
+          "L02029: (1)The Minister may, by legislative instrument, declare a Voluntary Small Business Wage Compliance Code.",
+          "L02030: (2)If the Fair Work Ombudsman is satisfied that a small business employer complied with the Voluntary Small Business Wage Compliance Code in relation to a failure by the employer to pay an amount to, on behalf of, or for the benefit of, an employee, the Fair Work Ombudsman must not:",
+          "L02031: (a)refer any conduct that resulted in the failure to the Director of Public Prosecutions or the Australian Federal Police for action in relation to a possible offence against subsection\u00a0327A(1); or",
+          "L02032: (b)enter into a cooperation agreement with the employer that covers any conduct that resulted in the failure.",
+          "L02033: (3)The Fair Work Ombudsman must give the employer written notice of a decision under subsection\u00a0(2).",
+          "L02034: (4)Subsection\u00a0(2) does not affect:",
+          "L02035: (a)the power of an inspector to institute or continue civil proceedings in relation to the conduct; or",
+          "L02036: (b)the power of the Fair Work Ombudsman to accept an enforceable undertaking under section\u00a0715 in relation to the conduct; or",
+          "L02037: (c)the power of an inspector to give a notice under section\u00a0716 in relation to the conduct; or",
+          "L02038: (d)any other power or function of the Fair Work Ombudsman or an inspector that is not mentioned in paragraph\u00a0(2)(a) or (b) of this section.",
+          "L02039: 327C  Commencing proceedings for certain offences against this Act",
+          "L02040: (1)Proceedings for an offence against:",
+          "L02041: (a)subsection\u00a0327A(1) (offence for failing to pay amounts as required); or",
+          "L02042: (b)a related offence provision, to the extent that the related offence provision relates to an offence against subsection\u00a0327A(1);",
+          "L02043: may be commenced only by the Director of Public Prosecutions or the Australian Federal Police.",
+          "L02044: (2)Despite anything in any other law, proceedings for an offence against a provision referred to in paragraph\u00a0(1)(a) or (b) may be commenced at any time within 6 years after the commission of the offence.",
+          "L02045: Division\u00a03\u2014Guarantee of annual earnings",
+          "L02046: 328  Employer obligations in relation to guarantee of annual earnings",
+          "L02047: Employer must comply with guarantee"
+        ]
+      },
       "535": {
         "found": true,
         "start_line": 5002,
@@ -755,5 +811,35 @@
         "sample": []
       }
     }
+  },
+  "legislation_act_2003_freshness": {
+    "titleId": "C2004A01224",
+    "name": "Legislation Act 2003",
+    "status": "InForce",
+    "isInForce": true,
+    "hasCommencedUnincorporatedAmendments": false,
+    "latest_registerId": "C2019C00084",
+    "compilationNumber": "39",
+    "start": "2019-02-24T00:00:00",
+    "end": null,
+    "isLatest": true,
+    "isCurrent": true,
+    "raw_top_version_keys": [
+      "titleId",
+      "start",
+      "retrospectiveStart",
+      "end",
+      "retrospectiveEnd",
+      "isCurrent",
+      "isLatest",
+      "name",
+      "status",
+      "registerId",
+      "registeredAt",
+      "compilationNumber",
+      "publishComments",
+      "hasUnincorporatedAmendments",
+      "reasons"
+    ]
   }
 }

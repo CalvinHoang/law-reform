@@ -105,7 +105,7 @@
       "meb_low": 0.6,
       "meb_central": 0.8,
       "meb_high": 0.95,
-      "implied_marginal_dwl_bn": 27.56,
+      "implied_harberger_total_dwl_bn": 13.78,
       "source_ref": "ABS 55060DO001 Table_10 R35"
     },
     {
@@ -114,7 +114,7 @@
       "meb_low": 0.55,
       "meb_central": 0.7,
       "meb_high": 0.85,
-      "implied_marginal_dwl_bn": 6.87,
+      "implied_harberger_total_dwl_bn": 3.43,
       "source_ref": "ABS 55060DO001 Table_10 R32"
     },
     {
@@ -123,7 +123,7 @@
       "meb_low": 0.35,
       "meb_central": 0.5,
       "meb_high": 0.65,
-      "implied_marginal_dwl_bn": 69.38,
+      "implied_harberger_total_dwl_bn": 34.69,
       "source_ref": "Budget 2026-27 BP1 s5 t1"
     },
     {
@@ -132,7 +132,7 @@
       "meb_low": 0.18,
       "meb_central": 0.26,
       "meb_high": 0.36,
-      "implied_marginal_dwl_bn": 10.84,
+      "implied_harberger_total_dwl_bn": 5.42,
       "source_ref": "ABS 55060DO001 Table_10 R07"
     },
     {
@@ -141,7 +141,7 @@
       "meb_low": 0.19,
       "meb_central": 0.25,
       "meb_high": 0.35,
-      "implied_marginal_dwl_bn": 84.58,
+      "implied_harberger_total_dwl_bn": 42.29,
       "source_ref": "Budget 2026-27 BP1 s5 t1"
     },
     {
@@ -150,7 +150,7 @@
       "meb_low": 0.12,
       "meb_central": 0.18,
       "meb_high": 0.22,
-      "implied_marginal_dwl_bn": 16.26,
+      "implied_harberger_total_dwl_bn": 8.13,
       "source_ref": "Budget 2026-27 BP1 s5 t1"
     },
     {
@@ -159,7 +159,7 @@
       "meb_low": -0.05,
       "meb_central": 0.04,
       "meb_high": 0.1,
-      "implied_marginal_dwl_bn": 0.8,
+      "implied_harberger_total_dwl_bn": 0.4,
       "source_ref": "ABS 55060DO001 Table_10 R11"
     }
   ],
@@ -406,10 +406,10 @@
         "state_static_net_bn": 0.0,
         "consolidated_static_net_bn": 1.44,
         "consolidated_net_pct_gdp": 0.0036,
-        "welfare_gain_low_bn": 103.49,
-        "welfare_gain_central_bn": 104.31,
-        "welfare_gain_high_bn": 111.79,
-        "welfare_gain_central_pct_gdp": 0.261,
+        "welfare_gain_low_bn": 98.59,
+        "welfare_gain_central_bn": 100.9,
+        "welfare_gain_high_bn": 109.74,
+        "welfare_gain_central_pct_gdp": 0.252,
         "emtr_housing_business_wedge_reduction_pp": 5.8,
         "distributional_profile": "Strongly progressive (top 2 deciles fund wage-earner bracket relief & business capital deepening)"
       },
@@ -430,9 +430,9 @@
           "cth_static_net_bn": 1.09,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 1.09,
-          "welfare_gain_low_bn": 5.43,
-          "welfare_gain_central_bn": 5.95,
-          "welfare_gain_high_bn": 6.57
+          "welfare_gain_low_bn": 5.2,
+          "welfare_gain_central_bn": 5.77,
+          "welfare_gain_high_bn": 6.42
         },
         {
           "year": "2028-29",
@@ -450,9 +450,9 @@
           "cth_static_net_bn": 1.93,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 1.93,
-          "welfare_gain_low_bn": 6.14,
-          "welfare_gain_central_bn": 6.48,
-          "welfare_gain_high_bn": 7.0
+          "welfare_gain_low_bn": 5.89,
+          "welfare_gain_central_bn": 6.29,
+          "welfare_gain_high_bn": 6.88
         },
         {
           "year": "2029-30",
@@ -470,9 +470,9 @@
           "cth_static_net_bn": 2.46,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 2.46,
-          "welfare_gain_low_bn": 7.06,
-          "welfare_gain_central_bn": 7.23,
-          "welfare_gain_high_bn": 7.71
+          "welfare_gain_low_bn": 6.77,
+          "welfare_gain_central_bn": 7.04,
+          "welfare_gain_high_bn": 7.6
         },
         {
           "year": "2030-31",
@@ -490,9 +490,9 @@
           "cth_static_net_bn": 2.13,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 2.13,
-          "welfare_gain_low_bn": 8.07,
-          "welfare_gain_central_bn": 8.16,
-          "welfare_gain_high_bn": 8.67
+          "welfare_gain_low_bn": 7.74,
+          "welfare_gain_central_bn": 7.95,
+          "welfare_gain_high_bn": 8.56
         },
         {
           "year": "2031-32",
@@ -510,9 +510,9 @@
           "cth_static_net_bn": 1.75,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 1.75,
-          "welfare_gain_low_bn": 9.15,
-          "welfare_gain_central_bn": 9.16,
-          "welfare_gain_high_bn": 9.71
+          "welfare_gain_low_bn": 8.77,
+          "welfare_gain_central_bn": 8.91,
+          "welfare_gain_high_bn": 9.58
         },
         {
           "year": "2032-33",
@@ -530,9 +530,9 @@
           "cth_static_net_bn": 0.98,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 0.98,
-          "welfare_gain_low_bn": 10.44,
-          "welfare_gain_central_bn": 10.41,
-          "welfare_gain_high_bn": 11.05
+          "welfare_gain_low_bn": 9.99,
+          "welfare_gain_central_bn": 10.1,
+          "welfare_gain_high_bn": 10.89
         },
         {
           "year": "2033-34",
@@ -550,9 +550,9 @@
           "cth_static_net_bn": 0.12,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 0.12,
-          "welfare_gain_low_bn": 11.85,
-          "welfare_gain_central_bn": 11.76,
-          "welfare_gain_high_bn": 12.51
+          "welfare_gain_low_bn": 11.29,
+          "welfare_gain_central_bn": 11.38,
+          "welfare_gain_high_bn": 12.3
         },
         {
           "year": "2034-35",
@@ -570,9 +570,9 @@
           "cth_static_net_bn": -1.01,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": -1.01,
-          "welfare_gain_low_bn": 13.42,
-          "welfare_gain_central_bn": 13.3,
-          "welfare_gain_high_bn": 14.2
+          "welfare_gain_low_bn": 12.75,
+          "welfare_gain_central_bn": 12.84,
+          "welfare_gain_high_bn": 13.93
         },
         {
           "year": "2035-36",
@@ -590,9 +590,9 @@
           "cth_static_net_bn": -2.94,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": -2.94,
-          "welfare_gain_low_bn": 15.08,
-          "welfare_gain_central_bn": 15.01,
-          "welfare_gain_high_bn": 16.14
+          "welfare_gain_low_bn": 14.28,
+          "welfare_gain_central_bn": 14.45,
+          "welfare_gain_high_bn": 15.79
         },
         {
           "year": "2036-37",
@@ -610,9 +610,9 @@
           "cth_static_net_bn": -5.06,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": -5.06,
-          "welfare_gain_low_bn": 16.86,
-          "welfare_gain_central_bn": 16.85,
-          "welfare_gain_high_bn": 18.23
+          "welfare_gain_low_bn": 15.92,
+          "welfare_gain_central_bn": 16.17,
+          "welfare_gain_high_bn": 17.78
         }
       ]
     },
@@ -632,10 +632,10 @@
         "state_static_net_bn": 0.0,
         "consolidated_static_net_bn": -0.99,
         "consolidated_net_pct_gdp": -0.0025,
-        "welfare_gain_low_bn": 319.84,
-        "welfare_gain_central_bn": 368.12,
-        "welfare_gain_high_bn": 411.17,
-        "welfare_gain_central_pct_gdp": 0.92,
+        "welfare_gain_low_bn": 181.06,
+        "welfare_gain_central_bn": 208.99,
+        "welfare_gain_high_bn": 233.07,
+        "welfare_gain_central_pct_gdp": 0.522,
         "emtr_housing_business_wedge_reduction_pp": 7.2,
         "distributional_profile": "Moderately progressive with pensioner deferral (lowers upfront home-purchase deposit barrier by ~$35k\u2013$50k)"
       },
@@ -656,9 +656,9 @@
           "cth_static_net_bn": 2.17,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 2.17,
-          "welfare_gain_low_bn": 5.66,
-          "welfare_gain_central_bn": 6.25,
-          "welfare_gain_high_bn": 6.77
+          "welfare_gain_low_bn": 5.08,
+          "welfare_gain_central_bn": 5.88,
+          "welfare_gain_high_bn": 6.52
         },
         {
           "year": "2028-29",
@@ -676,9 +676,9 @@
           "cth_static_net_bn": 1.58,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 1.58,
-          "welfare_gain_low_bn": 11.47,
-          "welfare_gain_central_bn": 12.98,
-          "welfare_gain_high_bn": 14.3
+          "welfare_gain_low_bn": 9.46,
+          "welfare_gain_central_bn": 11.12,
+          "welfare_gain_high_bn": 12.47
         },
         {
           "year": "2029-30",
@@ -696,9 +696,9 @@
           "cth_static_net_bn": 1.3,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 1.3,
-          "welfare_gain_low_bn": 17.91,
-          "welfare_gain_central_bn": 20.39,
-          "welfare_gain_high_bn": 22.58
+          "welfare_gain_low_bn": 13.44,
+          "welfare_gain_central_bn": 15.76,
+          "welfare_gain_high_bn": 17.68
         },
         {
           "year": "2030-31",
@@ -716,9 +716,9 @@
           "cth_static_net_bn": 0.46,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 0.46,
-          "welfare_gain_low_bn": 24.96,
-          "welfare_gain_central_bn": 28.54,
-          "welfare_gain_high_bn": 31.73
+          "welfare_gain_low_bn": 16.89,
+          "welfare_gain_central_bn": 19.68,
+          "welfare_gain_high_bn": 21.99
         },
         {
           "year": "2031-32",
@@ -736,9 +736,9 @@
           "cth_static_net_bn": -0.89,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": -0.89,
-          "welfare_gain_low_bn": 32.46,
-          "welfare_gain_central_bn": 37.31,
-          "welfare_gain_high_bn": 41.63
+          "welfare_gain_low_bn": 19.51,
+          "welfare_gain_central_bn": 22.56,
+          "welfare_gain_high_bn": 25.12
         },
         {
           "year": "2032-33",
@@ -756,9 +756,9 @@
           "cth_static_net_bn": -1.83,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": -1.83,
-          "welfare_gain_low_bn": 38.77,
-          "welfare_gain_central_bn": 44.77,
-          "welfare_gain_high_bn": 50.08
+          "welfare_gain_low_bn": 21.24,
+          "welfare_gain_central_bn": 24.46,
+          "welfare_gain_high_bn": 27.22
         },
         {
           "year": "2033-34",
@@ -776,9 +776,9 @@
           "cth_static_net_bn": -2.06,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": -2.06,
-          "welfare_gain_low_bn": 43.94,
-          "welfare_gain_central_bn": 50.84,
-          "welfare_gain_high_bn": 56.95
+          "welfare_gain_low_bn": 22.37,
+          "welfare_gain_central_bn": 25.63,
+          "welfare_gain_high_bn": 28.49
         },
         {
           "year": "2034-35",
@@ -796,9 +796,9 @@
           "cth_static_net_bn": -1.4,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": -1.4,
-          "welfare_gain_low_bn": 45.95,
-          "welfare_gain_central_bn": 53.13,
-          "welfare_gain_high_bn": 59.53
+          "welfare_gain_low_bn": 23.26,
+          "welfare_gain_central_bn": 26.71,
+          "welfare_gain_high_bn": 29.77
         },
         {
           "year": "2035-36",
@@ -816,9 +816,9 @@
           "cth_static_net_bn": -0.92,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": -0.92,
-          "welfare_gain_low_bn": 48.13,
-          "welfare_gain_central_bn": 55.62,
-          "welfare_gain_high_bn": 62.34
+          "welfare_gain_low_bn": 24.29,
+          "welfare_gain_central_bn": 27.93,
+          "welfare_gain_high_bn": 31.18
         },
         {
           "year": "2036-37",
@@ -836,9 +836,9 @@
           "cth_static_net_bn": 0.59,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 0.59,
-          "welfare_gain_low_bn": 50.59,
-          "welfare_gain_central_bn": 58.3,
-          "welfare_gain_high_bn": 65.26
+          "welfare_gain_low_bn": 25.53,
+          "welfare_gain_central_bn": 29.27,
+          "welfare_gain_high_bn": 32.64
         }
       ]
     },
@@ -858,10 +858,10 @@
         "state_static_net_bn": 0.0,
         "consolidated_static_net_bn": -0.38,
         "consolidated_net_pct_gdp": -0.001,
-        "welfare_gain_low_bn": 456.57,
-        "welfare_gain_central_bn": 510.2,
-        "welfare_gain_high_bn": 565.26,
-        "welfare_gain_central_pct_gdp": 1.275,
+        "welfare_gain_low_bn": 307.91,
+        "welfare_gain_central_bn": 343.92,
+        "welfare_gain_high_bn": 382.64,
+        "welfare_gain_central_pct_gdp": 0.859,
         "emtr_housing_business_wedge_reduction_pp": 14.5,
         "distributional_profile": "Progressive (top 2 deciles bear MRE cap & super harmonisation; broad middle benefits from PIT indexation & zero stamp duty; pensioners protected via deferral)"
       },
@@ -882,9 +882,9 @@
           "cth_static_net_bn": 4.76,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 4.76,
-          "welfare_gain_low_bn": 11.18,
-          "welfare_gain_central_bn": 12.19,
-          "welfare_gain_high_bn": 13.21
+          "welfare_gain_low_bn": 10.3,
+          "welfare_gain_central_bn": 11.62,
+          "welfare_gain_high_bn": 12.86
         },
         {
           "year": "2028-29",
@@ -902,9 +902,9 @@
           "cth_static_net_bn": 3.86,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 3.86,
-          "welfare_gain_low_bn": 18.43,
-          "welfare_gain_central_bn": 20.38,
-          "welfare_gain_high_bn": 22.34
+          "welfare_gain_low_bn": 16.01,
+          "welfare_gain_central_bn": 18.24,
+          "welfare_gain_high_bn": 20.36
         },
         {
           "year": "2029-30",
@@ -922,9 +922,9 @@
           "cth_static_net_bn": 2.95,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 2.95,
-          "welfare_gain_low_bn": 26.54,
-          "welfare_gain_central_bn": 29.53,
-          "welfare_gain_high_bn": 32.54
+          "welfare_gain_low_bn": 21.52,
+          "welfare_gain_central_bn": 24.53,
+          "welfare_gain_high_bn": 27.42
         },
         {
           "year": "2030-31",
@@ -942,9 +942,9 @@
           "cth_static_net_bn": 1.15,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 1.15,
-          "welfare_gain_low_bn": 35.51,
-          "welfare_gain_central_bn": 39.73,
-          "welfare_gain_high_bn": 43.97
+          "welfare_gain_low_bn": 26.72,
+          "welfare_gain_central_bn": 30.36,
+          "welfare_gain_high_bn": 33.93
         },
         {
           "year": "2031-32",
@@ -962,9 +962,9 @@
           "cth_static_net_bn": -1.21,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": -1.21,
-          "welfare_gain_low_bn": 45.23,
-          "welfare_gain_central_bn": 50.83,
-          "welfare_gain_high_bn": 56.45
+          "welfare_gain_low_bn": 31.35,
+          "welfare_gain_central_bn": 35.4,
+          "welfare_gain_high_bn": 39.51
         },
         {
           "year": "2032-33",
@@ -982,9 +982,9 @@
           "cth_static_net_bn": -1.76,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": -1.76,
-          "welfare_gain_low_bn": 53.39,
-          "welfare_gain_central_bn": 59.99,
-          "welfare_gain_high_bn": 66.6
+          "welfare_gain_low_bn": 34.78,
+          "welfare_gain_central_bn": 38.9,
+          "welfare_gain_high_bn": 43.24
         },
         {
           "year": "2033-34",
@@ -1002,9 +1002,9 @@
           "cth_static_net_bn": -2.43,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": -2.43,
-          "welfare_gain_low_bn": 60.35,
-          "welfare_gain_central_bn": 67.78,
-          "welfare_gain_high_bn": 75.26
+          "welfare_gain_low_bn": 37.56,
+          "welfare_gain_central_bn": 41.68,
+          "welfare_gain_high_bn": 46.24
         },
         {
           "year": "2034-35",
@@ -1022,9 +1022,9 @@
           "cth_static_net_bn": -1.58,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": -1.58,
-          "welfare_gain_low_bn": 64.43,
-          "welfare_gain_central_bn": 72.02,
-          "welfare_gain_high_bn": 79.85
+          "welfare_gain_low_bn": 40.35,
+          "welfare_gain_central_bn": 44.59,
+          "welfare_gain_high_bn": 49.44
         },
         {
           "year": "2035-36",
@@ -1042,9 +1042,9 @@
           "cth_static_net_bn": -2.54,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": -2.54,
-          "welfare_gain_low_bn": 68.57,
-          "welfare_gain_central_bn": 76.5,
-          "welfare_gain_high_bn": 84.87
+          "welfare_gain_low_bn": 43.17,
+          "welfare_gain_central_bn": 47.67,
+          "welfare_gain_high_bn": 52.96
         },
         {
           "year": "2036-37",
@@ -1062,9 +1062,9 @@
           "cth_static_net_bn": -3.59,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": -3.59,
-          "welfare_gain_low_bn": 72.94,
-          "welfare_gain_central_bn": 81.24,
-          "welfare_gain_high_bn": 90.17
+          "welfare_gain_low_bn": 46.15,
+          "welfare_gain_central_bn": 50.93,
+          "welfare_gain_high_bn": 56.69
         }
       ]
     },
@@ -1084,10 +1084,10 @@
         "state_static_net_bn": 0.0,
         "consolidated_static_net_bn": -0.3,
         "consolidated_net_pct_gdp": -0.0008,
-        "welfare_gain_low_bn": 365.25,
-        "welfare_gain_central_bn": 408.16,
-        "welfare_gain_high_bn": 452.21,
-        "welfare_gain_central_pct_gdp": 1.02,
+        "welfare_gain_low_bn": 268.31,
+        "welfare_gain_central_bn": 303.18,
+        "welfare_gain_high_bn": 338.93,
+        "welfare_gain_central_pct_gdp": 0.758,
         "emtr_housing_business_wedge_reduction_pp": 11.6,
         "distributional_profile": "Progressive; accounts for 20% state opt-in lag and behavioral/grandfathering leakage"
       },
@@ -1108,9 +1108,9 @@
           "cth_static_net_bn": 3.81,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 3.81,
-          "welfare_gain_low_bn": 8.95,
-          "welfare_gain_central_bn": 9.76,
-          "welfare_gain_high_bn": 10.57
+          "welfare_gain_low_bn": 8.35,
+          "welfare_gain_central_bn": 9.41,
+          "welfare_gain_high_bn": 10.4
         },
         {
           "year": "2028-29",
@@ -1128,9 +1128,9 @@
           "cth_static_net_bn": 3.09,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 3.09,
-          "welfare_gain_low_bn": 14.75,
-          "welfare_gain_central_bn": 16.31,
-          "welfare_gain_high_bn": 17.87
+          "welfare_gain_low_bn": 13.13,
+          "welfare_gain_central_bn": 14.98,
+          "welfare_gain_high_bn": 16.72
         },
         {
           "year": "2029-30",
@@ -1148,9 +1148,9 @@
           "cth_static_net_bn": 2.36,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 2.36,
-          "welfare_gain_low_bn": 21.23,
-          "welfare_gain_central_bn": 23.62,
-          "welfare_gain_high_bn": 26.03
+          "welfare_gain_low_bn": 17.93,
+          "welfare_gain_central_bn": 20.5,
+          "welfare_gain_high_bn": 22.94
         },
         {
           "year": "2030-31",
@@ -1168,9 +1168,9 @@
           "cth_static_net_bn": 0.92,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 0.92,
-          "welfare_gain_low_bn": 28.41,
-          "welfare_gain_central_bn": 31.79,
-          "welfare_gain_high_bn": 35.18
+          "welfare_gain_low_bn": 22.65,
+          "welfare_gain_central_bn": 25.89,
+          "welfare_gain_high_bn": 29.01
         },
         {
           "year": "2031-32",
@@ -1188,9 +1188,9 @@
           "cth_static_net_bn": -0.97,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": -0.97,
-          "welfare_gain_low_bn": 36.19,
-          "welfare_gain_central_bn": 40.66,
-          "welfare_gain_high_bn": 45.16
+          "welfare_gain_low_bn": 27.13,
+          "welfare_gain_central_bn": 30.92,
+          "welfare_gain_high_bn": 34.66
         },
         {
           "year": "2032-33",
@@ -1208,9 +1208,9 @@
           "cth_static_net_bn": -1.41,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": -1.41,
-          "welfare_gain_low_bn": 42.71,
-          "welfare_gain_central_bn": 48.0,
-          "welfare_gain_high_bn": 53.28
+          "welfare_gain_low_bn": 30.59,
+          "welfare_gain_central_bn": 34.66,
+          "welfare_gain_high_bn": 38.75
         },
         {
           "year": "2033-34",
@@ -1228,9 +1228,9 @@
           "cth_static_net_bn": -1.94,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": -1.94,
-          "welfare_gain_low_bn": 48.28,
-          "welfare_gain_central_bn": 54.22,
-          "welfare_gain_high_bn": 60.21
+          "welfare_gain_low_bn": 33.45,
+          "welfare_gain_central_bn": 37.72,
+          "welfare_gain_high_bn": 42.13
         },
         {
           "year": "2034-35",
@@ -1248,9 +1248,9 @@
           "cth_static_net_bn": -1.26,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": -1.26,
-          "welfare_gain_low_bn": 51.54,
-          "welfare_gain_central_bn": 57.61,
-          "welfare_gain_high_bn": 63.88
+          "welfare_gain_low_bn": 35.86,
+          "welfare_gain_central_bn": 40.27,
+          "welfare_gain_high_bn": 44.95
         },
         {
           "year": "2035-36",
@@ -1268,9 +1268,9 @@
           "cth_static_net_bn": -2.03,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": -2.03,
-          "welfare_gain_low_bn": 54.85,
-          "welfare_gain_central_bn": 61.2,
-          "welfare_gain_high_bn": 67.89
+          "welfare_gain_low_bn": 38.31,
+          "welfare_gain_central_bn": 42.98,
+          "welfare_gain_high_bn": 48.04
         },
         {
           "year": "2036-37",
@@ -1288,9 +1288,9 @@
           "cth_static_net_bn": -2.87,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": -2.87,
-          "welfare_gain_low_bn": 58.35,
-          "welfare_gain_central_bn": 64.99,
-          "welfare_gain_high_bn": 72.14
+          "welfare_gain_low_bn": 40.9,
+          "welfare_gain_central_bn": 45.84,
+          "welfare_gain_high_bn": 51.32
         }
       ]
     },
@@ -1310,10 +1310,10 @@
         "state_static_net_bn": 0.0,
         "consolidated_static_net_bn": 124.0,
         "consolidated_net_pct_gdp": 0.3098,
-        "welfare_gain_low_bn": 502.01,
-        "welfare_gain_central_bn": 556.31,
-        "welfare_gain_high_bn": 622.91,
-        "welfare_gain_central_pct_gdp": 1.39,
+        "welfare_gain_low_bn": 355.43,
+        "welfare_gain_central_bn": 401.49,
+        "welfare_gain_high_bn": 456.65,
+        "welfare_gain_central_pct_gdp": 1.003,
         "emtr_housing_business_wedge_reduction_pp": 18.8,
         "distributional_profile": "REGRESSIVE WARNING (Distributional Inflection Point): GST base-broadening hits bottom 3 deciles unless ~30% recycled into welfare/pension offsets"
       },
@@ -1334,9 +1334,9 @@
           "cth_static_net_bn": 6.88,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 6.88,
-          "welfare_gain_low_bn": 12.16,
-          "welfare_gain_central_bn": 13.37,
-          "welfare_gain_high_bn": 14.86
+          "welfare_gain_low_bn": 11.57,
+          "welfare_gain_central_bn": 13.34,
+          "welfare_gain_high_bn": 15.18
         },
         {
           "year": "2028-29",
@@ -1354,9 +1354,9 @@
           "cth_static_net_bn": 8.94,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 8.94,
-          "welfare_gain_low_bn": 20.03,
-          "welfare_gain_central_bn": 22.15,
-          "welfare_gain_high_bn": 24.76
+          "welfare_gain_low_bn": 18.03,
+          "welfare_gain_central_bn": 20.88,
+          "welfare_gain_high_bn": 23.9
         },
         {
           "year": "2029-30",
@@ -1374,9 +1374,9 @@
           "cth_static_net_bn": 11.28,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 11.28,
-          "welfare_gain_low_bn": 28.98,
-          "welfare_gain_central_bn": 32.09,
-          "welfare_gain_high_bn": 35.94
+          "welfare_gain_low_bn": 24.48,
+          "welfare_gain_central_bn": 28.24,
+          "welfare_gain_high_bn": 32.31
         },
         {
           "year": "2030-31",
@@ -1394,9 +1394,9 @@
           "cth_static_net_bn": 13.06,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 13.06,
-          "welfare_gain_low_bn": 39.25,
-          "welfare_gain_central_bn": 43.5,
-          "welfare_gain_high_bn": 48.76
+          "welfare_gain_low_bn": 30.86,
+          "welfare_gain_central_bn": 35.38,
+          "welfare_gain_high_bn": 40.43
         },
         {
           "year": "2031-32",
@@ -1414,9 +1414,9 @@
           "cth_static_net_bn": 12.04,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 12.04,
-          "welfare_gain_low_bn": 50.55,
-          "welfare_gain_central_bn": 56.26,
-          "welfare_gain_high_bn": 63.21
+          "welfare_gain_low_bn": 36.79,
+          "welfare_gain_central_bn": 41.95,
+          "welfare_gain_high_bn": 47.88
         },
         {
           "year": "2032-33",
@@ -1434,9 +1434,9 @@
           "cth_static_net_bn": 12.69,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 12.69,
-          "welfare_gain_low_bn": 59.0,
-          "welfare_gain_central_bn": 65.67,
-          "welfare_gain_high_bn": 73.65
+          "welfare_gain_low_bn": 40.49,
+          "welfare_gain_central_bn": 45.76,
+          "welfare_gain_high_bn": 52.02
         },
         {
           "year": "2033-34",
@@ -1454,9 +1454,9 @@
           "cth_static_net_bn": 12.97,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 12.97,
-          "welfare_gain_low_bn": 66.29,
-          "welfare_gain_central_bn": 73.78,
-          "welfare_gain_high_bn": 82.67
+          "welfare_gain_low_bn": 43.59,
+          "welfare_gain_central_bn": 48.92,
+          "welfare_gain_high_bn": 55.46
         },
         {
           "year": "2034-35",
@@ -1474,9 +1474,9 @@
           "cth_static_net_bn": 15.13,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 15.13,
-          "welfare_gain_low_bn": 70.69,
-          "welfare_gain_central_bn": 78.29,
-          "welfare_gain_high_bn": 87.56
+          "welfare_gain_low_bn": 46.67,
+          "welfare_gain_central_bn": 52.16,
+          "welfare_gain_high_bn": 59.1
         },
         {
           "year": "2035-36",
@@ -1494,9 +1494,9 @@
           "cth_static_net_bn": 15.38,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 15.38,
-          "welfare_gain_low_bn": 75.16,
-          "welfare_gain_central_bn": 83.07,
-          "welfare_gain_high_bn": 92.93
+          "welfare_gain_low_bn": 49.81,
+          "welfare_gain_central_bn": 55.61,
+          "welfare_gain_high_bn": 63.08
         },
         {
           "year": "2036-37",
@@ -1514,9 +1514,9 @@
           "cth_static_net_bn": 15.62,
           "state_static_net_bn": 0.0,
           "consolidated_static_net_bn": 15.62,
-          "welfare_gain_low_bn": 79.88,
-          "welfare_gain_central_bn": 88.12,
-          "welfare_gain_high_bn": 98.59
+          "welfare_gain_low_bn": 53.13,
+          "welfare_gain_central_bn": 59.25,
+          "welfare_gain_high_bn": 67.29
         }
       ]
     }

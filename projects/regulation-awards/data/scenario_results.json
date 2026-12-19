@@ -1,6 +1,9 @@
 {
+  "model_version": "v2_non_double_counted_production_function",
   "window": "FY2026-27 to FY2035-36 (10-year same-window ramped calendar)",
-  "provenance_note": "Empirical base aggregates verified from ABS 5206.0 (Sep 2026), ABS 5260.0.55.002 (2024-25), and ABS 6306.0 (May 2025). Compliance-overhead shares, productivity elasticities, and spillover coefficients are explicit parametric estimates.",
+  "accounting_identity": "Delta_Y(t) = Y_ref(t) - Y_base(t) == Static_Reallocation_Memo(t) + Orthogonal_Dynamic_TFP_Memo(t) (asserted to 1e-9; zero double-counting)",
+  "s0_zero_assertion_passed": true,
+  "provenance_note": "Empirical base aggregates verified from ABS 5206.0 (Sep 2026), ABS 5260.0.55.002 (2024-25), and ABS 6306.0 (May 2025). Compliance-overhead drag theta_0, dynamic TFP elasticities, and spillover coefficients are explicit parametric estimates.",
   "verified_anchor": {
     "gdp_cvm_b": 2866.95,
     "services_gva_b": 1576.94,
@@ -14,114 +17,234 @@
   },
   "scenarios": [
     {
+      "id": "S0_baseline",
+      "name": "S0: Status Quo Baseline (No Reform)",
+      "category": "Baseline",
+      "wage_floor_respected": true,
+      "wage_floor_breach_pct": 0.0,
+      "effective_compliance_reduction_pct": 0.0,
+      "avg_10y_services_g_lift_pp": 0.0,
+      "avg_10y_total_economy_g_lift_pp": 0.0,
+      "steady_dynamic_tfp_lift_services_pp": 0.0,
+      "cum_10y_static_reallocation_memo_b": 0.0,
+      "cum_10y_dyn_tfp_memo_b": 0.0,
+      "cum_10y_gross_gva_lift_b": 0.0,
+      "cum_10y_public_sector_cap_memo_b": 0.0,
+      "cum_10y_net_benefit_low_spillover_b": 0.0,
+      "cum_10y_net_benefit_central_b": 0.0,
+      "cum_10y_net_benefit_high_spillover_b": 0.0,
+      "cum_10y_fiscal_impact_central_b": 0.0,
+      "implementation_cost_10y_b": 0.0,
+      "fy2035_36_annual_net_central_b": 0.0,
+      "yearly": [
+        {
+          "fy": "FY2026-27",
+          "ramp": 0.0,
+          "static_reallocation_memo_b": 0.0,
+          "dyn_tfp_memo_b": 0.0,
+          "gross_gva_lift_b": 0.0,
+          "net_central_b": 0.0,
+          "fiscal_central_b": 0.0
+        },
+        {
+          "fy": "FY2027-28",
+          "ramp": 0.0,
+          "static_reallocation_memo_b": 0.0,
+          "dyn_tfp_memo_b": 0.0,
+          "gross_gva_lift_b": 0.0,
+          "net_central_b": 0.0,
+          "fiscal_central_b": 0.0
+        },
+        {
+          "fy": "FY2028-29",
+          "ramp": 0.0,
+          "static_reallocation_memo_b": 0.0,
+          "dyn_tfp_memo_b": 0.0,
+          "gross_gva_lift_b": 0.0,
+          "net_central_b": 0.0,
+          "fiscal_central_b": 0.0
+        },
+        {
+          "fy": "FY2029-30",
+          "ramp": 0.0,
+          "static_reallocation_memo_b": 0.0,
+          "dyn_tfp_memo_b": 0.0,
+          "gross_gva_lift_b": 0.0,
+          "net_central_b": 0.0,
+          "fiscal_central_b": 0.0
+        },
+        {
+          "fy": "FY2030-31",
+          "ramp": 0.0,
+          "static_reallocation_memo_b": 0.0,
+          "dyn_tfp_memo_b": 0.0,
+          "gross_gva_lift_b": 0.0,
+          "net_central_b": 0.0,
+          "fiscal_central_b": 0.0
+        },
+        {
+          "fy": "FY2031-32",
+          "ramp": 0.0,
+          "static_reallocation_memo_b": 0.0,
+          "dyn_tfp_memo_b": 0.0,
+          "gross_gva_lift_b": 0.0,
+          "net_central_b": 0.0,
+          "fiscal_central_b": 0.0
+        },
+        {
+          "fy": "FY2032-33",
+          "ramp": 0.0,
+          "static_reallocation_memo_b": 0.0,
+          "dyn_tfp_memo_b": 0.0,
+          "gross_gva_lift_b": 0.0,
+          "net_central_b": 0.0,
+          "fiscal_central_b": 0.0
+        },
+        {
+          "fy": "FY2033-34",
+          "ramp": 0.0,
+          "static_reallocation_memo_b": 0.0,
+          "dyn_tfp_memo_b": 0.0,
+          "gross_gva_lift_b": 0.0,
+          "net_central_b": 0.0,
+          "fiscal_central_b": 0.0
+        },
+        {
+          "fy": "FY2034-35",
+          "ramp": 0.0,
+          "static_reallocation_memo_b": 0.0,
+          "dyn_tfp_memo_b": 0.0,
+          "gross_gva_lift_b": 0.0,
+          "net_central_b": 0.0,
+          "fiscal_central_b": 0.0
+        },
+        {
+          "fy": "FY2035-36",
+          "ramp": 0.0,
+          "static_reallocation_memo_b": 0.0,
+          "dyn_tfp_memo_b": 0.0,
+          "gross_gva_lift_b": 0.0,
+          "net_central_b": 0.0,
+          "fiscal_central_b": 0.0
+        }
+      ],
+      "indexation_formula_check": {
+        "weights_sum": 1.0,
+        "sample_wpi": 0.035,
+        "sample_cpi": 0.028,
+        "weighted_basket": 0.0329
+      }
+    },
+    {
       "id": "S1_incremental",
       "name": "S1: Incremental Administrative Tweaks (1.2x)",
       "category": "Incremental",
       "wage_floor_respected": true,
       "wage_floor_breach_pct": 0.0,
       "effective_compliance_reduction_pct": 5.53,
-      "steady_state_services_g_lift_pp": 0.042,
-      "steady_state_non_market_g_lift_pp": 0.034,
-      "steady_state_total_economy_g_lift_pp": 0.028,
-      "cum_10y_comp_savings_b": 24.49,
-      "cum_10y_dyn_gva_lift_b": 26.96,
-      "cum_10y_public_sector_cap_b": 9.81,
-      "cum_10y_net_benefit_low_spillover_b": 49.98,
-      "cum_10y_net_benefit_central_b": 48.69,
-      "cum_10y_net_benefit_high_spillover_b": 47.15,
-      "cum_10y_fiscal_impact_central_b": 19.27,
+      "avg_10y_services_g_lift_pp": 0.032,
+      "avg_10y_total_economy_g_lift_pp": 0.021,
+      "steady_dynamic_tfp_lift_services_pp": 0.017,
+      "cum_10y_static_reallocation_memo_b": 25.3,
+      "cum_10y_dyn_tfp_memo_b": 10.8,
+      "cum_10y_gross_gva_lift_b": 36.09,
+      "cum_10y_public_sector_cap_memo_b": 10.2,
+      "cum_10y_net_benefit_low_spillover_b": 35.01,
+      "cum_10y_net_benefit_central_b": 34.11,
+      "cum_10y_net_benefit_high_spillover_b": 33.03,
+      "cum_10y_fiscal_impact_central_b": 12.29,
       "implementation_cost_10y_b": 0.18,
-      "fy2035_36_annual_net_central_b": 8.89,
+      "fy2035_36_annual_net_central_b": 5.5,
       "yearly": [
         {
           "fy": "FY2026-27",
           "ramp": 0.1,
-          "comp_savings_b": 0.283,
-          "dyn_gva_lift_b": 0.067,
-          "gross_total_b": 0.35,
-          "net_central_b": 0.315,
-          "fiscal_central_b": 0.139
+          "static_reallocation_memo_b": 0.292,
+          "dyn_tfp_memo_b": 0.027,
+          "gross_gva_lift_b": 0.319,
+          "net_central_b": 0.285,
+          "fiscal_central_b": 0.107
         },
         {
           "fy": "FY2027-28",
           "ramp": 0.35,
-          "comp_savings_b": 1.006,
-          "dyn_gva_lift_b": 0.306,
-          "gross_total_b": 1.313,
-          "net_central_b": 1.229,
-          "fiscal_central_b": 0.571
+          "static_reallocation_memo_b": 1.04,
+          "dyn_tfp_memo_b": 0.123,
+          "gross_gva_lift_b": 1.162,
+          "net_central_b": 1.086,
+          "fiscal_central_b": 0.44
         },
         {
           "fy": "FY2028-29",
           "ramp": 0.65,
-          "comp_savings_b": 1.898,
-          "dyn_gva_lift_b": 0.76,
-          "gross_total_b": 2.658,
-          "net_central_b": 2.507,
-          "fiscal_central_b": 1.144
+          "static_reallocation_memo_b": 1.961,
+          "dyn_tfp_memo_b": 0.304,
+          "gross_gva_lift_b": 2.265,
+          "net_central_b": 2.134,
+          "fiscal_central_b": 0.86
         },
         {
           "fy": "FY2029-30",
           "ramp": 0.85,
-          "comp_savings_b": 2.52,
-          "dyn_gva_lift_b": 1.369,
-          "gross_total_b": 3.889,
-          "net_central_b": 3.677,
-          "fiscal_central_b": 1.62
+          "static_reallocation_memo_b": 2.604,
+          "dyn_tfp_memo_b": 0.548,
+          "gross_gva_lift_b": 3.152,
+          "net_central_b": 2.976,
+          "fiscal_central_b": 1.172
         },
         {
           "fy": "FY2030-31",
           "ramp": 1.0,
-          "comp_savings_b": 3.011,
-          "dyn_gva_lift_b": 2.104,
-          "gross_total_b": 5.114,
-          "net_central_b": 4.841,
-          "fiscal_central_b": 2.06
+          "static_reallocation_memo_b": 3.11,
+          "dyn_tfp_memo_b": 0.843,
+          "gross_gva_lift_b": 3.953,
+          "net_central_b": 3.737,
+          "fiscal_central_b": 1.435
         },
         {
           "fy": "FY2031-32",
           "ramp": 1.0,
-          "comp_savings_b": 3.058,
-          "dyn_gva_lift_b": 2.861,
-          "gross_total_b": 5.918,
-          "net_central_b": 5.604,
-          "fiscal_central_b": 2.28
+          "static_reallocation_memo_b": 3.159,
+          "dyn_tfp_memo_b": 1.146,
+          "gross_gva_lift_b": 4.305,
+          "net_central_b": 4.071,
+          "fiscal_central_b": 1.506
         },
         {
           "fy": "FY2032-33",
           "ramp": 1.0,
-          "comp_savings_b": 3.105,
-          "dyn_gva_lift_b": 3.641,
-          "gross_total_b": 6.746,
-          "net_central_b": 6.391,
-          "fiscal_central_b": 2.507
+          "static_reallocation_memo_b": 3.208,
+          "dyn_tfp_memo_b": 1.458,
+          "gross_gva_lift_b": 4.666,
+          "net_central_b": 4.415,
+          "fiscal_central_b": 1.579
         },
         {
           "fy": "FY2033-34",
           "ramp": 1.0,
-          "comp_savings_b": 3.153,
-          "dyn_gva_lift_b": 4.446,
-          "gross_total_b": 7.599,
-          "net_central_b": 7.201,
-          "fiscal_central_b": 2.74
+          "static_reallocation_memo_b": 3.257,
+          "dyn_tfp_memo_b": 1.78,
+          "gross_gva_lift_b": 5.038,
+          "net_central_b": 4.768,
+          "fiscal_central_b": 1.654
         },
         {
           "fy": "FY2034-35",
           "ramp": 1.0,
-          "comp_savings_b": 3.202,
-          "dyn_gva_lift_b": 5.274,
-          "gross_total_b": 8.476,
-          "net_central_b": 8.035,
-          "fiscal_central_b": 2.98
+          "static_reallocation_memo_b": 3.308,
+          "dyn_tfp_memo_b": 2.112,
+          "gross_gva_lift_b": 5.42,
+          "net_central_b": 5.131,
+          "fiscal_central_b": 1.73
         },
         {
           "fy": "FY2035-36",
           "ramp": 1.0,
-          "comp_savings_b": 3.252,
-          "dyn_gva_lift_b": 6.128,
-          "gross_total_b": 9.38,
-          "net_central_b": 8.893,
-          "fiscal_central_b": 3.226
+          "static_reallocation_memo_b": 3.359,
+          "dyn_tfp_memo_b": 2.454,
+          "gross_gva_lift_b": 5.813,
+          "net_central_b": 5.504,
+          "fiscal_central_b": 1.809
         }
       ],
       "indexation_formula_check": {
@@ -138,108 +261,109 @@
       "wage_floor_respected": true,
       "wage_floor_breach_pct": 0.0,
       "effective_compliance_reduction_pct": 42.2,
-      "steady_state_services_g_lift_pp": 0.32,
-      "steady_state_non_market_g_lift_pp": 0.28,
-      "steady_state_total_economy_g_lift_pp": 0.208,
-      "cum_10y_comp_savings_b": 187.04,
-      "cum_10y_dyn_gva_lift_b": 204.29,
-      "cum_10y_public_sector_cap_b": 74.92,
-      "cum_10y_net_benefit_low_spillover_b": 375.02,
-      "cum_10y_net_benefit_central_b": 359.37,
-      "cum_10y_net_benefit_high_spillover_b": 340.59,
-      "cum_10y_fiscal_impact_central_b": 142.98,
+      "avg_10y_services_g_lift_pp": 0.248,
+      "avg_10y_total_economy_g_lift_pp": 0.161,
+      "steady_dynamic_tfp_lift_services_pp": 0.14,
+      "cum_10y_static_reallocation_memo_b": 193.22,
+      "cum_10y_dyn_tfp_memo_b": 90.21,
+      "cum_10y_gross_gva_lift_b": 283.43,
+      "cum_10y_public_sector_cap_memo_b": 77.88,
+      "cum_10y_net_benefit_low_spillover_b": 271.44,
+      "cum_10y_net_benefit_central_b": 260.1,
+      "cum_10y_net_benefit_high_spillover_b": 246.5,
+      "cum_10y_fiscal_impact_central_b": 93.01,
       "implementation_cost_10y_b": 0.65,
-      "fy2035_36_annual_net_central_b": 65.64,
+      "fy2035_36_annual_net_central_b": 42.43,
       "yearly": [
         {
           "fy": "FY2026-27",
           "ramp": 0.1,
-          "comp_savings_b": 2.163,
-          "dyn_gva_lift_b": 0.505,
-          "gross_total_b": 2.667,
-          "net_central_b": 2.389,
-          "fiscal_central_b": 1.116
+          "static_reallocation_memo_b": 2.234,
+          "dyn_tfp_memo_b": 0.221,
+          "gross_gva_lift_b": 2.455,
+          "net_central_b": 2.194,
+          "fiscal_central_b": 0.876
         },
         {
           "fy": "FY2027-28",
           "ramp": 0.35,
-          "comp_savings_b": 7.686,
-          "dyn_gva_lift_b": 2.307,
-          "gross_total_b": 9.993,
-          "net_central_b": 9.128,
-          "fiscal_central_b": 4.303
+          "static_reallocation_memo_b": 7.94,
+          "dyn_tfp_memo_b": 1.014,
+          "gross_gva_lift_b": 8.954,
+          "net_central_b": 8.173,
+          "fiscal_central_b": 3.346
         },
         {
           "fy": "FY2028-29",
           "ramp": 0.65,
-          "comp_savings_b": 14.495,
-          "dyn_gva_lift_b": 5.73,
-          "gross_total_b": 20.225,
-          "net_central_b": 18.542,
-          "fiscal_central_b": 8.53
+          "static_reallocation_memo_b": 14.975,
+          "dyn_tfp_memo_b": 2.528,
+          "gross_gva_lift_b": 17.503,
+          "net_central_b": 16.038,
+          "fiscal_central_b": 6.473
         },
         {
           "fy": "FY2029-30",
           "ramp": 0.85,
-          "comp_savings_b": 19.249,
-          "dyn_gva_lift_b": 10.326,
-          "gross_total_b": 29.575,
-          "net_central_b": 27.144,
-          "fiscal_central_b": 12.033
+          "static_reallocation_memo_b": 19.886,
+          "dyn_tfp_memo_b": 4.566,
+          "gross_gva_lift_b": 24.452,
+          "net_central_b": 22.43,
+          "fiscal_central_b": 8.813
         },
         {
           "fy": "FY2030-31",
           "ramp": 1.0,
-          "comp_savings_b": 22.997,
-          "dyn_gva_lift_b": 15.885,
-          "gross_total_b": 38.883,
-          "net_central_b": 35.707,
-          "fiscal_central_b": 15.28
+          "static_reallocation_memo_b": 23.758,
+          "dyn_tfp_memo_b": 7.033,
+          "gross_gva_lift_b": 30.791,
+          "net_central_b": 28.263,
+          "fiscal_central_b": 10.795
         },
         {
           "fy": "FY2031-32",
           "ramp": 1.0,
-          "comp_savings_b": 23.354,
-          "dyn_gva_lift_b": 21.632,
-          "gross_total_b": 44.986,
-          "net_central_b": 41.322,
-          "fiscal_central_b": 16.898
+          "static_reallocation_memo_b": 24.126,
+          "dyn_tfp_memo_b": 9.57,
+          "gross_gva_lift_b": 33.695,
+          "net_central_b": 30.935,
+          "fiscal_central_b": 11.356
         },
         {
           "fy": "FY2032-33",
           "ramp": 1.0,
-          "comp_savings_b": 23.716,
-          "dyn_gva_lift_b": 27.571,
-          "gross_total_b": 51.286,
-          "net_central_b": 47.119,
-          "fiscal_central_b": 18.568
+          "static_reallocation_memo_b": 24.5,
+          "dyn_tfp_memo_b": 12.186,
+          "gross_gva_lift_b": 36.686,
+          "net_central_b": 33.686,
+          "fiscal_central_b": 11.933
         },
         {
           "fy": "FY2033-34",
           "ramp": 1.0,
-          "comp_savings_b": 24.083,
-          "dyn_gva_lift_b": 33.706,
-          "gross_total_b": 57.789,
-          "net_central_b": 53.101,
-          "fiscal_central_b": 20.29
+          "static_reallocation_memo_b": 24.88,
+          "dyn_tfp_memo_b": 14.885,
+          "gross_gva_lift_b": 39.765,
+          "net_central_b": 36.518,
+          "fiscal_central_b": 12.525
         },
         {
           "fy": "FY2034-35",
           "ramp": 1.0,
-          "comp_savings_b": 24.457,
-          "dyn_gva_lift_b": 40.043,
-          "gross_total_b": 64.5,
-          "net_central_b": 59.275,
-          "fiscal_central_b": 22.065
+          "static_reallocation_memo_b": 25.265,
+          "dyn_tfp_memo_b": 17.668,
+          "gross_gva_lift_b": 42.933,
+          "net_central_b": 39.434,
+          "fiscal_central_b": 13.134
         },
         {
           "fy": "FY2035-36",
           "ramp": 1.0,
-          "comp_savings_b": 24.836,
-          "dyn_gva_lift_b": 46.588,
-          "gross_total_b": 71.423,
-          "net_central_b": 65.644,
-          "fiscal_central_b": 23.896
+          "static_reallocation_memo_b": 25.657,
+          "dyn_tfp_memo_b": 20.538,
+          "gross_gva_lift_b": 46.195,
+          "net_central_b": 42.434,
+          "fiscal_central_b": 13.759
         }
       ],
       "indexation_formula_check": {
@@ -256,108 +380,109 @@
       "wage_floor_respected": true,
       "wage_floor_breach_pct": 0.0,
       "effective_compliance_reduction_pct": 28.7,
-      "steady_state_services_g_lift_pp": 0.218,
-      "steady_state_non_market_g_lift_pp": 0.19,
-      "steady_state_total_economy_g_lift_pp": 0.141,
-      "cum_10y_comp_savings_b": 127.18,
-      "cum_10y_dyn_gva_lift_b": 138.59,
-      "cum_10y_public_sector_cap_b": 50.94,
-      "cum_10y_net_benefit_low_spillover_b": 249.17,
-      "cum_10y_net_benefit_central_b": 233.23,
-      "cum_10y_net_benefit_high_spillover_b": 214.09,
-      "cum_10y_fiscal_impact_central_b": 92.63,
+      "avg_10y_services_g_lift_pp": 0.169,
+      "avg_10y_total_economy_g_lift_pp": 0.11,
+      "steady_dynamic_tfp_lift_services_pp": 0.095,
+      "cum_10y_static_reallocation_memo_b": 131.39,
+      "cum_10y_dyn_tfp_memo_b": 61.02,
+      "cum_10y_gross_gva_lift_b": 192.4,
+      "cum_10y_public_sector_cap_memo_b": 52.96,
+      "cum_10y_net_benefit_low_spillover_b": 180.21,
+      "cum_10y_net_benefit_central_b": 168.67,
+      "cum_10y_net_benefit_high_spillover_b": 154.81,
+      "cum_10y_fiscal_impact_central_b": 60.18,
       "implementation_cost_10y_b": 0.65,
-      "fy2035_36_annual_net_central_b": 42.58,
+      "fy2035_36_annual_net_central_b": 27.5,
       "yearly": [
         {
           "fy": "FY2026-27",
           "ramp": 0.1,
-          "comp_savings_b": 1.471,
-          "dyn_gva_lift_b": 0.343,
-          "gross_total_b": 1.814,
-          "net_central_b": 1.531,
-          "fiscal_central_b": 0.697
+          "static_reallocation_memo_b": 1.519,
+          "dyn_tfp_memo_b": 0.15,
+          "gross_gva_lift_b": 1.669,
+          "net_central_b": 1.404,
+          "fiscal_central_b": 0.543
         },
         {
           "fy": "FY2027-28",
           "ramp": 0.35,
-          "comp_savings_b": 5.227,
-          "dyn_gva_lift_b": 1.568,
-          "gross_total_b": 6.795,
-          "net_central_b": 5.914,
-          "fiscal_central_b": 2.77
+          "static_reallocation_memo_b": 5.399,
+          "dyn_tfp_memo_b": 0.688,
+          "gross_gva_lift_b": 6.088,
+          "net_central_b": 5.292,
+          "fiscal_central_b": 2.149
         },
         {
           "fy": "FY2028-29",
           "ramp": 0.65,
-          "comp_savings_b": 9.857,
-          "dyn_gva_lift_b": 3.895,
-          "gross_total_b": 13.752,
-          "net_central_b": 12.037,
-          "fiscal_central_b": 5.519
+          "static_reallocation_memo_b": 10.183,
+          "dyn_tfp_memo_b": 1.714,
+          "gross_gva_lift_b": 11.897,
+          "net_central_b": 10.404,
+          "fiscal_central_b": 4.182
         },
         {
           "fy": "FY2029-30",
           "ramp": 0.85,
-          "comp_savings_b": 13.09,
-          "dyn_gva_lift_b": 7.017,
-          "gross_total_b": 20.107,
-          "net_central_b": 17.629,
-          "fiscal_central_b": 7.797
+          "static_reallocation_memo_b": 13.522,
+          "dyn_tfp_memo_b": 3.092,
+          "gross_gva_lift_b": 16.615,
+          "net_central_b": 14.556,
+          "fiscal_central_b": 5.703
         },
         {
           "fy": "FY2030-31",
           "ramp": 1.0,
-          "comp_savings_b": 15.638,
-          "dyn_gva_lift_b": 10.79,
-          "gross_total_b": 26.428,
-          "net_central_b": 23.192,
-          "fiscal_central_b": 9.907
+          "static_reallocation_memo_b": 16.155,
+          "dyn_tfp_memo_b": 4.759,
+          "gross_gva_lift_b": 20.914,
+          "net_central_b": 18.34,
+          "fiscal_central_b": 6.991
         },
         {
           "fy": "FY2031-32",
           "ramp": 1.0,
-          "comp_savings_b": 15.881,
-          "dyn_gva_lift_b": 14.687,
-          "gross_total_b": 30.567,
-          "net_central_b": 26.834,
-          "fiscal_central_b": 10.957
+          "static_reallocation_memo_b": 16.406,
+          "dyn_tfp_memo_b": 6.474,
+          "gross_gva_lift_b": 22.88,
+          "net_central_b": 20.069,
+          "fiscal_central_b": 7.354
         },
         {
           "fy": "FY2032-33",
           "ramp": 1.0,
-          "comp_savings_b": 16.127,
-          "dyn_gva_lift_b": 18.709,
-          "gross_total_b": 34.836,
-          "net_central_b": 30.591,
-          "fiscal_central_b": 12.039
+          "static_reallocation_memo_b": 16.66,
+          "dyn_tfp_memo_b": 8.243,
+          "gross_gva_lift_b": 24.903,
+          "net_central_b": 21.849,
+          "fiscal_central_b": 7.728
         },
         {
           "fy": "FY2033-34",
           "ramp": 1.0,
-          "comp_savings_b": 16.377,
-          "dyn_gva_lift_b": 22.862,
-          "gross_total_b": 39.238,
-          "net_central_b": 34.465,
-          "fiscal_central_b": 13.154
+          "static_reallocation_memo_b": 16.918,
+          "dyn_tfp_memo_b": 10.066,
+          "gross_gva_lift_b": 26.984,
+          "net_central_b": 23.681,
+          "fiscal_central_b": 8.111
         },
         {
           "fy": "FY2034-35",
           "ramp": 1.0,
-          "comp_savings_b": 16.631,
-          "dyn_gva_lift_b": 27.146,
-          "gross_total_b": 43.777,
-          "net_central_b": 38.459,
-          "fiscal_central_b": 14.303
+          "static_reallocation_memo_b": 17.18,
+          "dyn_tfp_memo_b": 11.946,
+          "gross_gva_lift_b": 29.126,
+          "net_central_b": 25.566,
+          "fiscal_central_b": 8.505
         },
         {
           "fy": "FY2035-36",
           "ramp": 1.0,
-          "comp_savings_b": 16.888,
-          "dyn_gva_lift_b": 31.567,
-          "gross_total_b": 48.456,
-          "net_central_b": 42.576,
-          "fiscal_central_b": 15.486
+          "static_reallocation_memo_b": 17.447,
+          "dyn_tfp_memo_b": 13.883,
+          "gross_gva_lift_b": 31.329,
+          "net_central_b": 27.505,
+          "fiscal_central_b": 8.909
         }
       ],
       "indexation_formula_check": {
@@ -374,108 +499,109 @@
       "wage_floor_respected": true,
       "wage_floor_breach_pct": 0.0,
       "effective_compliance_reduction_pct": 44.58,
-      "steady_state_services_g_lift_pp": 0.346,
-      "steady_state_non_market_g_lift_pp": 0.302,
-      "steady_state_total_economy_g_lift_pp": 0.225,
-      "cum_10y_comp_savings_b": 189.37,
-      "cum_10y_dyn_gva_lift_b": 203.68,
-      "cum_10y_public_sector_cap_b": 75.83,
-      "cum_10y_net_benefit_low_spillover_b": 364.08,
-      "cum_10y_net_benefit_central_b": 336.57,
-      "cum_10y_net_benefit_high_spillover_b": 303.55,
-      "cum_10y_fiscal_impact_central_b": 133.49,
+      "avg_10y_services_g_lift_pp": 0.265,
+      "avg_10y_total_economy_g_lift_pp": 0.172,
+      "steady_dynamic_tfp_lift_services_pp": 0.158,
+      "cum_10y_static_reallocation_memo_b": 195.63,
+      "cum_10y_dyn_tfp_memo_b": 94.29,
+      "cum_10y_gross_gva_lift_b": 289.92,
+      "cum_10y_public_sector_cap_memo_b": 78.82,
+      "cum_10y_net_benefit_low_spillover_b": 268.17,
+      "cum_10y_net_benefit_central_b": 247.88,
+      "cum_10y_net_benefit_high_spillover_b": 223.53,
+      "cum_10y_fiscal_impact_central_b": 87.49,
       "implementation_cost_10y_b": 1.45,
-      "fy2035_36_annual_net_central_b": 63.8,
+      "fy2035_36_annual_net_central_b": 42.29,
       "yearly": [
         {
           "fy": "FY2026-27",
           "ramp": 0.05,
-          "comp_savings_b": 1.142,
-          "dyn_gva_lift_b": 0.272,
-          "gross_total_b": 1.415,
-          "net_central_b": 1.072,
-          "fiscal_central_b": 0.408
+          "static_reallocation_memo_b": 1.18,
+          "dyn_tfp_memo_b": 0.125,
+          "gross_gva_lift_b": 1.305,
+          "net_central_b": 0.977,
+          "fiscal_central_b": 0.301
         },
         {
           "fy": "FY2027-28",
           "ramp": 0.25,
-          "comp_savings_b": 5.8,
-          "dyn_gva_lift_b": 1.661,
-          "gross_total_b": 7.461,
-          "net_central_b": 6.271,
-          "fiscal_central_b": 2.89
+          "static_reallocation_memo_b": 5.992,
+          "dyn_tfp_memo_b": 0.764,
+          "gross_gva_lift_b": 6.756,
+          "net_central_b": 5.665,
+          "fiscal_central_b": 2.243
         },
         {
           "fy": "FY2028-29",
           "ramp": 0.55,
-          "comp_savings_b": 12.958,
-          "dyn_gva_lift_b": 4.781,
-          "gross_total_b": 17.738,
-          "net_central_b": 15.11,
-          "fiscal_central_b": 6.932
+          "static_reallocation_memo_b": 13.386,
+          "dyn_tfp_memo_b": 2.208,
+          "gross_gva_lift_b": 15.594,
+          "net_central_b": 13.266,
+          "fiscal_central_b": 5.294
         },
         {
           "fy": "FY2029-30",
           "ramp": 0.8,
-          "comp_savings_b": 19.14,
-          "dyn_gva_lift_b": 9.434,
-          "gross_total_b": 28.574,
-          "net_central_b": 24.428,
-          "fiscal_central_b": 10.88
+          "static_reallocation_memo_b": 19.773,
+          "dyn_tfp_memo_b": 4.371,
+          "gross_gva_lift_b": 24.143,
+          "net_central_b": 20.618,
+          "fiscal_central_b": 8.065
         },
         {
           "fy": "FY2030-31",
           "ramp": 0.95,
-          "comp_savings_b": 23.081,
-          "dyn_gva_lift_b": 15.117,
-          "gross_total_b": 38.198,
-          "net_central_b": 32.705,
-          "fiscal_central_b": 14.032
+          "static_reallocation_memo_b": 23.844,
+          "dyn_tfp_memo_b": 7.013,
+          "gross_gva_lift_b": 30.857,
+          "net_central_b": 26.392,
+          "fiscal_central_b": 10.021
         },
         {
           "fy": "FY2031-32",
           "ramp": 1.0,
-          "comp_savings_b": 24.672,
-          "dyn_gva_lift_b": 21.289,
-          "gross_total_b": 45.961,
-          "net_central_b": 39.382,
-          "fiscal_central_b": 16.215
+          "static_reallocation_memo_b": 25.488,
+          "dyn_tfp_memo_b": 9.876,
+          "gross_gva_lift_b": 35.364,
+          "net_central_b": 30.268,
+          "fiscal_central_b": 11.083
         },
         {
           "fy": "FY2032-33",
           "ramp": 1.0,
-          "comp_savings_b": 25.055,
-          "dyn_gva_lift_b": 27.669,
-          "gross_total_b": 52.724,
-          "net_central_b": 45.198,
-          "fiscal_central_b": 17.889
+          "static_reallocation_memo_b": 25.883,
+          "dyn_tfp_memo_b": 12.824,
+          "gross_gva_lift_b": 38.707,
+          "net_central_b": 33.143,
+          "fiscal_central_b": 11.681
         },
         {
           "fy": "FY2033-34",
           "ramp": 1.0,
-          "comp_savings_b": 25.443,
-          "dyn_gva_lift_b": 34.263,
-          "gross_total_b": 59.706,
-          "net_central_b": 51.202,
-          "fiscal_central_b": 19.616
+          "static_reallocation_memo_b": 26.284,
+          "dyn_tfp_memo_b": 15.866,
+          "gross_gva_lift_b": 42.15,
+          "net_central_b": 36.104,
+          "fiscal_central_b": 12.296
         },
         {
           "fy": "FY2034-35",
           "ramp": 1.0,
-          "comp_savings_b": 25.837,
-          "dyn_gva_lift_b": 41.076,
-          "gross_total_b": 66.914,
-          "net_central_b": 57.401,
-          "fiscal_central_b": 21.397
+          "static_reallocation_memo_b": 26.692,
+          "dyn_tfp_memo_b": 19.004,
+          "gross_gva_lift_b": 45.695,
+          "net_central_b": 39.153,
+          "fiscal_central_b": 12.928
         },
         {
           "fy": "FY2035-36",
           "ramp": 1.0,
-          "comp_savings_b": 26.238,
-          "dyn_gva_lift_b": 48.114,
-          "gross_total_b": 74.352,
-          "net_central_b": 63.798,
-          "fiscal_central_b": 23.234
+          "static_reallocation_memo_b": 27.105,
+          "dyn_tfp_memo_b": 22.239,
+          "gross_gva_lift_b": 49.345,
+          "net_central_b": 42.291,
+          "fiscal_central_b": 13.577
         }
       ],
       "indexation_formula_check": {
@@ -492,108 +618,109 @@
       "wage_floor_respected": false,
       "wage_floor_breach_pct": -6.5,
       "effective_compliance_reduction_pct": 53.68,
-      "steady_state_services_g_lift_pp": 0.176,
-      "steady_state_non_market_g_lift_pp": 0.12,
-      "steady_state_total_economy_g_lift_pp": 0.114,
-      "cum_10y_comp_savings_b": 237.92,
-      "cum_10y_dyn_gva_lift_b": 111.98,
-      "cum_10y_public_sector_cap_b": 95.3,
-      "cum_10y_net_benefit_low_spillover_b": 195.54,
-      "cum_10y_net_benefit_central_b": 41.59,
-      "cum_10y_net_benefit_high_spillover_b": -143.16,
-      "cum_10y_fiscal_impact_central_b": 18.47,
+      "avg_10y_services_g_lift_pp": 0.226,
+      "avg_10y_total_economy_g_lift_pp": 0.147,
+      "steady_dynamic_tfp_lift_services_pp": 0.064,
+      "cum_10y_static_reallocation_memo_b": 245.78,
+      "cum_10y_dyn_tfp_memo_b": 41.32,
+      "cum_10y_gross_gva_lift_b": 287.1,
+      "cum_10y_public_sector_cap_memo_b": 99.06,
+      "cum_10y_net_benefit_low_spillover_b": 160.37,
+      "cum_10y_net_benefit_central_b": 34.05,
+      "cum_10y_net_benefit_high_spillover_b": -117.54,
+      "cum_10y_fiscal_impact_central_b": 13.49,
       "implementation_cost_10y_b": 0.4,
-      "fy2035_36_annual_net_central_b": 6.81,
+      "fy2035_36_annual_net_central_b": 5.0,
       "yearly": [
         {
           "fy": "FY2026-27",
           "ramp": 0.1,
-          "comp_savings_b": 2.751,
-          "dyn_gva_lift_b": 0.278,
-          "gross_total_b": 3.028,
-          "net_central_b": 0.323,
-          "fiscal_central_b": 0.136
+          "static_reallocation_memo_b": 2.842,
+          "dyn_tfp_memo_b": 0.101,
+          "gross_gva_lift_b": 2.943,
+          "net_central_b": 0.313,
+          "fiscal_central_b": 0.107
         },
         {
           "fy": "FY2027-28",
           "ramp": 0.35,
-          "comp_savings_b": 9.777,
-          "dyn_gva_lift_b": 1.268,
-          "gross_total_b": 11.045,
-          "net_central_b": 1.285,
-          "fiscal_central_b": 0.622
+          "static_reallocation_memo_b": 10.1,
+          "dyn_tfp_memo_b": 0.464,
+          "gross_gva_lift_b": 10.564,
+          "net_central_b": 1.228,
+          "fiscal_central_b": 0.503
         },
         {
           "fy": "FY2028-29",
           "ramp": 0.65,
-          "comp_savings_b": 18.439,
-          "dyn_gva_lift_b": 3.15,
-          "gross_total_b": 21.589,
-          "net_central_b": 2.551,
-          "fiscal_central_b": 1.242
+          "static_reallocation_memo_b": 19.048,
+          "dyn_tfp_memo_b": 1.158,
+          "gross_gva_lift_b": 20.207,
+          "net_central_b": 2.385,
+          "fiscal_central_b": 0.995
         },
         {
           "fy": "FY2029-30",
           "ramp": 0.85,
-          "comp_savings_b": 24.486,
-          "dyn_gva_lift_b": 5.674,
-          "gross_total_b": 30.16,
-          "net_central_b": 3.579,
-          "fiscal_central_b": 1.713
+          "static_reallocation_memo_b": 25.295,
+          "dyn_tfp_memo_b": 2.093,
+          "gross_gva_lift_b": 27.388,
+          "net_central_b": 3.247,
+          "fiscal_central_b": 1.347
         },
         {
           "fy": "FY2030-31",
           "ramp": 1.0,
-          "comp_savings_b": 29.254,
-          "dyn_gva_lift_b": 8.723,
-          "gross_total_b": 37.977,
-          "net_central_b": 4.517,
-          "fiscal_central_b": 2.119
+          "static_reallocation_memo_b": 30.221,
+          "dyn_tfp_memo_b": 3.225,
+          "gross_gva_lift_b": 33.445,
+          "net_central_b": 3.973,
+          "fiscal_central_b": 1.632
         },
         {
           "fy": "FY2031-32",
           "ramp": 1.0,
-          "comp_savings_b": 29.707,
-          "dyn_gva_lift_b": 11.871,
-          "gross_total_b": 41.578,
-          "net_central_b": 4.949,
-          "fiscal_central_b": 2.25
+          "static_reallocation_memo_b": 30.689,
+          "dyn_tfp_memo_b": 4.386,
+          "gross_gva_lift_b": 35.075,
+          "net_central_b": 4.169,
+          "fiscal_central_b": 1.681
         },
         {
           "fy": "FY2032-33",
           "ramp": 1.0,
-          "comp_savings_b": 30.167,
-          "dyn_gva_lift_b": 15.12,
-          "gross_total_b": 45.287,
-          "net_central_b": 5.394,
-          "fiscal_central_b": 2.385
+          "static_reallocation_memo_b": 31.165,
+          "dyn_tfp_memo_b": 5.583,
+          "gross_gva_lift_b": 36.748,
+          "net_central_b": 4.37,
+          "fiscal_central_b": 1.73
         },
         {
           "fy": "FY2033-34",
           "ramp": 1.0,
-          "comp_savings_b": 30.635,
-          "dyn_gva_lift_b": 18.472,
-          "gross_total_b": 49.107,
-          "net_central_b": 5.853,
-          "fiscal_central_b": 2.524
+          "static_reallocation_memo_b": 31.648,
+          "dyn_tfp_memo_b": 6.817,
+          "gross_gva_lift_b": 38.465,
+          "net_central_b": 4.576,
+          "fiscal_central_b": 1.78
         },
         {
           "fy": "FY2034-35",
           "ramp": 1.0,
-          "comp_savings_b": 31.11,
-          "dyn_gva_lift_b": 21.93,
-          "gross_total_b": 53.039,
-          "net_central_b": 6.325,
-          "fiscal_central_b": 2.667
+          "static_reallocation_memo_b": 32.138,
+          "dyn_tfp_memo_b": 8.089,
+          "gross_gva_lift_b": 40.227,
+          "net_central_b": 4.787,
+          "fiscal_central_b": 1.832
         },
         {
           "fy": "FY2035-36",
           "ramp": 1.0,
-          "comp_savings_b": 31.592,
-          "dyn_gva_lift_b": 25.496,
-          "gross_total_b": 57.088,
-          "net_central_b": 6.811,
-          "fiscal_central_b": 2.813
+          "static_reallocation_memo_b": 32.636,
+          "dyn_tfp_memo_b": 9.399,
+          "gross_gva_lift_b": 42.035,
+          "net_central_b": 5.004,
+          "fiscal_central_b": 1.885
         }
       ],
       "indexation_formula_check": {
@@ -610,108 +737,109 @@
       "wage_floor_respected": false,
       "wage_floor_breach_pct": -14.0,
       "effective_compliance_reduction_pct": 69.3,
-      "steady_state_services_g_lift_pp": 0.075,
-      "steady_state_non_market_g_lift_pp": 0.037,
-      "steady_state_total_economy_g_lift_pp": 0.049,
-      "cum_10y_comp_savings_b": 307.15,
-      "cum_10y_dyn_gva_lift_b": 47.61,
-      "cum_10y_public_sector_cap_b": 123.03,
-      "cum_10y_net_benefit_low_spillover_b": 97.26,
-      "cum_10y_net_benefit_central_b": -159.94,
-      "cum_10y_net_benefit_high_spillover_b": -468.58,
-      "cum_10y_fiscal_impact_central_b": -80.27,
+      "avg_10y_services_g_lift_pp": 0.244,
+      "avg_10y_total_economy_g_lift_pp": 0.159,
+      "steady_dynamic_tfp_lift_services_pp": 0.022,
+      "cum_10y_static_reallocation_memo_b": 317.3,
+      "cum_10y_dyn_tfp_memo_b": 14.58,
+      "cum_10y_gross_gva_lift_b": 331.88,
+      "cum_10y_public_sector_cap_memo_b": 127.89,
+      "cum_10y_net_benefit_low_spillover_b": 90.97,
+      "cum_10y_net_benefit_central_b": -149.65,
+      "cum_10y_net_benefit_high_spillover_b": -438.39,
+      "cum_10y_fiscal_impact_central_b": -64.8,
       "implementation_cost_10y_b": 0.3,
-      "fy2035_36_annual_net_central_b": -23.25,
+      "fy2035_36_annual_net_central_b": -20.48,
       "yearly": [
         {
           "fy": "FY2026-27",
           "ramp": 0.1,
-          "comp_savings_b": 3.551,
-          "dyn_gva_lift_b": 0.118,
-          "gross_total_b": 3.67,
-          "net_central_b": -1.681,
-          "fiscal_central_b": -0.913
+          "static_reallocation_memo_b": 3.669,
+          "dyn_tfp_memo_b": 0.036,
+          "gross_gva_lift_b": 3.704,
+          "net_central_b": -1.697,
+          "fiscal_central_b": -0.774
         },
         {
           "fy": "FY2027-28",
           "ramp": 0.35,
-          "comp_savings_b": 12.622,
-          "dyn_gva_lift_b": 0.54,
-          "gross_total_b": 13.162,
-          "net_central_b": -5.953,
-          "fiscal_central_b": -3.159
+          "static_reallocation_memo_b": 13.039,
+          "dyn_tfp_memo_b": 0.163,
+          "gross_gva_lift_b": 13.203,
+          "net_central_b": -5.971,
+          "fiscal_central_b": -2.662
         },
         {
           "fy": "FY2028-29",
           "ramp": 0.65,
-          "comp_savings_b": 23.804,
-          "dyn_gva_lift_b": 1.342,
-          "gross_total_b": 25.146,
-          "net_central_b": -11.346,
-          "fiscal_central_b": -5.958
+          "static_reallocation_memo_b": 24.591,
+          "dyn_tfp_memo_b": 0.409,
+          "gross_gva_lift_b": 25.0,
+          "net_central_b": -11.28,
+          "fiscal_central_b": -4.991
         },
         {
           "fy": "FY2029-30",
           "ramp": 0.85,
-          "comp_savings_b": 31.611,
-          "dyn_gva_lift_b": 2.416,
-          "gross_total_b": 34.027,
-          "net_central_b": -15.342,
-          "fiscal_central_b": -7.971
+          "static_reallocation_memo_b": 32.656,
+          "dyn_tfp_memo_b": 0.739,
+          "gross_gva_lift_b": 33.395,
+          "net_central_b": -15.058,
+          "fiscal_central_b": -6.625
         },
         {
           "fy": "FY2030-31",
           "ramp": 1.0,
-          "comp_savings_b": 37.766,
-          "dyn_gva_lift_b": 3.713,
-          "gross_total_b": 41.479,
-          "net_central_b": -18.696,
-          "fiscal_central_b": -9.609
+          "static_reallocation_memo_b": 39.014,
+          "dyn_tfp_memo_b": 1.139,
+          "gross_gva_lift_b": 40.153,
+          "net_central_b": -18.099,
+          "fiscal_central_b": -7.92
         },
         {
           "fy": "FY2031-32",
           "ramp": 1.0,
-          "comp_savings_b": 38.351,
-          "dyn_gva_lift_b": 5.051,
-          "gross_total_b": 43.402,
-          "net_central_b": -19.561,
-          "fiscal_central_b": -9.907
+          "static_reallocation_memo_b": 39.619,
+          "dyn_tfp_memo_b": 1.549,
+          "gross_gva_lift_b": 41.168,
+          "net_central_b": -18.555,
+          "fiscal_central_b": -8.065
         },
         {
           "fy": "FY2032-33",
           "ramp": 1.0,
-          "comp_savings_b": 38.946,
-          "dyn_gva_lift_b": 6.43,
-          "gross_total_b": 45.376,
-          "net_central_b": -20.449,
-          "fiscal_central_b": -10.212
+          "static_reallocation_memo_b": 40.233,
+          "dyn_tfp_memo_b": 1.971,
+          "gross_gva_lift_b": 42.204,
+          "net_central_b": -19.022,
+          "fiscal_central_b": -8.212
         },
         {
           "fy": "FY2033-34",
           "ramp": 1.0,
-          "comp_savings_b": 39.549,
-          "dyn_gva_lift_b": 7.852,
-          "gross_total_b": 47.401,
-          "net_central_b": -21.36,
-          "fiscal_central_b": -10.524
+          "static_reallocation_memo_b": 40.857,
+          "dyn_tfp_memo_b": 2.406,
+          "gross_gva_lift_b": 43.263,
+          "net_central_b": -19.498,
+          "fiscal_central_b": -8.363
         },
         {
           "fy": "FY2034-35",
           "ramp": 1.0,
-          "comp_savings_b": 40.162,
-          "dyn_gva_lift_b": 9.317,
-          "gross_total_b": 49.479,
-          "net_central_b": -22.296,
-          "fiscal_central_b": -10.844
+          "static_reallocation_memo_b": 41.49,
+          "dyn_tfp_memo_b": 2.855,
+          "gross_gva_lift_b": 44.345,
+          "net_central_b": -19.985,
+          "fiscal_central_b": -8.516
         },
         {
           "fy": "FY2035-36",
           "ramp": 1.0,
-          "comp_savings_b": 40.785,
-          "dyn_gva_lift_b": 10.827,
-          "gross_total_b": 51.611,
-          "net_central_b": -23.255,
-          "fiscal_central_b": -11.171
+          "static_reallocation_memo_b": 42.133,
+          "dyn_tfp_memo_b": 3.316,
+          "gross_gva_lift_b": 45.449,
+          "net_central_b": -20.482,
+          "fiscal_central_b": -8.671
         }
       ],
       "indexation_formula_check": {

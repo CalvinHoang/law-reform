@@ -47,6 +47,10 @@ A repeatable, evidence-verified 7-stage process for taking a public statute or s
    - **Counterfactual Gate ("Saving Versus What?"):** Rebase `S0` directly onto the **latest official Budget Forward Estimates** (and Scheme Actuary / official agency baseline)—never an outdated pre-reform growth rate that already-enacted laws have superseded.
    - **Marginal Contribution Test (Ablation):** Model each major Schedule independently (e.g., `S1`, `S2`, `S3`) and report the exact incremental delta each Schedule adds beyond the others so savings are never misattributed.
    - **Bottom-Up Parameter Linkage:** Connect every rate/tier/threshold in the Companion Rules directly to the Python scenario calculator (no hardcoded retention multipliers disconnected from the drafted tiers), and run a **unit-level sanity check** (e.g., what does `$X/person` mean in daily staffed hours for a real resident?).
+   - **Economic-Math Invariants (Automated Assertions in Code):**
+     1. *Harberger Triangle Rule:* Never multiply a **marginal** rate (e.g., Marginal Excess Burden) by a **total** revenue base—use average excess burden (`≈ 0.5 × MEB` for full repeal) or integrate the quadratic triangle.
+     2. *No Cost-Saving + Output Double-Counting:* Never add direct compliance/cost savings on top of the GVA/output lift those savings generate—report one or strictly non-overlapping components.
+     3. *Baseline-Equals-Zero Assertion (`assert S0_incremental == 0.0`):* Every incremental/delta column must equal `0.0` for `S0` (never mix levels with differences).
    - Model scenarios spanning **1.2× → 2×–3× → Target Frontier → 10× → 100×** with **Low / Central / High spillover coefficients**, publishing both **Theoretical Ceiling** and **Friction-Adjusted Realistic** bands.
 
 ---
@@ -68,7 +72,7 @@ Before choosing statutory mechanisms in Stage 5, test every proposed reform agai
 1. Run a deterministic audit script (`scripts/audit_bill_collisions.py`) across:
    - Every internal cross-reference to every target section in the Principal Act.
    - Every **uncommenced future-law schedule** in recent Amending Acts to prevent numbering or substantive collisions.
-2. Read the **exact verbatim text** of every target section (and any parallel Old vs. New Framework equivalents, reviewable-decisions tables, and intergovernmental rule-consent tables) directly from `sources/extracted/`.
+2. Read the **exact verbatim text** of every target section (and any parallel Old vs. New Framework equivalents, reviewable-decisions tables, and intergovernmental rule-consent tables) directly from `sources/extracted/`. Also run a **Substantive-Equivalent Search** across the Act for existing provisions occupying the same policy space (e.g., existing compliance codes or safe harbours), not just unused section numbers.
 3. Check **external statutory hooks** required for operation (e.g., Tax/Social Security data-matching provisions for means-testing).
 
 ---

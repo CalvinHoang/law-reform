@@ -94,9 +94,32 @@ check("Readiness Milestone Gate" in FFA and "$240.0 million" in FFA, "FFA contai
 m_w = re.search(r"(0\.\d+)\s*\\times\s*\\Delta\s*\\text\{WPI\}.*?\+\s*(0\.\d+)\s*\\times\s*\\Delta\s*\\text\{CPI\}", R1)
 check(m_w is not None and abs(float(m_w.group(1)) + float(m_w.group(2)) - 1.0) < 1e-9, "Indexation formula weights in Companion Reg 1 sum strictly to 1.00 (no double-counted inflation)")
 
-# 5. Zero Hand-Typed Figures Sync Check (EM matches scenario_results.json & empirical_baseline.json)
+# 5. Zero Hand-Typed Figures Sync Check (EM matches V2 scenario_results.json & empirical_baseline.json)
 sc_map = {s["id"]: s for s in SCEN["scenarios"]}
+AUDIT = json.loads((ROOT / "data" / "collision_audit.json").read_text(encoding="utf-8"))
+
+# Assert S0 == 0.0 and non-double-counting accounting identity across all scenarios
+s0 = sc_map["S0_baseline"]
+check(
+    s0["cum_10y_gross_gva_lift_b"] == 0.0
+    and s0["cum_10y_net_benefit_central_b"] == 0.0
+    and s0["cum_10y_fiscal_impact_central_b"] == 0.0,
+    "S0_baseline == 0.0 across all incremental columns",
+)
+for sc in SCEN["scenarios"]:
+    diff = abs((sc["cum_10y_static_reallocation_memo_b"] + sc["cum_10y_dyn_tfp_memo_b"]) - sc["cum_10y_gross_gva_lift_b"])
+    check(diff <= 0.02, f"[{sc['id']}] Non-double-counted accounting identity (Static + Dynamic == Gross GVA, diff={diff:.4f})")
+
+# Assert s 327B reconciliation & C2019C00084 FRL freshness note
+check("327B" in BILL and "327B" in EM, "Bi-directional sync: FWA s 327B reconciliation present in Primary Bill s 557D(4) and EM")
+la_fresh = AUDIT.get("legislation_act_2003_freshness", {})
+check(
+    la_fresh.get("latest_registerId") == "C2019C00084" and la_fresh.get("isCurrent") is True and "isCurrent=true" in EM,
+    "Legislation Act 2003 C2019C00084 live FRL isCurrent=true freshness verified in collision_audit.json and EM",
+)
+
 expected_tokens = [
+    f"{sc_map['S2_exposure_draft_realistic']['cum_10y_gross_gva_lift_b']:.1f}",
     f"{sc_map['S2_exposure_draft_realistic']['cum_10y_net_benefit_central_b']:.1f}",
     f"{sc_map['S2_exposure_draft_ceiling']['cum_10y_net_benefit_central_b']:.1f}",
     f"{sc_map['S2_exposure_draft_realistic']['cum_10y_fiscal_impact_central_b']:.1f}",

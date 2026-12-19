@@ -107,14 +107,18 @@ def main():
     for name, ok in sync_checks:
         check(f"Sync: {name}", ok)
 
-    print("\n=== 5. Numerical Sync Check (scenario_results.json <-> EM & FFA) ===")
+    print("\n=== 5. Numerical & Harberger Sync Check (scenario_results.json <-> EM & FFA) ===")
     res = json.loads(SCENARIO_PATH.read_text(encoding="utf-8"))
+    s0  = next(s for s in res["scenarios"] if s["name"] == "S0_Baseline")["cumulative_10yr"]
     s3c = next(s for s in res["scenarios"] if s["name"] == "S3_Integrated_Ceiling")["cumulative_10yr"]
     s3r = next(s for s in res["scenarios"] if s["name"] == "S3_Integrated_Realistic")["cumulative_10yr"]
+    check("S0_Baseline welfare gain == 0.0 and static net == 0.0", s0["welfare_gain_central_bn"] == 0.0 and s0["consolidated_static_net_bn"] == 0.0)
+    check("Harberger triangle calibration (S3 Ceiling < $400B, not overstated linear MEB)", 250.0 < s3c["welfare_gain_central_bn"] < 400.0, f"got ${s3c['welfare_gain_central_bn']:.1f}B")
     check("EM matches S3 Ceiling welfare gain", f"${s3c['welfare_gain_central_bn']:.1f}B" in em, f"expected ${s3c['welfare_gain_central_bn']:.1f}B")
     check("EM matches S3 Realistic welfare gain", f"${s3r['welfare_gain_central_bn']:.1f}B" in em, f"expected ${s3r['welfare_gain_central_bn']:.1f}B")
     check("FFA matches S3 Ceiling 10-yr grant ceiling", f"${s3c['ffa_transition_grants_bn']:.1f} billion" in ffa, f"expected ${s3c['ffa_transition_grants_bn']:.1f} billion")
     check("EM matches static revenue neutrality (-0.001% GDP)", f"{s3c['consolidated_net_pct_gdp']:+.3f}%" in em, f"expected {s3c['consolidated_net_pct_gdp']:+.3f}%")
+    check("State repeal conditionality explicitly stated in EM & FFA", "conditional ceiling" in em and "conditional ceiling" in ffa)
 
     print("\n" + "=" * 60)
     if failures:

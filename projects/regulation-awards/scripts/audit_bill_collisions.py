@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import re
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -112,7 +113,7 @@ targets = {
     "fair_work_act_2009_v2": {
         "lines": fw2,
         "all_lines": fw_all,
-        "sections": ["535", "536"],
+        "sections": ["327A", "327B", "535", "536"],
     },
     "fair_work_act_2009_v3": {
         "lines": fw3,
@@ -161,5 +162,40 @@ for act_label, secs in proposed_new.items():
         print(f"  {act_label} proposed s {s:<5}: {len(hits)} hits {'COLLISION!' if hits else 'CLEAR'}")
 
 audit_out["proposed_section_collisions"] = collisions
+
+# 5. Live FRL Freshness Verification for Legislation Act 2003 (C2004A01224 / C2019C00084)
+print("\n=== 5. LIVE FRL FRESHNESS CHECK: LEGISLATION ACT 2003 (C2004A01224) ===")
+headers = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
+with urllib.request.urlopen(urllib.request.Request("https://api.prod.legislation.gov.au/v1/titles/C2004A01224", headers=headers), timeout=20) as r:
+    la_title = json.loads(r.read().decode("utf-8"))
+with urllib.request.urlopen(urllib.request.Request("https://api.prod.legislation.gov.au/v1/versions?$filter=titleId%20eq%20'C2004A01224'&$orderby=start%20desc&$top=3", headers=headers), timeout=20) as r:
+    la_vers = json.loads(r.read().decode("utf-8")).get("value", [])
+
+top_ver = la_vers[0] if la_vers else {}
+freshness = {
+    "titleId": la_title.get("id"),
+    "name": la_title.get("name"),
+    "status": la_title.get("status"),
+    "isInForce": la_title.get("isInForce"),
+    "hasCommencedUnincorporatedAmendments": la_title.get("hasCommencedUnincorporatedAmendments"),
+    "latest_registerId": top_ver.get("registerId"),
+    "compilationNumber": top_ver.get("compilationNumber"),
+    "start": top_ver.get("start"),
+    "end": top_ver.get("end"),
+    "isLatest": top_ver.get("isLatest"),
+    "isCurrent": top_ver.get("isCurrent"),
+    "raw_top_version_keys": list(top_ver.keys()),
+}
+print(" ", json.dumps(freshness, indent=2))
+audit_out["legislation_act_2003_freshness"] = freshness
+
+# Print verbatim s 327A and s 327B for inspection
+for sec in ("327A", "327B"):
+    blk = audit_out["sections"]["fair_work_act_2009_v2"].get(sec)
+    if blk and blk["found"]:
+        print(f"\n--- VERBATIM FWA s {sec} (from L{blk['start_line']}) ---")
+        for ln in blk["verbatim_lines"]:
+            print(" ", ln)
+
 (DATA / "collision_audit.json").write_text(json.dumps(audit_out, indent=2), encoding="utf-8")
 print("\nSaved data/collision_audit.json")
