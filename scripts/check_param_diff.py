@@ -47,14 +47,18 @@ def check_param_diff_dicts(pkg_name: str, prev: dict, cur: dict) -> list[str]:
             continue
         pprev = prev_params[pname]
         if float(pcur.get("value", 0)) != float(pprev.get("value", 0)):
-            src_changed = (
-                str(pcur.get("source_sha256", "")).strip() != str(pprev.get("source_sha256", "")).strip()
-                or str(pcur.get("empirical_source", "")).strip() != str(pprev.get("empirical_source", "")).strip()
+            sha_changed = (
+                bool(str(pcur.get("source_sha256", "")).strip())
+                and str(pcur.get("source_sha256", "")).strip() != str(pprev.get("source_sha256", "")).strip()
             )
-            if not src_changed:
+            legacy_src_changed = (
+                not pcur.get("source_sha256")
+                and str(pcur.get("empirical_source", "")).strip() != str(pprev.get("empirical_source", "")).strip()
+            )
+            if not (sha_changed or legacy_src_changed):
                 violations.append(
                     f"[FAIL] {pkg_name} | Parameter '{pname}' changed "
-                    f"({pprev.get('value')} -> {pcur.get('value')}) WITHOUT updating source_sha256 or empirical_source!"
+                    f"({pprev.get('value')} -> {pcur.get('value')}) WITHOUT updating source_sha256!"
                 )
     return violations
 
@@ -95,6 +99,7 @@ def main() -> int:
         cur = json.loads(json_path.read_text(encoding="utf-8"))
         prev = _load_git_json(args.base, rel_posix)
         if not prev:
+            print(f"[SKIP] {name} | {rel_posix} not yet present in {args.base} (new file; no baseline diff)")
             continue
         checked += len(_extract_locked_params(cur))
         violations.extend(check_param_diff_dicts(name, prev, cur))

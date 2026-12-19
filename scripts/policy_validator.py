@@ -184,6 +184,11 @@ def validate_raw_model_output(
         npv3 = compute_real_npv(gni_arr, 0.03)
         npv7 = compute_real_npv(gni_arr, 0.07)
         npv10 = compute_real_npv(gni_arr, 0.10)
+        npv_declining = (
+            compute_declining_env_npv(gni_arr)
+            if (len(gni_arr) > 30 or meta.get("environmental_horizon_gt_30yr"))
+            else None
+        )
         # Long-run debt term: terminal net debt stock serviced forever at r_debt * meb_debt, discounted to present
         terminal_debt = sum(debt_arr)
         horizon = len(debt_arr)
@@ -198,6 +203,7 @@ def validate_raw_model_output(
             "gni_npv_3pct_b": npv3,
             "gni_npv_7pct_b": npv7,
             "gni_npv_10pct_b": npv10,
+            "gni_npv_declining_oia_b": npv_declining,
             "long_run_debt_cost_b": long_run_debt_cost_b,
             "gni_npv_7pct_incl_debt_b": round(npv7 + long_run_debt_cost_b, 3),
             "cumulative_10y_net_nominal_b": nom_net_10y,
@@ -372,7 +378,7 @@ def validate_raw_model_output(
             )
 
     # ------------------------------------------------------------------
-    # GATE: PROVENANCE (Derived figures in docs match recomputed values <= 0.5% or [ESTIMATE])
+    # GATE: PROVENANCE (Derived figures in docs match recomputed values <= 0.5% or [ESTIMATE] on same line)
     # ------------------------------------------------------------------
     for cc in data.get("claim_table_checks", []):
         doc_rel = cc.get("doc", "")
@@ -381,17 +387,25 @@ def validate_raw_model_output(
         metric = cc.get("metric", "")
         claimed = float(cc.get("claimed_value_b", 0.0))
         tol_pct = float(cc.get("tolerance_pct", 0.5))
-        doc_text = doc_path.read_text(encoding="utf-8", errors="ignore") if doc_path.exists() else ""
+        doc_lines = doc_path.read_text(encoding="utf-8", errors="ignore").splitlines() if doc_path.exists() else []
         recomputed = computed_scenarios.get(sid, {}).get(metric)
         if recomputed is None:
             check("provenance", False, f"{pkg} | Recomputed metric {sid}.{metric} exists")
             continue
-        denom = max(abs(recomputed), 1e-6)
-        rel_diff_pct = abs(claimed - recomputed) / denom * 100.0
-        has_estimate_tag = "[ESTIMATE]" in doc_text
+        # Verify the claimed figure actually appears in the doc (e.g. "158" or "42.50")
+        tok_candidates = {f"{claimed:.2f}", f"{claimed:.1f}", f"{claimed:.0f}"}
+        matching_lines = [ln for ln in doc_lines if any(t in ln for t in tok_candidates)]
         check(
             "provenance",
-            (rel_diff_pct <= tol_pct) or has_estimate_tag,
+            bool(matching_lines),
+            f"{pkg} | Claimed figure {claimed} for {sid}.{metric} appears in {doc_rel}",
+        )
+        denom = max(abs(recomputed), 1e-6)
+        rel_diff_pct = abs(claimed - recomputed) / denom * 100.0
+        has_inline_estimate = any("[ESTIMATE]" in ln for ln in matching_lines)
+        check(
+            "provenance",
+            (rel_diff_pct <= tol_pct) or has_inline_estimate,
             f"{pkg} | Claimed {sid}.{metric}={claimed} matches recomputed {recomputed} within {tol_pct}% (diff={rel_diff_pct:.2f}%)",
             f"doc={doc_rel}, claimed={claimed}, recomputed={recomputed}",
         )
@@ -439,20 +453,39 @@ def validate_raw_model_output(
         )
 
     # ------------------------------------------------------------------
-    # GATE: LOCKED PARAMETERS (bounded + source_sha256)
+    # GATE: LOCKED PARAMETERS (bounded + source_sha256 verified in manifest)
     # ------------------------------------------------------------------
     params = data.get("locked_parameters", [])
     check("parameters", len(params) >= 3, f"{pkg} | At least 3 locked parameters with source_sha256")
     for p in params:
+        psha = str(p.get("source_sha256", "")).strip()
         ok_p = (
             isinstance(p.get("value"), (int, float))
             and isinstance(p.get("low"), (int, float))
             and isinstance(p.get("high"), (int, float))
             and float(p["low"]) <= float(p["value"]) <= float(p["high"])
             and bool(p.get("unit"))
-            and bool(p.get("source_sha256"))
+            and bool(psha)
+            and (psha in src_index)
         )
-        check("parameters", ok_p, f"{pkg} | Locked parameter '{p.get('name')}' bounded with unit & source_sha256")
+        check("parameters", ok_p, f"{pkg} | Locked parameter '{p.get('name')}' bounded with unit & manifest-verified source_sha256")
+
+    # ------------------------------------------------------------------
+    # GATE: TONE & BILL CHECKS (when bill_path / docs_dir provided)
+    # ------------------------------------------------------------------
+    if bill_path and bill_path.exists():
+        bill_txt = bill_path.read_text(encoding="utf-8", errors="ignore")
+        check(
+            "bill_review_clause",
+            bool(re.search(r"Review of amendments|Statutory review|Independent evaluation", bill_txt, re.I)),
+            f"{pkg} | Bill contains statutory evaluation/review clause",
+        )
+    if docs_dir and docs_dir.exists():
+        for md_file in docs_dir.rglob("*.md"):
+            txt_lower = md_file.read_text(encoding="utf-8", errors="ignore").lower()
+            for phrase in BANNED_V1_PHRASES:
+                if phrase in txt_lower:
+                    check("tone", False, f"{pkg} | Banned phrase '{phrase}' absent in {md_file.name}")
 
     return {
         "ok": len(errors) == 0,
