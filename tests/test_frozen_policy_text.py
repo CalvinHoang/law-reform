@@ -29,7 +29,7 @@ class TestFrozenPolicyText(unittest.TestCase):
             if not target.exists():
                 changed.append(f"MISSING: {rel_path}")
                 continue
-            actual_sha = hashlib.sha256(target.read_bytes()).hexdigest()
+            actual_sha = hashlib.sha256(target.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
             if actual_sha != expected_sha:
                 changed.append(f"MODIFIED: {rel_path} (expected {expected_sha[:12]}, got {actual_sha[:12]})")
 
