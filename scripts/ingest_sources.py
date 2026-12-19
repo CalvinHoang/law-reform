@@ -18,7 +18,7 @@ import json
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -218,14 +218,61 @@ def verify_manifest() -> int:
     return 0
 
 
+def check_source_currency(manifest: dict, as_of: date | None = None) -> tuple[list[str], list[str]]:
+    """
+    Phase 1.8b Source Currency Check:
+    - Returns (warnings, failures).
+    - Warns if `as_of > next_expected_release`.
+    - Fails if source is missing currency metadata or `age_months > max_age_months`.
+    """
+    today = as_of or date.today()
+    warnings: list[str] = []
+    failures: list[str] = []
+    required_fields = ("release_cadence", "reference_period", "next_expected_release", "max_age_months")
+
+    for s in manifest.get("sources", []):
+        sid = s.get("id", "unknown")
+        missing = [f for f in required_fields if s.get(f) is None]
+        if missing:
+            failures.append(f"{sid}: missing currency metadata {missing}")
+            continue
+        ref_d = date.fromisoformat(str(s["reference_period"]))
+        next_d = date.fromisoformat(str(s["next_expected_release"]))
+        max_age = float(s["max_age_months"])
+        age_months = (today - ref_d).days / 30.4375
+        if age_months > max_age:
+            failures.append(
+                f"{sid}: STALE ({age_months:.1f} months > max_age_months={max_age}; ref={ref_d})"
+            )
+        elif today > next_d:
+            warnings.append(
+                f"{sid}: past next_expected_release ({next_d}; age={age_months:.1f}/{max_age} months)"
+            )
+    return warnings, failures
+
+
 def main() -> int:
     import argparse
 
     parser = argparse.ArgumentParser(description="Primary-source ingestion & SHA-256 verification")
     parser.add_argument("--verify", action="store_true", help="Verify sources/manifest.json SHA-256 hashes offline")
+    parser.add_argument("--check-currency", action="store_true", help="Warn past next_expected_release and fail past max_age_months")
+    parser.add_argument("--as-of", help="Optional ISO date YYYY-MM-DD for currency check (defaults to today)")
     args = parser.parse_args()
     if args.verify:
         return verify_manifest()
+    if args.check_currency:
+        manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        as_of_d = date.fromisoformat(args.as_of) if args.as_of else None
+        warnings, failures = check_source_currency(manifest, as_of=as_of_d)
+        for w in warnings:
+            print(f"[WARN] {w}")
+        for f in failures:
+            print(f"[FAIL] {f}")
+        if failures:
+            return 1
+        print(f"SOURCE CURRENCY CHECK PASSED ({len(manifest.get('sources', []))} sources, {len(warnings)} warning(s)).")
+        return 0
 
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     EXT_DIR.mkdir(parents=True, exist_ok=True)

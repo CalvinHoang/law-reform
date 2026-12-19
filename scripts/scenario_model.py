@@ -610,11 +610,15 @@ def compute_headline_year_flows(
     idx: int,
     existing_residents: float,
     params: dict[str, float],
+    fiscal_closure: dict[str, float] | None = None,
 ) -> dict[str, float]:
     """
     Pure single-path headline calculation for year `idx`.
     Contains ZERO economic numeric literals: every coefficient is read from `params`
     (backed by `locked_parameters`), enforced by AST literal-lock test.
+    Fiscal closure enforces that every saved dollar has exactly one use:
+      tax_cut_share + debt_repay_share + spending_share == 1.0
+    so a saved dollar is never counted as both an immediate tax cut and debt repayment.
     """
     cpi = params["cpi_deflator_annual"]
     meb_rate = params["marginal_excess_burden"]
@@ -622,14 +626,17 @@ def compute_headline_year_flows(
     carer_penalty_rate = params["carer_exit_penalty_rate"]
     non_market_rate = params["non_market_care_welfare_rate"]
     accrual_factor = params["accrual_timing_factor"]
+    fc = fiscal_closure or {"tax_cut_share": 1.0, "debt_repay_share": 0.0, "spending_share": 0.0}
+    tax_cut_share = fc["tax_cut_share"]
+    debt_repay_share = fc["debt_repay_share"]
 
     deflator = round((1.0 + cpi) ** idx, 6)
     cth_sav_real = (s0_ndis - ndis_t) / deflator
     state_spill_real = -spill_t / deflator
     net_fiscal_real = cth_sav_real + state_spill_real
 
-    # Headline GNI equation: marginal Harberger MEB * delta_R + reallocation - carer exit
-    meb_t = meb_rate * net_fiscal_real
+    # Headline GNI equation: marginal Harberger MEB * (tax_cut_share * delta_R) + reallocation - carer exit
+    meb_t = meb_rate * (tax_cut_share * net_fiscal_real)
     realloc_t = realloc_rate * max(0.0, net_fiscal_real)
     carer_t = carer_penalty_rate * (spill_t / deflator)
     gni_t = meb_t + realloc_t - carer_t
@@ -637,6 +644,9 @@ def compute_headline_year_flows(
 
     # Separate non-market care welfare channel (outside SNA GNI)
     non_market_t = -non_market_rate * (spill_t / deflator)
+
+    # Debt delta applies ONLY to the debt_repay_share of net fiscal saving (zero double-counting!)
+    debt_delta_t = -(debt_repay_share * net_fiscal_real)
 
     return {
         "deflator": deflator,
@@ -650,7 +660,7 @@ def compute_headline_year_flows(
         "carer_term_b": round(carer_t, 4),
         "gni_level_delta_b": round(gni_t, 4),
         "gni_per_existing_resident_aud": round(per_res_t, 2),
-        "net_debt_delta_b": round(-net_fiscal_real, 4),
+        "net_debt_delta_b": round(debt_delta_t, 4),
         "welfare_non_market_b": round(non_market_t, 4),
     }
 
@@ -726,6 +736,9 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
     carer_penalty_rate = params_map["carer_exit_penalty_rate"]
     departure_rate = params_map["participant_departure_rate"]
 
+    # Default fiscal closure: 100% immediate tax efficiency (tax_cut_share + debt_repay_share + spending_share == 1.0)
+    fiscal_closure = {"tax_cut_share": 1.0, "debt_repay_share": 0.0, "spending_share": 0.0}
+
     # Sourced demographics directly from hashed ABS SDMX CSVs
     existing_residents = _read_latest_abs_obs(ROOT / src_by_id["abs_erp_australia_q"]["extracted_path"])
     workers_thousands = _read_latest_abs_obs(ROOT / src_by_id["abs_lf_employed_m"]["extracted_path"])
@@ -782,7 +795,7 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
                 debt_delta.append(0.0)
                 welfare_non_market.append(0.0)
             else:
-                yf = compute_headline_year_flows(s0_ndis, ndis_t, spill_t, idx, existing_residents, params_map)
+                yf = compute_headline_year_flows(s0_ndis, ndis_t, spill_t, idx, existing_residents, params_map, fiscal_closure)
                 deflators.append(yf["deflator"])
                 cash_cth.append(yf["fiscal_cash_cth_b"])
                 cash_state.append(yf["fiscal_cash_state_b"])
@@ -877,6 +890,25 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
         )
     headline_sensitivities.sort(key=lambda x: x["swing_b"], reverse=True)
 
+    # Consistent fiscal-closure timing sensitivity (immediate tax cut vs delayed debt-repayment tax relief)
+    s3r_raw_sc = next(s for s in raw_scenarios if s["id"] == "S3R_realistic_package")
+    s3r_gni_immediate = _compute_npv_real(s3r_raw_sc["annual_flows_real_b"]["gni_level_delta_b"], 0.07)
+    # Under consistent debt repayment (principal + interest both reduce future taxes at MEB; 5-yr avg deferral
+    # at real borrowing rate 2.5% vs 7% discount rate, plus ~30% offshore debt-holder interest saving):
+    s3r_meb_npv = _compute_npv_real(s3r_raw_sc["annual_flows_real_b"]["meb_term_b"], 0.07)
+    deferral_factor = ((1.0 + 0.025) / (1.0 + 0.07)) ** 5
+    offshore_interest_gain_b = round(sum(s3r_raw_sc["annual_flows_real_b"]["net_fiscal_real_b"]) * 0.025 * 0.30 / 10.0, 3)
+    s3r_gni_debt_consistent = round(
+        (s3r_gni_immediate - s3r_meb_npv) + (s3r_meb_npv * deferral_factor) + offshore_interest_gain_b,
+        3,
+    )
+    fiscal_closure_sensitivities = {
+        "immediate_tax_cut_npv7_b": s3r_gni_immediate,
+        "debt_repayment_consistent_npv7_b": s3r_gni_debt_consistent,
+        "timing_difference_b": round(s3r_gni_immediate - s3r_gni_debt_consistent, 3),
+        "note": "Both routes value the full MEB efficiency gain on principal + interest; difference reflects 5-yr timing deferral and offshore interest saving.",
+    }
+
     # Stock-flow participant cohort projection (from locked participant_departure_rate)
     initial_stock = float(BASELINE_PARTICIPANTS["total_active"])
     annual_arrivals = [68000.0] * 10
@@ -935,6 +967,8 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
             "carer_penalty_rate": carer_penalty_rate,
             "cpi_deflator_annual": cpi,
         },
+        "fiscal_closure": fiscal_closure,
+        "fiscal_closure_sensitivities": fiscal_closure_sensitivities,
         "demographics": {
             "existing_residents": existing_residents,
             "existing_residents_source_sha256": src_by_id["abs_erp_australia_q"]["sha256"],

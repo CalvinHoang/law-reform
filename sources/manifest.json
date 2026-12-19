@@ -13,7 +13,11 @@
       "format": "docx",
       "effective_date": "2026-12-01",
       "retrieved_at": "2026-12-19T12:06:37.105603+00:00",
-      "extracted_lines": 6817
+      "extracted_lines": 6817,
+      "release_cadence": "as_amended",
+      "reference_period": "2026-12-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "ndis_amendment_2026",
@@ -27,7 +31,11 @@
       "format": "docx",
       "effective_date": "2026-08-20",
       "retrieved_at": "2026-12-19T12:06:37.105603+00:00",
-      "extracted_lines": 2336
+      "extracted_lines": 2336,
+      "release_cadence": "as_amended",
+      "reference_period": "2026-08-20",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "f2026l01268_determination",
@@ -41,7 +49,11 @@
       "format": "docx",
       "effective_date": "2026-09-24",
       "retrieved_at": "2026-12-19T12:06:37.105603+00:00",
-      "extracted_lines": 38
+      "extracted_lines": 38,
+      "release_cadence": "as_amended",
+      "reference_period": "2026-09-24",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "f2026l01268_es",
@@ -55,7 +67,11 @@
       "format": "docx",
       "effective_date": "2026-09-23",
       "retrieved_at": "2026-12-19T12:06:37.105603+00:00",
-      "extracted_lines": 109
+      "extracted_lines": 109,
+      "release_cadence": "as_amended",
+      "reference_period": "2026-09-23",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "ndis_support_catalogue_2026_27",
@@ -70,7 +86,11 @@
       "effective_date": "2026-12-01",
       "retrieved_at": "2026-12-19T12:06:37.105603+00:00",
       "sheet_name": "Current Support Items",
-      "extracted_rows": 999
+      "extracted_rows": 999,
+      "release_cadence": "annual",
+      "reference_period": "2026-12-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 18
     },
     {
       "id": "ndis_pricing_schedule_dec2026",
@@ -84,7 +104,11 @@
       "format": "docx",
       "effective_date": "2026-12-01",
       "retrieved_at": "2026-12-19T12:06:37.105603+00:00",
-      "extracted_lines": 979
+      "extracted_lines": 979,
+      "release_cadence": "annual",
+      "reference_period": "2026-12-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 18
     },
     {
       "id": "ndis_price_changes_jan2027",
@@ -98,7 +122,11 @@
       "format": "docx",
       "effective_date": "2027-01-01",
       "retrieved_at": "2026-12-19T12:06:37.105603+00:00",
-      "extracted_lines": 112
+      "extracted_lines": 112,
+      "release_cadence": "annual",
+      "reference_period": "2027-01-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 18
     },
     {
       "id": "ndis_pricing_schedule_draft_jan2027",
@@ -112,7 +140,11 @@
       "format": "docx",
       "effective_date": "2027-01-01",
       "retrieved_at": "2026-12-19T12:06:37.105603+00:00",
-      "extracted_lines": 997
+      "extracted_lines": 997,
+      "release_cadence": "annual",
+      "reference_period": "2027-01-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 18
     },
     {
       "id": "ndis_dsw_cost_model_2026_27",
@@ -126,7 +158,11 @@
       "format": "docx",
       "effective_date": "2026-07-01",
       "retrieved_at": "2026-12-19T12:06:37.105603+00:00",
-      "extracted_lines": 285
+      "extracted_lines": 285,
+      "release_cadence": "annual",
+      "reference_period": "2026-07-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 18
     },
     {
       "id": "abs_erp_australia_q",
@@ -140,7 +176,11 @@
       "format": "csv",
       "effective_date": "2026-Q2",
       "retrieved_at": "2026-12-19T22:38:09.642706+00:00",
-      "extracted_rows": 6
+      "extracted_rows": 6,
+      "release_cadence": "quarterly",
+      "reference_period": "2026-06-30",
+      "next_expected_release": "2027-03-18",
+      "max_age_months": 12
     },
     {
       "id": "abs_lf_employed_m",
@@ -154,7 +194,11 @@
       "format": "csv",
       "effective_date": "2026-11",
       "retrieved_at": "2026-12-19T22:38:09.642706+00:00",
-      "extracted_rows": 23
+      "extracted_rows": 23,
+      "release_cadence": "monthly",
+      "reference_period": "2026-11-01",
+      "next_expected_release": "2027-01-16",
+      "max_age_months": 6
     },
     {
       "id": "twp2015_01_cao_et_al_2015",
@@ -168,7 +212,11 @@
       "format": "pdf",
       "effective_date": "2015-04-01",
       "retrieved_at": "2026-12-19T23:00:38.485118+00:00",
-      "extracted_lines": 3854
+      "extracted_lines": 3854,
+      "release_cadence": "irregular",
+      "reference_period": "2015-04-01",
+      "next_expected_release": "2030-01-01",
+      "max_age_months": 180
     }
   ]
 }

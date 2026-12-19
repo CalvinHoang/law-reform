@@ -41,7 +41,7 @@ import policy_validator  # noqa: E402
 MUTATIONS = [
     (
         "meb_times_total_revenue",
-        "meb_t = meb_rate * net_fiscal_real",
+        "meb_t = meb_rate * (tax_cut_share * net_fiscal_real)",
         "meb_t = meb_rate * (ndis_t / deflator)",
         "harberger",
     ),
@@ -53,8 +53,8 @@ MUTATIONS = [
     ),
     (
         "per_worker_denominator",
-        "yf = compute_headline_year_flows(s0_ndis, ndis_t, spill_t, idx, existing_residents, params_map)",
-        "yf = compute_headline_year_flows(s0_ndis, ndis_t, spill_t, idx, workers, params_map)",
+        "yf = compute_headline_year_flows(s0_ndis, ndis_t, spill_t, idx, existing_residents, params_map, fiscal_closure)",
+        "yf = compute_headline_year_flows(s0_ndis, ndis_t, spill_t, idx, workers, params_map, fiscal_closure)",
         "units",
     ),
     (
@@ -93,6 +93,12 @@ MUTATIONS = [
         '"source_id": "twp2015_01_cao_et_al_2015",',
         '"source_id": "f2026l01268_es",',
         "parameters",
+    ),
+    (
+        "fiscal_double_count_tax_and_debt",
+        'fiscal_closure = {"tax_cut_share": 1.0, "debt_repay_share": 0.0, "spending_share": 0.0}',
+        'fiscal_closure = {"tax_cut_share": 1.0, "debt_repay_share": 1.0, "spending_share": 0.0}',
+        "fiscal_closure",
     ),
 ]
 
@@ -222,6 +228,46 @@ class TestRealCodeMutations(unittest.TestCase):
             0.02,
             f"Overall scanner random-pass rate is {overall_rate:.2%} (> 2.0% limit!)",
         )
+
+    def test_source_currency_warns_past_release_and_fails_past_max_age(self) -> None:
+        from datetime import date
+        import ingest_sources
+
+        manifest = json.loads((ROOT / "sources" / "manifest.json").read_text(encoding="utf-8"))
+        # Current manifest passes as of 2026-12-20
+        warns, fails = ingest_sources.check_source_currency(manifest, as_of=date(2026, 12, 20))
+        self.assertEqual(fails, [], f"Current manifest failed currency check: {fails}")
+
+        # Seeded stale source past max_age_months must FAIL
+        stale_manifest = {
+            "sources": [
+                {
+                    "id": "stale_wage_survey",
+                    "release_cadence": "annual",
+                    "reference_period": "2023-01-01",
+                    "next_expected_release": "2024-01-01",
+                    "max_age_months": 18,
+                }
+            ]
+        }
+        _, stale_fails = ingest_sources.check_source_currency(stale_manifest, as_of=date(2026, 12, 20))
+        self.assertTrue(any("STALE" in f for f in stale_fails), f"Expected stale failure, got: {stale_fails}")
+
+        # Source past next_expected_release but within max_age_months must WARN (not fail)
+        warn_manifest = {
+            "sources": [
+                {
+                    "id": "due_soon_survey",
+                    "release_cadence": "annual",
+                    "reference_period": "2026-01-01",
+                    "next_expected_release": "2026-11-01",
+                    "max_age_months": 18,
+                }
+            ]
+        }
+        w_list, f_list = ingest_sources.check_source_currency(warn_manifest, as_of=date(2026, 12, 20))
+        self.assertEqual(f_list, [])
+        self.assertEqual(len(w_list), 1)
 
 
 if __name__ == "__main__":

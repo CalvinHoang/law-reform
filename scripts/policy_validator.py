@@ -570,6 +570,27 @@ def validate_raw_model_output(
         )
 
     # ------------------------------------------------------------------
+    # GATE: FISCAL CLOSURE (tax_cut_share + debt_repay_share + spending_share == 1.0)
+    # ------------------------------------------------------------------
+    fc = data.get("fiscal_closure", {"tax_cut_share": 1.0, "debt_repay_share": 0.0, "spending_share": 0.0})
+    fc_tax = float(fc.get("tax_cut_share", -1.0))
+    fc_debt = float(fc.get("debt_repay_share", -1.0))
+    fc_spend = float(fc.get("spending_share", -1.0))
+    fc_sum = fc_tax + fc_debt + fc_spend
+    fc_ok = (
+        0.0 <= fc_tax <= 1.0
+        and 0.0 <= fc_debt <= 1.0
+        and 0.0 <= fc_spend <= 1.0
+        and abs(fc_sum - 1.0) < 1e-9
+    )
+    check(
+        "fiscal_closure",
+        fc_ok,
+        f"{pkg} | Fiscal closure shares sum to 1.0 (tax={fc_tax}, debt={fc_debt}, spend={fc_spend})",
+        f"sum={fc_sum}",
+    )
+
+    # ------------------------------------------------------------------
     # ONE-PATH HEADLINE RECOMPUTATION: HARBERGER, UNITS, DOUBLE COUNTING,
     # SNA BOUNDARY, AND REAL-DEFLATOR DISCOUNTING
     # ------------------------------------------------------------------
@@ -605,14 +626,24 @@ def validate_raw_model_output(
             if abs(def_t - exp_def) > 1e-4:
                 deflator_errs.append(f"{sid}[{t}]: deflator={def_t} != (1+{cpi})^{t}={exp_def:.6f}")
 
-            # Recompute net fiscal real & Harberger marginal term: MEB * delta_R
+            # Recompute net fiscal real & Harberger marginal term: MEB * (tax_cut_share * delta_R)
             cth_real = (s0_t - ndis_t) / def_t
             st_real = -sp_t / def_t
             net_fisc = cth_real + st_real
-            exp_meb_t = meb_rate * net_fisc
+            exp_meb_t = meb_rate * (fc_tax * net_fisc)
             rep_meb_t = float(fl["meb_term_b"][t])
             if abs(rep_meb_t - exp_meb_t) > max(0.01, abs(exp_meb_t) * 0.01):
-                harberger_errs.append(f"{sid}[{t}]: meb_term={rep_meb_t} != MEB*delta_R={exp_meb_t:.4f}")
+                harberger_errs.append(f"{sid}[{t}]: meb_term={rep_meb_t} != MEB*tax_share*delta_R={exp_meb_t:.4f}")
+
+            # Verify debt_delta_t matches -(debt_repay_share * net_fisc) (zero double-counting!)
+            exp_debt_t = -(fc_debt * net_fisc)
+            rep_debt_t = float(fl["net_debt_delta_b"][t])
+            if abs(rep_debt_t - exp_debt_t) > max(0.01, abs(exp_debt_t) * 0.01):
+                check(
+                    "fiscal_closure",
+                    False,
+                    f"{pkg} | {sid}[{t}] net_debt_delta_b ({rep_debt_t}) matches -(debt_repay_share * net_fiscal) ({exp_debt_t:.4f})",
+                )
 
             # Recompute headline GNI = meb_term + realloc_term - carer_term (SNA only)
             rep_realloc = float(fl["realloc_term_b"][t])

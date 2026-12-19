@@ -42,8 +42,10 @@ jobs:
       - name: Run collision audit in check mode
         run: python scripts/audit_bill_collisions.py --check
 
-      - name: Verify primary-source manifest SHA-256 hashes
-        run: python scripts/ingest_sources.py --verify
+      - name: Verify primary-source manifest SHA-256 hashes & source currency
+        run: |
+          python scripts/ingest_sources.py --verify
+          python scripts/ingest_sources.py --check-currency
 
       - name: Verify explorer prompt isolation (no gate IDs or checklist path)
         run: python scripts/creativity_metrics.py --check-explorer
