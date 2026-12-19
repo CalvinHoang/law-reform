@@ -156,12 +156,36 @@ def scan_uncommenced_2026_schedules(lines: list[str]) -> list[dict]:
     return collisions
 
 
-def main() -> None:
+def main() -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Deterministic Cross-Reference & Future-Law Collision Audit")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Verify data/bill_collision_audit.json matches current sources without mutating it",
+    )
+    args = parser.parse_args()
+
     act_lines = ACT_PATH.read_text(encoding="utf-8").splitlines()
     amend_lines = AMEND_PATH.read_text(encoding="utf-8").splitlines()
 
     act_audit = scan_act_sections(act_lines)
     future_collisions = scan_uncommenced_2026_schedules(amend_lines)
+
+    if args.check:
+        if not OUT_PATH.exists():
+            print(f"[FAIL] Missing {OUT_PATH}")
+            return 1
+        existing = json.loads(OUT_PATH.read_text(encoding="utf-8"))
+        if (
+            existing.get("act_audit") != act_audit
+            or existing.get("uncommenced_2026_collisions") != future_collisions
+        ):
+            print("[FAIL] data/bill_collision_audit.json is out of date; re-run scripts/audit_bill_collisions.py")
+            return 1
+        print(f"COLLISION AUDIT CHECK PASSED ({len(TARGET_SECTIONS)} target sections, {len(future_collisions)} uncommenced parts).")
+        return 0
 
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -181,7 +205,10 @@ def main() -> None:
     for c in future_collisions:
         touched_str = ", ".join(f"s {t['section']} ({t['hit_count']} hits)" for t in c["touched_s3_sections"]) or "NONE"
         print(f"  {c['schedule']} {c['part']} ({c['commencement']}) [{c['title'][:45]}]: {touched_str}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    sys.exit(main())

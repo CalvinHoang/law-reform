@@ -21,8 +21,6 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-import openpyxl
-
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "sources" / "raw"
 EXT_DIR = ROOT / "sources" / "extracted"
@@ -194,7 +192,41 @@ def extract_xlsx_to_csv(xlsx_path: Path, csv_path: Path) -> tuple[str, int]:
     return sheet_name, row_count
 
 
-def main() -> None:
+def verify_manifest() -> int:
+    """Offline SHA-256 verification of all sources in sources/manifest.json."""
+    if not MANIFEST_PATH.exists():
+        print(f"[FAIL] Missing {MANIFEST_PATH}")
+        return 1
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    sources = manifest.get("sources", [])
+    failures = []
+    for s in sources:
+        raw_path = ROOT / s["local_path"]
+        if not raw_path.exists():
+            failures.append(f"MISSING raw file: {s['local_path']}")
+            continue
+        actual = sha256_file(raw_path)
+        if actual != s["sha256"]:
+            failures.append(f"HASH MISMATCH {s['id']}: {actual} != {s['sha256']}")
+        if s.get("extracted_path") and not (ROOT / s["extracted_path"]).exists():
+            failures.append(f"MISSING extracted file: {s['extracted_path']}")
+    if failures:
+        for f in failures:
+            print(f"[FAIL] {f}")
+        return 1
+    print(f"MANIFEST VERIFIED ({len(sources)} primary sources matched SHA-256).")
+    return 0
+
+
+def main() -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Primary-source ingestion & SHA-256 verification")
+    parser.add_argument("--verify", action="store_true", help="Verify sources/manifest.json SHA-256 hashes offline")
+    args = parser.parse_args()
+    if args.verify:
+        return verify_manifest()
+
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     EXT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -217,6 +249,7 @@ def main() -> None:
             extra["extracted_lines"] = line_count
             print(f"  OK ({size:,} bytes, sha256={digest[:12]}..., {line_count:,} lines)")
         elif src["format"] == "xlsx":
+            import openpyxl  # noqa: F401
             ext_path = EXT_DIR / f"{src['id']}.csv"
             sheet_name, row_count = extract_xlsx_to_csv(raw_path, ext_path)
             extracted_rel = str(ext_path.relative_to(ROOT)).replace("\\", "/")
@@ -246,7 +279,10 @@ def main() -> None:
         encoding="utf-8",
     )
     print(f"\nWrote {MANIFEST_PATH} with {len(manifest_entries)} verified primary sources.")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    sys.exit(main())
