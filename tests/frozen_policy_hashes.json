@@ -1,0 +1,33 @@
+{
+  "frozen_until_phase": 4,
+  "files": {
+    "projects/epbc-energy/reforms/epbc_energy_throughput_amendment_bill_2027.md": "decef7d9c553ae84df105a2d0eda1025a78856b97e3b0a4c330b20e500a02bf7",
+    "projects/epbc-energy/reforms/package/00_empirical_diagnosis_and_handoff_ledger.md": "c72b35cc47b8111c3fdfc6d89dc153d54bf277e53c7bba79bf127a69ea4a92b6",
+    "projects/epbc-energy/reforms/package/01_rule_energy_streamlined_clocks_2027.md": "84ded1e155ef5247f85238b85bc50a3dcf28d9e1b505aa426463aad7908c0d45",
+    "projects/epbc-energy/reforms/package/02_rule_restoration_contribution_schedule_2027.md": "fdfc76cd89bcc3da03e26e15884650f21bb23700084a2a42e2c86ba2f98beb32",
+    "projects/epbc-energy/reforms/package/03_ffa_rez_bilateral_readiness_2027.md": "064ad985059ec769e6f941b9ef59b924e33aea62731475e24b15b2975fedeb80",
+    "projects/epbc-energy/reforms/package/04_explanatory_memorandum_2027.md": "3145fa2f8ca4bb8676853142ff9b56d47d03eae46846063821297881751c8c97",
+    "projects/migration/reforms/migration_productivity_amendment_bill_2027.md": "8a4974f0568d915e2b8b9627903af869ca2c52acebb0b39357e48ca0a11057db",
+    "projects/migration/reforms/package/01_rule_wage_tier_and_regional_verification.md": "a216a17e138ce45660b4f7d0e24ae025bfe5f350006883f53a2b63b8a5d00a10",
+    "projects/migration/reforms/package/02_rule_housing_trigger_and_earnings_points.md": "99c6f211d7a8fcc8867b2496185a2b63ef23b040fe401464c24396e8e40ddb52",
+    "projects/migration/reforms/package/03_rule_actuarial_fiscal_contribution.md": "fcdfc29bfee66553617847c18554df1ceede040223214c92dc768875022e442a",
+    "projects/migration/reforms/package/04_explanatory_memorandum.md": "2db0a542277a4f3edfa1977bd236080b9f63913e2d5e1bfb37d48e9740444c7b",
+    "projects/regulation-awards/reforms/package/01_rule_leomr_sunsetting_amendment_2026.md": "eac36b4a0019ff5ee98291205caa6ee6c3a6ee23a953c6a101c209e1fbe1c933",
+    "projects/regulation-awards/reforms/package/02_rule_payroll_certification_and_schema_2026.md": "be40fad857345bd9b446d626b820625eac12b991345e9c6d30234dcc6de46af6",
+    "projects/regulation-awards/reforms/package/03_iga_public_sector_productivity_ffa_2026.md": "36500ec3fd345ad2739a3da605283805ec98a9040ac1ef6a575b1d8704c1fb5d",
+    "projects/regulation-awards/reforms/package/04_explanatory_memorandum.md": "1b0e4410570c756071e0e2698391bae19db1b219793d25ef91148ff3e12cbb14",
+    "projects/regulation-awards/reforms/regulatory_award_productivity_amendment_bill.md": "ad6d918f59cd1beac09d89560a737ff0f8f60f6d7aac702c80e628d572f3aa69",
+    "projects/tax-capital/reforms/package/01_rule_capital_and_indexation_rules_2027.md": "dc251110c4d2a371ae6a9e6789760e644b5aa0729dce2ae42d37ac8202e58b76",
+    "projects/tax-capital/reforms/package/02_iga_ffa_tax_reform_schedule_2027.md": "f493f90c1ea7181faf0af3e4cd9d4028b77ed770c1265b9d1f3ab9a7a3c3a192",
+    "projects/tax-capital/reforms/package/03_explanatory_memorandum.md": "64380e94274994d1474c42c11a6cb2caf23c6f02975ff7ac52e517ebb939f94a",
+    "projects/tax-capital/reforms/treasury_laws_amendment_capital_productivity_bill_2027.md": "da8c8b1d68693cc946b25fc03e0c596b7f66b03ebefbd557bef358c27a80187f",
+    "reforms/01_s45c_pricing_reform_dossier.md": "bf334bc688bfa9629dcfecf11a0d8dfd105cc5b7c89b3daa15cbdf453cd200db",
+    "reforms/02_s3_sustainability_amendment_bill.md": "f4c989195c2b64487b9ddee2a6b6c6bc3efa85bce29b9088ef33428b53dd6c39",
+    "reforms/package/01_rule_means_testing_2027.md": "d22b1143339959afe622a49815286678311d8dfda157187c643272fcc8117e40",
+    "reforms/package/02_rule_shared_living_benchmark_2027.md": "d9afe2871221932776b997562830d54bd59546cdb85c0bc20ce8e6c0f8abc1cc",
+    "reforms/package/03_rule_core_scope_outcome_gates_2027.md": "948c76f676b423ac6d474047ef73d3decdd49e81d863cd330e962157ef170914",
+    "reforms/package/04_iga_foundational_supports_compact.md": "90f5f8b3c2b54ed37e3ac613127b55dad4158e516f6c7957fb5962303a585673",
+    "reforms/package/05_explanatory_memorandum.md": "28e6d8b594be0afac28b5e0224e8a8ff9289bb0adf70ca7b58abbe3f086b3ae2",
+    "reforms/scenario_matrix.md": "ac95f3a9059729a1f6d9ec570e6319b19b90e92b8733ae94f8efe55101d77056"
+  }
+}
