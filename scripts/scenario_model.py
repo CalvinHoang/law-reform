@@ -230,9 +230,9 @@ SCENARIOS: list[Scenario] = [
     ),
     Scenario(
         id="S3_optimal_net_frontier",
-        name="S3-Ceiling: Optimal Frontier (Full Reset + 1:N Shared + AI/Tech)",
-        target_band="~4.0x cut (-75%)",
-        description="S2 statutory reset PLUS transforming SIL & Daily Care via 1:3/1:4 shared living + smart-home/overnight sensors (-50% SIL hours without institutionalisation), AI-assisted therapy/coaching (-85% CB therapy), and digital direct-pay (-85% intermediaries). Minimises NET taxpayer cost using today's proven technology.",
+        name="S3-Ceiling: Parametric Net-Cost Floor (Full Reset + 1:N Shared + Digital)",
+        target_band="~3.8x cut (-74%)",
+        description="Un-diluted parametric ceiling combining S2 statutory reset with 1:3/1:4 shared living + ambient overnight monitoring (-58% SIL hours), 6-month clinical outcome gates + digital/group therapy substitution (-88% CB therapy), and Agency Digital Direct-Pay (-88% intermediaries). Represents post-transition steady-state run-rate.",
         retention={
             "core_sil": 0.42,
             "core_daily_non_sil": 0.25,
@@ -442,9 +442,9 @@ def write_markdown(results: list[dict]) -> None:
     s6 = next(r for r in results if r["id"] == "S6_100x_repeal_equipment_only")
 
     lines = [
-        "# NDIS First-Principles Spend Decomposition & 1.3×–100× Net Taxpayer Cost Scenario Matrix",
+        "# NDIS Spend Decomposition & 1.2×–100× Parametric Net Taxpayer Cost Scenario Matrix",
         "",
-        "> **Primary Objective:** Minimise **Net Total Taxpayer Cost** (NDIS Direct Spend + Hospital, Aged Care, Mainstream & Carer-Welfare Spillovers), while benchmarking hard 10× and 100× NDIS-only cuts side-by-side.",
+        "> **Primary Objective:** Compare **illustrative parametric Net Total Taxpayer Cost** (NDIS Direct Spend + Hospital, Aged Care, Mainstream & Carer-Welfare Spillovers) across 8 scenarios. All dollar savings are parametric steady-state run-rate estimates (in FY 2025–26 dollars, post-transition FY 2030–31+); formal costing requires PBO/Scheme Actuary microdata.",
         "> **Baseline Source:** Official NDIA Q4 2025–26 Quarterly Report (year ending 30 June 2026: **\\$51.48B** total payments, **782,013** active participants; **36,874 SIL** participants = 4.7% of people driving **\\$16.60B** / 32.3% of total spend).",
         "> **Machine-Readable Model:** [`data/ndis_scenario_model.json`](../data/ndis_scenario_model.json) | **Generator:** [`scripts/scenario_model.py`](../scripts/scenario_model.py)",
         "",
@@ -467,9 +467,11 @@ def write_markdown(results: list[dict]) -> None:
         "",
         "---",
         "",
-        "## 2. Unified Scenario Matrix (Year 1 & 10-Year Net Taxpayer Cost)",
+        "## 2. Unified Scenario Matrix (Full-Effect Steady-State Run-Rate & 10-Year Illustrative Sum)",
         "",
-        "| Scenario | NDIS Spend Yr 1 | NDIS Cut (Factor) | Spillover Bounce-Back (Central [Low–High]) | **Net Taxpayer Cost Yr 1 (Central)** | **Net Cut (Factor)** | NDIS CAGR | 10-Yr Net Cost (\\$B) | Requires Unproven Tech? |",
+        "*Note: Steady-state annual figures reflect post-transition run-rates (FY 2030–31+ after Schedule 1 commencement and 18-month plan transitions). 10-year sums exclude the 3-year 2027–2030 phase-in ramp (which trims cumulative savings by ~\\$50B–\\$80B).*",
+        "",
+        "| Scenario | Steady-State NDIS | NDIS Cut (Factor) | Spillover Bounce-Back (Central [Low–High]) | **Steady-State Net Cost (Central)** | **Net Cut (Factor)** | NDIS CAGR | 10-Yr Steady-State Net (\\$B) | Requires Future Tech? |",
         "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
 

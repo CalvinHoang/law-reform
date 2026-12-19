@@ -209,9 +209,8 @@ Insert:
    (1) For each financial year commencing on or after 1 July 2027, the Scheme Actuary
        must assess in each quarterly financial sustainability report whether projected
        annual nominal Scheme payment growth exceeds the Fiscal Sustainability Benchmark
-       of:
-         CPI + Australian Population Growth + Weighted Modern Award Wage Indexation
-         (with a steady-state reference benchmark of 4.0% to 5.0% nominal per annum).
+       worked out by the following formula:
+         CPI + Australian Population Growth + Weighted Modern Award Wage Indexation.
    (2) If the Scheme Actuary reports that projected annual Scheme payments exceed the
        Fiscal Sustainability Benchmark by more than 2 percentage points, the Minister
        must, within 30 sitting days:
@@ -305,8 +304,8 @@ Insert:
         (a) the applicable maximum amount under subsection (1);
         (b) the Market Reference Price published under subsection (1A); and
         (c) the dollar and percentage premium above the maximum amount.
-        Note: Failure to provide a notice under this subsection is a breach of the NDIS
-              Code of Conduct enforceable by the Commissioner under section 73V."
+   (2B) A failure by an NDIS provider to comply with subsection (2A) is taken to be a
+        contravention of the NDIS Code of Conduct for the purposes of section 73V."
 
 19B  After subsection 45C(9)
 Insert:
@@ -388,7 +387,7 @@ Add:
        Threshold prescribed for section 32EA and the objective clinical risk criteria
        prescribed for paragraph 32HA(2)(c)."
 
-24  Subsection 209(8) (table item 1, column headed "Description")
+22  Subsection 209(8) (table item 1, column headed "Description")
 Omit "(cha) subsection 32K(1); (ci) subsection 32L(2), paragraphs 32L(4)(b) and (c)
 and subsections 32L(6) and (7A);" and "(eab) paragraph 43(2C)(c) and
 subsection 43(2D);", and insert those provisions into table item 3 (Category C rules).
@@ -397,10 +396,10 @@ subsection 43(2D);", and insert those provisions into table item 3 (Category C r
 *Taxation Administration Act 1953*
 
 ```text
-22  Schedule 1, subsection 355-65(8) (table)
+23  Schedule 1, subsection 355-65(8) (table)
 Add at the end of the table [ITEM NUMBER TO BE CONFIRMED AGAINST CURRENT COMPILATION]:
   Column 1 (Entity): The Chief Executive Officer of the National Disability Insurance
-  Launch Transition Agency.
+  Agency (see subsection 117(1) of the National Disability Insurance Scheme Act 2013).
   Column 2 (Purpose): Administering household means and asset co-payment verification
   under section 32EA of the National Disability Insurance Scheme Act 2013 (limited to
   confirmation of adjusted taxable income band).
@@ -409,7 +408,7 @@ Add at the end of the table [ITEM NUMBER TO BE CONFIRMED AGAINST CURRENT COMPILA
 *Social Security (Administration) Act 1999*
 
 ```text
-23  Subsection 202(2)
+24  Subsection 202(2)
 Insert after paragraph (df) [PARAGRAPH LETTER TO BE CONFIRMED AGAINST CURRENT COMPILATION]:
   "(dg) for the purposes of verifying Disability Support Pension, Age Pension, Carer
         Payment, or assessable asset status for section 32EA of the National Disability

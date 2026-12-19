@@ -1,6 +1,6 @@
-# NDIS First-Principles Spend Decomposition & 1.3×–100× Net Taxpayer Cost Scenario Matrix
+# NDIS Spend Decomposition & 1.2×–100× Parametric Net Taxpayer Cost Scenario Matrix
 
-> **Primary Objective:** Minimise **Net Total Taxpayer Cost** (NDIS Direct Spend + Hospital, Aged Care, Mainstream & Carer-Welfare Spillovers), while benchmarking hard 10× and 100× NDIS-only cuts side-by-side.
+> **Primary Objective:** Compare **illustrative parametric Net Total Taxpayer Cost** (NDIS Direct Spend + Hospital, Aged Care, Mainstream & Carer-Welfare Spillovers) across 8 scenarios. All dollar savings are parametric steady-state run-rate estimates (in FY 2025–26 dollars, post-transition FY 2030–31+); formal costing requires PBO/Scheme Actuary microdata.
 > **Baseline Source:** Official NDIA Q4 2025–26 Quarterly Report (year ending 30 June 2026: **\$51.48B** total payments, **782,013** active participants; **36,874 SIL** participants = 4.7% of people driving **\$16.60B** / 32.3% of total spend).
 > **Machine-Readable Model:** [`data/ndis_scenario_model.json`](../data/ndis_scenario_model.json) | **Generator:** [`scripts/scenario_model.py`](../scripts/scenario_model.py)
 
@@ -23,15 +23,17 @@
 
 ---
 
-## 2. Unified Scenario Matrix (Year 1 & 10-Year Net Taxpayer Cost)
+## 2. Unified Scenario Matrix (Full-Effect Steady-State Run-Rate & 10-Year Illustrative Sum)
 
-| Scenario | NDIS Spend Yr 1 | NDIS Cut (Factor) | Spillover Bounce-Back (Central [Low–High]) | **Net Taxpayer Cost Yr 1 (Central)** | **Net Cut (Factor)** | NDIS CAGR | 10-Yr Net Cost (\$B) | Requires Unproven Tech? |
+*Note: Steady-state annual figures reflect post-transition run-rates (FY 2030–31+ after Schedule 1 commencement and 18-month plan transitions). 10-year sums exclude the 3-year 2027–2030 phase-in ramp (which trims cumulative savings by ~\$50B–\$80B).*
+
+| Scenario | Steady-State NDIS | NDIS Cut (Factor) | Spillover Bounce-Back (Central [Low–High]) | **Steady-State Net Cost (Central)** | **Net Cut (Factor)** | NDIS CAGR | 10-Yr Steady-State Net (\$B) | Requires Future Tech? |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **S0: Status Quo Baseline** | \$51.48B | --0.0% (1.0×) | +\$0.00B [\$0.00–\$0.00B] | **\$51.48B** | **--0.0% (1.00×)** | 9.5% | \$801B | No |
 | **S1: Market, Pricing & Intermediary Reform Only** | \$42.19B | -18.0% (1.2×) | +\$0.31B [\$0.20–\$0.46B] | **\$42.50B** | **-17.4% (1.21×)** | 6.8% | \$581B | No |
 | **S2: Statutory Eligibility, Means-Testing & Basic-Care Reset** | \$23.53B | -54.3% (2.2×) | +\$3.73B [\$2.17–\$5.69B] | **\$27.26B** | **-47.0% (1.89×)** | 4.8% | \$340B | No |
 | **S3-Realistic: Stress-Tested S3 (ART Creep + State Bargaining)** | \$23.57B | -54.2% (2.2×) | +\$3.98B [\$2.45–\$5.96B] | **\$27.55B** | **-46.5% (1.87×)** | 5.0% | \$346B | No |
-| **S3-Ceiling: Optimal Frontier (Full Reset + 1:N Shared + AI/Tech)** | \$13.48B | -73.8% (3.8×) | +\$3.61B [\$2.21–\$5.43B] | **\$17.09B** | **-66.8% (3.01×)** | 4.0% | \$207B | No |
+| **S3-Ceiling: Parametric Net-Cost Floor (Full Reset + 1:N Shared + Digital)** | \$13.48B | -73.8% (3.8×) | +\$3.61B [\$2.21–\$5.43B] | **\$17.09B** | **-66.8% (3.01×)** | 4.0% | \$207B | No |
 | **S4: 10x NDIS Cut — Legal/Fiscal Rationing Only (No Robotics)** | \$5.23B | -89.8% (9.8×) | +\$15.56B [\$10.32–\$22.43B] | **\$20.79B** | **-59.6% (2.48×)** | 3.5% | \$257B | No |
 | **S5: 10x NDIS Cut — Autonomous Physical Robotics + Ambient AI** | \$5.53B | -89.3% (9.3×) | +\$1.59B [\$1.06–\$2.28B] | **\$7.12B** | **-86.2% (7.23×)** | 2.5% | \$82B | **Yes (Robotics)** |
 | **S6: 100x NDIS Cut — Repeal Chapter 3 (Equipment-Only Grant Fund)** | \$0.52B | -99.0% (99.0×) | +\$20.70B [\$13.93–\$29.63B] | **\$21.22B** | **-58.8% (2.43×)** | 3.0% | \$266B | No |
@@ -81,9 +83,9 @@
   - NDIS Act 2013 s 45C (Ministerial Pricing Determinations, lines 2010-2054)
   - NDIS Act 2013 s 209 (Intergovernmental State-Consent Rules, line 6051)
 
-### S3-Ceiling: Optimal Frontier (Full Reset + 1:N Shared + AI/Tech) (~4.0x cut (-75%))
+### S3-Ceiling: Parametric Net-Cost Floor (Full Reset + 1:N Shared + Digital) (~3.8x cut (-74%))
 - **State Consent Required:** Yes (`s 209` Category A / National Cabinet)
-- **Mechanism:** S2 statutory reset PLUS transforming SIL & Daily Care via 1:3/1:4 shared living + smart-home/overnight sensors (-50% SIL hours without institutionalisation), AI-assisted therapy/coaching (-85% CB therapy), and digital direct-pay (-85% intermediaries). Minimises NET taxpayer cost using today's proven technology.
+- **Mechanism:** Un-diluted parametric ceiling combining S2 statutory reset with 1:3/1:4 shared living + ambient overnight monitoring (-58% SIL hours), 6-month clinical outcome gates + digital/group therapy substitution (-88% CB therapy), and Agency Digital Direct-Pay (-88% intermediaries). Represents post-transition steady-state run-rate.
 - **Target Clauses:**
   - NDIS Act 2013 ss 24-25 (Access & Early Intervention, lines 1047-1095)
   - NDIS Act 2013 s 32E (New Framework Reasonable & Necessary Budgets, line 1362)

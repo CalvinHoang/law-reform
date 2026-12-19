@@ -12,7 +12,7 @@
 This instrument is the *National Disability Insurance Scheme (Means-Testing and Co-Payment) Rules 2027*.
 
 ### 2  Commencement
-This instrument commences on **1 January 2028**, immediately after the commencement of Schedule 2 of the *National Disability Insurance Scheme Amendment (Optimal Sustainability and Net Taxpayer Cost) Act 2027*.
+This instrument commences on **1 January 2028**, immediately after the commencement of Schedule 2 of the *National Disability Insurance Scheme Amendment (Sustainability and Net Fiscal Cost) Act 2027*.
 
 ### 3  Authority
 This instrument is made under section 209 of the *National Disability Insurance Scheme Act 2013* for the purposes of sections 9, 32EA, 32K(3F)(b) and 34(1)(h) of that Act.

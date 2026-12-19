@@ -11,7 +11,7 @@
 2. **Parties:** The Commonwealth of Australia and the States and Territories (the States).
 3. **Term:** This Schedule commences on **1 July 2027** and operates as an ongoing rolling 4-year funding agreement (initial period: **FY 2027–28 to FY 2030–31**), reviewed every 3 years by the Commonwealth Grants Commission.
 4. **Enforceability (Standard FFA Clause):** The Parties do not intend any of the provisions of this Schedule to be legally enforceable in a court of law; however, payment of Commonwealth financial contributions under section 96 of the Constitution and ministerial declarations under subsection 25B(4) of the *National Disability Insurance Scheme Act 2013* are strictly conditioned on achievement of the Performance Milestones in Part 3.
-5. **Objective:** Establish universal, block-funded Foundational Supports (~**\$3.5k–\$5.0k/person/yr** instead of ~**\$47k/person/yr** under individualised NDIS plans) across schools, community mental health hubs, and local inclusion programs *prior* to commencement of Schedule 1 of the *NDIS Amendment (Optimal Sustainability and Net Taxpayer Cost) Act 2027*.
+5. **Objective:** Establish universal, block-funded Foundational Supports (~**\$3.5k–\$5.0k/person/yr** instead of ~**\$47k/person/yr** under individualised NDIS plans) across schools, community mental health hubs, and local inclusion programs *prior* to commencement of Schedule 1 of the *NDIS Amendment (Sustainability and Net Fiscal Cost) Act 2027*.
 
 ---
 

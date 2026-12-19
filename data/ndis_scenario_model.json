@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-19T12:38:19.539129+00:00",
+    "generated_at": "2026-12-19T13:28:39.773851+00:00",
     "as_of_date": "2026-12-19",
     "baseline_period": "FY 2025-26 (NDIA Q4 2025-26 Quarterly Report, year ending 30 June 2026)",
     "baseline_total_spend_b": 51.475,
@@ -249,9 +249,9 @@
     },
     {
       "id": "S3_optimal_net_frontier",
-      "name": "S3-Ceiling: Optimal Frontier (Full Reset + 1:N Shared + AI/Tech)",
-      "target_band": "~4.0x cut (-75%)",
-      "description": "S2 statutory reset PLUS transforming SIL & Daily Care via 1:3/1:4 shared living + smart-home/overnight sensors (-50% SIL hours without institutionalisation), AI-assisted therapy/coaching (-85% CB therapy), and digital direct-pay (-85% intermediaries). Minimises NET taxpayer cost using today's proven technology.",
+      "name": "S3-Ceiling: Parametric Net-Cost Floor (Full Reset + 1:N Shared + Digital)",
+      "target_band": "~3.8x cut (-74%)",
+      "description": "Un-diluted parametric ceiling combining S2 statutory reset with 1:3/1:4 shared living + ambient overnight monitoring (-58% SIL hours), 6-month clinical outcome gates + digital/group therapy substitution (-88% CB therapy), and Agency Digital Direct-Pay (-88% intermediaries). Represents post-transition steady-state run-rate.",
       "ndis_spend_by_bucket_b": {
         "core_sil": 6.972,
         "core_daily_non_sil": 2.555,
