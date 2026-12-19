@@ -1,0 +1,807 @@
+{
+  "window": "FY2027-28 to FY2036-37 (10 years, real FY2026-27 AUD)",
+  "verified_baselines": {
+    "gdp_nominal_aud_b": 2977.66,
+    "active_energy_backlog_projects": 176,
+    "median_assessment_age_years": 2.9,
+    "mean_assessment_age_years": 2.97,
+    "nsw_qld_backlog_share": 0.6705,
+    "avg_new_energy_referrals_per_year": 103.0,
+    "est_new_controlled_action_energy_per_year": 51.5
+  },
+  "parametric_assumptions": {
+    "avg_project_capex_aud_b": 0.35,
+    "pre_fid_carry_rate": 0.045,
+    "wholesale_delay_spillover_per_yr_aud_b": 1.65,
+    "baseline_commonwealth_admin_yr_aud_b": 0.165,
+    "tfp_elasticity_per_10pct_energy_cost_drop": 0.0018,
+    "ecological_remediation_per_proj_aud_m": 4.2,
+    "tax_to_gdp_ratio": 0.24
+  },
+  "scenarios": [
+    {
+      "id": "S0_baseline",
+      "name": "S0: Status Quo (Post-2025 Reform Act Unamended)",
+      "throughput_multiple": 1.0,
+      "target_median_years": 2.9,
+      "passes_eco_boundary": true,
+      "avg_10y_ramp": 1.0,
+      "carry_savings_10y_aud_b": 0.0,
+      "grid_reliability_savings_10y_aud_b": 0.0,
+      "tfp_gdp_uplift_10y_aud_b": 0.0,
+      "steady_state_tfp_uplift_bps": 0.0,
+      "gross_econ_benefit_10y_aud_b": 0.0,
+      "incremental_public_outlay_10y_aud_b": 0.0,
+      "total_public_spend_10y_aud_b": 1.65,
+      "proponent_eco_escrow_10y_aud_b": 1.02,
+      "illustrative_tax_dividend_10y_aud_b": 0.0,
+      "spillover_bands": {
+        "low": {
+          "eco_spillover_aud_b": 0.28,
+          "litigation_social_spillover_aud_b": 0.45,
+          "total_spillover_aud_b": 0.73,
+          "net_10y_value_aud_b": -0.73,
+          "net_value_per_public_dollar": -0.45
+        },
+        "central": {
+          "eco_spillover_aud_b": 0.4,
+          "litigation_social_spillover_aud_b": 0.65,
+          "total_spillover_aud_b": 1.05,
+          "net_10y_value_aud_b": -1.05,
+          "net_value_per_public_dollar": -0.64
+        },
+        "high": {
+          "eco_spillover_aud_b": 0.58,
+          "litigation_social_spillover_aud_b": 0.94,
+          "total_spillover_aud_b": 1.52,
+          "net_10y_value_aud_b": -1.52,
+          "net_value_per_public_dollar": -0.92
+        }
+      },
+      "yearly_profile": [
+        {
+          "fy": "FY2027-28",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 0.0,
+          "grid_savings_aud_b": 0.0,
+          "gdp_uplift_aud_b": 0.0
+        },
+        {
+          "fy": "FY2028-29",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 0.0,
+          "grid_savings_aud_b": 0.0,
+          "gdp_uplift_aud_b": 0.0
+        },
+        {
+          "fy": "FY2029-30",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 0.0,
+          "grid_savings_aud_b": 0.0,
+          "gdp_uplift_aud_b": 0.0
+        },
+        {
+          "fy": "FY2030-31",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 0.0,
+          "grid_savings_aud_b": 0.0,
+          "gdp_uplift_aud_b": 0.0
+        },
+        {
+          "fy": "FY2031-32",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 0.0,
+          "grid_savings_aud_b": 0.0,
+          "gdp_uplift_aud_b": 0.0
+        },
+        {
+          "fy": "FY2032-33",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 0.0,
+          "grid_savings_aud_b": 0.0,
+          "gdp_uplift_aud_b": 0.0
+        },
+        {
+          "fy": "FY2033-34",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 0.0,
+          "grid_savings_aud_b": 0.0,
+          "gdp_uplift_aud_b": 0.0
+        },
+        {
+          "fy": "FY2034-35",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 0.0,
+          "grid_savings_aud_b": 0.0,
+          "gdp_uplift_aud_b": 0.0
+        },
+        {
+          "fy": "FY2035-36",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 0.0,
+          "grid_savings_aud_b": 0.0,
+          "gdp_uplift_aud_b": 0.0
+        },
+        {
+          "fy": "FY2036-37",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 0.0,
+          "grid_savings_aud_b": 0.0,
+          "gdp_uplift_aud_b": 0.0
+        }
+      ]
+    },
+    {
+      "id": "S1_admin_tweak",
+      "name": "S1: Administrative Resourcing Only (1.3x Speedup, No Statutory Change)",
+      "throughput_multiple": 1.3,
+      "target_median_years": 2.2,
+      "passes_eco_boundary": true,
+      "avg_10y_ramp": 0.9,
+      "carry_savings_10y_aud_b": 6.57,
+      "grid_reliability_savings_10y_aud_b": 3.56,
+      "tfp_gdp_uplift_10y_aud_b": 8.68,
+      "steady_state_tfp_uplift_bps": 3.2,
+      "gross_econ_benefit_10y_aud_b": 18.81,
+      "incremental_public_outlay_10y_aud_b": 0.45,
+      "total_public_spend_10y_aud_b": 2.1,
+      "proponent_eco_escrow_10y_aud_b": 1.31,
+      "illustrative_tax_dividend_10y_aud_b": 2.08,
+      "spillover_bands": {
+        "low": {
+          "eco_spillover_aud_b": 0.24,
+          "litigation_social_spillover_aud_b": 0.39,
+          "total_spillover_aud_b": 0.63,
+          "net_10y_value_aud_b": 17.73,
+          "net_value_per_public_dollar": 8.44
+        },
+        "central": {
+          "eco_spillover_aud_b": 0.35,
+          "litigation_social_spillover_aud_b": 0.55,
+          "total_spillover_aud_b": 0.9,
+          "net_10y_value_aud_b": 17.46,
+          "net_value_per_public_dollar": 8.32
+        },
+        "high": {
+          "eco_spillover_aud_b": 0.51,
+          "litigation_social_spillover_aud_b": 0.8,
+          "total_spillover_aud_b": 1.3,
+          "net_10y_value_aud_b": 17.06,
+          "net_value_per_public_dollar": 8.12
+        }
+      },
+      "yearly_profile": [
+        {
+          "fy": "FY2027-28",
+          "ramp": 0.3,
+          "carry_savings_aud_b": 0.316,
+          "grid_savings_aud_b": 0.119,
+          "gdp_uplift_aud_b": 0.289
+        },
+        {
+          "fy": "FY2028-29",
+          "ramp": 0.7,
+          "carry_savings_aud_b": 0.737,
+          "grid_savings_aud_b": 0.277,
+          "gdp_uplift_aud_b": 0.675
+        },
+        {
+          "fy": "FY2029-30",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 1.053,
+          "grid_savings_aud_b": 0.396,
+          "gdp_uplift_aud_b": 0.965
+        },
+        {
+          "fy": "FY2030-31",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 1.053,
+          "grid_savings_aud_b": 0.396,
+          "gdp_uplift_aud_b": 0.965
+        },
+        {
+          "fy": "FY2031-32",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 0.568,
+          "grid_savings_aud_b": 0.396,
+          "gdp_uplift_aud_b": 0.965
+        },
+        {
+          "fy": "FY2032-33",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 0.568,
+          "grid_savings_aud_b": 0.396,
+          "gdp_uplift_aud_b": 0.965
+        },
+        {
+          "fy": "FY2033-34",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 0.568,
+          "grid_savings_aud_b": 0.396,
+          "gdp_uplift_aud_b": 0.965
+        },
+        {
+          "fy": "FY2034-35",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 0.568,
+          "grid_savings_aud_b": 0.396,
+          "gdp_uplift_aud_b": 0.965
+        },
+        {
+          "fy": "FY2035-36",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 0.568,
+          "grid_savings_aud_b": 0.396,
+          "gdp_uplift_aud_b": 0.965
+        },
+        {
+          "fy": "FY2036-37",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 0.568,
+          "grid_savings_aud_b": 0.396,
+          "gdp_uplift_aud_b": 0.965
+        }
+      ]
+    },
+    {
+      "id": "S2_optimal_realistic",
+      "name": "S2: Recommended Package \u2014 Friction-Adjusted Realistic (2.6x Throughput)",
+      "throughput_multiple": 2.6,
+      "target_median_years": 1.1,
+      "passes_eco_boundary": true,
+      "avg_10y_ramp": 0.855,
+      "carry_savings_10y_aud_b": 15.66,
+      "grid_reliability_savings_10y_aud_b": 8.75,
+      "tfp_gdp_uplift_10y_aud_b": 29.33,
+      "steady_state_tfp_uplift_bps": 11.5,
+      "gross_econ_benefit_10y_aud_b": 53.74,
+      "incremental_public_outlay_10y_aud_b": 0.6,
+      "total_public_spend_10y_aud_b": 2.25,
+      "proponent_eco_escrow_10y_aud_b": 2.9,
+      "illustrative_tax_dividend_10y_aud_b": 7.04,
+      "spillover_bands": {
+        "low": {
+          "eco_spillover_aud_b": 0.03,
+          "litigation_social_spillover_aud_b": 0.24,
+          "total_spillover_aud_b": 0.28,
+          "net_10y_value_aud_b": 52.86,
+          "net_value_per_public_dollar": 23.49
+        },
+        "central": {
+          "eco_spillover_aud_b": 0.05,
+          "litigation_social_spillover_aud_b": 0.35,
+          "total_spillover_aud_b": 0.4,
+          "net_10y_value_aud_b": 52.74,
+          "net_value_per_public_dollar": 23.44
+        },
+        "high": {
+          "eco_spillover_aud_b": 0.07,
+          "litigation_social_spillover_aud_b": 0.51,
+          "total_spillover_aud_b": 0.58,
+          "net_10y_value_aud_b": 52.56,
+          "net_value_per_public_dollar": 23.36
+        }
+      },
+      "yearly_profile": [
+        {
+          "fy": "FY2027-28",
+          "ramp": 0.25,
+          "carry_savings_aud_b": 0.677,
+          "grid_savings_aud_b": 0.256,
+          "gdp_uplift_aud_b": 0.858
+        },
+        {
+          "fy": "FY2028-29",
+          "ramp": 0.55,
+          "carry_savings_aud_b": 1.489,
+          "grid_savings_aud_b": 0.563,
+          "gdp_uplift_aud_b": 1.887
+        },
+        {
+          "fy": "FY2029-30",
+          "ramp": 0.8,
+          "carry_savings_aud_b": 2.166,
+          "grid_savings_aud_b": 0.818,
+          "gdp_uplift_aud_b": 2.744
+        },
+        {
+          "fy": "FY2030-31",
+          "ramp": 0.95,
+          "carry_savings_aud_b": 2.572,
+          "grid_savings_aud_b": 0.972,
+          "gdp_uplift_aud_b": 3.259
+        },
+        {
+          "fy": "FY2031-32",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 1.46,
+          "grid_savings_aud_b": 1.023,
+          "gdp_uplift_aud_b": 3.43
+        },
+        {
+          "fy": "FY2032-33",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 1.46,
+          "grid_savings_aud_b": 1.023,
+          "gdp_uplift_aud_b": 3.43
+        },
+        {
+          "fy": "FY2033-34",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 1.46,
+          "grid_savings_aud_b": 1.023,
+          "gdp_uplift_aud_b": 3.43
+        },
+        {
+          "fy": "FY2034-35",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 1.46,
+          "grid_savings_aud_b": 1.023,
+          "gdp_uplift_aud_b": 3.43
+        },
+        {
+          "fy": "FY2035-36",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 1.46,
+          "grid_savings_aud_b": 1.023,
+          "gdp_uplift_aud_b": 3.43
+        },
+        {
+          "fy": "FY2036-37",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 1.46,
+          "grid_savings_aud_b": 1.023,
+          "gdp_uplift_aud_b": 3.43
+        }
+      ]
+    },
+    {
+      "id": "S2_optimal_ceiling",
+      "name": "S2-Ceiling: Recommended Package \u2014 Theoretical Ceiling (3.2x Throughput)",
+      "throughput_multiple": 3.2,
+      "target_median_years": 0.9,
+      "passes_eco_boundary": true,
+      "avg_10y_ramp": 0.915,
+      "carry_savings_10y_aud_b": 19.21,
+      "grid_reliability_savings_10y_aud_b": 10.87,
+      "tfp_gdp_uplift_10y_aud_b": 39.23,
+      "steady_state_tfp_uplift_bps": 14.4,
+      "gross_econ_benefit_10y_aud_b": 69.31,
+      "incremental_public_outlay_10y_aud_b": 0.57,
+      "total_public_spend_10y_aud_b": 2.22,
+      "proponent_eco_escrow_10y_aud_b": 2.9,
+      "illustrative_tax_dividend_10y_aud_b": 9.42,
+      "spillover_bands": {
+        "low": {
+          "eco_spillover_aud_b": 0.03,
+          "litigation_social_spillover_aud_b": 0.14,
+          "total_spillover_aud_b": 0.17,
+          "net_10y_value_aud_b": 68.57,
+          "net_value_per_public_dollar": 30.89
+        },
+        "central": {
+          "eco_spillover_aud_b": 0.05,
+          "litigation_social_spillover_aud_b": 0.2,
+          "total_spillover_aud_b": 0.25,
+          "net_10y_value_aud_b": 68.49,
+          "net_value_per_public_dollar": 30.85
+        },
+        "high": {
+          "eco_spillover_aud_b": 0.07,
+          "litigation_social_spillover_aud_b": 0.29,
+          "total_spillover_aud_b": 0.36,
+          "net_10y_value_aud_b": 68.38,
+          "net_value_per_public_dollar": 30.8
+        }
+      },
+      "yearly_profile": [
+        {
+          "fy": "FY2027-28",
+          "ramp": 0.4,
+          "carry_savings_aud_b": 1.203,
+          "grid_savings_aud_b": 0.475,
+          "gdp_uplift_aud_b": 1.715
+        },
+        {
+          "fy": "FY2028-29",
+          "ramp": 0.75,
+          "carry_savings_aud_b": 2.256,
+          "grid_savings_aud_b": 0.891,
+          "gdp_uplift_aud_b": 3.216
+        },
+        {
+          "fy": "FY2029-30",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 3.008,
+          "grid_savings_aud_b": 1.188,
+          "gdp_uplift_aud_b": 4.288
+        },
+        {
+          "fy": "FY2030-31",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 3.008,
+          "grid_savings_aud_b": 1.188,
+          "gdp_uplift_aud_b": 4.288
+        },
+        {
+          "fy": "FY2031-32",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 1.622,
+          "grid_savings_aud_b": 1.188,
+          "gdp_uplift_aud_b": 4.288
+        },
+        {
+          "fy": "FY2032-33",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 1.622,
+          "grid_savings_aud_b": 1.188,
+          "gdp_uplift_aud_b": 4.288
+        },
+        {
+          "fy": "FY2033-34",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 1.622,
+          "grid_savings_aud_b": 1.188,
+          "gdp_uplift_aud_b": 4.288
+        },
+        {
+          "fy": "FY2034-35",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 1.622,
+          "grid_savings_aud_b": 1.188,
+          "gdp_uplift_aud_b": 4.288
+        },
+        {
+          "fy": "FY2035-36",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 1.622,
+          "grid_savings_aud_b": 1.188,
+          "gdp_uplift_aud_b": 4.288
+        },
+        {
+          "fy": "FY2036-37",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 1.622,
+          "grid_savings_aud_b": 1.188,
+          "gdp_uplift_aud_b": 4.288
+        }
+      ]
+    },
+    {
+      "id": "S3_tech_rez_10x",
+      "name": "S3: Pre-Approved Digital Bioregional REZs (5x-10x Speedup, High CapEx Readiness)",
+      "throughput_multiple": 7.2,
+      "target_median_years": 0.4,
+      "passes_eco_boundary": true,
+      "avg_10y_ramp": 0.73,
+      "carry_savings_10y_aud_b": 17.32,
+      "grid_reliability_savings_10y_aud_b": 9.88,
+      "tfp_gdp_uplift_10y_aud_b": 37.17,
+      "steady_state_tfp_uplift_bps": 17.1,
+      "gross_econ_benefit_10y_aud_b": 64.36,
+      "incremental_public_outlay_10y_aud_b": 1.6,
+      "total_public_spend_10y_aud_b": 3.25,
+      "proponent_eco_escrow_10y_aud_b": 2.9,
+      "illustrative_tax_dividend_10y_aud_b": 8.92,
+      "spillover_bands": {
+        "low": {
+          "eco_spillover_aud_b": 0.03,
+          "litigation_social_spillover_aud_b": 0.21,
+          "total_spillover_aud_b": 0.24,
+          "net_10y_value_aud_b": 62.52,
+          "net_value_per_public_dollar": 19.24
+        },
+        "central": {
+          "eco_spillover_aud_b": 0.05,
+          "litigation_social_spillover_aud_b": 0.3,
+          "total_spillover_aud_b": 0.35,
+          "net_10y_value_aud_b": 62.41,
+          "net_value_per_public_dollar": 19.2
+        },
+        "high": {
+          "eco_spillover_aud_b": 0.07,
+          "litigation_social_spillover_aud_b": 0.43,
+          "total_spillover_aud_b": 0.51,
+          "net_10y_value_aud_b": 62.25,
+          "net_value_per_public_dollar": 19.16
+        }
+      },
+      "yearly_profile": [
+        {
+          "fy": "FY2027-28",
+          "ramp": 0.1,
+          "carry_savings_aud_b": 0.376,
+          "grid_savings_aud_b": 0.135,
+          "gdp_uplift_aud_b": 0.509
+        },
+        {
+          "fy": "FY2028-29",
+          "ramp": 0.25,
+          "carry_savings_aud_b": 0.94,
+          "grid_savings_aud_b": 0.338,
+          "gdp_uplift_aud_b": 1.273
+        },
+        {
+          "fy": "FY2029-30",
+          "ramp": 0.45,
+          "carry_savings_aud_b": 1.692,
+          "grid_savings_aud_b": 0.609,
+          "gdp_uplift_aud_b": 2.291
+        },
+        {
+          "fy": "FY2030-31",
+          "ramp": 0.65,
+          "carry_savings_aud_b": 2.444,
+          "grid_savings_aud_b": 0.879,
+          "gdp_uplift_aud_b": 3.31
+        },
+        {
+          "fy": "FY2031-32",
+          "ramp": 0.85,
+          "carry_savings_aud_b": 1.724,
+          "grid_savings_aud_b": 1.15,
+          "gdp_uplift_aud_b": 4.328
+        },
+        {
+          "fy": "FY2032-33",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 2.028,
+          "grid_savings_aud_b": 1.353,
+          "gdp_uplift_aud_b": 5.092
+        },
+        {
+          "fy": "FY2033-34",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 2.028,
+          "grid_savings_aud_b": 1.353,
+          "gdp_uplift_aud_b": 5.092
+        },
+        {
+          "fy": "FY2034-35",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 2.028,
+          "grid_savings_aud_b": 1.353,
+          "gdp_uplift_aud_b": 5.092
+        },
+        {
+          "fy": "FY2035-36",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 2.028,
+          "grid_savings_aud_b": 1.353,
+          "gdp_uplift_aud_b": 5.092
+        },
+        {
+          "fy": "FY2036-37",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 2.028,
+          "grid_savings_aud_b": 1.353,
+          "gdp_uplift_aud_b": 5.092
+        }
+      ]
+    },
+    {
+      "id": "S4_naive_dereg_10x",
+      "name": "S4: Naive 10x Deregulation (Unpriced Blanket Energy Exemption \u2014 Breaches Spillover Boundary)",
+      "throughput_multiple": 10.0,
+      "target_median_years": 0.3,
+      "passes_eco_boundary": false,
+      "avg_10y_ramp": 0.93,
+      "carry_savings_10y_aud_b": 25.56,
+      "grid_reliability_savings_10y_aud_b": 3.84,
+      "tfp_gdp_uplift_10y_aud_b": 10.97,
+      "steady_state_tfp_uplift_bps": 4.0,
+      "gross_econ_benefit_10y_aud_b": 40.36,
+      "incremental_public_outlay_10y_aud_b": -0.25,
+      "total_public_spend_10y_aud_b": 1.4,
+      "proponent_eco_escrow_10y_aud_b": 0.0,
+      "illustrative_tax_dividend_10y_aud_b": 2.63,
+      "spillover_bands": {
+        "low": {
+          "eco_spillover_aud_b": 4.76,
+          "litigation_social_spillover_aud_b": 3.78,
+          "total_spillover_aud_b": 8.54,
+          "net_10y_value_aud_b": 31.82,
+          "net_value_per_public_dollar": 22.73
+        },
+        "central": {
+          "eco_spillover_aud_b": 6.8,
+          "litigation_social_spillover_aud_b": 5.4,
+          "total_spillover_aud_b": 12.2,
+          "net_10y_value_aud_b": 28.16,
+          "net_value_per_public_dollar": 20.12
+        },
+        "high": {
+          "eco_spillover_aud_b": 9.86,
+          "litigation_social_spillover_aud_b": 7.83,
+          "total_spillover_aud_b": 17.69,
+          "net_10y_value_aud_b": 22.67,
+          "net_value_per_public_dollar": 16.19
+        }
+      },
+      "yearly_profile": [
+        {
+          "fy": "FY2027-28",
+          "ramp": 0.5,
+          "carry_savings_aud_b": 1.955,
+          "grid_savings_aud_b": 0.206,
+          "gdp_uplift_aud_b": 0.59
+        },
+        {
+          "fy": "FY2028-29",
+          "ramp": 0.8,
+          "carry_savings_aud_b": 3.129,
+          "grid_savings_aud_b": 0.33,
+          "gdp_uplift_aud_b": 0.943
+        },
+        {
+          "fy": "FY2029-30",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 3.911,
+          "grid_savings_aud_b": 0.412,
+          "gdp_uplift_aud_b": 1.179
+        },
+        {
+          "fy": "FY2030-31",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 3.911,
+          "grid_savings_aud_b": 0.412,
+          "gdp_uplift_aud_b": 1.179
+        },
+        {
+          "fy": "FY2031-32",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 2.109,
+          "grid_savings_aud_b": 0.412,
+          "gdp_uplift_aud_b": 1.179
+        },
+        {
+          "fy": "FY2032-33",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 2.109,
+          "grid_savings_aud_b": 0.412,
+          "gdp_uplift_aud_b": 1.179
+        },
+        {
+          "fy": "FY2033-34",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 2.109,
+          "grid_savings_aud_b": 0.412,
+          "gdp_uplift_aud_b": 1.179
+        },
+        {
+          "fy": "FY2034-35",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 2.109,
+          "grid_savings_aud_b": 0.412,
+          "gdp_uplift_aud_b": 1.179
+        },
+        {
+          "fy": "FY2035-36",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 2.109,
+          "grid_savings_aud_b": 0.412,
+          "gdp_uplift_aud_b": 1.179
+        },
+        {
+          "fy": "FY2036-37",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 2.109,
+          "grid_savings_aud_b": 0.412,
+          "gdp_uplift_aud_b": 1.179
+        }
+      ]
+    },
+    {
+      "id": "S5_repeal_100x",
+      "name": "S5: 100x Federal Repeal (Full EPBC Abolition for Infrastructure \u2014 Catastrophic Spillover)",
+      "throughput_multiple": 100.0,
+      "target_median_years": 0.03,
+      "passes_eco_boundary": false,
+      "avg_10y_ramp": 0.95,
+      "carry_savings_10y_aud_b": 29.08,
+      "grid_reliability_savings_10y_aud_b": 1.57,
+      "tfp_gdp_uplift_10y_aud_b": 4.07,
+      "steady_state_tfp_uplift_bps": 1.4,
+      "gross_econ_benefit_10y_aud_b": 34.72,
+      "incremental_public_outlay_10y_aud_b": -0.6,
+      "total_public_spend_10y_aud_b": 1.05,
+      "proponent_eco_escrow_10y_aud_b": 0.0,
+      "illustrative_tax_dividend_10y_aud_b": 0.98,
+      "spillover_bands": {
+        "low": {
+          "eco_spillover_aud_b": 11.55,
+          "litigation_social_spillover_aud_b": 7.84,
+          "total_spillover_aud_b": 19.39,
+          "net_10y_value_aud_b": 15.33,
+          "net_value_per_public_dollar": 14.6
+        },
+        "central": {
+          "eco_spillover_aud_b": 16.5,
+          "litigation_social_spillover_aud_b": 11.2,
+          "total_spillover_aud_b": 27.7,
+          "net_10y_value_aud_b": 7.02,
+          "net_value_per_public_dollar": 6.68
+        },
+        "high": {
+          "eco_spillover_aud_b": 23.93,
+          "litigation_social_spillover_aud_b": 16.24,
+          "total_spillover_aud_b": 40.16,
+          "net_10y_value_aud_b": -5.45,
+          "net_value_per_public_dollar": -5.19
+        }
+      },
+      "yearly_profile": [
+        {
+          "fy": "FY2027-28",
+          "ramp": 0.5,
+          "carry_savings_aud_b": 2.158,
+          "grid_savings_aud_b": 0.083,
+          "gdp_uplift_aud_b": 0.214
+        },
+        {
+          "fy": "FY2028-29",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 4.317,
+          "grid_savings_aud_b": 0.165,
+          "gdp_uplift_aud_b": 0.429
+        },
+        {
+          "fy": "FY2029-30",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 4.317,
+          "grid_savings_aud_b": 0.165,
+          "gdp_uplift_aud_b": 0.429
+        },
+        {
+          "fy": "FY2030-31",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 4.317,
+          "grid_savings_aud_b": 0.165,
+          "gdp_uplift_aud_b": 0.429
+        },
+        {
+          "fy": "FY2031-32",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 2.328,
+          "grid_savings_aud_b": 0.165,
+          "gdp_uplift_aud_b": 0.429
+        },
+        {
+          "fy": "FY2032-33",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 2.328,
+          "grid_savings_aud_b": 0.165,
+          "gdp_uplift_aud_b": 0.429
+        },
+        {
+          "fy": "FY2033-34",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 2.328,
+          "grid_savings_aud_b": 0.165,
+          "gdp_uplift_aud_b": 0.429
+        },
+        {
+          "fy": "FY2034-35",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 2.328,
+          "grid_savings_aud_b": 0.165,
+          "gdp_uplift_aud_b": 0.429
+        },
+        {
+          "fy": "FY2035-36",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 2.328,
+          "grid_savings_aud_b": 0.165,
+          "gdp_uplift_aud_b": 0.429
+        },
+        {
+          "fy": "FY2036-37",
+          "ramp": 1.0,
+          "carry_savings_aud_b": 2.328,
+          "grid_savings_aud_b": 0.165,
+          "gdp_uplift_aud_b": 0.429
+        }
+      ]
+    }
+  ]
+}

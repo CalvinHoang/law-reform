@@ -1,0 +1,50 @@
+R1,            Australian Bureau of Statistics
+R2,"55060DO001_202425 Taxation Revenue, Australia, 2024-25"
+R3,Released at 11:30 am (Canberra time) Tue 21 April 2026
+R4,"Table 1 Taxation, Commonwealth Government"
+R5,,2015-16,2016-17,2017-18,2018-19,2019-20,2020-21,2021-22,2022-23,2023-24,2024-25
+R6,,$m,$m,$m,$m,$m,$m,$m,$m,$m,$m
+R7,Taxes on income
+R8,Income taxes levied on individuals
+R9,Personal income tax,173253,179875,193331,209113,209382,215165,242199,278390,311579,316226
+R10,Government health insurance levy,14348,15042,15643,16742,17769,18513,20195,22273,23836,25663
+R11,Fringe benefits tax,4453,3905,3813,3893,3939,3501,3261,4147,4856,5194
+R12,Other income tax levied on individuals,0,0,0,0,0,0,0,0,0,0
+R13,Total income taxes levied on individuals,192054,198821,212787,229749,231090,237178,265655,304811,340271,347082
+R14,Income taxes levied on enterprises
+R15,Company income tax,64405,72148,86764,95915,88767,100044,128080,154883,144221,143659
+R16,Income tax paid by superannuation funds,6826,8212,10942,10905,6622,13033,26560,10352,12664,26052
+R17,Other income tax levied on enterprises,58,65,66,76,79,91,94,99,101,120
+R18,Total income taxes levied on enterprises,71289,80425,97771,106895,95468,113168,154734,165334,156987,169831
+R19,Income taxes levied on non-residents
+R20,Dividend withholding tax,281,352,355,452,511,364,621,735,580,686
+R21,Interest withholding tax,1550,1624,1627,1647,1599,1165,1016,1724,2293,2372
+R22,Other income taxes levied on non-residents,0,0,0,0,0,0,0,0,0,0
+R23,Total income taxes levied on non-residents,1831,1976,1982,2099,2110,1529,1637,2459,2873,3058
+R24,Total taxes on income,265174,281222,312539,338743,328668,351875,422026,472603,500131,519972
+R25,
+R26,Taxes on employers payroll and labour force,670,605,1107,1069,1034,1683,1060,1243,1912,1725
+R27,
+R28,Taxes on property,0,0,0,0,0,0,0,0,0,0
+R29,
+R30,Taxes on the provision of goods and services
+R31,General taxes (sales taxes),1503,1524,1638,1682,1672,2001,2096,2328,2332,2223
+R32,Goods and services tax (GST),59177,61505,64062,65147,64048,73297,75565,86274,88651,94790
+R33,Excises and levies
+R34,Crude oil and LPG,17964,18428,19225,19830,19392,20250,18226,21523,24915,25768
+R35,Other excises,3660,3467,3538,3659,3724,4253,4336,4758,4984,5089
+R36,Agricultural production taxes,511,543,564,563,469,534,646,677,624,671
+R37,Levies on statutory corporations,293,223,233,276,321,334,337,492,809,608
+R38,Total excises and levies,22428,22661,23561,24326,23906,25371,23545,27449,31332,32136
+R39,Taxes on international trade,14057,14208,15690,15944,19507,18123,16945,17079,13836,11969
+R40,Taxes on financial and capital transactions,15,15,15,15,15,15,15,15,15,15
+R41,Total taxes on the provision of goods and services,97181,99913,104965,107114,109149,118807,118166,133145,136165,141133
+R42,
+R43,Taxes on the use of goods and performance of activities,6289,6900,8898,8922,8836,8667,9579,10884,10990,12343
+R44,
+R45,Total Taxation on Commonwealth Government,369314,388641,427510,455849,447687,481032,550830,617876,649198,675173
+R46,
+R47,Taxes received from public corporations,518,658,833,927,928,1160,818,1484,978,810
+R48,Taxes received from other levels of government,92,219,90,11,11,15,26,5,1,1
+R51,© Commonwealth of Australia 2026
+R52,,                                                                     

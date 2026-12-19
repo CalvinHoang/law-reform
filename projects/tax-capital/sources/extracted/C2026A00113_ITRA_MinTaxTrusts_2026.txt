@@ -1,0 +1,72 @@
+000001: Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Act 2026
+000002: No. 113, 2026
+000003: An Act to amend the Income Tax Rates Act 1986, and for related purposes
+000004: Contents
+000005: 1Short title1
+000006: 2Commencement2
+000007: 3Schedules2
+000008: Schedule 1—Amendments3
+000009: Income Tax Rates Act 19863
+000010: Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Act 2026
+000011: No. 113, 2026
+000012: An Act to amend the Income Tax Rates Act 1986, and for related purposes
+000013: [Assented to 2 December 2026]
+000014: The Parliament of Australia enacts:
+000015: 1  Short title
+000016: This Act is the Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Act 2026.
+000017: 2  Commencement
+000018: (1)Each provision of this Act specified in column 1 of the table commences, or is taken to have commenced, in accordance with column 2 of the table. Any other statement in column 2 has effect according to its terms.
+000019: Commencement information
+000020: Column 1 | Column 2 | Column 3
+000021: Provisions | Commencement | Date/Details
+000022: 1. The whole of this Act | The first 1 January, 1 April, 1 July or 1 October to occur after the day this Act receives the Royal Assent. | 1 January 2027
+000023: Note:This table relates only to the provisions of this Act as originally enacted. It will not be amended to deal with any later amendments of this Act.
+000024: (2)Any information in column 3 of the table is not part of this Act. Information may be inserted in this column, or information in it may be edited, in any published version of this Act.
+000025: 3  Schedules
+000026: Legislation that is specified in a Schedule to this Act is amended or repealed as set out in the applicable items in the Schedule concerned, and any other item in a Schedule to this Act has effect according to its terms.
+000027: Schedule 1—Amendments
+000028: Income Tax Rates Act 1986
+000029: 1  Subsection 3(1)
+000030: Insert:
+000031: minimum tax income has the same meaning as in the Income Tax Assessment Act 1936.
+000032: 2  After section 12AA
+000033: Insert:
+000034: 12AB  Rate of tax on minimum tax income of minimum tax trusts
+000035: (1)This section sets out the rate of tax payable by a trustee under section 101AA of the Income Tax Assessment Act 1936 in respect of so much of the net income of the trust estate for a year of income as is minimum tax income.
+000036: (2)The rate is as follows:
+000037: (a)to the extent that, as a result of one or more other provisions of this Act, the tax payable by the trustee on that minimum tax income is payable at a rate that falls short of 30%—a rate equal to that shortfall;
+000038: (b)to the extent that, as a result of one or more other provisions of this Act, the tax payable by the trustee on that minimum tax income is payable at a rate that is equal to or exceeds 30%—nil;
+000039: (c)to the extent that no tax is payable by the trustee on that minimum tax income as a result of any other provision of this Act—30%.
+000040: Example:For paragraphs (a) and (b), the rate at which tax is payable by the trustee as a result of subsection 12(6) could be a composite rate resulting from the operation of more than one provision in section 13, 14 or 15 or Schedule 10 or 12.
+000041: 3  Section 28
+000042: Repeal the section, substitute:
+000043: 28  Rates of tax payable by certain trustees to whom section 98 or 101AA of the Income Tax Assessment Act 1936 applies
+000044: (1)The rates of tax payable by a trustee of a trust estate in respect of a beneficiary’s share of the net income of the trust estate in respect of which the trustee is to be assessed and is liable to pay tax are:
+000045: (a)if:
+000046: (i)paragraph 98(3)(b) of the Income Tax Assessment Act 1936 applies; and
+000047: (ii)the beneficiary is a company to which paragraph 23(2)(a) of this Act applies;
+000048: the rate specified in subsection (2) of this section; or
+000049: (b)if:
+000050: (i)paragraph 98(3)(b) of the Income Tax Assessment Act 1936 applies; and
+000051: (ii)the beneficiary is a company to which paragraph 23(2)(b) of this Act applies;
+000052: the rate specified in subsection (3) of this section; or
+000053: (c)if subsection 98(4) of the Income Tax Assessment Act 1936 applies—the rate specified in subsection (4) of this section.
+000054: Note:Paragraph 98(3)(b) of the Income Tax Assessment Act 1936 is about beneficiaries that are companies. Subsection 98(4) of that Act is about beneficiaries that are themselves trustees jointly with other entities that are nonresidents.
+000055: (2)For the purposes of paragraph (1)(a):
+000056: (a)to the extent that section 101AA of the Income Tax Assessment Act 1936 applies to the trust estate for so much of the share of the net income as is minimum tax income—the rate (for the purposes of that section) is 30%; and
+000057: (b)otherwise—the rate (for the purposes of paragraph 98(3)(b) of that Act) is the same as the rate specified in paragraph 23(2)(a) of this Act.
+000058: Note:This means the rate specified in paragraph 23(2)(a) applies:
+000059: (a)if paragraph (a) of this subsection applies—to so much of the share of the net income as is not minimum tax income; or
+000060: (b)otherwise—to all of the share of the net income.
+000061: (3)For the purposes of paragraph (1)(b):
+000062: (a)the rate (for the purposes of paragraph 98(3)(b) of the Income Tax Assessment Act 1936) is the same as the rate specified in paragraph 23(2)(b) of this Act; and
+000063: (b)the rate (for the purposes of section 101AA of that Act (if applicable)) is nil.
+000064: Note:This means the rate specified in paragraph 23(2)(b) applies to all of the share of the net income.
+000065: (4)For the purposes of paragraph (1)(c):
+000066: (a)the rate (for the purposes of subsection 98(4) of the Income Tax Assessment Act 1936) is the same as the maximum rate specified in column 3 of the table applicable to the year of income in Part II of Schedule 7 to this Act that applies for the year of income; and
+000067: (b)the rate (for the purposes of section 101AA of that Act (if applicable)) is nil.
+000068: Note:This means the rate referred to in paragraph (a) applies to all of the share of the net income.
+000069: [Minister’s second reading speech made in—
+000070: House of Representatives on 14 October 2026
+000071: Senate on 16 November 2026]
+000072: (134/26)

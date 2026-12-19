@@ -1,0 +1,548 @@
+000001: National Environmental Protection Agency Act 2025
+000002: No. 69, 2025
+000003: An Act to establish the National Environmental Protection Agency, and for related purposes
+000004: Contents
+000005: Part 1—Preliminary	2
+000006: 1	Short title	2
+000007: 2	Commencement	2
+000008: 3	Object	2
+000009: 4	Simplified outline of this Act	3
+000010: 5	Definitions	3
+000011: 6	Crown to be bound	5
+000012: 7	Extension to external Territories	5
+000013: Part 2—National Environmental Protection Agency	6
+000014: Division 1—Introduction	6
+000015: 8	Simplified outline of this Part	6
+000016: Division 2—National Environmental Protection Agency	7
+000017: 9	Establishment of National Environmental Protection Agency	7
+000018: 10	Constitution of NEPA	7
+000019: 11	Function of NEPA	7
+000020: Division 3—The Chief Executive Officer	8
+000021: 12	The Chief Executive Officer	8
+000022: 13	Functions of the CEO	8
+000023: 14	Independence of the CEO	9
+000024: Part 3—Responsibilities in relation to functions	10
+000025: Division 1—Introduction	10
+000026: 15	Simplified outline of this Part	10
+000027: Division 2—Statement of expectations and statement of intent	11
+000028: 16	Minister’s statement of expectations	11
+000029: 17	Statement of intent	11
+000030: Division 3—Registers	13
+000031: 18	Registers	13
+000032: 19	Definition of registrable decision	13
+000033: 20	Register of registrable decisions	13
+000034: 21	Registers of prescribed matters	13
+000035: 22	Suspension of registers	14
+000036: 23	Certain information not required to be published on registers	14
+000037: Part 4—Information and confidentiality	15
+000038: Division 1—Introduction	15
+000039: 24	Simplified outline of this Part	15
+000040: Division 2—Information gathering	16
+000041: 25	CEO may request information, advice or documents	16
+000042: Division 3—Use and disclosure of relevant information	17
+000043: Subdivision A—Authorised disclosures by the CEO	17
+000044: 26	Disclosure of relevant information to Commonwealth entities	17
+000045: 27	Disclosure of relevant information to State or Territory government body	17
+000046: 28	Disclosure for the purposes of law enforcement	17
+000047: 29	Disclosure to reduce serious risk to human health	18
+000048: 30	Disclosure to reduce serious risk to the environment	18
+000049: Subdivision B—Authorised use and disclosure by entrusted persons	18
+000050: 31	Use and disclosure for the purposes of an Act	18
+000051: 32	Use and disclosure for the administration or governance of NEPA	18
+000052: 33	Use and disclosure for the purposes of an Act administered by the Minister	19
+000053: 34	Use and disclosure for the purposes of assisting the Head of Environment Information Australia	19
+000054: 35	Use or disclosure for the purposes of international obligations	19
+000055: 36	Publicly available information	19
+000056: 37	Person to whom information relates	19
+000057: 38	Use and disclosure with consent	20
+000058: 39	Person who provided information	20
+000059: 40	Summaries or statistics	20
+000060: 41	Disclosure to a court, tribunal etc.	20
+000061: Subdivision C—Civil penalties	21
+000062: 42	Unauthorised use or disclosure of protected information—entrusted person	21
+000063: 43	Unauthorised use or disclosure of protected information—official of a Commonwealth entity	21
+000064: Part 5—Appointment of the CEO and engagement of staff etc.	23
+000065: Division 1—Introduction	23
+000066: 44	Simplified outline of this Part	23
+000067: Division 2—Appointment of the CEO etc.	24
+000068: 45	Appointment of the CEO	24
+000069: 46	Acting appointments	25
+000070: 47	Terms and conditions	25
+000071: 48	Remuneration	25
+000072: 49	Leave of absence	26
+000073: 50	Other paid work	26
+000074: 51	Resignation	26
+000075: 52	Termination of appointment	26
+000076: Division 3—Staff	28
+000077: 53	Staff	28
+000078: 54	Persons assisting NEPA	28
+000079: Division 4—Advisory group	29
+000080: 55	CEO may establish advisory group	29
+000081: 56	CEO may publish advice	30
+000082: 57	CEO must consider advice	30
+000083: Part 6—Miscellaneous	31
+000084: 58	Simplified outline of this Part	31
+000085: 59	Delegation by the CEO	31
+000086: 60	Annual report	32
+000087: 61	Periodic reviews of the administration of NEPA	33
+000088: 62	Enforcement of civil penalty provisions	34
+000089: 63	Rules	35
+000090: National Environmental Protection Agency Act 2025
+000091: No. 69, 2025
+000092: An Act to establish the National Environmental Protection Agency, and for related purposes
+000093: [Assented to 1 December 2025]
+000094: The Parliament of Australia enacts:
+000095: Part 1—Preliminary
+000096: 1  Short title
+000097: This Act is the National Environmental Protection Agency Act 2025.
+000098: 2  Commencement
+000099: (1)	Each provision of this Act specified in column 1 of the table commences, or is taken to have commenced, in accordance with column 2 of the table. Any other statement in column 2 has effect according to its terms.
+000100: Commencement information
+000101: Column 1 | Column 2 | Column 3
+000102: Provisions | Commencement | Date/Details
+000103: 1.  The whole of this Act | 1 July 2026. | 1 July 2026
+000104: Note:	This table relates only to the provisions of this Act as originally enacted. It will not be amended to deal with any later amendments of this Act.
+000105: (2)	Any information in column 3 of the table is not part of this Act. Information may be inserted in this column, or information in it may be edited, in any published version of this Act.
+000106: 3  Object
+000107: The object of this Act is to establish the National Environmental Protection Agency to support the delivery of accountable, efficient, outcomesfocused and transparent environmental regulatory decisionmaking.
+000108: 4  Simplified outline of this Act
+000109: This Act establishes NEPA, short for the National Environmental Protection Agency, and provides for the appointment of the CEO of NEPA.
+000110: The CEO has the functions conferred on the CEO by this Act and a number of other environmental laws mentioned in section 13. The CEO also has functions of advising and assisting the Minister in relation to any of the Minister’s functions and powers under those laws.
+000111: The Minister may give the CEO a statement of the Minister’s expectations for the CEO and NEPA. However, the Minister’s statement of expectations cannot affect the CEO’s independence by directing the CEO in the performance or exercise of the CEO’s functions or powers. The CEO must respond to any statement of expectations with a statement of intent.
+000112: The CEO may establish an advisory group to advise and assist the CEO in relation to the CEO’s functions and powers. The CEO must consider any advice received but is not bound by the advice.
+000113: This Act also contains a regime for the use and disclosure of information obtained under any Act conferring functions on the CEO. There are civil penalties for the use or disclosure of protected information in certain circumstances.
+000114: 5  Definitions
+000115: In this Act:
+000116: advisory group means the group established by the CEO under subsection 55(1).
+000117: CEO: see section 12.
+000118: civil penalty provision has the same meaning as in the Regulatory Powers Act.
+000119: Commonwealth entity has the same meaning as in the Public Governance, Performance and Accountability Act 2013.
+000120: Commonwealth reserve has the same meaning as in the Environment Protection and Biodiversity Conservation Act 1999.
+000121: conservation zone has the same meaning as in the Environment Protection and Biodiversity Conservation Act 1999.
+000122: entrusted person means:
+000123: (a)	the CEO; or
+000124: (b)	a member of the staff referred to in section 53; or
+000125: (c)	a person whose services are made available to NEPA under section 54; or
+000126: (d)	a person engaged under section 23 of the Public Governance, Performance and Accountability Act 2013 by the CEO under a written agreement to assist in, or advise in relation to, the performance of the CEO’s functions; or
+000127: (e)	a person employed or engaged by a person mentioned in paragraph (d) of this definition to assist in, or advise in relation to, the performance of the CEO’s functions; or
+000128: (f)	any other person prescribed by the rules.
+000129: environment has the same meaning as in the Environment Protection and Biodiversity Conservation Act 1999.
+000130: matter protected by a provision of Part 3 of the Environment Protection and Biodiversity Conservation Act 1999 has the same meaning as in that Act.
+000131: NEPA: see subsection 9(1).
+000132: official has the same meaning as in the Public Governance, Performance and Accountability Act 2013.
+000133: paid work means work for financial gain or reward (whether as an employee, a selfemployed person or otherwise).
+000134: protected information: relevant information obtained by an entrusted person is protected information if disclosure of the information could reasonably be expected to:
+000135: (a)	if the disclosure is by the entrusted person—found an action by a person (other than the Commonwealth) for breach of a duty of confidence; or
+000136: (b)	prejudice the effective working of government; or
+000137: (c)	prejudice the prevention, detection, investigation, prosecution or punishment of one or more offences; or
+000138: (d)	endanger a person’s life or physical safety; or
+000139: (e)	prejudice the protection of public safety or the environment.
+000140: registrable decision: see section 19.
+000141: Regulatory Powers Act means the Regulatory Powers (Standard Provisions) Act 2014.
+000142: relevant information means information obtained or generated by an entrusted person under, or in accordance with:
+000143: (a)	this Act or an instrument made under this Act; or
+000144: (b)	an Act or an instrument that confers functions on the CEO; or
+000145: (c)	the Regulatory Powers Act to the extent that it applies in relation to an Act mentioned in paragraph (a) or (b).
+000146: rules means rules made under section 63.
+000147: statement of expectations means the statement issued by the Minister under section 16.
+000148: State or Territory government body means:
+000149: (a)	a Department of State of a State or Territory; or
+000150: (b)	an agency of a State or Territory; or
+000151: (c)	an authority of a State or Territory.
+000152: 6  Crown to be bound
+000153: This Act binds the Crown in each of its capacities.
+000154: 7  Extension to external Territories
+000155: This Act extends to every external Territory.
+000156: Part 2—National Environmental Protection Agency
+000157: Division 1—Introduction
+000158: 8  Simplified outline of this Part
+000159: This Part establishes the office of the CEO of NEPA. It also establishes NEPA for the purposes of assisting the CEO in the performance of the CEO’s functions. The CEO is the accountable authority of NEPA.
+000160: Division 2—National Environmental Protection Agency
+000161: 9  Establishment of National Environmental Protection Agency
+000162: (1)	The National Environmental Protection Agency (NEPA) is established by this section.
+000163: (2)	For the purposes of the finance law (within the meaning of the Public Governance, Performance and Accountability Act 2013):
+000164: (a)	NEPA is a listed entity; and
+000165: (b)	the CEO is the accountable authority of NEPA; and
+000166: (c)	the following persons are officials of NEPA:
+000167: (i)	the CEO;
+000168: (ii)	the staff referred to in section 53;
+000169: (iii)	persons whose services are made available to NEPA under section 54; and
+000170: (d)	the purposes of NEPA include:
+000171: (i)	the function of NEPA referred to in section 11; and
+000172: (ii)	the functions of the CEO referred to in section 13.
+000173: 10  Constitution of NEPA
+000174: NEPA consists of:
+000175: (a)	the CEO; and
+000176: (b)	the staff referred to in section 53; and
+000177: (c)	persons whose services are made available to NEPA under section 54.
+000178: 11  Function of NEPA
+000179: The function of NEPA is to assist the CEO in the performance of the CEO’s functions.
+000180: Division 3—The Chief Executive Officer
+000181: 12  The Chief Executive Officer
+000182: There is to be a Chief Executive Officer (CEO) of NEPA.
+000183: 13  Functions of the CEO
+000184: (1)	The CEO has the functions conferred on the CEO by the following laws:
+000185: (a)	this Act;
+000186: (b)	the Environment Protection and Biodiversity Conservation Act 1999;
+000187: (c)	the Environment Protection (Sea Dumping) Act 1981;
+000188: (d)	the Hazardous Waste (Regulation of Exports and Imports) Act 1989;
+000189: (e)	the Ozone Protection and Synthetic Greenhouse Gas (Import Levy) Act 1995;
+000190: (f)	the Ozone Protection and Synthetic Greenhouse Gas Management Act 1989;
+000191: (g)	the Ozone Protection and Synthetic Greenhouse Gas (Manufacture Levy) Act 1995;
+000192: (h)	the Product Emissions Standards Act 2017;
+000193: (i)	the Recycling and Waste Reduction Act 2020;
+000194: (j)	the Underwater Cultural Heritage Act 2018;
+000195: (k)	the Regulatory Powers Act to the extent that it applies in relation to an Act mentioned in any of paragraphs (a) to (j);
+000196: (l)	a legislative instrument made under an Act, or under provisions of an Act, mentioned in any of paragraphs (a) to (k).
+000197: (2)	The CEO also has the following functions:
+000198: (a)	to advise and assist the Minister in relation to the exercise of any powers, or the performance of any functions, of the Minister under laws that confer functions on the CEO;
+000199: (b)	to monitor and audit the operation of the following instruments made under or entered into in accordance with the Environment Protection and Biodiversity Conservation Act 1999:
+000200: (i)	declarations made under section 33 of that Act;
+000201: (ii)	declarations made under section 36H of that Act;
+000202: (iii)	bilateral agreements;
+000203: (iv)	bioregional plans;
+000204: (c)	to make recommendations to the Minister in relation to opportunities to improve regulation under laws that confer functions on the CEO;
+000205: (d)	any other functions that are conferred on the CEO by:
+000206: (i)	the rules; or
+000207: (ii)	any other law of the Commonwealth;
+000208: (e)	to do anything incidental or conducive to the performance of the above functions.
+000209: (3)	The CEO has power to do all things necessary or convenient to be done for or in connection with the performance of the CEO’s functions.
+000210: 14  Independence of the CEO
+000211: Subject to this Act and any other Act, the CEO has discretion in the performance or exercise of the CEO’s functions or powers and is not subject to direction by any person in relation to the performance or exercise of those functions or powers.
+000212: Part 3—Responsibilities in relation to functions
+000213: Division 1—Introduction
+000214: 15  Simplified outline of this Part
+000215: The Minister may give the CEO a statement of the Minister’s expectations for the CEO and NEPA. The CEO must respond to any such statement of expectations with a statement of intent.
+000216: The CEO must establish and maintain on NEPA’s website registers containing information in relation to certain decisions of the CEO (called registrable decisions) and any other matters prescribed by the rules that relate to a law mentioned in section 13.
+000217: Division 2—Statement of expectations and statement of intent
+000218: 16  Minister’s statement of expectations
+000219: (1)	The Minister may, at any time, prepare and give a written statement (a statement of expectations) to the CEO that sets out the Minister’s expectations for the CEO and NEPA.
+000220: (2)	A statement of expectations cannot direct the CEO in the performance or exercise of the CEO’s functions or powers.
+000221: (3)	In preparing a statement of expectations, the Minister must:
+000222: (a)	have regard to any matters prescribed by the rules; and
+000223: (b)	prepare the statement in accordance with any requirements prescribed by the rules.
+000224: (4)	As soon as practicable after giving a statement of expectations to the CEO, the Minister must arrange for it to be published on the Department’s website.
+000225: (5)	A statement of expectations replaces any previous statement of expectations.
+000226: (6)	A statement of expectations is not a legislative instrument.
+000227: 17  Statement of intent
+000228: (1)	If the Minister issues a statement of expectations, the CEO must prepare and give the Minister a written response (a statement of intent).
+000229: (2)	In preparing a statement of intent, the CEO must:
+000230: (a)	have regard to any matters prescribed by the rules; and
+000231: (b)	prepare the statement in accordance with any requirements prescribed by the rules.
+000232: (3)	The CEO must publish a statement of intent on NEPA’s website as soon as practicable after it is given to the Minister.
+000233: (4)	A statement of intent is not a legislative instrument.
+000234: Division 3—Registers
+000235: 18  Registers
+000236: (1)	The CEO must establish and maintain the following registers:
+000237: (a)	a register of registrable decisions;
+000238: (b)	a register of any other matters prescribed by the rules that relate to a law mentioned in section 13.
+000239: (2)	A register is to be maintained by electronic means.
+000240: (3)	A register is to be made available for inspection on NEPA’s website.
+000241: (4)	A register is not a legislative instrument.
+000242: 19  Definition of registrable decision
+000243: A decision of the CEO is a registrable decision if the decision is prescribed as a registrable decision by:
+000244: (a)	for a decision under an Act—that Act or the rules; or
+000245: (b)	for a decision under a legislative instrument—the rules.
+000246: 20  Register of registrable decisions
+000247: The rules may make provision in relation to the register of registrable decisions, including (without limitation) the information in relation to registrable decisions that the CEO must publish on the register.
+000248: Note 1:	The rules may, for example, prescribe that the CEO must publish the name of any person in relation to whom a registrable decision is made.
+000249: Note 2:	The CEO is not required to publish certain sensitive information: see section 23.
+000250: 21  Registers of prescribed matters
+000251: The rules may make provision in relation to a register of any matter prescribed as mentioned in paragraph 18(1)(b), including (without limitation) the information in relation to the matter that the CEO must publish on the register.
+000252: Note 1:	The rules may, for example, prescribe that the CEO must publish the name of a person with a particular connection to the prescribed matter.
+000253: Note 2:	The CEO is not required to publish certain sensitive information: see section 23.
+000254: 22  Suspension of registers
+000255: (1)	The CEO may suspend the operation of a register if the CEO is satisfied:
+000256: (a)	the suspension is required so that maintenance can be carried out; or
+000257: (b)	it is prudent to suspend the operation of the register in order to:
+000258: (i)	ensure the integrity of the register; or
+000259: (ii)	prevent, mitigate or minimise abuse of the register; or
+000260: (iii)	prevent, mitigate or minimise criminal activity involving the register.
+000261: (2)	If the CEO suspends the operation of a register:
+000262: (a)	the CEO must publish a notice on NEPA’s website informing the public of the suspension; and
+000263: (b)	the CEO may defer taking action in relation to the register until the suspension ends.
+000264: 23  Certain information not required to be published on registers
+000265: The CEO is not required to publish information on a register if the CEO considers that publishing the information would, or could be reasonably expected to:
+000266: (a)	endanger public safety; or
+000267: (b)	cause damage to a matter protected by a provision of Part 3 of the Environment Protection and Biodiversity Conservation Act 1999; or
+000268: (c)	cause damage to the security, defence or international relations of Australia.
+000269: Part 4—Information and confidentiality
+000270: Division 1—Introduction
+000271: 24  Simplified outline of this Part
+000272: Entrusted persons can use or disclose certain information (called relevant information) in accordance with this Part.
+000273: Entrusted persons and certain other persons may be liable to a civil penalty if they use or disclose protected information other than in accordance with this Part.
+000274: Division 2—Information gathering
+000275: 25  CEO may request information, advice or documents
+000276: The CEO may, in writing, request information, advice or documents that relate to the performance of the CEO’s functions, or the exercise of the CEO’s powers, from any person or body.
+000277: Division 3—Use and disclosure of relevant information
+000278: Subdivision A—Authorised disclosures by the CEO
+000279: 26  Disclosure of relevant information to Commonwealth entities
+000280: The CEO may disclose relevant information to a Commonwealth entity if the CEO is satisfied the disclosure is for the purposes of assisting the entity to perform its functions or exercise its powers.
+000281: 27  Disclosure of relevant information to State or Territory government body
+000282: The CEO may disclose relevant information to a State or Territory government body if:
+000283: (a)	the CEO reasonably believes that the disclosure of the information is necessary for the purposes of:
+000284: (i)	performing functions or exercising powers of the CEO; or
+000285: (ii)	the administration of a State or Territory law; and
+000286: (b)	the State or Territory government body has undertaken not to use or disclose the information except in accordance with an agreement that:
+000287: (i)	is in force between the Commonwealth and the State or Territory; and
+000288: (ii)	applies in relation to the information; and
+000289: (c)	the CEO is satisfied that the information will be used and disclosed only in accordance with the agreement.
+000290: 28  Disclosure for the purposes of law enforcement
+000291: (1)	The CEO may disclose relevant information to a body mentioned in subsection (2) if:
+000292: (a)	the CEO reasonably believes that the disclosure of the information is necessary for:
+000293: (i)	the enforcement of the criminal law; or
+000294: (ii)	the enforcement of a law imposing a pecuniary penalty; or
+000295: (iii)	the protection of public revenue; and
+000296: (b)	the functions of the body include that enforcement or protection.
+000297: (2)	The bodies are the following:
+000298: (a)	a Commonwealth entity;
+000299: (b)	a State or Territory government body;
+000300: (c)	the Australian Federal Police;
+000301: (d)	the police force or police service of a State or Territory.
+000302: 29  Disclosure to reduce serious risk to human health
+000303: The CEO may disclose relevant information if the CEO reasonably believes that the disclosure is necessary to prevent or lessen a serious risk to human health.
+000304: 30  Disclosure to reduce serious risk to the environment
+000305: The CEO may disclose relevant information if the CEO reasonably believes that the disclosure is necessary to prevent or lessen a serious risk to the environment.
+000306: Subdivision B—Authorised use and disclosure by entrusted persons
+000307: 31  Use and disclosure for the purposes of an Act
+000308: An entrusted person may use or disclose relevant information if the use or disclosure is for the purposes of this Act or another Act that confers functions on the CEO.
+000309: 32  Use and disclosure for the administration or governance of NEPA
+000310: An entrusted person may use or disclose relevant information if the use or disclosure is for the purposes of the administration or governance of NEPA.
+000311: 33  Use and disclosure for the purposes of an Act administered by the Minister
+000312: An entrusted person may:
+000313: (a)	use relevant information; or
+000314: (b)	disclose relevant information to the Minister or the Department;
+000315: if the use or disclosure is for the purposes of an Act administered by the Minister.
+000316: 34  Use and disclosure for the purposes of assisting the Head of Environment Information Australia
+000317: An entrusted person may:
+000318: (a)	use relevant information; or
+000319: (b)	disclose relevant information to the Head of Environment Information Australia;
+000320: if the use or disclosure is for the purposes of assisting the Head of Environment Information Australia perform their functions or exercise their powers.
+000321: Note:	Relevant information may also be disclosed to the Head of Environment Information Australia under other sections of this Act: see, for example, section 31 or 33.
+000322: 35  Use or disclosure for the purposes of international obligations
+000323: An entrusted person may use or disclose relevant information if the use or disclosure is for the purposes of Australia meeting its international obligations.
+000324: 36  Publicly available information
+000325: An entrusted person may use or disclose relevant information if the information has already been lawfully made available to the public.
+000326: 37  Person to whom information relates
+000327: An entrusted person may disclose relevant information to the person to whom the information relates.
+000328: 38  Use and disclosure with consent
+000329: An entrusted person may use or disclose relevant information that relates to a person if:
+000330: (a)	the person has consented to the use or disclosure; and
+000331: (b)	the use or disclosure is in accordance with that consent.
+000332: 39  Person who provided information
+000333: An entrusted person may disclose relevant information to the person who provided the information.
+000334: 40  Summaries or statistics
+000335: An entrusted person may disclose:
+000336: (a)	summaries of relevant information; or
+000337: (b)	statistics derived from relevant information;
+000338: if those summaries or statistics do not enable the identification of a person.
+000339: 41  Disclosure to a court, tribunal etc.
+000340: (1)	An entrusted person may disclose relevant information to a court exercising federal jurisdiction.
+000341: (2)	An entrusted person may disclose relevant information to:
+000342: (a)	a court; or
+000343: (b)	a tribunal, authority or person that has the power to require the answering of questions or the production of documents;
+000344: for the purposes of the enforcement of a law of the Commonwealth or to assist the court, tribunal, authority or person to make or review an administrative decision that is required or authorised to be made or reviewed under a law of the Commonwealth.
+000345: Subdivision C—Civil penalties
+000346: 42  Unauthorised use or disclosure of protected information—entrusted person
+000347: Unauthorised use or disclosure
+000348: (1)	A person is liable to a civil penalty if:
+000349: (a)	the person is, or has been, an entrusted person; and
+000350: (b)	the person has obtained relevant information in the person’s capacity as an entrusted person; and
+000351: (c)	the information is protected information; and
+000352: (d)	the person uses or discloses the information.
+000353: Civil penalty:	200 penalty units.
+000354: Exceptions
+000355: (2)	Subsection (1) does not apply if the use or disclosure is authorised or required by:
+000356: (a)	this Act; or
+000357: (b)	any other law of the Commonwealth; or
+000358: (c)	a prescribed law of a State or a Territory.
+000359: Note:	A defendant bears an evidential burden in relation to the matters in this subsection: see section 96 of the Regulatory Powers Act.
+000360: 43  Unauthorised use or disclosure of protected information—official of a Commonwealth entity
+000361: A person is liable to a civil penalty if:
+000362: (a)	the person is, or has been, an official of a Commonwealth entity that is not NEPA; and
+000363: (b)	the person has obtained relevant information in the person’s capacity as an official of the entity; and
+000364: (c)	the information is protected information that was disclosed to the entity under section 26; and
+000365: (d)	the person uses or discloses the information other than for the purpose for which it was disclosed to the entity.
+000366: Civil penalty:	200 penalty units.
+000367: Part 5—Appointment of the CEO and engagement of staff etc.
+000368: Division 1—Introduction
+000369: 44  Simplified outline of this Part
+000370: This Part provides for the appointment of the CEO of NEPA and deals with the terms and conditions of the appointment. It contains provisions concerning the staff of NEPA and certain other persons whose services can be made available to assist NEPA.
+000371: This Part also gives the CEO the power to establish an advisory group to advise and assist the CEO in relation to the CEO’s functions and powers. The CEO must consider any advice received but is not bound by the advice.
+000372: Division 2—Appointment of the CEO etc.
+000373: 45  Appointment of the CEO
+000374: Appointment by the GovernorGeneral
+000375: (1)	The CEO is to be appointed by the GovernorGeneral by written instrument.
+000376: Qualifications for appointment
+000377: (2)	A person must not be appointed as the CEO unless the Minister is satisfied that:
+000378: (a)	the person has knowledge of, or experience in, both of the following matters:
+000379: (i)	public sector administration or governance;
+000380: (ii)	regulation; and
+000381: (b)	the person has knowledge of, or experience in, one or more of the following:
+000382: (i)	conservation of biodiversity;
+000383: (ii)	ecologically sustainable development;
+000384: (iii)	heritage;
+000385: (iv)	Indigenous affairs;
+000386: (v)	law;
+000387: (vi)	law enforcement;
+000388: (vii)	natural resource management;
+000389: (viii)	any other matters prescribed by the rules; and
+000390: (c)	the person does not have any interests, pecuniary or otherwise, that conflict or could conflict with the proper performance of the CEO’s functions.
+000391: Period and basis of appointment
+000392: (3)	The CEO is to be appointed on a fulltime basis.
+000393: (4)	The CEO must not be reappointed more than once.
+000394: (5)	The CEO holds office for the period specified in the instrument of appointment. The period must not exceed 5 years.
+000395: 46  Acting appointments
+000396: (1)	The Minister may, by written instrument, appoint a person to act as the CEO:
+000397: (a)	during a vacancy in the office of CEO (whether or not an appointment has previously been made to the office); or
+000398: (b)	during any period, or during all periods, when the CEO:
+000399: (i)	is absent from duty or from Australia; or
+000400: (ii)	is, for any reason, unable to perform the duties of the office.
+000401: Note:	For rules that apply to acting appointments, see sections 33AB and 33A of the Acts Interpretation Act 1901.
+000402: (2)	A person is not eligible for appointment to act as the CEO unless the person is eligible for appointment as the CEO under section 45.
+000403: 47  Terms and conditions
+000404: The CEO holds office on the terms and conditions (if any) in relation to matters not covered by this Act that are determined by the Minister.
+000405: 48  Remuneration
+000406: (1)	The CEO is to be paid the remuneration that is determined by the Remuneration Tribunal. If no determination of that remuneration by the Tribunal is in operation, the CEO is to be paid the remuneration that is prescribed under subsection (4).
+000407: (2)	The CEO is to be paid the allowances that are prescribed under subsection (4).
+000408: (3)	This section has effect subject to the Remuneration Tribunal Act 1973.
+000409: (4)	The Minister may, by legislative instrument, prescribe:
+000410: (a)	remuneration for the purposes of subsection (1); and
+000411: (b)	allowances for the purposes of subsection (2).
+000412: 49  Leave of absence
+000413: (1)	The CEO has the recreation leave entitlements that are determined by the Remuneration Tribunal.
+000414: (2)	The Minister may grant the CEO leave of absence, other than recreation leave, on the terms and conditions as to remuneration or otherwise that the Minister determines.
+000415: 50  Other paid work
+000416: The CEO must not engage in paid work outside the duties of the CEO’s office without the Minister’s approval.
+000417: 51  Resignation
+000418: (1)	The CEO may resign the CEO’s appointment by giving the GovernorGeneral a written resignation.
+000419: (2)	The resignation takes effect on the day it is received by the GovernorGeneral or, if a later day is specified in the resignation, on that later day.
+000420: 52  Termination of appointment
+000421: The GovernorGeneral may terminate the appointment of the CEO:
+000422: (a)	for misbehaviour; or
+000423: (b)	if the CEO is unable to perform the duties of the CEO’s office because of physical or mental incapacity; or
+000424: (c)	if the CEO:
+000425: (i)	becomes bankrupt; or
+000426: (ii)	applies to take the benefit of any law for the relief of bankrupt or insolvent debtors; or
+000427: (iii)	compounds with the CEO’s creditors; or
+000428: (iv)	makes an assignment of the CEO’s remuneration for the benefit of the CEO’s creditors; or
+000429: (d)	if the CEO is absent, except on leave of absence, for 14 consecutive days or for 28 days in any 12 months; or
+000430: (e)	if the CEO engages, except with the Minister’s approval, in paid work outside the duties of the CEO’s office (see section 50); or
+000431: (f)	if the CEO fails, without reasonable excuse, to comply with section 29 of the Public Governance, Performance and Accountability Act 2013 (which deals with the duty to disclose interests) or rules made for the purposes of that section.
+000432: Division 3—Staff
+000433: 53  Staff
+000434: (1)	The staff of NEPA must be persons engaged under the Public Service Act 1999.
+000435: (2)	For the purposes of the Public Service Act 1999:
+000436: (a)	the CEO and the APS employees assisting the CEO together constitute a Statutory Agency; and
+000437: (b)	the CEO is the Head of that Statutory Agency.
+000438: 54  Persons assisting NEPA
+000439: NEPA may be assisted by:
+000440: (a)	officers and employees of Agencies (within the meaning of the Public Service Act 1999); or
+000441: (b)	officers and employees of authorities of the Commonwealth; or
+000442: (c)	officers and employees of a State or Territory; or
+000443: (d)	officers and employees of authorities of a State or Territory;
+000444: whose services are made available to NEPA in connection with the performance of any of its functions.
+000445: Division 4—Advisory group
+000446: 55  CEO may establish advisory group
+000447: CEO may establish advisory group
+000448: (1)	The CEO may, by written instrument, establish an advisory group to provide the CEO, at the CEO’s request, advice or assistance in relation to the performance of the CEO’s functions and the exercise of the CEO’s powers.
+000449: (2)	The advice or assistance may be provided by:
+000450: (a)	any single member of the group; or
+000451: (b)	any combination of members of the group; or
+000452: (c)	the group as a whole.
+000453: Members of the group
+000454: (3)	The members of the group are to be appointed by the CEO by written instrument.
+000455: Note:	Members may be reappointed: see section 33AA of the Acts Interpretation Act 1901.
+000456: (4)	The CEO may appoint as many members as the CEO considers appropriate.
+000457: (5)	The CEO must not appoint a person under subsection (3) unless the CEO is satisfied that the person has the relevant skills, expertise or Indigenous cultural knowledge.
+000458: Other matters
+000459: (6)	The CEO must determine the terms and conditions of appointment of the members.
+000460: (7)	The CEO may determine:
+000461: (a)	the group’s terms of reference; and
+000462: (b)	the procedures to be followed by the group or its members in providing advice or assistance.
+000463: (8)	If the CEO determines terms of reference under paragraph (7)(a), the CEO must publish the terms of reference on NEPA’s website as soon as practicable afterwards.
+000464: (9)	An instrument made under subsection (1) or (3) is not a legislative instrument.
+000465: 56  CEO may publish advice
+000466: If the advisory group or any one or more of its members provides advice to the CEO in relation to the performance of the CEO’s functions or the exercise of the CEO’s powers, the CEO may publish the advice on NEPA’s website if the CEO considers it appropriate to do so.
+000467: 57  CEO must consider advice
+000468: If the advisory group or any one or more of its members provides advice to the CEO in relation to a decision to be made by the CEO:
+000469: (a)	the CEO must consider the advice when making the decision; but
+000470: (b)	the CEO is not bound by the advice.
+000471: Part 6—Miscellaneous
+000472: 58  Simplified outline of this Part
+000473: This Part deals with miscellaneous matters.
+000474: 59  Delegation by the CEO
+000475: (1)	The CEO may, in writing, delegate all or any of the CEO’s functions or powers under any of the laws mentioned in subsection 13(1) to:
+000476: (a)	a member of the staff referred to in section 53 who meets the requirements in subsection (3); or
+000477: (b)	a person whose services are made available to NEPA under section 54 and who meets the requirements in subsection (3); or
+000478: (c)	an individual who is engaged, or employed or engaged by a person engaged, under section 23 of the Public Governance, Performance and Accountability Act 2013 by the CEO under a written agreement to assist in, or advise in relation to, the performance of the CEO’s functions, and who meets the requirements in subsection (3); or
+000479: (d)	for a function or power the performance or exercise of which directly or indirectly relates (including in a way described in subsection 7(1A) of the Great Barrier Reef Marine Park Act 1975) to the Great Barrier Reef Marine Park—any of the following:
+000480: (i)	the Great Barrier Reef Marine Park Authority;
+000481: (ii)	the Chief Executive Officer of the Great Barrier Reef Marine Park Authority;
+000482: (iii)	a member of the staff of the Great Barrier Reef Marine Park Authority who meets the requirements in subsection (3); or
+000483: (e)	for a function or power the performance or exercise of which directly or indirectly relates to a Commonwealth reserve or a conservation zone—either of the following:
+000484: (i)	the Director of National Parks;
+000485: (ii)	an APS employee in the Department who meets the requirements in subsection (3).
+000486: Note:	Sections 34AA to 34A of the Acts Interpretation Act 1901 contain provisions relating to delegations.
+000487: (2)	Despite subsection (1), the CEO must not delegate a function or power of the CEO under Part 19C (rulings) of the Environment Protection and Biodiversity Conservation Act 1999.
+000488: (3)	A person meets the requirements in this subsection if the person:
+000489: (a)	is an SES employee or acting SES employee; or
+000490: (b)	holds, or is acting in, a position that is equivalent to a position occupied by an SES employee; or
+000491: (c)	holds, or is acting in, an Executive Level 1 or 2, or equivalent, position.
+000492: Note:	The expressions SES employee and acting SES employee are defined in section 2B of the Acts Interpretation Act 1901.
+000493: (4)	In performing a delegated function or exercising a delegated power, the delegate must comply with any written directions of the CEO.
+000494: (5)	Subsection (4) does not apply in relation to a delegate to whom a function or power is delegated as mentioned in paragraph (1)(e).
+000495: 60  Annual report
+000496: The annual report prepared by the CEO and given to the Minister under section 46 of the Public Governance, Performance and Accountability Act 2013 for a period must be published on NEPA’s website as soon as practicable after the report is first tabled in a House of the Parliament.
+000497: 61  Periodic reviews of the administration of NEPA
+000498: Requirement to conduct reviews
+000499: (1)	The Minister must cause independent reviews of the administration of NEPA to be conducted in accordance with this section.
+000500: Matters review must consider
+000501: (2)	Without limiting subsection (1), a review must consider, in relation to the period since the previous review was completed under this section:
+000502: (a)	whether, and to what extent, NEPA has supported the delivery of accountable, efficient, outcomesfocused and transparent environmental regulatory decisionmaking; and
+000503: (b)	whether, and to what extent, the CEO and NEPA have met the expectations set out in any statements of expectations given by the Minister in the period; and
+000504: (c)	any other matters the Minister directs the review to consider.
+000505: Frequency of reviews
+000506: (3)	The first review must be completed within 5 years after the commencement of this section.
+000507: (4)	Each subsequent review must be completed within 5 years after the completion of the previous review.
+000508: (5)	For the purposes of subsections (3) and (4), a review is completed on the day after the day the report of the review is given to the Minister.
+000509: Report of review
+000510: (6)	The person or persons who conduct a review must give the Minister a written report of the review.
+000511: (7)	As soon as practicable after the Minister receives the report, the Minister must arrange for:
+000512: (a)	a copy to be given to the CEO; and
+000513: (b)	a copy to be published on the Department’s website.
+000514: (8)	The Minister must also arrange for a copy of the report to be tabled in each House of the Parliament, within 15 sitting days of that House after the Minister receives the report.
+000515: Response to recommendations
+000516: (9)	If the report includes recommendations, the CEO must:
+000517: (a)	prepare a response to each recommendation, as soon as practicable after receiving a copy of the report from the Minister; and
+000518: (b)	arrange for the response to be tabled in each House of the Parliament, within 6 months of the day a copy of the report is tabled in that House; and
+000519: (c)	publish the response on NEPA’s website, as soon as practicable after a copy of the report is first tabled in a House of the Parliament.
+000520: 62  Enforcement of civil penalty provisions
+000521: Enforcement of civil penalty provisions
+000522: (1)	Each civil penalty provision of this Act is enforceable under Part 4 of the Regulatory Powers Act.
+000523: Note:	Part 4 of the Regulatory Powers Act allows a civil penalty provision to be enforced by obtaining an order for a person to pay a pecuniary penalty for the contravention of the provision.
+000524: Authorised applicant
+000525: (2)	For the purposes of Part 4 of the Regulatory Powers Act, the CEO is an authorised applicant in relation to the civil penalty provisions of this Act.
+000526: Relevant court
+000527: (3)	For the purposes of Part 4 of the Regulatory Powers Act, each of the following courts is a relevant court in relation to the civil penalty provisions of this Act:
+000528: (a)	the Federal Court of Australia;
+000529: (b)	the Federal Circuit and Family Court of Australia (Division 2);
+000530: (c)	a court of a State or Territory that has jurisdiction in relation to the matter.
+000531: Extension to external Territories
+000532: (4)	Part 4 of the Regulatory Powers Act, as that Part applies in relation to the civil penalty provisions of this Act, extends to every external Territory.
+000533: 63  Rules
+000534: (1)	The Minister may, by legislative instrument, make rules prescribing matters:
+000535: (a)	required or permitted by this Act to be prescribed by the rules; or
+000536: (b)	necessary or convenient to be prescribed for carrying out or giving effect to this Act.
+000537: (2)	To avoid doubt, the rules may not do the following:
+000538: (a)	create an offence or civil penalty;
+000539: (b)	provide powers of:
+000540: (i)	arrest or detention; or
+000541: (ii)	entry, search or seizure;
+000542: (c)	impose a tax;
+000543: (d)	set an amount to be appropriated from the Consolidated Revenue Fund under an appropriation in this Act;
+000544: (e)	directly amend the text of this Act.
+000545: [Minister’s second reading speech made in—
+000546: House of Representatives on 30 October 2025
+000547: Senate on 24 November 2025]
+000548: (94/25)

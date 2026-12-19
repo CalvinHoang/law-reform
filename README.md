@@ -1,43 +1,37 @@
-# Law Reform: Source-Grounded Legislative & Fiscal Reform Workflow
+# Law Reform: Source-Grounded Australian Legislative & Fiscal Reform Engine
 
-A deterministic legal-economic workflow and reusable AI Skill ([`.agents/skills/legislative-fiscal-reform/SKILL.md`](.agents/skills/legislative-fiscal-reform/SKILL.md)) for auditing public legislation against primary sources, modelling parametric net-taxpayer-cost scenarios (including cross-budget spillovers), and drafting modular **Exposure Draft Legislative Packages**.
+A deterministic legal-economic workflow and reusable AI Skill ([`.agents/skills/legislative-fiscal-reform/SKILL.md`](.agents/skills/legislative-fiscal-reform/SKILL.md)) for auditing public legislation against SHA-256-verified primary sources, modelling parametric net-taxpayer-cost and productivity scenarios (with spillovers and phase-in ramps), and drafting modular **Exposure Draft Legislative Packages**.
 
-**Reference Implementation:** Australia's *National Disability Insurance Scheme Act 2013* (Cth) (Compilation No. 30, `C2026C00517`, reconciled against uncommenced 2027–2028 schedules of `C2026A00066`).
-
-> **Provenance Distinction:** Primary statutory text, commencement dates, and NDIA 2026–27 pricing tables in `sources/` are **SHA-256-verified** against official government files. Multi-year fiscal savings in `scripts/scenario_model.py` are **illustrative parametric scenario ranges** derived from published FY 2025–26 aggregate spend buckets and stated assumptions—not PBO microdata costings.
+> **Provenance Distinction:** Primary statutory compilations, uncommenced amending schedules, and official statistical/pricing files across all 5 packages (**72 SHA-256-verified primary sources**) are hashed and line-indexed from official Australian Government endpoints. Multi-year fiscal and welfare impacts are **illustrative parametric scenario estimates** computed deterministically by Python scripts—formal Budget costing requires PBO/Treasury microdata.
 
 ---
 
-## Key Deliverables
-
-### 1. Reusable AI Workflow Skill
-- [`.agents/skills/legislative-fiscal-reform/SKILL.md`](.agents/skills/legislative-fiscal-reform/SKILL.md) — 7-stage Statute-to-Exposure-Draft workflow with pre-drafting future-law collision gates, drafting-discipline rules, and EM↔Bill↔Rules sync checks.
+## Reusable AI Skill
+- [`.agents/skills/legislative-fiscal-reform/SKILL.md`](.agents/skills/legislative-fiscal-reform/SKILL.md) — 7-stage Statute-to-Exposure-Draft workflow including **Stage 3.5 (Microeconomic Instrument-Selection Gate)**, **Stage 4 (Future-Law Collision Audit)**, and **Stage 6 (Bi-Directional EM↔Bill↔Rules Sync)**.
 - [`.agents/skills/legislative-fiscal-reform/references/gates_and_checklists.md`](.agents/skills/legislative-fiscal-reform/references/gates_and_checklists.md) — Australian Commonwealth OPC, Senate Scrutiny of Bills, and PJCHR Human Rights checklists.
 
-### 2. NDIS Exposure Draft Legislative Package (Modular Schedules 1–6)
-- **Primary Amendment Bill (Clauses 1–4, 6 Modular Schedules):** [`reforms/02_s3_sustainability_amendment_bill.md`](reforms/02_s3_sustainability_amendment_bill.md)
-- **3 Companion Subordinate NDIS Rules:**
-  - [`reforms/package/01_rule_means_testing_2027.md`](reforms/package/01_rule_means_testing_2027.md) (*Means-Testing and Co-Payment Rules 2027*)
-  - [`reforms/package/02_rule_shared_living_benchmark_2027.md`](reforms/package/02_rule_shared_living_benchmark_2027.md) (*SIL Casemix Benchmarks and Commissioning Rules 2027*)
-  - [`reforms/package/03_rule_core_scope_outcome_gates_2027.md`](reforms/package/03_rule_core_scope_outcome_gates_2027.md) (*Bundled Therapy, Community Allowances and Tapered Early Intervention Rules 2027*)
-- **Intergovernmental Agreement (`s 96` FFA Schedule):** [`reforms/package/04_iga_foundational_supports_compact.md`](reforms/package/04_iga_foundational_supports_compact.md)
-- **Formal Explanatory Memorandum:** [`reforms/package/05_explanatory_memorandum.md`](reforms/package/05_explanatory_memorandum.md)
-- **Vertical Slice 1 Deep-Dive (`s 45C` Pricing & SCHADS Margin Math):** [`reforms/01_s45c_pricing_reform_dossier.md`](reforms/01_s45c_pricing_reform_dossier.md)
+---
 
-### 3. Parametric Economic & Scenario Modelling
-- **1.2×–100× Net Taxpayer Cost Matrix:** [`reforms/scenario_matrix.md`](reforms/scenario_matrix.md) (same-window FY 2027–FY 2036 ramped simulation: `S3-Realistic` -44.3% steady-state net cut / -\$435B ramped 10-yr net vs. `S0`, 0.83% of GDP by FY36; `S3-Ceiling` -65.3% steady-state net cut / -\$558B ramped 10-yr net).
-- **Machine-Readable Data:** [`data/ndis_scenario_model.json`](data/ndis_scenario_model.json), [`data/vertical_slice_s45c.json`](data/vertical_slice_s45c.json), [`data/bill_collision_audit.json`](data/bill_collision_audit.json).
+## 5 Complete Exposure Draft Reform Packages
+
+| # | Reform Package | Directory | Verified Sources | Friction-Adjusted Realistic 10-Yr Parametric Finding | Primary Bill & Formal EM |
+| :-: | :--- | :--- | :---: | :--- | :--- |
+| **1** | **NDIS Sustainability (`v6`)** | `reforms/` | 9 | **-\$227B** incremental 10-yr net saving beyond 2026–27 Budget FE (\$615B → \$388B; 0.72% GDP by FY36); bottom-up 5-tier Casemix SIL + SDA/SIL separation + Means-Test + Foundational Swap | [Bill](reforms/02_s3_sustainability_amendment_bill.md) · [EM](reforms/package/05_explanatory_memorandum.md) · [Matrix](reforms/scenario_matrix.md) |
+| **2** | **EPBC & Energy Permitting** | `projects/epbc-energy/` | 12 *(incl. 8,150 DCCEEW referrals)* | **+\$52.74B** 10-yr net value (\$23.44/public \$, +11.5 bps TFP); falsified & dropped `s 487` repeal; Weitzman `s 134AB` Restoration Contribution | [Bill](projects/epbc-energy/reforms/epbc_energy_throughput_amendment_bill_2027.md) · [EM](projects/epbc-energy/reforms/package/04_explanatory_memorandum_2027.md) |
+| **3** | **High-Skill Migration** | `projects/migration/` | 13 *(incl. ABS Dec 2026 NOM)* | **+\$31.19B** 10-yr net fiscal gain, **+3.93%** per-capita GDP level, **+\$10.05B** housing congestion relief (220k NOM, 50% skilled, ATO STP wage-tier) | [Bill](projects/migration/reforms/migration_productivity_amendment_bill_2027.md) · [EM](projects/migration/reforms/package/04_explanatory_memorandum.md) |
+| **4** | **Tax Mix & Capital Allocation** | `projects/tax-capital/` | 23 *(incl. uncommenced `C2026A00112/113`)* | **+\$408.2B** 10-yr welfare gain (revenue-neutral `-0.001%` GDP, 80% state participation; Stamp Duty/Insurance → Land Tax + Full Expensing + CPI Bracket Indexation) | [Bill](projects/tax-capital/reforms/treasury_laws_amendment_capital_productivity_bill_2027.md) · [EM](projects/tax-capital/reforms/package/03_explanatory_memorandum.md) |
+| **5** | **Regulation & Modern Awards** | `projects/regulation-awards/` | 15 *(incl. FWA Comp 73 + 24,206 FRL count)* | **+\$233.2B** 10-yr net economic benefit, **+0.22 pp/yr** services productivity lift, **0.0%** real min-wage loss (preserves `s 135A`; LEOMR 5-yr review + certified payroll schema) | [Bill](projects/regulation-awards/reforms/regulatory_award_productivity_amendment_bill.md) · [EM](projects/regulation-awards/reforms/package/04_explanatory_memorandum.md) |
 
 ---
 
-## Reproducibility & Verification
+## Reproducibility & Validation
 
-Every statutory citation and unit-rate calculation traces back to 9 SHA-256-hashed canonical primary government files in [`sources/raw/`](sources/raw/) and [`sources/manifest.json`](sources/manifest.json).
-
+Run the NDIS validation pipeline from the repo root:
 ```powershell
-# Re-verify primary corpus, knowledge graph, collision audit, and scenario model
 python scripts/parse_vertical_slice.py
 python scripts/validate_graph.py
 python scripts/audit_bill_collisions.py
 python scripts/scenario_model.py
 ```
+
+Each project under `projects/<name>/` is self-contained with its own `scripts/ingest_sources.py`, `scripts/scenario_model.py`, `scripts/audit_bill_collisions.py`, and `scripts/validate_package.py`.

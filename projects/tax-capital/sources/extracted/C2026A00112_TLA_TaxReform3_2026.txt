@@ -1,0 +1,1564 @@
+000001: Treasury Laws Amendment (Tax Reform No. 3) Act 2026
+000002: No. 112, 2026
+000003: An Act to amend the law relating to taxation and superannuation, and for related purposes
+000004: Contents
+000005: 1Short title1
+000006: 2Commencement2
+000007: 3Schedules2
+000008: Schedule 1—Minimum tax on discretionary trusts3
+000009: Part 1—Amendments3
+000010: Income Tax Assessment Act 19363
+000011: Income Tax Assessment Act 199716
+000012: Part 2—Application of amendments19
+000013: Schedule 2—Minimum tax on discretionary trusts—rollover relief20
+000014: Income Tax (Transitional Provisions) Act 199720
+000015: Schedule 3—Minimum tax on discretionary trusts—electable regime34
+000016: Income Tax Assessment Act 193634
+000017: Schedule 4—CGT adjustments48
+000018: Part 1—Amendments48
+000019: Income Tax Assessment Act 193648
+000020: Income Tax Assessment Act 199748
+000021: Taxation Administration Act 195386
+000022: Part 2—Application and transitional provisions88
+000023: Schedule 5—Negative gearing89
+000024: Income Tax Assessment Act 199789
+000025: Income Tax (Transitional Provisions) Act 199793
+000026: Schedule 6—Transitional relief for excess concessional contributions in first year of payday superannuation95
+000027: Income Tax Assessment Act 199795
+000028: Income Tax (Transitional Provisions) Act 199795
+000029: Treasury Laws Amendment (Tax Reform No. 3) Act 2026
+000030: No. 112, 2026
+000031: An Act to amend the law relating to taxation and superannuation, and for related purposes
+000032: [Assented to 2 December 2026]
+000033: The Parliament of Australia enacts:
+000034: 1  Short title
+000035: This Act is the Treasury Laws Amendment (Tax Reform No. 3) Act 2026.
+000036: 2  Commencement
+000037: (1)Each provision of this Act specified in column 1 of the table commences, or is taken to have commenced, in accordance with column 2 of the table. Any other statement in column 2 has effect according to its terms.
+000038: Commencement information
+000039: Column 1 | Column 2 | Column 3
+000040: Provisions | Commencement | Date/Details
+000041: 1. Sections 1 to 3 and anything in this Act not elsewhere covered by this table | The day this Act receives the Royal Assent. | 2 December 2026
+000042: 2. Schedules 1, 2 and 3 | At the same time as the Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Act 2026 commences.However, the provisions do not commence at all if that Act does not commence. | 1 January 2027
+000043: 3. Schedules 4, 5 and 6 | The first 1 January, 1 April, 1 July or 1 October to occur after the day this Act receives the Royal Assent. | 1 January 2027
+000044: Note:This table relates only to the provisions of this Act as originally enacted. It will not be amended to deal with any later amendments of this Act.
+000045: (2)Any information in column 3 of the table is not part of this Act. Information may be inserted in this column, or information in it may be edited, in any published version of this Act.
+000046: 3  Schedules
+000047: Legislation that is specified in a Schedule to this Act is amended or repealed as set out in the applicable items in the Schedule concerned, and any other item in a Schedule to this Act has effect according to its terms.
+000048: Schedule 1—Minimum tax on discretionary trusts
+000049: Part 1—Amendments
+000050: Income Tax Assessment Act 1936
+000051: 1  Subsection 6(1)
+000052: Insert:
+000053: minimum tax income has the meaning given by section 101AC.
+000054: minimum tax trust has the meaning given by section 101AB.
+000055: 2  Subsection 95(1)
+000056: Insert:
+000057: deductible gift recipient has the same meaning as in the Income Tax Assessment Act 1997.
+000058: flows indirectly has the same meaning as in the Income Tax Assessment Act 1997.
+000059: franked distribution has the same meaning as in the Income Tax Assessment Act 1997.
+000060: registered charity has the same meaning as in the Income Tax Assessment Act 1997.
+000061: share of the adjusted net income: a beneficiary’s share of the adjusted net income of a minimum tax trust has the meaning given by section 101AF.
+000062: tax offset has the same meaning as in the Income Tax Assessment Act 1997.
+000063: 3  Subsection 98A(2) (before the note)
+000064: Insert:
+000065: Note 1:A deduction under paragraph (a) may be reduced if the beneficiary is also entitled to a tax offset under section 101AG (see section 101AH).
+000066: 4  Subsection 98A(2) (note)
+000067: Omit “Note”, substitute “Note 2”.
+000068: 5  Subsection 98B(3) (before the note)
+000069: Insert:
+000070: Note 1:The deduction may be reduced if the beneficiary is also entitled to a tax offset under section 101AG (see section 101AH).
+000071: 6  Subsection 98B(3) (note)
+000072: Omit “Note”, substitute “Note 2”.
+000073: 7  At the end of subsection 99D(1)
+000074: Add:
+000075: Note:The refund may be reduced if the beneficiary is also entitled to a tax offset under section 101AG (see section 101AH).
+000076: 8  At the end of subsection 100(2)
+000077: Add:
+000078: Note:The deduction may be reduced if the beneficiary is also entitled to a tax offset under section 101AG (see section 101AH).
+000079: 9  After section 101
+000080: Insert:
+000081: 101AA  Minimum tax trusts—trustees must pay a minimum amount of tax
+000082: If:
+000083: (a)a trust estate has net income for a year of income; and
+000084: (b)the trust estate is a minimum tax trust at any time during the year of income; and
+000085: (c)the trustee is not assessed and is not liable under subsection 99A(4) or (4B) to pay tax on the net income;
+000086: the trustee of the trust estate is to be assessed and is liable to pay tax in respect of so much of the net income as is minimum tax income.
+000087: Note:To work out the trust estate’s net income, see the definition in subsection 95(1).
+000088: 101AB  Minimum tax trusts—meaning of minimum tax trust
+000089: (1)A trust estate is a minimum tax trust at a particular time during a year of income if, at that time, it is none of the following:
+000090: (a)a fixed trust (within the meaning of section 27265 in Schedule 2F);
+000091: (b)a special disability trust, or a trust estate that was a special disability trust at an earlier time during the year of income;
+000092: (c)the trust estate of a deceased person;
+000093: (d)a complying superannuation entity (within the meaning of the Income Tax Assessment Act 1997);
+000094: (e)an entity that meets the conditions in subsection 82039(3) of the Income Tax Assessment Act 1997 (about certain special purpose entities);
+000095: (f)an employee share trust (within the meaning of the Income Tax Assessment Act 1997);
+000096: (g)an approved worker entitlement fund (within the meaning of the Fringe Benefits Tax Assessment Act 1986);
+000097: (h)a trust estate of a kind determined under subsection (2).
+000098: (2)The Minister may, by legislative instrument, determine that trust estates of a specified kind are not minimum tax trusts if the Minister is satisfied that:
+000099: (a)trust estates of that kind are of a similar nature to those covered by any of paragraphs (1)(a) to (g) or by an earlier determination under this subsection; or
+000100: (b)trust estates of that kind do not have a sufficient economic connection to Australia; or
+000101: (c)trust estates of that kind, or their trustees, have statutory functions under an Australian law (within the meaning of the Income Tax Assessment Act 1997); or
+000102: (d)each trust estate of that kind:
+000103: (i)has a widelyheld membership; or
+000104: (ii)is used for collective investment by pooling the contributions of its members.
+000105: 101AC  Minimum tax trusts—meaning of minimum tax income
+000106: For a trust estate that is a minimum tax trust at any time during a year of income, the trust estate’s minimum tax income for the year of income is so much of the trust estate’s net income for the year of income as is not excluded by section 101AD or 101AE.
+000107: Note:To work out the trust estate’s net income, see the definition in subsection 95(1).
+000108: 101AD  Minimum tax trusts—meaning of minimum tax income: excludes income from testamentary trusts
+000109: (1)This section excludes from being minimum tax income so much of the net income of a trust estate for a year of income for which all of the following conditions are met:
+000110: (a)the trust estate is established as a result of a will, codicil, order or intestacy as described in paragraph 102AG(2)(a) for a deceased individual;
+000111: (b)the income concerned:
+000112: (i)is of a kind covered by subsection 102AG(2AA) that is derived to benefit a beneficiary of the trust estate from property; or
+000113: (ii)is derived to benefit a beneficiary of the trust estate from property transferred, before 7.30 pm (by legal time in the Australian Capital Territory) on 12 May 2026, to the trustee; or
+000114: (iii)is derived to benefit a beneficiary of the trust estate from property transferred to the trustee, at any time, from another trust estate established as described in paragraph (a) for the same deceased individual; or
+000115: (iv)is derived to benefit a beneficiary of the trust estate from property transferred to the trustee, at any time, from a related testamentary trust; or
+000116: (v)is derived to benefit a beneficiary of the trust estate from property that represents accumulations of income or capital from property for which subparagraph (ii), (iii) or (iv) applies; or
+000117: (vi)is derived to benefit a beneficiary of the trust estate from property that represents accumulations of income or capital from property for which subparagraph (v), or this subparagraph (because of a previous operation of this subparagraph), applies;
+000118: (c)if the firstmentioned trust estate is established on or after 1 July 2028—the beneficiary referred to in paragraph (b) of this subsection is:
+000119: (i)an individual; or
+000120: (ii)the legal personal representative (within the meaning of the Income Tax Assessment Act 1997) of an individual; or
+000121: (iii)a trustee of a special disability trust; or
+000122: (iv)an exempt entity; or
+000123: (v)a trustee of another trust estate established as described in paragraph (a) of this subsection for the same deceased individual; or
+000124: (vi)a trustee of a related testamentary trust.
+000125: Note 1:To work out the trust estate’s net income, see the definition in subsection 95(1).
+000126: Note 1A:If the firstmentioned trust estate is established on or after 1 July 2028, its net income can be minimum tax income if it is derived to benefit another beneficiary who is not of a kind listed in paragraph (c).
+000127: Note 2:This exclusion only covers net income of trusts established and administered for genuine testamentary purposes (see subsections (2) and (3)).
+000128: (1A)For the purposes of subsection (1), 2 trust estates are related testamentary trusts if:
+000129: (a)each trust estate is established as described in paragraph (1)(a) for a different deceased individual; and
+000130: (b)at least one of the deceased individuals:
+000131: (i)was a beneficiary of the other trust estate; or
+000132: (ii)would have been such a beneficiary if that deceased individual had not died before the other trust estate was established.
+000133: (2)Despite subsection (1), that subsection does not exclude net income of the trust estate if the net income was derived directly or indirectly under or as a result of a scheme that was entered into or carried out for the purpose, or for purposes that include the purpose, of causing subsection (1) to exclude the net income.
+000134: (3)Despite subsection (1), that subsection does not exclude net income of the trust estate if the Commissioner is satisfied, having regard to the circumstances in which property is transferred to the trustee and any other relevant matters, that:
+000135: (a)the net income is derived from property; and
+000136: (b)the property, or property from which the property is ultimately derived (the original property), became property of the trustee as a result of a scheme; and
+000137: (c)the scheme was entered into or carried out for the purpose, or for purposes that include the purpose, of:
+000138: (i)causing the property, or the original property, to form part of the trust estate; and
+000139: (ii)causing subsection (1) to exclude the net income.
+000140: (4)In determining whether subsection (2) or (3) applies, disregard a purpose that is merely incidental.
+000141: (5)In this section:
+000142: scheme has the same meaning as in the Income Tax Assessment Act 1997.
+000143: 101AE  Minimum tax trusts—meaning of minimum tax income: other kinds of excluded income
+000144: (1)This section excludes each of the following from being minimum tax income of a trust estate for a year of income:
+000145: (a)taxable primary production income (within the meaning of the Income Tax Assessment Act 1997);
+000146: (b)a beneficiary’s share of the adjusted net income of the trust estate if:
+000147: (i)the beneficiary is an individual who is less than 18 years of age on the last day of the year of income; and
+000148: (ii)one or more of paragraphs 102AC(2)(c) to (g) (about vulnerable children) applies for the beneficiary for the year of income;
+000149: (c)if a beneficiary of the trust estate is an individual who is less than 18 years of age on the last day of the year of income—so much of the beneficiary’s share of the adjusted net income of the trust estate as is derived as described in paragraph 102AG(2)(c);
+000150: (d)a beneficiary’s share of the adjusted net income of the trust estate if:
+000151: (i)the beneficiary is a registered charity, or a deductible gift recipient, at any time during the year of income when it is presently entitled to income of the trust estate; and
+000152: (ii)the conditions determined under paragraph (2)(a) are met;
+000153: (e)if:
+000154: (i)a beneficiary of the trust estate is an exempt entity, but neither a registered charity nor a deductible gift recipient, at any time during the year of income when it is presently entitled to income of the trust estate; and
+000155: (ii)the conditions determined under paragraph (2)(a) are met;
+000156: so much of the beneficiary’s share of the adjusted net income of the trust estate as meets the conditions determined under paragraph (2)(b);
+000157: (f)so much of a beneficiary’s share of the adjusted net income of the trust estate as is a payment that:
+000158: (i)is to a nonresident; and
+000159: (ii)is a withholding payment (within the meaning of the Income Tax Assessment Act 1997);
+000160: (g)so much of a beneficiary’s share of the adjusted net income of the trust estate as is nonassessable nonexempt income because of section 128D of this Act;
+000161: (h)so much of a beneficiary’s share of the adjusted net income of the trust estate as is a franking credit on a franked distribution covered by paragraph (f) or (g) of this subsection;
+000162: (i)so much of a beneficiary’s share of the adjusted net income of the trust estate as is nonassessable nonexempt income because of subsection 80217(1) of the Income Tax Assessment Act 1997;
+000163: (j)a part of the net income of the trust estate on which the trustee is to be assessed and is liable under subsection 99A(4A) or (4C) to pay tax.
+000164: Note:For paragraph (j), to work out the trust estate’s net income, see the definition in subsection 95(1). For other paragraphs of this subsection, to work out the beneficiary’s share of the adjusted net income, see section 101AF.
+000165: (2)The Minister may by legislative instrument:
+000166: (a)determine conditions to be met for the purposes of subparagraph (1)(d)(ii) or (e)(ii); or
+000167: (b)determine conditions to be met for working out how much of the shares of the net income of trust estates is not to be minimum tax income as the result of paragraph (1)(e).
+000168: (3)For the purposes of (but without limiting subsection (2)):
+000169: (a)a determination under paragraph (2)(a) may determine:
+000170: (i)conditions to be met by or in relation to specified kinds of beneficiaries, trustees or trust estates; and
+000171: (ii)conditions in the form of requirements, processes or integrity rules relating to paragraph (1)(d) or (e); and
+000172: (iii)conditions requiring specified kinds of trustees to notify the Commissioner in the approved form of specified details relating to paragraph (1)(d) or (e); and
+000173: (b)a determination under paragraph (2)(b) may determine:
+000174: (i)a cap, or a method for working out a cap, on the total amount of the net income of specified kinds of trust estates that can be excluded by paragraph (1)(e) from being minimum tax income for a year of income; and
+000175: (ii)a method for applying such a cap to work out the portion of the shares of specified kinds of beneficiaries of specified kinds of trust that is to be excluded by paragraph (1)(e) from being minimum tax income for a year of income.
+000176: 101AF  Minimum tax trusts—meaning of a beneficiary’s share of the adjusted net income of a minimum tax trust
+000177: (1)For a trust estate that is a minimum tax trust at any time during a year of income, this section applies to each entity who is a beneficiary of the trust estate at any time during the year of income.
+000178: (2)The beneficiary’s share of the adjusted net income of the trust estate for the year of income is the sum of the following:
+000179: (a)if Division 6E applies for the purposes of working out an amount mentioned in paragraph 102UX(1)(a) for the beneficiary in relation to the trust estate—the beneficiary’s share of the trust estate’s Division 6E net income (as defined in subsection 102UY(3)) for the year of income;
+000180: (b)the amount mentioned in subsection 115225(1) of the Income Tax Assessment Act 1997 that is worked out under Subdivision 115C of that Act in relation to the beneficiary for each capital gain of the trust estate for the year of income;
+000181: (c)any amount resulting from paragraph 20735(4)(b) of the Income Tax Assessment Act 1997 in respect of the beneficiary and a franked distribution in relation to the trust estate for the year of income;
+000182: (d)if an amount referred to in paragraph (c) of this subsection is nil in respect of the beneficiary and a franked distribution—any increase resulting from paragraph 20735(6)(a) of the Income Tax Assessment Act 1997 in respect of the beneficiary and the franked distribution.
+000183: Note:The definition of the trust estate’s net income in subsection 95(1) is not relevant for working out the beneficiary’s share of the adjusted net income under this subsection (see paragraph (a) of this subsection).
+000184: (3)However, if Division 6E does not so apply as described in paragraph (2)(a), the beneficiary’s share of the adjusted net income of the trust estate for the year of income is the same as the beneficiary’s share of the net income of the trust estate for the year of income.
+000185: Note:To work out the trust estate’s net income, see the definition in subsection 95(1).
+000186: 101AG  Minimum tax trusts—tax offset for beneficiaries
+000187: (1)An entity is entitled to a tax offset for a year of income if:
+000188: (a)the entity is a beneficiary of a trust estate; and
+000189: (b)the trustee is to be assessed and to be liable to pay tax under section 101AA in respect of so much of the net income of the trust estate for the year of income as is minimum tax income; and
+000190: (c)under this Division, the beneficiary’s share of the adjusted net income of the trust estate for the year of income includes an amount (the beneficiary’s share of the minimum tax income) that is reasonably attributable to that minimum tax income; and
+000191: (d)the beneficiary is neither:
+000192: (i)a body corporate; nor
+000193: (ii)an exempt entity at any time during the year of income when it is presently entitled to income of the trust estate.
+000194: Note:For paragraph (b), to work out the trust estate’s net income, see the definition in subsection 95(1). For paragraph (c), to work out the beneficiary’s share of the adjusted net income, see section 101AF.
+000195: (2)The amount of the entity’s tax offset for the income year is equal to 30% of the beneficiary’s share of the minimum tax income.
+000196: Note:The tax offset is not refundable.
+000197: 101AH  Minimum tax trusts—reducing other rebates if minimum tax is payable by the trustee
+000198: (1)A deduction or refund of tax (the rebate), to which a beneficiary of a trust estate is entitled under this Division, is reduced if:
+000199: (a)the rebate is:
+000200: (i)a deduction under paragraph 98A(2)(a) or subsection 98B(3) or 100(2); or
+000201: (ii)a refund under subsection 99D(1); and
+000202: (b)the rebate is in respect of tax (the primary tax) that the trustee is to be assessed and to be liable to pay:
+000203: (i)under a provision of this Division other than section 99A or 101AA; and
+000204: (ii)in respect of the whole, or a part, (the primary income) of the beneficiary’s share of the adjusted net income of the trust estate for a year of income; and
+000205: (c)the trustee is to be assessed and to be liable to pay tax under section 101AA in respect of so much of the net income of the trust estate for the year of income as is minimum tax income; and
+000206: (d)under this Division, the beneficiary’s share of the adjusted net income of the trust estate for the year of income includes an amount (the common amount) that is reasonably attributable to so much of that minimum tax income as is also primary income.
+000207: Note 1:For paragraph (c), to work out the trust estate’s net income, see the definition in subsection 95(1). For paragraphs (b) and (d), to work out the beneficiary’s share of the adjusted net income, see section 101AF.
+000208: Note 2:The beneficiary may be entitled to a tax offset under section 101AG relating to the tax payable by the trustee in respect of the common amount. This section removes any doubling up of rebate and tax offset for the common amount.
+000209: Note 3:This section can apply to a beneficiary who is not entitled to a tax offset under section 101AG.
+000210: Note 4:The reduction of the rebate does not affect any part of the rebate that is in respect of part of the primary income that is not the common amount.
+000211: Amount by which the rebate is reduced
+000212: (2)If the trustee is to be so assessed and to be so liable to pay the primary tax at a rate that exceeds 30%, the rebate is reduced by the amount equal to 30% of the common amount.
+000213: (3)If the trustee is to be so assessed and to be so liable to pay the primary tax at a rate that does not exceed 30%, the rebate is reduced by the amount worked out by applying that rate to the common amount.
+000214: 10  Section 27265 of Schedule 2F
+000215: Repeal the section, substitute:
+000216: 27265  Fixed trust
+000217: (1)A trust is a fixed trust if:
+000218: (a)the trust’s beneficiaries have fixed entitlements to all of the income and capital of the trust; or
+000219: (b)there are no material discretionary elements capable of significantly affecting the entitlements or rights of the trust’s beneficiaries to the income or capital of the trust.
+000220: Note:For paragraph (a), fixed entitlement is defined in Subdivision 272A.
+000221: Matters meaning there are no, or one or more, such material discretionary elements
+000222: (2)For the purposes of paragraph (1)(b):
+000223: (a)if a matter determined under paragraph (5)(a) applies to a trust then there are no such material discretionary elements; or
+000224: (b)if a matter determined under paragraph (5)(b) applies to a trust then there are one or more such material discretionary elements.
+000225: Matters suggesting there are no such material discretionary elements
+000226: (3)For the purposes of paragraph (1)(b), matters suggesting there are no such material discretionary elements include the following:
+000227: (a)the beneficiaries have clearly defined specific and enforceable entitlements or rights:
+000228: (i)to all of the income and capital of the trust; or
+000229: (ii)in relation to the governance of the trust to the extent relevant to protecting, enforcing or giving effect to the entitlements or rights of the beneficiaries to the income or capital of the trust;
+000230: whether or not the entitlements or rights are subject to rules, so long as none of the rules are discretionary;
+000231: (b)if there are powers to do any of the following:
+000232: (i)vary such entitlements or rights;
+000233: (ii)issue new entitlements or rights for one or more beneficiaries;
+000234: (iii)issue new interests in the trust;
+000235: (iv)redeem interests in the trust or set a price for the redemption of interests in the trust;
+000236: (v)classify payments received by the trust as income or capital;
+000237: (vi)deal with administrative matters;
+000238: the powers cannot be exercised to significantly:
+000239: (vii)vary existing entitlements or rights of existing beneficiaries to the income or capital of the trust; or
+000240: (viii)affect the value of the interests of existing beneficiaries of the trust;
+000241: (c)a power to vary the instrument establishing the trust that can only be exercised under the instrument:
+000242: (i)by a process requiring the consent of all or a majority of the beneficiaries; or
+000243: (ii)by special resolution; or
+000244: (iii)in a way that cannot materially, or significantly, adversely affect the entitlements or rights of the beneficiaries to the income or capital of the trust;
+000245: (d)a matter determined under paragraph (5)(c).
+000246: This subsection is subject to paragraph (2)(b).
+000247: Note:It follows that the existence of anything contrary to any of the above paragraphs suggests that the trust is not a fixed trust.
+000248: Matters suggesting there are one or more such material discretionary elements
+000249: (4)For the purposes of paragraph (1)(b) but subject to paragraph (2)(a), a matter determined under paragraph (5)(d) is a matter suggesting there are one or more such material discretionary elements.
+000250: Related determinations
+000251: (5)The Minister may by legislative instrument:
+000252: (a)determine matters that mean there are no material discretionary elements capable of significantly affecting the entitlements or rights of the beneficiaries of a specified kind of trust to the income or capital of the trust; or
+000253: (b)determine matters that mean there are one or more material discretionary elements capable of significantly affecting the entitlements or rights of the beneficiaries of a specified kind of trust to the income or capital of the trust; or
+000254: (c)determine matters that suggest there are no material discretionary elements capable of significantly affecting the entitlements or rights of the beneficiaries of a specified kind of trust to the income or capital of the trust; or
+000255: (d)determine matters that suggest there are one or more material discretionary elements capable of significantly affecting the entitlements or rights of the beneficiaries of a specified kind of trust to the income or capital of the trust.
+000256: Income Tax Assessment Act 1997
+000257: 11  Section 131 (table item headed “trusts”)
+000258: After:
+000259: beneficiary in a foreign trust | 98B
+000260: insert:
+000261: noncorporate beneficiary in a minimum tax trust | 101AG
+000262: 12  Subsection 6725(1B)
+000263: Repeal the subsection, substitute:
+000264: (1B)If:
+000265: (a)the trustee of a trust to whom a *franked distribution *flows indirectly under subsection 20750(4) is entitled to a *tax offset under Division 207 for an income year because of the distribution; and
+000266: (b)the trustee is liable to be assessed under section 98 or 99A of the Income Tax Assessment Act 1936 on a share of, or all or a part of, the trust’s *net income for the income year; and
+000267: (c)if the trust is a *minimum tax trust at any time during the income year—none of the franked distribution forms part of the trust’s *minimum tax income;
+000268: the tax offset is not subject to the refundable tax offset rules.
+000269: (1BA)If:
+000270: (a)the trustee of a trust to whom a *franked distribution *flows indirectly under subsection 20750(4) is entitled to a *tax offset under Division 207 for an income year because of the distribution; and
+000271: (b)the trust is a *minimum tax trust at any time during the income year; and
+000272: (c)a proportion of the franked distribution does not form part of the trust’s *minimum tax income;
+000273: then an equivalent proportion of the tax offset is not subject to the refundable tax offset rules.
+000274: 13  Section 20745
+000275: Before “An entity”, insert “(1)”.
+000276: 14  Paragraph 20745(c)
+000277: Omit “or 99A”, substitute “, 99A or 101AA”.
+000278: 15  Section 20745 (note)
+000279: Repeal the note, substitute:
+000280: Note:The entities covered by this subsection are the ultimate recipients of the distribution because the distribution does not flow indirectly through them to other entities. As a result they:
+000281: (a)are also the ultimate taxpayers in respect of the distribution; and
+000282: (b)are given the tax offset to acknowledge the income tax that has already been paid on the profits underlying the distribution.
+000283: The position may be different for an entity covered by subsection (2).
+000284: 16  At the end of section 20745 (after the note)
+000285: Add:
+000286: (2)However, if:
+000287: (a)the entity is a beneficiary of a trust (the relevant trust); and
+000288: (b)either the relevant trust is a *minimum tax trust at any time during the income year or, if not, then:
+000289: (i)another trust is a minimum tax trust at any time during the income year; and
+000290: (ii)that other trust is in a *chain of trusts that includes the relevant trust; and
+000291: (iii)the trustee of that other trust directly or indirectly (through one or more interposed trusts) owns units or interests in the relevant trust; and
+000292: (c)a proportion of the *franked distribution forms part of the minimum tax trust’s *minimum tax income for the income year;
+000293: reduce the amount of the entity’s *tax offset for the income year by an amount equal to an equivalent proportion of its *share of the *franking credit on the distribution.
+000294: Note 1:The trustee of the minimum tax trust (unless the trust is an interposed trust in a chain of trusts):
+000295: (a)is liable to be assessed under section 101AA of the Income Tax Assessment Act 1936 on the proportion of the franked distribution that forms part of the trust’s minimum tax income; and
+000296: (b)is entitled to a tax offset under subsection (1) on the trustee’s share of the franking credit on the distribution.
+000297: Since it is the trustee who is paying tax on that proportion of the franked distribution, it follows that the beneficiary should not be entitled to an associated tax offset.
+000298: Note 2:This subsection can apply to a beneficiary who is itself the trustee of an interposed trust in a chain of trusts.
+000299: 17  Subsection 20750(5) (example)
+000300: Omit “trust” (wherever occurring), substitute “fixed trust”.
+000301: 18  Subsection 207110(2) (note)
+000302: Omit “in all cases”, substitute “generally”.
+000303: 19  Subsection 9951(1) (definition of fixed trust)
+000304: Repeal the definition, substitute:
+000305: fixed trust has the same meaning as in section 27265 of Schedule 2F to the Income Tax Assessment Act 1936.
+000306: Note:AMITs are treated as fixed trusts (see section 27655).
+000307: 20  Subsection 9951(1)
+000308: Insert:
+000309: minimum tax income has the same meaning as in the Income Tax Assessment Act 1936.
+000310: minimum tax trust has the same meaning as in the Income Tax Assessment Act 1936.
+000311: Part 2—Application of amendments
+000312: 21  Application of amendments
+000313: The amendments made by Part 1 of this Schedule apply in relation to assessments for income years starting on or after 1 July 2028.
+000314: Schedule 2—Minimum tax on discretionary trusts—rollover relief
+000315: Income Tax (Transitional Provisions) Act 1997
+000316: 1  At the end of Division 126
+000317: Add:
+000318: Subdivision 126Z—Restructures of minimum tax trusts
+000319: Table of sections
+000320: 126900Object of this Subdivision
+000321: 126905When a rollover is available
+000322: 126910Choosing rollover relief
+000323: 126915Notifying the Commissioner of progress of restructure
+000324: 126920Notifying the Commissioner if restructure not completed or rollover condition not met
+000325: 126925Continuity requirements
+000326: 126930Residency requirement
+000327: 126935Material discretionary elements affecting rights or interests in transferee
+000328: 126940Extended period for amendment of assessments
+000329: 126945Minimum tax trust restructure transfers not to affect income tax positions
+000330: 126950Minimum tax trust restructure transfers not to result in family trust distribution tax
+000331: 126955Effect of minimum tax trust restructures on transferred cost of assets
+000332: 126960Effect of minimum tax trust restructures—depreciating assets
+000333: 126965New membership interests as consideration for transfer of assets
+000334: 126970Membership interests affected by transfers of assets
+000335: 126975Restructures involving assets already subject to small business rollover
+000336: 126980Effect of minimum tax trust restructure transfers on small business CGT concessions
+000337: 126900  Object of this Subdivision
+000338: Following the introduction of a minimum tax on minimum tax trusts, the object of this Subdivision is to provide transitional relief for a 3year period to facilitate flexibility for trustees of such trusts to restructure the trust, and the way the trust’s assets are held, while disregarding tax gains and losses that would otherwise arise.
+000339: Note:For the minimum tax on minimum tax trusts see sections 101AA to 101AH of the Income Tax Assessment Act 1936.
+000340: 126905  When a rollover is available
+000341: (1)A rollover under this Subdivision is available in relation to an asset that, under a transaction, the trustee of a minimum tax trust (the transferor) transfers to another entity (the transferee) if:
+000342: (a)the transaction is, or is part of, a restructure of the minimum tax trust that transfers all of the relevant trust assets out of that discretionbased trust structure; and
+000343: (b)the transfer of the asset under the transaction occurs during the period starting on 1 July 2027 and ending on 30 June 2030 (the transitional relief period); and
+000344: (c)the transferor and the transferee chose, in accordance with section 126910, to apply a rollover under this Subdivision in relation to the assets transferred under the transaction; and
+000345: (d)the notification requirement in section 126915 is satisfied (if applicable) in relation to the income year in which the asset is transferred; and
+000346: (e)the continuity requirements in section 126925 are satisfied in relation to the transaction; and
+000347: (f)the transferor and the transferee meet the residency requirement in section 126930 for an entity.
+000348: (2)However, a rollover under this Subdivision is not available if the transferee is an exempt entity, a complying superannuation entity or a trustee of a minimum tax trust.
+000349: No rollover relief available unless all relevant assets transferred
+000350: (3)Despite subsection (1), a rollover is not available under this Subdivision in relation to the asset if, at the end of the transitional relief period, the transferor has not transferred to the transferee all of the assets held by the transferor in the transferor’s capacity as trustee of the minimum tax trust (excluding any assets referred to in subsection (4)).
+000351: (4)The following assets are excluded from the requirement in subsection (3):
+000352: (a)any asset not capable of being transferred;
+000353: (b)any CGT asset used to generate assessable income from carrying on a primary production business;
+000354: (c)any asset reasonably required to discharge liabilities properly incurred by the transferor as trustee of the minimum tax trust, including tax liabilities and amounts payable to the transferor under rights of indemnity or reimbursement;
+000355: (d)if the minimum tax trust is intended to be wound up as a result of the restructure—any asset reasonably required to pay such costs and expenses as part of the costs of the winding up;
+000356: (e)any asset covered by one of the following subparagraphs:
+000357: (i)if subparagraphs (ii) and (iii) do not apply to the asset—the asset cost $1,000 or less at the time it was acquired by the minimum tax trust;
+000358: (ii)the asset is part of a set of assets and the set cost $1,000 or less at the time the set was acquired by the minimum tax trust;
+000359: (iii)the asset is identical, or substantially identical, to one or more other assets held by the transferor and the sum of the cost of each of those assets at the time they were acquired by the minimum tax trust is $1,000 or less;
+000360: (f)any membership interest in the transferee.
+000361: No rollover relief available if discretionary outcomes retained
+000362: (5)Despite subsection (1), a rollover is not available under this Subdivision in relation to the asset if the transferee is covered by section 126935 (material discretionary elements affecting rights or interests in transferee) at any time during the period:
+000363: (a)starting on the day after the day of the last transfer of an asset of the trust required to avoid a rollover becoming unavailable because of subsection (3); and
+000364: (b)ending at the end of 4 income years after the income year in which that last transfer occurs.
+000365: 126910  Choosing rollover relief
+000366: Transferors
+000367: (1)The choice by the transferor under paragraph 126905(1)(c) must:
+000368: (a)be made in the approved form; and
+000369: (b)specify the entity that is to be the transferee for the assets of the minimum tax trust in relation to the restructure; and
+000370: (c)be given to the Commissioner by the earlier of:
+000371: (i)the day the transferor lodges the transferor’s income tax return for the income year in which the first asset transfer of the restructure occurs; and
+000372: (ii)the day on which that income tax return is due to be lodged;
+000373: or within such further time as the Commissioner allows.
+000374: (2)The choice cannot be revoked.
+000375: (3)The choice cannot be made if the transferor, as trustee of the minimum tax trust, has already made an excluded election trust election (within the meaning of Division 6F of Part III of the Income Tax Assessment Act 1936) in relation to the trust.
+000376: (4)The transferor cannot make more than one choice under subsection (1) in relation to the minimum tax trust.
+000377: Transferees
+000378: (5)The choice by the transferee under paragraph 126905(1)(c) must:
+000379: (a)be made in the approved form; and
+000380: (b)in the case of a transferee that is a partnership—be made by each partner of the partnership to whom an asset is transferred under the restructure; and
+000381: (c)be given to the Commissioner by the earlier of:
+000382: (i)the day the transferee lodges the transferee’s income tax return for the income year in which the first asset transfer of the restructure occurs; and
+000383: (ii)the day on which that income tax return is due to be lodged;
+000384: or within such further time as the Commissioner allows.
+000385: (6)The choice cannot be revoked.
+000386: 126915  Notifying the Commissioner of progress of restructure
+000387: (1)The requirement for the purposes of paragraph 126905(1)(d) is that, if the asset is transferred in any income year (the later income year) after the income year in which the first asset transfer of the restructure occurred, the transferor must have notified the Commissioner that the restructure is in progress.
+000388: (2)The notice must be:
+000389: (a)in the approved form; and
+000390: (b)given to the Commissioner no later than the day the income tax return for the minimum tax trust for the later income year is lodged.
+000391: 126920  Notifying the Commissioner if restructure not completed or rollover condition not met
+000392: (1)If:
+000393: (a)the transferor and transferee make a choice for rollover relief under this Subdivision to apply in relation to a restructure of a minimum tax trust; and
+000394: (b)either or both of the following apply:
+000395: (i)the transferor does not transfer all of the relevant assets of the trust required to avoid a rollover becoming unavailable because of subsection 126905(3);
+000396: (ii)the transferor or transferee fails to satisfy any other condition of a rollover being available under this Subdivision in relation to the restructure;
+000397: the transferor and transferee must each notify the Commissioner.
+000398: (2)The notice must be:
+000399: (a)in the approved form; and
+000400: (b)given to the Commissioner by the earlier of:
+000401: (i)the day the transferor or transferee (as the case requires) lodges their income tax return for the income year in which the relevant event in subparagraph (1)(b)(i) or (ii) occurs; or
+000402: (ii)the day on which that income tax return is due to be lodged;
+000403: or within such further time as the Commissioner allows.
+000404: Note:Failure to comply with this section may constitute an offence against subsection 8C(1) of the Taxation Administration Act 1953.
+000405: 126925  Continuity requirements
+000406: Family trusts
+000407: (1)For the purposes of paragraph 126905(1)(e), if the minimum tax trust of which the transferor is trustee is a family trust, the continuity requirements for the transaction are:
+000408: (a)if the transferee is an entity other than an individual—every individual who, just after the transaction takes effect, has a direct or indirect interest in the transferee must, just before the transaction took effect, have been:
+000409: (i)a beneficiary under the family trust; and
+000410: (ii)a member of the family group (within the meaning of Schedule 2F to the Income Tax Assessment Act 1936) relating to the family trust; and
+000411: (b)if the transferee is an individual—the transferee must, just before the transaction took effect, have been a beneficiary and member as described in subparagraphs (a)(i) and (ii) in relation to the family trust.
+000412: (2)For the purposes of paragraph 126905(1)(e), if:
+000413: (a)the minimum tax trust of which the transferor is trustee is a family trust; and
+000414: (b)the continuity requirements in subsection (1) are not satisfied for the transaction;
+000415: the continuity requirements for the transaction are the requirements determined under subsection (4).
+000416: Other trusts
+000417: (3)For the purposes of paragraph 126905(1)(e), if the minimum tax trust of which the transferor is trustee is not a family trust, the continuity requirements for the transaction are the requirements determined under subsection (4).
+000418: Determination of continuity requirements
+000419: (4)The Minister may, by legislative instrument, determine requirements for the purposes of subsection (2) or (3).
+000420: (5)To avoid doubt, subsection (2) or (3) does not apply unless a determination setting out requirements for the purposes of the applicable subsection is in force under subsection (4).
+000421: 126930  Residency requirement
+000422: For the purposes of paragraph 126905(1)(f), the residency requirement for an entity is that:
+000423: (a)if the entity is an individual or a company—the entity is an Australian resident; or
+000424: (b)if the entity is a trust—it is a resident trust for CGT purposes; or
+000425: (c)if the entity is a partnership (other than a corporate limited partnership)—each partner to whom an asset is transferred is an Australian resident; or
+000426: (d)if the entity is a corporate limited partnership—it is, under section 94T of the Income Tax Assessment Act 1936, a resident for the purposes of the income tax law.
+000427: 126935  Material discretionary elements affecting rights or interests in transferee
+000428: (1)For the purposes of subsection 126905(5), an entity (other than an individual) that is the transferee is covered by this section if there are material discretionary elements capable of significantly affecting either or both of the following:
+000429: (a)the rights or interests of members of the transferee to income or capital of the transferee;
+000430: (b)if the ultimate economic ownership of rights or interests in the transferee is held either directly or indirectly through one or more interposed entities—the rights or interests of members of any interposed entity to income or capital of the transferee.
+000431: (2)For the purposes of subsection (1), matters suggesting there are no material discretionary elements include the following:
+000432: (a)the members of the entity have clearly defined specific and enforceable rights or interests:
+000433: (i)to all of the income and capital of the entity; or
+000434: (ii)in relation to the governance of the entity to the extent relevant to protecting, enforcing or giving effect to the rights or interests of the members to the income or capital of the entity;
+000435: whether or not the rights or interests are subject to rules, so long as none of the rules are discretionary;
+000436: (b)if there are powers to do any of the following:
+000437: (i)vary such rights or interests;
+000438: (ii)issue new rights or interests for one or more members;
+000439: (iii)issue new rights or interests in the entity;
+000440: (iv)redeem or extinguish rights or interests in the entity;
+000441: (v)deal with administrative matters;
+000442: the powers cannot be exercised to significantly vary existing rights or interests, or to significantly affect the value of the rights or interests of existing members of the entity;
+000443: (c)a power to vary the entity’s constituent documents establishing the entity that can only be exercised:
+000444: (i)through a process requiring the consent of all members; or
+000445: (ii)in a way that cannot adversely affect the rights or interests of members;
+000446: (d)a matter determined under paragraph (4)(a).
+000447: (3)For the purposes of subsection (1) and despite subsection (2), if a matter determined under paragraph (4)(b) applies to an entity then there are one or more material discretionary elements capable of significantly affecting the rights or interests of the entity’s members to the income or capital of the entity.
+000448: (4)The Minister may by legislative instrument:
+000449: (a)determine matters that suggest there are no material discretionary elements capable of significantly affecting the rights or interests of the members of a specified kind of entity to the income or capital of the entity; or
+000450: (b)determine matters that mean there are one or more material discretionary elements capable of significantly affecting the rights or interests of the members of a specified kind of entity to the income or capital of the entity.
+000451: 126940  Extended period for amendment of assessments
+000452: Section 170 of the Income Tax Assessment Act 1936 does not prevent the amendment of an assessment of an entity by the Commissioner if all of the following apply:
+000453: (a)the assessment is of:
+000454: (i)the transferor; or
+000455: (ii)a beneficiary of the minimum tax trust of which the transferor is trustee; or
+000456: (iii)the transferee; or
+000457: (iv)a member of the transferee; or
+000458: (v)if the ultimate economic ownership of rights or interests in the transferee is held either directly or indirectly through one or more interposed entities—any interposed entity or member of an interposed entity;
+000459: (b)the assessment is for an income year in which an asset is transferred under a transaction to which a choice by the transferor and transferee under paragraph 126905(1)(c) applies;
+000460: (c)the Commissioner amends the assessment within 4 years after the day on which the Commissioner gives notice of the assessment to the entity;
+000461: (d)the amendment of the assessment is connected to the availability or otherwise of a rollover under this Subdivision in relation to the asset.
+000462: 126945  Minimum tax trust restructure transfers not to affect income tax positions
+000463: (1)Except as provided by this Subdivision, a transfer of an asset has no direct consequences under the income tax law if:
+000464: (a)the transfer occurs under a transaction in relation to which section 126905 applies; and
+000465: (b)a rollover under this Subdivision is available under that section in relation to the asset.
+000466: (2)To avoid doubt, this section does not affect the application of the income tax law in relation to:
+000467: (a)anything that happens in relation to the asset that does not directly relate to the transfer; or
+000468: (b)the ownership of the asset at any time.
+000469: 126950  Minimum tax trust restructure transfers not to result in family trust distribution tax
+000470: A transfer of an asset does not result in any family trust distribution tax under sections 27115 to 27130 of Schedule 2F to the Income Tax Assessment Act 1936 if:
+000471: (a)the transfer occurs under a transaction in relation to which section 126905 applies; and
+000472: (b)a rollover under this Subdivision is available under that section in relation to the asset.
+000473: 126955  Effect of minimum tax trust restructures on transferred cost of assets
+000474: (1)The income tax law applies to an entity in relation to the transfer of an asset by the entity, or to the entity, as if the transfer takes place for the asset’s cost (the restructure rollover cost) worked out under subsection (2) if:
+000475: (a)the transfer occurs under a transaction in relation to which section 126905 applies; and
+000476: (b)a rollover under this Subdivision is available under that section in relation to the asset.
+000477: (2)For the purposes of subsection (1), the asset’s restructure rollover cost is whichever of the following amounts is applicable in relation to the transfer:
+000478: (a)in relation to the application of subsection (1) to the asset as a CGT asset (other than trading stock, a revenue asset or a depreciating asset)—the transferor’s cost base for the asset just before the transfer takes effect;
+000479: (b)in relation to the application of subsection (1) to the asset as trading stock—the amount equal to:
+000480: (i)the cost of the item for the transferor; or
+000481: (ii)if the transferor held the item as trading stock at the start of the income year—the value of the item for the transferor then;
+000482: (c)in relation to the application of subsection (1) to the asset as a revenue asset—the amount that would give rise to the transferor not making a profit or a loss on the transfer;
+000483: (d)in relation to the application of subsection (1) to the asset as a depreciating asset—the adjustable value of the asset just before the transfer takes effect.
+000484: 126960  Effect of minimum tax trust restructures—depreciating assets
+000485: If section 126955 applies in relation to the transfer of a depreciating asset under a transaction:
+000486: (a)paragraph 40340(1)(c) of the Income Tax Assessment Act 1997 is taken to be satisfied for the purposes of section 40340 of that Act applying to the transfer; and
+000487: (b)paragraph 328243(1A)(c) of that Act (as affected by subsection 40340(2) of that Act) is taken to be satisfied for the purposes of subsection 328243(1A) of that Act applying to the transfer.
+000488: Note 1:Section 40340 of the Income Tax Assessment Act 1997 provides for rollover relief in relation to a disposal of a depreciating asset in certain circumstances.
+000489: Note 2:Subsection 328243(1A) of that Act applies the rollover relief available under subsection 40340(1) of that Act to small business assets.
+000490: 126965  New membership interests as consideration for transfer of assets
+000491: (1)If:
+000492: (a)section 126955 applies in relation to the transfer of an asset under a transaction; and
+000493: (b)the transaction provides for membership interests to be issued; and
+000494: (c)the membership interests constitute all or part of the consideration provided for the transfer of assets (transferred assets) under the transaction;
+000495: then:
+000496: (d)the first element of the membership interests’ cost base is the sum of:
+000497: (i)the restructure rollover costs (see subsection 126955(2)) of the transferred assets that are not depreciating assets; and
+000498: (ii)the adjustable values of the transferred assets that are depreciating assets;
+000499: (less any liabilities that a transferee of any of the transferred assets undertakes to discharge in respect of the transferred assets) divided by the number of membership interests; and
+000500: (e)the first element of the membership interests’ reduced cost base is worked out similarly.
+000501: (2)However, if the membership interests constituted only a part of the total consideration provided for the transfer of the transferred assets, reduce accordingly the amounts worked out under paragraphs (1)(d) and (e).
+000502: 126970  Membership interests affected by transfers of assets
+000503: If:
+000504: (a)section 126955 applies in relation to the transfer of an asset under a transaction; and
+000505: (b)an entity holds, either directly or indirectly:
+000506: (i)a membership interest in the transferor or the transferee; or
+000507: (ii)a membership interest that was issued as provided for by the transaction;
+000508: disregard a capital loss from a CGT event that arises in relation to the membership interest after the transaction takes effect, except to the extent that the entity can demonstrate that the loss is attributable to a matter other than the transaction.
+000509: 126975  Restructures involving assets already subject to small business rollover
+000510: (1)If:
+000511: (a)section 126955 applies in relation to the transfer of an asset (the transferred asset) of the transferor to the transferee; and
+000512: (b)the transferor has previously chosen a small business rollover under Subdivision 152E of the Income Tax Assessment Act 1997 for a CGT event that happened in relation to a CGT asset for which the transferred asset is a replacement asset (within the meaning of sections 104185, 104190, 104197 and 104198 of that Act);
+000513: sections 104185, 104190, 104197 and 104198 of that Act apply to the transferee (to the extent of the transferee’s interest in the asset) as if the transferee, and not the transferor, made that choice.
+000514: Note:Sections 104185, 104190, 104197 and 104198 of the Income Tax Assessment Act 1997 provide for capital gains to arise under CGT events J2, J5 and J6, after the choice of a small business rollover under Subdivision 152E has deferred the making of a capital gain.
+000515: (2)However, if the transferee is a partnership, subsection (1) applies as if:
+000516: (a)the words “to the transferee (to the extent of the transferee’s interest in the asset) as if the transferee” were omitted; and
+000517: (b)the words “to each partner of the partnership (to the extent of the partner’s interest in the asset) as if the partner” were substituted.
+000518: 126980  Effect of minimum tax trust restructure transfers on small business CGT concessions
+000519: Continuing time periods for the active asset test
+000520: (1)If section 126945 or 126955 applies in relation to the transfer of an asset to the transferee, then section 15235 of the Income Tax Assessment Act 1997 (the active asset test) applies as if:
+000521: (a)the transferee had acquired the asset when the transferor acquired the asset; and
+000522: (b)the asset had been an active asset of the transferee at all times when the asset was an active asset of the transferor; and
+000523: (c)the asset had not been an active asset of the transferee at all times when the asset was not an active asset of the transferor.
+000524: Continuing time periods for the 15year and significant individual rules
+000525: (2)If section 126945 or 126955 applies in relation to the transfer of an asset to the transferee, then paragraphs 152105(b) and (c) and 152110(1)(b) and (c) of the Income Tax Assessment Act 1997 (the 15year and significant individual rules) apply as if:
+000526: (a)the transferee had acquired the asset when the transferor acquired it; or
+000527: (b)in a case where, for the purposes of applying those paragraphs, the time when the transferor acquired the asset was provided for by subsection 152115(3) of that Act—the transferee had acquired the asset at that time.
+000528: Schedule 3—Minimum tax on discretionary trusts—electable regime
+000529: Income Tax Assessment Act 1936
+000530: 1  After Division 6E of Part III
+000531: Insert:
+000532: Division 6F—Treatment of excluded election trusts
+000533: 102UYA  Interpretation
+000534: In this Division:
+000535: EET election (short for excluded election trust election) has the meaning given by subsection 102UYC(1).
+000536: EET nomination (short for excluded election trust nomination) has the meaning given by subsections 102UYC(2) to (4), as may be varied under section 102UYF.
+000537: eligible class of beneficiary, in relation to a trust estate, means either of the following classes of potential beneficiaries of the trust estate:
+000538: (a)deductible gift recipients (within the meaning of the Income Tax Assessment Act 1997);
+000539: (b)registered charities (within the meaning of that Act).
+000540: excluded election trust has the meaning given by section 102UYB.
+000541: excluded election trust election: see EET election.
+000542: excluded election trust nomination: see EET nomination.
+000543: franked distribution has the same meaning as in the Income Tax Assessment Act 1997.
+000544: member, in relation to a company, has the same meaning as in the Income Tax Assessment Act 1997.
+000545: nonincome earnings, in relation to a trust estate, means any amount that is included in the assessable income of the trust estate, excluding any income of the trust estate.
+000546: specifically entitled has the same meaning as in the Income Tax Assessment Act 1997.
+000547: 102UYB  Excluded election trust
+000548: A trust estate is an excluded election trust at any time when an EET election in respect of the trust estate is in force.
+000549: Note 1:In order to be eligible for an election, the trust estate must be in existence on 1 July 2028 (see paragraph 102UYC(5)(b)).
+000550: Note 2:See section 102UYJ for when an election is in force.
+000551: 102UYC  EET election and EET nomination
+000552: Nature of election
+000553: (1)Subject to this section, the trustee of a trust estate may make an election (the EET election) that the trust estate is an excluded election trust.
+000554: Nomination to accompany election and specify certain information
+000555: (2)If the trustee makes an EET election in respect of the trust estate, a nomination (the EET nomination) specifying the following information must accompany the election:
+000556: (a)any or all of the following who may become presently entitled, or specifically entitled, to a share of both the income and nonincome earnings of the trust estate for each year of income:
+000557: (i)a beneficiary;
+000558: (ii)an eligible class of beneficiary;
+000559: (b)for each beneficiary and eligible class of beneficiary specified under paragraph (a) (the relevant nominee), the following for each year of income:
+000560: (i)the relevant nominee’s share of the income of the trust estate;
+000561: (ii)the relevant nominee’s share of the nonincome earnings of the trust estate, which must equal the share specified in subparagraph (i);
+000562: (c)the total of the shares specified under paragraph (b), which must equal 100% of the share of income and nonincome earnings of the trust estate.
+000563: (3)An entity must not be specified as a beneficiary in an EET nomination in respect of a trust estate if the entity:
+000564: (a)unless section 102UYF (about variations) applies to the entity, was not an entity capable (whether by the exercise of a power of appointment or otherwise) of benefiting under the trust estate on 1 July 2028; or
+000565: (b)is:
+000566: (i)a complying superannuation entity (within the meaning of the Income Tax Assessment Act 1997); or
+000567: (ii)a partnership; or
+000568: (iii)a company, unless it is a company to which section 102UYD applies.
+000569: (4)An eligible class of beneficiary must not be specified in an EET nomination in respect of a trust estate unless persons of that class were capable (whether by the exercise of a power of appointment or otherwise) of benefiting under the trust estate on 1 July 2028.
+000570: When an election can be made and requirement to notify the Commissioner
+000571: (5)The trustee of a trust estate may make an EET election in respect of the trust estate if:
+000572: (a)the trust estate is a minimum tax trust; and
+000573: (b)the trust estate is in existence on 1 July 2028; and
+000574: (c)the election is made during the period:
+000575: (i)starting on 1 July 2028; and
+000576: (ii)ending on the last day of the first year of income of the trust estate that commences on or after 1 July 2028; and
+000577: (d)notice of the election, and the accompanying nomination, is given in accordance with subsection (6).
+000578: Note:An EET election can only be made in respect of a minimum tax trust (see paragraph (a)). However, at any time an EET election is in force in respect of the trust estate, the trust estate is taken not to be a minimum tax trust for the purposes of this Act (see paragraph 102UYE(1)(a)).
+000579: (6)The trustee must notify the Commissioner of the election, and the accompanying nomination, in the approved form no later than the earlier of:
+000580: (a)the due date for lodgment of the trust estate’s return of income for the year of income in which the election is made; and
+000581: (b)the date of lodgment of the trust estate’s return of income for that year of income.
+000582: Trustee may only make one election and has not chosen to apply a rollover
+000583: (7)The trustee may not make an EET election in respect of the trust estate if:
+000584: (a)the trustee has previously made an EET election in respect of the trust estate that has been revoked; or
+000585: (b)a rollover under Subdivision 126Z of the Income Tax (Transitional Provisions) Act 1997 applies in respect of the assets of the trust estate.
+000586: Note:Subdivision 126Z of the Income Tax (Transitional Provisions) Act 1997 provides a transitional option for certain trusts to restructure in response to the introduction of a minimum tax on those trusts and apply rollover relief to assets transferred as part of that restructure.
+000587: 102UYD  Companies that can be specified as a beneficiary in an EET nomination
+000588: (1)This section applies to a company if there are no material discretionary elements capable of significantly affecting the rights or interests of the company’s members.
+000589: (2)For the purposes of subsection (1), matters suggesting there are no such material discretionary elements include the following:
+000590: (a)the members have clearly defined, specific and enforceable rights and interests:
+000591: (i)to all of the income and capital of the company; or
+000592: (ii)in relation to the governance of the company, to the extent relevant to protecting, enforcing or giving effect to the rights or interests of the members to the income or capital of the entity;
+000593: whether or not the rights or interests are subject to rules, so long as none of the rules are discretionary;
+000594: (b)if there are powers to do any of the following:
+000595: (i)vary such rights or interests;
+000596: (ii)issue new rights or interests for one or more members;
+000597: (iii)issue new rights or interests in the company;
+000598: (iv)redeem or extinguish rights or interests in the company or set the price for the redemption or buyback of rights or interests in the company;
+000599: (v)deal with administrative matters;
+000600: the powers cannot be exercised to significantly:
+000601: (vi)vary existing rights or interests of existing members to the income or capital of the company; or
+000602: (vii)affect the value of the rights or interests of existing members of the company;
+000603: (c)a power to vary the constituent documents of the company that can only be exercised:
+000604: (i)through a process requiring the consent of all or a majority of the members of the company; or
+000605: (ii)by special resolution (within the meaning of the Corporations Act 2001); or
+000606: (iii)in a way that cannot materially, or significantly, adversely affect the rights or interests of members to the income or capital of the company;
+000607: (d)a matter determined under paragraph (4)(a).
+000608: (3)For the purposes of subsection (1) and despite subsection (2), if a matter determined under paragraph (4)(b) applies to a company then there are one or more material discretionary elements capable of significantly affecting the rights or interests of the company’s members to the income or capital of the company.
+000609: (4)The Minister may by legislative instrument:
+000610: (a)determine matters that suggest there are no material discretionary elements capable of significantly affecting the rights or interests of the members of a specified kind of company to the income and capital of the company; or
+000611: (b)determine matters that mean there are one or more material discretionary elements capable of significantly affecting the rights or interests of the members of a specified kind of company to the income or capital of the company.
+000612: 102UYE  Effect of an EET election
+000613: Taken not to be a minimum tax trust and related matters
+000614: (1)At any time an EET election in respect of a trust estate is in force, and an EET nomination accompanies that election:
+000615: (a)the trust estate is taken not to be a minimum tax trust for the purposes of this Act; and
+000616: (b)for the purposes of Division 6, section 95A applies in relation to capital of the trust estate in the same way as it applies to income of the trust estate.
+000617: Note:Paragraph (b) extends the operation of section 95A so that any deeming of present entitlement in respect of income of the trust estate under that section also applies to capital of the trust estate.
+000618: Entitlements and payments consistent with EET nomination
+000619: (2)Subsections (3) to (7) apply if the trustee decides the EET election in respect of a trust estate is to be in force for a year of income.
+000620: Note:If the trustee so decides but then fails to comply with any of subsections (3) to (7), the EET election may be automatically revoked (see paragraph 102UYG(2)(b), (c) or (d)). If that happens, the trust estate may again be a minimum tax trust for the purposes of this Act.
+000621: (3)Each beneficiary of the trust estate specified in the accompanying EET nomination must become presently entitled, or specifically entitled, for the year of income to:
+000622: (a)a share of the income of the trust estate; and
+000623: (b)an equivalent share of the nonincome earnings of the trust estate;
+000624: in accordance with the EET nomination.
+000625: (4)If an eligible class of beneficiary is specified in the accompanying EET nomination, one or more potential beneficiaries of that class must become presently entitled, or specifically entitled, for the year of income to a portion of each of the following matters:
+000626: (a)the income of the trust estate;
+000627: (b)the nonincome earnings of the trust estate;
+000628: that, in total, equal the shares of those matters specified for that class in the EET nomination.
+000629: (5)If an eligible class of beneficiary is specified in the accompanying EET nomination:
+000630: (a)each potential beneficiary referred to in subsection (4) must be paid an amount, or have an amount applied for their benefit, equal to the total of their portions referred to in that subsection; and
+000631: (b)the trustee must ensure the amount is so paid or applied before the end of the following year of income.
+000632: (6)If a beneficiary of the trust estate, who is specified in the accompanying EET nomination, becomes entitled to a share of the corpus of the trust estate for the year of income, that share must be equivalent to the beneficiary’s share of each of the income and nonincome earnings of the trust estate specified in the EET nomination.
+000633: (7)If an eligible class of beneficiary of the trust estate is specified in the accompanying EET nomination and one or more potential beneficiaries of that class become entitled to a portion of the corpus of the trust estate for the year of income, the total of those portions must be equivalent to that class’s share of each of the income and nonincome earnings of the trust estate specified in the EET nomination.
+000634: 102UYF  Varying an EET nomination
+000635: Nominations generally cannot be varied
+000636: (1)Subject to this section, an EET nomination that accompanies an EET election in respect of an excluded election trust cannot be varied.
+000637: Variation—death of beneficiary
+000638: (2)The trustee may, in respect of a year of income, vary the EET nomination so that one or more new individuals are specified for the purposes of subsection 102UYC(2) if:
+000639: (a)an individual specified as a beneficiary under that subsection dies during the year of income; and
+000640: (b)each new individual is a beneficiary of the deceased individual’s estate and either:
+000641: (i)is a beneficiary already specified in the EET nomination; or
+000642: (ii)is capable (whether by the exercise of a power of appointment or otherwise) of benefiting under the trust estate; and
+000643: (c)the variation specifies each new individual as a beneficiary under paragraph 102UYC(2)(a) and specifies the information required under paragraph 102UYC(2)(b) for each new individual; and
+000644: (d)the nomination, if varied, satisfies the requirement in paragraph 102UYC(2)(c); and
+000645: (e)notice of the variation is given to the Commissioner in the approved form during the period within which the trustee is required to give to the Commissioner the trust estate’s return of income for the year of income in which the deceased individual dies.
+000646: Variation—relationship breakdown
+000647: (3)The trustee may, in respect of a year of income, vary the EET nomination so that either or both of the following apply:
+000648: (a)an individual specified in the nomination has a different share of the income or nonincome earnings of the trust estate to what is specified in the nomination;
+000649: (b)an individual specified in the nomination ceases to be specified in the nomination as a beneficiary of the trust estate.
+000650: (4)A variation of an EET nomination under subsection (3) can only be made if:
+000651: (a)one of the following:
+000652: (i)an order;
+000653: (ii)an agreement;
+000654: (iii)an award;
+000655: of a kind mentioned in paragraphs 1265(1)(a) to (f) of the Income Tax Assessment Act 1997 involves 2 individuals who are beneficiaries specified in the EET nomination; and
+000656: (b)as a result of the order, agreement or award:
+000657: (i)if paragraph (3)(a) applies—each of the 2 beneficiaries has a different share of the income or nonincome earnings of the trust estate to what is specified in the nomination; or
+000658: (ii)if paragraph (3)(b) applies—one of the 2 individuals ceases to be an individual capable (whether by the exercise of a power of appointment or otherwise) of benefiting under the trust estate; and
+000659: (c)the nomination, if so varied, satisfies the requirements in paragraphs 102UYC(2)(b) and (c); and
+000660: (d)notice of the variation is given to the Commissioner in the approved form during the period within which the trustee is required to give to the Commissioner the trust estate’s return of income for the year of income in which the trustee decides or is required to give effect to the order, agreement or award.
+000661: 102UYG  Revoking an EET election
+000662: How to revoke an EET election and requirement to notify the Commissioner
+000663: (1)The trustee of an excluded election trust may revoke an EET election in respect of the trust estate if:
+000664: (a)the trustee decides to do so before the end of a year of income for any future year of income; and
+000665: (b)notice of the revocation is given to the Commissioner in the approved form no later than the earlier of:
+000666: (i)the due date for lodgment of the trust estate’s return of income for the year of income in which the trustee decides to revoke the election; and
+000667: (ii)the date of lodgment of the trust estate’s return of income for that year of income.
+000668: When an EET election is automatically revoked and requirement to notify the Commissioner
+000669: (2)An EET election in respect of an excluded election trust is automatically revoked if any of the following events happens:
+000670: (a)the trust estate is wound up or vests in accordance with the trust deed;
+000671: (b)in respect of a year of income, excluding a year of income where:
+000672: (i)the income of the trust estate is nil; and
+000673: (ii)the nonincome earnings of the trust estate is nil; and
+000674: (iii)the net income of the trust estate is greater than nil;
+000675: the trustee decides the EET election is to be in force for the year but fails to comply with subsection 102UYE(3) or (4) (beneficiary’s entitlements must be consistent with an EET nomination);
+000676: (c)the trustee decides the EET election is to be in force for the year but fails to comply with subsection 102UYE(5) (payments to a beneficiary must be made consistent with any entitlements);
+000677: (d)in respect of a year of income, the trustee decides the EET election is to be in force for the year but fails to comply with subsection 102UYE(6) or (7) (beneficiary’s entitlement to corpus of trust estate must be consistent with beneficiary’s entitlement to income and nonincome earnings);
+000678: (e)a company is specified as a beneficiary under the EET nomination accompanying the EET election, and the company:
+000679: (i)is wound up; or
+000680: (ii)is deregistered; or
+000681: (iii)is no longer capable (whether by the exercise of a power of appointment or otherwise) of benefiting under the trust estate; or
+000682: (iv)is no longer a company to which section 102UYD applies;
+000683: (f)all of the following apply:
+000684: (i)a company is specified as a beneficiary under the EET nomination accompanying the EET election;
+000685: (ii)at the time the company is specified as a beneficiary under the EET nomination, an entity (within the meaning of section 960100 of the Income Tax Assessment Act 1997) is the shareholder of a share in the company;
+000686: (iii)the entity ceases to be the shareholder of that share for a reason other than a reason (an allowable reason) set out in subsection (3).
+000687: Note:The Commissioner has a discretion to negate an automatic revocation of the EET election under paragraph (b), (c) or (d) if the Commissioner is of the opinion that the revocation would be unreasonable: see section 102UYH.
+000688: (3)Each of the following is an allowable reason:
+000689: (a)the entity is an individual and the individual dies;
+000690: (b)the entity is an individual and one of the following:
+000691: (i)an order;
+000692: (ii)an agreement;
+000693: (iii)an award;
+000694: of a kind mentioned in paragraphs 1265(1)(a) to (f) of the Income Tax Assessment Act 1997 involves the individual and, as a result of the order, agreement or award, the individual ceases to be the shareholder of that share.
+000695: (4)If an event covered by subsection (2) happens in respect of an excluded election trust’s EET election, the trustee must notify the Commissioner that the event has happened in the approved form no later than the earlier of:
+000696: (a)the due date for lodgment of the trust estate’s return of income for the year of income in which the event happens; and
+000697: (b)the date of lodgment of the trust estate’s return of income for that year of income.
+000698: Note:Failure to comply with this subsection may constitute an offence against subsection 8C(1) of the Taxation Administration Act 1953.
+000699: Revocation of nomination
+000700: (5)If an EET election in respect of an excluded election trust is revoked under this section in a year of income, the accompanying EET nomination is taken to be revoked at the same time.
+000701: 102UYH  Commissioner’s discretion in limited circumstances
+000702: (1)Despite subsection 102UYG(2), the happening of an event described in paragraph 102UYG(2)(b), (c) or (d) does not cause, and is taken never to have caused, the revocation of an EET election and accompanying EET nomination in respect of an excluded election trust if:
+000703: (a)the trustee applies to the Commissioner, on or before the date the trustee must make a notification under subsection 102UYG(4), in the approved form in respect of the event; and
+000704: (b)the Commissioner decides to approve the application on the basis that it is unreasonable that the event should cause the revocation.
+000705: (2)In making a decision under paragraph (1)(b), the Commissioner may consider the following matters:
+000706: (a)the circumstances leading to any inconsistency associated with the event;
+000707: (b)whether that inconsistency was an inadvertent error made by the trustee;
+000708: (c)the quantum of that inconsistency;
+000709: (d)the extent to which other beneficiaries, another eligible class of beneficiary or no other beneficiaries, were entitled to receive, or otherwise benefit from, amounts representing a share of the income or nonincome earnings of the trust estate;
+000710: (e)any impact of that inconsistency on tax payable by a beneficiary, an eligible class of beneficiary or the trustee;
+000711: (f)whether the occurrence of the event was within the control of the trustee;
+000712: (g)any action taken by the trustee to mitigate, or mitigate the effects of, that inconsistency;
+000713: (h)any other matters that the Commissioner considers relevant.
+000714: (3)A trustee of a trust estate who has made an application under paragraph (1)(a) and is dissatisfied with the Commissioner’s refusal to approve the application may object against the refusal in the manner set out in Part IVC of the Taxation Administration Act 1953.
+000715: 102UYI  Effect of an EET election being revoked
+000716: (1)This section applies if an EET election in respect of an excluded election trust is revoked under section 102UYG (other than because of paragraph 102UYG(2)(a)) in a year of income.
+000717: Note:The election will not be revoked if an approval under paragraph 102UYH(1)(b) applies.
+000718: (2)If, apart from this section, a beneficiary of the trust estate is:
+000719: (a)presently entitled to either or both of the following (the relevant share) in respect of the year of income:
+000720: (i)a share of the income of the trust estate;
+000721: (ii)a share of the nonincome earnings of the trust estate; or
+000722: (b)specifically entitled to an amount of either or both of the following in respect of the year of income:
+000723: (i)a capital gain made by the trust estate;
+000724: (ii)a franked distribution made to the trust estate;
+000725: then, for the purposes of this Act, the beneficiary is taken not to be, and taken never to have been:
+000726: (c)if paragraph (a) applies—presently entitled to the relevant share in respect of the year of income; and
+000727: (d)if paragraph (b) applies—specifically entitled to the amount of that gain or distribution in respect of the year of income.
+000728: (3)Division 6 applies in relation to the trust estate and the year of income as if:
+000729: (a)subsections 99A(2) to (3A) were not enacted; and
+000730: (b)the trust estate were a resident trust estate.
+000731: Note:For the year of income an EET election is revoked (other than in circumstances where the trust estate is wound up or vests), any entitlements (as described in paragraphs (2)(a) and (b)) are deemed not to be effective. All of the net income of the trust estate for that income year is therefore assessable to the trustee of the trust estate under Division 6.
+000732: 102UYJ  When an EET election is in force
+000733: (1)An EET election, in respect of a trust estate, is in force:
+000734: (a)if it is not revoked—at all times on and after the first day (the relevant start day) of the first year of income of the trust estate that commences on or after 1 July 2028; or
+000735: (b)if it is revoked under subsection 102UYG(1)—at all times during the period:
+000736: (i)starting on the relevant start day; and
+000737: (ii)ending at the end of the year of income in which the trustee of the trust estate decides to revoke the election; or
+000738: (c)if it is automatically revoked under paragraph 102UYG(2)(c)—at all times during the period:
+000739: (i)starting on the relevant start day; and
+000740: (ii)ending at the end of the second year of income before the year of income in which the election is so revoked; or
+000741: (d)if it is automatically revoked under any other paragraph in subsection 102UYG(2)—at all times during the period:
+000742: (i)starting on the relevant start day; and
+000743: (ii)ending at the end of the year of income immediately before the year of income in which the election is so revoked.
+000744: Note:The election will not be revoked under subsection 102UYG(2) because of an event under paragraph 102UYG(2)(b), (c) or (d) if an approval under paragraph 102UYH(1)(b) is made in respect of the event.
+000745: (2)The accompanying EET nomination is taken to be in force at all times that the EET election is in force.
+000746: Schedule 4—CGT adjustments
+000747: Part 1—Amendments
+000748: Income Tax Assessment Act 1936
+000749: 1  Paragraph 175A(2)(a)
+000750: Repeal the paragraph, substitute:
+000751: (a)the taxpayer has no taxable income and no tax is payable; or
+000752: Income Tax Assessment Act 1997
+000753: 2  Section 26159
+000754: Omit “subsection 115102(2)”, substitute “subparagraph 115102(1)(b)(i) or paragraph 115102(1)(c)”.
+000755: 3  Subsection 1026(2) (definition of postJuly 2027 ownership period)
+000756: Repeal the definition, substitute:
+000757: postJuly 2027 ownership period means the number of days in so much of the following period:
+000758: (a)unless paragraph (b) or (c) applies—the period starting on the day you *acquire your *ownership interest in the *CGT asset;
+000759: (b)if because of section 115215 you are taken to have made the *capital gain as a beneficiary of a trust other than an *AMIT—the period starting on the day the trustee acquires the trustee’s ownership interest in the CGT asset;
+000760: (c)if because of section 27680 you are taken to have made the capital gain as a *member of a trust that is an AMIT—the period starting on the day the trustee acquires the trustee’s ownership interest in the CGT asset;
+000761: as:
+000762: (d)is on or after 1 July 2027, and as ends on the day the *CGT event happens; and
+000763: (e)does not include a day or part of a day for which you can reasonably expect to disregard the capital gain because of Subdivision 118B (about the main residence exemption).
+000764: In working out under paragraph (a), (b) or (c) when this period starts, disregard any sale and acquisition under subsection 112‑155(2) or 112‑165(2).
+000765: Note 1:If the CGT event is a realisation event mentioned in paragraph 112155(1)(b) or 112165(1)(b), subsection (4) of this section applies to your capital gain for the portion of this ownership period that is before 1 July 2027.
+000766: Note 2:If the CGT event happens (on or after 1 July 2027) in relation to a CGT asset that was a preCGT asset just before 1 July 2027, your capital gain for the portion of this ownership period that is before 1 July 2027 is disregarded (see subsection 112175(2)).
+000767: 4  Subsection 1026(4) (definition of preJuly 2027 ownership period)
+000768: Repeal the definition, substitute:
+000769: preJuly 2027 ownership period means the number of days in so much of the following period:
+000770: (a)unless paragraph (b) or (c) applies—the period starting on the day you *acquire your *ownership interest in the *CGT asset;
+000771: (b)if because of section 115215 you are taken to have made the *capital gain as a beneficiary of a trust other than an *AMIT—the period starting on the day the trustee acquires the trustee’s ownership interest in the CGT asset;
+000772: (c)if because of section 27680 you are taken to have made the capital gain as a *member of a trust that is an AMIT—the period starting on the day the trustee acquires the trustee’s ownership interest in the CGT asset;
+000773: as:
+000774: (d)ends on 30 June 2027; and
+000775: (e)does not include a day or part of a day for which you can reasonably expect to disregard the capital gain because of Subdivision 118B (about the main residence exemption).
+000776: In working out under paragraph (a), (b) or (c) when this period starts, disregard any sale and acquisition under subsection 112155(2) or 112165(2).
+000777: 5  Paragraph 1026(5)(b)
+000778: After “a trust”, insert “other than an *AMIT”.
+000779: 6  After paragraph 1026(5)(b)
+000780: Insert:
+000781: ; or (c)because of section 27680, you are taken to have made the capital gain as a *member of a trust that is an AMIT in relation to the trust’s deferred gain (within the meaning of paragraph 112170(3)(a)).
+000782: 7  Subsection 1026(5) (note 2)
+000783: Repeal the note, substitute:
+000784: Note 2:Paragraph (b) or (c) can cover a capital gain taken to have been made by any of the trust’s beneficiaries or members, not just those who are individuals and Australian residents.
+000785: 8  Section 10230 (before table item 1)
+000786: Insert:
+000787: 1A | A complying superannuation entity or a trust connected with such an entity | You may choose the capital gains against which your capital losses and previously unapplied net capital losses are applied | section 10235
+000788: 9  After section 10230
+000789: Insert:
+000790: 10235  Complying superannuation entities, or trusts connected with such entities, may choose the capital gains against which losses are applied
+000791: (1)Despite subsection 1025(1), if for the income year:
+000792: (a)you are a *complying superannuation entity; or
+000793: (b)both:
+000794: (i)you are a trust for which a choice under section 110‑36A applies for the income year; and
+000795: (ii)such a choice applies for the income year to a complying superannuation entity to which subsection (2) of this section applies;
+000796: in applying each of steps 1 and 2 of the method statement in subsection 1025(1), you may choose the *capital gains against which the *capital losses or previously unapplied *net capital losses referred to in that step are applied.
+000797: Note:The choices mentioned in subparagraphs (b)(i) and (ii) could be separate choices.
+000798: (2)This subsection applies to an entity that is a *complying superannuation entity for the income year if:
+000799: (a)the entity is one of the following (a beneficial entity) in relation to you:
+000800: (i)if you are not an *AMIT—a beneficiary of yours;
+000801: (ii)if you are an AMIT—a *member of yours; or
+000802: (b)the entity is a beneficial entity of:
+000803: (i)another trust that is itself a beneficial entity of yours; or
+000804: (ii)another trust that is in a *chain of trusts that includes you, and the beneficial entity indirectly owns units or interests in you (through one or more other trusts in the chain of trusts).
+000805: (3)Subsection (1) does not affect the operation of another provision of this Act that restricts a *capital loss to being applied against a particular kind of *capital gain.
+000806: 10  Subsection 10471(4) (after table item 1)
+000807: Insert:
+000808: 1A | An entity that is a beneficiary of a trust if the trust made one or more *capital gains worked out using *cost bases that include indexation because of subsection 110‑36(1A) | So much of the non‑assessable part as is attributable to the amount (if any) by which the trust’s *net capital gain would have been greater if subsection 110‑36(1A) had not applied in working out those cost bases
+000809: 11  At the end of subsection 104107E(4)
+000810: Add:
+000811: Note:Such an amount taken into account under section 27680 is worked out by removing the effect of any indexation on the cost base of the relevant CGT asset (see subsections 27685(4A) and (4B)).
+000812: 12  Subsection 11036(1A) (heading)
+000813: Omit “Australian resident”.
+000814: 13  After paragraph 11036(1A)(b)
+000815: Insert:
+000816: ; and (c)a choice under section 110‑36A does not apply for the purposes of working out the capital gain; and
+000817: (d)you are not a *complying superannuation entity for the income year in which the CGT event happens.
+000818: 14  Subsection 11036(1A) (notes 1 and 2)
+000819: Repeal the notes.
+000820: 15  Subsection 11036(2) (note 1)
+000821: Repeal the note, substitute:
+000822: Note 1:Section 10325 sets out rules for making choices.
+000823: 16  After section 11036
+000824: Insert:
+000825: 11036A  Trustee may choose that indexation not apply for an income year
+000826: (1)The trustee of a trust may choose that, for an income year, indexation because of subsection 110‑36(1A) is not to apply for the purposes of working out the following:
+000827: (a)any *capital gains the trust directly makes from *CGT events that may happen during the income year;
+000828: (b)any capital gains the trust may be treated as having made, because of section 115215, as a beneficiary of a trust during the income year;
+000829: (c)any capital gains the trust may be treated as having made, because of section 27680, as a *member of an *AMIT during the income year;
+000830: (d)any capital gains the following entity (a beneficial entity of the trust):
+000831: (i)if the trust is not an AMIT—a beneficiary of the trust;
+000832: (ii)if the trust is an AMIT—a *member of the trust;
+000833: may be treated as having made, because of section 115215 or 27680, in relation to the trust during the income year.
+000834: Note:Section 103‑25 sets out rules for making choices.
+000835: Criteria for making a choice
+000836: (2)The trustee may make the choice if subsections (3) and (4) (if applicable) are satisfied.
+000837: Note:If the trust is in a chain of trusts, whether the trustee can make the choice may depend on whether each trustee of a trust further down the chain makes a similar choice.
+000838: Example:Trust 1 is in a chain of trusts, with trust 2 being a beneficiary of trust 1 and trust 3 being a beneficiary of trust 2. The trustee of trust 1 may not be able to make a choice unless the trustee of trust 3 can make a choice and the trustee of trust 2 can make a choice.
+000839: (3)This subsection is satisfied if just before each *CGT event (if any) referred to in paragraph (1)(a) happens, indexation because of subsection 110‑36(1A) could not have applied to the *cost base of the relevant *CGT asset had each of the trust’s beneficial entities:
+000840: (a)made a *capital gain from the CGT event; and
+000841: (b)*acquired and held the relevant CGT asset in the same way as the trust did.
+000842: (4)This subsection is satisfied if, for each *capital gain (if any) referred to in paragraph (1)(b) or (c), just before the end of the income year, indexation because of subsection 110‑36(1A) could not have applied to the *cost base of the relevant *CGT asset had each of the trust’s beneficial entities:
+000843: (a)made a capital gain from the relevant *CGT event that happened in relation to the relevant entity that directly made the relevant capital gain from that CGT event; and
+000844: (b)*acquired and held the relevant CGT asset in the same way as that relevant entity did.
+000845: 17  After subsection 1125(6A)
+000846: Insert:
+000847: (6B)Subdivision 112F contains operative provisions setting out special rules modifying the time *CGT assets are *acquired.
+000848: Note:These special rules can be relevant for:
+000849: (a)indexation of the cost base of CGT assets (see subsection 960275(1D)); and
+000850: (b)deemed sales and reacquisitions under Subdivision 112E.
+000851: 18  Before section 112155
+000852: Insert:
+000853: 112152  Meaning of deferral realisation event and deferral exemption
+000854: (1)A deferral realisation event, for a *CGT asset, is a *realisation event for the CGT asset other than any of *CGT events C3, D1, D2, D3, E9, F1, F3, F5, H1, H2, K1, K2, K5, K6, K9, K10, K11, K12 or L1 to L8.
+000855: (2)A deferral exemption means an exemption under any of the following provisions:
+000856: (a)section 11810, 11812, 11820, 11824, 11827, 11830, 11835, 11860, 11865, 11870 or 11880;
+000857: (b)section 152105 or 152110;
+000858: (c)section 36050;
+000859: (d)section 768505;
+000860: (e)section 85510 or 85540.
+000861: 19  Section 112155 (heading)
+000862: Repeal the heading, substitute:
+000863: 112155  Individuals—deemed sale just before, and reacquisition on, 1 July 2027
+000864: 20  Paragraphs 112155(1)(b) to (d)
+000865: Repeal the paragraphs, substitute:
+000866: (b)you are an individual who holds the asset when a *realisation event happens in relation to the asset:
+000867: (i)on or after 1 July 2027; and
+000868: (ii)that is a *deferral realisation event; and
+000869: (c)the period (your ownership period):
+000870: (i)starting on the day you *acquired the asset; and
+000871: (ii)ending just before the realisation event happens;
+000872: starts on or before 30 June 2027; and
+000873: (d)you are an Australian resident (but not a *temporary resident) at any time during your ownership period; and
+000874: 21  At the end of subsection 112155(1)
+000875: Add:
+000876: Note 1:Your ownership period could start earlier than subparagraph (c)(i) suggests (see section 112190).
+000877: Note 2:The residency status of other individuals may be relevant for paragraph (d) (see section 112195).
+000878: 22  Paragraph 112155(3)(b)
+000879: After “if”, insert “permitted under subsection (3A)”.
+000880: 23  After subsection 112155(3)
+000881: Insert:
+000882: (3A)A choice under paragraph (3)(b) is permitted unless:
+000883: (a)the asset is a unit or interest in a trust or a *share in a company; and
+000884: (b)the asset’s *cost base is adjusted under subsection 10470(6), section 104107B or subsection 104135(4) one or more times during the period:
+000885: (i)starting on 1 July 2027; and
+000886: (ii)ending just before the *realisation event happens.
+000887: Note:The realisation event is the event mentioned in paragraph (1)(b).
+000888: 24  Subsection 112155(4) (note 3)
+000889: Omit “(1)(c)”, substitute “(1)(b)”.
+000890: 25  Section 112160 (heading)
+000891: Repeal the heading, substitute:
+000892: 112160  Individuals—defer a gain or loss from the deemed sale until the later realisation event happens
+000893: 26  Subsection 112160(3) (note 1)
+000894: Omit “112155(1)(c)”, substitute “112155(1)(b)”.
+000895: 27  At the end of section 112160
+000896: Add:
+000897: Effect of deferral exemptions
+000898: (7)For the purpose of working out whether a *deferral exemption applies to a *capital gain or *capital loss you make from the *realisation event, disregard the sale and *acquisition under subsection 112155(2).
+000899: Note 1:A deferral exemption can apply to a capital gain or loss even if the capital gain or loss is nil.
+000900: Note 2:The realisation event is the CGT event referred to in paragraph 112155(1)(b).
+000901: (8)If:
+000902: (a)after applying subsection (7), the *deferral exemption applies in relation to the *realisation event; and
+000903: (b)the deferral exemption disregards a *capital gain or *capital loss you make from that event;
+000904: disregard your deferred gain or your deferred loss.
+000905: Note 1:For paragraph (b), the deferral exemption can disregard a capital gain or loss even if the capital gain or loss is nil.
+000906: Note 2:Your deferred gain or deferred loss is a gain or loss you make in relation to the deemed sale in paragraph 112155(2)(a).
+000907: (9)If:
+000908: (a)after applying subsection (7), the *deferral exemption applies in relation to the *realisation event; and
+000909: (b)the deferral exemption provides for an amount to reduce a *capital gain you make from the realisation event (but not below nil);
+000910: then use so much of that amount as remains after reducing that capital gain (which will be the whole of that amount if that capital gain was already nil) to:
+000911: (c)if under subsection (3) you have a deferred gain—reduce your deferred gain (but not below nil); or
+000912: (d)if under subsection (4) you have a deferred loss—increase your deferred loss.
+000913: 28  Paragraphs 112165(1)(b) to (e)
+000914: Repeal the paragraphs, substitute:
+000915: (b)the trustee holds the asset when a *realisation event happens in relation to the asset:
+000916: (i)on or after 1 July 2027; and
+000917: (ii)that is a *deferral realisation event; and
+000918: (c)the trust is not a *complying superannuation entity for the income year that includes 30 June 2027; and
+000919: (d)the period (the trustee’s ownership period):
+000920: (i)starting on the day the trustee *acquired the asset; and
+000921: (ii)ending just before the realisation event happens;
+000922: starts on or before 30 June 2027; and
+000923: (e)the asset is not an asset for which either:
+000924: (i)section 115103 (about new residential dwellings); or
+000925: (ii)section 115126 (about affordable housing);
+000926: applies in relation to a *capital gain of the trust resulting from the realisation event.
+000927: Note:The trustee’s ownership period could start earlier than subparagraph (d)(i) suggests (see section 112190).
+000928: 29  Subsection 112165(2)
+000929: After “Part 33”, insert “, Division 276”.
+000930: 30  Subsection 112165(2) (note 2)
+000931: After “beneficiaries”, insert “or members”.
+000932: 31  Paragraph 112165(3)(b)
+000933: After “if”, insert “permitted under subsection (3A)”.
+000934: 32  After subsection 112165(3)
+000935: Insert:
+000936: (3A)A choice under paragraph (3)(b) is permitted unless:
+000937: (a)the asset is a unit or interest in a trust or a *share in a company, and the asset’s *cost base is adjusted under subsection 10470(6), section 104107B or subsection 104135(4) one or more times during the period:
+000938: (i)starting on 1 July 2027; and
+000939: (ii)ending just before the *realisation event happens; or
+000940: (b)the trust is a *managed investment trust or an *AMIT, and the trustee is required under *Australian law relating to unit pricing or financial reporting to value the trust’s assets in accordance with *accounting standards.
+000941: Note:The realisation event is the event mentioned in paragraph (1)(b).
+000942: 33  Subsection 112165(4) (note 3)
+000943: Omit “(1)(c)”, substitute “(1)(b)”.
+000944: 34  Subsection 112170(3)
+000945: Omit “and Subdivision 115C”, substitute “, Subdivision 115C and Division 276”.
+000946: 35  Subsection 112170(3) (note 1)
+000947: Omit “112165(1)(c)”, substitute “112165(1)(b)”.
+000948: 36  Subsection 112170(3) (note 4)
+000949: Repeal the note, substitute:
+000950: Note 4:For a trust other than an AMIT, a beneficiary of the trust may also be taken to have made, because of section 115215, a capital gain in relation to the trust’s deferred gain.
+000951: Note 5:For a trust that is an AMIT, a member of the trust may also be taken to have made, because of section 27680, a capital gain in relation to the trust’s deferred gain.
+000952: 37  Subsection 112170(4) (note 3)
+000953: Repeal the note, substitute:
+000954: Note 3:The trust’s deferred loss, and any separate capital loss referred to in note 2, are taken into account to work out whether the trust estate has a net capital gain or net capital loss for the income year in which the realisation event happens.
+000955: 38  Subsection 112170(6) (note 2)
+000956: Repeal the note, substitute:
+000957: Note 2:For a trust other than an AMIT, a beneficiary of the trust may also be taken to have made, because of section 115215, a capital gain in relation to the capital gain of the trust estate referred to in subsections (5) and (6).
+000958: Note 3:For a trust that is an AMIT, a member of the trust may also be taken to have made, because of section 27680, a capital gain in relation to the capital gain of the trust estate referred to in subsections (5) and (6).
+000959: 39  At the end of section 112170
+000960: Add:
+000961: Effect of deferral exemptions
+000962: (7)For the purpose of working out whether a *deferral exemption applies to a *capital gain or *capital loss made from the *realisation event, disregard the sale and *acquisition under subsection 112165(2).
+000963: Note 1:A deferral exemption can apply to a capital gain or loss even if the capital gain or loss is nil.
+000964: Note 2:The realisation event is the CGT event referred to in paragraph 112165(1)(b).
+000965: (8)If:
+000966: (a)after applying subsection (7), the *deferral exemption applies in relation to the *realisation event; and
+000967: (b)the deferral exemption disregards a *capital gain or *capital loss made from that event;
+000968: disregard the trust’s deferred gain or the trust’s deferred loss.
+000969: Note 1:For paragraph (b), the deferral exemption can disregard a capital gain or loss even if the capital gain or loss is nil.
+000970: Note 2:The trust’s deferred gain or deferred loss is a gain or loss the trust makes in relation to the deemed sale in paragraph 112165(2)(a).
+000971: (9)If:
+000972: (a)after applying subsection (7), the *deferral exemption applies in relation to the *realisation event; and
+000973: (b)the deferral exemption provides for an amount to reduce a *capital gain made from the realisation event (but not below nil);
+000974: then use so much of that amount as remains after reducing that capital gain (which will be the whole of that amount if that capital gain was already nil) to:
+000975: (c)if under subsection (3) the trust has a deferred gain—reduce the trust’s deferred gain (but not below nil); or
+000976: (d)if under subsection (4) the trust has a deferred loss—increase the trust’s deferred loss.
+000977: 40  Paragraph 112175(1)(b)
+000978: Repeal the paragraph, substitute:
+000979: (b)you continue to hold the asset until a *realisation event happens in relation to the asset:
+000980: (i)on or after 1 July 2027; and
+000981: (ii)that is a *deferral realisation event.
+000982: 41  Paragraph 112175(3)(b)
+000983: After “if”, insert “permitted under subsection (3A)”.
+000984: 42  After subsection 112175(3)
+000985: Insert:
+000986: (3A)A choice under paragraph (3)(b) is permitted unless:
+000987: (a)the asset is a unit or interest in a trust or a *share in a company, and the asset’s *cost base is adjusted under subsection 10470(6), section 104107B or subsection 104135(4) one or more times during the period:
+000988: (i)starting on 1 July 2027; and
+000989: (ii)ending just before the *realisation event happens; or
+000990: (b)you are the trustee of a *managed investment trust or of an *AMIT, and you are required under *Australian law relating to unit pricing or financial reporting to value the trust’s assets in accordance with *accounting standards.
+000991: Note:The realisation event is the event mentioned in paragraph (1)(b).
+000992: 43  Paragraph 112180(1)(d)
+000993: Repeal the paragraph, substitute:
+000994: (d)you continue to hold the shares or interest until a *realisation event happens in relation to them:
+000995: (i)on or after 1 July 2027; and
+000996: (ii)that is a *deferral realisation event.
+000997: 44  Before subsection 112‑180(3)
+000998: Insert:
+000999: (2A)Subsection (3) applies only if, disregarding the sale and *acquisition under subsection 112‑175(2), *CGT event K6 would have happened in relation to the *CGT asset as a result of the *realisation event.
+001000: 45  Subsection 112180(3) (note 2)
+001001: Repeal the note, substitute:
+001002: Note 2:For a trust other than an AMIT, a beneficiary of the trust may also be taken to have made, because of section 115215, a capital gain in relation to the deferred gain.
+001003: Note 3:For a trust that is an AMIT, a member of the trust may also be taken to have made, because of section 27680, a capital gain in relation to the deferred gain.
+001004: 46  Paragraph 112185(1)(a)
+001005: Repeal the paragraph, substitute:
+001006: (a)*realisation events happening in relation to *CGT assets:
+001007: (i)on or after 1 July 2027; and
+001008: (ii)that are *deferral realisation events; and
+001009: 47  At the end of Division 112
+001010: Add:
+001011: Subdivision 112F—Special rules about time of acquisition
+001012: Table of sections
+001013: 112190Special rules about time of acquisition
+001014: 112195Foreign or temporary residents—individuals with direct gains
+001015: 112190  Special rules about time of acquisition
+001016: Entity is treated as acquiring some CGT assets early
+001017: (1)Subsections 112155(1) and 112165(1), section 112195 and subsection 960275(1D) (the affected provisions) apply as if an entity (the acquirer) had acquired a *CGT asset described in an item of the following table at the time mentioned in the item:
+001018: When the acquirer is treated as having acquired a CGT asset
+001019: Item | Column 1The affected provisions apply as if the acquirer had acquired this CGT asset: | Column 2At this time:
+001020: 1 | A *CGT asset the acquirer *acquired in circumstances giving rise to a *sameasset rollover | (a) when the entity that owned the CGT asset before the rollover acquired it; or(b) if the asset has been involved in an unbroken series of rollovers—when the entity that owned it before the first rollover in the series acquired it
+001021: 2 | A *CGT asset the acquirer *acquired as a replacement asset for a *replacementasset rollover | (a) when the acquirer acquired the original asset involved in the rollover; or(b) if the acquirer acquired the replacement asset for a rollover that was the last in an unbroken series of replacementasset rollovers—when the acquirer acquired the original asset involved in the first rollover in the series
+001022: 3 | A *CGT asset the acquirer *acquired as the *legal personal representative of a deceased individual, except one that was a *preCGT asset of the deceased immediately before the deceased’s death | When the deceased acquired the asset
+001023: 4 | A *CGT asset that *passed to the acquirer as the beneficiary of a deceased individual’s estate, except one that was a *preCGT asset of the deceased immediately before the deceased’s death | When the deceased acquired the asset
+001024: 5 | A *CGT asset that:(a) the acquirer *acquired as the *legal personal representative of a deceased individual; and(b) was a *preCGT asset of the deceased immediately before the deceased’s death | When the deceased died
+001025: 6 | A *CGT asset that:(a) *passed to the acquirer as the beneficiary of a deceased individual’s estate; and(b) was a *preCGT asset of the deceased immediately before the deceased’s death | When the deceased died
+001026: 7 | The interest (or share of an interest) the acquirer is taken under section 12850 to have *acquired in another *CGT asset that the acquirer and another individual held as joint tenants immediately before the other individual died | When that individual acquired their interest in the other CGT asset
+001027: 8 | A *CGT asset that:(a) is a *membership interest in the receiving trust involved in a rollover under Subdivision 126G; and(b) is held by the acquirer just after the transfer time for the rollover | (a) when the acquirer *acquired the corresponding membership interest (or membership interests) in the transferring trust involved in the rollover; or(b) if the rollover asset for the rollover has been involved in an unbroken series of rollovers under Subdivision 126G—when the acquirer acquired the corresponding membership interest (or membership interests) in the transferring trust involved in the first rollover in the series
+001028: 9 | A *share the acquirer *acquires by exercising an *ESS interest if:(a) section 83A33 (about start ups) reduces the amount to be included in the acquirer’s assessable income in relation to the ESS interest; and(b) exercising the ESS interest causes Subdivision 130B or Division 134 to apply | When the acquirer acquired the ESS interest
+001029: 10 | A *CGT asset that the acquirer *acquired as a received asset for a rollover under Subdivision 310D | (a) when the transferring entity for the rollover acquired the corresponding original asset for the rollover; or(b) if that original asset (or any asset corresponding to it) has been involved in an unbroken series of rollovers—when the entity that owned the applicable asset before the first rollover in the series acquired it
+001030: Note:Under section 12850, the acquirer is taken to acquire the interest of a deceased individual in a CGT asset the acquirer and the deceased held as joint tenants immediately before the deceased’s death (or an equal share of that interest if there are other surviving joint tenants).
+001031: Relationship with Subdivision 109A and Division 128
+001032: (2)This section has effect despite Subdivision 109A and Division 128 (which contain rules about the time when you *acquire a *CGT asset).
+001033: Earlier acquisition time does not affect preCGT status
+001034: (3)In determining for the purposes of paragraph 112155(1)(a) or 112165(1)(a) whether a *CGT asset is a *preCGT asset, disregard this section.
+001035: 112195  Foreign or temporary residents—individuals with direct gains
+001036: For the purposes of section 112155 and subsection 960275(1D) (the affected provisions), if:
+001037: (a)you are an individual; and
+001038: (b)the affected provision refers to a period during which you held a *CGT asset, which:
+001039: (i)starts on the day you *acquired the asset or a later day; and
+001040: (ii)ends just before a *CGT event happens; and
+001041: (c)another individual owned the CGT asset at a time before that period ends; and
+001042: (d)at that time, the other individual was one of the following (the other individual’s residency status):
+001043: (i)an Australian resident (but not a *temporary resident);
+001044: (ii)a temporary resident;
+001045: (iii)a foreign resident; and
+001046: (e)section 112190 treats you as having acquired the CGT asset when the other individual, or an earlier owner of the CGT asset, acquired it;
+001047: you are treated as having the same residency status at that time as the other individual had at that time.
+001048: Note:Section 112190 has special rules about when assets are acquired.
+001049: 48  Section 11425
+001050: Repeal the section.
+001051: 49  Section 11430
+001052: Repeal the section, substitute:
+001053: 11430  Asset requirements for indexation to apply for a cost base worked out under subsection 11036(1A)
+001054: (1)This section sets out requirements for indexation to be included under subsection 11036(1A) in the *cost base of a *CGT asset for the purposes of working out an individual’s or trust’s *capital gain from a *CGT event happening in relation to the CGT asset.
+001055: Note:In the case of an individual, the individual could have made the capital gain:
+001056: (a)directly; or
+001057: (b)indirectly, because of section 115215, as a beneficiary of a trust other than an AMIT; or
+001058: (c)indirectly, because of section 27680, as a member of an AMIT.
+001059: (2)The *CGT asset must not be an asset for which any of the following sections applies in relation to the *capital gain:
+001060: (a)section 115102 or 115103 (about new residential dwellings);
+001061: (b)section 115125 or 115126 (about affordable housing).
+001062: Note:If any of those sections applies, the capital gain may instead be discounted.
+001063: 50  Section 1151 (paragraph beginning “Special rules apply to the net income”)
+001064: After “beneficiaries”, insert “or members”.
+001065: 51  Subsection 115‑20(1) (note)
+001066: Omit “Note:”, substitute “Note 1:”.
+001067: 52  Subsection 11520(1) (after the note)
+001068: Insert:
+001069: Note 2:In working out the amount of a capital gain you are treated as having made because of section 115215 or 27680, paragraph 115225(5)(a) or 27685(4B)(a) may require the effect of indexation on the relevant cost base to be removed.
+001070: 53  At the end of section 11545
+001071: Add:
+001072: Disregard certain deemed sales and reacquisitions
+001073: (8)Disregard subsections 112155(2), 112165(2) and 112175(2) for the purposes of applying:
+001074: (a)the 12month rule in subsection (4) of this section; and
+001075: (b)the 12month rule in paragraph (6)(a) of this section.
+001076: 54  Paragraph 115100(a)
+001077: Repeal the paragraph, substitute:
+001078: (a)the percentage resulting from section 115102 or 115103 (about new residential dwellings) if that section applies to the gain; or
+001079: 55  Paragraph 115100(e)
+001080: After “115125”, insert “or 115126 (about affordable housing)”.
+001081: 56  Section 115102 (heading)
+001082: Repeal the heading, substitute:
+001083: 115102  New residential dwellings—gains made by individuals
+001084: 57  Paragraphs 115102(1)(b) to (d)
+001085: Repeal the paragraphs, substitute:
+001086: (b)one of the following subparagraphs applies:
+001087: (i)you make the discount capital gain from a *CGT event happening on or after 1 July 2027 in relation to a *CGT asset that is a *new residential dwelling, but not because you are a member of a trust that is an *AMIT;
+001088: (ii)you make the discount capital gain because you are a member of a trust that is an AMIT and that has made a discount capital gain;
+001089: (iii)because of section 115215, Division 102 applies to you as if you had made the discount capital gain for a *capital gain of a trust covered by subsection (2); and
+001090: (c)where subparagraph (b)(ii) or (iii) applies—the trust’s capital gain was made:
+001091: (i)directly; or
+001092: (ii)indirectly through one or more entities that are all covered by subsection (2);
+001093: from a CGT event happening on or after 1 July 2027 in relation to a CGT asset that is a new residential dwelling.
+001094: 58  Subsection 115102(1) (note)
+001095: Repeal the note.
+001096: 59  Subsections 115102(2) to (5)
+001097: Repeal the subsections, substitute:
+001098: Relevant trusts
+001099: (2)This subsection covers the following:
+001100: (a)a trust, other than a *superannuation fund or a *public trading trust;
+001101: (b)a *managed investment trust.
+001102: Discount percentage
+001103: (3)The percentage resulting from this section is:
+001104: (a)50% if neither section 115105 nor 115110 (about foreign or temporary residents) applies to the *discount capital gain; or
+001105: (b)the *discount percentage that, apart from this section, would result from section 115115 if section 115105 or 115110 applies to the discount capital gain.
+001106: Indexation may be able to be chosen as an alternative
+001107: (4)Despite subsection (1), the following person may choose for this section not to apply to the *discount capital gain:
+001108: (a)if you make the discount capital gain in the way described in subparagraph (1)(b)(i)—you;
+001109: (b)if you make the discount capital gain in the way described in subparagraph (1)(b)(ii) or (iii), and the trust’s *capital gain was made directly—the trustee of the trust;
+001110: (c)if you make the discount capital gain in the way described in subparagraph (1)(b)(ii) or (iii), and the trust’s capital gain was made indirectly—the trustee of the earliest trust described in subparagraph (1)(c)(ii).
+001111: Such a choice by a trustee applies to you in a similar way to a choice made by you for a gain covered by paragraph (a).
+001112: Note:If such a choice is made, your capital gain may be able to be worked out using an indexed cost base rather than the CGT discount (see subsection 110‑36(1A)).
+001113: 60  After section 115102
+001114: Insert:
+001115: 115103  New residential dwellings—gains made by trusts
+001116: (1)This section applies to a *discount capital gain if:
+001117: (a)you are the trustee of a trust; and
+001118: (b)one of the following subparagraphs applies:
+001119: (i)the trust makes the discount capital gain directly from a *CGT event happening on or after 1 July 2027 in relation to a *CGT asset that is a *new residential dwelling;
+001120: (ii)the trust makes the discount capital gain because the trust is a member of another trust that is an *AMIT and that has made a discount capital gain;
+001121: (iii)because of section 115215, Division 102 applies to the trust as if the trust had made the discount capital gain for a *capital gain of another trust covered by subsection (2); and
+001122: (c)where subparagraph (b)(ii) or (iii) applies—the other trust’s capital gain was made:
+001123: (i)directly; or
+001124: (ii)indirectly through one or more entities that are all covered by subsection (2);
+001125: from a CGT event happening on or after 1 July 2027 in relation to a CGT asset that is a new residential dwelling.
+001126: Relevant trusts
+001127: (2)This subsection covers the following:
+001128: (a)a trust, other than a *superannuation fund or a *public trading trust;
+001129: (b)a *managed investment trust.
+001130: Discount percentage
+001131: (3)The percentage resulting from this section is 50%.
+001132: Indexation may be able to be chosen as an alternative
+001133: (4)Despite subsection (1), the following person may choose for this section not to apply to the *discount capital gain:
+001134: (a)if the trust makes the discount capital gain in the way described in subparagraph (1)(b)(i)—you;
+001135: (b)if the trust makes the discount capital gain in the way described in subparagraph (1)(b)(ii) or (iii), and the other trust’s *capital gain was made directly—the trustee of the other trust;
+001136: (c)if the trust makes the discount capital gain in the way described in subparagraph (1)(b)(ii) or (iii), and the other trust’s capital gain was made indirectly—the trustee of the earliest trust described in subparagraph (1)(c)(ii).
+001137: Such a choice by another trustee applies to you in a similar way to a choice made by you for a gain covered by paragraph (a).
+001138: Note:If such a choice is made, your trust’s capital gain may be able to be worked out using an indexed cost base rather than the CGT discount (see subsection 110‑36(1A)).
+001139: 61  After subsection 115115(1)
+001140: Insert:
+001141: CGT events happening on or after 1 July 2027
+001142: (1A)Despite subsections (2) to (6), the percentage resulting from this section is 0% if:
+001143: (a)the *discount capital gain is made from a *CGT event happening on or after 1 July 2027; and
+001144: (b)neither of the following sections applies to the discount capital gain:
+001145: (i)section 115102 (about new residential dwellings);
+001146: (ii)section 115125 (about affordable housing).
+001147: 62  Section 115125 (heading)
+001148: Repeal the heading, substitute:
+001149: 115125  Investors disposing of property used for affordable housing—gains made by individuals
+001150: 63  Paragraphs 115125(2)(b) and (c)
+001151: Repeal the paragraphs, substitute:
+001152: (b)one of the following subparagraphs applies:
+001153: (i)you make the discount capital gain from a *CGT event happening in relation to a *CGT asset that is your *ownership interest in a *dwelling, but not because you are a member of a trust that is an *AMIT;
+001154: (ii)you make the discount capital gain because you are a member of a trust that is an AMIT and that has made a discount capital gain;
+001155: (iii)because of section 115215, Division 102 applies to you as if you had made the discount capital gain for a *capital gain of a trust covered by subsection (3); and
+001156: (c)where subparagraph (b)(ii) or (iii) applies—the trust’s capital gain was made:
+001157: (i)directly; or
+001158: (ii)indirectly through one or more entities that are all covered by subsection (3);
+001159: from a CGT event happening in relation to a CGT asset that is an ownership interest in a dwelling; and
+001160: 64  Subparagraph 115125(2)(d)(ii)
+001161: Omit “or partner’s”.
+001162: 65  Subsection 115125(3)
+001163: Repeal the subsection, substitute:
+001164: (3)This subsection covers the following:
+001165: (a)a trust, other than a *superannuation fund or a public unit trust (within the meaning of section 102P of the Income Tax Assessment Act 1936);
+001166: (b)a *managed investment trust.
+001167: 66  Subsection 115125(5) (formula)
+001168: Repeal the formula, substitute:
+001169: 67  Subsection 115125(6)
+001170: Repeal the subsection, substitute:
+001171: Indexation may be able to be chosen as an alternative
+001172: (6)Despite subsection (2), if the percentage that would result from this section for you and the *discount capital gain is more than nil, the following person may choose for this section not to apply to the discount capital gain:
+001173: (a)if you make the discount capital gain in the way described in subparagraph (2)(b)(i)—you;
+001174: (b)if you make the discount capital gain in the way described in subparagraph (2)(b)(ii) or (iii), and the trust’s *capital gain was made directly—the trustee of the trust;
+001175: (c)if you make the discount capital gain in the way described in subparagraph (2)(b)(ii) or (iii), and the trust’s capital gain was made indirectly—the trustee of the earliest trust described in subparagraph (2)(c)(ii).
+001176: Such a choice by a trustee applies to you in a similar way to a choice made by you for a gain covered by paragraph (a).
+001177: Note:If such a choice is made, your capital gain may be able to be worked out using an indexed cost base rather than the CGT discount (see subsection 110‑36(1A)).
+001178: 68  At the end of Subdivision 115B
+001179: Add:
+001180: 115126  Investors disposing of property used for affordable housing—gains made by trusts
+001181: (1)This section applies to a *discount capital gain if:
+001182: (a)you are the trustee of a trust; and
+001183: (b)one of the following subparagraphs applies:
+001184: (i)the trust makes the discount capital gain directly from a *CGT event happening on or after 1 July 2027 in relation to a *CGT asset that is your *ownership interest in a *dwelling;
+001185: (ii)the trust makes the discount capital gain because the trust is a member of another trust that is an *AMIT and that has made a discount capital gain;
+001186: (iii)because of section 115215, Division 102 applies to the trust as if the trust had made the discount capital gain for a *capital gain of another trust covered by subsection (2); and
+001187: (c)where subparagraph (b)(ii) or (iii) applies—the other trust’s capital gain was made:
+001188: (i)directly; or
+001189: (ii)indirectly through one or more entities that are all covered by subsection (2);
+001190: from a CGT event happening on or after 1 July 2027 in relation to a CGT asset that is an ownership interest in a dwelling; and
+001191: (d)the dwelling was used to *provide affordable housing on at least 1095 days:
+001192: (i)before the CGT event; and
+001193: (ii)during your, or the relevant trustee’s, *ownership period of that dwelling; and
+001194: (iii)on or after 1 January 2018.
+001195: The days mentioned in paragraph (d) need not be consecutive.
+001196: Note 1:1095 days is the same as 3 years.
+001197: Note 2:It may be possible to choose indexation as an alternative to a discount under this section (see subsection (4)).
+001198: (2)This subsection covers the following:
+001199: (a)a trust, other than a *superannuation fund or a public unit trust (within the meaning of section 102P of the Income Tax Assessment Act 1936);
+001200: (b)a *managed investment trust.
+001201: Discount percentage
+001202: (3)The percentage resulting from this section is 50%.
+001203: Indexation may be able to be chosen as an alternative
+001204: (4)Despite subsection (1), the following person may choose for this section not to apply to the *discount capital gain:
+001205: (a)if the trust makes the discount capital gain in the way described in subparagraph (1)(b)(i)—you;
+001206: (b)if the trust makes the discount capital gain in the way described in subparagraph (1)(b)(ii) or (iii), and the other trust’s *capital gain was made directly—the trustee of the other trust;
+001207: (c)if the trust makes the discount capital gain in the way described in subparagraph (1)(b)(ii) or (iii), and the other trust’s capital gain was made indirectly—the trustee of the earliest trust described in subparagraph (1)(c)(ii).
+001208: Such a choice by another trustee applies to you in a similar way to a choice made by you for a gain covered by paragraph (a).
+001209: Note:If such a choice is made, your trust’s capital gain may be able to be worked out using an indexed cost base rather than the CGT discount (see subsection 110‑36(1A)).
+001210: 69  Paragraph 115215(4)(a)
+001211: Omit “(disregarding section 11520)”.
+001212: 70  Paragraphs 115222(4)(b) and (c)
+001213: Omit “step 3”, substitute “step 5”.
+001214: 71  Subsection 115225(4)
+001215: After “the *capital gain”, insert “of the trust estate”.
+001216: 72  Subparagraph 115225(4)(a)(ii)
+001217: Repeal the subparagraph, substitute:
+001218: (ii)*acquired and held any relevant *CGT asset in the same way as the relevant trust estate that held the CGT asset just before the relevant *CGT event happened;
+001219: 73  Paragraph 115225(4)(b)
+001220: Repeal the paragraph.
+001221: 74  Subparagraph 115225(4)(c)(ii)
+001222: Repeal the subparagraph, substitute:
+001223: (ii)acquired and held any relevant CGT asset in the same way as the relevant trust estate that held the CGT asset just before the relevant CGT event happened;
+001224: 75  Paragraph 115225(4)(d)
+001225: Repeal the paragraph.
+001226: 76  Subsection 115225(4) (note 1)
+001227: Omit “In addition, residency requirements for individuals apply under section 11425.”.
+001228: 77  Subsection 115225(4) (note 2)
+001229: Repeal the note, substitute:
+001230: Note 2:If the trust estate has the capital gain because of one or more previous applications of this Subdivision or Division 276, subparagraphs (a)(ii) and (c)(ii) are each referring to the other trust estate that made a capital gain that led to the first of those applications.
+001231: 78  Subsection 115225(5)
+001232: After “the *capital gain”, insert “of the trust estate”.
+001233: 79  Section 1191
+001234: Omit “received certain payments during the income year”, substitute “are covered by one of several exceptions”.
+001235: 80  Subsection 1195(2)
+001236: Omit “, including because of section 115215 (about attribution of trust gains to beneficiaries),”, substitute “, including as described in subsection (3),”.
+001237: 81  Paragraphs 1195(2)(b) and (c)
+001238: Repeal the paragraphs, substitute:
+001239: (b)neither section 115102 nor 115103 (about new residential dwellings) applies to the capital gain; and
+001240: (c)neither section 115125 nor 115126 (about affordable housing) applies to the capital gain;
+001241: and to the extent that section 11920 does not apply to the capital gain.
+001242: 82  At the end of section 1195
+001243: Add:
+001244: (3)Subsection (2) can cover a *capital gain you made during the income year:
+001245: (a)because of section 115215 (about attribution of gains of trusts (other than AMITs) to beneficiaries); or
+001246: (b)because of section 27680 (about attribution of gains of AMITs to members).
+001247: Note:The following still need to be met for the capital gain:
+001248: (a)paragraphs (2)(a) to (c);
+001249: (b)the requirement for section 11920 not to apply to at least some of the capital gain.
+001250: 83  At the end of Division 119
+001251: Add:
+001252: 11920  Exception for gains relating to certain trusts, beneficiaries and deceased estates
+001253: (1)This section applies to a *capital gain you make during the income year to the extent that any of subsections (2), (3), (4) and (5) applies to the capital gain.
+001254: Testamentary trusts
+001255: (2)This subsection applies to so much of a *capital gain you make as a beneficiary of a trust estate in relation to assessable income of the trust estate:
+001256: (a)that is excepted trust income because of paragraph 102AG(2)(a) of the Income Tax Assessment Act 1936 in relation to you; and
+001257: (b)to which neither subsection 11925(1) nor (2) applies.
+001258: Deceased estates
+001259: (3)This subsection applies to so much of a *capital gain you make as a beneficiary of a deceased estate in relation to assessable income of the deceased estate:
+001260: (a)that, if the deceased estate were a trust estate that resulted from a thing described in subparagraph 102AG(2)(a)(i) or (ii) of the Income Tax Assessment Act 1936, would be excepted trust income because of paragraph 102AG(2)(a) of that Act in relation to you; and
+001261: (b)to which neither subsection 11925(1) nor (2) applies.
+001262: Special disability trusts
+001263: (4)This subsection applies to all of a *capital gain you make:
+001264: (a)as the *principal beneficiary of a trust that is a *special disability trust at the end of the income year; or
+001265: (b)if a trust ceases to be a special disability trust during the income year due to the death of the principal beneficiary of the trust—under the trust:
+001266: (i)as the principal beneficiary; or
+001267: (ii)before or after that death, if you were a residuary beneficiary of the trust just before that death; or
+001268: (iii)after that death, as the *legal personal representative of the principal beneficiary.
+001269: Minors
+001270: (5)This subsection applies to all of a *capital gain you make as a beneficiary of a trust if:
+001271: (a)you are an individual who is less than 18 years of age on the last day of the income year; and
+001272: (b)either:
+001273: (i)one or more of paragraphs 102AC(2)(c) to (g) of the Income Tax Assessment Act 1936 (about vulnerable children) applies for you for the income year; or
+001274: (ii)the capital gain relates to a capital gain derived by the trustee of the trust as described in paragraph 102AG(2)(c) of the Income Tax Assessment Act 1936.
+001275: 11925  Exception for gains relating to certain trusts and deceased estates—antiavoidance
+001276: Income injection
+001277: (1)This subsection applies in relation to assessable income if the assessable income was derived directly or indirectly under or as a result of a *scheme that was entered into or carried out by any person:
+001278: (a)for the purpose; or
+001279: (b)for purposes that include the purpose;
+001280: of securing that subsection 11920(2) or (3) would apply to a *capital gain made in relation to the assessable income.
+001281: Schemes involving property of deceased estates
+001282: (2)This subsection applies in relation to assessable income if:
+001283: (a)the assessable income is derived from property that:
+001284: (i)satisfies paragraph 102AG(2AA)(b) of the Income Tax Assessment Act 1936; or
+001285: (ii)would satisfy that paragraph on the assumption mentioned in paragraph 11920(3)(a) of this Act; and
+001286: (b)the Commissioner is satisfied, having regard to the circumstances in which the property came into the possession of the deceased person concerned and any other relevant matters, that:
+001287: (i)the property, or property from which the property is ultimately derived, became property of the deceased person concerned as a result of a *scheme; and
+001288: (ii)the scheme was entered into or carried out for the purpose, or for purposes that include the purpose, of causing the property, or property derived from it, to form part of the estate of the deceased person concerned; and
+001289: (iii)the scheme was entered into or carried out for the purpose, or for purposes that include the purpose, of securing that subsection 11920(2) or (3) of this Act would apply to a *capital gain made in relation to assessable income derived from the property or property derived from it.
+001290: (3)In determining whether subsection (1) or subparagraph (2)(b)(ii) or (iii) applies, disregard a purpose that is merely incidental.
+001291: 84  After section 275115
+001292: Insert:
+001293: 275117  Choice for revenue treatment of assets acquired on or after 1 July 2027
+001294: (1)The trustee of a trust may choose for section 275‑120 to apply in relation to each *CGT asset to which subsection (2) applies as if the choice under section 275‑115 covering the trust had not been made.
+001295: Note:The choice under section 275‑115 covering the trust continues to apply in relation to a CGT asset to which subsection (2) does not apply.
+001296: (2)This subsection applies to a *CGT asset if, disregarding any sale and *acquisition under subsection 112‑165(2), the trustee acquired the asset on or after 1 July 2027.
+001297: (3)The trustee may make the choice only if:
+001298: (a)the choice under section 275‑115 covering the trust was made before 1 July 2027; and
+001299: (b)the trust is a *managed investment trust in relation to the 2027‑28 income year.
+001300: (4)The choice must be:
+001301: (a)made in the *approved form; and
+001302: (b)given to the Commissioner on or before:
+001303: (i)the day the trust lodges its *income tax return for the 2027‑28 income year; or
+001304: (ii)a later day allowed by the Commissioner.
+001305: (5)The choice cannot be revoked.
+001306: 85  After subsection 27685(4)
+001307: Insert:
+001308: Special rule relating to indexation
+001309: (4A)Subsection (4B) applies if, apart from that subsection, the *member has, for the income year, a *determined member component of a character relating to a *capital gain of the *AMIT worked out using a *cost base that includes indexation because of subsection 11036(1A).
+001310: (4B)For the purposes of section 27680, in working out the amount of the *determined member component, work out the amount of the *AMIT’s *capital gain remaining assuming that:
+001311: (a)in working out the amount of the capital gain before any reductions under the method statement in subsection 1025(1) were applied, the *cost base was adjusted to remove the effect of indexation on its calculation; and
+001312: (b)the assumption in paragraph (a) did not result in any changes to the application of *capital losses, previously unapplied *net capital losses or quarantined amounts under that method statement, including:
+001313: (i)how much of each loss or amount was applied; and
+001314: (ii)the capital gain against which each loss or amount was applied.
+001315: 86  At the end of section 276105
+001316: Add:
+001317: Special rule relating to indexation
+001318: (9)Subsection (10) applies if the *determined member component is of a character relating to a *capital gain of the *AMIT where that capital gain of the AMIT is worked out:
+001319: (a)using a *cost base that includes indexation because of subsection 11036(1A); and
+001320: (b)in circumstances where, had the *member:
+001321: (i)made the capital gain; and
+001322: (ii)*acquired and held any relevant *CGT asset in the same way as the relevant trust that held the CGT asset just before the relevant *CGT event happened;
+001323: that indexation could not have applied to the cost base.
+001324: Note:If the AMIT has the capital gain because of one or more previous applications of this Division or Subdivision 115C, subparagraph (b)(ii) is referring to the other trust that made a capital gain that led to the first of those applications.
+001325: (10)For the purposes of this section, in working out the amount of the *determined member component, work out the amount of the *AMIT’s *capital gain remaining assuming that:
+001326: (a)in working out the amount of the capital gain before any reductions under the method statement in subsection 1025(1) were applied, the *cost base was adjusted to remove the effect of indexation on its calculation; and
+001327: (b)the assumption in paragraph (a) did not result in any changes to the application of *capital losses, previously unapplied *net capital losses or quarantined amounts under that method statement, including:
+001328: (i)how much of each loss or amount was applied; and
+001329: (ii)the capital gain against which each loss or amount was applied.
+001330: 87  At the end of section 276345
+001331: Add:
+001332: Law to be applied
+001333: (6)To avoid doubt, the discovery year amount and the base year running balance are to be worked out in accordance with the law applying for the purposes of assessments for the base year.
+001334: Example:A capital gain arising in the base year that, under the law applying for the base year, is a discount capital gain, continues to be a discount capital gain when the capital gain is reconsidered under this section at the discovery time.
+001335: 88  At the end of section 276415
+001336: Add:
+001337: Special rule relating to indexation
+001338: (5)Subsection (6) applies if a *determined member component of a character relating to a *capital gain of the *AMIT exceeds what the component would otherwise be because the assumptions in subsection 27685(4B) apply.
+001339: Note:A determined member component may be adjusted to remove the effect of indexation if the component relates to a capital gain of the AMIT (see subsections 27685(4A) and (4B)).
+001340: (6)For the purposes of paragraph (1)(b), treat the *determined trust component of that character of the *AMIT as if it were increased by an amount equal to the excess.
+001341: 89  At the end of section 276810
+001342: Add:
+001343: (3)In working out for the purposes of subsection (2) whether the trust has an *under or *over in the discovery year of a character relating to a *capital gain of the trust in the earlier income year, if:
+001344: (a)a *determined member component for the earlier income year is of a character relating to that capital gain; and
+001345: (b)the determined member component exceeds what the component would otherwise be because the assumptions in subsection 27685(4B) apply;
+001346: treat the trust’s *determined trust component of that character for the earlier income year as if it were increased by an amount equal to the excess.
+001347: Note:A determined member component may be adjusted to remove the effect of indexation if the component relates to a capital gain of the trust (see subsections 27685(4A) and (4B)).
+001348: 90  Subdivision 295G (heading)
+001349: Repeal the heading, substitute:
+001350: Subdivision 295G—Deductions and capital losses
+001351: 91  At the end of Subdivision 295G
+001352: Add:
+001353: Capital losses
+001354: 295500  Capital loss for complying superannuation entities
+001355: (1)An entity that is a *complying superannuation entity for an income year that:
+001356: (a)because of section 115215 is taken to have made a *capital gain in the income year as a beneficiary of a trust other than an *AMIT; or
+001357: (b)because of section 27680 is taken to have made a capital gain in the income year as a *member of a trust that is an AMIT;
+001358: is taken to have a *capital loss, relating to the capital gain, for the income year.
+001359: (2)The amount of the *capital loss is the amount worked out using a method determined under subsection (3).
+001360: (3)The Minister may, by legislative instrument, determine a method for working out the amount of capital losses of a kind described in subsection (1).
+001361: Note 1:A method may result in different amounts for capital losses relating to different kinds of capital gains (see subsection 33(3A) of the Acts Interpretation Act 1901).
+001362: Note 2:A method may result in a capital loss of a nil amount.
+001363: 92  Before subsection 960275(1)
+001364: Insert:
+001365: Indexing amounts on an annual basis
+001366: 93  Before subsection 960275(1B)
+001367: Insert:
+001368: Indexation under subsection 11036(1A) of a CGT asset’s cost base—general
+001369: 94  After subsection 960275(1C)
+001370: Insert:
+001371: Indexation under subsection 11036(1A) of a CGT asset’s cost base—apportioned indexation factor for mixed residency cases
+001372: (1D)Despite subsection (1B) or (1C), in working out an indexation factor under that subsection for the purposes of working out the *capital gain of an individual, that subsection applies as if its formula were instead the formula in subsection (1E) if:
+001373: (a)the individual held the *CGT asset during the period:
+001374: (i)starting at the later of 1 July 2027 and the day the individual *acquired the asset; and
+001375: (ii)ending just before the *CGT event happens; and
+001376: (b)during some or all of that period the individual is a foreign resident or a *temporary resident.
+001377: Note 1:For the purposes of this subsection, the ownership period could start earlier than subparagraph (a)(i) suggests (see section 112190), but not before 1 July 2027.
+001378: Note 2:The residency status of other individuals may be relevant for paragraph (b) (see section 112195).
+001379: (1E)The substitute formula for subsection (1B) or (1C) is:
+001380: where:
+001381: Australian resident days means the number of ownership period days for which the individual is an Australian resident (but not a *temporary resident).
+001382: default IF means the indexation factor that would otherwise apply under that subsection.
+001383: ownership period days means the number of days during the period mentioned in paragraph (1D)(a).
+001384: Note:If, on each ownership period day, the individual is a foreign resident or a temporary resident, then the substitute formula produces an indexation factor of 1. This means that no indexation applies.
+001385: 95  Before subsection 960275(2)
+001386: Insert:
+001387: Indexation under subsection 11036(1) of a CGT asset’s cost base
+001388: 96  Before subsection 960275(4)
+001389: Insert:
+001390: General rules
+001391: 97  Subsection 9951(1)
+001392: Insert:
+001393: deferral exemption has the meaning given by subsection 112152(2).
+001394: deferral realisation event has the meaning given by subsection 112152(1).
+001395: Taxation Administration Act 1953
+001396: 98  Subsection 12405(2) in Schedule 1 (method statement, at the end of step 2)
+001397: Add:
+001398: ; and (c)adjusting the amount of a capital gain of the trust to be the amount remaining under subsection (7) of this section if subsection (6) of this section applies to the capital gain.
+001399: 99  At the end of section 12405 in Schedule 1
+001400: Add:
+001401: Special rule relating to indexation
+001402: (6)Subsection (7) applies if a *capital gain from *taxable Australian property of the trust has been worked out using a *cost base that includes indexation because of subsection 11036(1A) of the Income Tax Assessment Act 1997.
+001403: (7)For the purposes of step 2 of the method statement in subsection (2), work out the amount of the trust’s *capital gain remaining assuming that:
+001404: (a)in working out the amount of the capital gain before any reductions under the method statement in subsection 1025(1) of the Income Tax Assessment Act 1997 were applied, the *cost base was adjusted to remove the effect of indexation on its calculation; and
+001405: (b)the assumption in paragraph (a) did not result in any changes to the application of *capital losses, previously unapplied *net capital losses or quarantined amounts under that method statement in that Act, including:
+001406: (i)how much of each loss or amount was applied; and
+001407: (ii)the capital gain against which each loss or amount was applied.
+001408: 100  Subsection 12A110(5) in Schedule 1 (method statement, at the end of step 2)
+001409: Add:
+001410: Also do so by adjusting the amount of a capital gain of the trust to be the amount remaining under subsection (12) of this section if subsection (11) of this section applies to the capital gain.
+001411: 101  At the end of section 12A110 in Schedule 1
+001412: Add:
+001413: Special rule relating to indexation
+001414: (11)Subsection (12) applies if a *capital gain from *taxable Australian property of the trust has been worked out using a *cost base that includes indexation because of subsection 11036(1A) of the Income Tax Assessment Act 1997.
+001415: (12)For the purposes of step 2 of the method statement in subsection (5), work out the amount of the trust’s *capital gain remaining assuming that:
+001416: (a)in working out the amount of the capital gain before any reductions under the method statement in subsection 1025(1) of the Income Tax Assessment Act 1997 were applied, the *cost base was adjusted to remove the effect of indexation on its calculation; and
+001417: (b)the assumption in paragraph (a) did not result in any changes to the application of *capital losses, previously unapplied *net capital losses or quarantined amounts under that method statement in that Act, including:
+001418: (i)how much of each loss or amount was applied; and
+001419: (ii)the capital gain against which each loss or amount was applied.
+001420: Part 2—Application and transitional provisions
+001421: 102  Application of amendments
+001422: (1)The amendments made by Part 1 of this Schedule apply in relation to assessments for the income year that includes 1 July 2027 and for later income years.
+001423: (2)To avoid doubt, subsection 276345(6) of the Income Tax Assessment Act 1997 (as added by Part 1 of this Schedule) can apply in relation to an assessment for a discovery year that is:
+001424: (a)the income year that includes 1 July 2027; or
+001425: (b)a later income year;
+001426: even if the base year ends before 1 July 2027.
+001427: Schedule 5—Negative gearing
+001428: Income Tax Assessment Act 1997
+001429: 1  Paragraph 26155(2)(c)
+001430: Repeal the paragraph, substitute:
+001431: (c)a residential dwelling used or held by you for carrying on a *business that operates:
+001432: (i)a *retirement village; or
+001433: (ii)a residential care home (within the meaning of the Aged Care Act 2024);
+001434: (d)an ownership interest in a residential dwelling covered by subsection (3A).
+001435: 2  Subsection 26155(3A)
+001436: Repeal the subsection, substitute:
+001437: (3A)A *residential dwelling is covered by this subsection if:
+001438: (a)the residential dwelling is enrolled under rules made for the purposes of the National Disability Insurance Scheme Act 2013 as a *dwelling at which specialist disability accommodation can be provided; or
+001439: (b)the residential dwelling is used to *provide affordable housing; or
+001440: (c)the residential dwelling is made available to an *Australian government agency or *local governing body for the sole purpose of providing public housing; or
+001441: (d)the residential dwelling is part of an *active build to rent development.
+001442: 3  Section 26160
+001443: Repeal the section.
+001444: 4  At the end of Division 960
+001445: Add:
+001446: Subdivision 960V—Residential dwellings and new residential dwellings
+001447: Table of sections
+001448: 960580Meaning of residential dwelling
+001449: 960590Meaning of new residential dwelling
+001450: 960580  Meaning of residential dwelling
+001451: (1)A residential dwelling means a *dwelling other than any of the following:
+001452: (a)a caravan, mobile tiny home, or other mobile home;
+001453: (b)a hotel, motel, inn, hostel or boarding house, or other similar dwelling;
+001454: (c)a dwelling providing accommodation to students in connection with a school or an education institution that is not a school;
+001455: (d)a boat or other marine vessel.
+001456: (2)For the purposes of subsection (1), a residential dwelling is taken to include any of the following things to the extent that the thing is available for use by an occupant of the *dwelling:
+001457: (a)land adjacent to the dwelling;
+001458: (b)a garage, storeroom or other structure associated with the dwelling.
+001459: 960590  Meaning of new residential dwelling
+001460: General case
+001461: (1)A *residential dwelling is a new residential dwelling in relation to you if:
+001462: (a)you acquire an *ownership interest in land that does not have any residential dwelling constructed or installed upon the land at a time; and
+001463: (b)the land is located in Australia; and
+001464: (c)after that time, the residential dwelling is constructed or installed on that land; and
+001465: (d)your interest in the residential dwelling is a legal interest that is capable of being acquired by another entity; and
+001466: (e)a *certificate of occupancy for the residential dwelling was first issued at or after 7.30 pm, by legal time in the Australian Capital Territory, on 12 May 2026.
+001467: Adding more residential dwellings to a parcel of land
+001468: (2)A *residential dwelling is a new residential dwelling in relation to you if:
+001469: (a)you acquire an *ownership interest in land, on which there was at least one residential dwelling, at a time (the acquisition time); and
+001470: (b)the land is located in Australia; and
+001471: (c)after the acquisition time, the residential dwelling is one of multiple residential dwellings on the land, the number of which exceeds the number of residential dwellings that were on the land at the acquisition time; and
+001472: (d)your interest in the residential dwelling is a legal interest that is capable of being acquired by another entity independently of any other dwelling referred to in paragraph (c); and
+001473: (e)a *certificate of occupancy for the residential dwelling was first issued at or after the later of the following:
+001474: (i)7.30 pm, by legal time in the Australian Capital Territory, on 12 May 2026;
+001475: (ii)the acquisition time.
+001476: Converting a building into a residential dwelling
+001477: (3)A *residential dwelling is a new residential dwelling in relation to you if:
+001478: (a)you acquire an *ownership interest in land, on which there is a building that is not a residential dwelling, at a time (the acquisition time); and
+001479: (b)the land is located in Australia; and
+001480: (c)after the acquisition time, the building is converted into one or more residential dwellings on the land; and
+001481: (d)your interest in the residential dwelling is:
+001482: (i)if the building is converted into one residential dwelling—a legal interest that is capable of being acquired by another entity; or
+001483: (ii)if the building is converted into multiple residential dwellings—a legal interest that is capable of being acquired by another entity independently of any other residential dwelling on that land; and
+001484: (e)a *certificate of occupancy for the residential dwelling was first issued at or after the later of the following:
+001485: (i)7.30 pm, by legal time in the Australian Capital Territory, on 12 May 2026;
+001486: (ii)the acquisition time.
+001487: Acquiring a residential dwelling within 24 months of certificate of occupancy
+001488: (4)A *residential dwelling is a new residential dwelling in relation to you if:
+001489: (a)you acquire an *ownership interest in the residential dwelling in Australia from an entity (the first entity) at a time (the acquisition time); and
+001490: (b)your interest in the residential dwelling is a legal interest that is capable of being acquired by another entity; and
+001491: (c)the acquisition time is no more than 24 months after a *certificate of occupancy was first issued for the residential dwelling; and
+001492: (d)before the acquisition time, the residential dwelling was a new residential dwelling for the first entity; and
+001493: (e)a certificate of occupancy for the residential dwelling was first issued at or after 7.30 pm, by legal time in the Australian Capital Territory, on 12 May 2026.
+001494: When purpose of a residential dwelling is to obtain a tax benefit
+001495: (5)Despite subsections (1), (2), (3) and (4), a *residential dwelling is not a new residential dwelling if it is reasonable to conclude that:
+001496: (a)the residential dwelling has resulted from the operation of a *scheme involving one or more entities; and
+001497: (b)the principal purpose (or one of the principal purposes, if there is more than one principal purpose) for one or more of the entities entering into or carrying out the scheme, or any part of the scheme, is to obtain a tax benefit (within the meaning of Part IVA of the Income Tax Assessment Act 1936) in connection with the scheme, by treating a residential dwelling as a new residential dwelling.
+001498: 5  Subsection 9951(1)
+001499: Insert:
+001500: certificate of occupancy, for a *dwelling, means a certificate (however described) that:
+001501: (a)is issued or recognised by the relevant *Australian government agency or *local governing body responsible for issuing or recognising certificates in the area in which the dwelling is located; and
+001502: (b)certifies that the dwelling is suitable for residential purposes.
+001503: 6  Subsection 9951(1) (definition of new residential dwelling)
+001504: Omit “subsection 26160(3)”, substitute “section 960590”.
+001505: 7  Subsection 9951(1) (definition of residential dwelling)
+001506: Omit “subsections 26160(1) and (2)”, substitute “section 960580”.
+001507: Income Tax (Transitional Provisions) Act 1997
+001508: 8  At the end of Division 960
+001509: Add:
+001510: Subdivision 960V—Residential dwellings and new residential dwellings
+001511: Table of sections
+001512: 960590Modification of section 960590 of the Income Tax Assessment Act 1997
+001513: 960590  Modification of section 960590 of the Income Tax Assessment Act 1997
+001514: In addition to its operation apart from this section, section 960590 of the Income Tax Assessment Act 1997 also applies as if:
+001515: (a)paragraph (4)(d) of that section were instead a requirement that the first entity (as referred to in paragraph (4)(a) of that section) held an ownership interest in the residential dwelling before 7.30 pm, by legal time in the Australian Capital Territory, on 12 May 2026; and
+001516: (b)paragraph (4)(e) of that section were instead a requirement for a certificate of occupancy for the residential dwelling to have been first issued before 7.30 pm, by legal time in the Australian Capital Territory, on 12 May 2026; and
+001517: (c)subsection (4) of that section included an additional requirement for the first entity (as referred to in paragraph (4)(a) of that section) to hold the residential dwelling at all times after 7.30 pm, by legal time in the Australian Capital Territory, on 12 May 2026 for the purposes of sale of the residential dwelling.
+001518: 9  Application of amendments
+001519: The amendments made by this Schedule apply in relation to the 202728 income year and later income years.
+001520: Schedule 6—Transitional relief for excess concessional contributions in first year of payday superannuation
+001521: Income Tax Assessment Act 1997
+001522: 1  Subsection 29125(1) (note)
+001523: Omit “Note”, substitute “Note 1”.
+001524: 2  At the end of subsection 29125(1)
+001525: Add:
+001526: Note 2:For the 202627 financial year, section 29125 of the Income Tax (Transitional Provisions) Act 1997 provides for amounts of certain contributions to be disregarded in working out your concessional contributions.
+001527: Income Tax (Transitional Provisions) Act 1997
+001528: 3  After Subdivision 291A
+001529: Insert:
+001530: Subdivision 291B—Transitional relief for certain July 2026 contributions
+001531: Table of sections
+001532: 29125Application of section 29125 of the Income Tax Assessment Act 1997 to certain July 2026 contributions
+001533: 29125  Application of section 29125 of the Income Tax Assessment Act 1997 to certain July 2026 contributions
+001534: (1)This section applies for the purposes of working out, under section 29125 of the Income Tax Assessment Act 1997, your concessional contributions for the 202627 financial year.
+001535: (2)Despite section 29125 of that Act, disregard so much of the total amount of contributions covered by subsection (3) of this section as does not exceed the amount by which your concessional contributions for the 202627 financial year would exceed the basic concessional contributions cap for that financial year if this section were disregarded.
+001536: Example:Your concessional contributions for the 202627 financial year would be $40,000 if this section were disregarded. The basic concessional contributions cap for that financial year is $32,500. Accordingly, the amount by which your concessional contributions would exceed that cap is $7,500.
+001537: The total amount of contributions covered by subsection (3) is $10,000.
+001538: Under subsection (2), $7,500 of that total amount is disregarded. The remaining $2,500 is not disregarded under subsection (2).
+001539: (3)A contribution is covered by this subsection to the extent that:
+001540: (a)apart from this section, the contribution would be covered under subsection 29125(2) of the Income Tax Assessment Act 1997 for the 202627 financial year; and
+001541: (b)the contribution is not a sacrificed contribution for you; and
+001542: (c)the contribution is either:
+001543: (i)a June quarter superannuation guarantee contribution for you; or
+001544: (ii)an industrial instrument contribution for you.
+001545: (4)In this section:
+001546: industrial instrument includes any of the following:
+001547: (a)a fair work instrument (within the meaning of the Fair Work Act 2009);
+001548: (b)a State industrial instrument (within the meaning of that Act);
+001549: (c)a workplace instrument (within the meaning of that Act).
+001550: industrial instrument contribution: a contribution is an industrial instrument contribution for you if:
+001551: (a)the contribution is made, between 1 July 2026 and 28 July 2026, to a complying superannuation plan; and
+001552: (b)the contribution is made by an employer, or former employer, in respect of you; and
+001553: (c)the contribution is required by, or under, an industrial instrument; and
+001554: (d)the industrial instrument is in operation, or otherwise in force, at any time during the period starting on 1 April 2026 and ending on 28 July 2026; and
+001555: (e)the contribution relates to salary, wages or other earnings payable to you for the quarter ending on 30 June 2026.
+001556: June quarter superannuation guarantee contribution: a contribution is a June quarter superannuation guarantee contribution for you if:
+001557: (a)the contribution is an eligible contribution (within the meaning of the Superannuation Guarantee (Administration) Act 1992) made by an employer for your benefit; and
+001558: (b)item 186 of Schedule 1 to the Treasury Laws Amendment (Payday Superannuation) Act 2025 applies to the contribution; and
+001559: (c)the contribution reduces, because of subitem 186(2) of that Schedule, the charge percentage mentioned in that subitem for the employer in respect of you for the quarter ending on 30 June 2026.
+001560: sacrificed contribution, for you, means a sacrificed contribution (within the meaning of the Superannuation Guarantee (Administration) Act 1992) that is made for your benefit.
+001561: [Minister’s second reading speech made in—
+001562: House of Representatives on 14 October 2026
+001563: Senate on 16 November 2026]
+001564: (132/26)

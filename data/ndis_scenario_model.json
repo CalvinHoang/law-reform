@@ -1,17 +1,52 @@
 {
   "metadata": {
-    "generated_at": "2026-12-19T14:03:10.299996+00:00",
+    "generated_at": "2026-12-19T14:08:11.627203+00:00",
     "as_of_date": "2026-12-20",
-    "baseline_period": "FY 2025-26 (NDIA Q4 2025-26 Quarterly Report, year ending 30 June 2026)",
+    "model_version": "v6_rebased_budget_fe_and_bottom_up_casemix_sil",
+    "baseline_period": "FY 2025-26 actuals ($51.48B) rebased onto 2026-27 Budget Forward Estimates ($53.7B-$54.8B through FY30, 5.5% drift FY31-FY36)",
     "simulation_window": "FY 2026-27 to FY 2035-36 (10-year same-window ramped comparison)",
-    "baseline_total_spend_b": 51.475,
-    "baseline_participants": {
-      "total_active": 782013,
-      "sil": 36874,
-      "non_sil": 745139
+    "s0_budget_yearly_path_b": [
+      53.7,
+      53.8,
+      54.3,
+      54.8,
+      57.81,
+      60.99,
+      64.34,
+      67.88,
+      71.61,
+      75.55
+    ],
+    "s0_10y_cumulative_b": 614.8,
+    "casemix_sil_tier_prices_aud": {
+      "tier_1_lower_shared": 160000,
+      "tier_2_standard_shared": 215000,
+      "tier_3_high_intensity_shared": 295000,
+      "tier_4_complex_clinical_behav": 385000,
+      "tier_5_acute_life_sustaining": 520000
     },
-    "nominal_gdp_fy26_b": 2900.0,
-    "nominal_gdp_growth": 0.054,
+    "casemix_sil_distributions": {
+      "S3R_realistic": {
+        "tier_1_lower_shared": 0.1,
+        "tier_2_standard_shared": 0.22,
+        "tier_3_high_intensity_shared": 0.32,
+        "tier_4_complex_clinical_behav": 0.24,
+        "tier_5_acute_life_sustaining": 0.12
+      },
+      "S3_ceiling": {
+        "tier_1_lower_shared": 0.22,
+        "tier_2_standard_shared": 0.32,
+        "tier_3_high_intensity_shared": 0.26,
+        "tier_4_complex_clinical_behav": 0.14,
+        "tier_5_acute_life_sustaining": 0.06
+      }
+    },
+    "casemix_sil_computed": {
+      "realistic_b": 11.869,
+      "realistic_avg_aud": 321875.0,
+      "ceiling_b": 10.095,
+      "ceiling_avg_aud": 273774.0
+    },
     "s34aa_weighted_basket_params": {
       "labour_share": 0.75,
       "award_wage_growth": 0.04,
@@ -31,8 +66,7 @@
       1.0,
       1.0
     ],
-    "ndis_act_sha256": "f1d523183ad4a18414d488a0109fa276ac49453e631275f399c05fe6ff34edce",
-    "dsw_cost_model_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+    "ndis_act_sha256": "f1d523183ad4a18414d488a0109fa276ac49453e631275f399c05fe6ff34edce"
   },
   "baseline_spend_b": {
     "core_sil": 16.6,
@@ -94,10 +128,9 @@
   },
   "scenarios": [
     {
-      "id": "S0_baseline",
-      "name": "S0: Status Quo Baseline",
-      "target_band": "1.0x (Baseline)",
-      "description": "Current NDIS trajectory (FY 2025-26 actuals: $51.48B, 782k participants) projecting ~9.5% nominal annual growth (above National Cabinet 8% target).",
+      "id": "S0_budget_baseline",
+      "name": "S0: 2026-27 Budget Forward Estimates Baseline",
+      "description": "Official 2026-27 Federal Budget forward estimates (incorporating Securing the NDIS Act 2026): $53.7B (FY27), $53.8B (FY28), $54.3B (FY29), $54.8B (FY30), drifting at 5.5% nominal from FY31 to FY36.",
       "ndis_spend_by_bucket_b": {
         "core_sil": 16.6,
         "core_daily_non_sil": 10.222,
@@ -122,398 +155,264 @@
         "central": 51.48,
         "high": 51.48
       },
-      "steady_state_net_savings_2026_b": -0.0,
       "net_taxpayer_cut_pct": -0.0,
       "net_reduction_factor": 1.0,
-      "steady_state_ndis_pct_gdp_2026": 1.78,
-      "fy36_ndis_pct_gdp": 2.6,
-      "fy36_net_pct_gdp": 2.6,
-      "nominal_cagr_pct": 9.5,
-      "cumulative_10y_fy27_fy36_ndis_b": 877.1,
+      "post_fe_cagr_pct": 5.5,
+      "fy36_ndis_pct_gdp": 1.54,
+      "fy36_net_pct_gdp": 1.54,
+      "cumulative_10y_fy27_fy36_ndis_b": 614.8,
       "cumulative_10y_fy27_fy36_spillover_b": 0.0,
-      "cumulative_10y_fy27_fy36_net_b": 877.1,
+      "cumulative_10y_fy27_fy36_net_b": 614.8,
       "yearly_path_fy27_fy36": [
         {
           "fy": "FY27-28",
+          "s0_budget_b": 53.7,
           "ramp_weight": 0.0,
-          "ndis_b": 56.37,
+          "ndis_b": 53.7,
           "spillover_b": 0.0,
-          "net_taxpayer_b": 56.37,
-          "ndis_pct_gdp": 1.84,
-          "net_pct_gdp": 1.84
+          "net_taxpayer_b": 53.7,
+          "ndis_pct_gdp": 1.76,
+          "net_pct_gdp": 1.76
         },
         {
           "fy": "FY28-29",
+          "s0_budget_b": 53.8,
           "ramp_weight": 0.0,
-          "ndis_b": 61.72,
+          "ndis_b": 53.8,
           "spillover_b": 0.0,
-          "net_taxpayer_b": 61.72,
-          "ndis_pct_gdp": 1.92,
-          "net_pct_gdp": 1.92
+          "net_taxpayer_b": 53.8,
+          "ndis_pct_gdp": 1.67,
+          "net_pct_gdp": 1.67
         },
         {
           "fy": "FY29-30",
+          "s0_budget_b": 54.3,
           "ramp_weight": 0.0,
-          "ndis_b": 67.58,
+          "ndis_b": 54.3,
           "spillover_b": 0.0,
-          "net_taxpayer_b": 67.58,
-          "ndis_pct_gdp": 1.99,
-          "net_pct_gdp": 1.99
+          "net_taxpayer_b": 54.3,
+          "ndis_pct_gdp": 1.6,
+          "net_pct_gdp": 1.6
         },
         {
           "fy": "FY30-31",
+          "s0_budget_b": 54.8,
           "ramp_weight": 0.0,
-          "ndis_b": 74.0,
+          "ndis_b": 54.8,
           "spillover_b": 0.0,
-          "net_taxpayer_b": 74.0,
-          "ndis_pct_gdp": 2.07,
-          "net_pct_gdp": 2.07
+          "net_taxpayer_b": 54.8,
+          "ndis_pct_gdp": 1.53,
+          "net_pct_gdp": 1.53
         },
         {
           "fy": "FY31-32",
+          "s0_budget_b": 57.81,
           "ramp_weight": 0.0,
-          "ndis_b": 81.03,
+          "ndis_b": 57.81,
           "spillover_b": 0.0,
-          "net_taxpayer_b": 81.03,
-          "ndis_pct_gdp": 2.15,
-          "net_pct_gdp": 2.15
+          "net_taxpayer_b": 57.81,
+          "ndis_pct_gdp": 1.53,
+          "net_pct_gdp": 1.53
         },
         {
           "fy": "FY32-33",
+          "s0_budget_b": 60.99,
           "ramp_weight": 0.0,
-          "ndis_b": 88.73,
+          "ndis_b": 60.99,
           "spillover_b": 0.0,
-          "net_taxpayer_b": 88.73,
-          "ndis_pct_gdp": 2.23,
-          "net_pct_gdp": 2.23
+          "net_taxpayer_b": 60.99,
+          "ndis_pct_gdp": 1.53,
+          "net_pct_gdp": 1.53
         },
         {
           "fy": "FY33-34",
+          "s0_budget_b": 64.34,
           "ramp_weight": 0.0,
-          "ndis_b": 97.16,
+          "ndis_b": 64.34,
           "spillover_b": 0.0,
-          "net_taxpayer_b": 97.16,
-          "ndis_pct_gdp": 2.32,
-          "net_pct_gdp": 2.32
-        },
-        {
-          "fy": "FY34-35",
-          "ramp_weight": 0.0,
-          "ndis_b": 106.39,
-          "spillover_b": 0.0,
-          "net_taxpayer_b": 106.39,
-          "ndis_pct_gdp": 2.41,
-          "net_pct_gdp": 2.41
-        },
-        {
-          "fy": "FY35-36",
-          "ramp_weight": 0.0,
-          "ndis_b": 116.5,
-          "spillover_b": 0.0,
-          "net_taxpayer_b": 116.5,
-          "ndis_pct_gdp": 2.5,
-          "net_pct_gdp": 2.5
-        },
-        {
-          "fy": "FY36-37",
-          "ramp_weight": 0.0,
-          "ndis_b": 127.57,
-          "spillover_b": 0.0,
-          "net_taxpayer_b": 127.57,
-          "ndis_pct_gdp": 2.6,
-          "net_pct_gdp": 2.6
-        }
-      ],
-      "statutory_clauses": [],
-      "requires_state_consent_s209": false,
-      "tech_dependency_note": "None"
-    },
-    {
-      "id": "S1_market_pricing_admin",
-      "name": "S1: Market, Pricing & Intermediary Reform Only",
-      "target_band": "~1.2x cut (-18%)",
-      "description": "Keeps current eligibility & care levels intact. Breaks s 45C price-cap-as-floor via reference pricing & competition (-10-15% unit prices), automates Plan Management/Support Coordination via digital direct-pay (-55%), and closes self-managed arbitrage.",
-      "ndis_spend_by_bucket_b": {
-        "core_sil": 14.608,
-        "core_daily_non_sil": 8.689,
-        "core_social_civic": 9.157,
-        "core_transport_consumables": 1.277,
-        "cb_therapy": 4.89,
-        "cb_relationships": 0.94,
-        "cb_intermediaries": 0.848,
-        "cb_other": 0.382,
-        "capital_at_sda": 1.396
-      },
-      "steady_state_ndis_2026_b": 42.19,
-      "ndis_cut_pct": 18.0,
-      "ndis_reduction_factor": 1.22,
-      "steady_state_spillover_2026_b": {
-        "low": 0.2,
-        "central": 0.31,
-        "high": 0.46
-      },
-      "steady_state_net_2026_b": {
-        "low": 42.39,
-        "central": 42.5,
-        "high": 42.65
-      },
-      "steady_state_net_savings_2026_b": 8.98,
-      "net_taxpayer_cut_pct": 17.4,
-      "net_reduction_factor": 1.21,
-      "steady_state_ndis_pct_gdp_2026": 1.45,
-      "fy36_ndis_pct_gdp": 1.66,
-      "fy36_net_pct_gdp": 1.67,
-      "nominal_cagr_pct": 6.8,
-      "cumulative_10y_fy27_fy36_ndis_b": 637.2,
-      "cumulative_10y_fy27_fy36_spillover_b": 3.5,
-      "cumulative_10y_fy27_fy36_net_b": 640.8,
-      "yearly_path_fy27_fy36": [
-        {
-          "fy": "FY27-28",
-          "ramp_weight": 0.0,
-          "ndis_b": 56.37,
-          "spillover_b": 0.0,
-          "net_taxpayer_b": 56.37,
-          "ndis_pct_gdp": 1.84,
-          "net_pct_gdp": 1.84
-        },
-        {
-          "fy": "FY28-29",
-          "ramp_weight": 0.5,
-          "ndis_b": 54.92,
-          "spillover_b": 0.17,
-          "net_taxpayer_b": 55.09,
-          "ndis_pct_gdp": 1.7,
-          "net_pct_gdp": 1.71
-        },
-        {
-          "fy": "FY29-30",
-          "ramp_weight": 0.85,
-          "ndis_b": 53.82,
-          "spillover_b": 0.31,
-          "net_taxpayer_b": 54.13,
-          "ndis_pct_gdp": 1.59,
-          "net_pct_gdp": 1.59
-        },
-        {
-          "fy": "FY30-31",
-          "ramp_weight": 1.0,
-          "ndis_b": 54.89,
-          "spillover_b": 0.38,
-          "net_taxpayer_b": 55.27,
-          "ndis_pct_gdp": 1.53,
+          "net_taxpayer_b": 64.34,
+          "ndis_pct_gdp": 1.54,
           "net_pct_gdp": 1.54
         },
         {
-          "fy": "FY31-32",
-          "ramp_weight": 1.0,
-          "ndis_b": 58.62,
-          "spillover_b": 0.4,
-          "net_taxpayer_b": 59.02,
-          "ndis_pct_gdp": 1.55,
-          "net_pct_gdp": 1.56
-        },
-        {
-          "fy": "FY32-33",
-          "ramp_weight": 1.0,
-          "ndis_b": 62.61,
-          "spillover_b": 0.42,
-          "net_taxpayer_b": 63.02,
-          "ndis_pct_gdp": 1.57,
-          "net_pct_gdp": 1.59
-        },
-        {
-          "fy": "FY33-34",
-          "ramp_weight": 1.0,
-          "ndis_b": 66.87,
-          "spillover_b": 0.44,
-          "net_taxpayer_b": 67.3,
-          "ndis_pct_gdp": 1.6,
-          "net_pct_gdp": 1.61
-        },
-        {
           "fy": "FY34-35",
-          "ramp_weight": 1.0,
-          "ndis_b": 71.41,
-          "spillover_b": 0.46,
-          "net_taxpayer_b": 71.87,
-          "ndis_pct_gdp": 1.62,
-          "net_pct_gdp": 1.63
+          "s0_budget_b": 67.88,
+          "ramp_weight": 0.0,
+          "ndis_b": 67.88,
+          "spillover_b": 0.0,
+          "net_taxpayer_b": 67.88,
+          "ndis_pct_gdp": 1.54,
+          "net_pct_gdp": 1.54
         },
         {
           "fy": "FY35-36",
-          "ramp_weight": 1.0,
-          "ndis_b": 76.27,
-          "spillover_b": 0.48,
-          "net_taxpayer_b": 76.75,
-          "ndis_pct_gdp": 1.64,
-          "net_pct_gdp": 1.65
+          "s0_budget_b": 71.61,
+          "ramp_weight": 0.0,
+          "ndis_b": 71.61,
+          "spillover_b": 0.0,
+          "net_taxpayer_b": 71.61,
+          "ndis_pct_gdp": 1.54,
+          "net_pct_gdp": 1.54
         },
         {
           "fy": "FY36-37",
-          "ramp_weight": 1.0,
-          "ndis_b": 81.46,
-          "spillover_b": 0.5,
-          "net_taxpayer_b": 81.96,
-          "ndis_pct_gdp": 1.66,
-          "net_pct_gdp": 1.67
+          "s0_budget_b": 75.55,
+          "ramp_weight": 0.0,
+          "ndis_b": 75.55,
+          "spillover_b": 0.0,
+          "net_taxpayer_b": 75.55,
+          "ndis_pct_gdp": 1.54,
+          "net_pct_gdp": 1.54
         }
       ],
-      "statutory_clauses": [
-        "NDIS Act 2013 s 45C (Ministerial Pricing Determinations, lines 2010-2054)",
-        "NDIS Act 2013 ss 43-45 (Plan Management & Self-Management, lines 1814-2009)"
-      ],
-      "requires_state_consent_s209": false,
-      "tech_dependency_note": "Digital payments only"
+      "tech_dependency_note": "None (current law)"
     },
     {
-      "id": "S2_statutory_entitlement_reset",
-      "name": "S2: Statutory Eligibility, Means-Testing & Basic-Care Reset",
-      "target_band": "~2.1x cut (-53%)",
-      "description": "Amends ss 24-25 & s 34: shifts mild/moderate Autism L1-2, developmental delay & non-acute psychosocial to block-funded Foundational Supports; introduces means/asset testing above 150% MEHI; caps plans at basic daily care + outcome-gated therapy; keeps full SIL for profound/severe cohort.",
+      "id": "S1_market_pricing_admin",
+      "name": "S1: Schedule 4 Only (Pricing, Shared Savings & Direct-Pay)",
+      "description": "Unilateral Commonwealth market & admin reform only: s 45C Reference Prices + quality-gated 50% shared-savings rollover, Award Direct Cost Floor, and zero-fee Agency Digital Direct-Pay.",
       "ndis_spend_by_bucket_b": {
-        "core_sil": 13.612,
-        "core_daily_non_sil": 4.6,
-        "core_social_civic": 2.198,
-        "core_transport_consumables": 0.526,
-        "cb_therapy": 2.087,
-        "cb_relationships": 0.481,
-        "cb_intermediaries": 0.471,
-        "cb_other": 0.102,
-        "capital_at_sda": 1.138
+        "core_sil": 15.272,
+        "core_daily_non_sil": 9.2,
+        "core_social_civic": 10.378,
+        "core_transport_consumables": 1.352,
+        "cb_therapy": 5.248,
+        "cb_relationships": 0.983,
+        "cb_intermediaries": 0.848,
+        "cb_other": 0.433,
+        "capital_at_sda": 1.441
       },
-      "steady_state_ndis_2026_b": 25.21,
-      "ndis_cut_pct": 51.0,
-      "ndis_reduction_factor": 2.04,
+      "steady_state_ndis_2026_b": 45.16,
+      "ndis_cut_pct": 12.3,
+      "ndis_reduction_factor": 1.14,
       "steady_state_spillover_2026_b": {
-        "low": 2.05,
-        "central": 3.51,
-        "high": 5.36
+        "low": 0.11,
+        "central": 0.17,
+        "high": 0.24
       },
       "steady_state_net_2026_b": {
-        "low": 27.26,
-        "central": 28.72,
-        "high": 30.57
+        "low": 45.27,
+        "central": 45.33,
+        "high": 45.4
       },
-      "steady_state_net_savings_2026_b": 22.76,
-      "net_taxpayer_cut_pct": 44.2,
-      "net_reduction_factor": 1.79,
-      "steady_state_ndis_pct_gdp_2026": 0.87,
-      "fy36_ndis_pct_gdp": 0.85,
-      "fy36_net_pct_gdp": 0.97,
-      "nominal_cagr_pct": 5.2,
-      "cumulative_10y_fy27_fy36_ndis_b": 407.9,
-      "cumulative_10y_fy27_fy36_spillover_b": 38.1,
-      "cumulative_10y_fy27_fy36_net_b": 446.0,
+      "net_taxpayer_cut_pct": 11.9,
+      "net_reduction_factor": 1.14,
+      "post_fe_cagr_pct": 5.0,
+      "fy36_ndis_pct_gdp": 1.31,
+      "fy36_net_pct_gdp": 1.32,
+      "cumulative_10y_fy27_fy36_ndis_b": 544.2,
+      "cumulative_10y_fy27_fy36_spillover_b": 1.7,
+      "cumulative_10y_fy27_fy36_net_b": 546.0,
       "yearly_path_fy27_fy36": [
         {
           "fy": "FY27-28",
+          "s0_budget_b": 53.7,
           "ramp_weight": 0.0,
-          "ndis_b": 56.37,
+          "ndis_b": 53.7,
           "spillover_b": 0.0,
-          "net_taxpayer_b": 56.37,
-          "ndis_pct_gdp": 1.84,
-          "net_pct_gdp": 1.84
+          "net_taxpayer_b": 53.7,
+          "ndis_pct_gdp": 1.76,
+          "net_pct_gdp": 1.76
         },
         {
           "fy": "FY28-29",
-          "ramp_weight": 0.3,
-          "ndis_b": 51.57,
-          "spillover_b": 1.16,
-          "net_taxpayer_b": 52.73,
-          "ndis_pct_gdp": 1.6,
-          "net_pct_gdp": 1.64
+          "s0_budget_b": 53.8,
+          "ramp_weight": 0.5,
+          "ndis_b": 50.5,
+          "spillover_b": 0.09,
+          "net_taxpayer_b": 50.59,
+          "ndis_pct_gdp": 1.57,
+          "net_pct_gdp": 1.57
         },
         {
           "fy": "FY29-30",
-          "ramp_weight": 0.65,
-          "ndis_b": 42.73,
-          "spillover_b": 2.64,
-          "net_taxpayer_b": 45.37,
-          "ndis_pct_gdp": 1.26,
-          "net_pct_gdp": 1.34
+          "s0_budget_b": 54.3,
+          "ramp_weight": 0.85,
+          "ndis_b": 48.64,
+          "spillover_b": 0.15,
+          "net_taxpayer_b": 48.79,
+          "ndis_pct_gdp": 1.43,
+          "net_pct_gdp": 1.44
         },
         {
           "fy": "FY30-31",
-          "ramp_weight": 0.9,
-          "ndis_b": 35.19,
-          "spillover_b": 3.84,
-          "net_taxpayer_b": 39.03,
-          "ndis_pct_gdp": 0.98,
-          "net_pct_gdp": 1.09
+          "s0_budget_b": 54.8,
+          "ramp_weight": 1.0,
+          "ndis_b": 48.08,
+          "spillover_b": 0.18,
+          "net_taxpayer_b": 48.26,
+          "ndis_pct_gdp": 1.34,
+          "net_pct_gdp": 1.35
         },
         {
           "fy": "FY31-32",
+          "s0_budget_b": 57.81,
           "ramp_weight": 1.0,
-          "ndis_b": 32.48,
-          "spillover_b": 4.48,
-          "net_taxpayer_b": 36.96,
-          "ndis_pct_gdp": 0.86,
-          "net_pct_gdp": 0.98
+          "ndis_b": 50.48,
+          "spillover_b": 0.19,
+          "net_taxpayer_b": 50.67,
+          "ndis_pct_gdp": 1.34,
+          "net_pct_gdp": 1.34
         },
         {
           "fy": "FY32-33",
+          "s0_budget_b": 60.99,
           "ramp_weight": 1.0,
-          "ndis_b": 34.17,
-          "spillover_b": 4.7,
-          "net_taxpayer_b": 38.88,
-          "ndis_pct_gdp": 0.86,
-          "net_pct_gdp": 0.98
+          "ndis_b": 53.0,
+          "spillover_b": 0.2,
+          "net_taxpayer_b": 53.2,
+          "ndis_pct_gdp": 1.33,
+          "net_pct_gdp": 1.34
         },
         {
           "fy": "FY33-34",
+          "s0_budget_b": 64.34,
           "ramp_weight": 1.0,
-          "ndis_b": 35.95,
-          "spillover_b": 4.94,
-          "net_taxpayer_b": 40.89,
-          "ndis_pct_gdp": 0.86,
-          "net_pct_gdp": 0.98
+          "ndis_b": 55.65,
+          "spillover_b": 0.21,
+          "net_taxpayer_b": 55.86,
+          "ndis_pct_gdp": 1.33,
+          "net_pct_gdp": 1.33
         },
         {
           "fy": "FY34-35",
+          "s0_budget_b": 67.88,
           "ramp_weight": 1.0,
-          "ndis_b": 37.82,
-          "spillover_b": 5.19,
-          "net_taxpayer_b": 43.0,
-          "ndis_pct_gdp": 0.86,
-          "net_pct_gdp": 0.97
+          "ndis_b": 58.43,
+          "spillover_b": 0.22,
+          "net_taxpayer_b": 58.65,
+          "ndis_pct_gdp": 1.32,
+          "net_pct_gdp": 1.33
         },
         {
           "fy": "FY35-36",
+          "s0_budget_b": 71.61,
           "ramp_weight": 1.0,
-          "ndis_b": 39.78,
-          "spillover_b": 5.45,
-          "net_taxpayer_b": 45.23,
-          "ndis_pct_gdp": 0.85,
-          "net_pct_gdp": 0.97
+          "ndis_b": 61.35,
+          "spillover_b": 0.23,
+          "net_taxpayer_b": 61.58,
+          "ndis_pct_gdp": 1.32,
+          "net_pct_gdp": 1.32
         },
         {
           "fy": "FY36-37",
+          "s0_budget_b": 75.55,
           "ramp_weight": 1.0,
-          "ndis_b": 41.85,
-          "spillover_b": 5.72,
-          "net_taxpayer_b": 47.57,
-          "ndis_pct_gdp": 0.85,
-          "net_pct_gdp": 0.97
+          "ndis_b": 64.42,
+          "spillover_b": 0.24,
+          "net_taxpayer_b": 64.66,
+          "ndis_pct_gdp": 1.31,
+          "net_pct_gdp": 1.32
         }
       ],
-      "statutory_clauses": [
-        "NDIS Act 2013 ss 24-25 (Access & Early Intervention, lines 1047-1095)",
-        "NDIS Act 2013 s 32E (New Framework Reasonable & Necessary Budgets, line 1362)",
-        "NDIS Act 2013 ss 33-34 (Plan Contents & Reasonable/Necessary Entitlement, lines 1545-1660)",
-        "NDIS Act 2013 s 45C (Ministerial Pricing Determinations, lines 2010-2054)",
-        "NDIS Act 2013 s 209 (Intergovernmental State-Consent Rules, line 6051)"
-      ],
-      "requires_state_consent_s209": true,
-      "tech_dependency_note": "None (statutory only)"
+      "tech_dependency_note": "Digital payments only"
     },
     {
-      "id": "S3R_realistic_frontier",
-      "name": "S3-Realistic: Stress-Tested S3 (Casemix SIL + Bundled Allowances)",
-      "target_band": "~2.1x NDIS / ~1.8x Net",
-      "description": "Stress-tests the Exposure Draft Bill for real-world friction: risk-adjusted Casemix SIL tier drift (SIL cut 32%), prospective bundled therapy allowances (-60% via group/digital substitution), partial dilution of means-testing, and state Foundational Supports offset. Steady-state CAGR (5.0%) aligns with s 34AA weighted benchmark (5.1%).",
+      "id": "S2_access_means_bundled_only",
+      "name": "S2: Schedules 1 & 2 Only (Access Reset, Means-Test & Bundled Allowances)",
+      "description": "Isolates the fiscal effect of Schedule 1 (tightened s 24 + tapered EI + Foundational Supports swap) and Schedule 2 (means-test above 150% MEHI + bundled therapy/community allowances), WITHOUT Schedule 3 Casemix SIL commissioning.",
       "ndis_spend_by_bucket_b": {
-        "core_sil": 11.288,
+        "core_sil": 15.77,
         "core_daily_non_sil": 5.111,
         "core_social_civic": 3.052,
         "core_transport_consumables": 0.601,
@@ -523,279 +422,415 @@
         "cb_other": 0.127,
         "capital_at_sda": 1.289
       },
-      "steady_state_ndis_2026_b": 24.86,
-      "ndis_cut_pct": 51.7,
-      "ndis_reduction_factor": 2.07,
+      "steady_state_ndis_2026_b": 29.34,
+      "ndis_cut_pct": 43.0,
+      "ndis_reduction_factor": 1.75,
       "steady_state_spillover_2026_b": {
-        "low": 2.37,
-        "central": 3.83,
-        "high": 5.74
+        "low": 1.48,
+        "central": 2.61,
+        "high": 4.04
       },
       "steady_state_net_2026_b": {
-        "low": 27.23,
-        "central": 28.69,
-        "high": 30.6
+        "low": 30.82,
+        "central": 31.95,
+        "high": 33.38
       },
-      "steady_state_net_savings_2026_b": 22.79,
-      "net_taxpayer_cut_pct": 44.3,
-      "net_reduction_factor": 1.79,
-      "steady_state_ndis_pct_gdp_2026": 0.86,
-      "fy36_ndis_pct_gdp": 0.83,
-      "fy36_net_pct_gdp": 0.95,
-      "nominal_cagr_pct": 5.0,
-      "cumulative_10y_fy27_fy36_ndis_b": 400.6,
-      "cumulative_10y_fy27_fy36_spillover_b": 41.6,
-      "cumulative_10y_fy27_fy36_net_b": 442.1,
+      "net_taxpayer_cut_pct": 37.9,
+      "net_reduction_factor": 1.61,
+      "post_fe_cagr_pct": 4.8,
+      "fy36_ndis_pct_gdp": 0.84,
+      "fy36_net_pct_gdp": 0.92,
+      "cumulative_10y_fy27_fy36_ndis_b": 394.8,
+      "cumulative_10y_fy27_fy36_spillover_b": 25.0,
+      "cumulative_10y_fy27_fy36_net_b": 419.7,
       "yearly_path_fy27_fy36": [
         {
           "fy": "FY27-28",
+          "s0_budget_b": 53.7,
           "ramp_weight": 0.0,
-          "ndis_b": 56.37,
+          "ndis_b": 53.7,
           "spillover_b": 0.0,
-          "net_taxpayer_b": 56.37,
-          "ndis_pct_gdp": 1.84,
-          "net_pct_gdp": 1.84
+          "net_taxpayer_b": 53.7,
+          "ndis_pct_gdp": 1.76,
+          "net_pct_gdp": 1.76
         },
         {
           "fy": "FY28-29",
+          "s0_budget_b": 53.8,
           "ramp_weight": 0.3,
-          "ndis_b": 51.43,
-          "spillover_b": 1.27,
-          "net_taxpayer_b": 52.69,
-          "ndis_pct_gdp": 1.6,
-          "net_pct_gdp": 1.64
+          "ndis_b": 46.86,
+          "spillover_b": 0.82,
+          "net_taxpayer_b": 47.68,
+          "ndis_pct_gdp": 1.45,
+          "net_pct_gdp": 1.48
         },
         {
           "fy": "FY29-30",
+          "s0_budget_b": 54.3,
           "ramp_weight": 0.65,
-          "ndis_b": 42.36,
-          "spillover_b": 2.88,
-          "net_taxpayer_b": 45.24,
-          "ndis_pct_gdp": 1.25,
-          "net_pct_gdp": 1.33
+          "ndis_b": 39.12,
+          "spillover_b": 1.79,
+          "net_taxpayer_b": 40.91,
+          "ndis_pct_gdp": 1.15,
+          "net_pct_gdp": 1.2
         },
         {
           "fy": "FY30-31",
+          "s0_budget_b": 54.8,
           "ramp_weight": 0.9,
-          "ndis_b": 34.6,
-          "spillover_b": 4.19,
-          "net_taxpayer_b": 38.79,
-          "ndis_pct_gdp": 0.97,
-          "net_pct_gdp": 1.08
+          "ndis_b": 33.59,
+          "spillover_b": 2.5,
+          "net_taxpayer_b": 36.09,
+          "ndis_pct_gdp": 0.94,
+          "net_pct_gdp": 1.01
         },
         {
           "fy": "FY31-32",
+          "s0_budget_b": 57.81,
           "ramp_weight": 1.0,
-          "ndis_b": 31.73,
-          "spillover_b": 4.89,
-          "net_taxpayer_b": 36.62,
-          "ndis_pct_gdp": 0.84,
-          "net_pct_gdp": 0.97
+          "ndis_b": 32.73,
+          "spillover_b": 2.92,
+          "net_taxpayer_b": 35.65,
+          "ndis_pct_gdp": 0.87,
+          "net_pct_gdp": 0.95
         },
         {
           "fy": "FY32-33",
+          "s0_budget_b": 60.99,
           "ramp_weight": 1.0,
-          "ndis_b": 33.31,
-          "spillover_b": 5.13,
-          "net_taxpayer_b": 38.45,
-          "ndis_pct_gdp": 0.84,
-          "net_pct_gdp": 0.97
+          "ndis_b": 34.3,
+          "spillover_b": 3.06,
+          "net_taxpayer_b": 37.37,
+          "ndis_pct_gdp": 0.86,
+          "net_pct_gdp": 0.94
         },
         {
           "fy": "FY33-34",
+          "s0_budget_b": 64.34,
           "ramp_weight": 1.0,
-          "ndis_b": 34.98,
-          "spillover_b": 5.39,
-          "net_taxpayer_b": 40.37,
-          "ndis_pct_gdp": 0.83,
-          "net_pct_gdp": 0.96
+          "ndis_b": 35.95,
+          "spillover_b": 3.22,
+          "net_taxpayer_b": 39.16,
+          "ndis_pct_gdp": 0.86,
+          "net_pct_gdp": 0.93
         },
         {
           "fy": "FY34-35",
+          "s0_budget_b": 67.88,
           "ramp_weight": 1.0,
-          "ndis_b": 36.73,
-          "spillover_b": 5.66,
-          "net_taxpayer_b": 42.39,
-          "ndis_pct_gdp": 0.83,
-          "net_pct_gdp": 0.96
+          "ndis_b": 37.67,
+          "spillover_b": 3.38,
+          "net_taxpayer_b": 41.05,
+          "ndis_pct_gdp": 0.85,
+          "net_pct_gdp": 0.93
         },
         {
           "fy": "FY35-36",
+          "s0_budget_b": 71.61,
           "ramp_weight": 1.0,
-          "ndis_b": 38.57,
-          "spillover_b": 5.94,
-          "net_taxpayer_b": 44.51,
-          "ndis_pct_gdp": 0.83,
-          "net_pct_gdp": 0.96
+          "ndis_b": 39.48,
+          "spillover_b": 3.55,
+          "net_taxpayer_b": 43.03,
+          "ndis_pct_gdp": 0.85,
+          "net_pct_gdp": 0.92
         },
         {
           "fy": "FY36-37",
+          "s0_budget_b": 75.55,
           "ramp_weight": 1.0,
-          "ndis_b": 40.49,
-          "spillover_b": 6.24,
-          "net_taxpayer_b": 46.73,
-          "ndis_pct_gdp": 0.83,
-          "net_pct_gdp": 0.95
+          "ndis_b": 41.38,
+          "spillover_b": 3.72,
+          "net_taxpayer_b": 45.1,
+          "ndis_pct_gdp": 0.84,
+          "net_pct_gdp": 0.92
         }
       ],
-      "statutory_clauses": [
-        "NDIS Act 2013 ss 24-25 (Access & Early Intervention, lines 1047-1095)",
-        "NDIS Act 2013 s 32E (New Framework Reasonable & Necessary Budgets, line 1362)",
-        "NDIS Act 2013 ss 33-34 (Plan Contents & Reasonable/Necessary Entitlement, lines 1545-1660)",
-        "NDIS Act 2013 ss 43-45 (Plan Management & Self-Management, lines 1814-2009)",
-        "NDIS Act 2013 s 45C (Ministerial Pricing Determinations, lines 2010-2054)",
-        "NDIS Act 2013 s 209 (Intergovernmental State-Consent Rules, line 6051)"
-      ],
-      "requires_state_consent_s209": true,
-      "tech_dependency_note": "Ambient sensors + digital/group therapy"
+      "tech_dependency_note": "Digital/group therapy"
     },
     {
-      "id": "S3_optimal_net_frontier",
-      "name": "S3-Ceiling: Upper-Bound Parametric Stress Test (Full Casemix + Reset)",
-      "target_band": "~3.6x NDIS / ~2.8x Net",
-      "description": "Un-diluted parametric upper bound combining S2 reset with RPI-X Casemix SIL commissioning (-58% SIL cost via flexible shared/host-family/assistive-tech delivery), bundled therapy & community dollar allowances (-75% CB therapy), and Agency Digital Direct-Pay (-88% intermediaries).",
+      "id": "S3R_realistic_package",
+      "name": "S3-Realistic: Full Bill (Sch 1-5, Bottom-Up Casemix SIL)",
+      "description": "Full Exposure Draft Bill combining S2 with Schedule 3 Bottom-Up 5-Tier Casemix SIL (computed from Rule 2 tier prices x 36,874 residents = $11.87B, avg $321,875/resident, -28.5%) and SDA/SIL structural separation.",
       "ndis_spend_by_bucket_b": {
-        "core_sil": 6.972,
-        "core_daily_non_sil": 2.555,
-        "core_social_civic": 0.977,
-        "core_transport_consumables": 0.376,
-        "cb_therapy": 1.491,
-        "cb_relationships": 0.32,
-        "cb_intermediaries": 0.226,
-        "cb_other": 0.051,
+        "core_sil": 11.869,
+        "core_daily_non_sil": 5.111,
+        "core_social_civic": 3.052,
+        "core_transport_consumables": 0.601,
+        "cb_therapy": 2.386,
+        "cb_relationships": 0.534,
+        "cb_intermediaries": 0.471,
+        "cb_other": 0.127,
         "capital_at_sda": 1.289
       },
-      "steady_state_ndis_2026_b": 14.26,
-      "ndis_cut_pct": 72.3,
-      "ndis_reduction_factor": 3.61,
+      "steady_state_ndis_2026_b": 25.44,
+      "ndis_cut_pct": 50.6,
+      "ndis_reduction_factor": 2.02,
       "steady_state_spillover_2026_b": {
-        "low": 2.2,
-        "central": 3.6,
-        "high": 5.41
+        "low": 1.96,
+        "central": 3.26,
+        "high": 4.95
       },
       "steady_state_net_2026_b": {
-        "low": 16.46,
-        "central": 17.86,
-        "high": 19.67
+        "low": 27.4,
+        "central": 28.7,
+        "high": 30.39
       },
-      "steady_state_net_savings_2026_b": 33.62,
-      "net_taxpayer_cut_pct": 65.3,
-      "net_reduction_factor": 2.88,
-      "steady_state_ndis_pct_gdp_2026": 0.49,
-      "fy36_ndis_pct_gdp": 0.45,
-      "fy36_net_pct_gdp": 0.57,
-      "nominal_cagr_pct": 4.5,
-      "cumulative_10y_fy27_fy36_ndis_b": 280.5,
-      "cumulative_10y_fy27_fy36_spillover_b": 39.1,
-      "cumulative_10y_fy27_fy36_net_b": 319.6,
+      "net_taxpayer_cut_pct": 44.2,
+      "net_reduction_factor": 1.79,
+      "post_fe_cagr_pct": 4.6,
+      "fy36_ndis_pct_gdp": 0.72,
+      "fy36_net_pct_gdp": 0.82,
+      "cumulative_10y_fy27_fy36_ndis_b": 356.4,
+      "cumulative_10y_fy27_fy36_spillover_b": 31.2,
+      "cumulative_10y_fy27_fy36_net_b": 387.5,
       "yearly_path_fy27_fy36": [
         {
           "fy": "FY27-28",
+          "s0_budget_b": 53.7,
           "ramp_weight": 0.0,
-          "ndis_b": 56.37,
+          "ndis_b": 53.7,
           "spillover_b": 0.0,
-          "net_taxpayer_b": 56.37,
-          "ndis_pct_gdp": 1.84,
-          "net_pct_gdp": 1.84
+          "net_taxpayer_b": 53.7,
+          "ndis_pct_gdp": 1.76,
+          "net_pct_gdp": 1.76
         },
         {
           "fy": "FY28-29",
+          "s0_budget_b": 53.8,
           "ramp_weight": 0.3,
-          "ndis_b": 47.88,
-          "spillover_b": 1.19,
-          "net_taxpayer_b": 49.07,
-          "ndis_pct_gdp": 1.49,
-          "net_pct_gdp": 1.52
+          "ndis_b": 45.64,
+          "spillover_b": 1.02,
+          "net_taxpayer_b": 46.66,
+          "ndis_pct_gdp": 1.42,
+          "net_pct_gdp": 1.45
         },
         {
           "fy": "FY29-30",
+          "s0_budget_b": 54.3,
           "ramp_weight": 0.65,
-          "ndis_b": 34.23,
-          "spillover_b": 2.71,
-          "net_taxpayer_b": 36.94,
-          "ndis_pct_gdp": 1.01,
-          "net_pct_gdp": 1.09
+          "ndis_b": 36.45,
+          "spillover_b": 2.24,
+          "net_taxpayer_b": 38.68,
+          "ndis_pct_gdp": 1.07,
+          "net_pct_gdp": 1.14
         },
         {
           "fy": "FY30-31",
+          "s0_budget_b": 54.8,
           "ramp_weight": 0.9,
-          "ndis_b": 22.71,
-          "spillover_b": 3.94,
-          "net_taxpayer_b": 26.64,
-          "ndis_pct_gdp": 0.63,
+          "ndis_b": 29.85,
+          "spillover_b": 3.12,
+          "net_taxpayer_b": 32.98,
+          "ndis_pct_gdp": 0.83,
+          "net_pct_gdp": 0.92
+        },
+        {
+          "fy": "FY31-32",
+          "s0_budget_b": 57.81,
+          "ramp_weight": 1.0,
+          "ndis_b": 28.33,
+          "spillover_b": 3.64,
+          "net_taxpayer_b": 31.97,
+          "ndis_pct_gdp": 0.75,
+          "net_pct_gdp": 0.85
+        },
+        {
+          "fy": "FY32-33",
+          "s0_budget_b": 60.99,
+          "ramp_weight": 1.0,
+          "ndis_b": 29.63,
+          "spillover_b": 3.83,
+          "net_taxpayer_b": 33.46,
+          "ndis_pct_gdp": 0.75,
+          "net_pct_gdp": 0.84
+        },
+        {
+          "fy": "FY33-34",
+          "s0_budget_b": 64.34,
+          "ramp_weight": 1.0,
+          "ndis_b": 30.99,
+          "spillover_b": 4.02,
+          "net_taxpayer_b": 35.01,
+          "ndis_pct_gdp": 0.74,
+          "net_pct_gdp": 0.84
+        },
+        {
+          "fy": "FY34-35",
+          "s0_budget_b": 67.88,
+          "ramp_weight": 1.0,
+          "ndis_b": 32.42,
+          "spillover_b": 4.22,
+          "net_taxpayer_b": 36.64,
+          "ndis_pct_gdp": 0.73,
+          "net_pct_gdp": 0.83
+        },
+        {
+          "fy": "FY35-36",
+          "s0_budget_b": 71.61,
+          "ramp_weight": 1.0,
+          "ndis_b": 33.91,
+          "spillover_b": 4.43,
+          "net_taxpayer_b": 38.34,
+          "ndis_pct_gdp": 0.73,
+          "net_pct_gdp": 0.82
+        },
+        {
+          "fy": "FY36-37",
+          "s0_budget_b": 75.55,
+          "ramp_weight": 1.0,
+          "ndis_b": 35.47,
+          "spillover_b": 4.65,
+          "net_taxpayer_b": 40.12,
+          "ndis_pct_gdp": 0.72,
+          "net_pct_gdp": 0.82
+        }
+      ],
+      "tech_dependency_note": "Casemix + optional sensors + digital/group"
+    },
+    {
+      "id": "S3_ceiling_package",
+      "name": "S3-Ceiling: Upper-Bound Parametric Stress Test (Bottom-Up Casemix SIL)",
+      "description": "Upper-bound stress test with higher Tier 1-3 adoption in 5-Tier Casemix SIL (computed = $10.10B, avg $273,774/resident, -39.2%) and tighter non-SIL bundled allowances.",
+      "ndis_spend_by_bucket_b": {
+        "core_sil": 10.094,
+        "core_daily_non_sil": 3.067,
+        "core_social_civic": 1.465,
+        "core_transport_consumables": 0.451,
+        "cb_therapy": 1.491,
+        "cb_relationships": 0.374,
+        "cb_intermediaries": 0.283,
+        "cb_other": 0.076,
+        "capital_at_sda": 1.289
+      },
+      "steady_state_ndis_2026_b": 18.59,
+      "ndis_cut_pct": 63.9,
+      "ndis_reduction_factor": 2.77,
+      "steady_state_spillover_2026_b": {
+        "low": 2.03,
+        "central": 3.4,
+        "high": 5.16
+      },
+      "steady_state_net_2026_b": {
+        "low": 20.62,
+        "central": 21.99,
+        "high": 23.75
+      },
+      "net_taxpayer_cut_pct": 57.3,
+      "net_reduction_factor": 2.34,
+      "post_fe_cagr_pct": 4.3,
+      "fy36_ndis_pct_gdp": 0.52,
+      "fy36_net_pct_gdp": 0.62,
+      "cumulative_10y_fy27_fy36_ndis_b": 290.2,
+      "cumulative_10y_fy27_fy36_spillover_b": 32.5,
+      "cumulative_10y_fy27_fy36_net_b": 322.7,
+      "yearly_path_fy27_fy36": [
+        {
+          "fy": "FY27-28",
+          "s0_budget_b": 53.7,
+          "ramp_weight": 0.0,
+          "ndis_b": 53.7,
+          "spillover_b": 0.0,
+          "net_taxpayer_b": 53.7,
+          "ndis_pct_gdp": 1.76,
+          "net_pct_gdp": 1.76
+        },
+        {
+          "fy": "FY28-29",
+          "s0_budget_b": 53.8,
+          "ramp_weight": 0.3,
+          "ndis_b": 43.49,
+          "spillover_b": 1.07,
+          "net_taxpayer_b": 44.55,
+          "ndis_pct_gdp": 1.35,
+          "net_pct_gdp": 1.38
+        },
+        {
+          "fy": "FY29-30",
+          "s0_budget_b": 54.3,
+          "ramp_weight": 0.65,
+          "ndis_b": 31.75,
+          "spillover_b": 2.33,
+          "net_taxpayer_b": 34.08,
+          "ndis_pct_gdp": 0.94,
+          "net_pct_gdp": 1.0
+        },
+        {
+          "fy": "FY30-31",
+          "s0_budget_b": 54.8,
+          "ramp_weight": 0.9,
+          "ndis_b": 23.29,
+          "spillover_b": 3.26,
+          "net_taxpayer_b": 26.55,
+          "ndis_pct_gdp": 0.65,
           "net_pct_gdp": 0.74
         },
         {
           "fy": "FY31-32",
+          "s0_budget_b": 57.81,
           "ramp_weight": 1.0,
-          "ndis_b": 17.77,
-          "spillover_b": 4.59,
-          "net_taxpayer_b": 22.37,
-          "ndis_pct_gdp": 0.47,
-          "net_pct_gdp": 0.59
+          "ndis_b": 20.64,
+          "spillover_b": 3.8,
+          "net_taxpayer_b": 24.44,
+          "ndis_pct_gdp": 0.55,
+          "net_pct_gdp": 0.65
         },
         {
           "fy": "FY32-33",
+          "s0_budget_b": 60.99,
           "ramp_weight": 1.0,
-          "ndis_b": 18.57,
-          "spillover_b": 4.82,
-          "net_taxpayer_b": 23.39,
-          "ndis_pct_gdp": 0.47,
-          "net_pct_gdp": 0.59
+          "ndis_b": 21.53,
+          "spillover_b": 3.99,
+          "net_taxpayer_b": 25.52,
+          "ndis_pct_gdp": 0.54,
+          "net_pct_gdp": 0.64
         },
         {
           "fy": "FY33-34",
+          "s0_budget_b": 64.34,
           "ramp_weight": 1.0,
-          "ndis_b": 19.41,
-          "spillover_b": 5.07,
-          "net_taxpayer_b": 24.47,
-          "ndis_pct_gdp": 0.46,
-          "net_pct_gdp": 0.58
+          "ndis_b": 22.45,
+          "spillover_b": 4.19,
+          "net_taxpayer_b": 26.64,
+          "ndis_pct_gdp": 0.54,
+          "net_pct_gdp": 0.64
         },
         {
           "fy": "FY34-35",
+          "s0_budget_b": 67.88,
           "ramp_weight": 1.0,
-          "ndis_b": 20.28,
-          "spillover_b": 5.32,
-          "net_taxpayer_b": 25.6,
-          "ndis_pct_gdp": 0.46,
-          "net_pct_gdp": 0.58
+          "ndis_b": 23.42,
+          "spillover_b": 4.4,
+          "net_taxpayer_b": 27.82,
+          "ndis_pct_gdp": 0.53,
+          "net_pct_gdp": 0.63
         },
         {
           "fy": "FY35-36",
+          "s0_budget_b": 71.61,
           "ramp_weight": 1.0,
-          "ndis_b": 21.19,
-          "spillover_b": 5.58,
-          "net_taxpayer_b": 26.78,
-          "ndis_pct_gdp": 0.46,
-          "net_pct_gdp": 0.58
+          "ndis_b": 24.42,
+          "spillover_b": 4.62,
+          "net_taxpayer_b": 29.04,
+          "ndis_pct_gdp": 0.52,
+          "net_pct_gdp": 0.62
         },
         {
           "fy": "FY36-37",
+          "s0_budget_b": 75.55,
           "ramp_weight": 1.0,
-          "ndis_b": 22.15,
-          "spillover_b": 5.86,
-          "net_taxpayer_b": 28.01,
-          "ndis_pct_gdp": 0.45,
-          "net_pct_gdp": 0.57
+          "ndis_b": 25.47,
+          "spillover_b": 4.85,
+          "net_taxpayer_b": 30.32,
+          "ndis_pct_gdp": 0.52,
+          "net_pct_gdp": 0.62
         }
       ],
-      "statutory_clauses": [
-        "NDIS Act 2013 ss 24-25 (Access & Early Intervention, lines 1047-1095)",
-        "NDIS Act 2013 s 32E (New Framework Reasonable & Necessary Budgets, line 1362)",
-        "NDIS Act 2013 ss 33-34 (Plan Contents & Reasonable/Necessary Entitlement, lines 1545-1660)",
-        "NDIS Act 2013 ss 43-45 (Plan Management & Self-Management, lines 1814-2009)",
-        "NDIS Act 2013 s 45C (Ministerial Pricing Determinations, lines 2010-2054)",
-        "NDIS Act 2013 s 209 (Intergovernmental State-Consent Rules, line 6051)"
-      ],
-      "requires_state_consent_s209": true,
-      "tech_dependency_note": "Ambient sensors + high digital/group adoption"
+      "tech_dependency_note": "High shared/home-share + digital/group"
     },
     {
       "id": "S4_10x_legal_only",
       "name": "S4: 10x NDIS Cut \u2014 Legal/Fiscal Rationing Only (No Robotics)",
-      "target_band": "9.8x NDIS cut (-90%)",
-      "description": "Hard statutory cap shrinking NDIS to ~$5.2B/yr by cutting even profound SIL (-78%) and non-SIL daily care (-92%) without physical automation. Illustrates hospital & carer-welfare spillover bounce-back.",
+      "description": "Hard cap shrinking NDIS to ~$5.2B/yr by slashing SIL (-78%) without physical automation, illustrating the hospital & carer-welfare spillover wall.",
       "ndis_spend_by_bucket_b": {
         "core_sil": 3.652,
         "core_daily_non_sil": 0.818,
@@ -820,261 +855,122 @@
         "central": 20.79,
         "high": 27.66
       },
-      "steady_state_net_savings_2026_b": 30.69,
       "net_taxpayer_cut_pct": 59.6,
       "net_reduction_factor": 2.48,
-      "steady_state_ndis_pct_gdp_2026": 0.18,
-      "fy36_ndis_pct_gdp": 0.15,
-      "fy36_net_pct_gdp": 0.67,
-      "nominal_cagr_pct": 3.5,
-      "cumulative_10y_fy27_fy36_ndis_b": 182.2,
-      "cumulative_10y_fy27_fy36_spillover_b": 169.0,
-      "cumulative_10y_fy27_fy36_net_b": 351.1,
-      "yearly_path_fy27_fy36": [
-        {
-          "fy": "FY27-28",
-          "ramp_weight": 0.0,
-          "ndis_b": 56.37,
-          "spillover_b": 0.0,
-          "net_taxpayer_b": 56.37,
-          "ndis_pct_gdp": 1.84,
-          "net_pct_gdp": 1.84
-        },
-        {
-          "fy": "FY28-29",
-          "ramp_weight": 0.3,
-          "ndis_b": 44.88,
-          "spillover_b": 5.15,
-          "net_taxpayer_b": 50.03,
-          "ndis_pct_gdp": 1.39,
-          "net_pct_gdp": 1.55
-        },
-        {
-          "fy": "FY29-30",
-          "ramp_weight": 0.65,
-          "ndis_b": 27.42,
-          "spillover_b": 11.71,
-          "net_taxpayer_b": 39.13,
-          "ndis_pct_gdp": 0.81,
-          "net_pct_gdp": 1.15
-        },
-        {
-          "fy": "FY30-31",
-          "ramp_weight": 0.9,
-          "ndis_b": 12.8,
-          "spillover_b": 17.02,
-          "net_taxpayer_b": 29.82,
-          "ndis_pct_gdp": 0.36,
-          "net_pct_gdp": 0.83
-        },
-        {
-          "fy": "FY31-32",
-          "ramp_weight": 1.0,
-          "ndis_b": 6.21,
-          "spillover_b": 19.86,
-          "net_taxpayer_b": 26.07,
-          "ndis_pct_gdp": 0.16,
-          "net_pct_gdp": 0.69
-        },
-        {
-          "fy": "FY32-33",
-          "ramp_weight": 1.0,
-          "ndis_b": 6.43,
-          "spillover_b": 20.85,
-          "net_taxpayer_b": 27.28,
-          "ndis_pct_gdp": 0.16,
-          "net_pct_gdp": 0.69
-        },
-        {
-          "fy": "FY33-34",
-          "ramp_weight": 1.0,
-          "ndis_b": 6.65,
-          "spillover_b": 21.89,
-          "net_taxpayer_b": 28.55,
-          "ndis_pct_gdp": 0.16,
-          "net_pct_gdp": 0.68
-        },
-        {
-          "fy": "FY34-35",
-          "ramp_weight": 1.0,
-          "ndis_b": 6.89,
-          "spillover_b": 22.99,
-          "net_taxpayer_b": 29.88,
-          "ndis_pct_gdp": 0.16,
-          "net_pct_gdp": 0.68
-        },
-        {
-          "fy": "FY35-36",
-          "ramp_weight": 1.0,
-          "ndis_b": 7.13,
-          "spillover_b": 24.14,
-          "net_taxpayer_b": 31.27,
-          "ndis_pct_gdp": 0.15,
-          "net_pct_gdp": 0.67
-        },
-        {
-          "fy": "FY36-37",
-          "ramp_weight": 1.0,
-          "ndis_b": 7.38,
-          "spillover_b": 25.35,
-          "net_taxpayer_b": 32.72,
-          "ndis_pct_gdp": 0.15,
-          "net_pct_gdp": 0.67
-        }
-      ],
-      "statutory_clauses": [
-        "NDIS Act 2013 ss 24-25 (Access & Early Intervention, lines 1047-1095)",
-        "NDIS Act 2013 ss 33-34 (Plan Contents & Reasonable/Necessary Entitlement, lines 1545-1660)",
-        "Hard statutory appropriation cap repealing uncapped s 34 entitlement"
-      ],
-      "requires_state_consent_s209": true,
-      "tech_dependency_note": "None (severe spillover)"
-    },
-    {
-      "id": "S5_10x_robotics_ai",
-      "name": "S5: 10x NDIS Cut \u2014 Future Autonomous Physical Care Robotics",
-      "target_band": "9.3x NDIS cut (-89%)",
-      "description": "Same ~$5.5B NDIS spend as S4, assuming future commercial autonomous physical care robotics + ambient systems substitute 85% of 1:1 human daily & SIL care hours.",
-      "ndis_spend_by_bucket_b": {
-        "core_sil": 2.49,
-        "core_daily_non_sil": 1.022,
-        "core_social_civic": 0.488,
-        "core_transport_consumables": 0.225,
-        "cb_therapy": 0.298,
-        "cb_relationships": 0.128,
-        "cb_intermediaries": 0.094,
-        "cb_other": 0.025,
-        "capital_at_sda": 0.758
-      },
-      "steady_state_ndis_2026_b": 5.53,
-      "ndis_cut_pct": 89.3,
-      "ndis_reduction_factor": 9.31,
-      "steady_state_spillover_2026_b": {
-        "low": 1.06,
-        "central": 1.59,
-        "high": 2.28
-      },
-      "steady_state_net_2026_b": {
-        "low": 6.59,
-        "central": 7.12,
-        "high": 7.81
-      },
-      "steady_state_net_savings_2026_b": 44.36,
-      "net_taxpayer_cut_pct": 86.2,
-      "net_reduction_factor": 7.23,
-      "steady_state_ndis_pct_gdp_2026": 0.19,
+      "post_fe_cagr_pct": 3.5,
       "fy36_ndis_pct_gdp": 0.14,
-      "fy36_net_pct_gdp": 0.2,
-      "nominal_cagr_pct": 2.5,
-      "cumulative_10y_fy27_fy36_ndis_b": 181.7,
-      "cumulative_10y_fy27_fy36_spillover_b": 17.3,
-      "cumulative_10y_fy27_fy36_net_b": 199.0,
+      "fy36_net_pct_gdp": 0.59,
+      "cumulative_10y_fy27_fy36_ndis_b": 163.8,
+      "cumulative_10y_fy27_fy36_spillover_b": 148.8,
+      "cumulative_10y_fy27_fy36_net_b": 312.6,
       "yearly_path_fy27_fy36": [
         {
           "fy": "FY27-28",
+          "s0_budget_b": 53.7,
           "ramp_weight": 0.0,
-          "ndis_b": 56.37,
+          "ndis_b": 53.7,
           "spillover_b": 0.0,
-          "net_taxpayer_b": 56.37,
-          "ndis_pct_gdp": 1.84,
-          "net_pct_gdp": 1.84
+          "net_taxpayer_b": 53.7,
+          "ndis_pct_gdp": 1.76,
+          "net_pct_gdp": 1.76
         },
         {
           "fy": "FY28-29",
+          "s0_budget_b": 53.8,
           "ramp_weight": 0.3,
-          "ndis_b": 44.95,
-          "spillover_b": 0.53,
-          "net_taxpayer_b": 45.47,
-          "ndis_pct_gdp": 1.4,
-          "net_pct_gdp": 1.41
+          "ndis_b": 39.3,
+          "spillover_b": 4.88,
+          "net_taxpayer_b": 44.18,
+          "ndis_pct_gdp": 1.22,
+          "net_pct_gdp": 1.37
         },
         {
           "fy": "FY29-30",
+          "s0_budget_b": 54.3,
           "ramp_weight": 0.65,
-          "ndis_b": 27.53,
-          "spillover_b": 1.2,
-          "net_taxpayer_b": 28.72,
-          "ndis_pct_gdp": 0.81,
-          "net_pct_gdp": 0.85
+          "ndis_b": 22.59,
+          "spillover_b": 10.67,
+          "net_taxpayer_b": 33.26,
+          "ndis_pct_gdp": 0.67,
+          "net_pct_gdp": 0.98
         },
         {
           "fy": "FY30-31",
+          "s0_budget_b": 54.8,
           "ramp_weight": 0.9,
-          "ndis_b": 12.89,
-          "spillover_b": 1.74,
-          "net_taxpayer_b": 14.63,
-          "ndis_pct_gdp": 0.36,
-          "net_pct_gdp": 0.41
+          "ndis_b": 10.49,
+          "spillover_b": 14.91,
+          "net_taxpayer_b": 25.4,
+          "ndis_pct_gdp": 0.29,
+          "net_pct_gdp": 0.71
         },
         {
           "fy": "FY31-32",
+          "s0_budget_b": 57.81,
           "ramp_weight": 1.0,
-          "ndis_b": 6.26,
-          "spillover_b": 2.03,
-          "net_taxpayer_b": 8.29,
-          "ndis_pct_gdp": 0.17,
-          "net_pct_gdp": 0.22
+          "ndis_b": 5.76,
+          "spillover_b": 17.39,
+          "net_taxpayer_b": 23.15,
+          "ndis_pct_gdp": 0.15,
+          "net_pct_gdp": 0.61
         },
         {
           "fy": "FY32-33",
+          "s0_budget_b": 60.99,
           "ramp_weight": 1.0,
-          "ndis_b": 6.41,
-          "spillover_b": 2.13,
-          "net_taxpayer_b": 8.54,
-          "ndis_pct_gdp": 0.16,
-          "net_pct_gdp": 0.21
+          "ndis_b": 5.96,
+          "spillover_b": 18.26,
+          "net_taxpayer_b": 24.23,
+          "ndis_pct_gdp": 0.15,
+          "net_pct_gdp": 0.61
         },
         {
           "fy": "FY33-34",
+          "s0_budget_b": 64.34,
           "ramp_weight": 1.0,
-          "ndis_b": 6.57,
-          "spillover_b": 2.24,
-          "net_taxpayer_b": 8.81,
-          "ndis_pct_gdp": 0.16,
-          "net_pct_gdp": 0.21
+          "ndis_b": 6.17,
+          "spillover_b": 19.17,
+          "net_taxpayer_b": 25.35,
+          "ndis_pct_gdp": 0.15,
+          "net_pct_gdp": 0.6
         },
         {
           "fy": "FY34-35",
+          "s0_budget_b": 67.88,
           "ramp_weight": 1.0,
-          "ndis_b": 6.74,
-          "spillover_b": 2.35,
-          "net_taxpayer_b": 9.09,
-          "ndis_pct_gdp": 0.15,
-          "net_pct_gdp": 0.21
+          "ndis_b": 6.39,
+          "spillover_b": 20.13,
+          "net_taxpayer_b": 26.52,
+          "ndis_pct_gdp": 0.14,
+          "net_pct_gdp": 0.6
         },
         {
           "fy": "FY35-36",
+          "s0_budget_b": 71.61,
           "ramp_weight": 1.0,
-          "ndis_b": 6.91,
-          "spillover_b": 2.47,
-          "net_taxpayer_b": 9.37,
-          "ndis_pct_gdp": 0.15,
-          "net_pct_gdp": 0.2
+          "ndis_b": 6.61,
+          "spillover_b": 21.14,
+          "net_taxpayer_b": 27.75,
+          "ndis_pct_gdp": 0.14,
+          "net_pct_gdp": 0.6
         },
         {
           "fy": "FY36-37",
+          "s0_budget_b": 75.55,
           "ramp_weight": 1.0,
-          "ndis_b": 7.08,
-          "spillover_b": 2.59,
-          "net_taxpayer_b": 9.67,
+          "ndis_b": 6.84,
+          "spillover_b": 22.2,
+          "net_taxpayer_b": 29.04,
           "ndis_pct_gdp": 0.14,
-          "net_pct_gdp": 0.2
+          "net_pct_gdp": 0.59
         }
       ],
-      "statutory_clauses": [
-        "NDIS Act 2013 s 32E (New Framework Reasonable & Necessary Budgets, line 1362)",
-        "NDIS Act 2013 ss 33-34 (Plan Contents & Reasonable/Necessary Entitlement, lines 1545-1660)",
-        "NDIS Act 2013 s 45C (Ministerial Pricing Determinations, lines 2010-2054)",
-        "Capital/Robotics Leasing Framework replacing hourly DSW billing"
-      ],
-      "requires_state_consent_s209": true,
-      "tech_dependency_note": "**Unproven (Physical Robotics)**"
+      "tech_dependency_note": "None (severe hospital spillover)"
     },
     {
       "id": "S6_100x_repeal_equipment_only",
       "name": "S6: 100x NDIS Cut \u2014 Repeal Chapter 3 (Equipment-Only Grant Fund)",
-      "target_band": "99x NDIS cut (-99%)",
-      "description": "Repeals Chapter 3 individualised NDIS plans entirely, leaving a ~$0.52B/yr federal Assistive Technology & Home Modification grant fund. All personal care shifts back onto hospitals, aged care, DSP, and unpaid families.",
+      "description": "Repeals Chapter 3 individualised NDIS plans entirely, leaving a ~$0.52B/yr federal equipment grant fund.",
       "ndis_spend_by_bucket_b": {
         "core_sil": 0.0,
         "core_daily_non_sil": 0.0,
@@ -1099,114 +995,117 @@
         "central": 21.22,
         "high": 30.15
       },
-      "steady_state_net_savings_2026_b": 30.26,
       "net_taxpayer_cut_pct": 58.8,
       "net_reduction_factor": 2.43,
-      "steady_state_ndis_pct_gdp_2026": 0.02,
+      "post_fe_cagr_pct": 3.0,
       "fy36_ndis_pct_gdp": 0.01,
-      "fy36_net_pct_gdp": 0.7,
-      "nominal_cagr_pct": 3.0,
-      "cumulative_10y_fy27_fy36_ndis_b": 135.6,
-      "cumulative_10y_fy27_fy36_spillover_b": 224.8,
-      "cumulative_10y_fy27_fy36_net_b": 360.4,
+      "fy36_net_pct_gdp": 0.62,
+      "cumulative_10y_fy27_fy36_ndis_b": 120.6,
+      "cumulative_10y_fy27_fy36_spillover_b": 197.9,
+      "cumulative_10y_fy27_fy36_net_b": 318.4,
       "yearly_path_fy27_fy36": [
         {
           "fy": "FY27-28",
+          "s0_budget_b": 53.7,
           "ramp_weight": 0.0,
-          "ndis_b": 56.37,
+          "ndis_b": 53.7,
           "spillover_b": 0.0,
-          "net_taxpayer_b": 56.37,
-          "ndis_pct_gdp": 1.84,
-          "net_pct_gdp": 1.84
+          "net_taxpayer_b": 53.7,
+          "ndis_pct_gdp": 1.76,
+          "net_pct_gdp": 1.76
         },
         {
           "fy": "FY28-29",
+          "s0_budget_b": 53.8,
           "ramp_weight": 0.3,
-          "ndis_b": 43.37,
-          "spillover_b": 6.85,
-          "net_taxpayer_b": 50.22,
-          "ndis_pct_gdp": 1.35,
-          "net_pct_gdp": 1.56
+          "ndis_b": 37.82,
+          "spillover_b": 6.49,
+          "net_taxpayer_b": 44.31,
+          "ndis_pct_gdp": 1.17,
+          "net_pct_gdp": 1.38
         },
         {
           "fy": "FY29-30",
+          "s0_budget_b": 54.3,
           "ramp_weight": 0.65,
-          "ndis_b": 24.02,
-          "spillover_b": 15.58,
-          "net_taxpayer_b": 39.6,
-          "ndis_pct_gdp": 0.71,
-          "net_pct_gdp": 1.17
+          "ndis_b": 19.36,
+          "spillover_b": 14.19,
+          "net_taxpayer_b": 33.55,
+          "ndis_pct_gdp": 0.57,
+          "net_pct_gdp": 0.99
         },
         {
           "fy": "FY30-31",
+          "s0_budget_b": 54.8,
           "ramp_weight": 0.9,
-          "ndis_b": 7.93,
-          "spillover_b": 22.64,
-          "net_taxpayer_b": 30.57,
-          "ndis_pct_gdp": 0.22,
-          "net_pct_gdp": 0.85
-        },
-        {
-          "fy": "FY31-32",
-          "ramp_weight": 1.0,
-          "ndis_b": 0.6,
-          "spillover_b": 26.42,
-          "net_taxpayer_b": 27.02,
-          "ndis_pct_gdp": 0.02,
+          "ndis_b": 5.98,
+          "spillover_b": 19.83,
+          "net_taxpayer_b": 25.81,
+          "ndis_pct_gdp": 0.17,
           "net_pct_gdp": 0.72
         },
         {
-          "fy": "FY32-33",
+          "fy": "FY31-32",
+          "s0_budget_b": 57.81,
           "ramp_weight": 1.0,
-          "ndis_b": 0.62,
-          "spillover_b": 27.74,
-          "net_taxpayer_b": 28.36,
+          "ndis_b": 0.57,
+          "spillover_b": 23.14,
+          "net_taxpayer_b": 23.71,
           "ndis_pct_gdp": 0.02,
-          "net_pct_gdp": 0.71
+          "net_pct_gdp": 0.63
+        },
+        {
+          "fy": "FY32-33",
+          "s0_budget_b": 60.99,
+          "ramp_weight": 1.0,
+          "ndis_b": 0.59,
+          "spillover_b": 24.29,
+          "net_taxpayer_b": 24.88,
+          "ndis_pct_gdp": 0.01,
+          "net_pct_gdp": 0.63
         },
         {
           "fy": "FY33-34",
+          "s0_budget_b": 64.34,
           "ramp_weight": 1.0,
-          "ndis_b": 0.64,
-          "spillover_b": 29.13,
-          "net_taxpayer_b": 29.77,
-          "ndis_pct_gdp": 0.02,
-          "net_pct_gdp": 0.71
+          "ndis_b": 0.6,
+          "spillover_b": 25.51,
+          "net_taxpayer_b": 26.11,
+          "ndis_pct_gdp": 0.01,
+          "net_pct_gdp": 0.62
         },
         {
           "fy": "FY34-35",
+          "s0_budget_b": 67.88,
           "ramp_weight": 1.0,
-          "ndis_b": 0.66,
-          "spillover_b": 30.58,
-          "net_taxpayer_b": 31.24,
+          "ndis_b": 0.62,
+          "spillover_b": 26.78,
+          "net_taxpayer_b": 27.41,
           "ndis_pct_gdp": 0.01,
-          "net_pct_gdp": 0.71
+          "net_pct_gdp": 0.62
         },
         {
           "fy": "FY35-36",
+          "s0_budget_b": 71.61,
           "ramp_weight": 1.0,
-          "ndis_b": 0.68,
-          "spillover_b": 32.11,
-          "net_taxpayer_b": 32.79,
+          "ndis_b": 0.64,
+          "spillover_b": 28.12,
+          "net_taxpayer_b": 28.76,
           "ndis_pct_gdp": 0.01,
-          "net_pct_gdp": 0.7
+          "net_pct_gdp": 0.62
         },
         {
           "fy": "FY36-37",
+          "s0_budget_b": 75.55,
           "ramp_weight": 1.0,
-          "ndis_b": 0.7,
-          "spillover_b": 33.72,
-          "net_taxpayer_b": 34.42,
+          "ndis_b": 0.66,
+          "spillover_b": 29.53,
+          "net_taxpayer_b": 30.19,
           "ndis_pct_gdp": 0.01,
-          "net_pct_gdp": 0.7
+          "net_pct_gdp": 0.62
         }
       ],
-      "statutory_clauses": [
-        "Repeal Chapter 3 (ss 18-73) of NDIS Act 2013",
-        "Replace with narrow Federal Assistive Equipment & Home Modification Grants Act"
-      ],
-      "requires_state_consent_s209": true,
-      "tech_dependency_note": "None (extreme spillover)"
+      "tech_dependency_note": "None (extreme hospital spillover)"
     }
   ]
 }

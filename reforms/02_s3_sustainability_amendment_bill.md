@@ -307,11 +307,12 @@ Insert:
         the relevant pricing document, the trailing 12-month regional median price paid
         under the Scheme (the Market Reference Price) where sufficient transaction data
         exists.
-   (1B) Where a participant acquires a flexibly funded support at a price below the
-        applicable Market Reference Price, 50% of the realised unit-price saving may
-        roll over within the participant's flexible budget for approved assistive
-        technology or core supports in accordance with the National Disability
-        Insurance Scheme rules (demand-side shared-savings incentive)."
+   (1B) Where a participant acquires a flexibly funded support from a registered NDIS
+        provider (or a provider that has passed an independent quality and outcome
+        audit conducted by the Commission) at a price below the applicable Market
+        Reference Price, 50% of the realised unit-price saving may roll over within
+        the participant's flexible budget for approved assistive technology or core
+        supports in accordance with the National Disability Insurance Scheme rules."
 
 19A  After subsection 45C(2)
 Insert:

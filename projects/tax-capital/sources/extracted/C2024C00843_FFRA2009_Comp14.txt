@@ -1,0 +1,529 @@
+000001: Federal Financial Relations Act 2009
+000002: No. 11, 2009
+000003: Compilation No. 14
+000004: Compilation date:11 December 2024
+000005: Includes amendments:Act No. 138, 2024
+000006: About this compilation
+000007: This compilation
+000008: This is a compilation of the Federal Financial Relations Act 2009 that shows the text of the law as amended and in force on 11 December 2024 (the compilation date).
+000009: The notes at the end of this compilation (the endnotes) include information about amending laws and the amendment history of provisions of the compiled law.
+000010: Uncommenced amendments
+000011: The effect of uncommenced amendments is not shown in the text of the compiled law. Any uncommenced amendments affecting the law are accessible on the Register (www.legislation.gov.au). The details of amendments made up to, but not commenced at, the compilation date are underlined in the endnotes. For more information on any uncommenced amendments, see the Register for the compiled law.
+000012: Application, saving and transitional provisions for provisions and amendments
+000013: If the operation of a provision or amendment of the compiled law is affected by an application, saving or transitional provision that is not included in this compilation, details are included in the endnotes.
+000014: Editorial changes
+000015: For more information about any editorial changes made in this compilation, see the endnotes.
+000016: Modifications
+000017: If the compiled law is modified by another law, the compiled law operates as modified but the modification does not amend the text of the law. Accordingly, this compilation does not show the text of the compiled law as modified. For more information on any modifications, see the Register for the compiled law.
+000018: Selfrepealing provisions
+000019: If a provision of the compiled law has been repealed in accordance with a provision of the law, details are included in the endnotes.
+000020: Contents
+000021: Part 1—Preliminary1
+000022: 1Short title1
+000023: 2Commencement1
+000024: 3Object1
+000025: 4Definitions2
+000026: Part 2—General revenue assistance7
+000027: Division 1—GST revenue grants7
+000028: 5GST revenue grants7
+000029: 6GST revenue8
+000030: 7Determination of population of a State10
+000031: 8GST revenue sharing relativity10
+000032: 8APool topup for a payment year10
+000033: Division 2—Other general revenue assistance13
+000034: 9General purpose financial assistance13
+000035: Part 2A—National skills and workforce development payments15
+000036: 12ANational skills and workforce development payments15
+000037: Part 3—National specific purpose payments16
+000038: 13National specific purpose payments for disability services16
+000039: Part 3A—National health reform payments17
+000040: 15ANational health reform payments17
+000041: Part 3B—Payments relating to housing, homelessness and housing affordability matters18
+000042: 15BSimplified outline of this Part18
+000043: 15CPayments relating to housing, homelessness and housing affordability matters—primary housing agreement and supplementary housing agreement18
+000044: 15DPayments relating to housing, homelessness and housing affordability matters—designated housing agreement21
+000045: Part 3C—Temporary energy bill relief22
+000046: 15EPayments relating to temporary energy bill relief22
+000047: 15FAmount of financial assistance23
+000048: Part 4—National partnership payments24
+000049: 16National partnership payments24
+000050: Part 5—Payment of grants26
+000051: 17Advance payments for financial year26
+000052: 18Overpayment or underpayment of grant26
+000053: 19Minister may fix amounts, and times of payments, of financial assistance27
+000054: 20Repayment if condition not fulfilled27
+000055: Part 6—Miscellaneous28
+000056: 21Minister to have regard to Intergovernmental Agreement and other agreements28
+000057: 22Appropriation29
+000058: 23Delegation29
+000059: 24Regulations29
+000060: Endnotes30
+000061: Endnote 1—About the endnotes30
+000062: Endnote 2—Abbreviation key32
+000063: Endnote 3—Legislation history33
+000064: Endnote 4—Amendment history36
+000065: An Act to provide financial assistance to the States, the Australian Capital Territory and the Northern Territory, and for related purposes
+000066: Part 1—Preliminary
+000067: 1  Short title
+000068: This Act may be cited as the Federal Financial Relations Act 2009.
+000069: 2  Commencement
+000070: This Act commences on 1 April 2009.
+000071: 3  Object
+000072: (1)The main object of this Act is to provide ongoing financial support for the delivery of services by the States, through:
+000073: (a)general revenue assistance, including the provision of GST revenue grants, to be used by the States for any purpose; and
+000074: (aa)payments to be spent by the States in accordance with a skills and workforce development agreement; and
+000075: (b)national specific purpose payments, to be spent by the States on certain service delivery sectors; and
+000076: (ba)national health reform payments, to be spent by the States in accordance with the National Health Reform Agreement; and
+000077: (bb)payments relating to:
+000078: (i)housing; and
+000079: (ii)homelessness; and
+000080: (iii)housing affordability matters;
+000081: to be spent by the States in accordance with:
+000082: (iv)a primary housing agreement and a supplementary housing agreement; or
+000083: (v)a designated housing agreement; and
+000084: (c)national partnership payments, to:
+000085: (i)support the delivery by the States of specified outputs or projects; or
+000086: (ii)facilitate reforms by the States; or
+000087: (iii)reward the States for nationally significant reforms.
+000088: (2)Another object of this Act is to provide financial support for the delivery by the States of temporary and targeted relief from high energy bills for households and small businesses.
+000089: 4  Definitions
+000090: In this Act:
+000091: Appropriation Act means an Act appropriating money for expenditure out of the Consolidated Revenue Fund.
+000092: designated housing agreement means an agreement that:
+000093: (a)is entered into between the Commonwealth and one or more States; and
+000094: (b)relates to any or all of the following:
+000095: (i)housing;
+000096: (ii)homelessness;
+000097: (iii)housing affordability matters; and
+000098: (c)is expressed to be a designated housing agreement for the purposes of this Act; and
+000099: (d)is entered into before or after the commencement of Part 3B.
+000100: estimated population of a State has the meaning given by section 7.
+000101: Federation Reform Fund means the Federation Reform Fund established by section 5 of the Federation Reform Fund Act 2008.
+000102: first indexation amount has the meaning given by subsections 8A(2) and (3).
+000103: general interest charge means the charge worked out under Part IIA of the Taxation Administration Act 1953.
+000104: GST has the same meaning as in the GST Act.
+000105: GST Act means the A New Tax System (Goods and Services Tax) Act 1999.
+000106: GST Imposition Acts means the following Acts:
+000107: (a)the A New Tax System (Goods and Services Tax Imposition—Customs) Act 1999;
+000108: (b)the A New Tax System (Goods and Services Tax Imposition—Excise) Act 1999;
+000109: (c)the A New Tax System (Goods and Services Tax Imposition—General) Act 1999;
+000110: (d)the A New Tax System (Goods and Services Tax Imposition (Recipients)—Customs) Act 2005;
+000111: (e)the A New Tax System (Goods and Services Tax Imposition (Recipients)—Excise) Act 2005;
+000112: (f)the A New Tax System (Goods and Services Tax Imposition (Recipients)—General) Act 2005.
+000113: GST law has the same meaning as in the GST Act.
+000114: GST refund provision means a provision of a Commonwealth law the effect of which is to require the Commonwealth to refund some or all of an amount of GST that has been paid, whether or not the provision also applies in relation to other kinds of tax.
+000115: GST revenue has the meaning given by section 6.
+000116: GST revenue sharing relativity for a State for a payment year has the meaning given by section 8.
+000117: housing affordability matter means a matter that is likely to affect the affordability of housing.
+000118: Intergovernmental Agreement means the Intergovernmental Agreement on Federal Financial Relations that took effect on 1 January 2009, as amended from time to time.
+000119: Note:The Intergovernmental Agreement on Federal Financial Relations provides an overarching framework for financial transfers between the Commonwealth and the States and related collaboration on policy development and service delivery.
+000120: luxury car tax law has the meaning given by section 271 of the A New Tax System (Luxury Car Tax) Act 1999.
+000121: National Health Reform Agreement means the National Health Reform Agreement agreed to by the Council of Australian Governments on 2 August 2011, as amended from time to time.
+000122: payment year means:
+000123: (a)the financial year starting on 1 July 2009; and
+000124: (b)each succeeding financial year.
+000125: These are described by a figure referring to 2 years (for example, the 200910 payment year is the payment year starting on 1 July 2009).
+000126: pool topup has the meaning given by section 8A.
+000127: primary housing agreement means an agreement that:
+000128: (a)is entered into between the Commonwealth and one or more States; and
+000129: (b)relates to any or all of the following:
+000130: (i)housing;
+000131: (ii)homelessness;
+000132: (iii)housing affordability matters; and
+000133: (c)is expressed to be a primary housing agreement for the purposes of this Act; and
+000134: (d)is entered into before or after the commencement of Part 3B.
+000135: second indexation amount has the meaning given by subsections 8A(4) and (5).
+000136: skills and workforce development agreement means:
+000137: (a)the National Skills Agreement that was entered into between the Commonwealth and the States and that took effect on 1 January 2024, as amended from time to time; or
+000138: (b)if the agreement referred to in paragraph (a) ceases to have effect—an agreement, as amended from time to time, that:
+000139: (i)is entered into between the Commonwealth and one or more States; and
+000140: (ii)relates to skills or workforce development, or both; and
+000141: (iii)is expressed to be a skills and workforce development agreement for the purposes of this Act; and
+000142: (iv)is entered into before or after the commencement of this paragraph.
+000143: State includes the Australian Capital Territory and the Northern Territory.
+000144: supplementary housing agreement means an agreement that:
+000145: (a)is entered into between the Commonwealth and a single State; and
+000146: (b)relates to any or all of the following:
+000147: (i)housing;
+000148: (ii)homelessness;
+000149: (iii)housing affordability matters; and
+000150: (c)relates to:
+000151: (i)a single financial year; or
+000152: (ii)each of 2 consecutive financial years; or
+000153: (iii)each of 3 consecutive financial years; or
+000154: (iv)each of 4 consecutive financial years; or
+000155: (v)each of 5 consecutive financial years; and
+000156: (d)is expressed to be a supplementary housing agreement for the purposes of this Act; and
+000157: (e)is entered into before or after the commencement of Part 3B.
+000158: temporary energy bill relief agreement means an agreement that:
+000159: (a)is entered into between the Commonwealth and one or more States; and
+000160: (b)relates to the delivery by the State or States of temporary relief from high energy bills for households and small businesses; and
+000161: (c)provides that the State or States must not deliver that relief to a household or small business unless criteria specified in the agreement in relation to the household or small business are met; and
+000162: (d)is expressed to be a temporary energy bill relief agreement for the purposes of this Act; and
+000163: (e)is entered into on or after 9 December 2022.
+000164: wine equalisation tax law has the meaning given by section 331 of the A New Tax System (Wine Equalisation Tax) Act 1999.
+000165: Part 2—General revenue assistance
+000166: Division 1—GST revenue grants
+000167: 5  GST revenue grants
+000168: (1)Subject to this Act, each State is entitled to the payment, by way of financial assistance, for a payment year, of a grant worked out using the formula:
+000169: where:
+000170: adjusted State population means the estimated population of the State on 31 December in the payment year (see section 7) multiplied by the GST revenue sharing relativity (see section 8) for the State for that year.
+000171: adjusted total population means the sum of the adjusted State populations of all of the States for the payment year.
+000172: GST revenue means the GST revenue for the payment year (see section 6).
+000173: pool topup means the pool topup for the payment year (see section 8A).
+000174: Additional financial assistance for transitional payment years
+000175: (2)In this section:
+000176: transitional year means the 202122 payment year, the 202223 payment year, the 202324 payment year, the 202425 payment year, the 202526 payment year or the 202627 payment year.
+000177: (3)If the sum of:
+000178: (a)the amount of the grant to which a State is entitled under subsection (1) for a transitional year (the base year); and
+000179: (b)the amount of the grant to which the State is entitled under subsection (1) for each transitional year (if any) before the base year; and
+000180: (c)the amount of the grant (if any) to which the State is entitled under this subsection for each transitional year (if any) before the base year;
+000181: is less than the sum of the amounts of the grants to which the State would, in the Minister’s opinion, have been entitled for the base year, and each transitional year (if any) before the base year, under this section if the Treasury Laws Amendment (Making Sure Every State and Territory Gets Their Fair Share of GST) Act 2018 had not been enacted, the State is entitled, subject to this Act, to the payment, by way of additional financial assistance for the base year, of a grant equal to the difference.
+000182: (4)The Minister must, in forming an opinion under subsection (3):
+000183: (a)consult with each of the States; and
+000184: (b)have regard to any report of the Commonwealth Grants Commission that the Minister considers relevant.
+000185: 6  GST revenue
+000186: (1)The Minister must, by notifiable instrument, determine the amounts described in subsections (3) and (4) for a payment year.
+000187: (2)The GST revenue for a payment year is the difference between:
+000188: (a)the sum of all the amounts described in subsection (3) and determined for the payment year; and
+000189: (b)the amount described in subsection (4) and determined for the payment year.
+000190: (3)For the purposes of paragraph (2)(a) the amounts are:
+000191: (a)the amount that is the total of the following:
+000192: (i)the GST that was collected;
+000193: (ii)the payments made to the Commissioner of Taxation representing amounts of GST that would have been payable if the Constitution did not prevent tax from being imposed on property of any kind belonging to a State and section 5 of the GST Imposition Acts had not been enacted;
+000194: (iii)the additional GST that would have been collected if the Commonwealth and Commonwealth entities could be made subject to taxation by a Commonwealth law and section 1771 of the GST Act made those entities actually liable rather than notionally liable; and
+000195: (b)the amount of general interest charge that was collected to the extent that it is attributable to:
+000196: (i)unpaid GST; or
+000197: (ii)unpaid general interest charge payable in respect of unpaid GST; and
+000198: (c)the amount, determined in a manner agreed by the Commonwealth and all of the States, that represents amounts of voluntary GST payments that should have, but have not, been paid by local government bodies.
+000199: (4)For the purposes of paragraph (2)(b) the amount is the total of the following, so far as each of them is attributable to GST:
+000200: (a)payments under the GST refund provisions;
+000201: (b)what was payable under the GST refund provisions and was (rather than being paid directly under those provisions) allocated, applied or refunded in accordance with Part IIB of the Taxation Administration Act 1953.
+000202: (5)In making determinations for the purposes of this section, the Minister must make such adjustments as are necessary to ensure that any effect that the luxury car tax law or wine equalisation tax law would otherwise have on the amounts of GST, and the amounts attributable to GST, is removed.
+000203: 7  Determination of population of a State
+000204: The estimated population of a State on 31 December in a payment year is the population of the State on that date as determined by the Australian Statistician after that date and before 31 August in the following payment year.
+000205: 8  GST revenue sharing relativity
+000206: (1)The Minister may determine that a factor specified in the determination is the GST revenue sharing relativity for a State for a payment year.
+000207: (2)Before making a determination under subsection (1), the Minister must consult each of the States.
+000208: (2A)A factor determined under subsection (1) for a State for the 202223 payment year or the 202324 payment year must be greater than or equal to 0.7.
+000209: (2B)A factor determined under subsection (1) for a State for the 202425 payment year or a later payment year must be greater than or equal to 0.75.
+000210: (3)A determination under subsection (1) is a legislative instrument, but section 42 (disallowance) of the Legislation Act 2003 does not apply to the determination.
+000211: 8A  Pool topup for a payment year
+000212: (1)The pool topup for a payment year is worked out using this table:
+000213: Pool topup for a payment year
+000214: Item | For this payment year: | The pool topup is:
+000215: 1 | the 202021 payment year or an earlier payment year | $0
+000216: 2 | the 202122 payment year | $600 million
+000217: 3 | the 202223 payment year | the sum of:(a) $600 million; and(b) the first indexation amount for that payment year
+000218: 4 | the 202324 payment year | the sum of:(a) $600 million; and(b) the first indexation amount for that payment year
+000219: 5 | the 202425 payment year | the sum of:(a) $850 million; and(b) the first indexation amount for that payment year
+000220: 6 | the 202526 payment year or a later payment year | the sum of:(a) $850 million; and(b) the first indexation amount for that payment year; and(c) the second indexation amount for that payment year
+000221: (2)The first indexation amount for a payment year (the current year) is the greater of:
+000222: (a)the amount worked out using the formula in subsection (3); and
+000223: (b)if the current year is the 202324 payment year or a later payment year—the first indexation amount for the last payment year before the current year; and
+000224: (c)otherwise—$0.
+000225: (3)The formula for paragraph (2)(a) is:
+000226: where:
+000227: GST revenue for current year is the GST revenue for the current year.
+000228: GST revenue for 202122 is the GST revenue for the 202122 payment year.
+000229: (4)The second indexation amount for a payment year (the current year) is the greater of:
+000230: (a)the amount worked out using the formula in subsection (5); and
+000231: (b)if the current year is the 202627 payment year or a later payment year—the second indexation amount for the last payment year before the current year; and
+000232: (c)otherwise—$0.
+000233: (5)The formula for paragraph (4)(a) is:
+000234: where:
+000235: GST revenue for current year is the GST revenue for the current year.
+000236: GST revenue for 202425 is the GST revenue for the 202425 payment year.
+000237: Division 2—Other general revenue assistance
+000238: 9  General purpose financial assistance
+000239: (1)The Minister may determine that an amount specified in the determination is to be paid to a State specified in the determination for the purpose of making a grant of general purpose financial assistance to the State.
+000240: (2)If the Minister determines an amount under subsection (1):
+000241: (a)that amount must be credited to the Federation Reform Fund; and
+000242: (b)the Minister must ensure that, as soon as practicable after the amount is credited, the Federation Reform Fund is debited for the purposes of making the grant.
+000243: (3)Despite subsection (2), if an Appropriation Act relating to a financial year declares that a specified amount is the debit limit for the financial year for the purposes of this section:
+000244: (a)the total amount credited to the Federation Reform Fund under paragraph (2)(a) during the financial year; and
+000245: (b)the total amount debited from the Federation Reform Fund during the financial year for the purposes of making such grants;
+000246: must not exceed that specified amount.
+000247: (4)Despite subsection (2), if, for a financial year, no Appropriation Act relating to the financial year declares that a specified amount is the debit limit for the financial year for the purposes of this section:
+000248: (a)amounts must not be credited to the Federation Reform Fund under paragraph (2)(a) during the financial year; and
+000249: (b)amounts must not be debited from the Federation Reform Fund during the financial year for the purposes of making such grants.
+000250: (5)A determination under subsection (1) is a legislative instrument, but section 42 (disallowance) of the Legislation Act 2003 does not apply to the determination.
+000251: Part 2A—National skills and workforce development payments
+000252: 12A  National skills and workforce development payments
+000253: Scope
+000254: (1)This section applies to a State in relation to a financial year if:
+000255: (a)the State is a party to a skills and workforce development agreement; and
+000256: (b)the financial year is the 202425 financial year or a later financial year.
+000257: Determination
+000258: (2)The Minister may determine that an amount specified in the determination is to be paid to the State for the purpose of making a grant of financial assistance for the financial year for the purpose of expenditure in accordance with the skills and workforce development agreement.
+000259: (3)A determination under subsection (2) is a legislative instrument, but section 42 (disallowance) of the Legislation Act 2003 does not apply to the determination.
+000260: Terms and conditions
+000261: (4)Financial assistance is payable to the State under this section for the financial year on condition that the financial assistance is spent in accordance with the skills and workforce development agreement.
+000262: (5)Financial assistance payable to the State under this section is subject to such additional terms and conditions (if any) as are set out in the skills and workforce development agreement.
+000263: Part 3—National specific purpose payments
+000264: 13  National specific purpose payments for disability services
+000265: (1)Financial assistance is payable in accordance with this section to a State, for the financial year starting on 1 July 2008 and for each later financial year, for the purpose of expenditure on disability services.
+000266: (2)The total amount of all financial assistance payable under subsection (1) to the States for a financial year is:
+000267: (a)for the financial year starting on 1 July 2008—the amount determined by the Minister; or
+000268: (b)for the financial year starting on 1 July 2009—$903,686,000; or
+000269: (c)for a later financial year—the total amount under this subsection for the preceding financial year, adjusted in accordance with subsection (4).
+000270: (3)A determination under paragraph (2)(a) is a legislative instrument, but section 42 (disallowance) of the Legislation Act 2003 does not apply to the determination.
+000271: (4)The Minister may, by legislative instrument, determine the manner in which the total amount under paragraph (2)(c) is to be adjusted for a particular financial year. The determination must include a statement of the total amount for that financial year.
+000272: (5)The Minister may, by legislative instrument, determine, for each financial year, the manner in which the total amount under subsection (2) is to be divided between the States.
+000273: (6)Financial assistance is payable to a State under this section on condition that the financial assistance is spent on disability services.
+000274: Part 3A—National health reform payments
+000275: 15A  National health reform payments
+000276: (1)The Minister may determine that an amount specified in the determination is to be paid to a State specified in the determination for the purpose of making a grant of financial assistance for the purpose of expenditure in accordance with the National Health Reform Agreement.
+000277: (2)A determination under subsection (1) is a legislative instrument, but section 42 (disallowance) of the Legislation Act 2003 does not apply to the determination.
+000278: (3)Financial assistance is payable to a State under this section on condition that the financial assistance is spent in accordance with the National Health Reform Agreement.
+000279: Part 3B—Payments relating to housing, homelessness and housing affordability matters
+000280: 15B  Simplified outline of this Part
+000281: •Payments relating to housing, homelessness and housing affordability matters may be made to a State if the State is a party to:
+000282: (a)a primary housing agreement; and
+000283: (b)a supplementary housing agreement.
+000284: •Payments relating to housing, homelessness and housing affordability matters may be made to a State if the State is a party to a designated housing agreement.
+000285: 15C  Payments relating to housing, homelessness and housing affordability matters—primary housing agreement and supplementary housing agreement
+000286: Scope
+000287: (1)This section applies to a State in relation to a financial year if the State is a party to:
+000288: (a)a primary housing agreement; and
+000289: (b)a supplementary housing agreement that relates to the financial year.
+000290: Determination
+000291: (2)The Minister may determine that an amount specified in the determination is to be paid to the State for the purpose of making a grant of financial assistance for the financial year for the purpose of expenditure in accordance with:
+000292: (a)the primary housing agreement; and
+000293: (b)the supplementary housing agreement.
+000294: (3)A determination under subsection (2) is a legislative instrument, but section 42 (disallowance) of the Legislation Act 2003 does not apply to the determination.
+000295: Terms and conditions
+000296: (4)Financial assistance is payable to the State under this section for the financial year on condition that the financial assistance is spent in accordance with:
+000297: (a)the primary housing agreement; and
+000298: (b)the supplementary housing agreement.
+000299: (5)Financial assistance is payable to the State under this section for the financial year on condition that, at all times during the period ascertained in accordance with the primary housing agreement or the supplementary housing agreement, the State will:
+000300: (a)have a housing strategy for the State that:
+000301: (i)indicates the level of housing supply needed to respond to projected housing demand, and outlines the reforms and initiatives that contribute to meeting this need; and
+000302: (ii)includes such other matters (if any) as are specified in the primary housing agreement or the supplementary housing agreement; and
+000303: (b)so far as is reasonably practicable to do so—make the housing strategy available on a publicly accessible website.
+000304: (6)Financial assistance is payable to the State under this section for the financial year on condition that, at all times during the period ascertained in accordance with the primary housing agreement or the supplementary housing agreement, the State will:
+000305: (a)have a homelessness strategy for the State that:
+000306: (i)addresses the priority homelessness cohorts identified in the primary housing agreement; and
+000307: (ii)includes reforms or initiatives that contribute to a reduction in the incidence of homelessness; and
+000308: (iii)includes such other matters (if any) as are specified in the primary housing agreement or the supplementary housing agreement; and
+000309: (b)so far as is reasonably practicable to do so—make the homelessness strategy available on a publicly accessible website.
+000310: (7)Financial assistance is payable to the State under this section for the financial year on condition that, for each $1 paid to the State under this section for the financial year in relation to homelessness, the State will spend during the financial year, out of its own resources, $1 in relation to homelessness.
+000311: (8)Financial assistance is payable to the State under this section for the financial year on condition that the State will:
+000312: (a)give the Minister such information (if any) relating to any or all of the following:
+000313: (i)housing;
+000314: (ii)homelessness;
+000315: (iii)housing affordability matters;
+000316: as is specified in the primary housing agreement or the supplementary housing agreement; and
+000317: (b)do so in the manner, and within the period, ascertained in accordance with the primary housing agreement or the supplementary housing agreement, as the case requires.
+000318: (9)The following are matters for the State:
+000319: (a)the accuracy (or likely accuracy) of the level of housing supply indicated in the housing strategy mentioned in subsection (5);
+000320: (b)the quality or effectiveness (or likely quality or effectiveness) of the reforms and initiatives included in that housing strategy;
+000321: (c)the quality or effectiveness (or likely quality or effectiveness) of the reforms or initiatives included in the homelessness strategy mentioned in subsection (6).
+000322: 15D  Payments relating to housing, homelessness and housing affordability matters—designated housing agreement
+000323: (1)The Minister may determine that an amount specified in the determination is to be paid to a State specified in the determination for the purpose of making a grant of financial assistance for the purpose of expenditure in accordance with a designated housing agreement to which the State is a party.
+000324: (2)A determination under subsection (1) is a legislative instrument, but section 42 (disallowance) of the Legislation Act 2003 does not apply to the determination.
+000325: (3)Financial assistance is payable to a State under this section on condition that the financial assistance is spent in accordance with the designated housing agreement.
+000326: (4)Financial assistance payable to a State under this section is subject to such additional terms and conditions (if any) as are set out in the designated housing agreement.
+000327: Part 3C—Temporary energy bill relief
+000328: 15E  Payments relating to temporary energy bill relief
+000329: Scope
+000330: (1)This section applies to a State in relation to a financial year if:
+000331: (a)the State is a party to a temporary energy bill relief agreement; and
+000332: (b)the financial year is the 202223 or 202324 financial year.
+000333: Determination
+000334: (2)The Minister must determine that an amount specified in the determination is to be paid to the State for the purpose of making a grant of financial assistance for the financial year for the purpose of expenditure in accordance with the temporary energy bill relief agreement.
+000335: (3)A determination under subsection (2) is a legislative instrument, but section 42 (disallowance) of the Legislation Act 2003 does not apply to the determination.
+000336: Terms and conditions
+000337: (4)Financial assistance is payable to the State under this section for the financial year on condition that the financial assistance is spent in accordance with the temporary energy bill relief agreement.
+000338: (5)Financial assistance payable to the State under this section is subject to such additional terms and conditions (if any) as are set out in the temporary energy bill relief agreement.
+000339: 15F  Amount of financial assistance
+000340: Subject to the temporary energy bill relief agreements, the amount of financial assistance payable under this Part to the States is $1.5 billion.
+000341: Part 4—National partnership payments
+000342: 16  National partnership payments
+000343: (1)The Minister may determine that an amount specified in the determination is to be paid to a State specified in the determination for the purpose of making a grant of financial assistance to:
+000344: (a)support the delivery by the State of specified outputs or projects; or
+000345: (b)facilitate reforms by the State; or
+000346: (c)reward the State for nationally significant reforms.
+000347: (2)If the Minister determines an amount under subsection (1):
+000348: (a)that amount must be credited to the Federation Reform Fund; and
+000349: (b)the Minister must ensure that, as soon as practicable after the amount is credited, the Federation Reform Fund is debited for the purposes of making the grant.
+000350: (3)Despite subsection (2), if an Appropriation Act relating to a financial year declares that a specified amount is the debit limit for the financial year for the purposes of this section:
+000351: (a)the total amount credited to the Federation Reform Fund under paragraph (2)(a) during the financial year; and
+000352: (b)the total amount debited from the Federation Reform Fund during the financial year for the purposes of making such grants;
+000353: must not exceed that specified amount.
+000354: (4)Despite subsection (2), if, for a financial year, no Appropriation Act relating to the financial year declares that a specified amount is the debit limit for the financial year for the purposes of this section:
+000355: (a)amounts must not be credited to the Federation Reform Fund under paragraph (2)(a) during the financial year; and
+000356: (b)amounts must not be debited from the Federation Reform Fund during the financial year for the purposes of making such grants.
+000357: (5)A determination under subsection (1) is a legislative instrument, but section 42 (disallowance) of the Legislation Act 2003 does not apply to the determination.
+000358: Part 5—Payment of grants
+000359: 17  Advance payments for financial year
+000360: The Minister may make advances to a State of portions of the amount or amounts to which, it appears to the Minister, the State will be entitled under:
+000361: (a)section 5; or
+000362: (b)a provision of Part 2A, 3, 3A, 3B or 3C;
+000363: for a financial year.
+000364: 18  Overpayment or underpayment of grant
+000365: (1)If a State has been paid an amount in excess of the amount that, under:
+000366: (a)section 5; or
+000367: (b)a provision of Part 2A, 3, 3A, 3B or 3C;
+000368: it was entitled to receive by way of financial assistance for a financial year, the Minister must deduct an amount equal to the excess from any amount that the State is entitled to receive by way of financial assistance under that provision for the first practicable subsequent financial year.
+000369: (2)If a State has been paid less than the amount that, under:
+000370: (a)section 5; or
+000371: (b)a provision of Part 2A, 3, 3A, 3B or 3C;
+000372: it was entitled to receive by way of financial assistance for a financial year, the Minister must add an amount equal to the shortfall to any amount that the State is entitled to receive by way of financial assistance under that provision for the first practicable subsequent financial year.
+000373: 19  Minister may fix amounts, and times of payments, of financial assistance
+000374: (1)Financial assistance payable to a State under this Act is to be paid in such amounts, and at such times, as the Minister determines in writing.
+000375: (2)A determination made under subsection (1) is not a legislative instrument.
+000376: 20  Repayment if condition not fulfilled
+000377: (1)It is a condition of a payment of financial assistance under this Act to a State that, if the State does not fulfil a condition in respect of the payment, the State will, if the Minister so determines, repay to the Commonwealth the amount stated in the determination.
+000378: (2)The amount stated in the determination under subsection (1) must not be more than the amount of the payment.
+000379: (3)A determination made under subsection (1) is not a legislative instrument.
+000380: (4)If:
+000381: (a)a payment of financial assistance has, during a financial year, been made to a State under this Act; and
+000382: (b)the Minister has determined under subsection (1) that the State must repay an amount in respect of the payment; and
+000383: (c)the State has not repaid the amount;
+000384: the Minister may deduct an amount equal to the amount unpaid from any amount that the State is entitled to receive by way of financial assistance under this Act for a subsequent financial year.
+000385: (5)An amount payable by a State to the Commonwealth under this Act is a debt due by the State to the Commonwealth.
+000386: Part 6—Miscellaneous
+000387: 21  Minister to have regard to Intergovernmental Agreement and other agreements
+000388: In making a determination under this Act, the Minister must have regard to:
+000389: (a)the Intergovernmental Agreement; and
+000390: (aaa)if:
+000391: (i)the determination relates to financial assistance to a State under section 12A; and
+000392: (ii)the State is a party to a skills and workforce development agreement;
+000393: the skills and workforce development agreement; and
+000394: (aa)if the determination relates to financial assistance under section 13 or 15A—the National Health Reform Agreement; and
+000395: (ab)if:
+000396: (i)the determination relates to financial assistance to a State under section 15C; and
+000397: (ii)the State is a party to a primary housing agreement or a supplementary housing agreement;
+000398: the primary housing agreement or the supplementary housing agreement, as the case may be; and
+000399: (ac)if:
+000400: (i)the determination relates to financial assistance to a State under section 15D; and
+000401: (ii)the State is a party to a designated housing agreement;
+000402: the designated housing agreement; and
+000403: (ad)if:
+000404: (i)the determination relates to financial assistance to a State under section 15E; and
+000405: (ii)the State is a party to a temporary energy bill relief agreement;
+000406: the temporary energy bill relief agreement; and
+000407: (b)if the determination relates to financial assistance to one or more States—any other written agreement between the Commonwealth and one or more States that relates to that financial assistance.
+000408: 22  Appropriation
+000409: Payments under Division 1 of Part 2, Part 2A, Part 3, Part 3A, Part 3B, Part 3C or Part 5 are to be made out of the Consolidated Revenue Fund, which is appropriated accordingly.
+000410: 23  Delegation
+000411: (1)The Minister may, by writing, delegate any or all of his or her powers under section 17 or 19 to an SES employee, or acting SES employee, in the Department.
+000412: Note:The expressions SES employee and acting SES employee are defined in section 2B of the Acts Interpretation Act 1901.
+000413: (2)In exercising powers under a delegation, the delegate must comply with any directions of the Minister.
+000414: 24  Regulations
+000415: The GovernorGeneral may make regulations prescribing matters:
+000416: (a)required or permitted by this Act to be prescribed; or
+000417: (b)necessary or convenient to be prescribed for carrying out or giving effect to this Act.
+000418: Endnotes
+000419: Endnote 1—About the endnotes
+000420: The endnotes provide information about this compilation and the compiled law.
+000421: The following endnotes are included in every compilation:
+000422: Endnote 1—About the endnotes
+000423: Endnote 2—Abbreviation key
+000424: Endnote 3—Legislation history
+000425: Endnote 4—Amendment history
+000426: Abbreviation key—Endnote 2
+000427: The abbreviation key sets out abbreviations that may be used in the endnotes.
+000428: Legislation history and amendment history—Endnotes 3 and 4
+000429: Amending laws are annotated in the legislation history and amendment history.
+000430: The legislation history in endnote 3 provides information about each law that has amended (or will amend) the compiled law. The information includes commencement details for amending laws and details of any application, saving or transitional provisions that are not included in this compilation.
+000431: The amendment history in endnote 4 provides information about amendments at the provision (generally section or equivalent) level. It also includes information about any provision of the compiled law that has been repealed in accordance with a provision of the law.
+000432: Editorial changes
+000433: The Legislation Act 2003 authorises First Parliamentary Counsel to make editorial and presentational changes to a compiled law in preparing a compilation of the law for registration. The changes must not change the effect of the law. Editorial changes take effect from the compilation registration date.
+000434: If the compilation includes editorial changes, the endnotes include a brief outline of the changes in general terms. Full details of any changes can be obtained from the Office of Parliamentary Counsel.
+000435: Misdescribed amendments
+000436: A misdescribed amendment is an amendment that does not accurately describe how an amendment is to be made. If, despite the misdescription, the amendment can be given effect as intended, then the misdescribed amendment can be incorporated through an editorial change made under section 15V of the Legislation Act 2003.
+000437: If a misdescribed amendment cannot be given effect as intended, the amendment is not incorporated and “(md not incorp)” is added to the amendment history.
+000438: Endnote 2—Abbreviation key
+000439: ad = added or inserted | o = order(s)
+000440: am = amended | Ord = Ordinance
+000441: amdt = amendment | orig = original
+000442: c = clause(s) | par = paragraph(s)/subparagraph(s)
+000443: C[x] = Compilation No. x | /subsubparagraph(s)
+000444: Ch = Chapter(s) | pres = present
+000445: def = definition(s) | prev = previous
+000446: Dict = Dictionary | (prev…) = previously
+000447: disallowed = disallowed by Parliament | Pt = Part(s)
+000448: Div = Division(s) | r = regulation(s)/rule(s)
+000449: ed = editorial change | reloc = relocated
+000450: exp = expires/expired or ceases/ceased to have | renum = renumbered
+000451: effect | rep = repealed
+000452: F = Federal Register of Legislation | rs = repealed and substituted
+000453: gaz = gazette | s = section(s)/subsection(s)
+000454: LA = Legislation Act 2003 | Sch = Schedule(s)
+000455: LIA = Legislative Instruments Act 2003 | Sdiv = Subdivision(s)
+000456: (md) = misdescribed amendment can be given | SLI = Select Legislative Instrument
+000457: effect | SR = Statutory Rules
+000458: (md not incorp) = misdescribed amendment | SubCh = SubChapter(s)
+000459: cannot be given effect | SubPt = Subpart(s)
+000460: mod = modified/modification | underlining = whole or part not
+000461: No. = Number(s) | commenced or to be commenced
+000462: Endnote 3—Legislation history
+000463: Act | Number and year | Assent | Commencement | Application, saving and transitional provisions
+000464: Federal Financial Relations Act 2009 | 11, 2009 | 26 Mar 2009 | 1 Apr 2009 (s 2) |
+000465: Financial Assistance Legislation Amendment Act 2009 | 36, 2009 | 27 May 2009 | Sch 1 (item 1): 27 May 2009 (s 2) | —
+000466: Acts Interpretation Amendment Act 2011 | 46, 2011 | 27 June 2011 | Sch 2 (item 597) and Sch 3 (items 10, 11): 27 Dec 2011 (s 2(1) items 3, 12) | Sch 3 (items 10, 11)
+000467: Federal Financial Relations Amendment (National Health Reform) Act 2012 | 61, 2012 | 25 June 2012 | Sch 1 (items 1, 3, 4) and Sch 3: 26 June 2012 (s 2(1) items 2, 2B, 4)Remainder: 25 June 2012 (s 2(1) items 1, 2A, 2C, 3) | Sch 1 (item 6), Sch 2 (item 7) and Sch 3 (item 2)
+000468: Australian Education (Consequential and Transitional Provisions) Act 2013 | 68, 2013 | 27 June 2013 | Sch 1 (items 1–4) and Sch 2: 1 Jan 2014 (s 2(1) item 2) | Sch 1 (item 4) and Sch 2
+000469: as amended by |  |  |  |
+000470: Australian Education Amendment Act 2017 | 78, 2017 | 27 June 2017 | Sch 1 (item 108): 1 Jan 2018 (s 2(1) item 4)Sch 1 (item 109): 27 June 2017 (s 2(1) item 5) | Sch 1 (item 109)
+000471: Public Governance, Performance and Accountability (Consequential and Transitional Provisions) Act 2014 | 62, 2014 | 30 June 2014 | Sch 9 (items 29–32) and Sch 14: 1 July 2014 (s 2(1) items 6, 14) | Sch 9 (item 32) and Sch 14
+000472: as amended by |  |  |  |
+000473: Public Governance and Resources Legislation Amendment Act (No. 1) 2015 | 36, 2015 | 13 Apr 2015 | Sch 2 (items 7–9) and Sch 7: 14 Apr 2015 (s 2) | Sch 7
+000474: as amended by |  |  |  |
+000475: Acts and Instruments (Framework Reform) (Consequential Provisions) Act 2015 | 126, 2015 | 10 Sept 2015 | Sch 1 (item 486): 5 Mar 2016 (s 2(1) item 2) | —
+000476: Acts and Instruments (Framework Reform) (Consequential Provisions) Act 2015 | 126, 2015 | 10 Sept 2015 | Sch 1 (item 495): 5 Mar 2016 (s 2(1) item 2) | —
+000477: Acts and Instruments (Framework Reform) (Consequential Provisions) Act 2015 | 126, 2015 | 10 Sept 2015 | Sch 1 (item 227): 5 Mar 2016 (s 2(1) item 2) | —
+000478: Treasury Laws Amendment (National Housing and Homelessness Agreement) Act 2018 | 16, 2018 | 28 Mar 2018 | 1 July 2018 (s 2(1) item 1) | Sch 1 (item 10)
+000479: Treasury Laws Amendment (Making Sure Every State and Territory Gets Their Fair Share of GST) Act 2018 | 143, 2018 | 29 Nov 2018 | Sch 1 (items 2–7): 30 Nov 2018 (s 2(1) item 2) | Sch 1 (item 7)
+000480: Treasury Laws Amendment (2019 Measures No. 3) Act 2020 | 64, 2020 | 22 June 2020 | Sch 3 (items 170, 171, 325, 326): 1 Oct 2020 (s 2(1) item 6) | Sch 3 (items 325, 326)
+000481: Treasury Laws Amendment (Energy Price Relief Plan) Act 2022 | 96, 2022 | 16 Dec 2022 | Sch 2: 17 Dec 2022 (s 2(1) item 1) | —
+000482: COAG Legislation Amendment Act 2024 | 54, 2024 | 5 July 2024 | Sch 1 (items 14, 15, 29, 50, 51): 6 July 2024 (s 2(1) item 2) | —
+000483: Treasury Laws Amendment (Responsible Buy Now Pay Later and Other Measures) Act 2024 | 138, 2024 | 10 Dec 2024 | Sch 6: 11 Dec 2024 (s 2(1) item 9) | Sch 6 (items 8–11)
+000484: Endnote 4—Amendment history
+000485: Provision affected | How affected
+000486: Part 1 |
+000487: s 3 | am No 61, 2012; No 16, 2018; No 96, 2022; No 138, 2024
+000488: s 4 | am No 61, 2012; No 62, 2014; No 16, 2018; No 143, 2018; No 96, 2022; No 54, 2024; No 138, 2024
+000489: Part 2 |
+000490: Division 1 |
+000491: s 5 | rs No 143, 2018
+000492: s 6 | am No 61, 2012; No 64, 2020
+000493: s 8 | am No 126, 2015; No 143, 2018
+000494: s 8A | ad No 143, 2018
+000495: Division 2 |
+000496: s 9 | am No 36, 2009; No 62, 2014; No 126, 2015; No 54, 2024
+000497: Part 2A |
+000498: Part 2A | ad No 138, 2024
+000499: 12A | ad No 138, 2024
+000500: Part 3 |
+000501: s 10 | rep No 61, 2012
+000502: s 11 | rep No 68, 2013
+000503: s 12 | am No 68, 2013; No 126, 2015
+000504: | rep No 138, 2024
+000505: s 13 | am No 61, 2012; No 68, 2013; No 126, 2015
+000506: s 14 | am No 68, 2013; No 126, 2015
+000507: | rep No 16, 2018
+000508: s 15 | rep No 68, 2013
+000509: Part 3A |
+000510: Part 3A | ad No 61, 2012
+000511: s 15A | ad No 61, 2012; No 126, 2015
+000512: Part 3B |
+000513: Part 3B | ad No 16, 2018
+000514: s 15B | ad No 16, 2018
+000515: s 15C | ad No 16, 2018
+000516: s 15D | ad No 16, 2018
+000517: Part 3C |
+000518: Part 3C | ad No 96, 2022
+000519: s 15E | ad No 96, 2022
+000520: s 15F | ad No 96, 2022
+000521: Part 4 |
+000522: s 16 | am No 62, 2014; No 126, 2015; No 54, 2024
+000523: Part 5 |
+000524: s 17 | am No 61, 2012; No 16, 2018; No 96, 2022; No 138, 2024
+000525: s 18 | am No 61, 2012; No 16, 2018; No 96, 2022; No 138, 2024
+000526: Part 6 |
+000527: s 21 | am No 61, 2012; No 16, 2018; No 143, 2018; No 96, 2022; No 138, 2024
+000528: s 22 | am No 61, 2012; No 16, 2018; No 96, 2022; No 138, 2024
+000529: s 23 | am No 46, 2011

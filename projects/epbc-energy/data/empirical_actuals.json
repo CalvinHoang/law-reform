@@ -1,0 +1,139 @@
+{
+  "epbc_referrals": {
+    "total_referrals_all_time": 8150,
+    "recent_2020_2026_total": 1830,
+    "recent_2020_2026_energy": 525,
+    "energy_share_2020_2026_pct": 28.69,
+    "all_time_active_assessment_backlog": 507,
+    "all_time_energy_assessment_backlog": 176,
+    "energy_share_of_active_backlog_pct": 34.71,
+    "energy_cohorts_2020_2026": {
+      "2020": {
+        "total": 47,
+        "in_assessment": 0,
+        "in_referral": 0,
+        "post_approval": 16,
+        "completed": 20,
+        "withdrawn": 6,
+        "controlled_action": 17,
+        "not_controlled_action": 16
+      },
+      "2021": {
+        "total": 46,
+        "in_assessment": 0,
+        "in_referral": 0,
+        "post_approval": 18,
+        "completed": 20,
+        "withdrawn": 3,
+        "controlled_action": 8,
+        "not_controlled_action": 16
+      },
+      "2022": {
+        "total": 58,
+        "in_assessment": 23,
+        "in_referral": 0,
+        "post_approval": 13,
+        "completed": 17,
+        "withdrawn": 5,
+        "controlled_action": 0,
+        "not_controlled_action": 0
+      },
+      "2023": {
+        "total": 65,
+        "in_assessment": 33,
+        "in_referral": 0,
+        "post_approval": 5,
+        "completed": 21,
+        "withdrawn": 5,
+        "controlled_action": 0,
+        "not_controlled_action": 0
+      },
+      "2024": {
+        "total": 97,
+        "in_assessment": 39,
+        "in_referral": 0,
+        "post_approval": 13,
+        "completed": 42,
+        "withdrawn": 11,
+        "controlled_action": 0,
+        "not_controlled_action": 0
+      },
+      "2025": {
+        "total": 131,
+        "in_assessment": 54,
+        "in_referral": 0,
+        "post_approval": 3,
+        "completed": 67,
+        "withdrawn": 4,
+        "controlled_action": 0,
+        "not_controlled_action": 0
+      },
+      "2026": {
+        "total": 81,
+        "in_assessment": 24,
+        "in_referral": 0,
+        "post_approval": 1,
+        "completed": 33,
+        "withdrawn": 0,
+        "controlled_action": 0,
+        "not_controlled_action": 0
+      }
+    },
+    "active_energy_backlog_by_jurisdiction": {
+      "NSW": 72,
+      "QLD": 44,
+      "VIC": 17,
+      "WA": 12,
+      "TAS": 11,
+      "CM": 10,
+      "SA": 4,
+      "NT": 3
+    },
+    "active_energy_backlog_by_tech": {
+      "Onshore Wind": 61,
+      "Other Energy": 29,
+      "Storage (BESS / Pumped Hydro)": 29,
+      "Utility Solar": 24,
+      "Transmission / Grid": 17,
+      "Offshore Wind": 9,
+      "Gas / Fossil": 4,
+      "Hydrogen / Industrial": 3
+    },
+    "active_energy_backlog_age_years": {
+      "median": 2.9,
+      "mean": 2.97,
+      "p75": 3.9,
+      "gt_2_years_count": 98,
+      "gt_2_years_pct": 55.7
+    }
+  },
+  "abs": {
+    "cpi": {
+      "10001": {
+        "start_period": "2019-Q1",
+        "start_val": 79.23,
+        "end_period": "2026-Q3",
+        "end_val": 103.64,
+        "pct_change": 30.81
+      },
+      "20001": {
+        "start_period": "2019-Q1",
+        "start_val": 78.54,
+        "end_period": "2026-Q3",
+        "end_val": 103.27,
+        "pct_change": 31.49
+      },
+      "115486": {
+        "start_period": "2019-Q1",
+        "start_val": 78.65,
+        "end_period": "2026-Q3",
+        "end_val": 103.84,
+        "pct_change": 32.03
+      }
+    },
+    "national_accounts": {}
+  },
+  "ep_reform_act_2025": {
+    "lines": 8178
+  }
+}

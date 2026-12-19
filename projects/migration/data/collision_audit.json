@@ -1,0 +1,479 @@
+{
+  "principal_act": "Migration Act 1958 (C2026C00522, Compilation No. 173, as at 27 Nov 2026)",
+  "principal_regs": "Migration Regulations 1994 (F2026C01333, Compilation No. 295, as at 5 Dec 2026)",
+  "target_section_locations": {
+    "39": [
+      [
+        "Vol1",
+        106,
+        "39\tCriterion limiting number of visas\t87"
+      ],
+      [
+        "Vol1",
+        2011,
+        "39  Criterion limiting number of visas"
+      ]
+    ],
+    "85": [
+      [
+        "Vol1",
+        186,
+        "85\tLimit on visas\t164"
+      ],
+      [
+        "Vol1",
+        3125,
+        "85  Limit on visas"
+      ]
+    ],
+    "86": [
+      [
+        "Vol1",
+        187,
+        "86\tEffect of limit\t165"
+      ],
+      [
+        "Vol1",
+        3131,
+        "86  Effect of limit"
+      ]
+    ],
+    "87": [
+      [
+        "Vol1",
+        188,
+        "87\tLimit does not prevent visas for certain persons\t165"
+      ],
+      [
+        "Vol1",
+        3136,
+        "87  Limit does not prevent visas for certain persons"
+      ]
+    ],
+    "87A": [
+      [
+        "Vol1",
+        189,
+        "87A\tLimit does not prevent the grant of visas to certain people who are unable to meet health or character requirements before the limit applies because of circumstances beyond their control\t166"
+      ],
+      [
+        "Vol1",
+        3148,
+        "87A  Limit does not prevent the grant of visas to certain people who are unable to meet health or character requirements before the limit applies because of circumstances beyond their control"
+      ]
+    ],
+    "88": [
+      [
+        "Vol1",
+        190,
+        "88\tLimit does not affect processing of applications\t166"
+      ],
+      [
+        "Vol1",
+        3158,
+        "88  Limit does not affect processing of applications"
+      ]
+    ],
+    "92": [
+      [
+        "Vol1",
+        214,
+        "92\tOperation of Subdivision\t180"
+      ],
+      [
+        "Vol1",
+        3349,
+        "92  Operation of Subdivision"
+      ]
+    ],
+    "93": [
+      [
+        "Vol1",
+        215,
+        "93\tDetermination of applicant\u2019s score\t180"
+      ],
+      [
+        "Vol1",
+        3351,
+        "93  Determination of applicant\u2019s score"
+      ]
+    ],
+    "94": [
+      [
+        "Vol1",
+        216,
+        "94\tInitial application of \u201cpoints\u201d system\t181"
+      ],
+      [
+        "Vol1",
+        3355,
+        "94  Initial application of \u201cpoints\u201d system"
+      ]
+    ],
+    "95": [
+      [
+        "Vol1",
+        217,
+        "95\tApplications in pool\t181"
+      ],
+      [
+        "Vol1",
+        3362,
+        "95  Applications in pool"
+      ]
+    ],
+    "96": [
+      [
+        "Vol1",
+        219,
+        "96\tMinister may set pool mark and pass mark\t183"
+      ],
+      [
+        "Vol1",
+        3385,
+        "96  Minister may set pool mark and pass mark"
+      ]
+    ],
+    "140GB": [
+      [
+        "Vol1",
+        311,
+        "140GB\tMinister to approve nominations\t235"
+      ],
+      [
+        "Vol1",
+        4164,
+        "140GB  Minister to approve nominations"
+      ]
+    ],
+    "140GBA": [
+      [
+        "Vol1",
+        312,
+        "140GBA\tLabour market testing\u2014condition\t236"
+      ],
+      [
+        "Vol1",
+        4185,
+        "140GBA  Labour market testing\u2014condition"
+      ]
+    ],
+    "140GBB": [
+      [
+        "Vol1",
+        313,
+        "140GBB\tLabour market testing\u2014major disaster exemption\t239"
+      ],
+      [
+        "Vol1",
+        4228,
+        "140GBB  Labour market testing\u2014major disaster exemption"
+      ]
+    ],
+    "140GBC": [
+      [
+        "Vol1",
+        314,
+        "140GBC\tLabour market testing\u2014skill and occupational exemptions\t240"
+      ],
+      [
+        "Vol1",
+        4242,
+        "140GBC  Labour market testing\u2014skill and occupational exemptions"
+      ]
+    ],
+    "140H": [
+      [
+        "Vol1",
+        318,
+        "140H\tSponsorship obligations\u2014general\t243"
+      ],
+      [
+        "Vol1",
+        4286,
+        "140H  Sponsorship obligations\u2014general"
+      ]
+    ],
+    "338": [
+      [
+        "Vol2",
+        238,
+        "338\tMeaning of reviewable migration decision\t133"
+      ],
+      [
+        "Vol2",
+        2237,
+        "338  Meaning of reviewable migration decision"
+      ]
+    ],
+    "504": [
+      [
+        "Vol2",
+        456,
+        "504\tRegulations\t318"
+      ],
+      [
+        "Vol2",
+        4834,
+        "504  Regulations"
+      ]
+    ]
+  },
+  "proposed_section_collision_check": {
+    "85A": {
+      "collision_count": 0,
+      "matches": []
+    },
+    "85B": {
+      "collision_count": 0,
+      "matches": []
+    },
+    "93A": {
+      "collision_count": 0,
+      "matches": []
+    },
+    "140GBAA": {
+      "collision_count": 0,
+      "matches": []
+    },
+    "140GBAB": {
+      "collision_count": 0,
+      "matches": []
+    },
+    "140GBAC": {
+      "collision_count": 0,
+      "matches": []
+    },
+    "140HA": {
+      "collision_count": 3,
+      "matches": [
+        "Vol1:L319: 140HA\tSponsorship obligations\u2014Minister\u2019s responsibility\t244",
+        "Vol1:L4305: 140HA  Sponsorship obligations\u2014Minister\u2019s responsibility",
+        "Vol2:L5856: s 140HA | ad No\u00a0122, 2013"
+      ]
+    },
+    "338A": {
+      "collision_count": 5,
+      "matches": [
+        "Vol1:L1127: reviewable protection decision: see section\u00a0338A.",
+        "Vol2:L239: 338A\tMeaning of reviewable protection decision\t137",
+        "Vol2:L2292: 338A  Meaning of reviewable protection decision",
+        "Vol2:L2312: Note:\tIf the Minister issues a conclusive certificate in relation to a decision, the decision is not",
+        "Vol2:L7032: s 338A | ad No 38, 2024"
+      ]
+    },
+    "499A": {
+      "collision_count": 0,
+      "matches": []
+    }
+  },
+  "full_act_cross_references": {
+    "85": {
+      "xref_count": 7,
+      "sample_locations": [
+        "Vol1:L2603",
+        "Vol1:L3161",
+        "Vol1:L3163",
+        "Vol1:L3165",
+        "Vol2:L2217",
+        "Vol2:L4062",
+        "Vol2:L5578"
+      ]
+    },
+    "87": {
+      "xref_count": 0,
+      "sample_locations": []
+    },
+    "93": {
+      "xref_count": 6,
+      "sample_locations": [
+        "Vol1:L787",
+        "Vol1:L1128",
+        "Vol2:L247",
+        "Vol2:L2284",
+        "Vol2:L2362",
+        "Vol2:L2363"
+      ]
+    },
+    "94": {
+      "xref_count": 1,
+      "sample_locations": [
+        "Vol1:L2605"
+      ]
+    },
+    "140GB": {
+      "xref_count": 8,
+      "sample_locations": [
+        "Vol1:L4187",
+        "Vol1:L4244",
+        "Vol1:L4742",
+        "Vol1:L7163",
+        "Vol1:L7164",
+        "Vol2:L2251",
+        "Vol2:L5840",
+        "Vol2:L5841"
+      ]
+    },
+    "140GBA": {
+      "xref_count": 7,
+      "sample_locations": [
+        "Vol1:L4172",
+        "Vol1:L4229",
+        "Vol1:L4230",
+        "Vol1:L4248",
+        "Vol1:L4253",
+        "Vol2:L5842",
+        "Vol2:L5843"
+      ]
+    },
+    "140GBB": {
+      "xref_count": 3,
+      "sample_locations": [
+        "Vol1:L4172",
+        "Vol1:L4176",
+        "Vol2:L5844"
+      ]
+    },
+    "140H": {
+      "xref_count": 2,
+      "sample_locations": [
+        "Vol1:L4426",
+        "Vol2:L5853"
+      ]
+    },
+    "338": {
+      "xref_count": 2,
+      "sample_locations": [
+        "Vol1:L1126",
+        "Vol2:L7028"
+      ]
+    }
+  },
+  "uncommenced_act_C2026A00110_hits": [
+    [
+      36,
+      "Part\u00a08\u2014Approved forms for Migration Act reviews\t16"
+    ],
+    [
+      38,
+      "Migration Act 1958\t16"
+    ],
+    [
+      40,
+      "Part\u00a09\u2014Examination and crossexamination in Migration Act reviews\t17"
+    ],
+    [
+      41,
+      "Migration Act 1958\t17"
+    ],
+    [
+      45,
+      "Migration Act 1958\t22"
+    ],
+    [
+      47,
+      "Part\u00a011\u2014Notifying Secretary of dismissal decisions in Migration Act reviews\t28"
+    ],
+    [
+      49,
+      "Migration Act 1958\t28"
+    ],
+    [
+      51,
+      "Part\u00a012\u2014Identity verification requirement for some Migration Act matters\t30"
+    ],
+    [
+      53,
+      "Migration Act 1958\t30"
+    ],
+    [
+      55,
+      "Migration Act 1958\t34"
+    ],
+    [
+      85,
+      "(gb)\tthe number of applications reinstated under section\u00a0102 of this Act, or section\u00a0368C of the Migration Act 1958, during that year after having been dismissed, at any time, by a registrar under paragraph\u00a0101(1)(b) of this Act; and"
+    ],
+    [
+      116,
+      "(3)\tSubsection\u00a0(2) does not apply in relation to counting the number of days of the applicable period under subsection\u00a0(1) in the case of the Tribunal\u2019s review of a decision of a kind mentioned in subsection\u00a0500(6L) of the Migration Act 1958."
+    ],
+    [
+      117,
+      "Note:\tSubsection\u00a0500(6L) of the Migration Act 1958 deals with the review of certain decisions under section\u00a0501 and subsection\u00a0501CA(4) of that Act not to revoke a decision to cancel a person\u2019s visa."
+    ],
+    [
+      234,
+      "Part\u00a08\u2014Approved forms for Migration Act reviews"
+    ],
+    [
+      236,
+      "Migration Act 1958"
+    ],
+    [
+      237,
+      "29  Paragraphs 347(2)(a) and (b)"
+    ],
+    [
+      241,
+      "30  Requirement for approved form\u2014application of amendments"
+    ],
+    [
+      242,
+      "The amendment of the Migration Act 1958 made by Division\u00a01 of this Part applies in relation to an application for review of a reviewable migration decision or a reviewable protection decision under that Act if the application is made on or after the commencement of this item."
+    ],
+    [
+      243,
+      "Part\u00a09\u2014Examination and crossexamination in Migration Act reviews"
+    ],
+    [
+      244,
+      "Migration Act 1958"
+    ],
+    [
+      338,
+      "Migration Act 1958"
+    ],
+    [
+      428,
+      "62  Notices of decision and reasons\u2014application of amendments of the Migration Act 1958"
+    ],
+    [
+      429,
+      "The amendments of the Migration Act 1958 made by Division\u00a01 of this Part apply in relation to the review of a reviewable migration decision or a reviewable protection decision by the Administrative Review Tribunal if the Tribunal\u2019s decision on the review is made on or after the day this item commences."
+    ],
+    [
+      430,
+      "Part\u00a011\u2014Notifying Secretary of dismissal decisions in Migration Act reviews"
+    ],
+    [
+      432,
+      "Migration Act 1958"
+    ],
+    [
+      446,
+      "The amendments of the Migration Act 1958 made by Division\u00a01 of this Part apply in relation to the following decisions of the ART:"
+    ],
+    [
+      449,
+      "Part\u00a012\u2014Identity verification requirement for some Migration Act matters"
+    ],
+    [
+      451,
+      "Migration Act 1958"
+    ],
+    [
+      509,
+      "Migration Act 1958"
+    ],
+    [
+      578,
+      "The amendments of the Migration Act 1958 made by Division\u00a01 of this Part apply in relation to an application for review of a reviewable migration decision or a reviewable protection decision if the application is made on or after the commencement of this item."
+    ],
+    [
+      580,
+      "The amendments of the Migration Act 1958 made by Division\u00a02 of this Part apply in relation to the following:"
+    ]
+  ],
+  "uncommenced_regs_F2026L01742_part2_start_line": 17
+}

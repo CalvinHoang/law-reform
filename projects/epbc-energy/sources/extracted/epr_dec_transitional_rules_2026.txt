@@ -1,0 +1,76 @@
+000001: Environment Protection Reform (December Commencements) Transitional Rules 2026
+000002: I, Murray Watt, Minister for the Environment and Water, make the following rules.
+000003: Dated	13/11 2026
+000004: Murray Watt
+000005: Minister for the Environment and Water
+000006: Contents
+000007: Part 1—Preliminary	1
+000008: 1	Name	1
+000009: 2	Commencement	1
+000010: 3	Authority	1
+000011: 4	Definitions	1
+000012: Part 2—Bioregional planning	2
+000013: 5	Schedule 1, item 236	2
+000014: 6	Schedule 1, item 320—precommencement consultation on bioregional guidance plans	2
+000015: Part 3—Strategic assessments	3
+000016: 7	Schedule 1, items 283, 284 and 285	3
+000017: Part 4—Assessment pathways	4
+000018: 8	Schedule 1, item 683	4
+000019: Part 5—Compensating impacts to protected matters	5
+000020: 9	Schedule 1, items 227 and 229	5
+000021: 10	Schedule 1, item 712	5
+000022: Part 1—Preliminary
+000023: 1  Name
+000024: This instrument is the Environment Protection Reform (December Commencements) Transitional Rules 2026.
+000025: 2  Commencement
+000026: (1)	Each provision of this instrument specified in column 1 of the table commences, or is taken to have commenced, in accordance with column 2 of the table. Any other statement in column 2 has effect according to its terms.
+000027: Commencement information
+000028: Column 1 | Column 2 | Column 3
+000029: Provisions | Commencement | Date/Details
+000030: 1.  The whole of this instrument | 1 December 2026. | 1 December 2026
+000031: Note:	This table relates only to the provisions of this instrument as originally made. It will not be amended to deal with any later amendments of this instrument.
+000032: (2)	Any information in column 3 of the table is not part of this instrument. Information may be inserted in this column, or information in it may be edited, in any published version of this instrument.
+000033: 3  Authority
+000034: This instrument is made under item 715 of Schedule 1 to the Environment Protection Reform Act 2025.
+000035: 4  Definitions
+000036: In this instrument:
+000037: amending Act means the Environment Protection Reform Act 2025.
+000038: commencement day means 1 December 2026.
+000039: principal Act means the Environment Protection and Biodiversity Conservation Act 1999.
+000040: Part 2—Bioregional planning
+000041: 5  Schedule 1, item 236
+000042: Paragraph 136(2)(h) of the principal Act, as inserted by item 236 of Schedule 1 to the amending Act, applies to a decision made under Part 9 of Chapter 4 of the principal Act on or after the commencement day if the referral to which the decision relates is made under section 68, 69 or 71 of the principal Act on or after that day.
+000043: 6  Schedule 1, item 320—precommencement consultation on bioregional guidance plans
+000044: (1)	This section applies if:
+000045: (a)	a State or Territory undertakes consultation on a draft bioregional guidance plan before 1 December 2026; and
+000046: (b)	the plan is made by the Minister under subsection 176(1) of the principal Act before 1 July 2027.
+000047: (2)	The consultation undertaken by the State or Territory on the plan is taken, on and after the commencement day, to be consultation undertaken in accordance with section 176C of the principal Act, as inserted by item 320 of Schedule 1 to the amending Act.
+000048: Part 3—Strategic assessments
+000049: 7  Schedule 1, items 283, 284 and 285
+000050: (1)	This section applies in relation to the following amendments or provisions:
+000051: (a)	sections 146FA, 146FB and 146FC of the principal Act, as inserted by item 283 of Schedule 1 to the amending Act;
+000052: (b)	section 146J of the principal Act, as substituted by item 284 of Schedule 1 to the amending Act;
+000053: (c)	the amendments of subsections 146K(2) and (3) of the principal Act made by item 285 of Schedule 1 to the amending Act.
+000054: (2)	The amendments or provisions apply on and after the commencement day to a decision whether to grant an approval under section 146B of the principal Act to take an action or class of actions in accordance with an endorsed policy, plan or program if:
+000055: (a)	the agreement (the relevant agreement), in accordance with which the policy, plan or program is endorsed as mentioned in paragraph 146(2)(f) of the principal Act, is entered into on or after the commencement day; or
+000056: (b)	the relevant agreement is entered into before the commencement day and either or both of the following apply:
+000057: (i)	a draft report on the impacts to which the relevant agreement relates is first published for public comment in accordance with the relevant agreement on or after the commencement day;
+000058: (ii)	the relevant agreement provides for the amendments or provisions to apply in relation to the approval.
+000059: Part 4—Assessment pathways
+000060: 8  Schedule 1, item 683
+000061: Item 683 of Schedule 1 to the amending Act is modified as follows:
+000062: (a)	the reference in paragraph 683(1)(c) to subsection 95C(1) of the principal Act is taken to be a reference to section 95C of the principal Act;
+000063: (b)	the reference in paragraph 683(1)(h) to subsection 133(8) of the principal Act is taken to not include a reference to subparagraph 133(8)(da)(iii) of the principal Act;
+000064: (c)	the reference in paragraph 683(1)(i) to section 135A of the principal Act is taken to be a reference to subsection 135A(1) of the principal Act;
+000065: (d)	subitem 683(1) is taken to include a reference to the following:
+000066: (i)	the insertion of section 84B of the principal Act;
+000067: (ii)	the amendments of subsection 87(1) of the principal Act.
+000068: Part 5—Compensating impacts to protected matters
+000069: 9  Schedule 1, items 227 and 229
+000070: Paragraphs 134(3)(ac) and (3A)(c) of the principal Act, as inserted by items 227 and 229 of the amending Act, apply to:
+000071: (a)	a decision made on or after the commencement day under section 134 of the principal Act as applied by subsection 146DA of that Act for the purposes of paragraph 146B(2)(e) of that Act, to attach a condition to an approval granted under section 146B of the principal Act; or
+000072: (b)	a decision made on or after the commencement day under subsection 143(1) of the principal Act as applied by section 146DC(1) of that Act, to vary, revoke or add a condition to an approval granted under section 146B of the principal Act; or
+000073: (c)	a decision made on or after the commencement day under subsection 146DJ(1) of the principal Act to vary the conditions of an approval granted under section 146B of the principal Act;
+000074: whether the approval was granted before, on or after the commencement day.
+000075: 10  Schedule 1, item 712
+000076: Item 712 of Schedule 1 to the amending Act is modified by omitting paragraph 712(c).

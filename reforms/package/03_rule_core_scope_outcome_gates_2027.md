@@ -1,8 +1,7 @@
 # Subordinate Instrument 3: *National Disability Insurance Scheme (Bundled Therapy, Community Allowances and Tapered Early Intervention) Rules 2027*
 
 > **Authorising Provisions:** *National Disability Insurance Scheme Act 2013* (Cth), **ss 25(3), 32K(3F)(c), 34(1)(b), 34(1L), 45C(1B), 209(1)**  
-> **Companion to:** [`reforms/02_s3_sustainability_amendment_bill.md`](../02_s3_sustainability_amendment_bill.md) (Schedule 1 Item 4; Schedule 2 Items 9, 11, 13; Schedule 4 Item 19)  
-> **Economic Design Basis:** Price-led prospective bundled dollar allowances (Weitzman) replacing Goodhart-vulnerable therapist self-reported 6-month renewal scores (Holmström–Milgrom) and rigid weekly hour caps, paired with tapered early-intervention step-downs (avoiding binary cliffs) and demand-side shared-savings rollovers.
+> **Companion to:** [`reforms/02_s3_sustainability_amendment_bill.md`](../02_s3_sustainability_amendment_bill.md) (Schedule 1 Item 4; Schedule 2 Items 9, 11, 13; Schedule 4 Item 19)
 
 ---
 
@@ -27,12 +26,12 @@ This instrument is the *National Disability Insurance Scheme (Bundled Therapy, C
 ## Part 3—Prospective Bundled Annual Therapy & Community Allowances (ss 34(1)(b), 34(1L))
 
 ### 3  Bundled Annual Therapy Allowances by Functional Tier
-1. Instead of open-ended hourly quoting or provider self-reported 6-month renewal gates (which invite baseline deflation and score inflation), allied health therapy is funded as a **fixed prospective annual dollar allowance** by verified functional tier:
+1. Allied health therapy is funded as a **fixed prospective annual dollar allowance** by verified functional tier:
    - **Moderate Functional Tier:** Up to **$4,500 / yr**
    - **Severe Functional Tier:** Up to **$9,500 / yr**
    - **Profound / Degenerative Clinical Tier:** Up to **$16,500 / yr**
 2. Within their fixed dollar allowance, participants may freely allocate funds across 1:1 clinician sessions, lower-cost small-group therapy (1:3–1:6), and clinically validated digital or self-directed home-based programs—naturally rewarding lower-cost, higher-frequency delivery.
-3. **Independent Sample Outcome Audits:** To monitor clinical effectiveness without creating Goodhart gaming, the Agency conducts annual **independent, random-sample functional outcome audits** (measuring anonymised cohort gains across providers) and publishes provider-level value-for-money scorecards.
+3. **Independent Sample Outcome Audits:** The Agency must conduct annual **independent, random-sample functional outcome audits** measuring anonymised cohort outcomes across providers and publish provider-level outcome scorecards.
 
 ### 4  Prospective Annual Community Access Dollar Allowance (s 34(1L))
 1. Funding for Social, Economic and Community Participation (`Cat 04`, excluding Supports in Employment) is provided as a **fixed annual dollar allowance** (replacing rigid weekly hour caps):
@@ -44,5 +43,5 @@ This instrument is the *National Disability Insurance Scheme (Bundled Therapy, C
 
 ## Part 4—Demand-Side Shared-Savings Rollover (s 45C(1B))
 
-### 5  Shared-Savings Incentive Below Market Reference Price
-Where a participant procures a flexibly funded support at a unit price below the trailing 12-month regional **Market Reference Price** (`s 45C(1A)`), **50% of the realised unit-price saving** rolls over into the participant's flexible budget for approved assistive technology or core supports in the following funding period (giving participants a direct incentive to negotiate below the ceiling).
+### 5  Shared-Savings Rollover Below Market Reference Price (Quality-Gated)
+Where a participant procures a flexibly funded support from a **registered NDIS provider** (or a provider that has passed an independent NDIS Commission quality and outcome audit) at a unit price below the trailing 12-month regional **Market Reference Price** (`s 45C(1A)`), **50% of the realised unit-price saving** rolls over into the participant's flexible budget for approved assistive technology or core supports in the following funding period.

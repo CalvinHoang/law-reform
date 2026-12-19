@@ -1,0 +1,426 @@
+L00001: Legislation (Exemptions and Other Matters) Regulation 2015
+L00002: Select Legislative Instrument No. 158, 2015
+L00003: made under the
+L00004: Legislation Act 2003
+L00005: Compilation No. 25
+L00006: Compilation date:11 December 2026
+L00007: Includes amendments:F2026L01700
+L00008: About this compilation
+L00009: This compilation
+L00010: This is a compilation of the Legislation (Exemptions and Other Matters) Regulation 2015 that shows the text of the law as amended and in force on 11 December 2026 (the compilation date).
+L00011: The notes at the end of this compilation (the endnotes) include information about amending laws and the amendment history of provisions of the compiled law.
+L00012: Uncommenced amendments
+L00013: The effect of uncommenced amendments is not shown in the text of the compiled law. The details of amendments made up to, but not commenced at, the compilation date are underlined in the endnotes. Any uncommenced amendments affecting the law are accessible on the Register (www.legislation.gov.au).
+L00014: Application, saving and transitional provisions
+L00015: If the operation of a provision or amendment of the compiled law is affected by an application, saving or transitional provision that is not included in this compilation, details are included in the endnotes.
+L00016: Editorial changes
+L00017: For more information about any editorial changes made in this compilation, see the endnotes.
+L00018: Presentational changes
+L00019: The Legislation Act 2003 provides for First Parliamentary Counsel to make presentational changes to a compilation. Presentational changes are applied to give a more consistent look and feel to legislation published on the Register, and enable the user to more easily navigate those documents.
+L00020: Modifications
+L00021: If the compiled law is modified by another law, the compiled law operates as modified but the modification does not amend the text of the law. Accordingly, this compilation does not show the text of the compiled law as modified. Any modifications affecting the law are accessible on the Register.
+L00022: Selfrepealing provisions
+L00023: If a provision of the compiled law has been repealed in accordance with a provision of the law, details are included in the endnotes.
+L00024: Contents
+L00025: Part 1—Preliminary1
+L00026: 1Name1
+L00027: 3Authority1
+L00028: 5Definitions1
+L00029: Part 2—Instruments that are not legislative instruments2
+L00030: 6Classes of instruments that are not legislative instruments2
+L00031: 7Particular instruments that are not legislative instruments5
+L00032: Part 3—Instruments that are notifiable instruments8
+L00033: 8Classes of instruments that are notifiable instruments8
+L00034: Part 4—Legislative instruments that are not subject to disallowance9
+L00035: 9Classes of legislative instruments that are not subject to disallowance9
+L00036: 10Particular legislative instruments that are not subject to disallowance9
+L00037: Part 5—Legislative instruments that are not subject to sunsetting12
+L00038: 11Classes of legislative instruments that are not subject to sunsetting12
+L00039: 12Particular legislative instruments that are not subject to sunsetting12
+L00040: Part 6—Application, saving and transitional provisions21
+L00041: Division 1—Transitional provisions relating to the Legislation (Exemptions and Other Matters) Amendment (2024 Measures No. 1) Regulations 202421
+L00042: 13Transitional provisions—funding rules and variations21
+L00043: Endnotes22
+L00044: Endnote 1—About the endnotes22
+L00045: Endnote 2—Abbreviation key23
+L00046: Endnote 3—Legislation history24
+L00047: Endnote 4—Amendment history27
+L00048: Part 1—Preliminary
+L00049: 1  Name
+L00050: This is the Legislation (Exemptions and Other Matters) Regulation 2015.
+L00051: 3  Authority
+L00052: This instrument is made under the Legislation Act 2003.
+L00053: 5  Definitions
+L00054: Note:A number of expressions used in this instrument are defined in the Act, including the following:
+L00055: (a)amend;
+L00056: (b)enabling legislation;
+L00057: (c)instrument;
+L00058: (d)legislative instrument;
+L00059: (e)notifiable instrument;
+L00060: (f)repeal.
+L00061: In this instrument:
+L00062: Act means the Legislation Act 2003.
+L00063: Part 2—Instruments that are not legislative instruments
+L00064: 6  Classes of instruments that are not legislative instruments
+L00065: (1)For paragraph 8(6)(b) of the Act and subject to subsection (2), an instrument in a class of instruments referred to in an item of the following table is not a legislative instrument.
+L00066: Classes of instruments that are not legislative instruments
+L00067: Item | Class of instrument
+L00068: 1 | An instrument of delegation, including any directions to the delegate
+L00069: 2 | An instrument that is a direction to a delegate
+L00070: 3 | An instrument that is a direction given by a Minister to: (a) a Commonwealth company within the meaning of the Public Governance, Performance and Accountability Act 2013; or (b) a corporate Commonwealth entity within the meaning of that Act; other than any such direction: (c) that is required to be laid before the Houses of the Parliament under the legislation that authorises the giving of the direction; or (d) the full text of which is required to be published in the Gazette or elsewhere under the legislation that authorises the giving of the direction
+L00071: 4 | Each of the following: (a) an instrument that has the effect of authorising or approving a particular person to take a particular action or act in a particular way; (b) an application for an instrument referred to in paragraph (a)
+L00072: 5 | An instrument the effect of which is to approve a manner or method of doing an act
+L00073: 6 | An instrument prescribing or approving a form
+L00074: 7 | An instrument acknowledging the receipt of a thing
+L00075: 8 | Each of the following: (a) an instrument of appointment, engagement or employment; (b) an instrument suspending or terminating an appointment, engagement or employment; (c) an instrument authorising a person to hold a particular position or office
+L00076: 9 | An instrument of resignation
+L00077: 10 | An instrument: (a) relating to terms and conditions of appointment, engagement, employment or service; or (b) granting leave of absence; other than an instrument that is required to be laid before the Parliament under subsection 7(7) of the Remuneration Tribunal Act 1973
+L00078: 11 | An instrument constituting recommendations or advice
+L00079: 12 | A report or review, including an annual or periodic report or review
+L00080: 13 | An evidentiary certificate
+L00081: 14 | Each of the following: (a) an instrument granting, renewing, transferring, suspending, cancelling or terminating a licence or permit that authorises a particular person to do an act; (b) an instrument of registration of a particular person; (c) an instrument renewing, transferring, suspending, cancelling or terminating a registration of a particular person; (d) an instrument refusing to grant, renew or transfer a licence or permit referred to in paragraph (a) or a registration referred to in paragraph (b); (e) an instrument imposing conditions on such a licence, permit or registration
+L00082: 15 | Each of the following: (a) a warrant; (b) an application for a warrant; (c) an instrument supporting an application for a warrant
+L00083: 16 | Each of the following: (a) an instrument authorising: (i) the surveillance of a person or thing; or (ii) the retrieval of a device facilitating such surveillance; or (iii) the interception of a thing; (b) an application for an instrument referred to in paragraph (a); (c) an instrument supporting an application for an instrument referred to in paragraph (a)
+L00084: 17 | An instrument requesting or requiring a person to attend premises, give evidence, answer questions, produce documents, give information or provide assistance
+L00085: 18 | Each of the following: (a) a notice of a decision or proposed decision; (b) a notice of reasons for a decision or proposed decision; (c) a notice of rights of review
+L00086: 19 | An instrument the making or issue of which is: (a) a decision that is reviewable under the Administrative Decisions (Judicial Review) Act 1977; or (b) a decision that would be reviewable under that Act except for an exemption under that Act or another Act; other than an instrument that includes a provision of a kind referred to in paragraph 8(4)(b) of the Legislation Act 2003
+L00087: 20 | Each of the following: (a) an agreement, contract or undertaking authorised to be made or given under legislation; (b) an instrument made under such an agreement, contract or undertaking
+L00088: 21 | A consent to, acceptance of, rejection of, or withdrawal of an undertaking
+L00089: 22 | Each of the following: (a) a nomination, request or invitation; (b) a withdrawal of a nomination, request or invitation
+L00090: 23 | Each of the following: (a) an application for an order, direction or other instrument (a court or tribunal instrument) to any of the following (a relevant person or body), or a withdrawal of such an application: (i) a court; (ii) a Judge or a Magistrate (including a Judge or Magistrate acting in a personal capacity); (iii) an officer of a court; (iv) a tribunal; (v) the Fair Work Commission; (vi) a member or an officer of a tribunal or the Fair Work Commission; (b) a court or tribunal instrument made in response to an application to a relevant person or body; (c) a court or tribunal instrument made by a relevant person or body in proceedings or in dealing with a matter
+L00091: 24 | A practice direction made by a court or tribunal
+L00092: 25 | An assessment of tax
+L00093: 26 | A garnishee notice
+L00094: 27 | Each of the following: (a) an instrument remitting or waiving a penalty in relation to a particular person; (b) an instrument discharging or extinguishing a liability in relation to a particular person
+L00095: 28 | An infringement notice
+L00096: 29 | Each of the following: (a) an instrument varying, in a particular case, the time for a particular act to be done or a particular event to occur; (b) an instrument extending or shortening, in a particular case, a time period in which a particular act is to be done or a particular event is to occur
+L00097: 30 | An instrument that renews, transfers, suspends, cancels or terminates a right created or an obligation imposed by an instrument that is not a legislative instrument
+L00098: 31 | An instrument that amends or repeals an instrument that is not a legislative instrument
+L00099: 32 | A corporate plan (however described)
+L00100: 33 | A law of a selfgoverning Territory
+L00101: 34 | Each of the following: (a) a law of a State or selfgoverning Territory that applies in a nonselfgoverning Territory; (b) an instrument made under such a law
+L00102: 35 | An Ordinance of the former Colony of Singapore that applies in a nonselfgoverning Territory and an instrument made under such an Ordinance
+L00103: 36 | An instrument that is a notifiable instrument referred to in the table in section 8
+L00104: (2)An instrument is not included in a class of instruments referred to in an item of the table in subsection (1) if:
+L00105: (a)the instrument is of a kind that is declared to be a legislative instrument by section 10 of the Act; or
+L00106: (b)the instrument has effect other than as provided in the item or any other item of the table (disregarding any application, saving or transitional provisions in the instrument).
+L00107: 7  Particular instruments that are not legislative instruments
+L00108: For paragraph 8(6)(b) of the Act, each instrument referred to in an item of the following table is not a legislative instrument.
+L00109: Particular instruments that are not legislative instruments
+L00110: Item | Instrument
+L00111: 1 | Each of the following: (a) a declaration made under regulation 6 of the Airspace Regulations 2007; (b) a determination made under subregulation 9(2) of those Regulations
+L00112: 2 | An order made by the Commissioner under section 38 of the Australian Federal Police Act 1979
+L00113: 3 | A determination made under section 32 of the Australian Postal Corporation Act 1989
+L00114: 4 | A guideline given under section 8A of the Australian Security Intelligence Organisation Act 1979
+L00115: 5 | Each of the following: (a) an instrument made under the Aviation Transport Security Act 2004 (other than a regulation made under that Act or an instrument made under section 107 of that Act); (b) an instrument made under a regulation made under that Act
+L00116: 6 | A notice given under subsection 10(2) of the Census and Statistics Act 1905
+L00117: 6A | Each of the following: (a) a declaration made or recorded in writing under section 16A or 17 of the Christmas Island Emergency Management Ordinance 2012; (b) an extension given or recorded in writing under section 16B or 18 of that Ordinance; (c) a revocation given or recorded in writing under section 16C or 19 of that Ordinance
+L00118: 6B | Each of the following: (a) a declaration made or recorded in writing under section 16A or 17 of the Cocos (Keeling) Islands Emergency Management Ordinance 2012; (b) an extension given or recorded in writing under section 16B or 18 of that Ordinance; (c) a revocation given or recorded in writing under section 16C or 19 of that Ordinance
+L00119: 7 | Each of the following: (a) a determination made under section 48, 65, 73, 76 or 76A of the Commonwealth Electoral Act 1918; (b) a direction made under section 59 of that Act; (c) an instrument made under section 80 of that Act
+L00120: 8 | A recordkeeping rule made under subsection 151BU(1) of the Competition and Consumer Act 2010 for and in relation to one or more specified carriers or one or more specified carriage service providers (other than a carrier or carriage service provider specified by inclusion in a specified class)
+L00121: 9 | An instrument (other than a regulation or other instrument that was disallowable before 1 January 2005) made under the Corporations Act 2001 that, in relation to: (a) a specified person (other than a person specified by membership of a class) or to persons associated with that specified person; or (b) a specified facility (other than a facility specified by membership of a class); or (c) a specified financial product (other than a product specified by membership of a class); has the effect of: (d) exempting the person, facility or product from the rules made under that Act; or (e) modifying the operation of the rules made under that Act in their application to the person, facility or product
+L00122: 10 | Each of the following: (a) an instrument made under section 161J of the Customs Act 1901; (b) a determination made under section 273 of that Act; (c) an instrument made under Part XVB of that Act
+L00123: 11 | An instrument made under section 8, 9, 10 or 11 of the Customs Tariff (AntiDumping) Act 1975
+L00124: 12 | Each of the following: (a) an instruction issued under section 11 of the Defence Act 1903; (b) a determination made under section 58H of that Act
+L00125: 14 | A certificate issued under regulation 5A of the Diplomatic Privileges and Immunities Regulations 1989
+L00126: 15 | A fair work instrument (within the meaning of the Fair Work Act 2009)
+L00127: 16 | A transitional instrument or Division 2B State instrument (within the meaning of the Fair Work (Transitional Provisions and Consequential Amendments) Act 2009)
+L00128: 17 | An instrument made under subsection 42(1) of the Foreign Evidence Act 1994
+L00129: 18 | A declaration of a state of emergency made under the Jervis Bay Territory Emergency Management Ordinance 2015
+L00130: 19 | An order made under subsection 85(1) of the Jervis Bay Territory Rural Fires Ordinance 2014
+L00131: 20 | A legal services direction issued under paragraph 55ZF(1)(b) of the Judiciary Act 1903
+L00132: 21 | Each of the following: (a) an instrument made under the Maritime Transport and Offshore Facilities Security Act 2003 (other than a regulation made under that Act or an instrument made under section 182 of that Act); (b) an instrument made under a regulation made under that Act
+L00133: 22 | A designation made under section 11 of the Payment Systems (Regulation) Act 1998
+L00134: 23 | An order made under paragraph 4.1(c) or (f) and subsection 6.2 of the Programs and Awards Statute 2013, made under the Australian National University Act 1991
+L00135: 24 | An instrument made under section 72 of the Public Service Act 1999
+L00136: 25 | A determination made under subsection 1084(1) or 1118A(2) of the Social Security Act 1991
+L00137: 26 | A determination made under paragraph 154A(4)(c) of the Superannuation Act 1976
+L00138: 27 | A determination made under paragraph 3.1(d) of the Trust Deed that is made under section 4 of the Superannuation Act 1990
+L00139: 28 | A determination made under paragraph 3.1(e) of the Superannuation (PSSAP) Trust Deed made under section 10 of the Superannuation Act 2005
+L00140: 29 | An instrument (other than a regulation or other instrument that was disallowable before 1 January 2005) made under the Superannuation Industry (Supervision) Act 1993 that, in relation to: (a) a specified person (other than a person specified by membership of a class) or to persons associated with that specified person; or (b) a specified financial product (other than a product specified by membership of a class); has the effect of: (c) exempting the person or product from the rules made under that Act; or (d) modifying the operation of the rules made under that Act in their application to the person or product
+L00141: 30 | A private ruling given or a public ruling made under the Taxation Administration Act 1953
+L00142: 31 | Each of the following: (a) an instrument issued by the Defence Force under paragraph 5B(2)(a) of the Veterans’ Entitlements Act 1986; (b) an instrument made under paragraph 5B(2)(b) of that Act; (c) an instrument made under paragraph 5B(2)(c) of that Act; (d) a determination made under section 5R of that Act; (e) an instrument made under subsection 6D(1) of that Act; (f) a determination made under subsection 46L(1) or 52AA(2) of that Act; (g) a designation made in accordance with paragraph (b) of the definition of Peacekeeping Force in subsection 68(1) of that Act
+L00143: Part 3—Instruments that are notifiable instruments
+L00144: 8  Classes of instruments that are notifiable instruments
+L00145: For paragraph 11(2)(b) of the Act, an instrument in a class of instruments referred to in an item of the following table is a notifiable instrument.
+L00146: Classes of instruments that are notifiable instruments
+L00147: Item | Class of instrument
+L00148: 1 | An instrument that announces the day an international agreement enters into force for Australia
+L00149: Part 4—Legislative instruments that are not subject to disallowance
+L00150: 9  Classes of legislative instruments that are not subject to disallowance
+L00151: For paragraph 44(2)(b) of the Act, section 42 of the Act (disallowance of legislative instruments) does not apply to a legislative instrument in a class of legislative instruments referred to in an item of the following table.
+L00152: Note:The inclusion of a kind of instrument in the table does not imply that every instrument of that kind is a legislative instrument (see subsection 44(3) of the Act).
+L00153: Classes of legislative instruments that are not subject to disallowance
+L00154: Item | Legislative instrument
+L00155: 1 | An instrument that, in accordance with the provisions of the enabling legislation, does not commence unless it is approved by either or both of the Houses of the Parliament
+L00156: 2 | An instrument that is a direction by a Minister to any person or body
+L00157: 3 | An instrument (other than a regulation) relating to superannuation
+L00158: 4 | An instrument made under an annual Appropriation Act
+L00159: 10  Particular legislative instruments that are not subject to disallowance
+L00160: For paragraph 44(2)(b) of the Act, section 42 of the Act (disallowance of legislative instruments) does not apply to a legislative instrument referred to in an item of the following table.
+L00161: Note:The inclusion of a kind of instrument in the table does not imply that every instrument of that kind is a legislative instrument (see subsection 44(3) of the Act).
+L00162: Particular legislative instruments that are not subject to disallowance
+L00163: Item | Legislative instrument
+L00164: 1 | A substituted reference order made under section 19B of the Acts Interpretation Act 1901
+L00165: 2 | Each of the following: (a) a notice given under subsection 17(1) of the Air Services Act 1995; (b) an instruction given under subsection 7(3) or (4) of the Air Services Regulations 2019
+L00166: 3 | Each of the following: (a) a determination made under regulation 5 of the Airspace Regulations 2007; (b) a designation made under regulation 8 of those Regulations; (c) a designation or determination made under regulation 11 of those Regulations; (d) a direction given under regulation 12 of those Regulations
+L00167: 4 | A determination made under subsection 5(2) of the Australian Citizenship Act 2007
+L00168: 5 | A determination specifying drugs, made under section 4A of the Australian Federal Police Act 1979
+L00169: 6 | Each of the following: (a) a statute made under the Australian National University Act 1991; (b) a rule or order made under such a statute
+L00170: 8 | Each of the following: (a) a standard made under section 122 of the Broadcasting Services Act 1992; (b) an amendment made under section 128 of that Act to a standard under Part 9 of that Act
+L00171: 9 | A notice given under section 12A of the Civil Aviation Act 1988
+L00172: 10 | Each of the following: (a) an instrument made under paragraph 305A(1A)(a) of the Commonwealth Electoral Act 1918; (b) an instrument made under subsection 246(1) of that Act for the purposes of the meaning of station
+L00173: 11 | A Proclamation made under section 3A or 3B of the Control of Naval Waters Act 1918
+L00174: 12 | Each of the following: (a) a determination made under section 126DA of the Customs Act 1901; (b) a determination made under paragraph 153L(1)(c), 153P(2)(c) or 153Q(1)(c) or subsection 153ZIH(2) of that Act; (c) a tariff concession order made under Part XVA of that Act; (d) an instrument made under section 269SC or 269SD of that Act; (e) a bylaw made under section 271 of that Act for the purposes of Schedule 4 to the Customs Tariff Act 1995
+L00175: 13 | A revocation of a commercial tariff concession order to which section 20 of the Customs Legislation (Tariff Concessions and AntiDumping) Amendment Act 1992 applies
+L00176: 14 | A notice made under subsection 16A(1) of the Customs Tariff Act 1995
+L00177: 15 | An instrument made under section 303CA, 344 or 350 of the Environment Protection and Biodiversity Conservation Act 1999
+L00178: 16 | A bylaw made under section 165 of the Excise Act 1901 for the purposes of the Excise Tariff within the meaning of section 4 of that Act
+L00179: 17 | Each of the following: (a) a Proclamation made under section 5 of the Flags Act 1953; (b) a warrant made under section 6 of that Act; (c) a rule made under section 7 of that Act
+L00180: 18 | A Proclamation made under section 31 of the Great Barrier Reef Marine Park Act 1975
+L00181: 20 | Each of the following: (a) an instrument (other than a regulation) made under Part 1, 2 or 9 of the Migration Act 1958; (b) an instrument made under Part 1, 2 or 5 of, or Schedule 1, 2, 4, 5A or 8 to, the Migration Regulations 1994
+L00182: 21 | A determination made under subsection 6(1) of the Military Rehabilitation and Compensation Act 2004
+L00183: 22 | A declaration made under section 32 of the Mutual Recognition Act 1992
+L00184: 23 | A regulation made under section 7 of the National Transport Commission Act 2003
+L00185: 23A | Each of the following: (a) a determination made under subsection 7(2), 54(1) or 232(1) of the National Vocational Education and Training Regulator Act 2011; (b) an instrument made under paragraph 157(1)(p) of that Act; (c) a direction made under subsection 160(1) or 181(1) of that Act; (d) an instrument made under subsection 185(1), 186(1), 187(1), 188(1) or 189(1) of that Act
+L00186: 24 | An instrument made under subsection 203AH(1) of the Native Title Act 1993
+L00187: 25 | Each of the following: (a) a direction given under section 20 of the Parliamentary Service Act 1999; (b) an instrument made under section 23 or subsection 24(3) of that Act
+L00188: 27 | Each of the following: (a) a direction issued under section 21 of the Public Service Act 1999; (b) an instrument made under section 23 or subsection 24(3) of that Act
+L00189: 29 | An instrument made under subsection 60(1) or 106(1) of the Radiocommunications Act 1992
+L00190: 30 | An instrument made under subsection 463(1) of the Telecommunications Act 1997
+L00191: 31 | A declaration made under section 6 of the Terrorism and Cyclone Insurance Act 2003
+L00192: 32 | A declaration made under section 31 of the TransTasman Mutual Recognition Act 1997
+L00193: 33 | A determination made for the purposes of the definition of nonwarlike service or warlike service in subsection 5C(1) of the Veterans’ Entitlements Act 1986
+L00194: Part 5—Legislative instruments that are not subject to sunsetting
+L00195: 11  Classes of legislative instruments that are not subject to sunsetting
+L00196: For paragraph 54(2)(b) of the Act, Part 4 of Chapter 3 of the Act (sunsetting of legislative instruments) does not apply to a legislative instrument in a class of legislative instruments referred to in an item of the following table.
+L00197: Note:The inclusion of a kind of instrument in the table does not imply that every instrument of that kind is a legislative instrument (see subsection 54(3) of the Act).
+L00198: Classes of legislative instruments that are not subject to sunsetting
+L00199: Item | Legislative instrument
+L00200: 1 | An instrument the sole purpose of which, or a primary purpose of which, is to give effect to an international obligation of Australia
+L00201: 2 | An instrument that establishes a body having power to enter into contracts for the purposes of the body’s functions
+L00202: 3 | An instrument that is a direction by a Minister to any person or body
+L00203: 4 | An instrument the sole purpose of which, or a primary purpose of which, is to confer power on a selfgoverning Territory
+L00204: 5 | An Ordinance made under a power delegated by the Parliament in an Act providing for the government of a nonselfgoverning Territory
+L00205: 6 | An instrument (other than a regulation) relating to superannuation
+L00206: 7 | An instrument made under an annual Appropriation Act
+L00207: 12  Particular legislative instruments that are not subject to sunsetting
+L00208: For paragraph 54(2)(b) of the Act, Part 4 of Chapter 3 of the Act (sunsetting of legislative instruments) does not apply to a legislative instrument referred to in the following table.
+L00209: Note:The inclusion of a kind of instrument in the table does not imply that every instrument of that kind is a legislative instrument (see subsection 54(3) of the Act).
+L00210: Particular legislative instruments that are not subject to sunsetting
+L00211: Item | Legislative instrument
+L00212: 1 | A substituted reference order made under section 19B of the Acts Interpretation Act 1901
+L00213: 2 | An instrument made under section 8, 9 or 9A of the Aboriginal Land Grant (Jervis Bay Territory) Act 1986
+L00214: 3 | A regulation made under the Aboriginal Land Rights (Northern Territory) Act 1976
+L00215: 3A | Each of the following: (a) the Air Navigation (Aircraft Engine Emissions) Regulations; (b) the Air Navigation (Aircraft Noise) Regulations 2018
+L00216: 4 | Each of the following: (a) an instrument relating to aviation safety made under the Air Services Act 1995; (b) an instrument made under a regulation made under that Act
+L00217: 5 | Each of the following: (a) a statement made under subsection 8(1) of the Airspace Act 2007; (b) a regulation made under that Act; (c) an instrument relating to aviation safety made under a regulation made under that Act
+L00218: 6 | A rule made under section 229 of the AntiMoney Laundering and CounterTerrorism Financing Act 2006
+L00219: 7 | A national capital plan made under the Australian Capital Territory (Planning and Land Management) Act 1988
+L00220: 8 | A determination specifying drugs, made under section 4A of the Australian Federal Police Act 1979
+L00221: 8A | A regulation made under the Australian National Registry of Emissions Units Act 2011
+L00222: 9 | Each of the following: (a) a statute made under the Australian National University Act 1991; (b) a rule or order made under such a statute
+L00223: 9A | Each of the following: (a) an instrument made under the Australian Participants in British Nuclear Tests and British Commonwealth Occupation Force (Treatment) Act 2006; (b) a regulation made under that Act
+L00224: 9B | A regulation made under the Australian Securities and Investments Commission Act 2001
+L00225: 10 | A statement approved under section 34AF of the Australian Security Intelligence Organisation Act 1979
+L00226: 10A | A regulation made under the Australian War Memorial Act 1980
+L00227: 10B | Each of the following: (a) an instrument made under regulation 6, 6A or 7 of the Autonomous Sanctions Regulations 2011; (b) an instrument made under subregulation 8(1) of those Regulations; (c) an instrument made under regulation 9 of those Regulations
+L00228: 11 | A regulation made under the Aviation Transport Security Act 2004
+L00229: 12 | Each of the following: (a) an instrument made under subsection 5(8) of the Banking Act 1959; (b) an instrument made under section 16AD of that Act; (c) an instrument made under section 70C of that Act
+L00230: 13 | An instrument made under section 26 of the Broadcasting Services Act 1992
+L00231: 13A | Each of the following: (a) a rule made under section 26 of the Business Names Registration Act 2011; (b) a determination made under section 27 or 28 of that Act; (c) a regulation made under that Act
+L00232: 14 | A determination made under subsection 70A(4) of the Cheques Act 1986
+L00233: 15 | An instrument relating to aviation safety made under the Civil Aviation Act 1988, the Civil Aviation Regulations 1988 or the Civil Aviation Safety Regulations 1998
+L00234: 16 | Each of the following: (a) an instrument made under section 104 or 105 of Schedule 2 to the Competition and Consumer Act 2010 (including a prescribed consumer product safety standard made under section 65C of the Trade Practices Act 1974 that was in force immediately before the commencement of item 4 of Schedule 7 to the Trade Practices Amendment (Australian Consumer Law) Act (No. 2) 2010); (b) an instrument made under section 114 of Schedule 2 to the Competition and Consumer Act 2010 (including a notice given under subsection 65C(7) of the Trade Practices Act 1974 that was in force immediately before the commencement of item 3 of Schedule 7 to the Trade Practices Amendment (Australian Consumer Law) Act (No. 2) 2010); (c) an instrument made under section 134 or 135 of Schedule 2 to the Competition and Consumer Act 2010 (including a prescribed consumer product information standard made under section 65D of the Trade Practices Act 1974 that was in force immediately before the commencement of item 5 of Schedule 7 to the Trade Practices Amendment (Australian Consumer Law) Act (No. 2) 2010); (d) the Australian Competition and Consumer Commission (Allowances) Regulations; (e) the Competition and Consumer Regulations 2010; (f) the Trade Practices (Removal of Exceptions) Regulations
+L00235: 17 | A Proclamation made under section 3A or 3B of the Control of Naval Waters Act 1918
+L00236: 18 | Each of the following: (a) a standard made under section 334 or 336 of the Corporations Act 2001; (b) a rule made under section 798G of that Act; (c) an instrument made under section 827D of that Act; (d) the Corporations Regulations 2001
+L00237: 18A | A regulation made under the Corporations (Fees) Act 2001
+L00238: 18B | A regulation made under the Corporations (Review Fees) Act 2003
+L00239: 18C | A regulation made solely for the purposes of paragraph (b) of the definition of terrorist organisation in subsection 102.1(1) of the Criminal Code
+L00240: 18D | A regulation made solely for the purposes of the definition of state sponsor of terrorism in subsection 110.3(1) of the Criminal Code
+L00241: 18E | A regulation made solely for the purposes of the definition of prohibited hate group in subsection 114A.2(1) of the Criminal Code
+L00242: 19 | A regulation made under the CrossBorder Insolvency Act 2008
+L00243: 20 | Each of the following: (a) a determination made solely for the purposes of either or both of sections 13 and 13A of the Currency Act 1965; (b) a regulation made under that Act
+L00244: 21 | Each of the following: (a) a regulation made solely for the purposes of section 50 or 112 of the Customs Act 1901; (b) a determination made under paragraph 153L(1)(c), 153P(2)(c) or 153Q(1)(c) or subsection 153ZIH(2) of that Act; (c) a tariff concession order made under Part XVA of that Act
+L00245: 21A | The Defence Determination 2016/19, Conditions of service
+L00246: 22 | A determination made under subsection 6(4) of the Defence Housing Australia Act 1987
+L00247: 22A | A regulation made under the Defence Service Homes Act 1918
+L00248: 22B | A regulation made under the Designs Act 2003
+L00249: 23 | A disability standard made under section 31 of the Disability Discrimination Act 1992
+L00250: 24 | An instrument made under section 178, 181, 183, 207A, 248, 270B, 303CA, 303DB, 303EB, 303FG, 324G, 341G, 344 or 517 of the Environment Protection and Biodiversity Conservation Act 1999
+L00251: 25 | Each of the following made under section 165 of the Excise Act 1901: (a) Excise Bylaw No. 75; (b) Excise Bylaw No. 114; (c) Excise Bylaw No. 127; (d) Excise Bylaw No. 129; (e) Excise Bylaw No. 151; (f) Excise Bylaw No. 154
+L00252: 26 | A regulation made under the Extradition Act 1988
+L00253: 27 | Each of the following: (a) an instrument made under subsection 14(4) of the Fair Work Act 2009; (b) a rule made under subsection 32A(1) of that Act; (ba) a declaration made under subsection 327B(1) of that Act; (c) a declaration made under subsection 388(1) of that Act; (ca) an instrument made under subsection 536LJ(1) of that Act; (cb) an instrument made under subsection 536LN(1) of that Act; (d) an instrument made under subsection 559(3B) of that Act; (e) a regulation made under that Act
+L00254: 27A | A regulation made under the Fair Work (Registered Organisations) Act 2009
+L00255: 27B | A regulation made under the Fair Work (Transitional Provisions and Consequential Amendments) Act 2009
+L00256: 28 | A Proclamation made under any of the following provisions of the Family Law Act 1975: (a) subsection 39(7); (b) subsection 39(7A); (c) subsection 40(3); (d) subsection 41(2); (da) subsection 47A(5); (e) subsection 60E(6) as in force before its repeal by the Family Law Reform Act 1995 (see subsection 69ZF(3) of the Family Law Act 1975); (f) subsection 69J(3); (g) subsection 69J(6); (h) subsection 69ZF(1)
+L00257: 28A | The Financial Framework (Supplementary Powers) Regulations 1997
+L00258: 29 | A plan of management made under section 17 of the Fisheries Management Act 1991
+L00259: 30 | Each of the following: (a) a Proclamation made under section 5 of the Flags Act 1953; (b) a warrant made under section 6 of that Act; (c) a rule made under section 7 of that Act
+L00260: 31 | A regulation made under the Foreign Acquisitions and Takeovers Act 1975
+L00261: 31A | An instrument made under the Gene Technology Act 2000
+L00262: 32 | Each of the following: (a) a Proclamation made under section 31 of the Great Barrier Reef Marine Park Act 1975; (b) a zoning plan prepared in accordance with Division 2 of Part V of that Act; (c) a plan of management prepared in accordance with Part VB of that Act
+L00263: 33 | Each of the following: (a) an approval given under subsection 1625(1) of the Higher Education Support Act 2003; (b) an approval given under subclause 6(1) or (1A) of Schedule 1A to that Act
+L00264: 34 | Each of the following: (a) an instrument made under section 62ZZC of the Insurance Act 1973; (b) an instrument made under section 131A of that Act
+L00265: 34A | A regulation made under item 84 of Schedule 4 to the Intellectual Property Laws Amendment Act 2015
+L00266: 35 | A regulation made under the International Transfer of Prisoners Act 1997
+L00267: 36 | A regulation made under the Judges’ Pensions Act 1968
+L00268: 37 | An instrument made under section 251A of the Life Insurance Act 1995
+L00269: 37A | An instrument made under subsection 14(1) of the Low Aromatic Fuel Act 2013
+L00270: 38 | A regulation made under the Maritime Transport and Offshore Facilities Security Act 2003
+L00271: 38A | The Migration Regulations 1994
+L00272: 39 | A determination made under section 6 or 8 of the Military Rehabilitation and Compensation Act 2004
+L00273: 40 | An instrument made under section 7 or 9 of the Motor Vehicle Standards Act 1989
+L00274: 41 | A regulation made under the Mutual Assistance in Business Regulation Act 1992
+L00275: 41A | A regulation made under the Mutual Assistance in Criminal Matters Act 1987
+L00276: 42 | A declaration made under section 32 of the Mutual Recognition Act 1992
+L00277: 42AA | A regulation made under the National Consumer Credit Protection Act 2009
+L00278: 42AB | A regulation made under the National Consumer Credit Protection (Fees) Act 2009
+L00279: 42AC | Each of the following: (a) National Disability Insurance Scheme rules, within the meaning of the National Disability Insurance Scheme Act 2013; (b) any other instrument made under that Act
+L00280: 42A | Each of the following: (a) a determination made under section 10 or 75 of the National Greenhouse and Energy Reporting Act 2007; (b) a rule made under section 22XS of that Act; (c) a regulation made under that Act; (d) an instrument made under a regulation made under that Act
+L00281: 43 | Each of the following: (a) a determination of the National Land Transport Network made under subsection 5(1) of the National Land Transport Act 2014; (b) an instrument determining conditions made under section 27, 44, 86 or 90 of that Act
+L00282: 43A | A regulation made under the National Measurement Act 1960
+L00283: 44 | A regulation made solely for the purposes of section 7 of the National Transport Commission Act 2003
+L00284: 44A | Each of the following: (a) a determination made under subsection 54(1) or 232(1) of the National Vocational Education and Training Regulator Act 2011; (b) an instrument made under paragraph 157(1)(p) of that Act; (c) a direction made under subsection 160(1) or 181(1) of that Act; (d) an instrument made under subsection 185(1), 186(1), 187(1), 188(1) or 189(1) of that Act
+L00285: 45 | Each of the following: (a) a determination made under paragraph 26(3)(b) of the Native Title Act 1993 as in force immediately before 30 September 1998; (b) an instrument made under subparagraph 26(1)(c)(iv), subsection 26A(1), 26B(1) or 26C(2), paragraph 43(1)(b) or 43A(1)(b), subsection 207A(1), 207B(3), 245(4) or 251C(4) or (5), or paragraph (i) of the definition of infrastructure facility in section 253, of that Act; (c) a regulation made solely for the purposes of Division 6 or 7 of Part 2 of that Act
+L00286: 45AAA | Each of the following: (a) the Offshore Petroleum and Greenhouse Gas Storage (Environment) Regulations 2023; (b) the Offshore Petroleum and Greenhouse Gas Storage (Greenhouse Gas Injection and Storage) Regulations 2023; (c) the Offshore Petroleum and Greenhouse Gas Storage (Regulatory Levies) Regulations 2022; (d) the Offshore Petroleum and Greenhouse Gas Storage (Resource Management and Administration) Regulations 2025; (e) the Offshore Petroleum and Greenhouse Gas Storage (Safety) Regulations 2024
+L00287: 45AA | A regulation made under the Olympic Insignia Protection Act 1987
+L00288: 45A | A regulation made under the Papua New Guinea (Members of the Forces Benefits) Act 1957
+L00289: 46 | A regulation made under the Papua New Guinea (Staffing Assistance) Act 1973
+L00290: 47 | A regulation made under the Parliamentary Contributory Superannuation Act 1948
+L00291: 48 | Each of the following: (a) a direction made under section 20 of the Parliamentary Service Act 1999; (b) an instrument made under section 23 or subsection 24(3) of that Act
+L00292: 48A | A regulation made under the Patents Act 1990
+L00293: 49 | Each of the following: (a) a regulation made under the Payment Systems and Netting Act 1998; (b) an approval given under section 9 of that Act
+L00294: 50 | Each of the following: (a) a declaration made under subsection 9(3) of the Payment Systems (Regulation) Act 1998; (b) an instrument made under Subdivision A of Division 3 of Part 3 of that Act; (c) an instrument made under section 18 of that Act; (d) an instrument made under section 25 of that Act; (e) a regulation made under that Act
+L00295: 50A | A regulation made under the Plant Breeder’s Rights Act 1994
+L00296: 51 | A regulation made under section 23 of the Protection of the Sea (Powers of Intervention) Act 1981
+L00297: 52 | Each of the following: (a) a regulation made under subsection 33(1) of the Protection of the Sea (Prevention of Pollution from Ships) Act 1983; (b) an order made under subsection 34(1) of that Act
+L00298: 53 | A regulation made under the Protection of Word “Anzac” Act 1920
+L00299: 53A | Each of the following: (a) the Public Governance, Performance and Accountability Rule 2014; (b) the Public Governance, Performance and Accountability (Financial Reporting) Rule 2015
+L00300: 53B | A regulation made under the Public Health (Tobacco and Other Products) Act 2023
+L00301: 54 | Each of the following: (a) a direction issued under section 21 of the Public Service Act 1999; (b) an instrument made under section 23 or subsection 24(3) of that Act
+L00302: 55 | Each of the following: (a) a notice given under section 36 of the Radiocommunications Act 1992; (aa) an instrument prepared under subsection 44A(1), or a variation under subsection 44A(6), of that Act; (b) a declaration made under section 153B of that Act
+L00303: 56 | An instrument required to be laid before the Parliament under subsection 7(7) of the Remuneration Tribunal Act 1973
+L00304: 56A | A regulation made under the Renewable Energy (Electricity) Act 2000
+L00305: 56B | The Retirement Savings Accounts Regulations 1997
+L00306: 56C | A standard made under section 12 of the Road Vehicle Standards Act 2018
+L00307: 57 | Each of the following: (a) a declaration made under subparagraph (c)(iii) of the definition of Commonwealth authority in subsection 4(1) of the Safety, Rehabilitation and Compensation Act 1988; (b) a declaration made under section 4A of that Act; (c) an instrument made under subsection 5(6) of that Act; (d) a declaration made under subparagraph 6(1)(h)(ii), or (i)(ii), of that Act; (e) a declaration made under section 100 of that Act
+L00308: 57AA | The Science and Industry Research Regulations 2017
+L00309: 57A | A Proclamation made under section 7, 8, 10B, 12 or 13B of the Seas and Submerged Lands Act 1973
+L00310: 58 | A regulation made under the Superannuation Act 1922
+L00311: 59 | A regulation made under the Superannuation Act 1976 (other than a regulation made solely for the purposes of section 153AN or subsection 160(1) of that Act)
+L00312: 59A | The Superannuation Industry (Supervision) Regulations 1994
+L00313: 60 | A regulation made under the Superannuation (Productivity Benefit) Act 1988
+L00314: 61 | Each of the following: (a) a code made under subclause 37(1) of Schedule 1 to the Telecommunications Act 1997; (aa) the Carrier Licence Conditions (Networks supplying Superfast Carriage Services to Residential Customers) Declaration 2014 made under subsection 63(2) of that Act; (ab) a declaration made under section 581F or 581G of that Act; (b) a declaration made under subclause 4(1) of Schedule 3A to that Act
+L00315: 62 | A declaration made under subsection 6N(2) or section 34 of the Telecommunications (Interception and Access) Act 1979
+L00316: 63 | Each of the following: (a) a declaration made under section 6 of the Terrorism and Cyclone Insurance Act 2003; (b) a regulation made under that Act
+L00317: 63AA | Each of the following: (a) the Therapeutic Goods Regulations 1990; (b) the Therapeutic Goods (Medical Devices) Regulations 2002
+L00318: 63AB | Each of the following: (a) a declaration made under subsection 3(3) of the Torres Strait Fisheries Act 1984; (b) a Proclamation made under section 15 of that Act; (c) an arrangement made under section 31 of that Act; (d) a legislative instrument made by or on behalf of the Protected Zone Joint Authority in the exercise of a power under subsection 35(1) of that Act
+L00319: 63A | A regulation made under the Trade Marks Act 1995
+L00320: 64 | A declaration made under section 31 of the TransTasman Mutual Recognition Act 1997
+L00321: 65 | Each of the following: (a) a determination made for the purposes of the definition of nonwarlike service or warlike service in subsection 5C(1) of the Veterans’ Entitlements Act 1986; (b) an instrument made under section 29, 69B, 105 or 117 of that Act; (c) a determination made for the purposes of the definition of hazardous service in subsection 120(7) of that Act; (d) a regulation made under that Act
+L00322: 66 | A regulation made under the War Graves Act 1980
+L00323: 67 | Each of the following: (a) a Basin Plan adopted under section 44 of the Water Act 2007; (b) an amendment of a Basin Plan adopted under section 23B or 48 of that Act; (c) an amendment of a Basin Plan made under a regulation made under that Act; (d) a decision to accredit a water resource plan under section 63 of that Act; (e) a decision to accredit an amendment of a water resource plan under section 65 of that Act; (f) a rule made under section 92 or 97 of that Act; (g) a regulation made under that Act
+L00324: 68 | Each of the following: (a) a regulation made under the Work Health and Safety Act 2011; (b) an instrument made under subsection 274(1) of that Act
+L00325: 69 | A regulation made under the Work Health and Safety (Transitional and Consequential Provisions) Act 2011
+L00326: Part 6—Application, saving and transitional provisions
+L00327: Division 1—Transitional provisions relating to the Legislation (Exemptions and Other Matters) Amendment (2024 Measures No. 1) Regulations 2024
+L00328: 13  Transitional provisions—funding rules and variations
+L00329: (1)The repeal of item 7 of the table in section 10 of this instrument by the Legislation (Exemptions and Other Matters) Amendment (2024 Measures No. 1) Regulations 2024 does not apply in relation to a legislative instrument (including a legislative instrument varying a set of rules) if the legislative instrument is made:
+L00330: (a)before 1 July 2024 under old Division 1; or
+L00331: (b)between 1 July 2024 and 30 June 2025 under transitional Division 1.
+L00332: (2)Old Division 1 is Division 1 of Part 7 of the Australian Research Council Act 2001, as in force before 1 July 2024.
+L00333: (3)Transitional Division 1 is Division 1 of Part 7 of the Australian Research Council Act 2001, as:
+L00334: (a)in force immediately before 1 July 2024; and
+L00335: (b)continuing to apply on and after 1 July 2024 under items 15 and 16 of Schedule 3 to the Australian Research Council Amendment (Review Response) Act 2024.
+L00336: Endnotes
+L00337: Endnote 1—About the endnotes
+L00338: The endnotes provide information about this compilation and the compiled law.
+L00339: The following endnotes are included in every compilation:
+L00340: Endnote 1—About the endnotes
+L00341: Endnote 2—Abbreviation key
+L00342: Endnote 3—Legislation history
+L00343: Endnote 4—Amendment history
+L00344: Abbreviation key—Endnote 2
+L00345: The abbreviation key sets out abbreviations that may be used in the endnotes.
+L00346: Legislation history and amendment history—Endnotes 3 and 4
+L00347: Amending laws are annotated in the legislation history and amendment history.
+L00348: The legislation history in endnote 3 provides information about each law that has amended (or will amend) the compiled law. The information includes commencement details for amending laws and details of any application, saving or transitional provisions that are not included in this compilation.
+L00349: The amendment history in endnote 4 provides information about amendments at the provision (generally section or equivalent) level. It also includes information about any provision of the compiled law that has been repealed in accordance with a provision of the law.
+L00350: Editorial changes
+L00351: The Legislation Act 2003 authorises First Parliamentary Counsel to make editorial and presentational changes to a compiled law in preparing a compilation of the law for registration. The changes must not change the effect of the law. Editorial changes take effect from the compilation registration date.
+L00352: If the compilation includes editorial changes, the endnotes include a brief outline of the changes in general terms. Full details of any changes can be obtained from the Office of Parliamentary Counsel.
+L00353: Misdescribed amendments
+L00354: A misdescribed amendment is an amendment that does not accurately describe how an amendment is to be made. If, despite the misdescription, the amendment can be given effect as intended, then the misdescribed amendment can be incorporated through an editorial change made under section 15V of the Legislation Act 2003.
+L00355: If a misdescribed amendment cannot be given effect as intended, the amendment is not incorporated and “(md not incorp)” is added to the amendment history.
+L00356: Endnote 2—Abbreviation key
+L00357: ad = added or inserted | orig = original
+L00358: am = amended | p = page(s)
+L00359: amdt = amendment | para = paragraph(s)/subparagraph(s)
+L00360: C[x] = Compilation No. x | /subsubparagraph(s)
+L00361: ch = Chapter(s) | pres = present
+L00362: cl = clause(s) | prev = previous
+L00363: cont. = continued | (prev…) = previously
+L00364: def = definition(s) | pt = Part(s)
+L00365: Dict = Dictionary | r = regulation(s)/Court rule(s)
+L00366: disallowed = disallowed by Parliament | reloc = relocated
+L00367: div = Division(s) | renum = renumbered
+L00368: ed = editorial change | rep = repealed
+L00369: exp = expires/expired or ceases/ceased to have | rs = repealed and substituted
+L00370: effect | s = section(s)/subsection(s)
+L00371: gaz = gazette | /rule(s)/subrule(s)/order(s)/suborder(s)
+L00372: LA = Legislation Act 2003 | sch = Schedule(s)
+L00373: LIA = Legislative Instruments Act 2003 | SLI = Select Legislative Instrument
+L00374: (md) = misdescribed amendment can be given | SR = Statutory Rules
+L00375: effect | sub ch = SubChapter(s)
+L00376: (md not incorp) = misdescribed amendment | sub div = Subdivision(s)
+L00377: cannot be given effect | sub pt = Subpart(s)
+L00378: mod = modified/modification | underlining = whole or part not
+L00379: No. = Number(s) | commenced or to be commenced
+L00380: Ord = Ordinance |
+L00381: Endnote 3—Legislation history
+L00382: Name | Registration | Commencement | Application, saving and transitional provisions
+L00383: Legislation (Exemptions and Other Matters) Regulation 2015 (SLI No. 158, 2015) | 22 Sept 2015 (F2015L01475) | 5 Mar 2016 (s 2(1) item 1) |
+L00384: Biosecurity (Consequential Amendments and Transitional Provisions) Regulation 2016 | 9 May 2016 (F2016L00717) | sch 2 (item 18), sch 3: 16 June 2016 (s 2(1) item 1) | sch 3
+L00385: Legislation (Exemptions and Other Matters) Amendment (Sunsetting and Disallowance Exemptions) Regulation 2016 | 9 Dec 2016 (F2016L01897) | 10 Dec 2016 (s 2(1) item 1) | —
+L00386: Legislation (Exemptions and Other Matters) Amendment (Sunsetting Exemptions) Regulations 2017 | 28 Aug 2017 (F2017L01093) | 29 Aug 2017 (s 2(1) item 1) | —
+L00387: Legislation (Exemptions and Other Matters) Amendment (Emergency Management Instruments) Regulations 2017 | 20 Dec 2017 (F2017L01688) | 21 Dec 2017 (s 2(1) item 1) | —
+L00388: Legislation (Exemptions and Other Matters) Amendment (2018 Measures No. 1) Regulations 2018 | 12 June 2018 (F2018L00750) | 13 June 2018 (s 2(1) item 1) | —
+L00389: Legislation (Exemptions and Other Matters) Amendment (2018 Measures No. 2) Regulations 2018 | 10 Aug 2018 (F2018L01101) | 11 Aug 2018 (s 2(1) item 1) | —
+L00390: Legislation (Exemptions and Other Matters) Amendment (2019 Measures No. 1) Regulations 2019 | 8 Apr 2019 (F2019L00550) | 9 Apr 2019 (s 2(1) item 1) | —
+L00391: Legislation (Exemptions and Other Matters) Amendment (2019 Measures No. 2) Regulations 2019 | 12 Sept 2019 (F2019L01184) | 13 Sept 2019 (s 2(1) item 1) | —
+L00392: Legislation (Exemptions and Other Matters) Amendment (2021 Measures No. 1) Regulations 2021 | 28 June 2021 (F2021L00859) | 29 June 2021 (s 2(1) item 1) | —
+L00393: Federal Circuit and Family Court of Australia Legislation (Consequential Amendments and Other Measures) Regulations 2021 | 30 Aug 2021 (F2021L01204) | sch 2 (items 8890): 1 Sept 2021 (s 2(1) item 1) | —
+L00394: Legislation (Exemptions and Other Matters) Amendment (Autonomous Sanctions) Regulations 2022 | 18 Mar 2022 (F2022L00341) | 18 Mar 2022 (s 2(1) item 1) | —
+L00395: Terrorism Insurance Amendment (Cyclone and Related Flood Damage Reinsurance Pool) Regulations 2022 | 4 Apr 2022 (F2022L00510) | sch 1 (items 2, 3): 5 Apr 2022 (s 2(1) item 1) | —
+L00396: Legislation (Exemptions and Other Matters) Amendment (2023 Measures No. 1) Regulations 2023 | 22 June 2023 (F2023L00825) | 23 June 2023 (s 2(1) item 1) | —
+L00397: Legislation (Exemptions and Other Matters) Amendment (2024 Measures No. 1) Regulations 2024 | 5 Mar 2024 (F2024L00272) | sch 1 (items 1, 2): 1 July 2024 (s 2(1) item 2)Remainder: 6 Mar 2024 (s 2(1) items 1, 3) | —
+L00398: Legislation (Exemptions and Other Matters) Amendment (2024 Measures No. 2) Regulations 2024 | 26 Nov 2024 (F2024L01493) | 27 Nov 2024 (s 2(1) item 1) | —
+L00399: Legislation (Exemptions and Other Matters) Amendment (Sunsetting Exemptions) Regulations 2025 | 9 Dec 2025 (F2025L01523) | 10 Dec 2025 (s 2(1) item 1) | —
+L00400: Legislation (Exemptions and Other Matters) Amendment (Sunsetting Exemptions) Regulations 2026 | 10 Dec 2026 (F2026L01700) | 11 Dec 2026 (s 2(1) item 1) | —
+L00401: Act(Register ID) | Number and year | Assent | Commencement | Application, saving and transitional provisions
+L00402: Telecommunications Legislation Amendment (Competition and Consumer) Act 2020 (C2020A00047) | 47, 2020 | 25 May 2020 | sch 2 (item 15): 25 Aug 2020 (s 2(1) item 3) | —
+L00403: Telstra Corporation and Other Legislation Amendment Act 2021 (C2021A00140) | 140, 2021 | 13 Dec 2021 | sch 5: 14 Dec 2021 (s 2(1) item 4) | —
+L00404: CounterTerrorism Legislation Amendment (Prohibited Hate Symbols and Other Measures) Act 2023 (C2023A00113) | 113, 2023 | 11 Dec 2023 | sch 4 (item 5): 5 Feb 2024 (s 2(1) item 5) | —
+L00405: National Disability Insurance Scheme Amendment (Getting the NDIS Back on Track No. 1) Act 2024 (C2024A00081) | 81, 2024 | 5 Sept 2024 | sch 1 (item 123): 3 Oct 2024 (s 2(1) item 1) | —
+L00406: Treasury Laws Amendment (Payments System Modernisation) Act 2025 (C2025A00046) | 46, 2025 | 19 Sept 2025 | sch 2: 19 Dec 2025 (s 2(1) item 1) | sch 2 (item 2)
+L00407: Criminal Code Amendment (State Sponsors of Terrorism) Act 2025 (C2025A00060) | 60, 2025 | 6 Nov 2025 | sch 3 (item 62): 8 Nov 2025 (s 2(1) item 2) | —
+L00408: Combatting Antisemitism, Hate and Extremism (Criminal and Migration Laws) Act 2026 (C2026A00002) | 2, 2026 | 21 Jan 2026 | sch 1 (item 16): 22 Jan 2026 (s 2(1) item 1) | —
+L00409: Endnote 4—Amendment history
+L00410: Provision affected | How affected
+L00411: Part 1 |
+L00412: s 2 | rep LA s 48D
+L00413: s 4 | rep LA s 48C
+L00414: Part 2 |
+L00415: s 7 | am F2016L01897; F2017L01688
+L00416: Part 4 |
+L00417: s 10 | am F2016L00717; F2016L01897; F2019L00550; F2021L00859; F2022L00510; F2024L00272; Act No 46, 2025
+L00418: Part 5 |
+L00419: s 12 | am F2016L01897; F2017L01093
+L00420: | ed C3
+L00421: | am F2018L00750; F2018L01101; F2019L00550; F2019L01184; Act No 47, 2020; F2021L00859; F2021L01204; Act No 140, 2021; F2022L00341; F2022L00510; F2023L00825; Act No 113, 2023; F2024L00272; Act No 81, 2024; F2024L01493; Act No 60, 2025; F2025L01523; Act No 2, 2026; F2026L01700
+L00422: Part 6 |
+L00423: Part 6 | ad F2024L00272
+L00424: Division 1 |
+L00425: s 13 | ad F2024L00272
+L00426: Schedule 1 | rep LA s 48C

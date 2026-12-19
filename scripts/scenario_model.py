@@ -1,15 +1,16 @@
 """
-NDIS Spend Decomposition & Parametric Net-Taxpayer-Cost Scenario Model
-(FY 2027 - FY 2036 Same-Window Calendar Simulation with Staged Commencement Ramp).
+NDIS Spend Decomposition & Parametric Net-Taxpayer-Cost Scenario Model (v6)
+— Rebased on 2026-27 Federal Budget Forward Estimates & Bottom-Up 5-Tier Casemix SIL.
 
 Grounded in:
 - Official NDIA Q4 2025-26 Quarterly Report (FY 2025-26 actual payments: $51.48B,
   782,013 active participants; 36,874 SIL participants at $16.60B)
-- Verified NDIA DSW Cost Model 2026-27 (sources/extracted/ndis_dsw_cost_model_2026_27.txt)
-- Verified NDIS Act 2013 Comp 30 (C2026C00517, sources/extracted/ndis_act_2013_c30.txt)
-- IHACPA 2026-27 National Efficient Price ($7,418/NWAU; ~$1,531/day subacute bed-day)
-- Services Australia 20 Sept 2026 DSP / Carer Payment rate ($32,180/yr single)
-- ABS FY 2025-26 Nominal GDP (~$2.90T, 5.4% nominal growth)
+- 2026-27 Federal Budget Forward Estimates (incorporating Securing the NDIS Act 2026):
+  FY25-26: $51.3B, FY26-27: $53.7B, FY27-28: $53.8B, FY28-29: $54.3B, FY29-30: $54.8B,
+  followed by 5.5% nominal baseline drift from FY30-31 to FY35-36.
+- Bottom-up 5-Tier Casemix SIL calculation derived directly from Rule 2 tier prices
+  ($160k, $215k, $295k, $385k, $520k + 3% blended regional MMM 4-7 loading) x 36,874 residents.
+- IHACPA 2026-27 NEP ($1,531/day subacute), Sept 2026 DSP ($32,180/yr), ABS GDP ($2.90T, 5.4%).
 
 Outputs:
 - data/ndis_scenario_model.json
@@ -29,7 +30,7 @@ JSON_OUT = ROOT / "data" / "ndis_scenario_model.json"
 MD_OUT = ROOT / "reforms" / "scenario_matrix.md"
 
 # =============================================================================
-# 1. OFFICIAL FY 2025-26 BASELINE & MACRO PARAMETERS
+# 1. OFFICIAL FY 2025-26 ACTUALS & 2026-27 BUDGET FORWARD ESTIMATES BASELINE
 # =============================================================================
 BASELINE_PARTICIPANTS = {
     "total_active": 782_013,
@@ -50,12 +51,21 @@ BASELINE_SPEND_B = {
 }
 BASELINE_TOTAL_B = round(sum(BASELINE_SPEND_B.values()), 3)  # $51.475B
 
-# Macro GDP & s 34AA Weighted-Basket Benchmark Parameters (FY 2025-26 baseline)
+# 2026-27 Budget Forward Estimates (already incorporating Securing the NDIS Act 2026):
+# FY26-27 through FY29-30 explicit; FY30-31 through FY35-36 projected at 5.5% nominal baseline drift.
+BUDGET_FORWARD_ESTIMATES_FY27_FY30 = [53.7, 53.8, 54.3, 54.8]
+POST_FE_BASELINE_DRIFT = 0.055  # 5.5% nominal drift beyond forward estimates (FY31-FY36)
+
+S0_YEARLY_PATH_B: list[float] = list(BUDGET_FORWARD_ESTIMATES_FY27_FY30)
+for _ in range(6):  # FY30-31 to FY35-36
+    S0_YEARLY_PATH_B.append(round(S0_YEARLY_PATH_B[-1] * (1.0 + POST_FE_BASELINE_DRIFT), 2))
+# S0 path FY27..FY36: [53.7, 53.8, 54.3, 54.8, 57.81, 60.99, 64.35, 67.89, 71.62, 75.56] -> 10y sum ~$614.8B
+
+# Macro GDP & Exogenous s 34AA Weighted-Basket Trigger
 NOMINAL_GDP_FY26_B = 2900.0   # ~$2.90T AUD
 NOMINAL_GDP_GROWTH = 0.054    # 5.4% nominal (ABS FY 2025-26)
 
-# Statutory s 34AA(1) weighted-basket benchmark (no inflation double-counting):
-# (labour_share * award_wage_index) + ((1 - labour_share) * cpi) + population_growth
+# Exogenous s 34AA(1) weighted-basket benchmark (independent cost-index trigger):
 S34AA_PARAMS = {
     "labour_share": 0.75,
     "award_wage_growth": 0.040,   # 4.0% annual SCHADS wage indexation
@@ -67,21 +77,62 @@ S34AA_BENCHMARK_RATE = round(
     + ((1.0 - S34AA_PARAMS["labour_share"]) * S34AA_PARAMS["cpi"])
     + S34AA_PARAMS["population_growth"],
     4,
-)  # 0.0510 = 5.10% nominal/yr -> +2% trigger fires at 7.10%
+)  # 0.0510 = 5.10% nominal/yr -> +2% parliamentary remediation trigger fires above 7.10%
 
-# Same-window 10-year calendar simulation: FY 2026-27 (Year 1) through FY 2035-36 (Year 10)
-# Phase-in ramp aligned with Bill Clause 2 Commencement Table & Sch 6 18-month transitions:
-#   FY27 (t=1): 0.00 (Bill enacted mid-2027)
-#   FY28 (t=2): 0.30 (Sch 4 & Sch 2 Pt 1 start Jul 2027; Sch 2 Pt 2 & Sch 3 start Jan 2028)
-#   FY29 (t=3): 0.65 (Sch 1 starts Jul 2028; 18-month plan transitions underway)
-#   FY30 (t=4): 0.90 (18-month transition window completes Dec 2029)
-#   FY31+ (t=5..10): 1.00 (full-effect steady state)
+# =============================================================================
+# 2. BOTTOM-UP 5-TIER CASEMIX SIL MODEL (Connected Directly to Rule 2 Tier Prices)
+# =============================================================================
+SIL_TIER_PRICES_AUD = {
+    "tier_1_lower_shared": 160_000,
+    "tier_2_standard_shared": 215_000,
+    "tier_3_high_intensity_shared": 295_000,
+    "tier_4_complex_clinical_behav": 385_000,
+    "tier_5_acute_life_sustaining": 520_000,
+}
+SIL_REGIONAL_BLENDED_LOADING = 1.03  # +3.0% blended national cost from MMM 4-7 (+20% to +40%) loading
+
+# Explicit resident distributions across the 36,874 SIL participants (must sum to 1.00)
+SIL_DISTRIBUTIONS = {
+    # Realistic: conservative distribution accounting for forward-looking clinical risk in Tiers 4-5
+    "S3R_realistic": {
+        "tier_1_lower_shared": 0.10,
+        "tier_2_standard_shared": 0.22,
+        "tier_3_high_intensity_shared": 0.32,
+        "tier_4_complex_clinical_behav": 0.24,
+        "tier_5_acute_life_sustaining": 0.12,
+    },
+    # Ceiling: higher adoption of home-share/host-family/clustered living in Tiers 1-3
+    "S3_ceiling": {
+        "tier_1_lower_shared": 0.22,
+        "tier_2_standard_shared": 0.32,
+        "tier_3_high_intensity_shared": 0.26,
+        "tier_4_complex_clinical_behav": 0.14,
+        "tier_5_acute_life_sustaining": 0.06,
+    },
+}
+
+
+def compute_casemix_sil_spend_b(dist_key: str) -> tuple[float, float, float]:
+    """Return (total_sil_spend_b, avg_per_resident_aud, retention_ratio_vs_baseline)."""
+    dist = SIL_DISTRIBUTIONS[dist_key]
+    assert abs(sum(dist.values()) - 1.0) < 1e-6, f"SIL distribution {dist_key} must sum to 1.0"
+    weighted_base = sum(SIL_TIER_PRICES_AUD[k] * share for k, share in dist.items())
+    avg_loaded = round(weighted_base * SIL_REGIONAL_BLENDED_LOADING, 2)
+    total_b = round((avg_loaded * BASELINE_PARTICIPANTS["sil"]) / 1e9, 3)
+    ratio = round(total_b / BASELINE_SPEND_B["core_sil"], 4)
+    return total_b, avg_loaded, ratio
+
+
+SIL_REALISTIC_B, SIL_REALISTIC_AVG, SIL_REALISTIC_RATIO = compute_casemix_sil_spend_b("S3R_realistic")
+SIL_CEILING_B, SIL_CEILING_AVG, SIL_CEILING_RATIO = compute_casemix_sil_spend_b("S3_ceiling")
+
+# Bill commencement ramp (FY26-27 to FY35-36):
 BILL_PHASE_IN_RAMP = [0.00, 0.30, 0.65, 0.90, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
 FAST_RAMP_S1 = [0.00, 0.50, 0.85, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00]
 NO_RAMP_BASELINE = [0.00] * 10
 
 # =============================================================================
-# 2. SPILLOVER COST COEFFICIENTS (FY 2026-27 Australian Public Finance Benchmarks)
+# 3. SPILLOVER COST COEFFICIENTS (FY 2026-27 Australian Public Finance Benchmarks)
 # =============================================================================
 SPILLOVER_PER_DOLLAR_CUT = {
     "core_sil": {"low": 0.65, "central": 0.90, "high": 1.25},
@@ -95,114 +146,56 @@ SPILLOVER_PER_DOLLAR_CUT = {
     "capital_at_sda": {"low": 0.30, "central": 0.50, "high": 0.75},
 }
 
-STATUTORY_LEVERS = {
-    "s24_25": "NDIS Act 2013 ss 24-25 (Access & Early Intervention, lines 1047-1095)",
-    "s32e": "NDIS Act 2013 s 32E (New Framework Reasonable & Necessary Budgets, line 1362)",
-    "s33_34": "NDIS Act 2013 ss 33-34 (Plan Contents & Reasonable/Necessary Entitlement, lines 1545-1660)",
-    "s43_45": "NDIS Act 2013 ss 43-45 (Plan Management & Self-Management, lines 1814-2009)",
-    "s45c": "NDIS Act 2013 s 45C (Ministerial Pricing Determinations, lines 2010-2054)",
-    "s209": "NDIS Act 2013 s 209 (Intergovernmental State-Consent Rules, line 6051)",
-}
-
 
 @dataclass
 class Scenario:
     id: str
     name: str
-    target_band: str
     description: str
     retention: dict[str, float]
     efficiency_or_tech_share_of_cut: dict[str, float]
-    nominal_cagr: float
+    post_fe_cagr: float   # Steady-state nominal growth once reform reaches 100% ramp
     ramp_schedule: list[float]
-    statutory_clauses: list[str]
-    requires_state_consent_s209: bool
     tech_dependency_note: str
 
 
 SCENARIOS: list[Scenario] = [
     Scenario(
-        id="S0_baseline",
-        name="S0: Status Quo Baseline",
-        target_band="1.0x (Baseline)",
-        description="Current NDIS trajectory (FY 2025-26 actuals: $51.48B, 782k participants) projecting ~9.5% nominal annual growth (above National Cabinet 8% target).",
+        id="S0_budget_baseline",
+        name="S0: 2026-27 Budget Forward Estimates Baseline",
+        description="Official 2026-27 Federal Budget forward estimates (incorporating Securing the NDIS Act 2026): $53.7B (FY27), $53.8B (FY28), $54.3B (FY29), $54.8B (FY30), drifting at 5.5% nominal from FY31 to FY36.",
         retention={k: 1.00 for k in BASELINE_SPEND_B},
         efficiency_or_tech_share_of_cut={k: 1.0 for k in BASELINE_SPEND_B},
-        nominal_cagr=0.095,
+        post_fe_cagr=POST_FE_BASELINE_DRIFT,
         ramp_schedule=NO_RAMP_BASELINE,
-        statutory_clauses=[],
-        requires_state_consent_s209=False,
-        tech_dependency_note="None",
+        tech_dependency_note="None (current law)",
     ),
     Scenario(
         id="S1_market_pricing_admin",
-        name="S1: Market, Pricing & Intermediary Reform Only",
-        target_band="~1.2x cut (-18%)",
-        description="Keeps current eligibility & care levels intact. Breaks s 45C price-cap-as-floor via reference pricing & competition (-10-15% unit prices), automates Plan Management/Support Coordination via digital direct-pay (-55%), and closes self-managed arbitrage.",
+        name="S1: Schedule 4 Only (Pricing, Shared Savings & Direct-Pay)",
+        description="Unilateral Commonwealth market & admin reform only: s 45C Reference Prices + quality-gated 50% shared-savings rollover, Award Direct Cost Floor, and zero-fee Agency Digital Direct-Pay.",
         retention={
-            "core_sil": 0.88,
-            "core_daily_non_sil": 0.85,
-            "core_social_civic": 0.75,
-            "core_transport_consumables": 0.85,
-            "cb_therapy": 0.82,
-            "cb_relationships": 0.88,
+            "core_sil": 0.92,
+            "core_daily_non_sil": 0.90,
+            "core_social_civic": 0.85,
+            "core_transport_consumables": 0.90,
+            "cb_therapy": 0.88,
+            "cb_relationships": 0.92,
             "cb_intermediaries": 0.45,
-            "cb_other": 0.75,
-            "capital_at_sda": 0.92,
+            "cb_other": 0.85,
+            "capital_at_sda": 0.95,
         },
-        efficiency_or_tech_share_of_cut={k: 0.90 for k in BASELINE_SPEND_B},
-        nominal_cagr=0.068,
+        efficiency_or_tech_share_of_cut={k: 0.92 for k in BASELINE_SPEND_B},
+        post_fe_cagr=0.050,
         ramp_schedule=FAST_RAMP_S1,
-        statutory_clauses=[STATUTORY_LEVERS["s45c"], STATUTORY_LEVERS["s43_45"]],
-        requires_state_consent_s209=False,
         tech_dependency_note="Digital payments only",
     ),
     Scenario(
-        id="S2_statutory_entitlement_reset",
-        name="S2: Statutory Eligibility, Means-Testing & Basic-Care Reset",
-        target_band="~2.1x cut (-53%)",
-        description="Amends ss 24-25 & s 34: shifts mild/moderate Autism L1-2, developmental delay & non-acute psychosocial to block-funded Foundational Supports; introduces means/asset testing above 150% MEHI; caps plans at basic daily care + outcome-gated therapy; keeps full SIL for profound/severe cohort.",
+        id="S2_access_means_bundled_only",
+        name="S2: Schedules 1 & 2 Only (Access Reset, Means-Test & Bundled Allowances)",
+        description="Isolates the fiscal effect of Schedule 1 (tightened s 24 + tapered EI + Foundational Supports swap) and Schedule 2 (means-test above 150% MEHI + bundled therapy/community allowances), WITHOUT Schedule 3 Casemix SIL commissioning.",
         retention={
-            "core_sil": 0.82,
-            "core_daily_non_sil": 0.45,
-            "core_social_civic": 0.18,
-            "core_transport_consumables": 0.35,
-            "cb_therapy": 0.35,
-            "cb_relationships": 0.45,
-            "cb_intermediaries": 0.25,
-            "cb_other": 0.20,
-            "capital_at_sda": 0.75,
-        },
-        efficiency_or_tech_share_of_cut={
-            "core_sil": 0.85,
-            "core_daily_non_sil": 0.35,
-            "core_social_civic": 0.30,
-            "core_transport_consumables": 0.30,
-            "cb_therapy": 0.35,
-            "cb_relationships": 0.30,
-            "cb_intermediaries": 0.95,
-            "cb_other": 0.30,
-            "capital_at_sda": 0.50,
-        },
-        nominal_cagr=0.052,
-        ramp_schedule=BILL_PHASE_IN_RAMP,
-        statutory_clauses=[
-            STATUTORY_LEVERS["s24_25"],
-            STATUTORY_LEVERS["s32e"],
-            STATUTORY_LEVERS["s33_34"],
-            STATUTORY_LEVERS["s45c"],
-            STATUTORY_LEVERS["s209"],
-        ],
-        requires_state_consent_s209=True,
-        tech_dependency_note="None (statutory only)",
-    ),
-    Scenario(
-        id="S3R_realistic_frontier",
-        name="S3-Realistic: Stress-Tested S3 (Casemix SIL + Bundled Allowances)",
-        target_band="~2.1x NDIS / ~1.8x Net",
-        description="Stress-tests the Exposure Draft Bill for real-world friction: risk-adjusted Casemix SIL tier drift (SIL cut 32%), prospective bundled therapy allowances (-60% via group/digital substitution), partial dilution of means-testing, and state Foundational Supports offset. Steady-state CAGR (5.0%) aligns with s 34AA weighted benchmark (5.1%).",
-        retention={
-            "core_sil": 0.68,
+            "core_sil": 0.95,  # SIL largely untouched without Sch 3
             "core_daily_non_sil": 0.50,
             "core_social_civic": 0.25,
             "core_transport_consumables": 0.40,
@@ -213,7 +206,7 @@ SCENARIOS: list[Scenario] = [
             "capital_at_sda": 0.85,
         },
         efficiency_or_tech_share_of_cut={
-            "core_sil": 0.72,
+            "core_sil": 0.85,
             "core_daily_non_sil": 0.45,
             "core_social_civic": 0.30,
             "core_transport_consumables": 0.30,
@@ -223,64 +216,74 @@ SCENARIOS: list[Scenario] = [
             "cb_other": 0.35,
             "capital_at_sda": 0.70,
         },
-        nominal_cagr=0.050,
+        post_fe_cagr=0.048,
         ramp_schedule=BILL_PHASE_IN_RAMP,
-        statutory_clauses=[
-            STATUTORY_LEVERS["s24_25"],
-            STATUTORY_LEVERS["s32e"],
-            STATUTORY_LEVERS["s33_34"],
-            STATUTORY_LEVERS["s43_45"],
-            STATUTORY_LEVERS["s45c"],
-            STATUTORY_LEVERS["s209"],
-        ],
-        requires_state_consent_s209=True,
-        tech_dependency_note="Ambient sensors + digital/group therapy",
+        tech_dependency_note="Digital/group therapy",
     ),
     Scenario(
-        id="S3_optimal_net_frontier",
-        name="S3-Ceiling: Upper-Bound Parametric Stress Test (Full Casemix + Reset)",
-        target_band="~3.6x NDIS / ~2.8x Net",
-        description="Un-diluted parametric upper bound combining S2 reset with RPI-X Casemix SIL commissioning (-58% SIL cost via flexible shared/host-family/assistive-tech delivery), bundled therapy & community dollar allowances (-75% CB therapy), and Agency Digital Direct-Pay (-88% intermediaries).",
+        id="S3R_realistic_package",
+        name="S3-Realistic: Full Bill (Sch 1-5, Bottom-Up Casemix SIL)",
+        description=f"Full Exposure Draft Bill combining S2 with Schedule 3 Bottom-Up 5-Tier Casemix SIL (computed from Rule 2 tier prices x 36,874 residents = ${SIL_REALISTIC_B:.2f}B, avg ${SIL_REALISTIC_AVG:,.0f}/resident, -{round((1-SIL_REALISTIC_RATIO)*100,1)}%) and SDA/SIL structural separation.",
         retention={
-            "core_sil": 0.42,
-            "core_daily_non_sil": 0.25,
-            "core_social_civic": 0.08,
-            "core_transport_consumables": 0.25,
+            "core_sil": SIL_REALISTIC_RATIO,  # Computed directly from 5-tier casemix model!
+            "core_daily_non_sil": 0.50,
+            "core_social_civic": 0.25,
+            "core_transport_consumables": 0.40,
+            "cb_therapy": 0.40,
+            "cb_relationships": 0.50,
+            "cb_intermediaries": 0.25,
+            "cb_other": 0.25,
+            "capital_at_sda": 0.85,
+        },
+        efficiency_or_tech_share_of_cut={
+            "core_sil": 0.82,  # Commissioned casemix + safety floors minimise hospital spillover
+            "core_daily_non_sil": 0.45,
+            "core_social_civic": 0.30,
+            "core_transport_consumables": 0.30,
+            "cb_therapy": 0.45,
+            "cb_relationships": 0.35,
+            "cb_intermediaries": 0.95,
+            "cb_other": 0.35,
+            "capital_at_sda": 0.70,
+        },
+        post_fe_cagr=0.046,  # RPI-X (5.10% - 0.50% efficiency factor = 4.60%)
+        ramp_schedule=BILL_PHASE_IN_RAMP,
+        tech_dependency_note="Casemix + optional sensors + digital/group",
+    ),
+    Scenario(
+        id="S3_ceiling_package",
+        name="S3-Ceiling: Upper-Bound Parametric Stress Test (Bottom-Up Casemix SIL)",
+        description=f"Upper-bound stress test with higher Tier 1-3 adoption in 5-Tier Casemix SIL (computed = ${SIL_CEILING_B:.2f}B, avg ${SIL_CEILING_AVG:,.0f}/resident, -{round((1-SIL_CEILING_RATIO)*100,1)}%) and tighter non-SIL bundled allowances.",
+        retention={
+            "core_sil": SIL_CEILING_RATIO,  # Computed directly from 5-tier casemix model!
+            "core_daily_non_sil": 0.30,
+            "core_social_civic": 0.12,
+            "core_transport_consumables": 0.30,
             "cb_therapy": 0.25,
-            "cb_relationships": 0.30,
-            "cb_intermediaries": 0.12,
-            "cb_other": 0.10,
+            "cb_relationships": 0.35,
+            "cb_intermediaries": 0.15,
+            "cb_other": 0.15,
             "capital_at_sda": 0.85,
         },
         efficiency_or_tech_share_of_cut={
             "core_sil": 0.88,
-            "core_daily_non_sil": 0.60,
-            "core_social_civic": 0.45,
-            "core_transport_consumables": 0.40,
-            "cb_therapy": 0.60,
-            "cb_relationships": 0.45,
+            "core_daily_non_sil": 0.55,
+            "core_social_civic": 0.40,
+            "core_transport_consumables": 0.35,
+            "cb_therapy": 0.55,
+            "cb_relationships": 0.40,
             "cb_intermediaries": 0.98,
-            "cb_other": 0.50,
+            "cb_other": 0.45,
             "capital_at_sda": 0.80,
         },
-        nominal_cagr=0.045,
+        post_fe_cagr=0.043,
         ramp_schedule=BILL_PHASE_IN_RAMP,
-        statutory_clauses=[
-            STATUTORY_LEVERS["s24_25"],
-            STATUTORY_LEVERS["s32e"],
-            STATUTORY_LEVERS["s33_34"],
-            STATUTORY_LEVERS["s43_45"],
-            STATUTORY_LEVERS["s45c"],
-            STATUTORY_LEVERS["s209"],
-        ],
-        requires_state_consent_s209=True,
-        tech_dependency_note="Ambient sensors + high digital/group adoption",
+        tech_dependency_note="High shared/home-share + digital/group",
     ),
     Scenario(
         id="S4_10x_legal_only",
         name="S4: 10x NDIS Cut — Legal/Fiscal Rationing Only (No Robotics)",
-        target_band="9.8x NDIS cut (-90%)",
-        description="Hard statutory cap shrinking NDIS to ~$5.2B/yr by cutting even profound SIL (-78%) and non-SIL daily care (-92%) without physical automation. Illustrates hospital & carer-welfare spillover bounce-back.",
+        description="Hard cap shrinking NDIS to ~$5.2B/yr by slashing SIL (-78%) without physical automation, illustrating the hospital & carer-welfare spillover wall.",
         retention={
             "core_sil": 0.22,
             "core_daily_non_sil": 0.08,
@@ -303,49 +306,14 @@ SCENARIOS: list[Scenario] = [
             "cb_other": 0.20,
             "capital_at_sda": 0.15,
         },
-        nominal_cagr=0.035,
+        post_fe_cagr=0.035,
         ramp_schedule=BILL_PHASE_IN_RAMP,
-        statutory_clauses=[
-            STATUTORY_LEVERS["s24_25"],
-            STATUTORY_LEVERS["s33_34"],
-            "Hard statutory appropriation cap repealing uncapped s 34 entitlement",
-        ],
-        requires_state_consent_s209=True,
-        tech_dependency_note="None (severe spillover)",
-    ),
-    Scenario(
-        id="S5_10x_robotics_ai",
-        name="S5: 10x NDIS Cut — Future Autonomous Physical Care Robotics",
-        target_band="9.3x NDIS cut (-89%)",
-        description="Same ~$5.5B NDIS spend as S4, assuming future commercial autonomous physical care robotics + ambient systems substitute 85% of 1:1 human daily & SIL care hours.",
-        retention={
-            "core_sil": 0.15,
-            "core_daily_non_sil": 0.10,
-            "core_social_civic": 0.04,
-            "core_transport_consumables": 0.15,
-            "cb_therapy": 0.05,
-            "cb_relationships": 0.12,
-            "cb_intermediaries": 0.05,
-            "cb_other": 0.05,
-            "capital_at_sda": 0.50,
-        },
-        efficiency_or_tech_share_of_cut={k: 0.92 for k in BASELINE_SPEND_B},
-        nominal_cagr=0.025,
-        ramp_schedule=BILL_PHASE_IN_RAMP,
-        statutory_clauses=[
-            STATUTORY_LEVERS["s32e"],
-            STATUTORY_LEVERS["s33_34"],
-            STATUTORY_LEVERS["s45c"],
-            "Capital/Robotics Leasing Framework replacing hourly DSW billing",
-        ],
-        requires_state_consent_s209=True,
-        tech_dependency_note="**Unproven (Physical Robotics)**",
+        tech_dependency_note="None (severe hospital spillover)",
     ),
     Scenario(
         id="S6_100x_repeal_equipment_only",
         name="S6: 100x NDIS Cut — Repeal Chapter 3 (Equipment-Only Grant Fund)",
-        target_band="99x NDIS cut (-99%)",
-        description="Repeals Chapter 3 individualised NDIS plans entirely, leaving a ~$0.52B/yr federal Assistive Technology & Home Modification grant fund. All personal care shifts back onto hospitals, aged care, DSP, and unpaid families.",
+        description="Repeals Chapter 3 individualised NDIS plans entirely, leaving a ~$0.52B/yr federal equipment grant fund.",
         retention={
             "core_sil": 0.00,
             "core_daily_non_sil": 0.00,
@@ -368,19 +336,14 @@ SCENARIOS: list[Scenario] = [
             "cb_other": 0.15,
             "capital_at_sda": 0.10,
         },
-        nominal_cagr=0.030,
+        post_fe_cagr=0.030,
         ramp_schedule=BILL_PHASE_IN_RAMP,
-        statutory_clauses=[
-            "Repeal Chapter 3 (ss 18-73) of NDIS Act 2013",
-            "Replace with narrow Federal Assistive Equipment & Home Modification Grants Act",
-        ],
-        requires_state_consent_s209=True,
-        tech_dependency_note="None (extreme spillover)",
+        tech_dependency_note="None (extreme hospital spillover)",
     ),
 ]
 
 
-def evaluate_scenario(sc: Scenario, baseline_cagr: float = 0.095) -> dict:
+def evaluate_scenario(sc: Scenario) -> dict:
     ndis_by_bucket = {}
     spillover_low = 0.0
     spillover_central = 0.0
@@ -398,8 +361,8 @@ def evaluate_scenario(sc: Scenario, baseline_cagr: float = 0.095) -> dict:
         spillover_high += raw_care_cut * SPILLOVER_PER_DOLLAR_CUT[k]["high"]
 
     ndis_ss = round(sum(ndis_by_bucket.values()), 2)
-    ndis_reduction_factor = round(BASELINE_TOTAL_B / ndis_ss, 2) if ndis_ss > 0 else float("inf")
     ndis_cut_pct = round((1.0 - ndis_ss / BASELINE_TOTAL_B) * 100.0, 1)
+    ndis_factor = round(BASELINE_TOTAL_B / ndis_ss, 2) if ndis_ss > 0 else float("inf")
 
     sp_low = round(spillover_low, 2)
     sp_cen = round(spillover_central, 2)
@@ -409,26 +372,33 @@ def evaluate_scenario(sc: Scenario, baseline_cagr: float = 0.095) -> dict:
     net_cen = round(ndis_ss + sp_cen, 2)
     net_hi = round(ndis_ss + sp_hi, 2)
 
-    net_savings_cen = round(BASELINE_TOTAL_B - net_cen, 2)
-    net_cut_pct = round((net_savings_cen / BASELINE_TOTAL_B) * 100.0, 1)
-    net_reduction_factor = round(BASELINE_TOTAL_B / net_cen, 2)
+    net_cut_pct = round(((BASELINE_TOTAL_B - net_cen) / BASELINE_TOTAL_B) * 100.0, 1)
+    net_factor = round(BASELINE_TOTAL_B / net_cen, 2)
 
     # Same-window 10-year calendar simulation: FY 2026-27 (t=1) to FY 2035-36 (t=10)
-    # In each year t (1..10), ramp w in [0, 1] blends between the baseline trajectory
-    # (growing at baseline_cagr) and the steady-state reform trajectory (growing at sc.nominal_cagr).
+    # Rebased strictly against 2026-27 Budget Forward Estimates (S0_YEARLY_PATH_B).
+    # In each year t, reform scales S0_YEARLY_PATH_B[t-1] by the retention ratio (ndis_ss / BASELINE_TOTAL_B)
+    # plus differential post-FE growth once ramped, blended by ramp weight w.
+    steady_ratio = ndis_ss / BASELINE_TOTAL_B
+    spill_ratio_vs_base = sp_cen / BASELINE_TOTAL_B
+
     yearly_path = []
     cum_ndis_10y = 0.0
     cum_spill_10y = 0.0
     cum_net_10y = 0.0
     for idx, w in enumerate(sc.ramp_schedule):
-        t = idx + 1  # FY 2026-27 is t=1, FY 2035-36 is t=10
+        t = idx + 1
         fy_label = f"FY{26 + t}-{str(27 + t)[-2:]}"
-        base_ndis_t = BASELINE_TOTAL_B * ((1.0 + baseline_cagr) ** t)
-        # Steady-state reform path indexed from FY26 baseline at sc.nominal_cagr
-        reform_ndis_t = ndis_ss * ((1.0 + sc.nominal_cagr) ** t)
-        reform_spill_t = sp_cen * (1.05 ** t)  # health/pension spillover grows ~5% nominal
+        s0_t = S0_YEARLY_PATH_B[idx]
 
-        ndis_t = (1.0 - w) * base_ndis_t + w * reform_ndis_t
+        # Compounding growth differential relative to S0 post-FE drift after FY30 (idx >= 4)
+        post_fe_years = max(0, idx - 3)
+        growth_adj = ((1.0 + sc.post_fe_cagr) / (1.0 + POST_FE_BASELINE_DRIFT)) ** post_fe_years
+
+        reform_ndis_t = s0_t * steady_ratio * growth_adj
+        reform_spill_t = s0_t * spill_ratio_vs_base * ((1.05 / (1.0 + POST_FE_BASELINE_DRIFT)) ** post_fe_years)
+
+        ndis_t = (1.0 - w) * s0_t + w * reform_ndis_t
         spill_t = w * reform_spill_t
         net_t = ndis_t + spill_t
         gdp_t = NOMINAL_GDP_FY26_B * ((1.0 + NOMINAL_GDP_GROWTH) ** t)
@@ -440,6 +410,7 @@ def evaluate_scenario(sc: Scenario, baseline_cagr: float = 0.095) -> dict:
         yearly_path.append(
             {
                 "fy": fy_label,
+                "s0_budget_b": s0_t,
                 "ramp_weight": w,
                 "ndis_b": round(ndis_t, 2),
                 "spillover_b": round(spill_t, 2),
@@ -449,88 +420,86 @@ def evaluate_scenario(sc: Scenario, baseline_cagr: float = 0.095) -> dict:
             }
         )
 
-    fy36_ndis_pct_gdp = yearly_path[-1]["ndis_pct_gdp"]
-    fy36_net_pct_gdp = yearly_path[-1]["net_pct_gdp"]
-    fy26_ndis_pct_gdp = round((ndis_ss / NOMINAL_GDP_FY26_B) * 100.0, 2)
-
     return {
         "id": sc.id,
         "name": sc.name,
-        "target_band": sc.target_band,
         "description": sc.description,
         "ndis_spend_by_bucket_b": ndis_by_bucket,
         "steady_state_ndis_2026_b": ndis_ss,
         "ndis_cut_pct": ndis_cut_pct,
-        "ndis_reduction_factor": ndis_reduction_factor,
+        "ndis_reduction_factor": ndis_factor,
         "steady_state_spillover_2026_b": {"low": sp_low, "central": sp_cen, "high": sp_hi},
         "steady_state_net_2026_b": {"low": net_low, "central": net_cen, "high": net_hi},
-        "steady_state_net_savings_2026_b": net_savings_cen,
         "net_taxpayer_cut_pct": net_cut_pct,
-        "net_reduction_factor": net_reduction_factor,
-        "steady_state_ndis_pct_gdp_2026": fy26_ndis_pct_gdp,
-        "fy36_ndis_pct_gdp": fy36_ndis_pct_gdp,
-        "fy36_net_pct_gdp": fy36_net_pct_gdp,
-        "nominal_cagr_pct": round(sc.nominal_cagr * 100.0, 1),
+        "net_reduction_factor": net_factor,
+        "post_fe_cagr_pct": round(sc.post_fe_cagr * 100.0, 1),
+        "fy36_ndis_pct_gdp": yearly_path[-1]["ndis_pct_gdp"],
+        "fy36_net_pct_gdp": yearly_path[-1]["net_pct_gdp"],
         "cumulative_10y_fy27_fy36_ndis_b": round(cum_ndis_10y, 1),
         "cumulative_10y_fy27_fy36_spillover_b": round(cum_spill_10y, 1),
         "cumulative_10y_fy27_fy36_net_b": round(cum_net_10y, 1),
         "yearly_path_fy27_fy36": yearly_path,
-        "statutory_clauses": sc.statutory_clauses,
-        "requires_state_consent_s209": sc.requires_state_consent_s209,
         "tech_dependency_note": sc.tech_dependency_note,
     }
 
 
 def write_markdown(results: list[dict]) -> None:
     s0 = results[0]
-    s3r = next(r for r in results if r["id"] == "S3R_realistic_frontier")
-    s3c = next(r for r in results if r["id"] == "S3_optimal_net_frontier")
+    s1 = next(r for r in results if r["id"] == "S1_market_pricing_admin")
+    s2 = next(r for r in results if r["id"] == "S2_access_means_bundled_only")
+    s3r = next(r for r in results if r["id"] == "S3R_realistic_package")
+    s3c = next(r for r in results if r["id"] == "S3_ceiling_package")
     s4 = next(r for r in results if r["id"] == "S4_10x_legal_only")
-    s5 = next(r for r in results if r["id"] == "S5_10x_robotics_ai")
     s6 = next(r for r in results if r["id"] == "S6_100x_repeal_equipment_only")
 
+    s0_10y = s0["cumulative_10y_fy27_fy36_net_b"]
+    s2_sav = round(s0_10y - s2["cumulative_10y_fy27_fy36_net_b"], 1)
+    s3r_sav = round(s0_10y - s3r["cumulative_10y_fy27_fy36_net_b"], 1)
+    s3c_sav = round(s0_10y - s3c["cumulative_10y_fy27_fy36_net_b"], 1)
+    sch3_incremental_ss = round(s2["steady_state_net_2026_b"]["central"] - s3r["steady_state_net_2026_b"]["central"], 2)
+    sch3_incremental_10y = round(s3r_sav - s2_sav, 1)
+
     lines = [
-        "# NDIS Spend Decomposition & 1.2×–100× Parametric Net Taxpayer Cost Scenario Matrix",
+        "# NDIS Spend Decomposition & Rebased 2026–27 Budget Scenario Matrix (v6)",
         "",
-        "> **Methodology:** All dollar figures below are **illustrative parametric scenario estimates** computed directly by [`scripts/scenario_model.py`](../scripts/scenario_model.py) from FY 2025–26 NDIA aggregate spend buckets (**\\$51.48B**, **782,013** active participants, **36,874 SIL** at **\\$16.60B**) and explicit retention/spillover parameters. Formal Budget costing requires PBO/Scheme Actuary participant microdata.",
-        f"> **Same-Window 10-Year Calendar Simulation:** Every scenario runs on the exact same **FY 2026–27 to FY 2035–36** window, incorporating the Bill's staged commencement ramp (`0%` FY27 → `30%` FY28 → `65%` FY29 → `90%` FY30 → `100%` FY31–36). The statutory `s 34AA(1)` weighted-basket benchmark computes to **{S34AA_BENCHMARK_RATE*100:.2f}%** nominal/yr (`0.75 × 4.0% award wages + 0.25 × 2.8% CPI + 1.4% population`), aligning directly with `S3-Realistic` (5.0% CAGR).",
-        "> **Machine-Readable Data:** [`data/ndis_scenario_model.json`](../data/ndis_scenario_model.json)",
-        "",
-        "---",
-        "",
-        "## 1. Where the \\$51.48B Goes (FY 2025–26 Actuals Decomposition)",
-        "",
-        "| Spend Bucket | FY 2025–26 (\\$B) | Share of Total | Primary Economic Driver | Spillover Risk if Cut Without Sharing/Tech |",
-        "| :--- | :---: | :---: | :--- | :--- |",
-        f"| **Core — SIL (36,874 people, 4.7%)** | **\\${BASELINE_SPEND_B['core_sil']:.2f}B** | **{BASELINE_SPEND_B['core_sil']/BASELINE_TOTAL_B*100:.1f}%** | 24/7 human rostering (\\$450k/person/yr) | **Extreme (0.65–1.25×):** IHACPA subacute hospital bed-day ~\\$1,531/day (\\$559k/yr) |",
-        f"| Core — Social, Economic & Community | \\${BASELINE_SPEND_B['core_social_civic']:.2f}B | {BASELINE_SPEND_B['core_social_civic']/BASELINE_TOTAL_B*100:.1f}% | 1:1 DSW hours at \\$73.58/hr | **Low (0.05–0.18×):** Community block grants |",
-        f"| Core — Daily Activities (Non-SIL) | \\${BASELINE_SPEND_B['core_daily_non_sil']:.2f}B | {BASELINE_SPEND_B['core_daily_non_sil']/BASELINE_TOTAL_B*100:.1f}% | In-home personal care (1:1 SCHADS) | **Mod-High (0.25–0.60×):** Carer exit (\\$50.2k/yr) + hospital |",
-        f"| Capacity Building — Therapy / Allied Health | \\${BASELINE_SPEND_B['cb_therapy']:.2f}B | {BASELINE_SPEND_B['cb_therapy']/BASELINE_TOTAL_B*100:.1f}% | Open-ended weekly OT/Speech/Psych | **Low-Mod (0.10–0.28×):** Medicare MBS + schools |",
-        f"| Capacity Building — Intermediaries (SC + PM) | \\${BASELINE_SPEND_B['cb_intermediaries']:.2f}B | {BASELINE_SPEND_B['cb_intermediaries']/BASELINE_TOTAL_B*100:.1f}% | Plan Management (\\$0.65B) + Support Coord (\\$1.24B) | **Near-Zero (0.00–0.05×):** Pure admin drag |",
-        f"| Capital — Assistive Tech & Home Mods / SDA | \\${BASELINE_SPEND_B['capital_at_sda']:.2f}B | {BASELINE_SPEND_B['capital_at_sda']/BASELINE_TOTAL_B*100:.1f}% | Equipment & accessible housing | **Moderate (0.30–0.75×):** Falls / institutionalisation |",
-        f"| Core — Transport & Consumables | \\${BASELINE_SPEND_B['core_transport_consumables']:.2f}B | {BASELINE_SPEND_B['core_transport_consumables']/BASELINE_TOTAL_B*100:.1f}% | Mobility allowances & supplies | **Low (0.10–0.28×):** State subsidies |",
-        f"| Capacity Building — Relationships (Behaviour) | \\${BASELINE_SPEND_B['cb_relationships']:.2f}B | {BASELINE_SPEND_B['cb_relationships']/BASELINE_TOTAL_B*100:.1f}% | Positive behaviour support | **Moderate (0.25–0.60×):** State mental health / crisis |",
-        f"| Capacity Building — Other (Employment/etc.) | \\${BASELINE_SPEND_B['cb_other']:.2f}B | {BASELINE_SPEND_B['cb_other']/BASELINE_TOTAL_B*100:.1f}% | Employment & life transition | **Low (0.05–0.20×):** Mainstream DES/TAFE |",
-        f"| **TOTAL NDIS PARTICIPANT PAYMENTS** | **\\${BASELINE_TOTAL_B:.2f}B** | **100.0%** | **782,013 active participants (~1.78% GDP)** | — |",
+        "> **Rebased Counterfactual (`S0`):** Rebased directly to the **2026–27 Federal Budget Forward Estimates** (already incorporating *Securing the NDIS for Future Generations Act 2026*): **\\$53.7B (FY27), \\$53.8B (FY28), \\$54.3B (FY29), \\$54.8B (FY30)**, drifting at **5.5%** nominal from FY31–FY36 (**\\$614.8B** cumulative 10-year baseline). Every saving below is **strictly incremental beyond already-legislated 2026 reforms**.",
+        f"> **Bottom-Up 5-Tier Casemix SIL:** Schedule 3 SIL spend is computed directly from Rule 2 tier prices (`$160k, $215k, $295k, $385k, $520k` × `1.03` blended regional loading) × **36,874** SIL residents: **\\${SIL_REALISTIC_B:.2f}B** (`S3-Realistic`, avg \\${SIL_REALISTIC_AVG:,.0f}/resident) and **\\${SIL_CEILING_B:.2f}B** (`S3-Ceiling`, avg \\${SIL_CEILING_AVG:,.0f}/resident).",
+        f"> **Exogenous `s 34AA(1)` Benchmark:** `0.75 × 4.0% award wages + 0.25 × 2.8% CPI + 1.4% population = {S34AA_BENCHMARK_RATE*100:.2f}%` nominal/yr (parliamentary remediation trigger fires above **{(S34AA_BENCHMARK_RATE+0.02)*100:.2f}%**).",
         "",
         "---",
         "",
-        "## 2. Unified Scenario Matrix (Steady-State Run-Rate & Same-Window FY27–FY36 Ramped 10-Yr Net)",
+        "## 1. Bottom-Up 5-Tier Casemix SIL Derivation (`36,874` Residents, Baseline = \\$16.60B)",
         "",
-        "| Scenario | Steady-State NDIS (2026 \\$) | Steady-State Spillover [Low–High] | **Steady-State Net Cost** | **Steady-State Net Cut** | NDIS CAGR | **FY36 NDIS % GDP** | **10-Yr Ramped Net (FY27–36)** | **10-Yr Net Saving vs S0** | Tech Dependency |",
-        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
+        "| Casemix Tier (Rule 2) | Base Price | Blended w/ MMM 4–7 (+3%) | `S3-Realistic` Share | `S3-Ceiling` Share |",
+        "| :--- | :---: | :---: | :---: | :---: |",
     ]
+    for k, price in SIL_TIER_PRICES_AUD.items():
+        r_sh = SIL_DISTRIBUTIONS["S3R_realistic"][k] * 100
+        c_sh = SIL_DISTRIBUTIONS["S3_ceiling"][k] * 100
+        lines.append(f"| `{k}` | \\${price:,.0f} | \\${price*SIL_REGIONAL_BLENDED_LOADING:,.0f} | {r_sh:.0f}% | {c_sh:.0f}% |")
+    lines.extend(
+        [
+            f"| **Weighted Average / Total SIL Spend** | — | **\\${SIL_REALISTIC_AVG:,.0f}** *(Realistic)* / **\\${SIL_CEILING_AVG:,.0f}** *(Ceiling)* | **\\${SIL_REALISTIC_B:.2f}B** (-{(1-SIL_REALISTIC_RATIO)*100:.1f}%) | **\\${SIL_CEILING_B:.2f}B** (-{(1-SIL_CEILING_RATIO)*100:.1f}%) |",
+            "",
+            "---",
+            "",
+            "## 2. Rebased Scenario Matrix (Incremental Beyond 2026–27 Budget Forward Estimates)",
+            "",
+            "| Scenario | Steady-State NDIS (2026 \\$) | Steady-State Spillover [Low–High] | **Steady-State Net Cost** | **Net Cut vs FY26** | Post-FE CAGR | **FY36 NDIS % GDP** | **10-Yr Ramped Net (FY27–36)** | **Incremental 10-Yr Saving vs Budget S0** |",
+            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+        ]
+    )
 
     for r in results:
         sp = r["steady_state_spillover_2026_b"]
         nt = r["steady_state_net_2026_b"]
-        sav10 = round(s0["cumulative_10y_fy27_fy36_net_b"] - r["cumulative_10y_fy27_fy36_net_b"], 1)
-        sav_str = "—" if r["id"] == "S0_baseline" else f"-\\${sav10:.0f}B"
+        sav10 = round(s0_10y - r["cumulative_10y_fy27_fy36_net_b"], 1)
+        sav_str = "—" if r["id"] == "S0_budget_baseline" else f"-\\${sav10:.0f}B"
         lines.append(
             f"| **{r['name']}** | \\${r['steady_state_ndis_2026_b']:.2f}B (-{r['ndis_cut_pct']:.1f}%) | "
             f"+\\${sp['central']:.2f}B [\\${sp['low']:.2f}–\\${sp['high']:.2f}B] | **\\${nt['central']:.2f}B** | "
-            f"**-{r['net_taxpayer_cut_pct']:.1f}% ({r['net_reduction_factor']:.2f}×)** | {r['nominal_cagr_pct']:.1f}% | "
-            f"{r['fy36_ndis_pct_gdp']:.2f}% | **\\${r['cumulative_10y_fy27_fy36_net_b']:.0f}B** | **{sav_str}** | {r['tech_dependency_note']} |"
+            f"**-{r['net_taxpayer_cut_pct']:.1f}% ({r['net_reduction_factor']:.2f}×)** | {r['post_fe_cagr_pct']:.1f}% | "
+            f"{r['fy36_ndis_pct_gdp']:.2f}% | **\\${r['cumulative_10y_fy27_fy36_net_b']:.0f}B** | **{sav_str}** |"
         )
 
     lines.extend(
@@ -538,12 +507,12 @@ def write_markdown(results: list[dict]) -> None:
             "",
             "---",
             "",
-            "## 3. Parametric Spillover Inflection Point (Model Findings)",
+            "## 3. Honest Attribution: Which Schedules Drive the Incremental Savings?",
             "",
-            f"1. **Stress-Tested Realistic Reform (`S3-Realistic`):** Reaches **\\${s3r['steady_state_ndis_2026_b']:.2f}B** NDIS / **\\${s3r['steady_state_net_2026_b']['central']:.2f}B** Net Taxpayer Cost in steady state (**-{s3r['net_taxpayer_cut_pct']:.1f}% / {s3r['net_reduction_factor']:.2f}× net**), bringing NDIS to **{s3r['fy36_ndis_pct_gdp']:.2f}% of GDP** by FY36 (vs. **{s0['fy36_ndis_pct_gdp']:.2f}%** under `S0`). Including the full 3-year commencement ramp across **FY 2027–FY 2036**, cumulative 10-year net spend falls from **\\${s0['cumulative_10y_fy27_fy36_net_b']:.0f}B → \\${s3r['cumulative_10y_fy27_fy36_net_b']:.0f}B** (saving **~\\${s0['cumulative_10y_fy27_fy36_net_b'] - s3r['cumulative_10y_fy27_fy36_net_b']:.0f}B**).",
-            f"2. **Upper-Bound Parametric Stress Test (`S3-Ceiling`):** Reaches **\\${s3c['steady_state_ndis_2026_b']:.2f}B** NDIS / **\\${s3c['steady_state_net_2026_b']['central']:.2f}B** Net (**-{s3c['net_taxpayer_cut_pct']:.1f}% / {s3c['net_reduction_factor']:.2f}× net**; **{s3c['fy36_ndis_pct_gdp']:.2f}% of GDP** by FY36), cutting ramped FY27–FY36 net spend to **\\${s3c['cumulative_10y_fy27_fy36_net_b']:.0f}B** (saving **~\\${s0['cumulative_10y_fy27_fy36_net_b'] - s3c['cumulative_10y_fy27_fy36_net_b']:.0f}B**).",
-            f"3. **Why Legal-Only 10× (`S4`) and 100× (`S6`) Cuts Hit the SIL Spillover Wall:** Slashing the 36,874 profound SIL participants (\\$16.60B) without physical automation bounces **+\\${s4['steady_state_spillover_2026_b']['central']:.2f}B/yr** (`S4`) to **+\\${s6['steady_state_spillover_2026_b']['central']:.2f}B/yr** (`S6`) back into public hospitals, aged care, and carer welfare—leaving steady-state Net Taxpayer Cost at **\\${s4['steady_state_net_2026_b']['central']:.2f}B** (`S4`) and **\\${s6['steady_state_net_2026_b']['central']:.2f}B** (`S6`), both *higher* than `S3-Ceiling` (\\${s3c['steady_state_net_2026_b']['central']:.2f}B).",
-            f"4. **Path Beyond `S3` (`S5` — Future Care Robotics):** Only autonomous physical care robotics substituting 85% of 1:1 human daily/SIL labour drives steady-state Net Taxpayer Cost down to **\\${s5['steady_state_net_2026_b']['central']:.2f}B** (**{s5['net_reduction_factor']:.1f}× net reduction**).",
+            f"- **Schedule 1 + Schedule 2 (`S2` — Access Reset, Foundational Swap, Means-Testing & Bundled Allowances):** Generates **~\\${s2_sav:.0f}B** of incremental 10-year net savings beyond the 2026–27 Budget (**{round(s2_sav/s3r_sav*100, 1)}%** of `S3-Realistic`'s total **\\${s3r_sav:.0f}B** saving). The primary fiscal incidence falls on cohorts transitioning to state Foundational Supports, higher-income co-payers (>150% MEHI), and non-SIL daily/community/therapy budgets.",
+            f"- **Schedule 3 (`s 32HA` — Bottom-Up Casemix SIL Commissioning & SDA/SIL Separation):** Adds an incremental **~\\${sch3_incremental_ss:.2f}B/yr** in steady-state net savings (**+\\${sch3_incremental_10y:.0f}B** over 10 years on top of `S2`) while cutting gross SIL spend from \\$16.60B to **\\${SIL_REALISTIC_B:.2f}B** (Realistic) or **\\${SIL_CEILING_B:.2f}B** (Ceiling). Its primary role alongside fiscal discipline is **replacing per-house quoting with yardstick commissioning, preventing hospital spillover, and ending SDA/SIL housing lock-in**.",
+            f"- **Schedule 4 (`S1` — Pricing, Quality-Gated Shared Savings & Digital Direct-Pay):** Standalone unilateral Commonwealth reform delivering **~\\${round(s0_10y - s1['cumulative_10y_fy27_fy36_net_b'], 0):.0f}B** over 10 years with zero eligibility changes.",
+            f"- **Spillover Wall (`S4` & `S6`):** Even against the rebased Budget baseline, legal-only 10× (`S4`: \\${s4['steady_state_net_2026_b']['central']:.2f}B net) and 100× (`S6`: \\${s6['steady_state_net_2026_b']['central']:.2f}B net) cuts leave net taxpayer cost *higher* than `S3-Ceiling` (\\${s3c['steady_state_net_2026_b']['central']:.2f}B net) because raw SIL cuts bounce +\\${s4['steady_state_spillover_2026_b']['central']:.2f}B–\\${s6['steady_state_spillover_2026_b']['central']:.2f}B/yr back into public hospitals and welfare.",
             "",
         ]
     )
@@ -560,17 +529,23 @@ def main() -> None:
         "metadata": {
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "as_of_date": "2026-12-20",
-            "baseline_period": "FY 2025-26 (NDIA Q4 2025-26 Quarterly Report, year ending 30 June 2026)",
+            "model_version": "v6_rebased_budget_fe_and_bottom_up_casemix_sil",
+            "baseline_period": "FY 2025-26 actuals ($51.48B) rebased onto 2026-27 Budget Forward Estimates ($53.7B-$54.8B through FY30, 5.5% drift FY31-FY36)",
             "simulation_window": "FY 2026-27 to FY 2035-36 (10-year same-window ramped comparison)",
-            "baseline_total_spend_b": BASELINE_TOTAL_B,
-            "baseline_participants": BASELINE_PARTICIPANTS,
-            "nominal_gdp_fy26_b": NOMINAL_GDP_FY26_B,
-            "nominal_gdp_growth": NOMINAL_GDP_GROWTH,
+            "s0_budget_yearly_path_b": S0_YEARLY_PATH_B,
+            "s0_10y_cumulative_b": round(sum(S0_YEARLY_PATH_B), 1),
+            "casemix_sil_tier_prices_aud": SIL_TIER_PRICES_AUD,
+            "casemix_sil_distributions": SIL_DISTRIBUTIONS,
+            "casemix_sil_computed": {
+                "realistic_b": SIL_REALISTIC_B,
+                "realistic_avg_aud": SIL_REALISTIC_AVG,
+                "ceiling_b": SIL_CEILING_B,
+                "ceiling_avg_aud": SIL_CEILING_AVG,
+            },
             "s34aa_weighted_basket_params": S34AA_PARAMS,
             "s34aa_benchmark_rate_pct": round(S34AA_BENCHMARK_RATE * 100.0, 2),
             "bill_phase_in_ramp": BILL_PHASE_IN_RAMP,
             "ndis_act_sha256": next(s["sha256"] for s in manifest["sources"] if s["id"] == "ndis_act_2013_c30"),
-            "dsw_cost_model_sha256": next(s["sha256"] for s in manifest["sources"] if s["id"] == "ndis_dsw_cost_model_2026_27"),
         },
         "baseline_spend_b": BASELINE_SPEND_B,
         "spillover_coefficients": SPILLOVER_PER_DOLLAR_CUT,
@@ -583,14 +558,15 @@ def main() -> None:
 
     s0_10y = results[0]["cumulative_10y_fy27_fy36_net_b"]
     print(f"Wrote {JSON_OUT} and {MD_OUT}")
-    print(f"s 34AA(1) weighted-basket benchmark = {S34AA_BENCHMARK_RATE*100:.2f}% (+2% trigger = {(S34AA_BENCHMARK_RATE+0.02)*100:.2f}%)\n")
-    print(f"{'Scenario':<38} {'SS NDIS':>8} {'SS Net':>8} {'NetCut':>7} {'FY36%GDP':>9} {'10yNet':>8} {'10ySav':>8}")
-    print("-" * 92)
+    print(f"Bottom-Up Casemix SIL: Realistic=${SIL_REALISTIC_B:.2f}B (${SIL_REALISTIC_AVG:,.0f}/res), Ceiling=${SIL_CEILING_B:.2f}B (${SIL_CEILING_AVG:,.0f}/res)")
+    print(f"Rebased S0 (2026-27 Budget FE) 10-yr cumulative = ${s0_10y:.1f}B\n")
+    print(f"{'Scenario':<42} {'SS NDIS':>8} {'SS Net':>8} {'FY36%GDP':>9} {'10yNet':>8} {'IncSav':>8}")
+    print("-" * 89)
     for r in results:
         sav = s0_10y - r["cumulative_10y_fy27_fy36_net_b"]
         print(
-            f"{r['name'][:37]:<38} {r['steady_state_ndis_2026_b']:>7.2f}B "
-            f"{r['steady_state_net_2026_b']['central']:>7.2f}B {r['net_taxpayer_cut_pct']:>6.1f}% "
+            f"{r['name'][:41]:<42} {r['steady_state_ndis_2026_b']:>7.2f}B "
+            f"{r['steady_state_net_2026_b']['central']:>7.2f}B "
             f"{r['fy36_ndis_pct_gdp']:>8.2f}% {r['cumulative_10y_fy27_fy36_net_b']:>7.0f}B {sav:>+7.0f}B"
         )
 

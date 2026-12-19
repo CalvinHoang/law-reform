@@ -1,0 +1,460 @@
+L00001: Workplace Relations Legislation Amendment (Building Cooperative Workplaces No. 1) Act 2026
+L00002: No. 62, 2026
+L00003: An Act to amend the law relating to workplace relations, the road transport industry and registered organisations, and for related purposes
+L00004: Contents
+L00005: 1Short title2
+L00006: 2Commencement2
+L00007: 3Schedules3
+L00008: Schedule 1—Amendment of the Fair Work Act 20094
+L00009: Part 1—Amendments relating to the National Construction Industry Forum4
+L00010: Fair Work Act 20094
+L00011: Part 2—Technical amendments5
+L00012: Fair Work Act 20095
+L00013: Part 3—Amendments relating to the Road Transport Advisory Group6
+L00014: Fair Work Act 20096
+L00015: Part 4—Amendments relating to road transport contractor high income threshold8
+L00016: Fair Work Act 20098
+L00017: Part 5—Jurisdictional objections11
+L00018: Fair Work Act 200911
+L00019: Part 6—Delegation of powers in dismissal and termination disputes14
+L00020: Fair Work Act 200914
+L00021: Part 7—Determining matters on the papers15
+L00022: Fair Work Act 200915
+L00023: Part 8—Dismissing applications and vexatious litigants16
+L00024: Fair Work Act 200916
+L00025: Part 9—Exemption from general protections in certain circumstances18
+L00026: Fair Work Act 200918
+L00027: Part 9A—Certain mandatory terms of workplace determinations must not be less favourable22
+L00028: Fair Work Act 200922
+L00029: Part 10—Supported bargaining authorisations24
+L00030: Fair Work Act 200924
+L00031: Part 11—Application and transitional provisions26
+L00032: Fair Work Act 200926
+L00033: Schedule 2—Amendment of the Independent Contractors Act 200630
+L00034: Part 1—Amendments relating to road transport contractor high income threshold30
+L00035: Independent Contractors Act 200630
+L00036: Part 2—Application and transitional provision31
+L00037: Schedule 3—Amendment of the Fair Work (Registered Organisations) Act 200932
+L00038: Fair Work (Registered Organisations) Act 200932
+L00039: Workplace Relations Legislation Amendment (Building Cooperative Workplaces No. 1) Act 2026
+L00040: No. 62, 2026
+L00041: An Act to amend the law relating to workplace relations, the road transport industry and registered organisations, and for related purposes
+L00042: [Assented to 6 July 2026]
+L00043: The Parliament of Australia enacts:
+L00044: 1  Short title
+L00045: This Act is the Workplace Relations Legislation Amendment (Building Cooperative Workplaces No. 1) Act 2026.
+L00046: 2  Commencement
+L00047: (1)Each provision of this Act specified in column 1 of the table commences, or is taken to have commenced, in accordance with column 2 of the table. Any other statement in column 2 has effect according to its terms.
+L00048: Commencement information
+L00049: Column 1 | Column 2 | Column 3
+L00050: Provisions | Commencement | Date/Details
+L00051: 1.  Sections 1 to 3 and anything in this Act not elsewhere covered by this table | The day this Act receives the Royal Assent. | 6 July 2026
+L00052: 2.  Schedule 1, Parts 1 and 2 | The day after this Act receives the Royal Assent. | 7 July 2026
+L00053: 3.  Schedule 1, Parts 3 and 4 | A single day to be fixed by Proclamation. However, if the provisions do not commence within the period of 6 months beginning on the day this Act receives the Royal Assent, they commence on the day after the end of that period. |
+L00054: 4  Schedule 1, Parts 5 to 11 | The day after this Act receives the Royal Assent. | 7 July 2026
+L00055: 5.  Schedule 2 | A single day to be fixed by Proclamation. However, if the provisions do not commence within the period of 6 months beginning on the day this Act receives the Royal Assent, they commence on the day after the end of that period. |
+L00056: 6.  Schedule 3 | The day after this Act receives the Royal Assent. | 7 July 2026
+L00057: Note:This table relates only to the provisions of this Act as originally enacted. It will not be amended to deal with any later amendments of this Act.
+L00058: (2)Any information in column 3 of the table is not part of this Act. Information may be inserted in this column, or information in it may be edited, in any published version of this Act.
+L00059: 3  Schedules
+L00060: Legislation that is specified in a Schedule to this Act is amended or repealed as set out in the applicable items in the Schedule concerned, and any other item in a Schedule to this Act has effect according to its terms.
+L00061: Schedule 1—Amendment of the Fair Work Act 2009
+L00062: Part 1—Amendments relating to the National Construction Industry Forum
+L00063: Fair Work Act 2009
+L00064: 1  Section 12 (definition of Industry Minister)
+L00065: Repeal the definition.
+L00066: 2  Paragraph 789GZE(1)(c)
+L00067: Repeal the paragraph, substitute:
+L00068: (c)the Minister responsible for the building and construction industry, excluding workplace relations; and
+L00069: (ca)the Minister responsible for skills and vocational education; and
+L00070: 3  After subsection 789GZM(2)
+L00071: Insert:
+L00072: (2A)Regulations made for the purposes of subsection (2) may prescribe a rate by reference to the rate of travel allowance that is payable to a particular class of office holders under a determination of the Remuneration Tribunal as in force at a particular time, or as in force from time to time.
+L00073: Note:This subsection is not intended to be an exhaustive statement of the ways in which a rate could be prescribed.
+L00074: Part 2—Technical amendments
+L00075: Fair Work Act 2009
+L00076: 4  Paragraph 536KM(3)(b)
+L00077: Omit “not apply”, substitute “apply”.
+L00078: 5  Subsection 536KN(2)
+L00079: Omit “paragraph (1)(b)”, substitute “paragraph (1)(a)”.
+L00080: 6  Paragraph 536KN(2)(b)
+L00081: Omit “not apply”, substitute “apply”.
+L00082: 7  Paragraph 536PR(3)(b)
+L00083: Omit “not apply”, substitute “apply”.
+L00084: 8  Subsection 536PR(4)
+L00085: Omit “paragraph (2)(b)”, substitute “paragraph (2)(a)”.
+L00086: 9  Paragraph 536PR(4)(b)
+L00087: Omit “not apply”, substitute “apply”.
+L00088: Part 3—Amendments relating to the Road Transport Advisory Group
+L00089: Fair Work Act 2009
+L00090: 10  At the end of Division 3 of Part 14
+L00091: Add:
+L00092: 40H  Remuneration
+L00093: (1)Subject to subsection (2), the following are not entitled to be paid remuneration or allowances:
+L00094: (a)a member of the Road Transport Advisory Group;
+L00095: (b)the chair of the Road Transport Advisory Group;
+L00096: (c)a member of a subcommittee of the Road Transport Advisory Group.
+L00097: Travel allowance
+L00098: (2)If:
+L00099: (a)a member of the Road Transport Advisory Group travels for the performance of the Road Transport Advisory Group’s functions; and
+L00100: (b)the General Manager is satisfied that the travel is necessary for the proper performance of the Road Transport Advisory Group’s functions;
+L00101: the member is entitled to be paid in relation to that travel a travel allowance at a rate prescribed by the regulations.
+L00102: (3)In deciding whether the General Manager is satisfied as required by paragraph (2)(b), the General Manager must have regard to the matters (if any) prescribed in the regulations.
+L00103: (4)Regulations made for the purposes of subsection (2) may prescribe a rate by reference to the rate of travel allowance that is payable to a particular class of office holders under a determination of the Remuneration Tribunal as in force at a particular time, or as in force from time to time.
+L00104: Note:This subsection is not intended to be an exhaustive statement of the ways in which a rate could be prescribed.
+L00105: 11  Subsection 657(1A) (note 1)
+L00106: Omit “Sections 653 and 653A”, substitute “Subsection 40H(2) and sections 653 and 653A”.
+L00107: Part 4—Amendments relating to road transport contractor high income threshold
+L00108: Fair Work Act 2009
+L00109: 12  Section 12
+L00110: Insert:
+L00111: road transport contractor high income threshold: see section 15CA.
+L00112: 13  Subsection 15AB(4)
+L00113: Repeal the subsection, substitute:
+L00114: Earnings requirement
+L00115: (4)The person must not give the individual a notice under subsection (3) unless the person considers that, when the notice is given, the individual’s earnings for work performed under the relationship exceeds:
+L00116: (a)if the individual is a regulated road transport contractor—the road transport contractor high income threshold; or
+L00117: (b)otherwise—the contractor high income threshold.
+L00118: 14  Subsection 15AB(7)
+L00119: Omit “exceed the contractor high income threshold”, substitute “exceed the applicable threshold referred to in subsection (4)”.
+L00120: 15  After section 15C
+L00121: Insert:
+L00122: 15CA  Meaning of road transport contractor high income threshold
+L00123: (1)Subject to this section, the road transport contractor high income threshold is the amount prescribed by, or worked out in the manner prescribed by, the regulations.
+L00124: (2)A regulation made for the purposes of subsection (1) has no effect to the extent that it would have the effect of reducing the amount of the road transport contractor high income threshold to be less than the amount of the contractor high income threshold.
+L00125: (3)If:
+L00126: (a)in prescribing a manner in which the road transport contractor high income threshold is worked out, regulations made for the purposes of subsection (1) specify a particular matter or state of affairs; and
+L00127: (b)as a result of a change in the matter or state of affairs, the amount of the road transport contractor high income threshold worked out in that manner would, but for this subsection, be less than the amount of the contractor high income threshold;
+L00128: the road transport contractor high income threshold is the amount that it would be if the change had not occurred.
+L00129: 16  Paragraph 536LT(5)(b)
+L00130: Omit “contractor high income threshold”, substitute “road transport contractor high income threshold”.
+L00131: 17  Subsection 536LU(2)
+L00132: Repeal the subsection, substitute:
+L00133: (2)A person must not make an application under subsection (1) unless the sum of the person’s annual rate of earnings, and such other amounts (if any) worked out in relation to the person in accordance with the regulations, is less than:
+L00134: (a)if the person has been deactivated—the contractor high income threshold; or
+L00135: (b)if the person has been terminated—the road transport contractor high income threshold.
+L00136: 18  Subsection 536ND(2)
+L00137: Repeal the subsection (not including the note), substitute:
+L00138: (2)An application must not be made in relation to a services contract unless, in the year the application is made, the sum of the person’s annual rate of earnings, and such other amounts (if any) worked out in relation to the person in accordance with the regulations, is less than:
+L00139: (a)if the person is a regulated road transport contractor—the road transport contractor high income threshold; or
+L00140: (b)otherwise—the contractor high income threshold.
+L00141: Part 5—Jurisdictional objections
+L00142: Fair Work Act 2009
+L00143: 19  Section 334 (paragraph beginning “Division 8”)
+L00144: After “involves”, insert “an alleged”.
+L00145: 20  Subdivision A of Division 8 of Part 31 (heading)
+L00146: Omit “Contraventions involving”, substitute “Disputes about”.
+L00147: 21  Section 365
+L00148: Repeal the section, substitute:
+L00149: 365  Application for the FWC to deal with a dismissal dispute
+L00150: If:
+L00151: (a)a person; or
+L00152: (b)an industrial association that is entitled to represent the industrial interests of a person;
+L00153: alleges that the person was dismissed in contravention of this Part, the person, or the industrial association, may apply to the FWC for the FWC to deal with the dispute.
+L00154: 22  Paragraph 366(1)(a)
+L00155: Before “dismissal”, insert “alleged”.
+L00156: 23  Paragraph 366(2)(b)
+L00157: Before “dismissal”, insert “alleged”.
+L00158: 24  After subsection 368(1)
+L00159: Insert:
+L00160: (1A)To avoid doubt, in order to commence dealing with the dispute (other than by arbitration) under this section, the FWC is not required to determine whether or not the person was dismissed.
+L00161: 25  Subdivision B of Division 8 of Part 31 (heading)
+L00162: Omit “contraventions”, substitute “disputes”.
+L00163: 26  Section 725
+L00164: After “dismissed”, insert “, or allegedly dismissed,”.
+L00165: 27  Section 725
+L00166: After “dismissal”, insert “, or alleged dismissal,”.
+L00167: 28  Paragraph 727(1)(a)
+L00168: Before “dismissal”, insert “alleged”.
+L00169: 29  Paragraph 727(1A)(a)
+L00170: Before “dismissal”, insert “alleged”.
+L00171: 30  Subsection 727(2)
+L00172: Before “dismissal”, insert “an alleged”.
+L00173: 31  Paragraph 730(1)(a)
+L00174: Before “dismissal”, insert “alleged”.
+L00175: 32  Paragraph 730(1A)(a)
+L00176: Before “dismissal”, insert “alleged”.
+L00177: 33  Subsection 730(2)
+L00178: Before “dismissal”, insert “an alleged”.
+L00179: 34  Section 769 (paragraph beginning “Division 2”)
+L00180: After “involves the”, insert “alleged”.
+L00181: 35  Section 773
+L00182: Repeal the section, substitute:
+L00183: 773  Application for the FWC to deal with a dispute
+L00184: If:
+L00185: (a)an employee; or
+L00186: (b)an industrial association that is entitled to represent the industrial interests of an employee;
+L00187: alleges that the employee’s employment was terminated in contravention of subsection 772(1), the employee, or the industrial association, may apply to the FWC for the FWC to deal with the dispute.
+L00188: 36  Paragraph 774(1)(a)
+L00189: Omit “employment was terminated”, substitute “alleged termination took effect”.
+L00190: 37  Paragraph 774(2)(b)
+L00191: Before “termination”, insert “alleged”.
+L00192: 38  After subsection 776(1)
+L00193: Insert:
+L00194: (1A)To avoid doubt, in order to commence dealing with the dispute (other than by arbitration) under this section, the FWC is not required to determine whether or not the employer terminated the employee’s employment.
+L00195: Part 6—Delegation of powers in dismissal and termination disputes
+L00196: Fair Work Act 2009
+L00197: 39  After subsection 625(3)
+L00198: Insert:
+L00199: (3A)The President may, in writing, delegate all or any of the functions or powers of the FWC under subsection 368(3) (unresolved dismissal disputes) or subsection 776(3) (unresolved unlawful termination disputes) to any of the following people:
+L00200: (a)a member of the staff of the FWC who is an SES employee or acting SES employee;
+L00201: (b)a member of the staff of the FWC who is an APS employee who holds or performs duties of an APS 6 position, or an equivalent or higher position.
+L00202: 40  Subsection 625(4)
+L00203: Omit “or (2)”, substitute “, (2) or (3A)”.
+L00204: Part 7—Determining matters on the papers
+L00205: Fair Work Act 2009
+L00206: 41  Section 397
+L00207: Before “The FWC”, insert “(1)”.
+L00208: 42  At the end of section 397
+L00209: Add:
+L00210: (2)However, the FWC may make a decision in relation to the matter without either conducting a conference or holding a hearing if:
+L00211: (a)it appears to the FWC that the matter can be adequately determined in the absence of the parties to the matter; and
+L00212: (b)the parties to the matter consent to the FWC making a decision in relation to the matter without conducting a conference or holding a hearing.
+L00213: 43  Section 536LX
+L00214: Before “The FWC”, insert “(1)”.
+L00215: 44  At the end of section 536LX
+L00216: Add:
+L00217: (2)However, the FWC may make a decision in relation to the matter without either conducting a conference or holding a hearing if:
+L00218: (a)it appears to the FWC that the matter can be adequately determined in the absence of the parties to the matter; and
+L00219: (b)the parties to the matter consent to the FWC making a decision in relation to the matter without conducting a conference or holding a hearing.
+L00220: Part 8—Dismissing applications and vexatious litigants
+L00221: Fair Work Act 2009
+L00222: 45  Subsection 587(2)
+L00223: Omit “, 536LU”.
+L00224: 46  After section 587
+L00225: Insert:
+L00226: 587A  Orders about further applications after dismissal
+L00227: (1)If the FWC dismisses an application (the substantive application) under paragraph 587(1)(b) or (c), the FWC may order that the applicant must not make a further application to the FWC of a kind specified in the order without the permission of the FWC, given by the President, a Vice President or Deputy President.
+L00228: Note:The FWC must be constituted by a Full Bench to give an order under subsection (1) (see subsection 616(4C)).
+L00229: (2)The FWC must not make an order under subsection (1) unless:
+L00230: (a)the applicant has been given a reasonable opportunity to make submissions to the FWC in relation to whether the order should be made; and
+L00231: (b)the FWC has taken into account any submissions received.
+L00232: (3)The FWC may make an order under subsection (1):
+L00233: (a)on its own initiative; or
+L00234: (b)on application by a party to a matter dealt with by the substantive application.
+L00235: (4)An order under subsection (1) has effect despite any other provision of this Act or any other Act.
+L00236: (5)An application made in contravention of an order under subsection (1) has no effect.
+L00237: (6)A decision to refuse to permit a further application as mentioned in subsection (1) must not be appealed under section 604.
+L00238: 47  After subsection 616(4B)
+L00239: Insert:
+L00240: Further applications after application has been dismissed
+L00241: (4C)An order under subsection 587A(1) about further applications following the dismissal of an application must be made by a Full Bench.
+L00242: 48  Before paragraph 675(2)(j)
+L00243: Insert:
+L00244: (ib)an order under subsection 587A(1) (which deals with further applications after dismissal);
+L00245: Part 9—Exemption from general protections in certain circumstances
+L00246: Fair Work Act 2009
+L00247: 49  At the end of section 334
+L00248: Add:
+L00249: Division 9 deals with modifications of this Part.
+L00250: 50  After section 335
+L00251: Insert:
+L00252: 335A  Meaning of Commonwealth entity
+L00253: In this Part, Commonwealth entity means:
+L00254: (a)the Commonwealth; or
+L00255: (b)a Commonwealth authority.
+L00256: 51  Subsection 342(4)
+L00257: Repeal the subsection, substitute:
+L00258: (4)Without limiting subsection (3), adverse action does not include the following:
+L00259: (a)an employer standing down an employee who is:
+L00260: (i)engaged in protected industrial action; and
+L00261: (ii)employed under a contract of employment that provides for the employer to stand down the employee in the circumstances;
+L00262: (b)discrimination against an employer in the circumstances mentioned in subsection 354(2A) or (2B).
+L00263: 52  Subsection 343(2)
+L00264: Repeal the subsection, substitute:
+L00265: (2)Subsection (1) does not apply to:
+L00266: (a)protected industrial action; or
+L00267: (b)discrimination against an employer in the circumstances mentioned in subsection 354(2A) or (2B).
+L00268: 53  Section 354 (after the heading)
+L00269: Insert:
+L00270: Discrimination against an employer
+L00271: 54  Before subsection 354(2)
+L00272: Insert:
+L00273: Exceptions
+L00274: 55  After subsection 354(2)
+L00275: Insert:
+L00276: (2A)Paragraph (1)(a) does not apply if the discrimination:
+L00277: (a)is because employees of the employer:
+L00278: (i)are not covered by an enterprise agreement or a kind of enterprise agreement; or
+L00279: (ii)are covered by an enterprise agreement that does not cover an employee organisation; and
+L00280: (b)is by:
+L00281: (i)a Commonwealth entity; or
+L00282: (ii)a person acting as required or authorised under a contractual arrangement with a Commonwealth entity; or
+L00283: (iii)a person acting as required or authorised under a contractual arrangement in a Commonwealth contractual arrangement chain; and
+L00284: (c)is for the purposes of:
+L00285: (i)making or administering a grant of financial assistance; or
+L00286: (ii)procuring or providing goods or services; or
+L00287: (iii)entering into, or fulfilling the terms and conditions of, a contractual arrangement of a type determined under subsection (2C).
+L00288: Note:Commonwealth entity is defined in section 335A.
+L00289: (2B)Paragraph (1)(b) does not apply if the discrimination:
+L00290: (a)is because it is proposed that employees of the employer:
+L00291: (i)not be covered by an enterprise agreement or a kind of enterprise agreement; or
+L00292: (ii)be covered by an enterprise agreement that does not cover an employee organisation; and
+L00293: (b)is by:
+L00294: (i)a Commonwealth entity; or
+L00295: (ii)a person acting as required or authorised under a contractual arrangement with a Commonwealth entity; or
+L00296: (iii)a person acting as required or authorised under a contractual arrangement in a Commonwealth contractual arrangement chain; and
+L00297: (c)is for the purposes of:
+L00298: (i)making or administering a grant of financial assistance; or
+L00299: (ii)procuring or providing goods or services; or
+L00300: (iii)entering into, or fulfilling the terms and conditions of, a contractual arrangement of a type determined under subsection (2C).
+L00301: Note:Commonwealth entity is defined in section 335A.
+L00302: Other types of contractual arrangements
+L00303: (2C)The Minister may, by legislative instrument, determine a type of contractual arrangement for the purposes of subparagraphs (2A)(c)(iii) and (2B)(c)(iii).
+L00304: (2D)The Minister may, in writing, delegate the Minister’s power under subsection (2C) to another Minister.
+L00305: Discrimination against a regulated business
+L00306: 56  At the end of section 354
+L00307: Add:
+L00308: Definitions
+L00309: (4)In this section:
+L00310: Commonwealth contractual arrangement chain means a chain or series of contractual arrangements:
+L00311: (a)under which the terms and conditions of the first contractual arrangement in the chain or series (the primary arrangement) are fulfilled, under another contractual arrangement, by a person who is not a party to the primary arrangement; and
+L00312: (b)in which at least one party to the primary arrangement is a Commonwealth entity.
+L00313: Note:Commonwealth entity is defined in section 335A.
+L00314: contractual arrangement includes a deed, contract, undertaking or any other form of legally binding arrangement.
+L00315: 57  At the end of Part 31
+L00316: Add:
+L00317: Division 9—Modification
+L00318: 378A  Minister may modify operation of this Part
+L00319: The Minister may, by legislative instrument, make a determination modifying the operation of a provision in this Part so that the provision does not apply to discrimination against an employer in the circumstances mentioned in subsection 354(2A) or (2B).
+L00320: 58  Subsection 792(1)
+L00321: Omit “section 32A”, substitute “section 32A, subsection 354(2C) or section 378A”.
+L00322: Part 9A—Certain mandatory terms of workplace determinations must not be less favourable
+L00323: Fair Work Act 2009
+L00324: 58A  Section 270A (heading)
+L00325: Repeal the heading, substitute:
+L00326: 270A  Certain terms must not be less favourable
+L00327: 58B  After subsection 270A(2)
+L00328: Insert:
+L00329: (2A)A term that is included in the determination to comply with subsection 273(2), (4), (5) or (6) must be not less favourable to each of those employees, and any employee organisation that was a bargaining representative of any of those employees, than a term of the enterprise agreement that deals with the same matter as the term included in the determination.
+L00330: Note:In addition, the delegates’ rights term included in compliance with subsection 273(6) must not be less favourable than the delegates’ rights term in any modern award that covers a workplace delegate to whom the determination applies (see subsection 273(7)).
+L00331: 58C  At the end of section 270A
+L00332: Add:
+L00333: (5)For the avoidance of doubt, subsection (2A) does not apply to any agreed term for the determination that:
+L00334: (a)is of a kind referred to in subsection 273(3), (4) or (5); or
+L00335: (b)is a delegates’ rights term for the workplace delegates to whom the determination applies.
+L00336: 58D  Subsections 273(4) and (5)
+L00337: Repeal the subsections, substitute:
+L00338: Flexibility term
+L00339: (4)Unless the FWC is satisfied that an agreed term for the determination would, if the determination were an enterprise agreement, satisfy paragraph 202(1)(a) and section 203 (which deal with flexibility terms in enterprise agreements), the determination must include:
+L00340: (a)unless paragraph (b) applies—the model flexibility term; or
+L00341: (b)if the model flexibility term does not comply with subsection 270A(2A)—a term that complies with that subsection and that would, if the determination were an enterprise agreement, satisfy paragraph 202(1)(a) and section 203.
+L00342: Consultation term
+L00343: (5)Unless the FWC is satisfied that an agreed term for the determination would, if the determination were an enterprise agreement, satisfy subsection 205(1) (which deals with terms about consultation in enterprise agreements), the determination must include:
+L00344: (a)unless paragraph (b) applies—the model consultation term; or
+L00345: (b)if the model consultation term does not comply with subsection 270A(2A)—a term that complies with that subsection and that would, if the determination were an enterprise agreement, satisfy subsection 205(1).
+L00346: Part 10—Supported bargaining authorisations
+L00347: Fair Work Act 2009
+L00348: 59  After subsection 243(2B)
+L00349: Insert:
+L00350: Supported bargaining authorisation—agreement replacing earlier supported bargaining agreement
+L00351: (2C)The FWC must also make a supported bargaining authorisation in relation to a proposed multienterprise agreement if:
+L00352: (a)the proposed agreement will replace an earlier supported bargaining agreement (the earlier agreement) that will have passed its nominal expiry date; and
+L00353: (b)an application for the authorisation has been made by an employee organisation that was a bargaining representative for the earlier agreement; and
+L00354: (c)the application was made:
+L00355: (i)no earlier than 3 months before the nominal expiry date of the earlier agreement; and
+L00356: (ii)no later than 2 years after the nominal expiry date of the earlier agreement; and
+L00357: (d)the FWC is satisfied that the proposed agreement will cover:
+L00358: (i)the same employers, or substantially the same employers, as the earlier agreement; and
+L00359: (ii)the same employees, or substantially the same group of employees, as the earlier agreement.
+L00360: Note:This subsection is subject to section 243A (restrictions on making supported bargaining authorisations).
+L00361: (2D)The FWC must make the authorisation as quickly as possible after the application is made.
+L00362: 60  After subsection 243A(3)
+L00363: Insert:
+L00364: Agreement replacing earlier supported bargaining agreement
+L00365: (3A)The FWC must not make a supported bargaining authorisation under subsection 243(2C) specifying an employer if:
+L00366: (a)the employer is specified in an application for the authorisation; and
+L00367: (b)before the FWC makes the authorisation, the employer applies to the FWC for the employer not to be specified in the authorisation; and
+L00368: (c)the FWC is satisfied that, because of a change in the employer’s circumstances, it would not be appropriate for the employer to be specified in the authorisation.
+L00369: 61  Subsections 245(1) and (2)
+L00370: Omit “that is in operation”, substitute “that comes into operation after the authorisation is made”.
+L00371: Part 11—Application and transitional provisions
+L00372: Fair Work Act 2009
+L00373: 62  In the appropriate position in Schedule 1
+L00374: Insert:
+L00375: Part 23—Amendments made by the Workplace Relations Legislation Amendment (Building Cooperative Workplaces No. 1) Act 2026
+L00376: Division 1—Definitions
+L00377: 132  Definitions
+L00378: In this Part:
+L00379: amending Act means the Workplace Relations Legislation Amendment (Building Cooperative Workplaces No. 1) Act 2026.
+L00380: Division 2—Amendments made by Part 4 of Schedule 1 to the amending Act
+L00381: 133  Application of amendments relating to the road transport contractor high income threshold
+L00382: (1)Subsection 15AB(4), as in force immediately before the commencement of Part 4 of Schedule 1 to the amending Act, continues to apply on and after that commencement in relation to a notice given under subsection 15AB(2) or (3) before that commencement.
+L00383: (2)Subsections 536LU(2) and 536ND(2), as amended by Part 4 of Schedule 1 to the amending Act, apply in relation to an application made on or after the commencement of that Part.
+L00384: Division 3—Amendments made by Part 5 of Schedule 1 to the amending Act
+L00385: 134  Application of amendments relating to jurisdictional objections
+L00386: The amendments made by Part 5 of Schedule 1 to the amending Act apply in relation to an application that is made on or after the commencement of that Part, whether the alleged dismissal or termination to which the application relates took effect before, on or after that commencement.
+L00387: Division 4—Amendments made by Part 6 of Schedule 1 to the amending Act
+L00388: 135  Application of amendments relating to delegation of powers in dismissal and termination disputes
+L00389: Section 625, as amended by Part 6 of Schedule 1 to the amending Act, applies in relation to a function performed or a power exercised on or after the commencement of that Part, including in relation to a dispute that the FWC started dealing with (other than by arbitration) before, on or after that commencement.
+L00390: Division 5—Amendments made by Part 7 of Schedule 1 to the amending Act
+L00391: 136  Application of amendments relating to determining matters on the papers
+L00392: The amendments of sections 397 and 536LX made by Part 7 of Schedule 1 to the amending Act apply in relation to an application under section 394 or 536LU made on or after the commencement of that Part.
+L00393: Division 6—Amendments made by Part 8 of Schedule 1 to the amending Act
+L00394: 137  Application of amendments relating to dismissing applications and vexatious litigants
+L00395: The amendments made by Part 8 of Schedule 1 to the amending Act apply in relation to an application made on or after the commencement of that Part.
+L00396: Division 7—Amendments made by Part 9 of Schedule 1 to the amending Act
+L00397: 138  Application of amendments relating to exemptions from general protections
+L00398: Sections 342, 343 and 354 of this Act, as amended by Part 9 of Schedule 1 to the amending Act, apply in relation to any discrimination that occurs on or after the commencement of that Part.
+L00399: Division 7A—Amendments made by Part 9A of Schedule 1 to the amending Act
+L00400: 138A  Application of amendments—intractable bargaining workplace determinations
+L00401: (1)Sections 270A and 273, as amended by Part 9A of Schedule 1 to the amending Act, apply in relation to intractable bargaining workplace determinations made on or after the commencement of that Part (including determinations in relation to which the intractable bargaining declaration concerned, or the application for that declaration, was made before that commencement).
+L00402: (2)Sections 270A and 273, as amended by Part 9A of Schedule 1 to the amending Act, also apply in relation to intractable bargaining workplace determinations made before that commencement, in the circumstances specified in clause 138B.
+L00403: 138B  Application of amendments to intractable bargaining workplace determinations made before commencement
+L00404: (1)This clause applies in relation to an intractable bargaining workplace determination made before the commencement of Part 9A of Schedule 1 to the amending Act (the original determination).
+L00405: (2)On application by an employer, employee or employee organisation covered by the original determination, the FWC must make a determination (a variation) varying the original determination where required so as to give effect to sections 270A and 273 as amended by that Part.
+L00406: (3)An application under subclause (2) must be made before the end of the period of 12 months commencing on the day that Part commences.
+L00407: (4)The FWC may make a variation despite paragraph 603(3)(c).
+L00408: (5)Any variation must be made by a Full Bench.
+L00409: (6)A variation operates from the day specified by the FWC in the variation, which must not be a day before the variation is made.
+L00410: Division 8—Amendments made by Part 10 of Schedule 1 to the amending Act
+L00411: 139  Application of amendments relating to agreements replacing earlier supported bargaining agreements
+L00412: Subsection 243(2C), as inserted by Part 10 of Schedule 1 to the amending Act, applies in relation to an application made on or after the commencement of that Part, whether the earlier agreement came into operation before, on or after that commencement.
+L00413: Schedule 2—Amendment of the Independent Contractors Act 2006
+L00414: Part 1—Amendments relating to road transport contractor high income threshold
+L00415: Independent Contractors Act 2006
+L00416: 1  Subsection 12(2A)
+L00417: Repeal the subsection, substitute:
+L00418: (2A)An application must not be made in relation to a services contract unless, in the year the application is made, the sum of the independent contractor’s annual rate of earnings, and such other amounts (if any) worked out in relation to the person in accordance with the regulations made for the purposes of subsection 536ND(2) of the Fair Work Act 2009, exceeds:
+L00419: (a)if the person is a regulated road transport contractor—the road transport contractor high income threshold; or
+L00420: (b)otherwise—the contractor high income threshold.
+L00421: Note:Division 3 of Part 3A5 of the Fair Work Act 2009 sets out when the FWC may order a remedy for an unfair contract term.
+L00422: (2B)In subsection (2A), the following terms have the same meaning as in the Fair Work Act 2009:
+L00423: (a)contractor high income threshold;
+L00424: (b)regulated road transport contractor;
+L00425: (c)road transport contractor high income threshold.
+L00426: Part 2—Application and transitional provision
+L00427: 2  Application of amendments
+L00428: The amendment of section 12 of the Independent Contractors Act 2006 made by this Schedule applies in relation to an application made on or after the commencement of this item.
+L00429: Schedule 3—Amendment of the Fair Work (Registered Organisations) Act 2009
+L00430: Fair Work (Registered Organisations) Act 2009
+L00431: 1  Before subsection 323T(1)
+L00432: Insert:
+L00433: Scheme operation report
+L00434: 2  Subsection 323T(1)
+L00435: After “a report”, insert “(the scheme operation report)”.
+L00436: 3  Subsection 323T(2)
+L00437: Omit “A report”, substitute “The scheme operation report”.
+L00438: 4  Paragraph 323T(2)(c)
+L00439: Repeal the paragraph.
+L00440: 5  Paragraph 323T(2)(d)
+L00441: Omit “other”.
+L00442: 6  After subsection 323T(2)
+L00443: Insert:
+L00444: Financial report
+L00445: (2A)The administrator must also give the Minister a copy of a report (the financial report) prepared in accordance with subsection (2B) that is relevant to:
+L00446: (a)the Construction and General Division and its branches; and
+L00447: (b) the 6 month period covered by the scheme operation report.
+L00448: (2B)The financial report must:
+L00449: (a)be prepared, in accordance with the Australian Accounting Standards, from the financial records kept under subsection 252(1); and
+L00450: (b)contain the information set out in subsection 253(2) in relation to the Construction and General Division and its branches; and
+L00451: (c)give a true and fair view of the financial position and performance of the Construction and General Division and its branches.
+L00452: (2C)If the administration for a branch of the Construction and General Division ends during the 6 month period covered by the scheme operation report, the financial report does not need to include information in relation to that branch.
+L00453: (2D)The administrator must give the Minister the financial report no later than 3 months after giving the scheme operation report.
+L00454: Tabling of reports
+L00455: 7  Subsection 323T(3)
+L00456: Omit “copy of a report”, substitute “copy of each report”.
+L00457: [Minister’s second reading speech made in—
+L00458: House of Representatives on 3 June 2026
+L00459: Senate on 25 June 2026]
+L00460: (73/26)

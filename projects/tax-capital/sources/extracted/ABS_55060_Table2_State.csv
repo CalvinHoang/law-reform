@@ -1,0 +1,52 @@
+R1,            Australian Bureau of Statistics
+R2,"55060DO001_202425 Taxation Revenue, Australia, 2024-25"
+R3,Released at 11:30 am (Canberra time) Tue 21 April 2026
+R4,"Table 2 Taxation, New South Wales State and Local Government"
+R5,,2015-16,2016-17,2017-18,2018-19,2019-20,2020-21,2021-22,2022-23,2023-24,2024-25
+R6,,$m,$m,$m,$m,$m,$m,$m,$m,$m,$m
+R7,Taxes on employers payroll and labour force,7954,8307,8872,9387,9143,8342,9083,11580,12491,13384
+R9,Taxes on property
+R10,Taxes on immovable property
+R11,Land taxes,2747,3171,3720,4209,4453,4874,4834,5961,7077,8251
+R12,Municipal rates,4146,4348,4502,4781,4992,5162,5333,5522,5822,6200
+R13,Other taxes on property,143,171,161,121,123,119,164,169,205,216
+R14,Total taxes on immovable property,7035,7690,8382,9111,9569,10155,10331,11653,13104,14667
+R15,"Estate, inheritance and gift taxes",0,0,0,0,0,0,0,0,0,0
+R16,Total taxes on property,7035,7690,8382,9111,9569,10155,10331,11653,13104,14667
+R18,Taxes on the provision of goods and services
+R19,Excises and levies,0,0,17,72,63,47,44,64,94,104
+R20,Taxes on gambling
+R21,Taxes on government lotteries,362,346,356,0,0,0,0,0,0,0
+R22,Taxes on private lotteries,15,17,16,469,483,516,589,577,649,587
+R23,Taxes on gambling machines,1454,1502,1573,1645,1381,1863,1457,2231,2308,2505
+R24,Casino taxes,285,294,294,394,169,132,129,195,203,224
+R25,Race and other sports betting taxes,122,101,101,117,168,211,252,359,334,347
+R26,Other taxes on gambling,12,10,11,10,5,5,4,12,13,15
+R27,Total taxes on gambling,2251,2271,2350,2634,2207,2727,2431,3374,3507,3679
+R28,Taxes on insurance
+R29,Insurance companies contributions to fire brigades,769,785,794,785,907,1086,909,1171,1389,1318
+R30,Third party insurance taxes,212,246,259,244,231,258,222,104,93,166
+R31,Other taxes on insurance,1456,1474,1455,1583,1615,1728,1933,2092,2242,2313
+R32,Total taxes on insurance,2438,2505,2508,2612,2753,3072,3064,3367,3723,3796
+R33,Taxes on financial and capital transactions
+R34,Government borrowing guarantee levies,469,397,286,299,321,291,319,320,370,370
+R35,Stamp duties on conveyances,8367,8968,8664,6875,6955,9608,13534,9712,11415,12224
+R36,Other taxes on financial and capital transactions,745,736,1,556,1,-2,825,0,0,-1
+R37,Total taxes on financial and capital transactions,9581,10102,8951,7730,7277,9897,14678,10032,11786,12593
+R38,Total taxes on the provision of goods and services,14270,14878,13826,13048,12300,15744,20217,16838,19110,20172
+R40,Taxes on use of goods and performance of activities
+R41,Motor vehicle taxes
+R42,Stamp duty on vehicle registration,786,823,834,792,768,969,939,1076,1198,1180
+R43,Other motor vehicle taxes,2457,2554,2725,2699,2754,2869,3000,3236,3594,3918
+R44,Total motor vehicle taxes,3242,3377,3559,3491,3522,3838,3939,4311,4792,5098
+R45,Franchise taxes,1,0,13,21,5,5,5,0,0,0
+R46,Other taxes on use of goods and performance of activities,924,899,1008,1007,1121,1066,1255,1224,1167,1173
+R47,Total taxes on use of goods and performance of activities,4167,4276,4581,4519,4648,4909,5198,5536,5959,6271
+R48,
+R49,Total Taxation New South Wales State and Local Government,33426,35150,35660,36064,35660,39150,44829,45607,50664,54495
+R50,
+R51,Taxes received from public corporations,984,881,676,683,696,664,687,725,797,834
+R52,Taxes received from other levels of government,266,288,313,353,378,361,304,339,399,423
+R55,© Commonwealth of Australia 2026
+R61,
+R62,
