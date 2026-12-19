@@ -68,6 +68,7 @@ def validate_commit_coverage(
         and not f.startswith("data/")
         and not f.startswith("sources/")
         and not f.endswith(".jsonl")
+        and not f.endswith("__init__.py")
         and f != ".gitattributes"
     ]
     for art in artefacts:

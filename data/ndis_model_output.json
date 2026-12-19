@@ -45,6 +45,298 @@
     "timing_difference_b": 3.903,
     "note": "Both routes value the full MEB efficiency gain on principal + interest; difference reflects 5-yr timing deferral and offshore interest saving."
   },
+  "shared_gni_bridge_s3r": {
+    "closures": {
+      "fiscal_closure_ok": true,
+      "resource_closure_ok": true,
+      "output_closure_ok": true
+    },
+    "central": {
+      "meb_term_b": [
+        0.0,
+        1.1276,
+        2.3982,
+        3.2608,
+        3.7887,
+        3.9615,
+        4.1383,
+        4.3223,
+        4.5124,
+        4.7096
+      ],
+      "realloc_term_b": [
+        0.0,
+        0.0812,
+        0.1729,
+        0.2349,
+        0.2719,
+        0.2831,
+        0.2946,
+        0.3067,
+        0.319,
+        0.3318
+      ],
+      "transition_loss_b": [
+        0.0,
+        0.0,
+        0.2366,
+        0.3999,
+        0.4973,
+        0.5268,
+        0.557,
+        0.5887,
+        0.6212,
+        0.6548
+      ],
+      "carer_term_b": [
+        0.0,
+        0.2805,
+        0.5988,
+        0.8119,
+        0.9226,
+        0.9414,
+        0.9608,
+        0.9831,
+        1.0035,
+        1.0242
+      ],
+      "gni_level_delta_b": [
+        0.0,
+        0.9283,
+        1.7357,
+        2.2839,
+        2.6407,
+        2.7764,
+        2.915,
+        3.0571,
+        3.2067,
+        3.3624
+      ],
+      "gni_per_existing_resident_aud": [
+        0.0,
+        33.16,
+        62.01,
+        81.59,
+        94.34,
+        99.19,
+        104.14,
+        109.22,
+        114.56,
+        120.12
+      ],
+      "net_debt_delta_b": [
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "welfare_non_market_b": [
+        -0.0,
+        -0.1503,
+        -0.3208,
+        -0.4349,
+        -0.4943,
+        -0.5043,
+        -0.5147,
+        -0.5267,
+        -0.5376,
+        -0.5487
+      ],
+      "workers_displaced": [
+        0.0,
+        0.0,
+        68289.4,
+        115420.3,
+        143509.0,
+        152024.4,
+        160748.0,
+        169907.3,
+        179269.4,
+        188961.6
+      ],
+      "npv_real_3pct_b": 18.839,
+      "npv_real_7pct_b": 14.751,
+      "npv_real_10pct_b": 12.416
+    },
+    "gni_npv_7pct_mc": {
+      "p10": 9.629,
+      "p50": 15.427,
+      "central": 14.751,
+      "p90": 21.34
+    },
+    "inputs_provenance": {
+      "existing_residents": {
+        "low": 27990860.0,
+        "central": 27990860.0,
+        "high": 27990860.0,
+        "unit": "persons",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "abs_erp_australia_q",
+          "source_sha256": "8601202cbf8c035d09f83bcc31abf211091b7c1e3f00436d549764e72d0e28c7",
+          "reference_period": "2026-06-30",
+          "location": {
+            "type": "abs_csv_latest",
+            "scale": 1.0
+          },
+          "quoted_figure": "2026-Q2:27990860"
+        }
+      },
+      "meb_rate": {
+        "low": 0.15,
+        "central": 0.24,
+        "high": 0.35,
+        "unit": "ratio_per_dollar_tax",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "twp2015_01_cao_et_al_2015",
+          "source_sha256": "8bc4d02caac56a5584f252cc5cbfd4d3191be45eace392b251445d325d8b4663",
+          "reference_period": "2015-04-01",
+          "location": {
+            "type": "regex",
+            "pattern": "marginal excess burden for the labour income tax of (\\d+) cents",
+            "group": 1,
+            "scale": 0.01
+          },
+          "quoted_figure": "marginal excess burden for the labour income tax of 24 cents"
+        }
+      },
+      "old_annual_wage": {
+        "low": 65450.0,
+        "central": 69300.0,
+        "high": 76076.0,
+        "unit": "aud_per_year",
+        "provenance": {
+          "kind": "derived",
+          "formula": "dsw_hourly * full_time_annual_hours",
+          "dsw_source_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+        }
+      },
+      "cpi": {
+        "low": 0.02,
+        "central": 0.028,
+        "high": 0.035,
+        "unit": "annual_rate",
+        "provenance": {
+          "kind": "assumption",
+          "name": "cpi_deflator_annual",
+          "source_class": "generic_prior",
+          "expires": "2027-05-31",
+          "rationale": "2026-27 Budget CPI deflator band pending hashed Budget BP1 CPI CSV."
+        }
+      },
+      "labour_share": {
+        "low": 0.7,
+        "central": 0.75,
+        "high": 0.8,
+        "unit": "share_of_spending",
+        "provenance": {
+          "kind": "assumption",
+          "name": "ndis_labour_share",
+          "source_class": "generic_prior",
+          "expires": "2027-07-01",
+          "rationale": "NDIS DSW Cost Model labour-cost share of disability supports."
+        }
+      },
+      "normal_turnover": {
+        "low": 0.17,
+        "central": 0.21,
+        "high": 0.25,
+        "unit": "annual_rate",
+        "provenance": {
+          "kind": "assumption",
+          "name": "ndis_normal_turnover_rate",
+          "source_class": "generic_prior",
+          "expires": "2027-07-01",
+          "rationale": "BETA/DSS 17-25% annual NDIS workforce turnover range pending Phase 2 source ingestion."
+        }
+      },
+      "baseline_workforce": {
+        "low": 270000.0,
+        "central": 300000.0,
+        "high": 330000.0,
+        "unit": "workers",
+        "provenance": {
+          "kind": "assumption",
+          "name": "ndis_baseline_workforce",
+          "source_class": "generic_prior",
+          "expires": "2027-07-01",
+          "rationale": "Approximate NDIS direct support workforce headcount pending NDS Workforce Census 2025 ingestion."
+        }
+      },
+      "new_use_prod_ratio": {
+        "low": 0.95,
+        "central": 1.02,
+        "high": 1.1,
+        "unit": "ratio_new_to_old_wage",
+        "provenance": {
+          "kind": "assumption",
+          "name": "new_use_productivity_ratio",
+          "source_class": "generic_prior",
+          "expires": "2027-07-01",
+          "rationale": "Destination-to-NDIS hourly wage ratio (largely aged care at similar wages) pending JSA mobility & ABS EEH May 2025 ingestion."
+        }
+      },
+      "carer_penalty": {
+        "low": 0.1,
+        "central": 0.28,
+        "high": 0.46,
+        "unit": "ratio_per_dollar_spillover",
+        "provenance": {
+          "kind": "assumption",
+          "name": "carer_exit_penalty_rate",
+          "source_class": "generic_prior",
+          "expires": "2027-07-01",
+          "rationale": "Informal family carer labour-force exit per dollar of care spillover."
+        }
+      },
+      "non_market_care": {
+        "low": 0.05,
+        "central": 0.15,
+        "high": 0.25,
+        "unit": "ratio_per_dollar_spillover",
+        "provenance": {
+          "kind": "assumption",
+          "name": "non_market_care_welfare_rate",
+          "source_class": "generic_prior",
+          "expires": "2027-07-01",
+          "rationale": "Non-market care welfare channel reported strictly outside SNA GNI."
+        }
+      },
+      "job_finding_yr1": {
+        "low": 0.55,
+        "central": 0.7,
+        "high": 0.85,
+        "unit": "share_of_displaced",
+        "provenance": {
+          "kind": "assumption",
+          "name": "reemployed_share_year1",
+          "source_class": "generic_prior",
+          "expires": "2027-07-01",
+          "rationale": "First-year re-employment share pending JSA displaced-workers report ingestion."
+        }
+      },
+      "nilf_exit_share": {
+        "low": 0.02,
+        "central": 0.05,
+        "high": 0.08,
+        "unit": "share_of_displaced",
+        "provenance": {
+          "kind": "assumption",
+          "name": "nilf_exit_share",
+          "source_class": "generic_prior",
+          "expires": "2027-07-01",
+          "rationale": "Share of displaced workers exiting the labour force permanently."
+        }
+      }
+    }
+  },
   "demographics": {
     "existing_residents": 27990860.0,
     "existing_residents_source_sha256": "8601202cbf8c035d09f83bcc31abf211091b7c1e3f00436d549764e72d0e28c7",

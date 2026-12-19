@@ -17,6 +17,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys as _sys
+if str(ROOT) not in _sys.path:
+    _sys.path.insert(0, str(ROOT))
+if str(ROOT / "scripts") not in _sys.path:
+    _sys.path.insert(0, str(ROOT / "scripts"))
+from ndis_bridge_model import run_ndis_shared_bridge  # noqa: E402
 MANIFEST_PATH = ROOT / "sources" / "manifest.json"
 JSON_OUT = ROOT / "data" / "ndis_scenario_model.json"
 RAW_MODEL_OUT = ROOT / "data" / "ndis_model_output.json"
@@ -909,6 +915,14 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
         "note": "Both routes value the full MEB efficiency gain on principal + interest; difference reflects 5-yr timing deferral and offshore interest saving.",
     }
 
+    # Run the shared GNI bridge (core/) for S3R with Fiscal + Resource + Output closure & Monte Carlo P10/P50/P90
+    s3r_bridge = run_ndis_shared_bridge(
+        s0_nom_b=raw_scenarios[0]["annual_nominal_levels_b"]["ndis_spend_b"],
+        reform_nom_b=s3r_raw_sc["annual_nominal_levels_b"]["ndis_spend_b"],
+        spillover_nom_b=s3r_raw_sc["annual_nominal_levels_b"]["spillover_b"],
+        fiscal_closure=fiscal_closure,
+    )
+
     # Stock-flow participant cohort projection (from locked participant_departure_rate)
     initial_stock = float(BASELINE_PARTICIPANTS["total_active"])
     annual_arrivals = [68000.0] * 10
@@ -969,6 +983,7 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
         },
         "fiscal_closure": fiscal_closure,
         "fiscal_closure_sensitivities": fiscal_closure_sensitivities,
+        "shared_gni_bridge_s3r": s3r_bridge,
         "demographics": {
             "existing_residents": existing_residents,
             "existing_residents_source_sha256": src_by_id["abs_erp_australia_q"]["sha256"],

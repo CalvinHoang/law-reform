@@ -1,0 +1,27 @@
+name: Scheduled Source Currency & Model Freshness
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"  # Weekly Monday 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  source-refresh-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Verify primary-source SHA-256 hashes
+        run: python scripts/ingest_sources.py --verify
+
+      - name: Check source currency (warn past next_expected_release, fail past max_age_months)
+        run: python scripts/ingest_sources.py --check-currency
+
+      - name: Verify model output freshness against scenario_model.py
+        run: python scripts/scenario_model.py --check
