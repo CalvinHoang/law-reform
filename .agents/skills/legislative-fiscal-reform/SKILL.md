@@ -69,6 +69,16 @@ Depart from 2–5 only when the comparative-institutions test (M1) shows the mar
 - **Triggered:** M3 (price/tax/levy change), M4 (per-unit cost driving >10% of saving), M5 (price, tier or threshold design), M9 (each check by its own trigger), C1–C4, D1–D2 (any new mechanism or discretionary power).
 - **Light track:** amendments touching ≤ 10 provisions and creating no new mechanism, discretionary power or payment run Core only.
 
+### Exploration before verification
+- **Two modes:**
+  - **EXPLORE:** generate reform ideas with no gates applied. Explorer agents are not shown the gate list or gate names.
+  - **VERIFY:** gates run only on ideas selected for drafting.
+- **Idea cards:** each idea gets a card (`provision`, `mechanism`, `rough GNI sign and size`, `biggest uncertainty`). No sourcing is required at this stage.
+- **Light screen:** rank cards by rough leverage; at least ~20% of the ideas taken forward must be high-variance (large upside, uncertain).
+- **Graveyard:** rejected ideas are kept with a one-line reason, and reviewed again when a later package touches the same law.
+- **Creativity metrics (reported per package):** number of idea cards, share that are high-variance, and share of gate failures fixed by redesigning the provision rather than dropping it.
+- **Wiring test requirement:** fail if any explorer prompt file contains a gate ID (`M1`–`M9`, `C1`–`C4`, `D1`–`D5`) or the gate checklist path (`references/gates_and_checklists.md`).
+
 ### Execution guardrails (against self-grading and silent shortcuts)
 1. **One phase per run.** Complete one phase, post the report, and stop. Do not begin the next phase in the same run.
 2. **Fixtures before gates.** In each phase, commit the seeded failing fixtures first (they must fail CI), then implement the gates that catch them. Never edit a seeded fixture in the same commit as the gate it tests.
