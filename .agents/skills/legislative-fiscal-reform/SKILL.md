@@ -43,10 +43,11 @@ A repeatable, evidence-verified 7-stage process for taking a public statute or s
 2. **Decompose the Governing Cost Equation:**
    $$\text{Total Spend} = N_{\text{cohort}} \times H_{\text{units / person}} \times P_{\text{price / unit}} + \text{Admin / Intermediaries}$$
    - Identify hard physical/legal floors (e.g., statutory award wages as a % of hourly price caps) so you know mathematically why pure pricing/admin tweaks hit a ceiling.
-3. **Run an Order-of-Magnitude Scenario Simulator (`scripts/scenario_model.py`):**
-   - Model scenarios spanning **1.2× → 2×–3× → Optimal Frontier → 10× (Legal-Only vs. Tech-Enabled) → 100×** with **Low / Central / High spillover coefficients**.
-   - Locate the **Spillover Inflection Point** (where cutting direct spend further bounces back onto hospitals/welfare and *raises* net taxpayer cost).
-   - Always publish **both** a **Theoretical Ceiling** and a **Friction-Adjusted Realistic** scenario (accounting for tribunal exception creep, grandfathering lags, and intergovernmental bargaining).
+3. **Run a Rebased, Same-Window Scenario Simulator (`scripts/scenario_model.py`):**
+   - **Counterfactual Gate ("Saving Versus What?"):** Rebase `S0` directly onto the **latest official Budget Forward Estimates** (and Scheme Actuary / official agency baseline)—never an outdated pre-reform growth rate that already-enacted laws have superseded.
+   - **Marginal Contribution Test (Ablation):** Model each major Schedule independently (e.g., `S1`, `S2`, `S3`) and report the exact incremental delta each Schedule adds beyond the others so savings are never misattributed.
+   - **Bottom-Up Parameter Linkage:** Connect every rate/tier/threshold in the Companion Rules directly to the Python scenario calculator (no hardcoded retention multipliers disconnected from the drafted tiers), and run a **unit-level sanity check** (e.g., what does `$X/person` mean in daily staffed hours for a real resident?).
+   - Model scenarios spanning **1.2× → 2×–3× → Target Frontier → 10× → 100×** with **Low / Central / High spillover coefficients**, publishing both **Theoretical Ceiling** and **Friction-Adjusted Realistic** bands.
 
 ---
 
@@ -102,6 +103,16 @@ Before declaring the package complete, verify programmatically and editorially:
    - Use **technology-neutral** statutory language (avoid buzzwords like *"AI-assisted"* in primary Acts).
    - Frame unsettled constitutional heads of power honestly as **risks requiring Solicitor-General clearance**, never as settled certainty.
 4. **Bi-Directional EM ↔ Bill ↔ Rules Sync:** Confirm that **every safeguard, privacy restriction, review right, and monitoring duty promised in the EM** is written into the operative legal text of the Primary Bill and Rules, and state deliberate policy trade-offs candidly.
+
+---
+
+## Stage 6.5 — Blind External-Reviewer Gate *(Zero-History Subagent — Mandatory)*
+A builder agent checking its own work shares its own blind spots and optimises only for prior review notes (Goodhart's Law). Before declaring any package complete, spawn a **fresh, zero-history subagent** (`invoke_subagent`) given **ONLY the final files on disk** (no build history, no prior reviews) to execute 5 adversarial checks:
+1. **Number Provenance Audit:** Trace every headline figure in the Bill, Rules, EM, and Matrix back to a Python script output (flag any hand-typed number or hardcoded multiplier disconnected from drafted Rule tiers).
+2. **Counterfactual & Marginal Contribution Check:** Verify `S0` matches the latest official Budget Forward Estimates and check row-by-row deltas between Schedules to expose misattributed savings.
+3. **Unit-Level Sanity Arithmetic:** Translate abstract aggregates into concrete human units (e.g., staffed hours/day per resident, dollars/week per household) to catch implausible cuts.
+4. **Four-Persona Adversarial Pass ("Reading from the Losing Side"):** Stress-test the package separately as: (a) an **affected participant/citizen** (e.g., backward-looking harm gates), (b) a **provider trying to game the rule** (quality shading / multitasking), (c) a **tribunal member (ART)**, and (d) **Senate Scrutiny of Bills / PJCHR counsel** (including zero academic citations in operative Rules).
+5. **Cross-File Consistency Grep:** Grep across every deliverable for stale titles, old subsection numbers, and mismatched numbers or timeframes.
 
 ---
 
