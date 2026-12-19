@@ -3,135 +3,119 @@ name: legislative-fiscal-reform
 description: >-
   End-to-end deterministic workflow for triaging high-leverage public legislation
   and drafting evidence-grounded Exposure Draft legislative packages. Maximises
-  GDP/GNI per existing resident and welfare (10-year real NPV) subject to
-  distributional, safety, and fiscal constraints, enforced via executable pytest
-  gates anchored to Australian Government OIA/PBO/ACE standards and SHA-256 primary sources.
+  GNI per existing resident (10-year real NPV plus long-run debt cost), enforced
+  via executable pytest gates, seeded-error regressions, SHA-256 primary sources,
+  and blind zero-history adversarial review.
 ---
 
 # Deterministic Legislative & Productivity Reform Workflow
 
-A repeatable, test-enforced 8-stage process for selecting high-leverage statutes, auditing their original purpose, modelling their fiscal/economic/distributional trade-offs, and drafting collision-free **Exposure Draft Legislative Packages** anchored to published Australian Government standards.
+## Charter
 
-> **Core Objective (Productivity, Welfare & Honest Decision Support):**
-> **Maximise GDP and GNI per existing resident, and societal welfare, by year 10 (real Net Present Value), subject to explicit distributional and safety limits, with the fiscal effect treated as a constraint—not the sole goal.**
-> Explicitly report results that contradict the policy rationale. Never tune parameters to rescue a narrative, and never rely on model memory for statutory citations, currency flags, or unit-cost math.
+### Identity
+This project designs **ambitious reforms that maximise GNI per existing resident**. Everything in the workflow serves one of three pillars, in this order:
+1. **Objective** — pick and design the reforms with the largest durable gain.
+2. **Accuracy** — public-finance and economic rules so every figure survives Treasury, PBO and Productivity Commission scrutiny.
+3. **Durability** — design so gains are not eroded by capture, administrator discretion creep or excess interaction with the state.
 
-> **Sequential Discipline Rule:** Never start a new reform package until the current package passes **every executable gate** (`pytest tests/test_policy_gates.py` → `exit 0`).
+Any check that serves none of the three is removed.
+
+### Objective function
+**Maximise GNI per existing resident**: real NPV of level effects at 7% (3% and 10% sensitivities), over 10 years plus a long-run term for debt. Hard limits only: constitutional validity, existing legal obligations, and the accuracy gates.
+
+Compensation, safety floors and fiscal limits are **not** built into the Bill by default. They are optional modules the user can switch on (see below).
+
+- **Long-run debt cost:** each dollar of net debt added is charged its future GNI cost (servicing via future taxes at their marginal excess burden). This is how fiscal sustainability enters the objective; fiscal cuts are not a separate goal.
+- **Dynamism:** bounded frontier-convergence upside, reported separately from the level headline, never as a permanent growth-rate increase.
+- **Welfare and distribution** (including non-market outcomes) are reported, not maximised.
+- Report results that contradict the rationale. Never tune parameters to rescue a narrative.
+
+### One maximal Bill, plus optional modules
+- **The Bill:** every lever set to maximise GNI per existing resident, drafted as one complete Bill. No second "constrained" Bill.
+- **Optional modules:** compensation and transition schedules, safety floors, and fiscal limits are drafted as **severable schedules** that can be added to the Bill without redrafting it. They are off by default.
+- **Module ledger:** for each module, report its GNI NPV cost if switched on, its fiscal cost, and the risk it addresses (e.g. "safety failure", "hardship for a group that cannot adjust"). The user decides which to include.
+- **Out of scope:** partisan tactics for getting the Bill passed (Senate negotiations, coalition-building, timing). **In scope:** constitutional limits and federal–state institutional mechanics (intergovernmental agreements, NCC assessment, state implementation capacity), because they determine whether the gain is legally available and delivered. Every lens in this workflow is there only because it changes the GNI result or how long the gain lasts.
+- **Non-market programs (e.g. NDIS):** the Bill maximises GNI per existing resident even where the program's main output is non-market. C2 reports the non-market impact, and protections such as core disability support sit in the module ledger with their GNI cost. Count measured output correctly: care services are in GDP at cost, so cutting them removes that output unless the workers move to other work, and carers leaving paid work reduce GNI. The GNI gain from cutting non-work supports is therefore roughly the excess burden of the tax saved plus any labour reallocation gain, not the full saving.
+- Accuracy gates apply to the Bill and every module. A maximal case with inflated numbers is not more ambitious, only wrong.
+
+### Design principles (scored in the ranking, not just stated)
+1. **Fewer interactions with the state:** count touchpoints per affected person or firm per year (applications, approvals, registrations, audits, discretionary decisions) before and after.
+2. **Broad over targeted** instruments.
+3. **Notify over permit:** activity proceeds by default; enforcement is after the fact against actual harm.
+4. **Automatic over application-based:** prefilled, formula-based, default entitlements.
+5. **Formula over negotiation:** prices and thresholds set from published external data.
+6. **No private gatekeepers:** do not move discretion from an agency to an accredited private body.
+7. **No surveillance creep:** fewer interactions must not mean more data collection without a stated need.
+8. **No redistribution through regulation** (Kaplow–Shavell): regulatory and legal rules are designed for efficiency; any redistribution is done through the tax-transfer system or an optional compensation module, because redistributing through rules distorts twice (the rule and the tax system's work-incentive effect).
+9. **Production efficiency in tax provisions** (Diamond–Mirrlees): do not tax intermediate inputs or transactions between firms (e.g. stamp duty on business property, insurance taxes on business inputs); tax final consumption, land or rents instead.
+
+Depart from 2–5 only when the comparative-institutions test (M1) shows the market failure outweighs the state failure of the lighter instrument.
+
+### Standing rules (every phase)
+1. **Verify before asserting:** check every file path, script flag, register status and figure against the repo or primary source. If a script lacks a flag named here, add it or adapt the call.
+2. **One source of truth:** models write raw inputs; the validator computes everything derived. Nothing derived is typed into markdown or JSON.
+3. **Every gate ships with a seeded failing fixture.** A gate without one is treated as not implemented.
+4. **No silent passes:** anything not migrated is marked `status: "pending_migration"` and skipped with a visible reason.
+5. **Honest labels:** "verified" only for primary-source hash checks. Banned: "optimal", "hardened", "proves", "mathematical optimum".
+6. **No untraced numbers** in packages, commit messages or reports, including estimates from other reviews or agents.
+7. **Small commits:** one gate or capability per commit, stating what changed and which tests cover it.
+
+### Two kinds of check
+- **pytest gates** check deterministic things only: arithmetic, provenance, units, structure, sensitivity bands, and that every judgement field cites evidence and is not boilerplate.
+- **Blind reviewer (Stage 6.5):** a fresh, zero-history reviewer, ideally a different model, audits the *quality* of the judgements in M1, M5, D1 and D2 at the end of each phase and each package. A green test suite is never reported as proof that the economic reasoning is sound.
+
+### Gate tiers (to avoid overhead)
+- **Core (always):** all Phase 1 accuracy gates, M1, M2, M6, M8, D3 touchpoint count.
+- **Triggered:** M3 (price/tax/levy change), M4 (per-unit cost driving >10% of saving), M5 (price, tier or threshold design), M9 (each check by its own trigger), C1–C4, D1–D2 (any new mechanism or discretionary power).
+- **Light track:** amendments touching ≤ 10 provisions and creating no new mechanism, discretionary power or payment run Core only.
+
+### Execution guardrails (against self-grading and silent shortcuts)
+1. **One phase per run.** Complete one phase, post the report, and stop. Do not begin the next phase in the same run.
+2. **Fixtures before gates.** In each phase, commit the seeded failing fixtures first (they must fail CI), then implement the gates that catch them. Never edit a seeded fixture in the same commit as the gate it tests.
+3. **No weakening tests.** Never delete, skip, loosen a tolerance on, or mark expected-failure any existing test or fixture. If a test seems wrong, stop and report it.
+4. **Frozen policy text.** Record SHA-256 hashes of every package's Bill, Rules, IGA and EM before Phase 1; a test fails if any changes before Phase 4.
+5. **No fabricated sources.** If a data source, API or file cannot be fetched, stop and report. Never substitute remembered figures, placeholder data or synthetic files for a real source.
+6. **Judgement fields need evidence.** Free-text answers to M1, M5, D1, D2 and the market/state-failure test must cite evidence by SHA-256 or line reference; boilerplate repeated across provisions fails.
+7. **Human-only settings.** Branch protection and required CI checks are set by the repository owner; report the exact settings needed instead of attempting them.
 
 ---
 
-## Stage 0 — Reform Leverage Triage *(Why This Law?)*
-Before selecting a statute, score candidate reforms on a 4-factor leverage matrix (where the Legislative Leverage Engine plugs in):
+## Operational Pipeline
+
+### Stage 0 — Reform Leverage Triage *(Why This Law?)*
+Score candidate reforms on the 4-factor leverage matrix with an evidence reference for every factor:
 $$\text{Leverage Score} = \text{Reach} \times \text{Exposure} \times \text{Restrictiveness} \times \text{Technology Flywheel}$$
-- **Reach:** Share of GDP, households, or firms governed by the statute.
-- **Exposure:** Fraction of governed activity actually constrained by the bottleneck clauses.
-- **Restrictiveness:** Empirical deadweight loss, delay cost, or regulatory friction per unit.
-- **Technology Flywheel:** Whether removing the legal bottleneck accelerates technology adoption, firm entry/dynamism, or labour/capital reallocation.
 
----
+### Stage 1 — Two-Ledger Separation & Single Source of Truth
+- **Ledger A (Fiscal):** Cash and accrual balances, Commonwealth and State separate, vs. latest Budget Forward Estimates, excluding second-round macro feedback.
+- **Ledger B (Economic):** Real NPV of GNI per existing resident at 7% (3% and 10% sensitivities), plus OIA declining schedule for horizons > 30 years (`7.0%` yrs 1–30, `5.4%` yrs 31–75, `4.8%` yrs 76–125, `4.3%` yrs 126–200, `4.0%` yrs 201–300, `3.7%` yrs 301+), plus long-run debt term.
+- Models (`scripts/scenario_model.py`) write **raw inputs only** to `data/<pkg>_model_output.json`. `scripts/policy_validator.py` recomputes every derived value.
 
-## Stage 1 — Objective Function, Two-Ledger Separation & Scope Lock
-1. **Separate the Two Ledgers from Day 1 (Never Mix Them):**
-   - **Ledger A — Fiscal Constraint (Charter of Budget Honesty / PBO / Treasury):** Underlying cash balance and accrual fiscal balance vs. the latest Budget Forward Estimates, Commonwealth vs. State budgets separate (with CGC HFE equalisation noted), **excluding** second-round macro feedback.
-   - **Ledger B — Economic & Welfare Objective (OIA Impact Analysis Framework, eff. 1 July 2026):** Real Net Present Value at **7%** with **3% & 10%** sensitivities (plus declining long-term discount rate for environmental horizons > 30 years), GDP/GNI **per existing resident** as **one-off level effects** (not permanent growth-rate claims unless grounded in an explicit technology-adoption channel), spending cuts valued at `saving × MCPF` net of spillovers, Harberger deadweight loss, Regulatory Burden Measure (RBM), non-market externalities, and **Q1–Q5 income quintile + cohort distributional incidence**.
-2. **Lock Scope Discipline:** Identify the **3–5 structural economic bottlenecks**. Exclude boilerplate governance sections unless operationally required. Do **not** include extreme 10×/100× blunt-cut scenarios by default unless specifically evaluating a statutory counterfactual.
-3. **Prove One Vertical Slice First:** Verify one end-to-end chain (Primary Section → Subordinate Instrument → Data/Cost Table → Unit Math → Verified JSON Graph).
+### Stage 2 — Canonical Source Ingestion & Live Register Verification
+- Fetch primary sources and record SHA-256 hashes in `sources/manifest.json` via `scripts/ingest_sources.py` (offline hash verification via `--verify`).
+- **Live Register Currency Rule:** Verify `isCurrent=True` directly via the Federal Register of Legislation API. Never infer staleness from a compilation date alone.
 
----
+### Stage 3 — Modelling Hygiene, Parameter Lock & Benchmarks
+- Lock parameters `{name, value, low, high, unit, source_sha256}` before running scenarios; enforce anti-p-hacking via `scripts/check_param_diff.py`.
+- Rebase `S0` to Budget Forward Estimates with `S0` incremental columns strictly `0.0` and zero double-counting of already-booked savings.
+- Enforce dimensional, Harberger, SNA-boundary, stock–flow, and no-double-counting rules in `scripts/policy_validator.py`.
+- Every external benchmark must cite a file in `sources/` by SHA-256 whose text contains `quoted_figure`.
 
-## Stage 2 — Canonical Source Ingestion & Live Register Verification
-1. **Fetch Official Primary Sources** into `sources/raw/` via `scripts/ingest_sources.py`:
-   - Latest compiled Principal Act + recent Amending Acts (**including uncommenced future-law schedules**).
-   - **Live Register Currency Rule:** Verify `isCurrent=True` directly via the Federal Register of Legislation API (`api.prod.legislation.gov.au`). Never infer staleness from a compilation date alone (applies equally to builders and reviewers).
-   - Active subordinate instruments, Explanatory Statements, official cost/ABS/Budget tables, and 3–4 years of historical actuals.
-2. **Hash & Line-Index Deterministically:** Record SHA-256 hashes in `sources/manifest.json`; extract `.docx`/`.pdf` to line-numbered text and `.xlsx` to `.csv`.
-3. **Respect Access Controls:** Never bypass WAF/anti-bot blocks (e.g., HTTP 403). Document blocked URLs transparently.
+### Stage 4 — Full-Act Cross-Reference & Future-Law Collision Audit
+- Run `scripts/audit_bill_collisions.py` (and `--check` in CI) before drafting any statutory clause.
 
----
+### Stage 5 — Exposure Draft Package
+- Draft one maximal Primary Amendment Bill plus severable optional-module schedules, companion Rules, IGA (where federal/state), and Explanatory Memorandum. See [Verification Gates & OPC Checklists](./references/gates_and_checklists.md).
 
-## Stage 2.5 — Original Statutory Purpose Audit *(Keep / Replace / Remove)*
-Before repealing or amending any operative provision:
-1. Read the provision's original **Explanatory Memorandum** and/or **Second Reading Speech** (or Productivity Commission / statutory review history).
-2. Test whether the original mischief or public-interest purpose still holds today.
-3. Record an explicit disposition for every targeted mechanism: **`KEEP`** (purpose holds, mechanism works), **`REPLACE`** (purpose holds, mechanism is outdated/distortive—swap for a better instrument), or **`REMOVE`** (purpose is obsolete or superseded).
+### Stage 6 — Executable Pytest Gate & Wiring Verification
+- Run `pytest -q`, which executes `scripts/policy_validator.py`, seeded-error regressions, frozen-policy hash checks, and `tests/test_wiring.py`.
 
----
+### Stage 6.5 — Blind Zero-History Adversarial Reviewer Gate *(Fresh Context / Ideally Different Model)*
+Spawn a **fresh, zero-history reviewer** given **ONLY the final files on disk** to audit:
+1. Primary-source verification before asserting staleness or factual errors.
+2. Quality of qualitative economic judgements (M1, M5, D1, D2).
+3. Parameter drift, dimensional/stock–flow hygiene, and narrative honesty.
+4. Four-persona stress test (affected citizen, gaming firm, tribunal, scrutiny counsel).
 
-## Stage 3 — First-Principles Modelling, Parameter Lock & External Benchmarking
-1. **Lock Behavioural & Spillover Parameters BEFORE Running Scenarios (`gate_3_parameters_locked`):**
-   - Record `{name, value, low, high, unit, empirical_source}` before ranking scenarios.
-   - **Anti-P-Hacking Rule:** A parameter may **never** be changed to rescue a narrative. Any parameter change that flips a headline ranking requires a newly cited empirical source in the commit message and explicit disclosure.
-   - **Contradicting-Evidence Rule:** Every package must explicitly report results that contradict or weaken its own policy rationale (`contradicts_rationale_disclosure`).
-2. **Counterfactual & Level Hygiene:**
-   - Rebase `S0` to the **latest official Budget Forward Estimates** or ABS level. Never subtract a counterfactual Budget saving from historical actuals to create a phantom baseline level.
-   - Assert `S0_incremental == 0.0` across every delta/NPV/fiscal column.
-3. **Macroeconomic, Dimensional & Stock–Flow Hygiene in Code:**
-   - Report **one-off level effects** in GDP/GNI **per existing resident** (never headline total GDP alone, and never permanent growth-rate lifts without an explicit dynamism/adoption mechanism).
-   - Label variables explicitly with units (`_per_worker` vs `_per_capita`, `_annual_flow` vs `_cumulative_stock`, `_sna_gdp` vs `_welfare_externality`).
-   - **Never** divide output *per worker* by GDP *per capita* without an explicit participation/dependant bridge.
-   - **Never** subtract non-market externalities (e.g., housing congestion) inside an SNA GDP equation—put them in Ledger B (OIA CBA).
-   - **Never** cumulate temporary arrivals/flows into a permanent stock without applying the empirical departure/attrition rate.
-   - **Harberger Triangle Rule:** Never multiply a *marginal* excess burden by *total* revenue (`≈ 0.5 × MEB × Rev` for full repeal).
-   - **No Cost-Saving + Output Double-Counting:** Never add RBM compliance savings on top of the GVA lift those savings produce.
-   - **No Naive Cross-Package Summing:** Economy-wide multi-package claims must go through `scripts/macro_consistency_check.py` (locally) and Stage 7 combined CGE modelling.
-4. **External Benchmark Sanity Gate (`gate_7_external_benchmarks`):**
-   - Compare every headline estimate against published estimates for similar reforms (Productivity Commission, Treasury, OECD, Grattan).
-   - Any model headline exceeding **2.0×** the published upper benchmark fails validation unless accompanied by an explicit quantitative reconciliation.
-5. **Scenario-Family Constraint Integrity:** Any scenario tagged `revenue_neutral: true` must assert `abs(net_fiscal_pct_gdp) <= 0.05%`. Non-neutral policies must be quarantined in a separate `policy_family`.
-
----
-
-## Stage 3.5 — Microeconomic Instrument-Selection & Technology-Adoption Gate
-Test every proposed statutory mechanism against:
-1. **Technology-Adoption & Dynamism Lens:** Does this reform accelerate or slow technology adoption, firm entry/exit dynamism, and labour/capital mobility?
-2. **Prices vs. Quantities (Weitzman, 1974) & Casemix / Yardstick Funding (Shleifer, 1985):** Prefer risk-adjusted prospective prices/allowances over rigid input ratios or occupation lists.
-3. **Rules vs. Standards (Kaplow, 1992):** Durable rights/separation in Primary Acts; adjustable parameters in disallowable Rules.
-4. **Incomplete Contracts & Quality Shading (Holmström–Milgrom, 1991; Hart–Shleifer–Vishny, 1997):** Pair price-led funding with non-gameable outcome/safety floors and structural separation of conflicted roles.
-5. **Responsive Regulation & Administrative Burden (Ayres–Braithwaite, 1992; Herd–Moynihan):** Prefer tapered step-downs and graduated enforcement over binary cliffs and discretionary panels.
-6. **Political Feasibility & Veto-Player Map:** Explicitly identify who can veto or stall implementation (States/IGA, Senate crossbench, High Court s 51 / s 55) and how the Bill's modularity handles it.
-
----
-
-## Stage 4 — Full-Act Cross-Reference & Future-Law Collision Audit *(Hard Gate)*
-> **HARD GATE:** Do **not** draft a single statutory clause until `scripts/audit_bill_collisions.py` has run and been inspected.
-1. Audit every internal cross-reference and every **uncommenced future-law schedule** in recent Amending Acts.
-2. Read the exact verbatim text of every target section from `sources/extracted/` and run a **Substantive-Equivalent Search** for existing provisions in the same policy space.
-3. Check external statutory hooks (data-matching, s 55 separate imposition Acts).
-
----
-
-## Stage 5 — Full Exposure Draft Package *(Zero Blank-Cheque Delegation)*
-Draft all companion artifacts together in exact jurisdiction format (see [Verification Gates & OPC Checklists](./references/gates_and_checklists.md)):
-1. **Primary Amendment Bill (`reforms/*_bill.md`):** Long Title, Enacting Formula, Clauses 1–4 including an **Australian Centre for Evaluation (ACE)-compliant Clause 4 (`Review of amendments`)** specifying statutory metrics, named administrative data sources, baseline date, and review deadline; Collision Table; Numbered Schedules; Transitional & Savings Schedule.
-2. **Companion Subordinate Rules (`reforms/package/01_rule_*.md` ...):** Draft all load-bearing thresholds/tiers (zero academic citations in operative text).
-3. **Intergovernmental Funding Agreement (`reforms/package/*_iga_*.md`, where federal/state):** Official FFA Schedule with binding readiness milestone gates.
-4. **Formal Explanatory Memorandum (`reforms/package/*_explanatory_memorandum.md`):** General Outline, Original Purpose Audit (`KEEP/REPLACE/REMOVE`), Veto-Player Feasibility Map, Two-Ledger Financial & OIA Impact Statement (Cash/Accrual, Cth/State, 7%/3%/10% real NPV, External Benchmark comparison, Q1–Q5 Distribution Table, Contradicting-Evidence disclosure), Scrutiny of Bills & Constitutional Flags, Human Rights Compatibility Statement, and Notes on Clauses.
-
----
-
-## Stage 6 — Executable Pytest Gate (`tests/test_policy_gates.py`) *(Hard-Failing Gate)*
-Prose checklists do not bind fast generation. Every package **must pass `pytest tests/test_policy_gates.py` (`exit 0`)**, which runs `scripts/policy_validator.py` across all 7 hard gates:
-1. **Gate 1 (Fiscal):** Budget FE baseline, `S0 == 0.0` incremental, Cash vs. Accrual & Cth vs. State separated, CGC HFE noted, no second-round macro feedback, revenue-neutral invariant asserted.
-2. **Gate 2 (OIA CBA):** Real NPV at **7%**, **3%**, and **10%** (+ declining long-term environmental NPV where horizon > 30 years), valuation rule named.
-3. **Gate 3 (Parameters & Anti-P-Hacking):** Locked parameters bounded `[low <= value <= high]` with units & empirical sources + explicit `contradicts_rationale_disclosure`.
-4. **Gate 4 (Distribution):** Populated `Q1–Q5` income quintile table + affected cohorts + parametric caveat.
-5. **Gate 5 (Macro):** Level vs. growth discipline, GNI & per-incumbent-resident impact, `no_naive_summing_warning: true`, `cge_status: "pending_stage_7_external_cge"`.
-6. **Gate 6 (ACE Evaluation & Feasibility):** Statutory metrics, named datasets, review date verified in JSON and Bill Clause 4, plus veto-player feasibility map.
-7. **Gate 7 (External Benchmarks & Tone):** Headline compared against published PC/Treasury/OECD estimates (fails if `> 2.0×` upper benchmark without reconciliation); zero banned overclaiming phrases.
-
----
-
-## Stage 6.5 — Blind Zero-History Adversarial Reviewer Gate *(Fresh Context / Ideally Different Model)*
-Spawn a **fresh, zero-history reviewer** (ideally a different model family as well as a fresh context) given **ONLY the final files on disk** to verify:
-1. **Primary-Source Verification Rule:** Reviewers must verify against the live register/primary source before asserting staleness or factual errors.
-2. **Parameter Drift & Anti-P-Hacking Check:** Inspect locked parameters and `git diff` for unjustified retuning.
-3. **Dimensional & Stock–Flow Audit:** Verify denominators, SNA vs. welfare boundaries, and stock–flow equations directly in Python.
-4. **Four-Persona Stress Test ("Reading from the Losing Side"):** Affected citizen, gaming provider/firm, tribunal (ART), and Senate Scrutiny / PJCHR counsel.
-5. **Narrative Honesty Check:** Confirm contradicting results are reported candidly.
-
----
-
-## Stage 7 — Honest Institutional Handoff Ledger
-Always close with a two-column readiness ledger distinguishing:
-- **Complete & Verified Locally (Exposure-Draft Ready):** Collision-checked legislation, SHA-256 primary corpus, Two-Ledger OIA/PBO scripts, and passing `pytest` 7-gate suite.
-- **External Institutional Sign-Offs Required Before a Live Floor Vote:** PBO / Scheme Actuary unit-record microsimulation (ALife / STINMOD+ / NDIA microdata), full combined PC / Treasury CGE modelling (ORANI-G / VU-TERM), formal AGS / Solicitor-General constitutional clearance, and intergovernmental signatures.
+### Stage 7 — Honest Institutional Handoff Ledger
+Distinguish what is complete and locally checked from external institutional sign-offs required before a live floor vote (PBO/Scheme Actuary microsimulation, combined PC/Treasury CGE, AGS constitutional clearance, intergovernmental signatures).
