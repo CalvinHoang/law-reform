@@ -1,7 +1,7 @@
 # Subordinate Instrument 3: *National Disability Insurance Scheme (Core Scope, Outcome Gates and Basic Community Access) Rules 2027*
 
 > **Authorising Provisions:** *National Disability Insurance Scheme Act 2013* (Cth), **ss 32K(3F)(c), 34(1)(a)–(b), 34(1L), 209(1)**  
-> **Companion to:** [`reforms/02_s3_optimal_frontier_amendment_bill.md`](../02_s3_optimal_frontier_amendment_bill.md) (Schedule 2, Items 9, 11 & 13)  
+> **Companion to:** [`reforms/02_s3_sustainability_amendment_bill.md`](../02_s3_sustainability_amendment_bill.md) (Schedule 2, Items 9, 11 & 13)  
 > **Economic Target:** Core Social, Economic & Community Participation (**\$12.21B/yr**) and Capacity Building — Allied Health / Therapy (**\$5.96B/yr**).
 
 ---

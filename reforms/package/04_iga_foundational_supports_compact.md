@@ -1,7 +1,7 @@
 # Schedule to the Federation Funding Agreement — Affordable Housing, Community Services and Other: *National Foundational Supports Compact*
 
 > **Framework:** *Intergovernmental Agreement on Federal Financial Relations (IGAFFR)* & *Federal Financial Relations Act 2009* (Cth) (Constitution s 96 tied grants).  
-> **Statutory Linkage:** Operationalises **Schedule 1 (Item 5 — `s 25B(4)` declared alternative supports)** and **Schedule 5 (Item 25)** of [`reforms/02_s3_optimal_frontier_amendment_bill.md`](../02_s3_optimal_frontier_amendment_bill.md).
+> **Statutory Linkage:** Operationalises **Schedule 1 (Item 5 — `s 25B(4)` declared alternative supports)** and **Schedule 5 (Item 25)** of [`reforms/02_s3_sustainability_amendment_bill.md`](../02_s3_sustainability_amendment_bill.md).
 
 ---
 

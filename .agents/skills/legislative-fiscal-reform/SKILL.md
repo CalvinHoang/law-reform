@@ -80,9 +80,12 @@ Draft all four companion artifacts **together** in exact official jurisdiction f
 ## Stage 6 — Automated Verification, Drafting Discipline & Bi-Directional Sync Gate *(Mandatory Gate)*
 Before declaring the package complete, verify programmatically and editorially:
 1. **Provenance & Hash Integrity:** Every SHA-256 hash matches raw files on disk; every cited line/row is in bounds and contains the exact expected statutory text.
-2. **Strict Separation of Verified Facts vs. Parametric Estimates:** Reserve *"verified"* strictly for primary-source hashes, statutory citations, and exact unit-rate arithmetic. Present fiscal savings as **illustrative parametric scenario ranges** with assumptions stated—never open a Bill with a savings banner or self-praising adjectives (*"Hardened", "Optimal", "proves"*).
-3. **Zero Placeholder Drafting & Legal Coherence:**
+2. **Strict Separation of Verified Facts vs. Parametric Estimates (Zero Hand-Typed Numbers):** Reserve *"verified"* strictly for primary-source hashes, statutory citations, and exact unit-rate arithmetic. Present fiscal savings as **illustrative parametric scenario ranges** computed directly by Python on a **same-window multi-year calendar with a coded commencement phase-in ramp**—never hand-type ramped figures in markdown, never compare mismatched time windows, and never open a Bill with a savings banner or self-praising adjectives (*"Hardened", "Optimal", "proves", "mathematical optimum"*).
+3. **Zero Placeholder Drafting, Formula Dimension Checks & Legal Coherence:**
    - Never reference external markdown files inside statutory items—inline all operative amendments verbatim (or tag unverified external Act item numbers `[TO BE CONFIRMED AGAINST CURRENT COMPILATION]`).
+   - Verify exact statutory entity names directly from the current Act compilation on disk (never from memory), and check sequential item numbering within each Act heading.
+   - Dimension-check every statutory indexation/trigger formula in code (never double-count inflation by adding CPI and nominal wage growth together—use a weighted labour/non-labour basket).
+   - Never use non-operative legislative `Note:` blocks to create legal obligations—draft an operative deeming clause or civil penalty.
    - Never draft an appropriation as a dollar range (use a fixed statutory ceiling / standing funding authority) and never purport to *create* an intergovernmental agreement via a unilateral statute.
    - Inside a demand-driven statutory entitlement, draft fiscal envelopes as **prospective parliamentary remediation triggers**, never as aggregate caps overriding individual tribunal merits review.
    - Use **technology-neutral** statutory language (avoid buzzwords like *"AI-assisted"* in primary Acts).

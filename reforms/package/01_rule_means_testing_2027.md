@@ -1,7 +1,7 @@
 # Subordinate Instrument 1: *National Disability Insurance Scheme (Means-Testing and Co-Payment) Rules 2027*
 
 > **Authorising Provisions:** *National Disability Insurance Scheme Act 2013* (Cth), **ss 9, 32EA, 32K(3F)(b), 34(1)(h), 209(1)**  
-> **Companion to:** [`reforms/02_s3_optimal_frontier_amendment_bill.md`](../02_s3_optimal_frontier_amendment_bill.md) (Schedule 2, Items 7–9 & 12)  
+> **Companion to:** [`reforms/02_s3_sustainability_amendment_bill.md`](../02_s3_sustainability_amendment_bill.md) (Schedule 2, Items 7–9 & 12)  
 > **Disallowance & Sunsetting:** Disallowable legislative instrument under s 42 of the *Legislation Act 2003*; subject to 5-yearly statutory review.
 
 ---

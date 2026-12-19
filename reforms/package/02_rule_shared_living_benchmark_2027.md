@@ -1,7 +1,7 @@
 # Subordinate Instrument 2: *National Disability Insurance Scheme (Shared and Technology-Enabled Living Benchmark) Rules 2027*
 
 > **Authorising Provisions:** *National Disability Insurance Scheme Act 2013* (Cth), **ss 32HA, 32K(3F)(a), 32L(6)(aa), 33(2EA)(c), 209(1)**  
-> **Companion to:** [`reforms/02_s3_optimal_frontier_amendment_bill.md`](../02_s3_optimal_frontier_amendment_bill.md) (Schedule 3, Item 16)  
+> **Companion to:** [`reforms/02_s3_sustainability_amendment_bill.md`](../02_s3_sustainability_amendment_bill.md) (Schedule 3, Item 16)  
 > **Economic Target:** The **\$16.60B/yr** Supported Independent Living (SIL) bucket (36,874 participants, 32.3% of NDIS spend) — preventing the \$15.6B–\$20.7B/yr public hospital spillover wall.
 
 ---

@@ -209,8 +209,13 @@ Insert:
    (1) For each financial year commencing on or after 1 July 2027, the Scheme Actuary
        must assess in each quarterly financial sustainability report whether projected
        annual nominal Scheme payment growth exceeds the Fiscal Sustainability Benchmark
-       worked out by the following formula:
-         CPI + Australian Population Growth + Weighted Modern Award Wage Indexation.
+       worked out by the following weighted-basket formula:
+         (Labour Share x Modern Award Wage Index)
+         + ((1 - Labour Share) x CPI)
+         + Australian Population Growth
+       where Labour Share is the proportion of total Scheme payments attributable to
+       direct human-labour supports as published in the latest Annual Financial
+       Sustainability Report.
    (2) If the Scheme Actuary reports that projected annual Scheme payments exceed the
        Fiscal Sustainability Benchmark by more than 2 percentage points, the Minister
        must, within 30 sitting days:
