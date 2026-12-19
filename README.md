@@ -18,8 +18,8 @@ A deterministic legal-economic workflow and reusable AI Skill ([`.agents/skills/
 - **Primary Amendment Bill (Clauses 1–4, 6 Modular Schedules):** [`reforms/02_s3_sustainability_amendment_bill.md`](reforms/02_s3_sustainability_amendment_bill.md)
 - **3 Companion Subordinate NDIS Rules:**
   - [`reforms/package/01_rule_means_testing_2027.md`](reforms/package/01_rule_means_testing_2027.md) (*Means-Testing and Co-Payment Rules 2027*)
-  - [`reforms/package/02_rule_shared_living_benchmark_2027.md`](reforms/package/02_rule_shared_living_benchmark_2027.md) (*Shared and Technology-Enabled Living Benchmark Rules 2027*)
-  - [`reforms/package/03_rule_core_scope_outcome_gates_2027.md`](reforms/package/03_rule_core_scope_outcome_gates_2027.md) (*Core Scope, Outcome Gates and Basic Community Access Rules 2027*)
+  - [`reforms/package/02_rule_shared_living_benchmark_2027.md`](reforms/package/02_rule_shared_living_benchmark_2027.md) (*SIL Casemix Benchmarks and Commissioning Rules 2027*)
+  - [`reforms/package/03_rule_core_scope_outcome_gates_2027.md`](reforms/package/03_rule_core_scope_outcome_gates_2027.md) (*Bundled Therapy, Community Allowances and Tapered Early Intervention Rules 2027*)
 - **Intergovernmental Agreement (`s 96` FFA Schedule):** [`reforms/package/04_iga_foundational_supports_compact.md`](reforms/package/04_iga_foundational_supports_compact.md)
 - **Formal Explanatory Memorandum:** [`reforms/package/05_explanatory_memorandum.md`](reforms/package/05_explanatory_memorandum.md)
 - **Vertical Slice 1 Deep-Dive (`s 45C` Pricing & SCHADS Margin Math):** [`reforms/01_s45c_pricing_reform_dossier.md`](reforms/01_s45c_pricing_reform_dossier.md)

@@ -50,6 +50,17 @@ A repeatable, evidence-verified 7-stage process for taking a public statute or s
 
 ---
 
+## Stage 3.5 — Microeconomic Instrument-Selection Gate *(Mandatory Before Drafting)*
+Before choosing statutory mechanisms in Stage 5, test every proposed reform against canonical public and regulatory economics so you never default to rigid command-and-control input mandates:
+
+1. **Prices vs. Quantities (Weitzman, 1974) & Yardstick / Casemix Funding (Shleifer, 1985; AN-ACC / DRGs):** When unit costs or user needs vary widely, prefer **risk-adjusted prospective price tiers / fixed dollar allowances** over prescriptive input ratios, weekly hour caps, or bureaucratic occupation/item lists. Let participants and providers optimise the mix of labour, housing, and technology within the price envelope.
+2. **Rules vs. Standards (Kaplow, 1992) & Primary vs. Delegated Legislation:** Put durable governance, rights, and structural separation in Primary Acts; keep adjustable tiers, benchmarks, and pricing parameters in disallowable subordinate Rules.
+3. **Incomplete Contracts, Multitasking & Quality Shading (Holmström–Milgrom, 1991; Hart–Shleifer–Vishny, 1997; Goodhart's Law):** Never rely on provider self-reported renewal scores (which get gamed). Pair price-led funding or commissioning with **minimal, non-gameable outcome & safety floors** (response times, incident/hospitalisation monitoring, independent sample audits) and **structural separation of conflicted roles** (e.g., separating housing from care).
+4. **Responsive Regulation & Administrative Burden (Ayres–Braithwaite, 1992; Herd–Moynihan):** Avoid high-burden discretionary exception panels or binary eligibility cliffs that create welfare-cliff gaming and tribunal backlogs; prefer tapered step-downs, objective tier classification, and graduated enforcement.
+5. **Demand-Side Incentives & Optimal Tax/Market Design (Ramsey / Henry / Littlechild RPI–X):** Where feasible, include demand-side bargaining incentives (e.g., shared-savings rollovers below reference prices), RPI–X efficiency indexing, and shifts away from high-deadweight transaction taxes toward immobile bases.
+
+---
+
 ## Stage 4 — Full-Act Cross-Reference & Future-Law Collision Audit *(Mandatory Gate)*
 > **HARD GATE:** Do **not** draft a single statutory clause until this audit script has run and its output is inspected.
 

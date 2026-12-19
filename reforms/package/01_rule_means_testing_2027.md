@@ -39,8 +39,8 @@ For the purposes of subsection 32EA(2) of the Act, the co-payment reduction is *
 2. The participant's assessable household income is **less than 150% of MEHI** (baseline: **< $165,000/yr**) **and** net non-principal-residence assets are **less than $1,000,000**.
 3. The support is:
    - (a) Specialist Disability Accommodation (SDA);
-   - (b) Capital Assistive Technology or Home Modifications required for immediate physical safety or approved under the Priority Capital Substitution Rule (subsection 32HA(3)); or
-   - (c) Catastrophic 24/7 clinical life-sustaining support certified under paragraph 32HA(2)(c).
+   - (b) Capital Assistive Technology or Home Modifications required for immediate physical safety or approved under the Priority Capital Substitution Rule (subsection 32HA(5)); or
+   - (c) Catastrophic 24/7 clinical life-sustaining support classified in Tier 5 under subsection 32HA(1).
 
 ---
 

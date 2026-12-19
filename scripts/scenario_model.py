@@ -198,9 +198,9 @@ SCENARIOS: list[Scenario] = [
     ),
     Scenario(
         id="S3R_realistic_frontier",
-        name="S3-Realistic: Stress-Tested S3 (ART Creep + State Bargaining)",
+        name="S3-Realistic: Stress-Tested S3 (Casemix SIL + Bundled Allowances)",
         target_band="~2.1x NDIS / ~1.8x Net",
-        description="Stress-tests the Exposure Draft Bill for real-world friction: ART 1:1 SIL exception creep (SIL cut 32% instead of 58%), conservative therapy reduction (-60% via 6-month outcome gates & group/digital delivery), partial dilution of means-testing, and state Foundational Supports offset. Steady-state CAGR (5.0%) aligns with s 34AA weighted benchmark (5.1%).",
+        description="Stress-tests the Exposure Draft Bill for real-world friction: risk-adjusted Casemix SIL tier drift (SIL cut 32%), prospective bundled therapy allowances (-60% via group/digital substitution), partial dilution of means-testing, and state Foundational Supports offset. Steady-state CAGR (5.0%) aligns with s 34AA weighted benchmark (5.1%).",
         retention={
             "core_sil": 0.68,
             "core_daily_non_sil": 0.50,
@@ -238,9 +238,9 @@ SCENARIOS: list[Scenario] = [
     ),
     Scenario(
         id="S3_optimal_net_frontier",
-        name="S3-Ceiling: Upper-Bound Parametric Stress Test (Full Reset + 1:N Shared)",
+        name="S3-Ceiling: Upper-Bound Parametric Stress Test (Full Casemix + Reset)",
         target_band="~3.6x NDIS / ~2.8x Net",
-        description="Un-diluted parametric upper bound combining S2 reset with 1:3/1:4 shared living + non-visual ambient overnight monitoring (-58% SIL hours), 6-month clinical outcome gates + digital/group therapy (-75% CB therapy), and Agency Digital Direct-Pay (-88% intermediaries).",
+        description="Un-diluted parametric upper bound combining S2 reset with RPI-X Casemix SIL commissioning (-58% SIL cost via flexible shared/host-family/assistive-tech delivery), bundled therapy & community dollar allowances (-75% CB therapy), and Agency Digital Direct-Pay (-88% intermediaries).",
         retention={
             "core_sil": 0.42,
             "core_daily_non_sil": 0.25,

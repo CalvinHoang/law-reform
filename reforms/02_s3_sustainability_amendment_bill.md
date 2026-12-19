@@ -107,15 +107,16 @@ Repeal the subsection.
 
 4  At the end of section 25 (after subsection 25(1C) as inserted by C2026A00066 Sch 1 Pt 8)
 Add:
-  "(3) A person who becomes a participant solely by meeting the early intervention
-       requirements under this section ceases to be eligible for early intervention
-       funding at the end of 24 months beginning on the day the person's first plan
-       takes effect (the early intervention period).
-   (4) Before the end of the early intervention period, the CEO must conduct an
-       independent functional reassessment under section 24. Unless the CEO decides
-       that the person meets the disability requirements in section 24, the CEO must
-       give written notice to the person and the person ceases to be a participant at
-       the end of the early intervention period."
+  "(3) Early intervention funding for a person who becomes a participant solely by
+       meeting the early intervention requirements under this section is subject to a
+       tapered, capped lifetime Early Intervention Budget prescribed by the National
+       Disability Insurance Scheme rules (varying by age band and functional tier)
+       that steps down progressively into block-funded Foundational Supports.
+   (4) Upon exhaustion of a participant's tapered Early Intervention Budget, the CEO
+       must conduct an independent functional reassessment under section 24. Unless the
+       CEO decides that the person meets the disability requirements in section 24, the
+       CEO must give written notice to the person and the person ceases to be a
+       participant."
 
 5  Subsection 25B(4) (as inserted by C2026A00066 Sch 1 Pt 9)
 After "alternative support for the impairment", insert "(including a block-funded
@@ -124,9 +125,9 @@ jurisdiction)".
 
 6  After paragraph 29(1)(c)
 Insert:
-  "(ca) the person's early intervention period ends under subsection 25(4) and the
-        CEO has not decided that the person meets the disability requirements in
-        section 24; or".
+  "(ca) the person's tapered Early Intervention Budget under subsection 25(3) is
+        exhausted and the CEO has not decided under subsection 25(4) that the person
+        meets the disability requirements in section 24; or".
 ```
 
 ---
@@ -168,24 +169,25 @@ Insert:
 Insert:
   "(3F) A method specified in National Disability Insurance Scheme rules made for the
         purposes of subsection (1) must give effect to:
-        (a) the Shared and Technology-Enabled Living Benchmark under section 32HA;
+        (a) the Casemix Needs-Tier Benchmark Budget under section 32HA;
         (b) the household means and asset co-payment under section 32EA; and
-        (c) the 6-month measurable functional outcome gate and basic community access
-            cap equivalent to paragraph 34(1)(b) and subsection 34(1L)."
+        (c) the prospective bundled annual therapy and community access dollar
+            allowances prescribed for paragraph 34(1)(b) and subsection 34(1L)."
 
 10  After paragraph 32L(6)(a)
 Insert:
-  "(aa) record the participant's verified functional severity band and suitability for
-        shared living and assistive-technology substitution under section 32HA; and".
+  "(aa) record the participant's verified functional severity band and casemix needs-tier
+        classification for the purposes of section 32HA; and".
 
 11  Paragraphs 34(1)(a) and (b)
 Repeal the paragraphs, substitute:
   "(a) the support is directly required to maintain the participant's essential
        personal care, physical safety, mobility, or functional communication;
    (b) where the support is a capacity building or allied health therapy support,
-       the support is time-limited and subject to a 6-month measurable functional
-       outcome gate, and cannot be delivered at lower cost through clinically
-       validated digital, group, or self-directed home-based programs;".
+       the support is funded within a prospective bundled annual therapy allowance
+       prescribed by the National Disability Insurance Scheme rules for the
+       participant's functional tier, subject to independent sample outcome audits
+       conducted by the Agency;".
 
 12  After paragraph 34(1)(g) (as inserted by C2026A00066 Sch 1 Pt 6)
 Insert:
@@ -194,10 +196,12 @@ Insert:
 
 13  After subsection 34(1K) (as inserted by C2026A00066 Sch 1 Pt 6)
 Insert:
-  "(1L) For the purposes of subsection (1), a support is not a reasonable and
-        necessary support to the extent that it consists of general social,
-        recreational, or lifestyle companionship exceeding the basic community
-        access cap prescribed by the National Disability Insurance Scheme rules."
+  "(1L) For the purposes of subsection (1), funding for social, economic and community
+        participation (excluding Supports in Employment) is capped at the prospective
+        annual community access dollar allowance prescribed by the National Disability
+        Insurance Scheme rules for the participant's functional tier, which the
+        participant may allocate flexibly across 1:1, group, or mainstream community
+        supports."
 
 14  Subsection 34A(1)
 Omit "old framework plans", substitute "participants' plans (whether new framework
@@ -230,7 +234,7 @@ Insert:
 
 ---
 
-## Schedule 3—Shared Supported Independent Living and Assistive-Technology Substitution
+## Schedule 3—Casemix Needs-Tier Budgets, Commissioned SIL and SDA/SIL Structural Separation
 
 *National Disability Insurance Scheme Act 2013*  
 *(Baseline anchors: `C2026C00517` lines 1373–1387, 1435, 1636; `C2026A00066` lines 510–516.)*
@@ -238,34 +242,39 @@ Insert:
 ```text
 16  After section 32H
 Insert:
-  "32HA  Value-for-money benchmark for High Core Supports and Supported Independent Living
+  "32HA  Casemix Needs-Tier Benchmark Budgets and Commissioned SIL Safeguards
    (1) In determining a reasonable and necessary budget under section 32K (or a
-       statement of participant supports under section 33, including any worker-to-
-       participant ratio under paragraph 33(2EA)(c)) for Supported Independent Living
-       or High Core Supports (exceeding $150,000 per annum), the CEO must apply the
-       Shared and Technology-Enabled Living Benchmark as the default standard.
-   (2) Under the Shared and Technology-Enabled Living Benchmark:
-       (a) active daytime and evening support funding is benchmarked to a shared
-           staffing ratio of 1:3 or 1:4 in congregate or clustered living settings;
-       (b) passive overnight sleepover funding is substituted by ambient fall-detection,
-           vital-sign, and smart-home remote monitoring with shared on-call rapid
-           response where clinically safe; and
-       (c) 1:1 or 2:1 continuous human staffing may be funded only where an
-           independent clinical and behavioural risk panel certifies in writing,
-           applying objective risk criteria prescribed by the rules, that shared or
-           technology-assisted support poses an unacceptable risk of serious physical
-           harm or acute hospitalisation.
-   (2A) Privacy Safeguard for Ambient Monitoring:
-        Ambient monitoring under paragraph (2)(b) must use non-visual, privacy-
-        preserving telemetry (such as fall-detection, bed-exit, or vital-sign sensors)
-        and must not involve continuous video or audio recording in bedrooms, bathrooms,
-        or private living spaces.
-   (3) Priority Capital Substitution Rule:
-       The CEO must approve capital funding for Assistive Technology, home
-       automation, or environmental modifications as a stated support under
-       subsection 32E(3) where the Agency's cost model demonstrates that the capital
-       outlay reduces recurring hourly disability support worker expenditure by at
-       least 2.0 times the capital cost within 24 months."
+       statement of participant supports under section 33) for Supported Independent
+       Living (SIL) or High Core Supports (exceeding $150,000 per annum), the CEO
+       must fund the participant according to a risk-adjusted prospective Casemix
+       Needs-Tier Benchmark Budget prescribed by the National Disability Insurance
+       Scheme rules (indexed annually by an RPI-X efficiency factor).
+   (2) Within a participant's Casemix Needs-Tier Benchmark Budget, the participant
+       and provider may flexibly choose the optimal safe mix of shared living, host-
+       family or home-share models, direct staffing, and assistive technology without
+       prescriptive statutory input ratios.
+   (3) Commissioned SIL Contracting, Minimal Safety Floor and Structural Separation:
+       Any commissioned SIL contract entered into by the Agency must:
+       (a) be priced at or below the applicable Casemix Needs-Tier Benchmark Budget;
+       (b) enforce minimal, non-gameable safety and outcome floors monitored by the
+           NDIS Quality and Safeguards Commission (including maximum overnight physical
+           response times, serious-incident and unplanned-hospitalisation rate triggers,
+           and independent resident choice audits);
+       (c) cap maximum residents per dwelling in alignment with Specialist Disability
+           Accommodation (SDA) design standards; and
+       (d) require legal and operational separation between the registered SDA housing
+           provider and the SIL support provider so a participant may change support
+           providers without losing housing tenure.
+   (4) Privacy Safeguard for Assistive Monitoring:
+       Where a participant elects assistive overnight monitoring within their budget,
+       it must use non-visual, privacy-preserving telemetry and must not involve
+       continuous video or audio recording in bedrooms, bathrooms, or private spaces.
+   (5) Priority Capital Substitution Rule:
+       The CEO must approve capital funding for Assistive Technology, home automation,
+       or environmental modifications as a stated support under subsection 32E(3) where
+       the Agency's cost model demonstrates that the capital outlay reduces recurring
+       hourly disability support worker expenditure by at least 2.0 times the capital
+       cost within 24 months."
 ```
 
 ---
@@ -297,7 +306,12 @@ Insert:
         under subsection (1), the Agency must publish, alongside the maximum amount in
         the relevant pricing document, the trailing 12-month regional median price paid
         under the Scheme (the Market Reference Price) where sufficient transaction data
-        exists."
+        exists.
+   (1B) Where a participant acquires a flexibly funded support at a price below the
+        applicable Market Reference Price, 50% of the realised unit-price saving may
+        roll over within the participant's flexible budget for approved assistive
+        technology or core supports in accordance with the National Disability
+        Insurance Scheme rules (demand-side shared-savings incentive)."
 
 19A  After subsection 45C(2)
 Insert:
@@ -376,12 +390,12 @@ an incorporated document under subsection 45C(11))".
 ```text
 20  Subsection 99(1) (table)
 Insert the following table items:
-  Item 3B | a decision that a person's early intervention period ends without meeting
-            section 24 | subsection 25(4) | CEO
+  Item 3B | a decision that a person's tapered Early Intervention Budget is exhausted
+            without meeting section 24 | subsection 25(4) | CEO
   Item 4B | a decision determining a household means and asset co-payment reduction |
             section 32EA | CEO
-  Item 4C | a decision refusing a 1:1 or 2:1 staffing exception under the Shared and
-            Technology-Enabled Living Benchmark | paragraph 32HA(2)(c) | CEO
+  Item 4C | a decision classifying a participant's Casemix Needs-Tier Benchmark Budget
+            (or refusing tier reclassification) | subsection 32HA(1) | CEO
   Item 4D | a decision refusing separately funded plan management or support
             coordination | subsection 43(1B) | CEO
 
@@ -389,8 +403,8 @@ Insert the following table items:
 Add:
   "(2) In reviewing a decision covered by table item 4B or 4C of subsection 99(1),
        the Administrative Review Tribunal must apply the objective Means-Test
-       Threshold prescribed for section 32EA and the objective clinical risk criteria
-       prescribed for paragraph 32HA(2)(c)."
+       Threshold prescribed for section 32EA and the standardised casemix assessment
+       criteria prescribed for subsection 32HA(1)."
 
 22  Subsection 209(8) (table item 1, column headed "Description")
 Omit "(cha) subsection 32K(1); (ci) subsection 32L(2), paragraphs 32L(4)(b) and (c)
@@ -450,11 +464,12 @@ APPROPRIATION BILL:]
       (a) the plan's scheduled reassessment date; or
       (b) 18 months after commencement day (the transition window).
 (2) No existing participant may have their status revoked under Schedule 1, nor their
-    SIL staffing ratio altered under Schedule 3, without:
+    SIL funding transitioned to a Casemix Needs-Tier Benchmark Budget under Schedule 3,
+    without:
       (a) at least 90 days' written notice;
-      (b) completion of an independent functional and risk assessment; and
+      (b) completion of an independent functional and casemix assessment; and
       (c) confirmed handover to a state/territory Foundational Support (where
-          applicable) or capital smart-home installation (for SIL transitions).
+          applicable) or commissioned SIL placement with separated SDA housing tenure.
 
 27  Preservation of accrued debts and in-flight reviews
 (1) Accrued debts due to the Agency under section 182 before commencement day remain
@@ -475,6 +490,6 @@ varied without early-termination penalty upon 30 days' written notice.
 
 1. **Unsettled Constitutional Footing (`s 51(xxiiiA)` vs. `s 51(xxix)`):**
    - The *NDIS Act 2013* currently relies heavily on **s 51(xxix)** (*external affairs* / UN CRPD), supplemented by **s 51(xxiiiA)** (*invalid pensions / pharmaceutical, sickness & hospital benefits*), **s 51(xx)** (*trading corporations*), and **s 96** (*tied state grants*).
-   - Because Schedule 1 and Schedule 2 narrow statutory alignment with broad CRPD participation rights, reliance on `s 51(xxix)` weakens. Whether individualised disability *service* funding (as distinct from cash invalid pensions) can rest independently on `s 51(xxiiiA)`—and whether `s 32HA` staffing ratios or `s 45C` caps engage the *civil conscription* prohibition in `s 51(xxiiiA)`—is **unsettled constitutional law** requiring formal Solicitor-General / AGS clearance before introduction.
+   - Because Schedule 1 and Schedule 2 narrow statutory alignment with broad CRPD participation rights, reliance on `s 51(xxix)` weakens. Whether individualised disability *service* funding (as distinct from cash invalid pensions) can rest independently on `s 51(xxiiiA)`—and whether `s 32HA` commissioned SIL conditions or `s 45C` caps engage the *civil conscription* prohibition in `s 51(xxiiiA)`—is **unsettled constitutional law** requiring formal Solicitor-General / AGS clearance before introduction.
 2. **Administrative Law (`s 103(2)`):**
    - Removing `s 34AA` from `s 103(2)` resolves the demand-driven entitlement incoherence; AGS clearance is still required to confirm that binding the ART to prescribed objective clinical/means-test criteria under `s 103(2)` operates cleanly within Chapter III and *Administrative Review Tribunal Act 2024* principles.
