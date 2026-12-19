@@ -535,18 +535,192 @@ def _read_latest_abs_obs(csv_path: Path) -> float:
     return float(latest["OBS_VALUE"])
 
 
+HEADLINE_LOCKED_PARAMETERS_SPEC = [
+    {
+        "name": "marginal_excess_burden",
+        "value": 0.24,
+        "low": 0.15,
+        "high": 0.35,
+        "unit": "ratio_per_dollar_tax",
+        "source_id": "f2026l01268_es",
+        "empirical_source": "Treasury Working Paper 2015-01 (Cao et al. 2015) central MEB",
+    },
+    {
+        "name": "labour_reallocation_rate",
+        "value": 0.04,
+        "low": 0.00,
+        "high": 0.08,
+        "unit": "ratio_per_dollar_net_saving",
+        "source_class": "generic_prior",
+        "empirical_source": "Generic prior (wide band [0.00, 0.08], midpoint 0.04): productivity gain from support-worker reallocation",
+    },
+    {
+        "name": "carer_exit_penalty_rate",
+        "value": 0.28,
+        "low": 0.10,
+        "high": 0.46,
+        "unit": "ratio_per_dollar_spillover",
+        "source_class": "generic_prior",
+        "empirical_source": "Generic prior (wide band [0.10, 0.46], midpoint 0.28): informal carer labour-force exit per dollar spillover",
+    },
+    {
+        "name": "non_market_care_welfare_rate",
+        "value": 0.15,
+        "low": 0.05,
+        "high": 0.25,
+        "unit": "ratio_per_dollar_spillover",
+        "source_class": "generic_prior",
+        "empirical_source": "Generic prior (wide band [0.05, 0.25], midpoint 0.15): non-market care quality welfare channel",
+    },
+    {
+        "name": "accrual_timing_factor",
+        "value": 0.985,
+        "low": 0.970,
+        "high": 1.000,
+        "unit": "ratio_accrual_to_cash",
+        "source_class": "generic_prior",
+        "empirical_source": "Generic prior (wide band [0.97, 1.00], midpoint 0.985): cash-to-accrual timing adjustment",
+    },
+    {
+        "name": "cpi_deflator_annual",
+        "value": S34AA_PARAMS["cpi"],
+        "low": 0.020,
+        "high": 0.035,
+        "unit": "annual_rate",
+        "source_id": "ndis_dsw_cost_model_2026_27",
+        "empirical_source": "2026-27 Budget CPI deflator assumption (2.8% p.a.)",
+    },
+    {
+        "name": "participant_departure_rate",
+        "value": 0.06,
+        "low": 0.03,
+        "high": 0.09,
+        "unit": "annual_exit_rate",
+        "source_class": "generic_prior",
+        "empirical_source": "Generic prior (wide band [0.03, 0.09], midpoint 0.06): annual NDIS participant exit/attrition rate",
+    },
+]
+
+
+def compute_headline_year_flows(
+    s0_ndis: float,
+    ndis_t: float,
+    spill_t: float,
+    idx: int,
+    existing_residents: float,
+    params: dict[str, float],
+) -> dict[str, float]:
+    """
+    Pure single-path headline calculation for year `idx`.
+    Contains ZERO economic numeric literals: every coefficient is read from `params`
+    (backed by `locked_parameters`), enforced by AST literal-lock test.
+    """
+    cpi = params["cpi_deflator_annual"]
+    meb_rate = params["marginal_excess_burden"]
+    realloc_rate = params["labour_reallocation_rate"]
+    carer_penalty_rate = params["carer_exit_penalty_rate"]
+    non_market_rate = params["non_market_care_welfare_rate"]
+    accrual_factor = params["accrual_timing_factor"]
+
+    deflator = round((1.0 + cpi) ** idx, 6)
+    cth_sav_real = (s0_ndis - ndis_t) / deflator
+    state_spill_real = -spill_t / deflator
+    net_fiscal_real = cth_sav_real + state_spill_real
+
+    # Headline GNI equation: marginal Harberger MEB * delta_R + reallocation - carer exit
+    meb_t = meb_rate * net_fiscal_real
+    realloc_t = realloc_rate * max(0.0, net_fiscal_real)
+    carer_t = carer_penalty_rate * (spill_t / deflator)
+    gni_t = meb_t + realloc_t - carer_t
+    per_res_t = (gni_t * 1e9) / existing_residents
+
+    # Separate non-market care welfare channel (outside SNA GNI)
+    non_market_t = -non_market_rate * (spill_t / deflator)
+
+    return {
+        "deflator": deflator,
+        "fiscal_cash_cth_b": round(cth_sav_real, 4),
+        "fiscal_cash_state_b": round(state_spill_real, 4),
+        "net_fiscal_real_b": round(net_fiscal_real, 4),
+        "fiscal_accrual_cth_b": round(cth_sav_real * accrual_factor, 4),
+        "fiscal_accrual_state_b": round(state_spill_real * accrual_factor, 4),
+        "meb_term_b": round(meb_t, 4),
+        "realloc_term_b": round(realloc_t, 4),
+        "carer_term_b": round(carer_t, 4),
+        "gni_level_delta_b": round(gni_t, 4),
+        "gni_per_existing_resident_aud": round(per_res_t, 2),
+        "net_debt_delta_b": round(-net_fiscal_real, 4),
+        "welfare_non_market_b": round(non_market_t, 4),
+    }
+
+
+def _compute_npv_real(flows: list[float], rate: float) -> float:
+    return round(sum(cf / ((1.0 + rate) ** (t + 1)) for t, cf in enumerate(flows)), 3)
+
+
 def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
     """
-    Build Phase 1.6b single-code-path raw JSON:
-    - Zero side-car component blocks, zero back-solved splits, zero hardcoded population/quintiles.
-    - Every per-year component (`meb_term_b`, `realloc_term_b`, `carer_term_b`) IS the headline
-      `gni_level_delta_b` calculation, independently recomputable by `policy_validator.py`.
+    Build Phase 1.6c single-code-path raw JSON:
+    - Every headline coefficient comes from `locked_parameters` (enforced by AST test).
+    - Emits per-parameter low/high 7% real GNI NPV sensitivities for S3R.
     """
     src_by_id = {s["id"]: s for s in manifest["sources"]}
-    cpi = S34AA_PARAMS["cpi"]
-    meb_rate = 0.24
-    realloc_rate = 0.04
-    carer_penalty_rate = 0.28
+
+    # Assemble complete locked_parameters list (headline + statutory/benchmark params)
+    locked_parameters: list[dict] = []
+    for spec in HEADLINE_LOCKED_PARAMETERS_SPEC:
+        entry = {
+            "name": spec["name"],
+            "value": spec["value"],
+            "low": spec["low"],
+            "high": spec["high"],
+            "unit": spec["unit"],
+            "empirical_source": spec["empirical_source"],
+        }
+        if "source_id" in spec:
+            entry["source_sha256"] = src_by_id[spec["source_id"]]["sha256"]
+        else:
+            entry["source_class"] = spec["source_class"]
+        locked_parameters.append(entry)
+
+    locked_parameters.extend(
+        [
+            {
+                "name": "sil_spillover_central",
+                "value": SPILLOVER_PER_DOLLAR_CUT["core_sil"]["central"],
+                "low": SPILLOVER_PER_DOLLAR_CUT["core_sil"]["low"],
+                "high": SPILLOVER_PER_DOLLAR_CUT["core_sil"]["high"],
+                "unit": "ratio_per_dollar_cut",
+                "source_sha256": src_by_id["ndis_dsw_cost_model_2026_27"]["sha256"],
+                "empirical_source": "IHACPA FY26-27 subacute bed-day benchmark vs NDIA DSW Cost Model",
+            },
+            {
+                "name": "dsw_l1_award_hourly_rate",
+                "value": 38.50,
+                "low": 36.00,
+                "high": 42.00,
+                "unit": "aud_per_hour",
+                "source_sha256": src_by_id["ndis_dsw_cost_model_2026_27"]["sha256"],
+                "empirical_source": "NDIS DSW Cost Model 2026-27 Table 1 (SCHADS L2.3)",
+            },
+            {
+                "name": "unreg_daily_life_price_diff_pct",
+                "value": 6.0,
+                "low": 4.0,
+                "high": 10.0,
+                "unit": "percent",
+                "source_sha256": src_by_id["ndis_price_changes_jan2027"]["sha256"],
+                "empirical_source": "Summary of NDIS Price Changes from 1 January 2027",
+            },
+        ]
+    )
+
+    params_map = {p["name"]: float(p["value"]) for p in locked_parameters}
+    cpi = params_map["cpi_deflator_annual"]
+    meb_rate = params_map["marginal_excess_burden"]
+    realloc_rate = params_map["labour_reallocation_rate"]
+    carer_penalty_rate = params_map["carer_exit_penalty_rate"]
+    departure_rate = params_map["participant_departure_rate"]
 
     # Sourced demographics directly from hashed ABS SDMX CSVs
     existing_residents = _read_latest_abs_obs(ROOT / src_by_id["abs_erp_australia_q"]["extracted_path"])
@@ -579,7 +753,6 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
         welfare_non_market = []
 
         for idx, y in enumerate(r["yearly_path_fy27_fy36"]):
-            deflator = round((1.0 + cpi) ** idx, 6)
             s0_ndis = round(s0_path[idx]["ndis_b"], 3)
             ndis_t = round(y["ndis_b"], 3)
             spill_t = round(y["spillover_b"], 3)
@@ -589,9 +762,9 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
             ndis_nom.append(ndis_t)
             spill_nom.append(spill_t)
             net_nom.append(net_t)
-            deflators.append(deflator)
 
             if is_base:
+                deflators.append(round((1.0 + cpi) ** idx, 6))
                 cash_cth.append(0.0)
                 cash_state.append(0.0)
                 net_fiscal.append(0.0)
@@ -605,32 +778,20 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
                 debt_delta.append(0.0)
                 welfare_non_market.append(0.0)
             else:
-                cth_sav_real = (s0_ndis - ndis_t) / deflator
-                state_spill_real = -spill_t / deflator
-                net_fiscal_real = cth_sav_real + state_spill_real
-
-                # Headline GNI equation: marginal Harberger MEB * delta_R + reallocation - carer exit
-                meb_t = meb_rate * net_fiscal_real
-                realloc_t = realloc_rate * max(0.0, net_fiscal_real)
-                carer_t = carer_penalty_rate * (spill_t / deflator)
-                gni_t = meb_t + realloc_t - carer_t
-                per_res_t = (gni_t * 1e9) / existing_residents
-
-                # Separate non-market care welfare channel (outside SNA GNI)
-                non_market_t = -0.15 * (spill_t / deflator)
-
-                cash_cth.append(round(cth_sav_real, 4))
-                cash_state.append(round(state_spill_real, 4))
-                net_fiscal.append(round(net_fiscal_real, 4))
-                accrual_cth.append(round(cth_sav_real * 0.985, 4))
-                accrual_state.append(round(state_spill_real * 0.985, 4))
-                meb_term.append(round(meb_t, 4))
-                realloc_term.append(round(realloc_t, 4))
-                carer_term.append(round(carer_t, 4))
-                gni_delta.append(round(gni_t, 4))
-                gni_per_res_aud.append(round(per_res_t, 2))
-                debt_delta.append(round(-net_fiscal_real, 4))
-                welfare_non_market.append(round(non_market_t, 4))
+                yf = compute_headline_year_flows(s0_ndis, ndis_t, spill_t, idx, existing_residents, params_map)
+                deflators.append(yf["deflator"])
+                cash_cth.append(yf["fiscal_cash_cth_b"])
+                cash_state.append(yf["fiscal_cash_state_b"])
+                net_fiscal.append(yf["net_fiscal_real_b"])
+                accrual_cth.append(yf["fiscal_accrual_cth_b"])
+                accrual_state.append(yf["fiscal_accrual_state_b"])
+                meb_term.append(yf["meb_term_b"])
+                realloc_term.append(yf["realloc_term_b"])
+                carer_term.append(yf["carer_term_b"])
+                gni_delta.append(yf["gni_level_delta_b"])
+                gni_per_res_aud.append(yf["gni_per_existing_resident_aud"])
+                debt_delta.append(yf["net_debt_delta_b"])
+                welfare_non_market.append(yf["welfare_non_market_b"])
 
         raw_scenarios.append(
             {
@@ -670,9 +831,50 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
             }
         )
 
-    # Stock-flow participant cohort projection (6.0% annual departure/exit rate)
+    # One-at-a-time low/high sensitivity sweep for every headline locked parameter (S3R 7% real GNI NPV)
+    s3r_res = next(r for r in results if r["id"] == "S3R_realistic_package")
+    headline_sensitivities = []
+    for p in locked_parameters:
+        pname = p["name"]
+        if pname not in {
+            "marginal_excess_burden",
+            "labour_reallocation_rate",
+            "carer_exit_penalty_rate",
+            "cpi_deflator_annual",
+        }:
+            continue
+        npv_by_bound = {}
+        for bkey in ("low", "value", "high"):
+            pm = dict(params_map)
+            pm[pname] = float(p[bkey])
+            gni_series = [
+                compute_headline_year_flows(
+                    round(s0_path[i]["ndis_b"], 3),
+                    round(y["ndis_b"], 3),
+                    round(y["spillover_b"], 3),
+                    i,
+                    existing_residents,
+                    pm,
+                )["gni_level_delta_b"]
+                for i, y in enumerate(s3r_res["yearly_path_fy27_fy36"])
+            ]
+            npv_by_bound[bkey] = _compute_npv_real(gni_series, 0.07)
+        headline_sensitivities.append(
+            {
+                "parameter": pname,
+                "low_param": p["low"],
+                "central_param": p["value"],
+                "high_param": p["high"],
+                "gni_npv_7pct_low_b": npv_by_bound["low"],
+                "gni_npv_7pct_central_b": npv_by_bound["value"],
+                "gni_npv_7pct_high_b": npv_by_bound["high"],
+                "swing_b": round(abs(npv_by_bound["high"] - npv_by_bound["low"]), 3),
+            }
+        )
+    headline_sensitivities.sort(key=lambda x: x["swing_b"], reverse=True)
+
+    # Stock-flow participant cohort projection (from locked participant_departure_rate)
     initial_stock = float(BASELINE_PARTICIPANTS["total_active"])
-    departure_rate = 0.06
     annual_arrivals = [68000.0] * 10
     annual_departures = []
     annual_stock_end = []
@@ -800,44 +1002,8 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
                 "evidence_ref": "sources/manifest.json#f2026l01268_es",
             },
         },
-        "locked_parameters": [
-            {
-                "name": "sil_spillover_central",
-                "value": SPILLOVER_PER_DOLLAR_CUT["core_sil"]["central"],
-                "low": SPILLOVER_PER_DOLLAR_CUT["core_sil"]["low"],
-                "high": SPILLOVER_PER_DOLLAR_CUT["core_sil"]["high"],
-                "unit": "ratio_per_dollar_cut",
-                "source_sha256": src_by_id["ndis_dsw_cost_model_2026_27"]["sha256"],
-                "empirical_source": "IHACPA FY26-27 subacute bed-day benchmark vs NDIA DSW Cost Model",
-            },
-            {
-                "name": "marginal_excess_burden",
-                "value": meb_rate,
-                "low": 0.15,
-                "high": 0.35,
-                "unit": "ratio_per_dollar_tax",
-                "source_sha256": src_by_id["f2026l01268_es"]["sha256"],
-                "empirical_source": "Treasury Working Paper 2015-01 (Cao et al. 2015) central MEB",
-            },
-            {
-                "name": "dsw_l1_award_hourly_rate",
-                "value": 38.50,
-                "low": 36.00,
-                "high": 42.00,
-                "unit": "aud_per_hour",
-                "source_sha256": src_by_id["ndis_dsw_cost_model_2026_27"]["sha256"],
-                "empirical_source": "NDIS DSW Cost Model 2026-27 Table 1 (SCHADS L2.3)",
-            },
-            {
-                "name": "unreg_daily_life_price_diff_pct",
-                "value": 6.0,
-                "low": 4.0,
-                "high": 10.0,
-                "unit": "percent",
-                "source_sha256": src_by_id["ndis_price_changes_jan2027"]["sha256"],
-                "empirical_source": "Summary of NDIS Price Changes from 1 January 2027",
-            },
-        ],
+        "locked_parameters": locked_parameters,
+        "parameter_sensitivities": headline_sensitivities,
         "scenarios": raw_scenarios,
         "debt_valuation_inputs": {
             "real_interest_rate": 0.025,

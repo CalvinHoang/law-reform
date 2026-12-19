@@ -160,6 +160,69 @@
   },
   "locked_parameters": [
     {
+      "name": "marginal_excess_burden",
+      "value": 0.24,
+      "low": 0.15,
+      "high": 0.35,
+      "unit": "ratio_per_dollar_tax",
+      "empirical_source": "Treasury Working Paper 2015-01 (Cao et al. 2015) central MEB",
+      "source_sha256": "b5ad6284938902fbb3dd90938c82e69a4edd3b646e06f671fc4083a3629da123"
+    },
+    {
+      "name": "labour_reallocation_rate",
+      "value": 0.04,
+      "low": 0.0,
+      "high": 0.08,
+      "unit": "ratio_per_dollar_net_saving",
+      "empirical_source": "Generic prior (wide band [0.00, 0.08], midpoint 0.04): productivity gain from support-worker reallocation",
+      "source_class": "generic_prior"
+    },
+    {
+      "name": "carer_exit_penalty_rate",
+      "value": 0.28,
+      "low": 0.1,
+      "high": 0.46,
+      "unit": "ratio_per_dollar_spillover",
+      "empirical_source": "Generic prior (wide band [0.10, 0.46], midpoint 0.28): informal carer labour-force exit per dollar spillover",
+      "source_class": "generic_prior"
+    },
+    {
+      "name": "non_market_care_welfare_rate",
+      "value": 0.15,
+      "low": 0.05,
+      "high": 0.25,
+      "unit": "ratio_per_dollar_spillover",
+      "empirical_source": "Generic prior (wide band [0.05, 0.25], midpoint 0.15): non-market care quality welfare channel",
+      "source_class": "generic_prior"
+    },
+    {
+      "name": "accrual_timing_factor",
+      "value": 0.985,
+      "low": 0.97,
+      "high": 1.0,
+      "unit": "ratio_accrual_to_cash",
+      "empirical_source": "Generic prior (wide band [0.97, 1.00], midpoint 0.985): cash-to-accrual timing adjustment",
+      "source_class": "generic_prior"
+    },
+    {
+      "name": "cpi_deflator_annual",
+      "value": 0.028,
+      "low": 0.02,
+      "high": 0.035,
+      "unit": "annual_rate",
+      "empirical_source": "2026-27 Budget CPI deflator assumption (2.8% p.a.)",
+      "source_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+    },
+    {
+      "name": "participant_departure_rate",
+      "value": 0.06,
+      "low": 0.03,
+      "high": 0.09,
+      "unit": "annual_exit_rate",
+      "empirical_source": "Generic prior (wide band [0.03, 0.09], midpoint 0.06): annual NDIS participant exit/attrition rate",
+      "source_class": "generic_prior"
+    },
+    {
       "name": "sil_spillover_central",
       "value": 1.15,
       "low": 0.85,
@@ -167,15 +230,6 @@
       "unit": "ratio_per_dollar_cut",
       "source_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36",
       "empirical_source": "IHACPA FY26-27 subacute bed-day benchmark vs NDIA DSW Cost Model"
-    },
-    {
-      "name": "marginal_excess_burden",
-      "value": 0.24,
-      "low": 0.15,
-      "high": 0.35,
-      "unit": "ratio_per_dollar_tax",
-      "source_sha256": "b5ad6284938902fbb3dd90938c82e69a4edd3b646e06f671fc4083a3629da123",
-      "empirical_source": "Treasury Working Paper 2015-01 (Cao et al. 2015) central MEB"
     },
     {
       "name": "dsw_l1_award_hourly_rate",
@@ -194,6 +248,48 @@
       "unit": "percent",
       "source_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
       "empirical_source": "Summary of NDIS Price Changes from 1 January 2027"
+    }
+  ],
+  "parameter_sensitivities": [
+    {
+      "parameter": "marginal_excess_burden",
+      "low_param": 0.15,
+      "central_param": 0.24,
+      "high_param": 0.35,
+      "gni_npv_7pct_low_b": 11.522,
+      "gni_npv_7pct_central_b": 19.289,
+      "gni_npv_7pct_high_b": 28.782,
+      "swing_b": 17.26
+    },
+    {
+      "parameter": "labour_reallocation_rate",
+      "low_param": 0.0,
+      "central_param": 0.04,
+      "high_param": 0.08,
+      "gni_npv_7pct_low_b": 15.837,
+      "gni_npv_7pct_central_b": 19.289,
+      "gni_npv_7pct_high_b": 22.741,
+      "swing_b": 6.904
+    },
+    {
+      "parameter": "carer_exit_penalty_rate",
+      "low_param": 0.1,
+      "central_param": 0.28,
+      "high_param": 0.46,
+      "gni_npv_7pct_low_b": 22.423,
+      "gni_npv_7pct_central_b": 19.289,
+      "gni_npv_7pct_high_b": 16.155,
+      "swing_b": 6.268
+    },
+    {
+      "parameter": "cpi_deflator_annual",
+      "low_param": 0.02,
+      "central_param": 0.028,
+      "high_param": 0.035,
+      "gni_npv_7pct_low_b": 20.119,
+      "gni_npv_7pct_central_b": 19.289,
+      "gni_npv_7pct_high_b": 18.601,
+      "swing_b": 1.518
     }
   ],
   "scenarios": [

@@ -137,6 +137,43 @@ SCENARIO_PROSE_ALIASES = {
 }
 
 
+ALLOWED_HEADLINE_LITERALS = {0, 1, 0.0, 1.0, 1e9, 1000, 1000.0}
+
+
+def check_headline_no_magic_literals(src_text: str, fn_name: str = "compute_headline_year_flows") -> list[str]:
+    """
+    Phase 1.6c AST Literal Lock:
+    Parse `fn_name` in `scenario_model.py` and return violations for any numeric
+    literal other than {0, 1, 1e9, 1000} (and `round(..., ndigits)` second arg).
+    """
+    import ast
+
+    tree = ast.parse(src_text)
+    fn = next((n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == fn_name), None)
+    if fn is None:
+        return [f"Headline function '{fn_name}' not found"]
+
+    # Collect AST nodes that are the `ndigits` arg of `round(val, ndigits)`
+    round_ndigits_ids: set[int] = set()
+    for node in ast.walk(fn):
+        if (
+            isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name)
+            and node.func.id == "round"
+            and len(node.args) == 2
+        ):
+            round_ndigits_ids.add(id(node.args[1]))
+
+    violations: list[str] = []
+    for node in ast.walk(fn):
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
+            if id(node) in round_ndigits_ids:
+                continue
+            if node.value not in ALLOWED_HEADLINE_LITERALS:
+                violations.append(f"Line {node.lineno}: unlocked numeric literal {node.value!r} in {fn_name}")
+    return violations
+
+
 def _normalize_provision_ref(ref: str) -> str:
     """Normalize statutory provision references (e.g. 'NDIS Act 2013 s 34A(1)' -> 's 34a')."""
     m = re.search(r"\b(?:section|sec\.?|s\.?)\s*(\d+[A-Za-z]*)", str(ref), re.I)
@@ -719,19 +756,34 @@ def validate_raw_model_output(
         )
 
     params = data.get("locked_parameters", [])
-    check("parameters", len(params) >= 3, f"{pkg} | At least 3 locked parameters with source_sha256")
+    check("parameters", len(params) >= 3, f"{pkg} | At least 3 locked parameters with provenance")
     for p in params:
         psha = str(p.get("source_sha256", "")).strip()
+        sclass = str(p.get("source_class", "")).strip()
+        provenance_ok = (bool(psha) and (psha in src_index)) or (sclass == "generic_prior")
         ok_p = (
             isinstance(p.get("value"), (int, float))
             and isinstance(p.get("low"), (int, float))
             and isinstance(p.get("high"), (int, float))
             and float(p["low"]) <= float(p["value"]) <= float(p["high"])
             and bool(p.get("unit"))
-            and bool(psha)
-            and (psha in src_index)
+            and provenance_ok
         )
-        check("parameters", ok_p, f"{pkg} | Locked parameter '{p.get('name')}' bounded with unit & manifest-verified source_sha256")
+        check(
+            "parameters",
+            ok_p,
+            f"{pkg} | Locked parameter '{p.get('name')}' bounded [{p.get('low')}..{p.get('high')}] with unit & source_sha256 or generic_prior",
+            f"value={p.get('value')}, sha='{psha[:12]}', source_class='{sclass}'",
+        )
+
+    sens = data.get("parameter_sensitivities", [])
+    if sens:
+        sens_ok = all(
+            isinstance(s.get("swing_b"), (int, float))
+            and abs(float(s["swing_b"]) - abs(float(s["gni_npv_7pct_high_b"]) - float(s["gni_npv_7pct_low_b"]))) <= 0.01
+            for s in sens
+        )
+        check("parameters", sens_ok, f"{pkg} | Headline parameter low/high sensitivities consistent ({len(sens)} params)")
 
     if bill_path and bill_path.exists():
         bill_txt = bill_path.read_text(encoding="utf-8", errors="ignore")

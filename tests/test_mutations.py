@@ -22,6 +22,7 @@ Proves that gates check the ACTUAL headline calculation path in
 
 from __future__ import annotations
 
+import json
 import random
 import subprocess
 import sys
@@ -33,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODEL_SCRIPT = ROOT / "scripts" / "scenario_model.py"
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import check_param_diff  # noqa: E402
 import policy_validator  # noqa: E402
 
 
@@ -51,8 +53,8 @@ MUTATIONS = [
     ),
     (
         "per_worker_denominator",
-        "per_res_t = (gni_t * 1e9) / existing_residents",
-        "per_res_t = (gni_t * 1e9) / workers",
+        "yf = compute_headline_year_flows(s0_ndis, ndis_t, spill_t, idx, existing_residents, params_map)",
+        "yf = compute_headline_year_flows(s0_ndis, ndis_t, spill_t, idx, workers, params_map)",
         "units",
     ),
     (
@@ -73,6 +75,18 @@ MUTATIONS = [
         "deflator = round((1.0 + cpi) ** idx, 6)",
         "deflator = 1.0",
         "discounting",
+    ),
+    (
+        "realloc_rate_x10",
+        '"name": "labour_reallocation_rate",\n        "value": 0.04,',
+        '"name": "labour_reallocation_rate",\n        "value": 0.40,',
+        "param_diff",
+    ),
+    (
+        "carer_penalty_zero",
+        '"name": "carer_exit_penalty_rate",\n        "value": 0.28,',
+        '"name": "carer_exit_penalty_rate",\n        "value": 0.0,',
+        "param_diff",
     ),
 ]
 
@@ -115,15 +129,44 @@ class TestRealCodeMutations(unittest.TestCase):
                         f"Mutated script '{mut_name}' failed to execute:\n{proc.stderr}",
                     )
                     res = policy_validator.validate_raw_model_output(mut_json)
-                    self.assertFalse(
-                        res["ok"],
+                    failed_gates = set(res["failed_gates"])
+                    base_data = json.loads((ROOT / "data" / "ndis_model_output.json").read_text(encoding="utf-8"))
+                    mut_data = json.loads(mut_json.read_text(encoding="utf-8"))
+                    if check_param_diff.check_param_diff_dicts("ndis", base_data, mut_data):
+                        failed_gates.add("param_diff")
+
+                    self.assertTrue(
+                        len(failed_gates) > 0,
                         f"REWARD HACKING DETECTED: mutation '{mut_name}' passed all gates!",
                     )
                     self.assertIn(
                         expected_gate,
-                        res["failed_gates"],
-                        f"Mutation '{mut_name}' failed {res['failed_gates']}, expected '{expected_gate}'",
+                        failed_gates,
+                        f"Mutation '{mut_name}' failed {sorted(failed_gates)}, expected '{expected_gate}'",
                     )
+
+    def test_headline_function_has_no_unlocked_numeric_literals(self) -> None:
+        """Phase 1.6c AST literal lock + seeded hardcoded 0.04 fixture."""
+        orig_src = MODEL_SCRIPT.read_text(encoding="utf-8")
+        violations = policy_validator.check_headline_no_magic_literals(orig_src)
+        self.assertEqual(
+            violations,
+            [],
+            f"Unlocked numeric literals found in compute_headline_year_flows: {violations}",
+        )
+
+        # Seeded fixture: inject a hardcoded 0.04 directly into the headline calculation
+        seeded_src = orig_src.replace(
+            "realloc_t = realloc_rate * max(0.0, net_fiscal_real)",
+            "realloc_t = 0.04 * max(0.0, net_fiscal_real)",
+            1,
+        )
+        self.assertNotEqual(seeded_src, orig_src)
+        seeded_violations = policy_validator.check_headline_no_magic_literals(seeded_src)
+        self.assertTrue(
+            any("0.04" in v for v in seeded_violations),
+            f"Seeded hardcoded 0.04 in headline loop was NOT caught: {seeded_violations}",
+        )
 
     def test_number_scanner_random_pass_rate_below_2_percent(self) -> None:
         res = policy_validator.validate_raw_model_output(ROOT / "data" / "ndis_model_output.json")
