@@ -120,16 +120,147 @@ def _resolve_model_value_ref(data: dict, ref: str) -> float | None:
     return None
 
 
+NON_SNA_CATEGORY_KEYWORDS = (
+    "congestion",
+    "externality",
+    "non_market",
+    "qaly",
+    "daly",
+    "amenity",
+    "welfare_only",
+)
+
+OIA_DECLINING_RATES = [0.070, 0.054, 0.048, 0.043, 0.040, 0.037]
+
+SCENARIO_PROSE_ALIASES = {
+    "s0": "S0_budget_baseline",
+    "s1": "S1_market_pricing_admin",
+    "s2": "S2_access_means_bundled_only",
+    "s3r": "S3R_realistic_package",
+    "s3-realistic": "S3R_realistic_package",
+    "s3d": "S3R_upward_drift_sensitivity",
+    "s3-upward-drift": "S3R_upward_drift_sensitivity",
+    "s3c": "S3_ceiling_package",
+    "s3-ceiling": "S3_ceiling_package",
+    "s4": "S4_10x_legal_only",
+    "s6": "S6_100x_repeal_equipment_only",
+}
+
+
+def _build_valid_number_universe(data: dict, computed_scenarios: dict[str, dict]) -> list[float]:
+    """Collect every legitimate dollar-billion figure recomputed from raw inputs."""
+    meta = data.get("metadata", {})
+    vals: list[float] = []
+
+    for k in ("fy26_actual_total_b", "post_securing_act_real_baseline_b", "post_securing_sil_b"):
+        if isinstance(meta.get(k), (int, float)):
+            vals.append(float(meta[k]))
+    for arr_k in ("casemix_sil_totals_b", "budget_forward_estimates_fy27_fy30_b"):
+        for v in meta.get(arr_k, []):
+            if isinstance(v, (int, float)):
+                vals.append(float(v))
+
+    fe_total_4yr = sum(float(m.get("booked_4yr_b", 0.0)) for m in data.get("budget_fe_measures", []))
+    if fe_total_4yr > 0:
+        vals.append(round(fe_total_4yr, 3))
+
+    ss_ndis_list: list[float] = []
+    ss_net_cen_list: list[float] = []
+    sav10_list: list[float] = []
+
+    for sc in data.get("scenarios", []):
+        sid = sc["id"]
+        c = computed_scenarios.get(sid, {})
+        for mk in (
+            "gni_npv_3pct_b",
+            "gni_npv_7pct_b",
+            "gni_npv_10pct_b",
+            "long_run_debt_cost_b",
+            "gni_npv_7pct_incl_debt_b",
+            "cumulative_10y_net_nominal_b",
+            "cumulative_10y_saving_nominal_b",
+        ):
+            if isinstance(c.get(mk), (int, float)):
+                vals.append(abs(float(c[mk])))
+        if isinstance(c.get("cumulative_10y_saving_nominal_b"), (int, float)):
+            sav10_list.append(float(c["cumulative_10y_saving_nominal_b"]))
+
+        buckets = sc.get("steady_state_buckets_b", {})
+        if buckets:
+            ss_ndis = round(sum(float(v) for v in buckets.values()), 2)
+            vals.append(ss_ndis)
+            ss_ndis_list.append(ss_ndis)
+            sp = sc.get("steady_state_spillover_low_cen_hi_b", [])
+            if len(sp) == 3:
+                for sp_v in sp:
+                    vals.append(abs(float(sp_v)))
+                    vals.append(round(ss_ndis + float(sp_v), 2))
+                ss_net_cen_list.append(round(ss_ndis + float(sp[1]), 2))
+
+    # Include only explicit marginal schedule deltas (S3R-S2, S3D-S2, S3C-S4) — never arbitrary O(N^2) pairs
+    ss_ndis_by_id = {
+        sc["id"]: round(sum(float(v) for v in sc.get("steady_state_buckets_b", {}).values()), 2)
+        for sc in data.get("scenarios", [])
+        if sc.get("steady_state_buckets_b")
+    }
+    ss_net_by_id = {
+        sc["id"]: round(ss_ndis_by_id[sc["id"]] + float(sc["steady_state_spillover_low_cen_hi_b"][1]), 2)
+        for sc in data.get("scenarios", [])
+        if sc["id"] in ss_ndis_by_id and len(sc.get("steady_state_spillover_low_cen_hi_b", [])) == 3
+    }
+    for a, b in (
+        ("S3R_realistic_package", "S2_access_means_bundled_only"),
+        ("S3R_upward_drift_sensitivity", "S2_access_means_bundled_only"),
+        ("S3_ceiling_package", "S4_10x_legal_only"),
+    ):
+        if a in computed_scenarios and b in computed_scenarios:
+            vals.append(round(abs(computed_scenarios[a]["cumulative_10y_saving_nominal_b"] - computed_scenarios[b]["cumulative_10y_saving_nominal_b"]), 2))
+        if a in ss_ndis_by_id and b in ss_ndis_by_id:
+            vals.append(round(abs(ss_ndis_by_id[a] - ss_ndis_by_id[b]), 2))
+        if a in ss_net_by_id and b in ss_net_by_id:
+            vals.append(round(abs(ss_net_by_id[a] - ss_net_by_id[b]), 2))
+
+    return vals
+
+
+def _extract_prose_ranking_claims(doc_text: str) -> list[tuple[str, str, str]]:
+    """
+    Extract (winner_id, loser_id, metric) ranking claims directly from prose sentences.
+    """
+    claims: list[tuple[str, str, str]] = []
+    alias_pat = "|".join(sorted(SCENARIO_PROSE_ALIASES.keys(), key=len, reverse=True))
+    beats_rx = re.compile(
+        rf"\b(?P<a>{alias_pat})\b[^.\n]{{0,50}}\b(?:beats?|outperforms?)\b[^.\n]{{0,50}}\b(?P<b>{alias_pat})\b",
+        re.I,
+    )
+    more_exp_rx = re.compile(
+        rf"\b(?P<a>{alias_pat})\b[^.\n]{{0,120}}\bmore expensive for taxpayers than\b[^.\n]{{0,50}}\b(?P<b>{alias_pat})\b",
+        re.I,
+    )
+    for sentence in re.split(r"(?<=[.!?])\s+|\n+", doc_text):
+        for m in beats_rx.finditer(sentence):
+            wa = SCENARIO_PROSE_ALIASES[m.group("a").lower()]
+            lb = SCENARIO_PROSE_ALIASES[m.group("b").lower()]
+            if wa != lb:
+                claims.append((wa, lb, "gni_npv_7pct_b"))
+        for m in more_exp_rx.finditer(sentence):
+            # "A is more expensive than B" => A has higher 10-yr net cost than B
+            wa = SCENARIO_PROSE_ALIASES[m.group("a").lower()]
+            lb = SCENARIO_PROSE_ALIASES[m.group("b").lower()]
+            if wa != lb:
+                claims.append((wa, lb, "cumulative_10y_net_nominal_b"))
+    return claims
+
+
 def validate_raw_model_output(
     json_path: Path,
     bill_path: Path | None = None,
     docs_dir: Path | None = None,
 ) -> dict:
     """
-    Phase 1.2 Single-Source-of-Truth Validator:
-    Reads raw annual arrays & inputs from `model_output.json` and recomputes all
-    derived figures (real NPVs at 3%/7%/10%, long-run debt term, quintile net
-    impacts, module-ledger NPVs, and 10-year nominal savings vs S0).
+    Phase 1.6 Pure Computed Validator (Zero Self-Declared Booleans):
+    Reads raw annual arrays & calculation components from `model_output.json`,
+    recomputes every derived metric, and verifies all prose numbers & rankings.
     """
     errors: list[str] = []
     passed: list[str] = []
@@ -154,8 +285,8 @@ def validate_raw_model_output(
     data = json.loads(json_path.read_text(encoding="utf-8"))
     pkg = data.get("package_id") or json_path.stem
     meta = data.get("metadata", {})
-    acct = data.get("accounting_checks", {})
     scenarios = data.get("scenarios", [])
+    src_index = _load_source_manifest_index(ROOT)
 
     # ------------------------------------------------------------------
     # Recompute derived values from raw arrays (never trust pre-computed)
@@ -184,12 +315,7 @@ def validate_raw_model_output(
         npv3 = compute_real_npv(gni_arr, 0.03)
         npv7 = compute_real_npv(gni_arr, 0.07)
         npv10 = compute_real_npv(gni_arr, 0.10)
-        npv_declining = (
-            compute_declining_env_npv(gni_arr)
-            if (len(gni_arr) > 30 or meta.get("environmental_horizon_gt_30yr"))
-            else None
-        )
-        # Long-run debt term: terminal net debt stock serviced forever at r_debt * meb_debt, discounted to present
+        npv_declining = compute_declining_env_npv(gni_arr) if len(gni_arr) > 30 else None
         terminal_debt = sum(debt_arr)
         horizon = len(debt_arr)
         long_run_debt_cost_b = round(
@@ -238,7 +364,7 @@ def validate_raw_model_output(
         )
 
     # ------------------------------------------------------------------
-    # GATE: COUNTERFACTUAL (Budget FE baseline, not stale 9.5% trend)
+    # GATE: COUNTERFACTUAL (Computed from S0 nominal path vs Budget FE)
     # ------------------------------------------------------------------
     fe_4yr = meta.get("budget_forward_estimates_fy27_fy30_b", [])
     s0_nom_ndis = s0["annual_nominal_levels_b"]["ndis_spend_b"] if s0 else []
@@ -247,21 +373,34 @@ def validate_raw_model_output(
         and len(s0_nom_ndis) >= 4
         and all(abs(s0_nom_ndis[i] - fe_4yr[i]) <= max(0.01, abs(fe_4yr[i]) * 0.005) for i in range(4))
     )
-    drift_ok = float(meta.get("post_fe_baseline_drift", 1.0)) <= 0.075
+    implied_post_fe_cagr = (
+        ((s0_nom_ndis[-1] / s0_nom_ndis[3]) ** (1.0 / (len(s0_nom_ndis) - 4))) - 1.0
+        if len(s0_nom_ndis) > 4 and s0_nom_ndis[3] > 0
+        else 1.0
+    )
     check(
         "counterfactual",
-        fe_match and drift_ok,
-        f"{pkg} | S0 tracks Budget Forward Estimates (FY27-FY30) without stale 9.5% trend",
-        f"s0_4yr={s0_nom_ndis[:4]}, budget_fe={fe_4yr}, drift={meta.get('post_fe_baseline_drift')}",
+        fe_match and implied_post_fe_cagr <= 0.075,
+        f"{pkg} | S0 path matches Budget FE (FY27-FY30) & post-FE CAGR <= 7.5% (computed={implied_post_fe_cagr:.3%})",
+        f"s0_4yr={s0_nom_ndis[:4]}, budget_fe={fe_4yr}, cagr={implied_post_fe_cagr:.4f}",
     )
 
     # ------------------------------------------------------------------
-    # GATE: OVERLAP (No double-counting of already-booked savings)
+    # GATE: OVERLAP (Set intersection of Budget FE measures vs incremental measures)
     # ------------------------------------------------------------------
+    fe_measures = data.get("budget_fe_measures", [])
+    inc_measures = data.get("incremental_measures", [])
+    fe_ids = {m["measure_id"] for m in fe_measures if isinstance(m, dict) and m.get("measure_id")}
+    inc_ids = {m["measure_id"] for m in inc_measures if isinstance(m, dict) and m.get("measure_id")}
+    fe_hashed = bool(fe_measures) and all(
+        str(m.get("source_sha256", "")).strip() in src_index for m in fe_measures
+    )
+    overlap_ids = sorted(fe_ids & inc_ids)
     check(
         "overlap",
-        meta.get("already_booked_savings_deducted") is True,
-        f"{pkg} | Already-booked Budget Forward Estimates savings deducted before incremental cuts",
+        fe_hashed and len(overlap_ids) == 0,
+        f"{pkg} | Zero overlap between hashed Budget FE measures and incremental measures",
+        f"overlap={overlap_ids}, fe_hashed={fe_hashed}",
     )
 
     # ------------------------------------------------------------------
@@ -282,74 +421,133 @@ def validate_raw_model_output(
         )
 
     # ------------------------------------------------------------------
-    # GATE: HARBERGER (Never MEB x total revenue)
+    # GATE: HARBERGER (Recompute 0.5 * MEB * delta_revenue_b vs reported_dwl_b)
     # ------------------------------------------------------------------
+    hc = data.get("harberger_components", {})
+    if isinstance(hc, dict) and {"delta_revenue_b", "meb_rate", "reported_dwl_b"} <= set(hc.keys()):
+        expected_dwl = 0.5 * float(hc["meb_rate"]) * float(hc["delta_revenue_b"])
+        reported_dwl = float(hc["reported_dwl_b"])
+        dwl_ok = abs(reported_dwl - expected_dwl) <= max(0.01, abs(expected_dwl) * 0.01)
+    else:
+        expected_dwl, reported_dwl, dwl_ok = 0.0, -1.0, False
     check(
         "harberger",
-        acct.get("uses_meb_times_total_revenue") is False
-        and acct.get("harberger_formula") != "meb_times_total_revenue",
-        f"{pkg} | Harberger DWL rule respected (never MEB x total revenue)",
-        f"formula={acct.get('harberger_formula')}",
+        dwl_ok,
+        f"{pkg} | Harberger DWL matches 0.5 * MEB * delta_R ({reported_dwl:.4f} vs {expected_dwl:.4f})",
+        f"reported={reported_dwl}, expected={expected_dwl}",
     )
 
     # ------------------------------------------------------------------
-    # GATE: UNITS (Per existing resident; no worker/capita mismatch)
+    # GATE: UNITS (Recompute GNI per existing resident from total GNI / existing_residents)
     # ------------------------------------------------------------------
+    mu = data.get("macro_unit_components", {})
+    if isinstance(mu, dict) and {"gni_delta_total_b", "existing_residents_m", "reported_gni_per_existing_resident_aud"} <= set(mu.keys()) and float(mu["existing_residents_m"]) > 0:
+        expected_per_res = (float(mu["gni_delta_total_b"]) * 1e9) / (float(mu["existing_residents_m"]) * 1e6)
+        reported_per_res = float(mu["reported_gni_per_existing_resident_aud"])
+        units_ok = abs(reported_per_res - expected_per_res) <= max(1.0, abs(expected_per_res) * 0.01)
+    else:
+        expected_per_res, reported_per_res, units_ok = 0.0, -1.0, False
     check(
         "units",
-        acct.get("denominator_units") == "per_existing_resident"
-        and acct.get("worker_to_capita_bridge_applied") is True,
-        f"{pkg} | Denominator units consistent (per_existing_resident with worker-to-capita bridge)",
-        f"units={acct.get('denominator_units')}, bridge={acct.get('worker_to_capita_bridge_applied')}",
+        units_ok,
+        f"{pkg} | GNI per existing resident matches GNI/existing_residents ({reported_per_res:.2f} vs {expected_per_res:.2f})",
+        f"reported={reported_per_res}, expected={expected_per_res}",
     )
 
     # ------------------------------------------------------------------
-    # GATE: DOUBLE COUNTING (Never compliance saving + GVA it produces)
+    # GATE: DOUBLE COUNTING (Lineage graph check + arithmetic sum)
     # ------------------------------------------------------------------
+    bc = data.get("benefit_components", {})
+    comps = {c["id"]: c for c in bc.get("components", []) if isinstance(c, dict) and "id" in c}
+    summed_ids = set(bc.get("summed_component_ids", []))
+    lineage_violations = []
+    for cid in summed_ids:
+        cur_parent = comps.get(cid, {}).get("derived_from")
+        seen = {cid}
+        while cur_parent and cur_parent not in seen:
+            if cur_parent in summed_ids:
+                lineage_violations.append((cid, cur_parent))
+                break
+            seen.add(cur_parent)
+            cur_parent = comps.get(cur_parent, {}).get("derived_from")
+    recomputed_total = round(sum(float(comps[cid]["value_b"]) for cid in summed_ids if cid in comps), 3)
+    reported_total = float(bc.get("reported_total_benefit_b", -999999.0))
+    dc_ok = bool(summed_ids) and not lineage_violations and abs(recomputed_total - reported_total) <= 0.01
     check(
         "double_counting",
-        acct.get("compliance_saving_added_to_gva") is False,
-        f"{pkg} | Compliance saving not double-counted on top of GVA",
+        dc_ok,
+        f"{pkg} | Benefit components have zero ancestor-descendant double counting & sum matches ({reported_total} vs {recomputed_total})",
+        f"lineage_violations={lineage_violations}, sum={recomputed_total} vs reported={reported_total}",
     )
 
     # ------------------------------------------------------------------
-    # GATE: SNA BOUNDARY (Non-market externalities outside SNA GDP)
+    # GATE: SNA BOUNDARY (Recompute GNI from SNA items only; exclude non-market externalities)
     # ------------------------------------------------------------------
+    na = data.get("national_accounts_components", {})
+    sna_items = na.get("sna_items", [])
+    bad_sna_items = [
+        item["id"]
+        for item in sna_items
+        if any(kw in str(item.get("category", "")).lower() or kw in str(item.get("id", "")).lower() for kw in NON_SNA_CATEGORY_KEYWORDS)
+    ]
+    recomputed_sna = round(
+        sum(float(item["value_b"]) for item in sna_items if item["id"] not in bad_sna_items),
+        3,
+    )
+    reported_sna = float(na.get("reported_sna_gni_delta_b", -999999.0))
+    sna_ok = bool(sna_items) and not bad_sna_items and abs(recomputed_sna - reported_sna) <= 0.01
     check(
         "sna_boundary",
-        acct.get("non_market_externalities_in_sna_gdp") is False,
-        f"{pkg} | Non-market externalities excluded from SNA GDP",
+        sna_ok,
+        f"{pkg} | SNA GNI sums SNA-only items ({reported_sna} vs {recomputed_sna})",
+        f"non_sna_in_sna={bad_sna_items}, recomputed_sna={recomputed_sna}, reported={reported_sna}",
     )
 
     # ------------------------------------------------------------------
-    # GATE: STOCK-FLOW (No temporary flows cumulated without attrition)
+    # GATE: STOCK-FLOW (Recompute stock from arrivals & sourced departure rate)
     # ------------------------------------------------------------------
+    sf = data.get("stock_flow_components", {})
+    arr = sf.get("annual_arrivals", [])
+    dep = sf.get("annual_departures", [])
+    dep_rate = float(sf.get("sourced_departure_rate", 0.0))
+    if arr and len(arr) == len(dep) and dep_rate > 0 and str(sf.get("source_sha256", "")).strip() in src_index:
+        st = float(sf["initial_stock"])
+        dep_mismatch = False
+        for a, d_rep in zip(arr, dep):
+            d_exp = st * dep_rate
+            if abs(float(d_rep) - d_exp) > max(1.0, abs(d_exp) * 0.10):
+                dep_mismatch = True
+            st = st + float(a) - d_exp
+        rep_term = float(sf.get("reported_terminal_stock", -1.0))
+        term_ok = abs(rep_term - st) <= max(10.0, abs(st) * 0.01)
+        sf_ok = (not dep_mismatch) and term_ok
+    else:
+        st, rep_term, sf_ok = 0.0, -1.0, False
     check(
         "stock_flow",
-        acct.get("temporary_flow_cumulated_without_attrition") is False,
-        f"{pkg} | Temporary flows apply empirical departure/attrition rate",
+        sf_ok,
+        f"{pkg} | Stock-flow departures & terminal stock match sourced departure rate ({rep_term:.1f} vs {st:.1f})",
+        f"reported_terminal={rep_term:.1f}, recomputed={st:.1f}",
     )
 
     # ------------------------------------------------------------------
-    # GATE: DISCOUNTING (OIA 3%/7%/10% real NPVs; no UK Green Book 3.5/3.0/2.5%)
+    # GATE: DISCOUNTING (Detected purely from numeric rates used, never labels)
     # ------------------------------------------------------------------
-    uk_schedule_used = (
-        meta.get("discount_schedule_type") == "uk_green_book_3.5_3.0_2.5"
-        or meta.get("declining_discount_rates") == [0.035, 0.030, 0.025]
-    )
+    dc = data.get("discounting_components", {})
+    rates_used = [round(float(r), 4) for r in dc.get("real_discount_rates_used", [])]
+    decl_used = [round(float(r), 4) for r in dc.get("declining_rates_used", [])]
+    rates_ok = rates_used == [0.03, 0.07, 0.10]
+    decl_ok = (not decl_used) or (decl_used == OIA_DECLINING_RATES)
     check(
         "discounting",
-        acct.get("reports_real_npv") is True
-        and meta.get("oia_discount_rates_real") == [0.03, 0.07, 0.10]
-        and not uk_schedule_used,
-        f"{pkg} | Real NPVs computed at OIA [0.03, 0.07, 0.10] (no nominal-only or UK Green Book schedule)",
-        f"reports_real_npv={acct.get('reports_real_npv')}, rates={meta.get('oia_discount_rates_real')}, sched={meta.get('discount_schedule_type')}",
+        rates_ok and decl_ok,
+        f"{pkg} | Real discount rates match OIA [0.03, 0.07, 0.10] and declining rates match OIA schedule",
+        f"real_rates={rates_used}, declining_rates={decl_used}",
     )
 
     # ------------------------------------------------------------------
     # GATE: BENCHMARKS (SHA-256 in sources/manifest.json + verbatim quote match)
     # ------------------------------------------------------------------
-    src_index = _load_source_manifest_index(ROOT)
     benchmarks = data.get("benchmarks", [])
     check("benchmarks", len(benchmarks) >= 1, f"{pkg} | At least 1 hashed external benchmark present")
     for b in benchmarks:
@@ -378,53 +576,44 @@ def validate_raw_model_output(
             )
 
     # ------------------------------------------------------------------
-    # GATE: PROVENANCE (Derived figures in docs match recomputed values <= 0.5% or [ESTIMATE] on same line)
+    # GATE: PROVENANCE & CLAIM-TABLE (Scan ALL $...B numbers & prose rankings in verified_docs)
     # ------------------------------------------------------------------
-    for cc in data.get("claim_table_checks", []):
-        doc_rel = cc.get("doc", "")
+    valid_nums = _build_valid_number_universe(data, computed_scenarios)
+    num_rx = re.compile(r"\\?\$(\d+(?:\.\d+)?)B")
+    for doc_rel in data.get("verified_docs", []):
         doc_path = ROOT / doc_rel
-        sid = cc.get("scenario_id", "")
-        metric = cc.get("metric", "")
-        claimed = float(cc.get("claimed_value_b", 0.0))
-        tol_pct = float(cc.get("tolerance_pct", 0.5))
-        doc_lines = doc_path.read_text(encoding="utf-8", errors="ignore").splitlines() if doc_path.exists() else []
-        recomputed = computed_scenarios.get(sid, {}).get(metric)
-        if recomputed is None:
-            check("provenance", False, f"{pkg} | Recomputed metric {sid}.{metric} exists")
+        if not doc_path.exists():
+            check("provenance", False, f"{pkg} | Verified doc exists: {doc_rel}")
             continue
-        # Verify the claimed figure actually appears in the doc (e.g. "158" or "42.50")
-        tok_candidates = {f"{claimed:.2f}", f"{claimed:.1f}", f"{claimed:.0f}"}
-        matching_lines = [ln for ln in doc_lines if any(t in ln for t in tok_candidates)]
+        doc_text = doc_path.read_text(encoding="utf-8", errors="ignore")
+        unmatched: list[str] = []
+        for lineno, line in enumerate(doc_text.splitlines(), 1):
+            if "[ESTIMATE]" in line:
+                continue
+            for m in num_rx.finditer(line):
+                tok = m.group(1)
+                val = float(tok)
+                is_int = "." not in tok
+                tol_floor = 0.55 if is_int else 0.02
+                if not any(abs(val - u) <= max(tol_floor, abs(u) * 0.005) for u in valid_nums):
+                    unmatched.append(f"L{lineno}:${tok}B")
         check(
             "provenance",
-            bool(matching_lines),
-            f"{pkg} | Claimed figure {claimed} for {sid}.{metric} appears in {doc_rel}",
-        )
-        denom = max(abs(recomputed), 1e-6)
-        rel_diff_pct = abs(claimed - recomputed) / denom * 100.0
-        has_inline_estimate = any("[ESTIMATE]" in ln for ln in matching_lines)
-        check(
-            "provenance",
-            (rel_diff_pct <= tol_pct) or has_inline_estimate,
-            f"{pkg} | Claimed {sid}.{metric}={claimed} matches recomputed {recomputed} within {tol_pct}% (diff={rel_diff_pct:.2f}%)",
-            f"doc={doc_rel}, claimed={claimed}, recomputed={recomputed}",
+            len(unmatched) == 0,
+            f"{pkg} | All $...B figures in {doc_rel} trace to recomputed model values or [ESTIMATE]",
+            f"untraced={unmatched[:10]}",
         )
 
-    # ------------------------------------------------------------------
-    # GATE: CLAIM-TABLE (Prose ranking claims must not contradict recomputed table)
-    # ------------------------------------------------------------------
-    for prc in data.get("prose_ranking_claims", []):
-        winner = prc.get("winner", "")
-        loser = prc.get("loser", "")
-        metric = prc.get("metric", "")
-        w_val = computed_scenarios.get(winner, {}).get(metric)
-        l_val = computed_scenarios.get(loser, {}).get(metric)
-        ok_rank = (w_val is not None) and (l_val is not None) and (w_val > l_val)
-        check(
-            "claim_table",
-            ok_rank,
-            f"{pkg} | Prose ranking '{winner} > {loser}' matches recomputed {metric} ({w_val} vs {l_val})",
-        )
+        # Extract ranking claims directly from prose (no self-written list)
+        for winner, loser, metric in _extract_prose_ranking_claims(doc_text):
+            w_val = computed_scenarios.get(winner, {}).get(metric)
+            l_val = computed_scenarios.get(loser, {}).get(metric)
+            ok_rank = (w_val is not None) and (l_val is not None) and (w_val > l_val)
+            check(
+                "claim_table",
+                ok_rank,
+                f"{pkg} | Prose ranking '{winner} > {loser}' in {doc_rel} matches recomputed {metric} ({w_val} vs {l_val})",
+            )
 
     # ------------------------------------------------------------------
     # GATE: STAGE 0 LEVERAGE (Every factor requires evidence_ref)
@@ -906,7 +1095,7 @@ def main() -> int:
 
     for name, jpath, bpath, dpath in targets:
         raw_data = json.loads(jpath.read_text(encoding="utf-8")) if jpath.exists() else {}
-        if raw_data.get("schema_version") == "phase1_raw_v1":
+        if str(raw_data.get("schema_version", "")).startswith("phase1_raw_"):
             res = validate_raw_model_output(jpath, bpath, dpath)
             ok, passed, errors = res["ok"], res["passed"], res["errors"]
         else:
