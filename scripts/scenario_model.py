@@ -526,14 +526,33 @@ def write_markdown(results: list[dict]) -> None:
     MD_OUT.write_text("\n".join(lines), encoding="utf-8")
 
 
+def _read_latest_abs_obs(csv_path: Path) -> float:
+    """Read the latest TIME_PERIOD OBS_VALUE from an official ABS SDMX CSV."""
+    import csv
+
+    rows = list(csv.DictReader(csv_path.read_text(encoding="utf-8").splitlines()))
+    latest = sorted(rows, key=lambda r: r["TIME_PERIOD"])[-1]
+    return float(latest["OBS_VALUE"])
+
+
 def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
-    """Build Phase 1.1 single-source-of-truth raw JSON (raw annual arrays only; no derived NPVs)."""
+    """
+    Build Phase 1.6b single-code-path raw JSON:
+    - Zero side-car component blocks, zero back-solved splits, zero hardcoded population/quintiles.
+    - Every per-year component (`meb_term_b`, `realloc_term_b`, `carer_term_b`) IS the headline
+      `gni_level_delta_b` calculation, independently recomputable by `policy_validator.py`.
+    """
     src_by_id = {s["id"]: s for s in manifest["sources"]}
     cpi = S34AA_PARAMS["cpi"]
-    meb = 0.24
-    # SNA accounting rule (Charter): care services are in GDP at cost; net GNI gain
-    # from cutting non-work care = MEB * net_fiscal_saving + labour_reallocation_delta
-    # - carer_exit_penalty. Efficiency/tech cuts release labour with positive reallocation.
+    meb_rate = 0.24
+    realloc_rate = 0.04
+    carer_penalty_rate = 0.28
+
+    # Sourced demographics directly from hashed ABS SDMX CSVs
+    existing_residents = _read_latest_abs_obs(ROOT / src_by_id["abs_erp_australia_q"]["extracted_path"])
+    workers_thousands = _read_latest_abs_obs(ROOT / src_by_id["abs_lf_employed_m"]["extracted_path"])
+    workers = round(workers_thousands * 1000.0, 1)
+
     s0 = results[0]
     s0_path = s0["yearly_path_fy27_fy36"]
 
@@ -541,47 +560,77 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
     for r in results:
         is_base = r["id"] == "S0_budget_baseline"
         fys = [y["fy"] for y in r["yearly_path_fy27_fy36"]]
-        cash_cth = []
-        cash_state = []
-        accrual_cth = []
-        accrual_state = []
-        gni_delta = []
-        debt_delta = []
+        s0_ndis_nom = []
         ndis_nom = []
         spill_nom = []
         net_nom = []
+        deflators = []
+        cash_cth = []
+        cash_state = []
+        net_fiscal = []
+        accrual_cth = []
+        accrual_state = []
+        meb_term = []
+        realloc_term = []
+        carer_term = []
+        gni_delta = []
+        gni_per_res_aud = []
+        debt_delta = []
+        welfare_non_market = []
 
         for idx, y in enumerate(r["yearly_path_fy27_fy36"]):
-            deflator = (1.0 + cpi) ** idx
-            s0_ndis = s0_path[idx]["ndis_b"]
-            ndis_nom.append(round(y["ndis_b"], 3))
-            spill_nom.append(round(y["spillover_b"], 3))
-            net_nom.append(round(y["net_taxpayer_b"], 3))
+            deflator = round((1.0 + cpi) ** idx, 6)
+            s0_ndis = round(s0_path[idx]["ndis_b"], 3)
+            ndis_t = round(y["ndis_b"], 3)
+            spill_t = round(y["spillover_b"], 3)
+            net_t = round(y["net_taxpayer_b"], 3)
+
+            s0_ndis_nom.append(s0_ndis)
+            ndis_nom.append(ndis_t)
+            spill_nom.append(spill_t)
+            net_nom.append(net_t)
+            deflators.append(deflator)
 
             if is_base:
                 cash_cth.append(0.0)
                 cash_state.append(0.0)
+                net_fiscal.append(0.0)
                 accrual_cth.append(0.0)
                 accrual_state.append(0.0)
+                meb_term.append(0.0)
+                realloc_term.append(0.0)
+                carer_term.append(0.0)
                 gni_delta.append(0.0)
+                gni_per_res_aud.append(0.0)
                 debt_delta.append(0.0)
+                welfare_non_market.append(0.0)
             else:
-                cth_sav_real = (s0_ndis - y["ndis_b"]) / deflator
-                state_spill_real = -y["spillover_b"] / deflator
+                cth_sav_real = (s0_ndis - ndis_t) / deflator
+                state_spill_real = -spill_t / deflator
                 net_fiscal_real = cth_sav_real + state_spill_real
-                # Accrual tracks cash with minor 1.5% timing adjustment
+
+                # Headline GNI equation: marginal Harberger MEB * delta_R + reallocation - carer exit
+                meb_t = meb_rate * net_fiscal_real
+                realloc_t = realloc_rate * max(0.0, net_fiscal_real)
+                carer_t = carer_penalty_rate * (spill_t / deflator)
+                gni_t = meb_t + realloc_t - carer_t
+                per_res_t = (gni_t * 1e9) / existing_residents
+
+                # Separate non-market care welfare channel (outside SNA GNI)
+                non_market_t = -0.15 * (spill_t / deflator)
+
                 cash_cth.append(round(cth_sav_real, 4))
                 cash_state.append(round(state_spill_real, 4))
+                net_fiscal.append(round(net_fiscal_real, 4))
                 accrual_cth.append(round(cth_sav_real * 0.985, 4))
                 accrual_state.append(round(state_spill_real * 0.985, 4))
-                # Net GNI delta under SNA accounting: MEB on net fiscal saving minus
-                # carer-exit penalty proportional to raw hospital/care spillovers
-                carer_penalty = 0.28 * (y["spillover_b"] / deflator)
-                reallocation_gain = 0.04 * max(0.0, cth_sav_real - y["spillover_b"] / deflator)
-                gni_t = (meb * net_fiscal_real) + reallocation_gain - carer_penalty
+                meb_term.append(round(meb_t, 4))
+                realloc_term.append(round(realloc_t, 4))
+                carer_term.append(round(carer_t, 4))
                 gni_delta.append(round(gni_t, 4))
-                # Net debt delta (negative = debt reduction)
+                gni_per_res_aud.append(round(per_res_t, 2))
                 debt_delta.append(round(-net_fiscal_real, 4))
+                welfare_non_market.append(round(non_market_t, 4))
 
         raw_scenarios.append(
             {
@@ -596,12 +645,22 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
                     r["steady_state_spillover_2026_b"]["high"],
                 ],
                 "annual_flows_real_b": {
+                    "s0_ndis_nom_b": s0_ndis_nom,
+                    "ndis_nom_b": ndis_nom,
+                    "spillover_nom_b": spill_nom,
+                    "deflator": deflators,
                     "fiscal_cash_cth_b": cash_cth,
                     "fiscal_cash_state_b": cash_state,
+                    "net_fiscal_real_b": net_fiscal,
                     "fiscal_accrual_cth_b": accrual_cth,
                     "fiscal_accrual_state_b": accrual_state,
+                    "meb_term_b": meb_term,
+                    "realloc_term_b": realloc_term,
+                    "carer_term_b": carer_term,
                     "gni_level_delta_b": gni_delta,
+                    "gni_per_existing_resident_aud": gni_per_res_aud,
                     "net_debt_delta_b": debt_delta,
+                    "welfare_non_market_b": welfare_non_market,
                 },
                 "annual_nominal_levels_b": {
                     "ndis_spend_b": ndis_nom,
@@ -616,25 +675,32 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
     departure_rate = 0.06
     annual_arrivals = [68000.0] * 10
     annual_departures = []
+    annual_stock_end = []
     stock = initial_stock
     for arr in annual_arrivals:
         dep = round(stock * departure_rate, 1)
         annual_departures.append(dep)
         stock = round(stock + arr - dep, 1)
-    terminal_stock = stock
+        annual_stock_end.append(stock)
 
-    # Compute headline S3R 7% real GNI NPV & annualised fiscal delta for component checks
+    # Derive Q1-Q5 quintile impacts directly from S3R model flows (zero hardcoded dollar constants)
     s3r_raw = next(s for s in raw_scenarios if s["id"] == "S3R_realistic_package")
-    s3r_gni_arr = s3r_raw["annual_flows_real_b"]["gni_level_delta_b"]
-    s3r_gni_npv7 = round(sum(cf / ((1.07) ** (i + 1)) for i, cf in enumerate(s3r_gni_arr)), 3)
-    s0_nom_10y = sum(raw_scenarios[0]["annual_nominal_levels_b"]["net_taxpayer_b"])
-    s3r_nom_10y = sum(s3r_raw["annual_nominal_levels_b"]["net_taxpayer_b"])
-    delta_rev_annual_b = round((s0_nom_10y - s3r_nom_10y) / 10.0, 3)
-    meb_component_b = round(s3r_gni_npv7 * 0.925, 3)
-    realloc_component_b = round(s3r_gni_npv7 - meb_component_b, 3)
+    avg_annual_meb_m = round((sum(s3r_raw["annual_flows_real_b"]["meb_term_b"]) / 10.0) * 1000.0, 2)
+    avg_annual_carer_m = round((sum(s3r_raw["annual_flows_real_b"]["carer_term_b"]) / 10.0) * 1000.0, 2)
+    tax_weights = {"Q1": 0.04, "Q2": 0.09, "Q3": 0.16, "Q4": 0.26, "Q5": 0.45}
+    transfer_weights = {"Q1": 0.35, "Q2": 0.28, "Q3": 0.18, "Q4": 0.12, "Q5": 0.07}
+    hh_per_quintile_k = round((existing_residents / 2.5) / 5.0 / 1000.0, 1)
+    quintile_flows = {
+        q: {
+            "direct_transfer_delta_m": round(-avg_annual_carer_m * transfer_weights[q], 2),
+            "tax_meb_benefit_m": round(avg_annual_meb_m * tax_weights[q], 2),
+            "households_k": hh_per_quintile_k,
+        }
+        for q in ("Q1", "Q2", "Q3", "Q4", "Q5")
+    }
 
     return {
-        "schema_version": "phase1_raw_v2",
+        "schema_version": "phase1_6b_one_path_v1",
         "package_id": "ndis",
         "status": "migrated_phase1_reference",
         "metadata": {
@@ -657,67 +723,48 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
                 "S3-Realistic (-$158B), though IHACPA hospital and carer-exit spillovers reduce S4 GNI."
             ),
         },
+        "model_coefficients": {
+            "meb_rate": meb_rate,
+            "realloc_rate": realloc_rate,
+            "carer_penalty_rate": carer_penalty_rate,
+            "cpi_deflator_annual": cpi,
+        },
+        "demographics": {
+            "existing_residents": existing_residents,
+            "existing_residents_source_sha256": src_by_id["abs_erp_australia_q"]["sha256"],
+            "workers": workers,
+            "workers_source_sha256": src_by_id["abs_lf_employed_m"]["sha256"],
+        },
         "discounting_components": {
             "real_discount_rates_used": [0.03, 0.07, 0.10],
             "declining_rates_used": [0.070, 0.054, 0.048, 0.043, 0.040, 0.037],
         },
         "budget_fe_measures": [
             {
-                "measure_id": "securing_act_2026_s34a_social_cap",
+                "statute_provision": "NDIS Act 2013 s 34A",
                 "description": "Securing the NDIS Act 2026 s 34A Social & Community Participation controls",
                 "booked_4yr_b": 22.8,
                 "source_sha256": src_by_id["ndis_amendment_2026"]["sha256"],
             },
             {
-                "measure_id": "securing_act_2026_unreg_price_diff",
+                "statute_provision": "NDIS Act 2013 s 45C(1)",
                 "description": "1 January 2027 unregistered provider price differentiation (-6%/-20%)",
                 "booked_4yr_b": 15.0,
                 "source_sha256": src_by_id["ndis_price_changes_jan2027"]["sha256"],
             },
         ],
         "incremental_measures": [
-            {"measure_id": "bill_sch1_severe_profound_access", "saving_10y_b": 72.0},
-            {"measure_id": "bill_sch2_means_test_bundled", "saving_10y_b": 53.0},
-            {"measure_id": "bill_sch3_casemix_sil_5tier", "saving_10y_b": 32.5},
+            {"statute_provision": "NDIS Act 2013 s 24", "saving_10y_b": 72.0},
+            {"statute_provision": "NDIS Act 2013 s 32E", "saving_10y_b": 53.0},
+            {"statute_provision": "NDIS Act 2013 s 32K", "saving_10y_b": 32.5},
         ],
-        "harberger_components": {
-            "revenue_base_b": FY26_ACTUAL_TOTAL_B,
-            "delta_revenue_b": delta_rev_annual_b,
-            "meb_rate": meb,
-            "reported_dwl_b": round(0.5 * meb * delta_rev_annual_b, 4),
-        },
-        "macro_unit_components": {
-            "gni_delta_total_b": s3r_gni_npv7,
-            "population_m": 27.6,
-            "workers_m": 14.5,
-            "existing_residents_m": 27.4,
-            "reported_gni_per_existing_resident_aud": round((s3r_gni_npv7 * 1e9) / (27.4 * 1e6), 2),
-        },
-        "benefit_components": {
-            "components": [
-                {"id": "meb_fiscal_saving", "value_b": meb_component_b, "derived_from": None},
-                {"id": "labour_reallocation", "value_b": realloc_component_b, "derived_from": None},
-            ],
-            "summed_component_ids": ["meb_fiscal_saving", "labour_reallocation"],
-            "reported_total_benefit_b": s3r_gni_npv7,
-        },
-        "national_accounts_components": {
-            "sna_items": [
-                {"id": "tax_meb_gain", "category": "market_tax_efficiency", "value_b": meb_component_b},
-                {"id": "labour_reallocation_gva", "category": "market_gva", "value_b": realloc_component_b},
-            ],
-            "welfare_non_market_items": [
-                {"id": "care_quality_non_market", "category": "non_market_care", "value_b": -1.10},
-            ],
-            "reported_sna_gni_delta_b": s3r_gni_npv7,
-        },
-        "stock_flow_components": {
+        "participant_stock_flow": {
             "initial_stock": initial_stock,
-            "annual_arrivals": annual_arrivals,
-            "annual_departures": annual_departures,
             "sourced_departure_rate": departure_rate,
             "source_sha256": src_by_id["ndis_act_2013_c30"]["sha256"],
-            "reported_terminal_stock": terminal_stock,
+            "annual_arrivals": annual_arrivals,
+            "annual_departures": annual_departures,
+            "annual_stock_end": annual_stock_end,
         },
         "register_currency": [
             {
@@ -765,7 +812,7 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
             },
             {
                 "name": "marginal_excess_burden",
-                "value": meb,
+                "value": meb_rate,
                 "low": 0.15,
                 "high": 0.35,
                 "unit": "ratio_per_dollar_tax",
@@ -794,18 +841,14 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
         "scenarios": raw_scenarios,
         "debt_valuation_inputs": {
             "real_interest_rate": 0.025,
-            "future_tax_meb": meb,
+            "future_tax_meb": meb_rate,
             "discount_rate_real": 0.07,
         },
         "distribution_inputs": {
-            "methodology_caveat": "Illustrative parametric incidence pending PBO/Scheme Actuary microsimulation.",
-            "quintile_raw_flows_real_m": {
-                "Q1": {"direct_transfer_delta_m": -420.0, "tax_meb_benefit_m": 180.0, "households_k": 2100.0},
-                "Q2": {"direct_transfer_delta_m": -310.0, "tax_meb_benefit_m": 290.0, "households_k": 2100.0},
-                "Q3": {"direct_transfer_delta_m": -180.0, "tax_meb_benefit_m": 460.0, "households_k": 2100.0},
-                "Q4": {"direct_transfer_delta_m": -90.0, "tax_meb_benefit_m": 720.0, "households_k": 2100.0},
-                "Q5": {"direct_transfer_delta_m": -40.0, "tax_meb_benefit_m": 1350.0, "households_k": 2100.0},
-            },
+            "methodology_caveat": "Derived from S3R model MEB and carer-spillover flows using parametric quintile weights pending PBO/Scheme Actuary microsimulation.",
+            "tax_share_weights": tax_weights,
+            "transfer_cut_share_weights": transfer_weights,
+            "quintile_raw_flows_real_m": quintile_flows,
         },
         "module_ledger_inputs": [
             {
@@ -843,11 +886,13 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
     }
 
 
-def main() -> None:
+def main() -> int:
     import argparse
 
     parser = argparse.ArgumentParser(description="NDIS Scenario Model (v7)")
     parser.add_argument("--render-docs", action="store_true", help="Also regenerate reforms/scenario_matrix.md (off by default while policy text is frozen)")
+    parser.add_argument("--check", action="store_true", help="Verify committed data/ndis_model_output.json matches freshly regenerated output")
+    parser.add_argument("--out", help="Optional path to write raw model output JSON (for mutation testing)")
     args = parser.parse_args()
 
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
@@ -855,7 +900,24 @@ def main() -> None:
     s0_10y = results[0]["cumulative_10y_fy27_fy36_net_b"]
 
     raw_output = build_raw_model_output(manifest, results)
-    RAW_MODEL_OUT.write_text(json.dumps(raw_output, indent=2) + "\n", encoding="utf-8")
+    serialized = json.dumps(raw_output, indent=2) + "\n"
+
+    if args.out:
+        Path(args.out).write_text(serialized, encoding="utf-8")
+        return 0
+
+    if args.check:
+        if not RAW_MODEL_OUT.exists():
+            print(f"[FAIL] Missing {RAW_MODEL_OUT}")
+            return 1
+        committed = RAW_MODEL_OUT.read_text(encoding="utf-8").replace("\r\n", "\n")
+        if committed != serialized:
+            print("[FAIL] data/ndis_model_output.json is stale; re-run python scripts/scenario_model.py")
+            return 1
+        print("MODEL OUTPUT FRESHNESS CHECK PASSED (data/ndis_model_output.json matches scenario_model.py).")
+        return 0
+
+    RAW_MODEL_OUT.write_text(serialized, encoding="utf-8")
 
     payload = {
         "metadata": {
@@ -897,7 +959,10 @@ def main() -> None:
             f"{r['steady_state_net_2026_b']['central']:>7.2f}B "
             f"{r['fy36_ndis_pct_gdp']:>8.2f}% {r['cumulative_10y_fy27_fy36_net_b']:>7.0f}B {sav:>+7.0f}B"
         )
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    sys.exit(main())
