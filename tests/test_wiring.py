@@ -13,6 +13,8 @@ Asserts that:
 
 from __future__ import annotations
 
+import ast
+import json
 import re
 import subprocess
 import sys
@@ -101,6 +103,53 @@ class TestWiring(unittest.TestCase):
             text=True,
         )
         self.assertEqual(p2.returncode, 0, f"audit_bill_collisions --check failed:\n{p2.stdout}\n{p2.stderr}")
+
+    def test_no_phase1_gate_relies_on_model_boolean_flag(self) -> None:
+        """Phase 1.6: Fail if any Phase 1 gate's only input is a boolean set by the model."""
+        # 1. Confirm legacy accounting_checks booleans are gone from model output and scenario_model.py
+        model_out = json.loads((ROOT / "data" / "ndis_model_output.json").read_text(encoding="utf-8"))
+        self.assertNotIn("accounting_checks", model_out, "accounting_checks booleans must be deleted")
+        self.assertNotIn(
+            "accounting_checks",
+            (ROOT / "scripts" / "scenario_model.py").read_text(encoding="utf-8"),
+            "scenario_model.py must not emit accounting_checks booleans",
+        )
+
+        # 2. AST-inspect validate_raw_model_output: no PHASE1_GATES check may be a bare `.get(...) is True/False`
+        src = (ROOT / "scripts" / "policy_validator.py").read_text(encoding="utf-8")
+        tree = ast.parse(src)
+        fn = next(
+            n for n in ast.walk(tree)
+            if isinstance(n, ast.FunctionDef) and n.name == "validate_raw_model_output"
+        )
+        bad_boolean_gates: list[str] = []
+        for node in ast.walk(fn):
+            if (
+                isinstance(node, ast.Call)
+                and isinstance(node.func, ast.Name)
+                and node.func.id == "check"
+                and len(node.args) >= 2
+                and isinstance(node.args[0], ast.Constant)
+                and isinstance(node.args[0].value, str)
+                and node.args[0].value in policy_validator.PHASE1_GATES
+            ):
+                gate_id = node.args[0].value
+                cond = node.args[1]
+                # Reject bare `x.get("flag") is True` or `x.get("flag") is False`
+                if (
+                    isinstance(cond, ast.Compare)
+                    and len(cond.ops) == 1
+                    and isinstance(cond.ops[0], (ast.Is, ast.IsNot, ast.Eq, ast.NotEq))
+                    and len(cond.comparators) == 1
+                    and isinstance(cond.comparators[0], ast.Constant)
+                    and isinstance(cond.comparators[0].value, bool)
+                ):
+                    bad_boolean_gates.append(f"{gate_id} (line {node.lineno})")
+        self.assertEqual(
+            bad_boolean_gates,
+            [],
+            f"Phase 1 gate(s) rely solely on a model boolean flag: {bad_boolean_gates}",
+        )
 
 
 if __name__ == "__main__":

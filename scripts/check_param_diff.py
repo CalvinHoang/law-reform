@@ -1,14 +1,16 @@
 """
 Anti-P-Hacking Parameter-Diff Guard (scripts/check_param_diff.py)
 =================================================================
-Compares locked parameters in each migrated package JSON against a base git ref
-(default `HEAD`; pass `--base origin/main` in CI).
+Compares locked parameters in each migrated package JSON against a base git ref:
+- On push in CI: `HEAD~1` (previous commit)
+- On pull_request in CI: `git merge-base origin/main HEAD`
 
-Fails (exit 1) if any locked parameter's numeric `value` changed without a
-corresponding update to its `source_sha256` or `empirical_source`.
+Fails (exit 1) if any locked parameter's numeric `value` changed without:
+1. Updating `source_sha256` to a valid entry in `sources/manifest.json`, AND
+2. The new source's extracted file containing the parameter's name or new value.
 
 Usage:
-    python scripts/check_param_diff.py [--base origin/main]
+    python scripts/check_param_diff.py [--base HEAD~1]
 """
 
 from __future__ import annotations
@@ -21,11 +23,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from policy_validator import PACKAGE_REGISTRY_V2  # noqa: E402
+from policy_validator import PACKAGE_REGISTRY_V2, _load_source_manifest_index  # noqa: E402
 
 
 def _extract_locked_params(payload: dict) -> dict[str, dict]:
-    """Support both Phase 1.1 raw `locked_parameters` and legacy `standards_compliance`."""
+    """Support both Phase 1 raw `locked_parameters` and legacy `standards_compliance`."""
     raw = payload.get("locked_parameters")
     if not isinstance(raw, list):
         raw = payload.get("standards_compliance", {}).get("gate_3_parameters_locked", [])
@@ -36,29 +38,50 @@ def _extract_locked_params(payload: dict) -> dict[str, dict]:
     }
 
 
+def _source_mentions_param_or_value(sha: str, pname: str, val: float, src_index: dict[str, dict]) -> bool:
+    entry = src_index.get(sha)
+    if not entry:
+        return False
+    ext_rel = entry.get("extracted_path")
+    if not ext_rel:
+        return False
+    ext_path = ROOT / ext_rel
+    if not ext_path.exists():
+        return False
+    txt = ext_path.read_text(encoding="utf-8", errors="ignore").lower()
+    if pname.lower() in txt:
+        return True
+    val_tokens = {f"{val:g}", f"{val:.2f}", f"{val:.1f}"}
+    if val == int(val):
+        val_tokens.add(str(int(val)))
+    return any(tok.lower() in txt for tok in val_tokens)
+
+
 def check_param_diff_dicts(pkg_name: str, prev: dict, cur: dict) -> list[str]:
     """Return list of unjustified parameter change violations between prev and cur payloads."""
     violations: list[str] = []
     cur_params = _extract_locked_params(cur)
     prev_params = _extract_locked_params(prev)
+    src_index = _load_source_manifest_index(ROOT)
 
     for pname, pcur in cur_params.items():
         if pname not in prev_params:
             continue
         pprev = prev_params[pname]
-        if float(pcur.get("value", 0)) != float(pprev.get("value", 0)):
-            sha_changed = (
-                bool(str(pcur.get("source_sha256", "")).strip())
-                and str(pcur.get("source_sha256", "")).strip() != str(pprev.get("source_sha256", "")).strip()
-            )
-            legacy_src_changed = (
-                not pcur.get("source_sha256")
-                and str(pcur.get("empirical_source", "")).strip() != str(pprev.get("empirical_source", "")).strip()
-            )
-            if not (sha_changed or legacy_src_changed):
+        old_val = float(pprev.get("value", 0))
+        new_val = float(pcur.get("value", 0))
+        if new_val != old_val:
+            new_sha = str(pcur.get("source_sha256", "")).strip()
+            old_sha = str(pprev.get("source_sha256", "")).strip()
+            if not new_sha or new_sha == old_sha:
                 violations.append(
-                    f"[FAIL] {pkg_name} | Parameter '{pname}' changed "
-                    f"({pprev.get('value')} -> {pcur.get('value')}) WITHOUT updating source_sha256!"
+                    f"[FAIL] {pkg_name} | Parameter '{pname}' changed ({old_val} -> {new_val}) "
+                    f"WITHOUT updating source_sha256!"
+                )
+            elif not _source_mentions_param_or_value(new_sha, pname, new_val, src_index):
+                violations.append(
+                    f"[FAIL] {pkg_name} | Parameter '{pname}' changed ({old_val} -> {new_val}) "
+                    f"but new source {new_sha[:12]} does not contain parameter name or value!"
                 )
     return violations
 
@@ -82,7 +105,7 @@ def _load_git_json(base_ref: str, rel_posix: str) -> dict | None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Anti-P-Hacking Parameter-Diff Guard")
-    parser.add_argument("--base", default="HEAD", help="Git ref to compare against (e.g. origin/main)")
+    parser.add_argument("--base", default="HEAD~1", help="Git ref to compare against (e.g. HEAD~1 or merge-base)")
     args = parser.parse_args()
 
     violations: list[str] = []
