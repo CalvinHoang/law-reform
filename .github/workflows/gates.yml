@@ -44,3 +44,9 @@ jobs:
 
       - name: Verify primary-source manifest SHA-256 hashes
         run: python scripts/ingest_sources.py --verify
+
+      - name: Verify explorer prompt isolation (no gate IDs or checklist path)
+        run: python scripts/creativity_metrics.py --check-explorer
+
+      - name: Verify commit 'Covered by:' references changed artefacts
+        run: python scripts/check_commit_coverage.py --commit HEAD

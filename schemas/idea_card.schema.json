@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reform Idea Card",
+  "type": "object",
+  "required": [
+    "idea_id",
+    "provision",
+    "mechanism",
+    "rough_gni_sign",
+    "rough_gni_size_b",
+    "biggest_uncertainty",
+    "high_variance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "idea_id": { "type": "string", "minLength": 2 },
+    "provision": { "type": "string", "minLength": 2 },
+    "mechanism": { "type": "string", "minLength": 10 },
+    "rough_gni_sign": { "type": "string", "enum": ["positive", "negative", "uncertain"] },
+    "rough_gni_size_b": { "type": "number" },
+    "biggest_uncertainty": { "type": "string", "minLength": 5 },
+    "high_variance": { "type": "boolean" }
+  }
+}
