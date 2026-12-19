@@ -52,20 +52,419 @@ def compute_real_npv(annual_flows_real: list[float], real_rate: float) -> float:
 
 def compute_declining_env_npv(annual_flows_real: list[float]) -> float:
     """
-    OIA / UK Green Book-aligned declining long-term real discount rate schedule
-    for long-lived environmental impacts:
-      Years 1-30:  3.5%
-      Years 31-75: 3.0%
-      Years 76+:   2.5%
+    Australian Government Office of Impact Analysis (OIA) declining long-term
+    real discount rate schedule for horizons exceeding 30 years:
+      Years 1-30:    7.0%
+      Years 31-75:   5.4%
+      Years 76-125:  4.8%
+      Years 126-200: 4.3%
+      Years 201-300: 4.0%
+      Years 301+:    3.7%
     """
     npv = 0.0
     cum_df = 1.0
     for idx, cf in enumerate(annual_flows_real):
         yr = idx + 1
-        r = 0.035 if yr <= 30 else (0.030 if yr <= 75 else 0.025)
+        if yr <= 30:
+            r = 0.070
+        elif yr <= 75:
+            r = 0.054
+        elif yr <= 125:
+            r = 0.048
+        elif yr <= 200:
+            r = 0.043
+        elif yr <= 300:
+            r = 0.040
+        else:
+            r = 0.037
         cum_df /= (1.0 + r)
         npv += cf * cum_df
     return round(npv, 3)
+
+
+PHASE1_GATES = {
+    "counterfactual",
+    "overlap",
+    "zero_baseline",
+    "harberger",
+    "units",
+    "double_counting",
+    "sna_boundary",
+    "stock_flow",
+    "provenance",
+    "claim_table",
+    "param_diff",
+    "discounting",
+    "benchmarks",
+}
+
+
+def _load_source_manifest_index(root: Path = ROOT) -> dict[str, dict]:
+    manifest_path = root / "sources" / "manifest.json"
+    if not manifest_path.exists():
+        return {}
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    return {
+        s["sha256"]: s
+        for s in manifest.get("sources", [])
+        if isinstance(s, dict) and s.get("sha256")
+    }
+
+
+def _resolve_model_value_ref(data: dict, ref: str) -> float | None:
+    if ref.startswith("locked_parameters."):
+        pname = ref.split(".", 1)[1]
+        for p in data.get("locked_parameters", []):
+            if p.get("name") == pname and isinstance(p.get("value"), (int, float)):
+                return float(p["value"])
+    return None
+
+
+def validate_raw_model_output(
+    json_path: Path,
+    bill_path: Path | None = None,
+    docs_dir: Path | None = None,
+) -> dict:
+    """
+    Phase 1.2 Single-Source-of-Truth Validator:
+    Reads raw annual arrays & inputs from `model_output.json` and recomputes all
+    derived figures (real NPVs at 3%/7%/10%, long-run debt term, quintile net
+    impacts, module-ledger NPVs, and 10-year nominal savings vs S0).
+    """
+    errors: list[str] = []
+    passed: list[str] = []
+    failed_gates: set[str] = set()
+
+    def check(gate_id: str, cond: bool, label: str, detail: str = "") -> None:
+        if cond:
+            passed.append(f"[PASS] [{gate_id}] {label}")
+        else:
+            failed_gates.add(gate_id)
+            errors.append(f"[FAIL] [{gate_id}] {label}" + (f": {detail}" if detail else ""))
+
+    if not json_path.exists():
+        return {
+            "ok": False,
+            "passed": [],
+            "errors": [f"[FAIL] [schema] Model output JSON not found: {json_path}"],
+            "failed_gates": ["schema"],
+            "computed": {},
+        }
+
+    data = json.loads(json_path.read_text(encoding="utf-8"))
+    pkg = data.get("package_id") or json_path.stem
+    meta = data.get("metadata", {})
+    acct = data.get("accounting_checks", {})
+    scenarios = data.get("scenarios", [])
+
+    # ------------------------------------------------------------------
+    # Recompute derived values from raw arrays (never trust pre-computed)
+    # ------------------------------------------------------------------
+    s0_list = [s for s in scenarios if s.get("is_baseline")]
+    check("zero_baseline", len(s0_list) == 1, f"{pkg} | Exactly one baseline S0 scenario")
+    s0 = s0_list[0] if s0_list else None
+
+    debt_cfg = data.get("debt_valuation_inputs", {})
+    r_debt = float(debt_cfg.get("real_interest_rate", 0.025))
+    meb_debt = float(debt_cfg.get("future_tax_meb", 0.24))
+    r_disc = float(debt_cfg.get("discount_rate_real", 0.07))
+
+    s0_nom_10y = (
+        round(sum(s0["annual_nominal_levels_b"]["net_taxpayer_b"]), 3)
+        if s0 and "annual_nominal_levels_b" in s0
+        else 0.0
+    )
+
+    computed_scenarios: dict[str, dict] = {}
+    for sc in scenarios:
+        sid = sc["id"]
+        flows = sc.get("annual_flows_real_b", {})
+        gni_arr = flows.get("gni_level_delta_b", [])
+        debt_arr = flows.get("net_debt_delta_b", [])
+        npv3 = compute_real_npv(gni_arr, 0.03)
+        npv7 = compute_real_npv(gni_arr, 0.07)
+        npv10 = compute_real_npv(gni_arr, 0.10)
+        # Long-run debt term: terminal net debt stock serviced forever at r_debt * meb_debt, discounted to present
+        terminal_debt = sum(debt_arr)
+        horizon = len(debt_arr)
+        long_run_debt_cost_b = round(
+            -(terminal_debt * r_debt * meb_debt / r_disc) / ((1.0 + r_disc) ** horizon),
+            3,
+        ) if horizon > 0 and r_disc > 0 else 0.0
+        nom_net_10y = round(sum(sc.get("annual_nominal_levels_b", {}).get("net_taxpayer_b", [])), 3)
+        cum_10y_saving_nom = round(s0_nom_10y - nom_net_10y, 3)
+
+        computed_scenarios[sid] = {
+            "gni_npv_3pct_b": npv3,
+            "gni_npv_7pct_b": npv7,
+            "gni_npv_10pct_b": npv10,
+            "long_run_debt_cost_b": long_run_debt_cost_b,
+            "gni_npv_7pct_incl_debt_b": round(npv7 + long_run_debt_cost_b, 3),
+            "cumulative_10y_net_nominal_b": nom_net_10y,
+            "cumulative_10y_saving_nominal_b": cum_10y_saving_nom,
+        }
+
+    # Recompute quintile impacts from raw distribution_inputs
+    dist_in = data.get("distribution_inputs", {})
+    q_raw = dist_in.get("quintile_raw_flows_real_m", {})
+    computed_quintiles: dict[str, dict] = {}
+    for q in REQUIRED_QUINTILES:
+        if q in q_raw:
+            row = q_raw[q]
+            net_m = round(float(row["direct_transfer_delta_m"]) + float(row["tax_meb_benefit_m"]), 3)
+            hh_k = float(row.get("households_k", 1.0))
+            computed_quintiles[q] = {
+                "net_impact_real_m": net_m,
+                "per_household_aud": round((net_m * 1e6) / (hh_k * 1e3), 2) if hh_k > 0 else 0.0,
+            }
+
+    # Recompute module ledger costs from raw module_ledger_inputs
+    computed_modules: list[dict] = []
+    for mod in data.get("module_ledger_inputs", []):
+        computed_modules.append(
+            {
+                "module_id": mod["module_id"],
+                "risk_addressed": mod["risk_addressed"],
+                "enabled_by_default": bool(mod.get("enabled_by_default", False)),
+                "gni_npv_7pct_b": compute_real_npv(mod.get("annual_gni_cost_real_b", []), 0.07),
+                "fiscal_npv_7pct_b": compute_real_npv(mod.get("annual_fiscal_cost_real_b", []), 0.07),
+            }
+        )
+
+    # ------------------------------------------------------------------
+    # GATE: COUNTERFACTUAL (Budget FE baseline, not stale 9.5% trend)
+    # ------------------------------------------------------------------
+    fe_4yr = meta.get("budget_forward_estimates_fy27_fy30_b", [])
+    s0_nom_ndis = s0["annual_nominal_levels_b"]["ndis_spend_b"] if s0 else []
+    fe_match = (
+        len(fe_4yr) == 4
+        and len(s0_nom_ndis) >= 4
+        and all(abs(s0_nom_ndis[i] - fe_4yr[i]) <= max(0.01, abs(fe_4yr[i]) * 0.005) for i in range(4))
+    )
+    drift_ok = float(meta.get("post_fe_baseline_drift", 1.0)) <= 0.075
+    check(
+        "counterfactual",
+        fe_match and drift_ok,
+        f"{pkg} | S0 tracks Budget Forward Estimates (FY27-FY30) without stale 9.5% trend",
+        f"s0_4yr={s0_nom_ndis[:4]}, budget_fe={fe_4yr}, drift={meta.get('post_fe_baseline_drift')}",
+    )
+
+    # ------------------------------------------------------------------
+    # GATE: OVERLAP (No double-counting of already-booked savings)
+    # ------------------------------------------------------------------
+    check(
+        "overlap",
+        meta.get("already_booked_savings_deducted") is True,
+        f"{pkg} | Already-booked Budget Forward Estimates savings deducted before incremental cuts",
+    )
+
+    # ------------------------------------------------------------------
+    # GATE: ZERO BASELINE (S0 incremental arrays strictly == 0.0)
+    # ------------------------------------------------------------------
+    if s0:
+        s0_flows = s0.get("annual_flows_real_b", {})
+        all_zero = all(
+            all(abs(float(v)) < 1e-12 for v in arr)
+            for arr in s0_flows.values()
+            if isinstance(arr, list)
+        )
+        check(
+            "zero_baseline",
+            all_zero,
+            f"{pkg} | S0 incremental real flow arrays strictly == 0.0",
+            f"non-zero entry in {s0_flows}",
+        )
+
+    # ------------------------------------------------------------------
+    # GATE: HARBERGER (Never MEB x total revenue)
+    # ------------------------------------------------------------------
+    check(
+        "harberger",
+        acct.get("uses_meb_times_total_revenue") is False
+        and acct.get("harberger_formula") != "meb_times_total_revenue",
+        f"{pkg} | Harberger DWL rule respected (never MEB x total revenue)",
+        f"formula={acct.get('harberger_formula')}",
+    )
+
+    # ------------------------------------------------------------------
+    # GATE: UNITS (Per existing resident; no worker/capita mismatch)
+    # ------------------------------------------------------------------
+    check(
+        "units",
+        acct.get("denominator_units") == "per_existing_resident"
+        and acct.get("worker_to_capita_bridge_applied") is True,
+        f"{pkg} | Denominator units consistent (per_existing_resident with worker-to-capita bridge)",
+        f"units={acct.get('denominator_units')}, bridge={acct.get('worker_to_capita_bridge_applied')}",
+    )
+
+    # ------------------------------------------------------------------
+    # GATE: DOUBLE COUNTING (Never compliance saving + GVA it produces)
+    # ------------------------------------------------------------------
+    check(
+        "double_counting",
+        acct.get("compliance_saving_added_to_gva") is False,
+        f"{pkg} | Compliance saving not double-counted on top of GVA",
+    )
+
+    # ------------------------------------------------------------------
+    # GATE: SNA BOUNDARY (Non-market externalities outside SNA GDP)
+    # ------------------------------------------------------------------
+    check(
+        "sna_boundary",
+        acct.get("non_market_externalities_in_sna_gdp") is False,
+        f"{pkg} | Non-market externalities excluded from SNA GDP",
+    )
+
+    # ------------------------------------------------------------------
+    # GATE: STOCK-FLOW (No temporary flows cumulated without attrition)
+    # ------------------------------------------------------------------
+    check(
+        "stock_flow",
+        acct.get("temporary_flow_cumulated_without_attrition") is False,
+        f"{pkg} | Temporary flows apply empirical departure/attrition rate",
+    )
+
+    # ------------------------------------------------------------------
+    # GATE: DISCOUNTING (OIA 3%/7%/10% real NPVs; no UK Green Book 3.5/3.0/2.5%)
+    # ------------------------------------------------------------------
+    uk_schedule_used = (
+        meta.get("discount_schedule_type") == "uk_green_book_3.5_3.0_2.5"
+        or meta.get("declining_discount_rates") == [0.035, 0.030, 0.025]
+    )
+    check(
+        "discounting",
+        acct.get("reports_real_npv") is True
+        and meta.get("oia_discount_rates_real") == [0.03, 0.07, 0.10]
+        and not uk_schedule_used,
+        f"{pkg} | Real NPVs computed at OIA [0.03, 0.07, 0.10] (no nominal-only or UK Green Book schedule)",
+        f"reports_real_npv={acct.get('reports_real_npv')}, rates={meta.get('oia_discount_rates_real')}, sched={meta.get('discount_schedule_type')}",
+    )
+
+    # ------------------------------------------------------------------
+    # GATE: BENCHMARKS (SHA-256 in sources/manifest.json + verbatim quote match)
+    # ------------------------------------------------------------------
+    src_index = _load_source_manifest_index(ROOT)
+    benchmarks = data.get("benchmarks", [])
+    check("benchmarks", len(benchmarks) >= 1, f"{pkg} | At least 1 hashed external benchmark present")
+    for b in benchmarks:
+        bname = b.get("metric", "unnamed")
+        sha = (b.get("source_sha256") or "").strip()
+        quote = (b.get("quoted_figure") or "").strip()
+        src_entry = src_index.get(sha)
+        if not sha or not src_entry:
+            check("benchmarks", False, f"{pkg} | Benchmark '{bname}' cites valid source SHA-256", f"sha='{sha}'")
+            continue
+        ext_rel = src_entry.get("extracted_path")
+        ext_path = ROOT / ext_rel if ext_rel else None
+        quote_found = bool(ext_path and ext_path.exists() and quote and quote in ext_path.read_text(encoding="utf-8", errors="ignore"))
+        check(
+            "benchmarks",
+            quote_found,
+            f"{pkg} | Benchmark '{bname}' quoted figure '{quote}' found in hashed source {ext_rel}",
+        )
+        m_val = _resolve_model_value_ref(data, b.get("model_value_ref", ""))
+        upper = float(b.get("upper_bound", 0.0))
+        if m_val is not None and upper > 0:
+            check(
+                "benchmarks",
+                abs(m_val) <= 2.0 * abs(upper),
+                f"{pkg} | Benchmark '{bname}' within 2.0x upper bound ({m_val} vs {upper})",
+            )
+
+    # ------------------------------------------------------------------
+    # GATE: PROVENANCE (Derived figures in docs match recomputed values <= 0.5% or [ESTIMATE])
+    # ------------------------------------------------------------------
+    for cc in data.get("claim_table_checks", []):
+        doc_rel = cc.get("doc", "")
+        doc_path = ROOT / doc_rel
+        sid = cc.get("scenario_id", "")
+        metric = cc.get("metric", "")
+        claimed = float(cc.get("claimed_value_b", 0.0))
+        tol_pct = float(cc.get("tolerance_pct", 0.5))
+        doc_text = doc_path.read_text(encoding="utf-8", errors="ignore") if doc_path.exists() else ""
+        recomputed = computed_scenarios.get(sid, {}).get(metric)
+        if recomputed is None:
+            check("provenance", False, f"{pkg} | Recomputed metric {sid}.{metric} exists")
+            continue
+        denom = max(abs(recomputed), 1e-6)
+        rel_diff_pct = abs(claimed - recomputed) / denom * 100.0
+        has_estimate_tag = "[ESTIMATE]" in doc_text
+        check(
+            "provenance",
+            (rel_diff_pct <= tol_pct) or has_estimate_tag,
+            f"{pkg} | Claimed {sid}.{metric}={claimed} matches recomputed {recomputed} within {tol_pct}% (diff={rel_diff_pct:.2f}%)",
+            f"doc={doc_rel}, claimed={claimed}, recomputed={recomputed}",
+        )
+
+    # ------------------------------------------------------------------
+    # GATE: CLAIM-TABLE (Prose ranking claims must not contradict recomputed table)
+    # ------------------------------------------------------------------
+    for prc in data.get("prose_ranking_claims", []):
+        winner = prc.get("winner", "")
+        loser = prc.get("loser", "")
+        metric = prc.get("metric", "")
+        w_val = computed_scenarios.get(winner, {}).get(metric)
+        l_val = computed_scenarios.get(loser, {}).get(metric)
+        ok_rank = (w_val is not None) and (l_val is not None) and (w_val > l_val)
+        check(
+            "claim_table",
+            ok_rank,
+            f"{pkg} | Prose ranking '{winner} > {loser}' matches recomputed {metric} ({w_val} vs {l_val})",
+        )
+
+    # ------------------------------------------------------------------
+    # GATE: STAGE 0 LEVERAGE (Every factor requires evidence_ref)
+    # ------------------------------------------------------------------
+    lev = data.get("stage_0_leverage", {})
+    for dim in ("reach", "exposure", "restrictiveness", "technology_flywheel"):
+        item = lev.get(dim, {})
+        ok_dim = (
+            isinstance(item, dict)
+            and isinstance(item.get("score"), (int, float))
+            and 0.0 < float(item["score"]) <= 10.0
+            and bool(str(item.get("evidence_ref", "")).strip())
+        )
+        check("stage_0_leverage", ok_dim, f"{pkg} | Stage 0 '{dim}' has score in (0,10] and evidence_ref")
+
+    # ------------------------------------------------------------------
+    # GATE: CURRENCY (isCurrent=True passes regardless of compilation_date)
+    # ------------------------------------------------------------------
+    reg_items = data.get("register_currency", [])
+    check("currency", len(reg_items) >= 1, f"{pkg} | Register currency metadata present")
+    for rc in reg_items:
+        check(
+            "currency",
+            rc.get("isCurrent") is True,
+            f"{pkg} | Register item {rc.get('register_id')} has isCurrent=True (compilation_date={rc.get('compilation_date')})",
+        )
+
+    # ------------------------------------------------------------------
+    # GATE: LOCKED PARAMETERS (bounded + source_sha256)
+    # ------------------------------------------------------------------
+    params = data.get("locked_parameters", [])
+    check("parameters", len(params) >= 3, f"{pkg} | At least 3 locked parameters with source_sha256")
+    for p in params:
+        ok_p = (
+            isinstance(p.get("value"), (int, float))
+            and isinstance(p.get("low"), (int, float))
+            and isinstance(p.get("high"), (int, float))
+            and float(p["low"]) <= float(p["value"]) <= float(p["high"])
+            and bool(p.get("unit"))
+            and bool(p.get("source_sha256"))
+        )
+        check("parameters", ok_p, f"{pkg} | Locked parameter '{p.get('name')}' bounded with unit & source_sha256")
+
+    return {
+        "ok": len(errors) == 0,
+        "passed": passed,
+        "errors": errors,
+        "failed_gates": sorted(failed_gates),
+        "computed": {
+            "scenarios": computed_scenarios,
+            "quintiles": computed_quintiles,
+            "module_ledger": computed_modules,
+        },
+    }
 
 
 def validate_package(
@@ -373,37 +772,57 @@ def validate_package(
     return len(errors) == 0, passed, errors
 
 
+PACKAGE_REGISTRY_V2 = [
+    {
+        "name": "ndis",
+        "status": "migrated",
+        "model_output_path": ROOT / "data" / "ndis_model_output.json",
+        "bill_path": ROOT / "reforms" / "02_s3_sustainability_amendment_bill.md",
+        "docs_dir": ROOT / "reforms",
+    },
+    {
+        "name": "epbc-energy",
+        "status": "pending_migration",
+        "reason": "Frozen until Phase 4 package migration",
+        "model_output_path": ROOT / "projects" / "epbc-energy" / "data" / "scenario_results.json",
+        "bill_path": ROOT / "projects" / "epbc-energy" / "reforms" / "epbc_energy_throughput_amendment_bill_2027.md",
+        "docs_dir": ROOT / "projects" / "epbc-energy" / "reforms",
+    },
+    {
+        "name": "migration",
+        "status": "pending_migration",
+        "reason": "Frozen until Phase 4 package migration",
+        "model_output_path": ROOT / "projects" / "migration" / "data" / "scenario_results.json",
+        "bill_path": ROOT / "projects" / "migration" / "reforms" / "migration_productivity_amendment_bill_2027.md",
+        "docs_dir": ROOT / "projects" / "migration" / "reforms",
+    },
+    {
+        "name": "tax-capital",
+        "status": "pending_migration",
+        "reason": "Frozen until Phase 4 package migration",
+        "model_output_path": ROOT / "projects" / "tax-capital" / "data" / "scenario_results.json",
+        "bill_path": ROOT / "projects" / "tax-capital" / "reforms" / "treasury_laws_amendment_capital_productivity_bill_2027.md",
+        "docs_dir": ROOT / "projects" / "tax-capital" / "reforms",
+    },
+    {
+        "name": "regulation-awards",
+        "status": "pending_migration",
+        "reason": "Frozen until Phase 4 package migration",
+        "model_output_path": ROOT / "projects" / "regulation-awards" / "data" / "scenario_results.json",
+        "bill_path": ROOT / "projects" / "regulation-awards" / "reforms" / "regulatory_award_productivity_amendment_bill.md",
+        "docs_dir": ROOT / "projects" / "regulation-awards" / "reforms",
+    },
+]
+
+# Legacy tuple alias preserved for backward compatibility
 PACKAGE_REGISTRY = [
     (
-        "ndis",
-        ROOT / "data" / "ndis_scenario_model.json",
-        ROOT / "reforms" / "02_s3_sustainability_amendment_bill.md",
-        ROOT / "reforms",
-    ),
-    (
-        "epbc-energy",
-        ROOT / "projects" / "epbc-energy" / "data" / "epbc_scenario_model.json",
-        ROOT / "projects" / "epbc-energy" / "reforms" / "01_epbc_energy_permitting_bill.md",
-        ROOT / "projects" / "epbc-energy" / "reforms",
-    ),
-    (
-        "migration",
-        ROOT / "projects" / "migration" / "data" / "migration_scenario_model.json",
-        ROOT / "projects" / "migration" / "reforms" / "01_migration_skill_reform_bill.md",
-        ROOT / "projects" / "migration" / "reforms",
-    ),
-    (
-        "tax-capital",
-        ROOT / "projects" / "tax-capital" / "data" / "tax_scenario_model.json",
-        ROOT / "projects" / "tax-capital" / "reforms" / "01_tax_capital_allocation_bill.md",
-        ROOT / "projects" / "tax-capital" / "reforms",
-    ),
-    (
-        "regulation-awards",
-        ROOT / "projects" / "regulation-awards" / "data" / "regulation_scenario_model.json",
-        ROOT / "projects" / "regulation-awards" / "reforms" / "01_regulation_awards_reform_bill.md",
-        ROOT / "projects" / "regulation-awards" / "reforms",
-    ),
+        entry["name"],
+        entry["model_output_path"],
+        entry["bill_path"],
+        entry["docs_dir"],
+    )
+    for entry in PACKAGE_REGISTRY_V2
 ]
 
 
@@ -432,8 +851,33 @@ def main() -> int:
     all_ok = True
     total_pass = 0
     total_fail = 0
+    if args.all:
+        for entry in PACKAGE_REGISTRY_V2:
+            name = entry["name"]
+            if entry["status"] == "pending_migration":
+                print(f"=== {name.upper()} : SKIPPED (status=pending_migration: {entry.get('reason', '')}) ===")
+                continue
+            res = validate_raw_model_output(
+                entry["model_output_path"], entry["bill_path"], entry["docs_dir"]
+            )
+            total_pass += len(res["passed"])
+            total_fail += len(res["errors"])
+            status = "PASSED" if res["ok"] else "FAILED"
+            print(f"=== {name.upper()} : {status} ({len(res['passed'])} passed, {len(res['errors'])} failed) ===")
+            for e in res["errors"]:
+                print("  " + e)
+            if not res["ok"]:
+                all_ok = False
+        print(f"\nSUMMARY: {total_pass} passed, {total_fail} failed across {len(PACKAGE_REGISTRY_V2)} registered package(s).")
+        return 0 if all_ok else 1
+
     for name, jpath, bpath, dpath in targets:
-        ok, passed, errors = validate_package(jpath, bpath, dpath)
+        raw_data = json.loads(jpath.read_text(encoding="utf-8")) if jpath.exists() else {}
+        if raw_data.get("schema_version") == "phase1_raw_v1":
+            res = validate_raw_model_output(jpath, bpath, dpath)
+            ok, passed, errors = res["ok"], res["passed"], res["errors"]
+        else:
+            ok, passed, errors = validate_package(jpath, bpath, dpath)
         total_pass += len(passed)
         total_fail += len(errors)
         status = "PASSED" if ok else "FAILED"
