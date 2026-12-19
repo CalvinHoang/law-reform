@@ -7,9 +7,9 @@
     "provision",
     "mechanism",
     "rough_gni_sign",
-    "rough_gni_size_b",
-    "biggest_uncertainty",
-    "high_variance"
+    "gni_low_b",
+    "gni_high_b",
+    "biggest_uncertainty"
   ],
   "additionalProperties": false,
   "properties": {
@@ -17,8 +17,8 @@
     "provision": { "type": "string", "minLength": 2 },
     "mechanism": { "type": "string", "minLength": 10 },
     "rough_gni_sign": { "type": "string", "enum": ["positive", "negative", "uncertain"] },
-    "rough_gni_size_b": { "type": "number" },
-    "biggest_uncertainty": { "type": "string", "minLength": 5 },
-    "high_variance": { "type": "boolean" }
+    "gni_low_b": { "type": "number" },
+    "gni_high_b": { "type": "number" },
+    "biggest_uncertainty": { "type": "string", "minLength": 5 }
   }
 }

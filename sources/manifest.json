@@ -155,6 +155,20 @@
       "effective_date": "2026-11",
       "retrieved_at": "2026-12-19T22:38:09.642706+00:00",
       "extracted_rows": 23
+    },
+    {
+      "id": "twp2015_01_cao_et_al_2015",
+      "title": "Treasury Working Paper 2015-01: Understanding the economy-wide efficiency and incidence of major Australian taxes (Cao et al. 2015)",
+      "register_id": null,
+      "source_url": "https://treasury.gov.au/sites/default/files/2019-03/TWP2015-01.pdf",
+      "local_path": "sources/raw/TWP2015-01_cao_et_al_2015.pdf",
+      "extracted_path": "sources/extracted/twp2015_01_cao_et_al_2015.txt",
+      "sha256": "8bc4d02caac56a5584f252cc5cbfd4d3191be45eace392b251445d325d8b4663",
+      "bytes": 699249,
+      "format": "pdf",
+      "effective_date": "2015-04-01",
+      "retrieved_at": "2026-12-19T23:00:38.485118+00:00",
+      "extracted_lines": 3854
     }
   ]
 }

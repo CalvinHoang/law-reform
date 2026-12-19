@@ -157,22 +157,77 @@
   },
   "locked_parameters": [
     {
-      "name": "sil_spillover_central",
-      "value": 1.15,
-      "low": 0.85,
-      "high": 1.45,
-      "unit": "ratio_per_dollar_cut",
-      "source_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36",
-      "empirical_source": "IHACPA FY26-27 subacute bed-day benchmark vs NDIA DSW Cost Model"
-    },
-    {
       "name": "marginal_excess_burden",
       "value": 0.24,
       "low": 0.15,
       "high": 0.35,
       "unit": "ratio_per_dollar_tax",
-      "source_sha256": "b5ad6284938902fbb3dd90938c82e69a4edd3b646e06f671fc4083a3629da123",
-      "empirical_source": "Treasury Working Paper 2015-01 (Cao et al. 2015) central MEB"
+      "empirical_source": "Treasury Working Paper 2015-01 (Cao et al. 2015, p. 45 / L2723; midpoint of 21c flat & 27c progressive)",
+      "source_sha256": "8bc4d02caac56a5584f252cc5cbfd4d3191be45eace392b251445d325d8b4663",
+      "quoted_figure": "marginal excess burden for the labour income tax of 24 cents"
+    },
+    {
+      "name": "labour_reallocation_rate",
+      "value": 0.04,
+      "low": 0.0,
+      "high": 0.08,
+      "unit": "ratio_per_dollar_net_saving",
+      "empirical_source": "Generic prior (wide band [0.00, 0.08], midpoint 0.04): productivity gain from support-worker reallocation",
+      "source_class": "generic_prior"
+    },
+    {
+      "name": "carer_exit_penalty_rate",
+      "value": 0.28,
+      "low": 0.1,
+      "high": 0.46,
+      "unit": "ratio_per_dollar_spillover",
+      "empirical_source": "Generic prior (wide band [0.10, 0.46], midpoint 0.28): informal carer labour-force exit per dollar spillover",
+      "source_class": "generic_prior"
+    },
+    {
+      "name": "non_market_care_welfare_rate",
+      "value": 0.15,
+      "low": 0.05,
+      "high": 0.25,
+      "unit": "ratio_per_dollar_spillover",
+      "empirical_source": "Generic prior (wide band [0.05, 0.25], midpoint 0.15): non-market care quality welfare channel",
+      "source_class": "generic_prior"
+    },
+    {
+      "name": "accrual_timing_factor",
+      "value": 0.985,
+      "low": 0.97,
+      "high": 1.0,
+      "unit": "ratio_accrual_to_cash",
+      "empirical_source": "Generic prior (wide band [0.97, 1.00], midpoint 0.985): cash-to-accrual timing adjustment",
+      "source_class": "generic_prior"
+    },
+    {
+      "name": "cpi_deflator_annual",
+      "value": 0.028,
+      "low": 0.02,
+      "high": 0.035,
+      "unit": "annual_rate",
+      "empirical_source": "Generic prior (wide band [0.020, 0.035]): 2.8% p.a. CPI deflator pending hashed Budget BP1 CPI table",
+      "source_class": "generic_prior"
+    },
+    {
+      "name": "participant_departure_rate",
+      "value": 0.06,
+      "low": 0.03,
+      "high": 0.09,
+      "unit": "annual_exit_rate",
+      "empirical_source": "Generic prior (wide band [0.03, 0.09], midpoint 0.06): annual NDIS participant exit/attrition rate",
+      "source_class": "generic_prior"
+    },
+    {
+      "name": "sil_spillover_central",
+      "value": 1.15,
+      "low": 0.85,
+      "high": 1.45,
+      "unit": "ratio_per_dollar_cut",
+      "source_class": "generic_prior",
+      "empirical_source": "Derived prior (wide band [0.85, 1.45], midpoint 1.15): IHACPA subacute bed-day vs SIL average pending hashed IHACPA table"
     },
     {
       "name": "dsw_l1_award_hourly_rate",
@@ -181,6 +236,7 @@
       "high": 42.0,
       "unit": "aud_per_hour",
       "source_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36",
+      "quoted_figure": "$38.50",
       "empirical_source": "NDIS DSW Cost Model 2026-27 Table 1 (SCHADS L2.3)"
     },
     {
@@ -190,6 +246,7 @@
       "high": 10.0,
       "unit": "percent",
       "source_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+      "quoted_figure": "6% lower",
       "empirical_source": "Summary of NDIS Price Changes from 1 January 2027"
     }
   ],

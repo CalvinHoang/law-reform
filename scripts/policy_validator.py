@@ -760,7 +760,19 @@ def validate_raw_model_output(
     for p in params:
         psha = str(p.get("source_sha256", "")).strip()
         sclass = str(p.get("source_class", "")).strip()
-        provenance_ok = (bool(psha) and (psha in src_index)) or (sclass == "generic_prior")
+        quote = str(p.get("quoted_figure", "")).strip()
+        if sclass == "generic_prior":
+            provenance_ok = True
+        elif psha and psha in src_index and quote:
+            ext_rel = src_index[psha].get("extracted_path")
+            ext_path = ROOT / ext_rel if ext_rel else None
+            provenance_ok = bool(
+                ext_path
+                and ext_path.exists()
+                and quote in ext_path.read_text(encoding="utf-8", errors="ignore")
+            )
+        else:
+            provenance_ok = False
         ok_p = (
             isinstance(p.get("value"), (int, float))
             and isinstance(p.get("low"), (int, float))
@@ -772,8 +784,8 @@ def validate_raw_model_output(
         check(
             "parameters",
             ok_p,
-            f"{pkg} | Locked parameter '{p.get('name')}' bounded [{p.get('low')}..{p.get('high')}] with unit & source_sha256 or generic_prior",
-            f"value={p.get('value')}, sha='{psha[:12]}', source_class='{sclass}'",
+            f"{pkg} | Locked parameter '{p.get('name')}' bounded [{p.get('low')}..{p.get('high')}] with verbatim-verified source quote or generic_prior",
+            f"value={p.get('value')}, sha='{psha[:12]}', quote='{quote}', source_class='{sclass}'",
         )
 
     sens = data.get("parameter_sensitivities", [])

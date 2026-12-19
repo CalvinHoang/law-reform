@@ -74,7 +74,32 @@ def validate_idea_card(card: dict) -> list[str]:
         elif t == "boolean":
             if not isinstance(val, bool):
                 errors.append(f"Field '{k}' must be a boolean, got {type(val).__name__}")
+
+    if (
+        isinstance(card.get("gni_low_b"), (int, float))
+        and isinstance(card.get("gni_high_b"), (int, float))
+        and float(card["gni_low_b"]) > float(card["gni_high_b"])
+    ):
+        errors.append(f"gni_low_b ({card['gni_low_b']}) must be <= gni_high_b ({card['gni_high_b']})")
     return errors
+
+
+def is_high_variance(card: dict) -> bool:
+    """
+    Compute high-variance strictly from `gni_low_b` and `gni_high_b` (never self-labelled):
+    True when the range crosses zero OR when high >= 5x low (same sign, non-zero).
+    """
+    low = float(card["gni_low_b"])
+    high = float(card["gni_high_b"])
+    if low < 0.0 < high:
+        return True
+    if low > 0.0 and high >= 5.0 * low:
+        return True
+    if high < 0.0 and abs(low) >= 5.0 * abs(high):
+        return True
+    if low == 0.0 and high != 0.0:
+        return True
+    return False
 
 
 def compute_creativity_metrics(pkg_dir: Path) -> dict:
@@ -91,7 +116,7 @@ def compute_creativity_metrics(pkg_dir: Path) -> dict:
             cards.append(card)
 
     card_count = len(cards)
-    hv_count = sum(1 for c in cards if c.get("high_variance") is True)
+    hv_count = sum(1 for c in cards if not validate_idea_card(c) and is_high_variance(c))
     hv_share = round(hv_count / card_count, 4) if card_count > 0 else 0.0
 
     gate_log_path = pkg_dir / "gate_log.jsonl"

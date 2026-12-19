@@ -95,7 +95,7 @@ Depart from 2–5 only when the comparative-institutions test (M1) shows the mar
 ### Stage -1 — EXPLORE *(Unconstrained Idea Generation)*
 - The orchestrator spawns explorer subagents with **`references/explorer.md` only** (never pass `SKILL.md`, gate lists, or `references/gates_and_checklists.md` to explorer subagents).
 - Explorers emit one idea card per file in `packages/<pkg>/ideas/*.json` (validated against `schemas/idea_card.schema.json`).
-- Light screen ranks cards by rough leverage and advances a slate where **at least ~20%** are `high_variance: true`.
+- Light screen ranks cards by rough leverage and advances a slate where **at least ~20%** are high-variance (computed from `gni_low_b` and `gni_high_b`: `high >= 5x low` or range crosses zero, never self-labelled).
 - Rejected ideas are appended to `graveyard.jsonl` (`idea_id`, `reason`, `law_reference`, `date`) and re-reviewed when a later package touches the same statute.
 - Gate failures during VERIFY are logged to `packages/<pkg>/gate_log.jsonl` (`idea_id`, `gate`, `failed`, `resolution` ∈ `{redesigned, dropped, module}`), and creativity metrics are computed deterministically by `scripts/creativity_metrics.py` (never self-reported).
 - Stage 0 accepts **only** cards selected by the light screen.

@@ -63,21 +63,42 @@ class TestStructuralExploration(unittest.TestCase):
             "provision": "NDIS Act 2013 s 32K",
             "mechanism": "Replace negotiated SIL quotes with 5-tier prospective casemix benchmarks.",
             "rough_gni_sign": "positive",
-            "rough_gni_size_b": 6.5,
+            "gni_low_b": 4.0,
+            "gni_high_b": 8.0,
             "biggest_uncertainty": "Provider upward tier drift in Tiers 1-4.",
-            "high_variance": False,
         }
         valid_card_2 = {
             "idea_id": "direct_pay_open_rail",
             "provision": "NDIS Act 2013 s 43",
             "mechanism": "Replace plan-manager intermediaries with automatic real-time direct payment rails.",
             "rough_gni_sign": "positive",
-            "rough_gni_size_b": 12.0,
+            "gni_low_b": 2.0,
+            "gni_high_b": 12.0,
             "biggest_uncertainty": "Fraud rate under automated post-facto auditing.",
-            "high_variance": True,
+        }
+        valid_card_3 = {
+            "idea_id": "state_handback_experiment",
+            "provision": "NDIS Act 2013 s 25",
+            "mechanism": "Return early-intervention supports to state universal health/school systems.",
+            "rough_gni_sign": "uncertain",
+            "gni_low_b": -3.0,
+            "gni_high_b": 14.0,
+            "biggest_uncertainty": "State delivery capacity and cost-shifting.",
         }
         self.assertEqual(creativity_metrics.validate_idea_card(valid_card_1), [])
         self.assertEqual(creativity_metrics.validate_idea_card(valid_card_2), [])
+        self.assertEqual(creativity_metrics.validate_idea_card(valid_card_3), [])
+        # Computed high_variance (never self-labelled):
+        self.assertFalse(creativity_metrics.is_high_variance(valid_card_1))  # 8 < 5*4
+        self.assertTrue(creativity_metrics.is_high_variance(valid_card_2))   # 12 >= 5*2
+        self.assertTrue(creativity_metrics.is_high_variance(valid_card_3))   # crosses zero
+
+        # Self-declared high_variance boolean must be rejected by schema
+        self_labelled = dict(valid_card_1, high_variance=True)
+        self.assertGreater(len(creativity_metrics.validate_idea_card(self_labelled)), 0)
+        # Inverted range must be rejected
+        inverted = dict(valid_card_1, gni_low_b=10.0, gni_high_b=5.0)
+        self.assertGreater(len(creativity_metrics.validate_idea_card(inverted)), 0)
 
         bad_card = {"idea_id": "x", "provision": "s 1"}
         self.assertGreater(len(creativity_metrics.validate_idea_card(bad_card)), 0)

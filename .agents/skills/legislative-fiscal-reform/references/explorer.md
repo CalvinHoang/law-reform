@@ -27,8 +27,8 @@ Emit one JSON file per idea in `packages/<pkg>/ideas/<idea_id>.json` matching `s
   "provision": "Act Name s XX",
   "mechanism": "Concise description of the statutory change and economic channel",
   "rough_gni_sign": "positive",
-  "rough_gni_size_b": 10.0,
-  "biggest_uncertainty": "Single largest empirical or behavioural unknown",
-  "high_variance": true
+  "gni_low_b": 2.0,
+  "gni_high_b": 15.0,
+  "biggest_uncertainty": "Single largest empirical or behavioural unknown"
 }
 ```

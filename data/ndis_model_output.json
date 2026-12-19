@@ -165,8 +165,9 @@
       "low": 0.15,
       "high": 0.35,
       "unit": "ratio_per_dollar_tax",
-      "empirical_source": "Treasury Working Paper 2015-01 (Cao et al. 2015) central MEB",
-      "source_sha256": "b5ad6284938902fbb3dd90938c82e69a4edd3b646e06f671fc4083a3629da123"
+      "empirical_source": "Treasury Working Paper 2015-01 (Cao et al. 2015, p. 45 / L2723; midpoint of 21c flat & 27c progressive)",
+      "source_sha256": "8bc4d02caac56a5584f252cc5cbfd4d3191be45eace392b251445d325d8b4663",
+      "quoted_figure": "marginal excess burden for the labour income tax of 24 cents"
     },
     {
       "name": "labour_reallocation_rate",
@@ -210,8 +211,8 @@
       "low": 0.02,
       "high": 0.035,
       "unit": "annual_rate",
-      "empirical_source": "2026-27 Budget CPI deflator assumption (2.8% p.a.)",
-      "source_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36"
+      "empirical_source": "Generic prior (wide band [0.020, 0.035]): 2.8% p.a. CPI deflator pending hashed Budget BP1 CPI table",
+      "source_class": "generic_prior"
     },
     {
       "name": "participant_departure_rate",
@@ -228,8 +229,8 @@
       "low": 0.85,
       "high": 1.45,
       "unit": "ratio_per_dollar_cut",
-      "source_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36",
-      "empirical_source": "IHACPA FY26-27 subacute bed-day benchmark vs NDIA DSW Cost Model"
+      "source_class": "generic_prior",
+      "empirical_source": "Derived prior (wide band [0.85, 1.45], midpoint 1.15): IHACPA subacute bed-day vs SIL average pending hashed IHACPA table"
     },
     {
       "name": "dsw_l1_award_hourly_rate",
@@ -238,6 +239,7 @@
       "high": 42.0,
       "unit": "aud_per_hour",
       "source_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36",
+      "quoted_figure": "$38.50",
       "empirical_source": "NDIS DSW Cost Model 2026-27 Table 1 (SCHADS L2.3)"
     },
     {
@@ -247,6 +249,7 @@
       "high": 10.0,
       "unit": "percent",
       "source_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+      "quoted_figure": "6% lower",
       "empirical_source": "Summary of NDIS Price Changes from 1 January 2027"
     }
   ],

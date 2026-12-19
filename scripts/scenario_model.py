@@ -542,8 +542,9 @@ HEADLINE_LOCKED_PARAMETERS_SPEC = [
         "low": 0.15,
         "high": 0.35,
         "unit": "ratio_per_dollar_tax",
-        "source_id": "f2026l01268_es",
-        "empirical_source": "Treasury Working Paper 2015-01 (Cao et al. 2015) central MEB",
+        "source_id": "twp2015_01_cao_et_al_2015",
+        "quoted_figure": "marginal excess burden for the labour income tax of 24 cents",
+        "empirical_source": "Treasury Working Paper 2015-01 (Cao et al. 2015, p. 45 / L2723; midpoint of 21c flat & 27c progressive)",
     },
     {
         "name": "labour_reallocation_rate",
@@ -587,8 +588,8 @@ HEADLINE_LOCKED_PARAMETERS_SPEC = [
         "low": 0.020,
         "high": 0.035,
         "unit": "annual_rate",
-        "source_id": "ndis_dsw_cost_model_2026_27",
-        "empirical_source": "2026-27 Budget CPI deflator assumption (2.8% p.a.)",
+        "source_class": "generic_prior",
+        "empirical_source": "Generic prior (wide band [0.020, 0.035]): 2.8% p.a. CPI deflator pending hashed Budget BP1 CPI table",
     },
     {
         "name": "participant_departure_rate",
@@ -679,6 +680,7 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
         }
         if "source_id" in spec:
             entry["source_sha256"] = src_by_id[spec["source_id"]]["sha256"]
+            entry["quoted_figure"] = spec["quoted_figure"]
         else:
             entry["source_class"] = spec["source_class"]
         locked_parameters.append(entry)
@@ -691,8 +693,8 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
                 "low": SPILLOVER_PER_DOLLAR_CUT["core_sil"]["low"],
                 "high": SPILLOVER_PER_DOLLAR_CUT["core_sil"]["high"],
                 "unit": "ratio_per_dollar_cut",
-                "source_sha256": src_by_id["ndis_dsw_cost_model_2026_27"]["sha256"],
-                "empirical_source": "IHACPA FY26-27 subacute bed-day benchmark vs NDIA DSW Cost Model",
+                "source_class": "generic_prior",
+                "empirical_source": "Derived prior (wide band [0.85, 1.45], midpoint 1.15): IHACPA subacute bed-day vs SIL average pending hashed IHACPA table",
             },
             {
                 "name": "dsw_l1_award_hourly_rate",
@@ -701,6 +703,7 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
                 "high": 42.00,
                 "unit": "aud_per_hour",
                 "source_sha256": src_by_id["ndis_dsw_cost_model_2026_27"]["sha256"],
+                "quoted_figure": "$38.50",
                 "empirical_source": "NDIS DSW Cost Model 2026-27 Table 1 (SCHADS L2.3)",
             },
             {
@@ -710,6 +713,7 @@ def build_raw_model_output(manifest: dict, results: list[dict]) -> dict:
                 "high": 10.0,
                 "unit": "percent",
                 "source_sha256": src_by_id["ndis_price_changes_jan2027"]["sha256"],
+                "quoted_figure": "6% lower",
                 "empirical_source": "Summary of NDIS Price Changes from 1 January 2027",
             },
         ]
