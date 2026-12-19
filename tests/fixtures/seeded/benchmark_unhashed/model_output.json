@@ -1,0 +1,1288 @@
+{
+  "schema_version": "phase1_raw_v1",
+  "package_id": "ndis",
+  "status": "migrated_phase1_reference",
+  "frozen_policy_mode": true,
+  "metadata": {
+    "as_of_date": "2026-12-20",
+    "model_version": "v7_zero_double_counting_ihacpa_spillover",
+    "real_price_base": "FY2026-27",
+    "cpi_deflator_annual": 0.028,
+    "population_existing_residents_m": 27.4,
+    "nominal_gdp_fy26_b": 2900.0,
+    "nominal_gdp_growth": 0.054,
+    "budget_forward_estimates_fy27_fy30_b": [
+      53.7,
+      53.8,
+      54.3,
+      54.8
+    ],
+    "post_fe_baseline_drift": 0.055,
+    "already_booked_savings_deducted": true,
+    "already_booked_4yr_nominal_b": 37.8,
+    "baseline_source": "2026-27 Federal Budget Forward Estimates (BP1)",
+    "cgc_hfe_note": "State fiscal spillovers redistribute via CGC GST relativities with a 3-year lag.",
+    "excludes_second_round_macro_feedback": true,
+    "discount_schedule_type": "oia_standard_and_declining",
+    "oia_discount_rates_real": [
+      0.03,
+      0.07,
+      0.1
+    ],
+    "environmental_horizon_gt_30yr": false,
+    "contradicts_rationale_disclosure": "On narrow 10-year nominal fiscal outlays alone, S4 legal rationing (-$251B) exceeds S3-Realistic (-$158B), though IHACPA hospital and carer-exit spillovers reduce S4 GNI."
+  },
+  "register_currency": [
+    {
+      "register_id": "C2026C00517",
+      "title": "National Disability Insurance Scheme Act 2013 (Compilation No. 30)",
+      "compilation_date": "2026-12-01",
+      "isCurrent": true,
+      "source_sha256": "f1d523183ad4a18414d488a0109fa276ac49453e631275f399c05fe6ff34edce"
+    },
+    {
+      "register_id": "C2026A00066",
+      "title": "National Disability Insurance Scheme Amendment (Securing the NDIS for Future Generations) Act 2026 (No. 66, 2026)",
+      "compilation_date": "2026-08-20",
+      "isCurrent": true,
+      "source_sha256": "4a8003d78c5dd23692614f9bc08fee824909a83921c89714be194b0e29eeadcc"
+    }
+  ],
+  "stage_0_leverage": {
+    "reach": {
+      "score": 8.0,
+      "evidence_ref": "sources/manifest.json#ndis_act_2013_c30"
+    },
+    "exposure": {
+      "score": 7.5,
+      "evidence_ref": "sources/manifest.json#ndis_dsw_cost_model_2026_27"
+    },
+    "restrictiveness": {
+      "score": 6.5,
+      "evidence_ref": "sources/manifest.json#ndis_price_changes_jan2027"
+    },
+    "technology_flywheel": {
+      "score": 7.0,
+      "evidence_ref": "sources/manifest.json#f2026l01268_es"
+    }
+  },
+  "accounting_checks": {
+    "harberger_formula": "half_meb_times_delta_rev",
+    "meb_rate": 0.24,
+    "uses_meb_times_total_revenue": false,
+    "denominator_units": "per_existing_resident",
+    "worker_to_capita_bridge_applied": true,
+    "compliance_saving_added_to_gva": false,
+    "non_market_externalities_in_sna_gdp": false,
+    "temporary_flow_cumulated_without_attrition": false,
+    "reports_real_npv": true
+  },
+  "locked_parameters": [
+    {
+      "name": "sil_spillover_central",
+      "value": 1.15,
+      "low": 0.85,
+      "high": 1.45,
+      "unit": "ratio_per_dollar_cut",
+      "source_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36",
+      "empirical_source": "IHACPA FY26-27 subacute bed-day benchmark vs NDIA DSW Cost Model"
+    },
+    {
+      "name": "marginal_excess_burden",
+      "value": 0.24,
+      "low": 0.15,
+      "high": 0.35,
+      "unit": "ratio_per_dollar_tax",
+      "source_sha256": "b5ad6284938902fbb3dd90938c82e69a4edd3b646e06f671fc4083a3629da123",
+      "empirical_source": "Treasury Working Paper 2015-01 (Cao et al. 2015) central MEB"
+    },
+    {
+      "name": "dsw_l1_award_hourly_rate",
+      "value": 38.5,
+      "low": 36.0,
+      "high": 42.0,
+      "unit": "aud_per_hour",
+      "source_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36",
+      "empirical_source": "NDIS DSW Cost Model 2026-27 Table 1 (SCHADS L2.3)"
+    },
+    {
+      "name": "unreg_daily_life_price_diff_pct",
+      "value": 6.0,
+      "low": 4.0,
+      "high": 10.0,
+      "unit": "percent",
+      "source_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108",
+      "empirical_source": "Summary of NDIS Price Changes from 1 January 2027"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S0_budget_baseline",
+      "name": "S0: 2026-27 Budget Forward Estimates (Post-Securing Act)",
+      "is_baseline": true,
+      "fiscal_years": [
+        "FY27-28",
+        "FY28-29",
+        "FY29-30",
+        "FY30-31",
+        "FY31-32",
+        "FY32-33",
+        "FY33-34",
+        "FY34-35",
+        "FY35-36",
+        "FY36-37"
+      ],
+      "annual_flows_real_b": {
+        "fiscal_cash_cth_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fiscal_cash_state_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fiscal_accrual_cth_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fiscal_accrual_state_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gni_level_delta_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "net_debt_delta_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "annual_nominal_levels_b": {
+        "ndis_spend_b": [
+          53.7,
+          53.8,
+          54.3,
+          54.8,
+          57.81,
+          60.99,
+          64.34,
+          67.88,
+          71.61,
+          75.55
+        ],
+        "spillover_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "net_taxpayer_b": [
+          53.7,
+          53.8,
+          54.3,
+          54.8,
+          57.81,
+          60.99,
+          64.34,
+          67.88,
+          71.61,
+          75.55
+        ]
+      }
+    },
+    {
+      "id": "S1_market_pricing_admin",
+      "name": "S1: Schedule 4 Only (Realistic Pricing + Digital Direct-Pay)",
+      "is_baseline": false,
+      "fiscal_years": [
+        "FY27-28",
+        "FY28-29",
+        "FY29-30",
+        "FY30-31",
+        "FY31-32",
+        "FY32-33",
+        "FY33-34",
+        "FY34-35",
+        "FY35-36",
+        "FY36-37"
+      ],
+      "annual_flows_real_b": {
+        "fiscal_cash_cth_b": [
+          0.0,
+          1.284,
+          2.1386,
+          2.4761,
+          2.6773,
+          2.8918,
+          3.1096,
+          3.3464,
+          3.584,
+          3.8373
+        ],
+        "fiscal_cash_state_b": [
+          -0.0,
+          -0.0195,
+          -0.0284,
+          -0.0368,
+          -0.0358,
+          -0.0348,
+          -0.0339,
+          -0.0412,
+          -0.0401,
+          -0.039
+        ],
+        "fiscal_accrual_cth_b": [
+          0.0,
+          1.2648,
+          2.1065,
+          2.439,
+          2.6372,
+          2.8485,
+          3.063,
+          3.2962,
+          3.5302,
+          3.7798
+        ],
+        "fiscal_accrual_state_b": [
+          -0.0,
+          -0.0192,
+          -0.028,
+          -0.0363,
+          -0.0353,
+          -0.0343,
+          -0.0334,
+          -0.0406,
+          -0.0395,
+          -0.0384
+        ],
+        "gni_level_delta_b": [
+          0.0,
+          0.3486,
+          0.5829,
+          0.6727,
+          0.7296,
+          0.7902,
+          0.8517,
+          0.9139,
+          0.9811,
+          1.0526
+        ],
+        "net_debt_delta_b": [
+          -0.0,
+          -1.2646,
+          -2.1102,
+          -2.4393,
+          -2.6415,
+          -2.857,
+          -3.0757,
+          -3.3052,
+          -3.5439,
+          -3.7983
+        ]
+      },
+      "annual_nominal_levels_b": {
+        "ndis_spend_b": [
+          53.7,
+          52.48,
+          52.04,
+          52.11,
+          54.82,
+          57.67,
+          60.67,
+          63.82,
+          67.14,
+          70.63
+        ],
+        "spillover_b": [
+          0.0,
+          0.02,
+          0.03,
+          0.04,
+          0.04,
+          0.04,
+          0.04,
+          0.05,
+          0.05,
+          0.05
+        ],
+        "net_taxpayer_b": [
+          53.7,
+          52.5,
+          52.07,
+          52.15,
+          54.86,
+          57.71,
+          60.71,
+          63.87,
+          67.19,
+          70.68
+        ]
+      }
+    },
+    {
+      "id": "S2_access_means_bundled_only",
+      "name": "S2: Schedules 1 & 2 Only (Incremental Over Securing Act)",
+      "is_baseline": false,
+      "fiscal_years": [
+        "FY27-28",
+        "FY28-29",
+        "FY29-30",
+        "FY30-31",
+        "FY31-32",
+        "FY32-33",
+        "FY33-34",
+        "FY34-35",
+        "FY35-36",
+        "FY36-37"
+      ],
+      "annual_flows_real_b": {
+        "fiscal_cash_cth_b": [
+          0.0,
+          4.4942,
+          9.5573,
+          12.9882,
+          15.0162,
+          15.6263,
+          16.2598,
+          16.9049,
+          17.575,
+          18.274
+        ],
+        "fiscal_cash_state_b": [
+          -0.0,
+          -0.7588,
+          -1.6087,
+          -2.1816,
+          -2.4714,
+          -2.526,
+          -2.5843,
+          -2.6375,
+          -2.694,
+          -2.7532
+        ],
+        "fiscal_accrual_cth_b": [
+          0.0,
+          4.4268,
+          9.4139,
+          12.7933,
+          14.791,
+          15.3919,
+          16.0159,
+          16.6514,
+          17.3114,
+          17.9999
+        ],
+        "fiscal_accrual_state_b": [
+          -0.0,
+          -0.7474,
+          -1.5845,
+          -2.1488,
+          -2.4343,
+          -2.4881,
+          -2.5455,
+          -2.598,
+          -2.6536,
+          -2.7119
+        ],
+        "gni_level_delta_b": [
+          0.0,
+          0.8335,
+          1.7752,
+          2.415,
+          2.8206,
+          2.9608,
+          3.1056,
+          3.2564,
+          3.4124,
+          3.5749
+        ],
+        "net_debt_delta_b": [
+          -0.0,
+          -3.7354,
+          -7.9486,
+          -10.8066,
+          -12.5449,
+          -13.1003,
+          -13.6756,
+          -14.2674,
+          -14.881,
+          -15.5208
+        ]
+      },
+      "annual_nominal_levels_b": {
+        "ndis_spend_b": [
+          53.7,
+          49.18,
+          44.2,
+          40.69,
+          41.04,
+          43.05,
+          45.15,
+          47.37,
+          49.69,
+          52.12
+        ],
+        "spillover_b": [
+          0.0,
+          0.78,
+          1.7,
+          2.37,
+          2.76,
+          2.9,
+          3.05,
+          3.2,
+          3.36,
+          3.53
+        ],
+        "net_taxpayer_b": [
+          53.7,
+          49.96,
+          45.9,
+          43.06,
+          43.8,
+          45.95,
+          48.2,
+          50.57,
+          53.05,
+          55.65
+        ]
+      }
+    },
+    {
+      "id": "S3R_realistic_package",
+      "name": "S3-Realistic: Full Bill (Incremental + Bottom-Up Casemix SIL)",
+      "is_baseline": false,
+      "fiscal_years": [
+        "FY27-28",
+        "FY28-29",
+        "FY29-30",
+        "FY30-31",
+        "FY31-32",
+        "FY32-33",
+        "FY33-34",
+        "FY34-35",
+        "FY35-36",
+        "FY36-37"
+      ],
+      "annual_flows_real_b": {
+        "fiscal_cash_cth_b": [
+          0.0,
+          5.7004,
+          12.1311,
+          16.486,
+          19.0814,
+          19.8683,
+          20.6743,
+          21.5206,
+          22.3857,
+          23.2813
+        ],
+        "fiscal_cash_state_b": [
+          -0.0,
+          -1.0019,
+          -2.1386,
+          -2.8996,
+          -3.2952,
+          -3.3622,
+          -3.4316,
+          -3.5112,
+          -3.584,
+          -3.6579
+        ],
+        "fiscal_accrual_cth_b": [
+          0.0,
+          5.6149,
+          11.9492,
+          16.2387,
+          18.7952,
+          19.5702,
+          20.3642,
+          21.1978,
+          22.0499,
+          22.932
+        ],
+        "fiscal_accrual_state_b": [
+          -0.0,
+          -0.9869,
+          -2.1065,
+          -2.8561,
+          -3.2457,
+          -3.3118,
+          -3.3801,
+          -3.4585,
+          -3.5302,
+          -3.6031
+        ],
+        "gni_level_delta_b": [
+          0.0,
+          1.035,
+          2.1991,
+          2.9923,
+          3.4975,
+          3.6803,
+          3.8671,
+          4.0595,
+          4.261,
+          4.4703
+        ],
+        "net_debt_delta_b": [
+          -0.0,
+          -4.6984,
+          -9.9926,
+          -13.5865,
+          -15.7863,
+          -16.5061,
+          -17.2427,
+          -18.0094,
+          -18.8017,
+          -19.6233
+        ]
+      },
+      "annual_nominal_levels_b": {
+        "ndis_spend_b": [
+          53.7,
+          47.94,
+          41.48,
+          36.89,
+          36.5,
+          38.18,
+          39.94,
+          41.77,
+          43.69,
+          45.7
+        ],
+        "spillover_b": [
+          0.0,
+          1.03,
+          2.26,
+          3.15,
+          3.68,
+          3.86,
+          4.05,
+          4.26,
+          4.47,
+          4.69
+        ],
+        "net_taxpayer_b": [
+          53.7,
+          48.97,
+          43.74,
+          40.04,
+          40.18,
+          42.04,
+          43.99,
+          46.03,
+          48.16,
+          50.4
+        ]
+      }
+    },
+    {
+      "id": "S3R_upward_drift_sensitivity",
+      "name": "S3-Upward-Drift Sensitivity (+1 Tier SIL Drift Under Forward Risk)",
+      "is_baseline": false,
+      "fiscal_years": [
+        "FY27-28",
+        "FY28-29",
+        "FY29-30",
+        "FY30-31",
+        "FY31-32",
+        "FY32-33",
+        "FY33-34",
+        "FY34-35",
+        "FY35-36",
+        "FY36-37"
+      ],
+      "annual_flows_real_b": {
+        "fiscal_cash_cth_b": [
+          0.0,
+          5.4183,
+          11.5255,
+          15.6668,
+          18.1144,
+          18.8491,
+          19.6152,
+          20.3997,
+          21.2151,
+          22.0489
+        ],
+        "fiscal_cash_state_b": [
+          -0.0,
+          -0.9436,
+          -2.0061,
+          -2.7247,
+          -3.0982,
+          -3.1618,
+          -3.2282,
+          -3.2969,
+          -3.3675,
+          -3.4395
+        ],
+        "fiscal_accrual_cth_b": [
+          0.0,
+          5.337,
+          11.3527,
+          15.4318,
+          17.8427,
+          18.5664,
+          19.321,
+          20.0937,
+          20.8969,
+          21.7182
+        ],
+        "fiscal_accrual_state_b": [
+          -0.0,
+          -0.9294,
+          -1.976,
+          -2.6838,
+          -3.0517,
+          -3.1144,
+          -3.1798,
+          -3.2475,
+          -3.317,
+          -3.3879
+        ],
+        "gni_level_delta_b": [
+          0.0,
+          0.9887,
+          2.1037,
+          2.8609,
+          3.3371,
+          3.5071,
+          3.6844,
+          3.8656,
+          4.0544,
+          4.2476
+        ],
+        "net_debt_delta_b": [
+          -0.0,
+          -4.4747,
+          -9.5194,
+          -12.9421,
+          -15.0162,
+          -15.6873,
+          -16.3869,
+          -17.1028,
+          -17.8476,
+          -18.6094
+        ]
+      },
+      "annual_nominal_levels_b": {
+        "ndis_spend_b": [
+          53.7,
+          48.23,
+          42.12,
+          37.78,
+          37.58,
+          39.35,
+          41.19,
+          43.13,
+          45.15,
+          47.28
+        ],
+        "spillover_b": [
+          0.0,
+          0.97,
+          2.12,
+          2.96,
+          3.46,
+          3.63,
+          3.81,
+          4.0,
+          4.2,
+          4.41
+        ],
+        "net_taxpayer_b": [
+          53.7,
+          49.2,
+          44.24,
+          40.75,
+          41.03,
+          42.97,
+          45.0,
+          47.13,
+          49.35,
+          51.69
+        ]
+      }
+    },
+    {
+      "id": "S3_ceiling_package",
+      "name": "S3-Ceiling: Upper-Bound Parametric Stress Test",
+      "is_baseline": false,
+      "fiscal_years": [
+        "FY27-28",
+        "FY28-29",
+        "FY29-30",
+        "FY30-31",
+        "FY31-32",
+        "FY32-33",
+        "FY33-34",
+        "FY34-35",
+        "FY35-36",
+        "FY36-37"
+      ],
+      "annual_flows_real_b": {
+        "fiscal_cash_cth_b": [
+          0.0,
+          8.4436,
+          17.9602,
+          24.4115,
+          28.1073,
+          29.1186,
+          30.1642,
+          31.2383,
+          32.3438,
+          33.4907
+        ],
+        "fiscal_cash_state_b": [
+          -0.0,
+          -1.1868,
+          -2.5171,
+          -3.4242,
+          -3.8861,
+          -3.9719,
+          -4.0586,
+          -4.1459,
+          -4.2334,
+          -4.3209
+        ],
+        "fiscal_accrual_cth_b": [
+          0.0,
+          8.3169,
+          17.6907,
+          24.0453,
+          27.6857,
+          28.6818,
+          29.7117,
+          30.7697,
+          31.8586,
+          32.9883
+        ],
+        "fiscal_accrual_state_b": [
+          -0.0,
+          -1.169,
+          -2.4793,
+          -3.3729,
+          -3.8278,
+          -3.9123,
+          -3.9977,
+          -4.0837,
+          -4.1699,
+          -4.2561
+        ],
+        "gni_level_delta_b": [
+          0.0,
+          1.6996,
+          3.6193,
+          4.9176,
+          5.6938,
+          5.9289,
+          6.1731,
+          6.425,
+          6.6856,
+          6.9577
+        ],
+        "net_debt_delta_b": [
+          -0.0,
+          -7.2568,
+          -15.4431,
+          -20.9872,
+          -24.2212,
+          -25.1467,
+          -26.1056,
+          -27.0924,
+          -28.1104,
+          -29.1698
+        ]
+      },
+      "annual_nominal_levels_b": {
+        "ndis_spend_b": [
+          53.7,
+          45.12,
+          35.32,
+          28.28,
+          26.42,
+          27.56,
+          28.74,
+          29.98,
+          31.27,
+          32.61
+        ],
+        "spillover_b": [
+          0.0,
+          1.22,
+          2.66,
+          3.72,
+          4.34,
+          4.56,
+          4.79,
+          5.03,
+          5.28,
+          5.54
+        ],
+        "net_taxpayer_b": [
+          53.7,
+          46.34,
+          37.99,
+          32.01,
+          30.77,
+          32.12,
+          33.53,
+          35.01,
+          36.55,
+          38.16
+        ]
+      }
+    },
+    {
+      "id": "S4_10x_legal_only",
+      "name": "S4: 10x NDIS Cut \u2014 Legal Rationing Only (No Robotics)",
+      "is_baseline": false,
+      "fiscal_years": [
+        "FY27-28",
+        "FY28-29",
+        "FY29-30",
+        "FY30-31",
+        "FY31-32",
+        "FY32-33",
+        "FY33-34",
+        "FY34-35",
+        "FY35-36",
+        "FY36-37"
+      ],
+      "annual_flows_real_b": {
+        "fiscal_cash_cth_b": [
+          0.0,
+          14.0175,
+          29.8074,
+          40.5201,
+          46.3112,
+          47.6281,
+          48.9829,
+          50.3852,
+          51.811,
+          53.2778
+        ],
+        "fiscal_cash_state_b": [
+          -0.0,
+          -6.3035,
+          -13.4086,
+          -18.235,
+          -20.6932,
+          -21.1313,
+          -21.5809,
+          -22.0481,
+          -22.514,
+          -23.0005
+        ],
+        "fiscal_accrual_cth_b": [
+          0.0,
+          13.8072,
+          29.3603,
+          39.9123,
+          45.6165,
+          46.9136,
+          48.2481,
+          49.6294,
+          51.0338,
+          52.4786
+        ],
+        "fiscal_accrual_state_b": [
+          -0.0,
+          -6.2089,
+          -13.2075,
+          -17.9614,
+          -20.3828,
+          -20.8143,
+          -21.2572,
+          -21.7174,
+          -22.1763,
+          -22.6555
+        ],
+        "gni_level_delta_b": [
+          0.0,
+          0.3949,
+          0.8373,
+          1.134,
+          1.3789,
+          1.5024,
+          1.6299,
+          1.7609,
+          1.8993,
+          2.0375
+        ],
+        "net_debt_delta_b": [
+          -0.0,
+          -7.714,
+          -16.3988,
+          -22.2851,
+          -25.618,
+          -26.4968,
+          -27.4019,
+          -28.337,
+          -29.297,
+          -30.2773
+        ]
+      },
+      "annual_nominal_levels_b": {
+        "ndis_spend_b": [
+          53.7,
+          39.39,
+          22.8,
+          10.78,
+          6.09,
+          6.31,
+          6.53,
+          6.75,
+          6.99,
+          7.24
+        ],
+        "spillover_b": [
+          0.0,
+          6.48,
+          14.17,
+          19.81,
+          23.11,
+          24.26,
+          25.47,
+          26.75,
+          28.08,
+          29.49
+        ],
+        "net_taxpayer_b": [
+          53.7,
+          45.88,
+          36.97,
+          30.59,
+          29.2,
+          30.57,
+          32.0,
+          33.5,
+          35.08,
+          36.73
+        ]
+      }
+    },
+    {
+      "id": "S6_100x_repeal_equipment_only",
+      "name": "S6: 100x NDIS Cut \u2014 Repeal Chapter 3 (Equipment-Only)",
+      "is_baseline": false,
+      "fiscal_years": [
+        "FY27-28",
+        "FY28-29",
+        "FY29-30",
+        "FY30-31",
+        "FY31-32",
+        "FY32-33",
+        "FY33-34",
+        "FY34-35",
+        "FY35-36",
+        "FY36-37"
+      ],
+      "annual_flows_real_b": {
+        "fiscal_cash_cth_b": [
+          0.0,
+          15.5253,
+          33.0247,
+          44.8925,
+          51.2002,
+          52.5581,
+          53.9566,
+          55.3882,
+          56.8462,
+          58.3552
+        ],
+        "fiscal_cash_state_b": [
+          -0.0,
+          -8.4144,
+          -17.9034,
+          -24.3378,
+          -27.6148,
+          -28.204,
+          -28.8085,
+          -29.425,
+          -30.0507,
+          -30.6985
+        ],
+        "fiscal_accrual_cth_b": [
+          0.0,
+          15.2924,
+          32.5294,
+          44.2191,
+          50.4322,
+          51.7697,
+          53.1472,
+          54.5574,
+          55.9935,
+          57.4799
+        ],
+        "fiscal_accrual_state_b": [
+          -0.0,
+          -8.2882,
+          -17.6348,
+          -23.9728,
+          -27.2006,
+          -27.781,
+          -28.3763,
+          -28.9836,
+          -29.5999,
+          -30.238
+        ],
+        "gni_level_delta_b": [
+          0.0,
+          -0.365,
+          -0.779,
+          -1.0593,
+          -1.1282,
+          -1.078,
+          -1.0249,
+          -0.9693,
+          -0.9115,
+          -0.8517
+        ],
+        "net_debt_delta_b": [
+          -0.0,
+          -7.1109,
+          -15.1213,
+          -20.5546,
+          -23.5854,
+          -24.3541,
+          -25.1481,
+          -25.9632,
+          -26.7955,
+          -27.6567
+        ]
+      },
+      "annual_nominal_levels_b": {
+        "ndis_spend_b": [
+          53.7,
+          37.84,
+          19.4,
+          6.03,
+          0.63,
+          0.65,
+          0.66,
+          0.68,
+          0.71,
+          0.73
+        ],
+        "spillover_b": [
+          0.0,
+          8.65,
+          18.92,
+          26.44,
+          30.84,
+          32.38,
+          34.0,
+          35.7,
+          37.48,
+          39.36
+        ],
+        "net_taxpayer_b": [
+          53.7,
+          46.49,
+          38.32,
+          32.46,
+          31.47,
+          33.03,
+          34.66,
+          36.38,
+          38.19,
+          40.08
+        ]
+      }
+    }
+  ],
+  "debt_valuation_inputs": {
+    "real_interest_rate": 0.025,
+    "future_tax_meb": 0.24,
+    "discount_rate_real": 0.07
+  },
+  "distribution_inputs": {
+    "methodology_caveat": "Illustrative parametric incidence pending PBO/Scheme Actuary microsimulation.",
+    "quintile_raw_flows_real_m": {
+      "Q1": {
+        "direct_transfer_delta_m": -420.0,
+        "tax_meb_benefit_m": 180.0,
+        "households_k": 2100.0
+      },
+      "Q2": {
+        "direct_transfer_delta_m": -310.0,
+        "tax_meb_benefit_m": 290.0,
+        "households_k": 2100.0
+      },
+      "Q3": {
+        "direct_transfer_delta_m": -180.0,
+        "tax_meb_benefit_m": 460.0,
+        "households_k": 2100.0
+      },
+      "Q4": {
+        "direct_transfer_delta_m": -90.0,
+        "tax_meb_benefit_m": 720.0,
+        "households_k": 2100.0
+      },
+      "Q5": {
+        "direct_transfer_delta_m": -40.0,
+        "tax_meb_benefit_m": 1350.0,
+        "households_k": 2100.0
+      }
+    }
+  },
+  "module_ledger_inputs": [
+    {
+      "module_id": "M_foundational_supports_iga",
+      "risk_addressed": "Transition gap for exiting s 25 early-intervention cohorts",
+      "enabled_by_default": false,
+      "annual_gni_cost_real_b": [
+        -0.35,
+        -0.35,
+        -0.35,
+        -0.35,
+        -0.35,
+        -0.35,
+        -0.35,
+        -0.35,
+        -0.35,
+        -0.35
+      ],
+      "annual_fiscal_cost_real_b": [
+        -1.2,
+        -1.2,
+        -1.2,
+        -1.2,
+        -1.2,
+        -1.2,
+        -1.2,
+        -1.2,
+        -1.2,
+        -1.2
+      ]
+    },
+    {
+      "module_id": "M_thin_market_mmm4_7_floor",
+      "risk_addressed": "Regional and remote provider exit in MMM 4-7 thin markets",
+      "enabled_by_default": false,
+      "annual_gni_cost_real_b": [
+        -0.12,
+        -0.12,
+        -0.12,
+        -0.12,
+        -0.12,
+        -0.12,
+        -0.12,
+        -0.12,
+        -0.12,
+        -0.12
+      ],
+      "annual_fiscal_cost_real_b": [
+        -0.4,
+        -0.4,
+        -0.4,
+        -0.4,
+        -0.4,
+        -0.4,
+        -0.4,
+        -0.4,
+        -0.4,
+        -0.4
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "unregistered_daily_life_price_reduction_pct",
+      "model_value_ref": "locked_parameters.unreg_daily_life_price_diff_pct",
+      "source_sha256": "",
+      "quoted_figure": "6% lower",
+      "upper_bound": 10.0
+    },
+    {
+      "metric": "dsw_l1_award_hourly_rate_aud",
+      "model_value_ref": "locked_parameters.dsw_l1_award_hourly_rate",
+      "source_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36",
+      "quoted_figure": "$38.50",
+      "upper_bound": 45.0
+    }
+  ],
+  "claim_table_checks": [
+    {
+      "doc": "reforms/scenario_matrix.md",
+      "scenario_id": "S3R_realistic_package",
+      "metric": "cumulative_10y_saving_nominal_b",
+      "claimed_value_b": 158.0,
+      "tolerance_pct": 0.5
+    },
+    {
+      "doc": "reforms/scenario_matrix.md",
+      "scenario_id": "S2_access_means_bundled_only",
+      "metric": "cumulative_10y_saving_nominal_b",
+      "claimed_value_b": 125.0,
+      "tolerance_pct": 0.5
+    }
+  ],
+  "prose_ranking_claims": [
+    {
+      "doc": "reforms/scenario_matrix.md",
+      "winner": "S3R_realistic_package",
+      "loser": "S4_10x_legal_only",
+      "metric": "gni_npv_7pct_b",
+      "statement": "S3-Realistic beats S4 legal rationing on 10-year real GNI NPV once spillovers are counted."
+    }
+  ]
+}
