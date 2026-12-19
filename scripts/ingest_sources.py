@@ -193,28 +193,74 @@ def extract_xlsx_to_csv(xlsx_path: Path, csv_path: Path) -> tuple[str, int]:
 
 
 def verify_manifest() -> int:
-    """Offline SHA-256 verification of all sources in sources/manifest.json."""
+    """
+    Offline SHA-256 verification of all raw sources AND re-extraction integrity
+    check (re-extracts .docx, .csv, .pdf from sources/raw/ using the canonical
+    extractors and fails on any difference against sources/extracted/).
+    """
+    import tempfile
+
     if not MANIFEST_PATH.exists():
         print(f"[FAIL] Missing {MANIFEST_PATH}")
         return 1
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     sources = manifest.get("sources", [])
     failures = []
-    for s in sources:
-        raw_path = ROOT / s["local_path"]
-        if not raw_path.exists():
-            failures.append(f"MISSING raw file: {s['local_path']}")
-            continue
-        actual = sha256_file(raw_path)
-        if actual != s["sha256"]:
-            failures.append(f"HASH MISMATCH {s['id']}: {actual} != {s['sha256']}")
-        if s.get("extracted_path") and not (ROOT / s["extracted_path"]).exists():
-            failures.append(f"MISSING extracted file: {s['extracted_path']}")
+    reextracted_count = 0
+
+    with tempfile.TemporaryDirectory() as td:
+        td_path = Path(td)
+        for s in sources:
+            raw_path = ROOT / s["local_path"]
+            if not raw_path.exists():
+                failures.append(f"MISSING raw file: {s['local_path']}")
+                continue
+            actual = sha256_file(raw_path)
+            if actual != s["sha256"]:
+                failures.append(f"HASH MISMATCH {s['id']}: {actual} != {s['sha256']}")
+                continue
+            ext_rel = s.get("extracted_path")
+            if not ext_rel:
+                continue
+            ext_path = ROOT / ext_rel
+            if not ext_path.exists():
+                failures.append(f"MISSING extracted file: {ext_rel}")
+                continue
+
+            fmt = s.get("format")
+            disk_lf = ext_path.read_bytes().replace(b"\r\n", b"\n")
+            if fmt == "csv":
+                raw_lf = raw_path.read_bytes().replace(b"\r\n", b"\n")
+                if raw_lf != disk_lf:
+                    failures.append(f"RE-EXTRACT MISMATCH {s['id']} (.csv): extracted differs from raw")
+                else:
+                    reextracted_count += 1
+            elif fmt == "docx":
+                tmp_txt = td_path / f"{s['id']}.txt"
+                extract_docx_to_txt(raw_path, tmp_txt)
+                re_lf = tmp_txt.read_bytes().replace(b"\r\n", b"\n")
+                if re_lf != disk_lf:
+                    failures.append(f"RE-EXTRACT MISMATCH {s['id']} (.docx): extracted differs from raw")
+                else:
+                    reextracted_count += 1
+            elif fmt == "pdf":
+                try:
+                    import pypdf
+
+                    reader = pypdf.PdfReader(str(raw_path))
+                    re_lf = ("\n".join(p.extract_text() or "" for p in reader.pages)).replace("\r\n", "\n").encode("utf-8")
+                    if re_lf != disk_lf:
+                        failures.append(f"RE-EXTRACT MISMATCH {s['id']} (.pdf): extracted differs from raw")
+                    else:
+                        reextracted_count += 1
+                except ImportError:
+                    failures.append(f"RE-EXTRACT BLOCKED {s['id']} (.pdf): pypdf not installed")
+
     if failures:
         for f in failures:
             print(f"[FAIL] {f}")
         return 1
-    print(f"MANIFEST VERIFIED ({len(sources)} primary sources matched SHA-256).")
+    print(f"MANIFEST VERIFIED ({len(sources)} raw SHA-256 matched, {reextracted_count} extracted files re-extracted & verified).")
     return 0
 
 

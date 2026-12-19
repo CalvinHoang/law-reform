@@ -18,8 +18,8 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Install pytest
-        run: python -m pip install --upgrade pip pytest
+      - name: Install pytest & pypdf
+        run: python -m pip install --upgrade pip pytest pypdf
 
       - name: Run full pytest suite (gates, real code mutations, seeded regressions, frozen hashes, wiring)
         run: pytest -q

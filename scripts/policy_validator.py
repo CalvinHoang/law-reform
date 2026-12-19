@@ -645,18 +645,20 @@ def validate_raw_model_output(
                     f"{pkg} | {sid}[{t}] net_debt_delta_b ({rep_debt_t}) matches -(debt_repay_share * net_fiscal) ({exp_debt_t:.4f})",
                 )
 
-            # Recompute headline GNI = meb_term + realloc_term - carer_term (SNA only)
+            # Recompute headline GNI = meb_term + offshore_interest + realloc_term - transition_loss - carer_term (SNA only)
+            rep_offshore = float(fl.get("offshore_interest_gain_b", [0.0] * n)[t])
             rep_realloc = float(fl["realloc_term_b"][t])
+            rep_trans = float(fl.get("transition_loss_b", [0.0] * n)[t])
             rep_carer = float(fl["carer_term_b"][t])
             rep_gni = float(fl["gni_level_delta_b"][t])
             rep_non_market = float(fl["welfare_non_market_b"][t])
-            exp_gni = rep_meb_t + rep_realloc - rep_carer
+            exp_gni = rep_meb_t + rep_offshore + rep_realloc - rep_trans - rep_carer
             if abs(rep_gni - exp_gni) > 0.005:
                 # Distinguish SNA-boundary leak (welfare_non_market included in GNI) vs double counting
                 if abs(rep_non_market) > 0.005 and abs(rep_gni - (exp_gni + rep_non_market)) <= 0.005:
                     sna_errs.append(f"{sid}[{t}]: non-market welfare ({rep_non_market}) included in SNA GNI ({rep_gni})")
                 else:
-                    dc_errs.append(f"{sid}[{t}]: gni={rep_gni} != meb+realloc-carer={exp_gni:.4f}")
+                    dc_errs.append(f"{sid}[{t}]: gni={rep_gni} != meb+offshore+realloc-trans-carer={exp_gni:.4f}")
 
             # Recompute per-existing-resident AUD using sourced ABS ERP
             rep_per_res = float(fl["gni_per_existing_resident_aud"][t])

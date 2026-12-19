@@ -1,15 +1,19 @@
 """
-Single Data-Entry Gate (`get` & `assumption`) + Whole-File AST Literal Ban
+Single Data-Entry Gate (`get`, `assumption`, `derive`, `band_from_bounds`)
++ Whole-File AST Literal Ban (No Bypasses)
 ==========================================================================
 Numbers may enter a model module ONLY through:
-  1. `get(source_id, location, unit=...)` — reads directly from a SHA-256-verified
-     file in `sources/extracted/` and attaches source provenance + reference period.
+  1. `get(source_id, location, unit=...)` — reads a single value directly from
+     a SHA-256-verified primary source. Cannot accept typed low/high bounds.
   2. `assumption(name, low=..., central=..., high=..., unit=..., expires=..., rationale=...)`
-     — declares an explicitly banded, expiring assumption when no primary source exists.
+     — declares an explicitly banded, non-expired assumption. Raises ValueError
+     if `expires < as_of`.
+  3. `derive(formula, inputs, unit=...)` / `band_from_bounds(low_band, high_band, ...)`
+     — constructs derived `Band` quantities strictly from existing `Band` inputs.
 
-`check_no_unwrapped_literals(src)` AST-scans an entire model module and fails on
-any numeric literal outside `get(...)`, `assumption(...)`, `{0, 1}`, unit scaling,
-`round(..., ndigits)`, `range(...)`, or subscript indices.
+`Band(...)` may ONLY be constructed inside `core/`. `check_no_unwrapped_literals`
+scans every `scripts/*model*.py` and `packages/**/*.py` module and fails on any
+direct `Band(...)` call or unwrapped numeric literal.
 """
 
 from __future__ import annotations
@@ -26,7 +30,8 @@ from .band import Band
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_BARE_LITERALS = {0, 1, 0.0, 1.0, 1e9, 1000, 1000.0, 100, 100.0}
-DATA_ENTRY_CALLS = {"get", "assumption", "Band", "range"}
+# Band(...) is intentionally EXCLUDED here — Band may only be constructed inside core/!
+DATA_ENTRY_CALLS = {"get", "assumption", "range"}
 
 
 def _sha256_file(path: Path) -> str:
@@ -42,13 +47,13 @@ def get(
     location: dict,
     *,
     unit: str,
-    low: float | None = None,
-    high: float | None = None,
     root: Path = ROOT,
 ) -> Band:
     """
     Fetch a numeric value directly from a SHA-256-verified primary source in
-    `sources/manifest.json` and return it as a `Band` with full provenance.
+    `sources/manifest.json`. Cannot accept typed `low`/`high` bounds: a band
+    around a sourced value must come from a second `get()` via `band_from_bounds`
+    or from a named `assumption()` via `derive()`.
     """
     manifest_path = root / "sources" / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -87,12 +92,10 @@ def get(
     else:
         raise ValueError(f"Unsupported location type: {loc_type!r}")
 
-    lo = val if low is None else float(low)
-    hi = val if high is None else float(high)
     return Band(
-        low=lo,
+        low=val,
         central=val,
-        high=hi,
+        high=val,
         unit=unit,
         provenance={
             "kind": "sourced",
@@ -115,12 +118,16 @@ def assumption(
     expires: str,
     rationale: str,
     source_class: str = "generic_prior",
+    as_of: date | None = None,
 ) -> Band:
     """
     Declare a banded, expiring assumption when a figure cannot be fetched from
-    a primary source. Validates ISO expiry date and [low <= central <= high].
+    a primary source. Raises ValueError if expired (`expires < as_of`) or invalid.
     """
-    date.fromisoformat(expires)  # raises ValueError on invalid ISO date
+    exp_date = date.fromisoformat(expires)
+    today = as_of or date.today()
+    if exp_date < today:
+        raise ValueError(f"Expired assumption '{name}': expires={expires} < as_of={today.isoformat()}")
     if not rationale or len(rationale.strip()) < 5:
         raise ValueError(f"Assumption '{name}' requires a non-empty rationale")
     return Band(
@@ -138,33 +145,105 @@ def assumption(
     )
 
 
+def band_from_bounds(
+    low_band: Band,
+    high_band: Band,
+    *,
+    unit: str,
+    central_band: Band | None = None,
+    formula: str = "midpoint_of_sourced_bounds",
+) -> Band:
+    """Combine two sourced Bands into a range Band with full dual-source provenance."""
+    lo = float(low_band.low)
+    hi = float(high_band.high)
+    cen = float(central_band.central) if central_band is not None else round((lo + hi) / 2.0, 6)
+    return Band(
+        low=lo,
+        central=cen,
+        high=hi,
+        unit=unit,
+        provenance={
+            "kind": "derived",
+            "formula": formula,
+            "low_provenance": low_band.provenance,
+            "high_provenance": high_band.provenance,
+            **({"central_provenance": central_band.provenance} if central_band is not None else {}),
+        },
+    )
+
+
+def derive(formula: str, inputs: list[Band], *, unit: str) -> Band:
+    """Derive a new Band from existing Bands with recorded formula & provenance."""
+    if not inputs:
+        raise ValueError("derive() requires at least one Band input")
+    if formula == "multiply":
+        lo = cen = hi = 1.0
+        for b in inputs:
+            lo *= b.low
+            cen *= b.central
+            hi *= b.high
+    elif formula == "sum":
+        lo = sum(b.low for b in inputs)
+        cen = sum(b.central for b in inputs)
+        hi = sum(b.high for b in inputs)
+    elif formula == "divide":
+        if len(inputs) != 2 or inputs[1].low <= 0:
+            raise ValueError("divide requires 2 positive-denominator Bands")
+        a, b = inputs
+        lo = a.low / b.high
+        cen = a.central / b.central
+        hi = a.high / b.low
+    else:
+        raise ValueError(f"Unsupported derive formula: {formula!r}")
+    return Band(
+        low=round(lo, 6),
+        central=round(cen, 6),
+        high=round(hi, 6),
+        unit=unit,
+        provenance={
+            "kind": "derived",
+            "formula": formula,
+            "inputs": [b.provenance for b in inputs],
+        },
+    )
+
+
 def check_no_unwrapped_literals(src_text: str) -> list[str]:
     """
-    Whole-file AST literal ban for model modules:
-    Fails on any numeric literal outside `get(...)`, `assumption(...)`, `Band(...)`,
-    `range(...)`, `round(..., ndigits)`, subscript indices, `{0, 1}`, and unit scaling.
+    Whole-file AST literal & Band-bypass ban for model modules:
+    1. Rejects any direct `Band(...)` call outside `core/`.
+    2. Rejects any numeric literal outside `get(...)`, `assumption(...)`,
+       `range(...)`, `round(..., ndigits)`, subscript indices, `{0, 1}`, and
+       unit scaling `{100, 1000, 1e9}`.
     """
     tree = ast.parse(src_text)
     exempt_ids: set[int] = set()
+    violations: list[str] = []
 
     for node in ast.walk(tree):
-        # Exempt everything inside get(...), assumption(...), Band(...), range(...)
         if isinstance(node, ast.Call):
             fname = None
             if isinstance(node.func, ast.Name):
                 fname = node.func.id
             elif isinstance(node.func, ast.Attribute):
                 fname = node.func.attr
-            if fname in DATA_ENTRY_CALLS:
+            if fname == "Band":
+                violations.append(
+                    f"Line {node.lineno}: direct Band(...) construction forbidden outside core/ (use get/assumption/derive)"
+                )
+            elif fname in DATA_ENTRY_CALLS:
                 for sub in ast.walk(node):
                     exempt_ids.add(id(sub))
             elif fname == "round" and len(node.args) == 2:
                 exempt_ids.add(id(node.args[1]))
+            elif fname == "dumps":
+                for kw in node.keywords:
+                    if kw.arg == "indent":
+                        exempt_ids.add(id(kw.value))
         elif isinstance(node, ast.Subscript):
             for sub in ast.walk(node.slice):
                 exempt_ids.add(id(sub))
 
-    violations: list[str] = []
     for node in ast.walk(tree):
         if (
             isinstance(node, ast.Constant)

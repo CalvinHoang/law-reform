@@ -82,9 +82,14 @@ class TestWiring(unittest.TestCase):
             )
 
     def test_scenario_model_raw_builder_and_cli_checks(self) -> None:
-        # Exercise scenario_model raw builder in memory (without mutating tracked files)
-        results = [scenario_model.evaluate_scenario(sc) for sc in scenario_model.SCENARIOS]
-        self.assertEqual(len(results), len(scenario_model.SCENARIOS))
+        # Run scenario_model --check (verifies freshness of committed JSON against unified model)
+        p0 = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "scenario_model.py"), "--check"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(p0.returncode, 0, f"scenario_model --check failed:\n{p0.stdout}\n{p0.stderr}")
 
         # Run offline primary-source SHA-256 verification
         p1 = subprocess.run(
