@@ -1,41 +1,28 @@
-# NDIS Spend Decomposition & Rebased 2026–27 Budget Scenario Matrix (v6)
+# NDIS Incremental Scenario Matrix (v7 — Zero Double-Counting vs. 2026–27 Budget)
 
-> **Rebased Counterfactual (`S0`):** Rebased directly to the **2026–27 Federal Budget Forward Estimates** (already incorporating *Securing the NDIS for Future Generations Act 2026*): **\$53.7B (FY27), \$53.8B (FY28), \$54.3B (FY29), \$54.8B (FY30)**, drifting at **5.5%** nominal from FY31–FY36 (**\$614.8B** cumulative 10-year baseline). Every saving below is **strictly incremental beyond already-legislated 2026 reforms**.
-> **Bottom-Up 5-Tier Casemix SIL:** Schedule 3 SIL spend is computed directly from Rule 2 tier prices (`$160k, $215k, $295k, $385k, $520k` × `1.03` blended regional loading) × **36,874** SIL residents: **\$11.87B** (`S3-Realistic`, avg \$321,875/resident) and **\$10.10B** (`S3-Ceiling`, avg \$273,774/resident).
-> **Exogenous `s 34AA(1)` Benchmark:** `0.75 × 4.0% award wages + 0.25 × 2.8% CPI + 1.4% population = 5.10%` nominal/yr (parliamentary remediation trigger fires above **7.10%**).
-
----
-
-## 1. Bottom-Up 5-Tier Casemix SIL Derivation (`36,874` Residents, Baseline = \$16.60B)
-
-| Casemix Tier (Rule 2) | Base Price | Blended w/ MMM 4–7 (+3%) | `S3-Realistic` Share | `S3-Ceiling` Share |
-| :--- | :---: | :---: | :---: | :---: |
-| `tier_1_lower_shared` | \$160,000 | \$164,800 | 10% | 22% |
-| `tier_2_standard_shared` | \$215,000 | \$221,450 | 22% | 32% |
-| `tier_3_high_intensity_shared` | \$295,000 | \$303,850 | 32% | 26% |
-| `tier_4_complex_clinical_behav` | \$385,000 | \$396,550 | 24% | 14% |
-| `tier_5_acute_life_sustaining` | \$520,000 | \$535,600 | 12% | 6% |
-| **Weighted Average / Total SIL Spend** | — | **\$321,875** *(Realistic)* / **\$273,774** *(Ceiling)* | **\$11.87B** (-28.5%) | **\$10.10B** (-39.2%) |
+> **Zero Double-Counting Counterfactual (`S0`):** First deducts the already-booked *Securing the NDIS Act 2026* savings (~\$37.8B over 4 years in the 2026–27 Budget FE: \$51.48B FY26 actual → **\$44.12B** real post-Securing-Act equivalent), then applies our Bill's incremental cuts strictly against the **\$614.8B** 10-year Budget FE path (`$53.7B–$54.8B` FY27–FY30 + 5.5% drift FY31–FY36).
+> **Bottom-Up 5-Tier Casemix SIL (Illustrative Assumptions Pending NDIA Microdata):** Computed from Rule 2 tier prices × 36,874 residents: **\$11.87B** (`S3-Realistic`, 10/22/32/24/12% assumed split), **\$12.67B** (`+1 Tier Upward Drift` sensitivity), and **\$10.10B** (`S3-Ceiling`, 22/32/26/14/6% assumed split) vs. **\$15.27B** post-Securing-Act SIL.
 
 ---
 
-## 2. Rebased Scenario Matrix (Incremental Beyond 2026–27 Budget Forward Estimates)
+## 1. Incremental Scenario Matrix (FY 2026–27 to FY 2035–36, Zero Double-Counting)
 
-| Scenario | Steady-State NDIS (2026 \$) | Steady-State Spillover [Low–High] | **Steady-State Net Cost** | **Net Cut vs FY26** | Post-FE CAGR | **FY36 NDIS % GDP** | **10-Yr Ramped Net (FY27–36)** | **Incremental 10-Yr Saving vs Budget S0** |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **S0: 2026-27 Budget Forward Estimates Baseline** | \$51.48B (--0.0%) | +\$0.00B [\$0.00–\$0.00B] | **\$51.48B** | **--0.0% (1.00×)** | 5.5% | 1.54% | **\$615B** | **—** |
-| **S1: Schedule 4 Only (Pricing, Shared Savings & Direct-Pay)** | \$45.16B (-12.3%) | +\$0.17B [\$0.11–\$0.24B] | **\$45.33B** | **-11.9% (1.14×)** | 5.0% | 1.31% | **\$546B** | **-\$69B** |
-| **S2: Schedules 1 & 2 Only (Access Reset, Means-Test & Bundled Allowances)** | \$29.34B (-43.0%) | +\$2.61B [\$1.48–\$4.04B] | **\$31.95B** | **-37.9% (1.61×)** | 4.8% | 0.84% | **\$420B** | **-\$195B** |
-| **S3-Realistic: Full Bill (Sch 1-5, Bottom-Up Casemix SIL)** | \$25.44B (-50.6%) | +\$3.26B [\$1.96–\$4.95B] | **\$28.70B** | **-44.2% (1.79×)** | 4.6% | 0.72% | **\$388B** | **-\$227B** |
-| **S3-Ceiling: Upper-Bound Parametric Stress Test (Bottom-Up Casemix SIL)** | \$18.59B (-63.9%) | +\$3.40B [\$2.03–\$5.16B] | **\$21.99B** | **-57.3% (2.34×)** | 4.3% | 0.52% | **\$323B** | **-\$292B** |
-| **S4: 10x NDIS Cut — Legal/Fiscal Rationing Only (No Robotics)** | \$5.23B (-89.8%) | +\$15.56B [\$10.32–\$22.43B] | **\$20.79B** | **-59.6% (2.48×)** | 3.5% | 0.14% | **\$313B** | **-\$302B** |
-| **S6: 100x NDIS Cut — Repeal Chapter 3 (Equipment-Only Grant Fund)** | \$0.52B (-99.0%) | +\$20.70B [\$13.93–\$29.63B] | **\$21.22B** | **-58.8% (2.43×)** | 3.0% | 0.01% | **\$318B** | **-\$296B** |
+| Scenario | Steady-State NDIS (Post-Securing FY26 \$) | Spillover [Low–High] | **Steady-State Net [Low–High]** | **Inc. Net Cut vs S0** | **FY36 NDIS % GDP** | **10-Yr Ramped Net** | **Incremental 10-Yr Saving vs Budget S0** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **S0: 2026-27 Budget Forward Estimates (Post-Securing Act)** | \$44.12B (-0.0%) | +\$0.00B [\$0.00–\$0.00B] | **\$44.12B** [\$44.12–\$44.12B] | **-0.0%** | 1.54% | **\$615B** | **—** |
+| **S1: Schedule 4 Only (Realistic Pricing + Digital Direct-Pay)** | \$41.96B (-4.9%) | +\$0.03B [\$0.02–\$0.05B] | **\$41.99B** [\$41.98–\$42.01B] | **-4.8%** | 1.44% | **\$585B** | **-\$29B** |
+| **S2: Schedules 1 & 2 Only (Incremental Over Securing Act)** | \$31.50B (-28.6%) | +\$2.12B [\$1.36–\$3.18B] | **\$33.62B** [\$32.86–\$34.68B] | **-23.8%** | 1.06% | **\$490B** | **-\$125B** |
+| **S3-Realistic: Full Bill (Incremental + Bottom-Up Casemix SIL)** | \$28.10B (-36.3%) | +\$2.82B [\$1.88–\$4.06B] | **\$30.92B** [\$29.98–\$32.16B] | **-29.9%** | 0.93% | **\$457B** | **-\$158B** |
+| **S3-Upward-Drift Sensitivity (+1 Tier SIL Drift Under Forward Risk)** | \$28.90B (-34.5%) | +\$2.65B [\$1.76–\$3.86B] | **\$31.55B** [\$30.66–\$32.76B] | **-28.5%** | 0.96% | **\$465B** | **-\$150B** |
+| **S3-Ceiling: Upper-Bound Parametric Stress Test** | \$20.40B (-53.8%) | +\$3.33B [\$2.21–\$4.82B] | **\$23.73B** [\$22.61–\$25.22B] | **-46.2%** | 0.66% | **\$376B** | **-\$239B** |
+| **S4: 10x NDIS Cut — Legal Rationing Only (No Robotics)** | \$4.74B (-89.3%) | +\$17.72B [\$12.40–\$23.82B] | **\$22.46B** [\$17.14–\$28.56B] | **-49.1%** | 0.15% | **\$364B** | **-\$251B** |
+| **S6: 100x NDIS Cut — Repeal Chapter 3 (Equipment-Only)** | \$0.49B (-98.9%) | +\$23.65B [\$16.70–\$31.44B] | **\$24.14B** [\$17.19–\$31.93B] | **-45.3%** | 0.01% | **\$385B** | **-\$230B** |
 
 ---
 
-## 3. Honest Attribution: Which Schedules Drive the Incremental Savings?
+## 2. Honest Attribution, Sensitivity & Spillover Wall Check
 
-- **Schedule 1 + Schedule 2 (`S2` — Access Reset, Foundational Swap, Means-Testing & Bundled Allowances):** Generates **~\$195B** of incremental 10-year net savings beyond the 2026–27 Budget (**85.8%** of `S3-Realistic`'s total **\$227B** saving). The primary fiscal incidence falls on cohorts transitioning to state Foundational Supports, higher-income co-payers (>150% MEHI), and non-SIL daily/community/therapy budgets.
-- **Schedule 3 (`s 32HA` — Bottom-Up Casemix SIL Commissioning & SDA/SIL Separation):** Adds an incremental **~\$3.25B/yr** in steady-state net savings (**+\$32B** over 10 years on top of `S2`) while cutting gross SIL spend from \$16.60B to **\$11.87B** (Realistic) or **\$10.10B** (Ceiling). Its primary role alongside fiscal discipline is **replacing per-house quoting with yardstick commissioning, preventing hospital spillover, and ending SDA/SIL housing lock-in**.
-- **Schedule 4 (`S1` — Pricing, Quality-Gated Shared Savings & Digital Direct-Pay):** Standalone unilateral Commonwealth reform delivering **~\$69B** over 10 years with zero eligibility changes.
-- **Spillover Wall (`S4` & `S6`):** Even against the rebased Budget baseline, legal-only 10× (`S4`: \$20.79B net) and 100× (`S6`: \$21.22B net) cuts leave net taxpayer cost *higher* than `S3-Ceiling` (\$21.99B net) because raw SIL cuts bounce +\$15.56B–\$20.70B/yr back into public hospitals and welfare.
+- **Schedule 4 Only (`S1` — Realistic Pricing & Digital Direct-Pay):** Respecting `s 45C(9A)`'s Award Direct Cost Floor (low single-digit 2–4% compression on labour buckets + 55% intermediary cut) yields **~\$29B** over 10 years—honest and defensible.
+- **Schedules 1 & 2 Only (`S2`):** Yields **~\$125B** incremental over 10 years (**79.4%** of `S3-Realistic`'s **\$158B** total).
+- **Schedule 3 Bottom-Up Casemix SIL (`S3-Realistic` vs `S2`):** Adds **+\$32B** incremental 10-year net savings (and drops to **+\$25B** under the **+1 Tier Upward-Drift** sensitivity, where SIL rises to \$12.67B / \$343,582 per resident).
+- **Spillover Wall Check (IHACPA-Calibrated SIL Spillover = 1.15× Central [0.85–1.45×]):** Complete repeal (`S6`: **\$24.14B** central net / **\$385B** 10-yr) is **more expensive for taxpayers than `S3-Ceiling` (\$23.73B** / **\$376B**). Under Central spillovers, brutal 10× rationing (`S4`: **\$22.46B** / **\$364B**) saves only **\$1.27B/yr** over `S3-Ceiling` despite cutting direct NDIS spend by another **\$15.66B/yr** (over 90% of the extra cut bounces back into hospitals/welfare)—and under High spillovers (`S4`: **\$28.56B** vs `S3-Ceiling`: **\$25.22B**), `S4` is strictly worse for taxpayers than `S3-Ceiling`.
