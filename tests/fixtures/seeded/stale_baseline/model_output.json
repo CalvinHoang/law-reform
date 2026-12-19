@@ -1,14 +1,20 @@
 {
-  "schema_version": "phase1_raw_v1",
+  "schema_version": "phase1_raw_v2",
   "package_id": "ndis",
   "status": "migrated_phase1_reference",
-  "frozen_policy_mode": true,
   "metadata": {
     "as_of_date": "2026-12-20",
     "model_version": "v7_zero_double_counting_ihacpa_spillover",
     "real_price_base": "FY2026-27",
     "cpi_deflator_annual": 0.028,
-    "population_existing_residents_m": 27.4,
+    "fy26_actual_total_b": 51.475,
+    "post_securing_act_real_baseline_b": 44.122,
+    "post_securing_sil_b": 15.272,
+    "casemix_sil_totals_b": [
+      11.869,
+      12.669,
+      10.095
+    ],
     "nominal_gdp_fy26_b": 2900.0,
     "nominal_gdp_growth": 0.054,
     "budget_forward_estimates_fy27_fy30_b": [
@@ -18,19 +24,136 @@
       54.8
     ],
     "post_fe_baseline_drift": 0.095,
-    "already_booked_savings_deducted": true,
-    "already_booked_4yr_nominal_b": 37.8,
     "baseline_source": "2026-27 Federal Budget Forward Estimates (BP1)",
     "cgc_hfe_note": "State fiscal spillovers redistribute via CGC GST relativities with a 3-year lag.",
-    "excludes_second_round_macro_feedback": true,
-    "discount_schedule_type": "oia_standard_and_declining",
-    "oia_discount_rates_real": [
+    "contradicts_rationale_disclosure": "On narrow 10-year nominal fiscal outlays alone, S4 legal rationing (-$251B) exceeds S3-Realistic (-$158B), though IHACPA hospital and carer-exit spillovers reduce S4 GNI."
+  },
+  "discounting_components": {
+    "real_discount_rates_used": [
       0.03,
       0.07,
       0.1
     ],
-    "environmental_horizon_gt_30yr": false,
-    "contradicts_rationale_disclosure": "On narrow 10-year nominal fiscal outlays alone, S4 legal rationing (-$251B) exceeds S3-Realistic (-$158B), though IHACPA hospital and carer-exit spillovers reduce S4 GNI."
+    "declining_rates_used": [
+      0.07,
+      0.054,
+      0.048,
+      0.043,
+      0.04,
+      0.037
+    ]
+  },
+  "budget_fe_measures": [
+    {
+      "measure_id": "securing_act_2026_s34a_social_cap",
+      "description": "Securing the NDIS Act 2026 s 34A Social & Community Participation controls",
+      "booked_4yr_b": 22.8,
+      "source_sha256": "4a8003d78c5dd23692614f9bc08fee824909a83921c89714be194b0e29eeadcc"
+    },
+    {
+      "measure_id": "securing_act_2026_unreg_price_diff",
+      "description": "1 January 2027 unregistered provider price differentiation (-6%/-20%)",
+      "booked_4yr_b": 15.0,
+      "source_sha256": "2b6252d4be00af2d6abd96b912deed021498b22e263ae41e5adbab0258371108"
+    }
+  ],
+  "incremental_measures": [
+    {
+      "measure_id": "bill_sch1_severe_profound_access",
+      "saving_10y_b": 72.0
+    },
+    {
+      "measure_id": "bill_sch2_means_test_bundled",
+      "saving_10y_b": 53.0
+    },
+    {
+      "measure_id": "bill_sch3_casemix_sil_5tier",
+      "saving_10y_b": 32.5
+    }
+  ],
+  "harberger_components": {
+    "revenue_base_b": 51.475,
+    "delta_revenue_b": 15.753,
+    "meb_rate": 0.24,
+    "reported_dwl_b": 1.8904
+  },
+  "macro_unit_components": {
+    "gni_delta_total_b": 19.289,
+    "population_m": 27.6,
+    "workers_m": 14.5,
+    "existing_residents_m": 27.4,
+    "reported_gni_per_existing_resident_aud": 703.98
+  },
+  "benefit_components": {
+    "components": [
+      {
+        "id": "meb_fiscal_saving",
+        "value_b": 17.842,
+        "derived_from": null
+      },
+      {
+        "id": "labour_reallocation",
+        "value_b": 1.447,
+        "derived_from": null
+      }
+    ],
+    "summed_component_ids": [
+      "meb_fiscal_saving",
+      "labour_reallocation"
+    ],
+    "reported_total_benefit_b": 19.289
+  },
+  "national_accounts_components": {
+    "sna_items": [
+      {
+        "id": "tax_meb_gain",
+        "category": "market_tax_efficiency",
+        "value_b": 17.842
+      },
+      {
+        "id": "labour_reallocation_gva",
+        "category": "market_gva",
+        "value_b": 1.447
+      }
+    ],
+    "welfare_non_market_items": [
+      {
+        "id": "care_quality_non_market",
+        "category": "non_market_care",
+        "value_b": -1.1
+      }
+    ],
+    "reported_sna_gni_delta_b": 19.289
+  },
+  "stock_flow_components": {
+    "initial_stock": 782013.0,
+    "annual_arrivals": [
+      68000.0,
+      68000.0,
+      68000.0,
+      68000.0,
+      68000.0,
+      68000.0,
+      68000.0,
+      68000.0,
+      68000.0,
+      68000.0
+    ],
+    "annual_departures": [
+      46920.8,
+      48185.5,
+      49374.4,
+      50491.9,
+      51542.4,
+      52529.9,
+      53458.1,
+      54330.6,
+      55150.8,
+      55921.7
+    ],
+    "sourced_departure_rate": 0.06,
+    "source_sha256": "f1d523183ad4a18414d488a0109fa276ac49453e631275f399c05fe6ff34edce",
+    "reported_terminal_stock": 944106.9
   },
   "register_currency": [
     {
@@ -65,17 +188,6 @@
       "score": 7.0,
       "evidence_ref": "sources/manifest.json#f2026l01268_es"
     }
-  },
-  "accounting_checks": {
-    "harberger_formula": "half_meb_times_delta_rev",
-    "meb_rate": 0.24,
-    "uses_meb_times_total_revenue": false,
-    "denominator_units": "per_existing_resident",
-    "worker_to_capita_bridge_applied": true,
-    "compliance_saving_added_to_gva": false,
-    "non_market_externalities_in_sna_gdp": false,
-    "temporary_flow_cumulated_without_attrition": false,
-    "reports_real_npv": true
   },
   "locked_parameters": [
     {
@@ -131,6 +243,22 @@
         "FY34-35",
         "FY35-36",
         "FY36-37"
+      ],
+      "steady_state_buckets_b": {
+        "core_sil": 15.272,
+        "core_daily_non_sil": 8.586,
+        "core_social_civic": 9.767,
+        "core_transport_consumables": 1.352,
+        "cb_therapy": 4.652,
+        "cb_relationships": 0.961,
+        "cb_intermediaries": 1.658,
+        "cb_other": 0.433,
+        "capital_at_sda": 1.441
+      },
+      "steady_state_spillover_low_cen_hi_b": [
+        0.0,
+        0.0,
+        0.0
       ],
       "annual_flows_real_b": {
         "fiscal_cash_cth_b": [
@@ -261,6 +389,22 @@
         "FY35-36",
         "FY36-37"
       ],
+      "steady_state_buckets_b": {
+        "core_sil": 14.967,
+        "core_daily_non_sil": 8.328,
+        "core_social_civic": 9.376,
+        "core_transport_consumables": 1.311,
+        "cb_therapy": 4.466,
+        "cb_relationships": 0.942,
+        "cb_intermediaries": 0.746,
+        "cb_other": 0.416,
+        "capital_at_sda": 1.412
+      },
+      "steady_state_spillover_low_cen_hi_b": [
+        0.02,
+        0.03,
+        0.05
+      ],
       "annual_flows_real_b": {
         "fiscal_cash_cth_b": [
           0.0,
@@ -337,16 +481,16 @@
       },
       "annual_nominal_levels_b": {
         "ndis_spend_b": [
-          56.365,
-          60.4,
-          65.323,
-          71.313,
-          78.043,
-          85.411,
-          93.49,
-          102.33,
-          112.027,
-          122.644
+          53.7,
+          52.48,
+          52.04,
+          52.11,
+          54.82,
+          57.67,
+          60.67,
+          63.82,
+          67.14,
+          70.63
         ],
         "spillover_b": [
           0.0,
@@ -361,16 +505,16 @@
           0.05
         ],
         "net_taxpayer_b": [
-          56.365,
-          60.42,
-          65.353,
-          71.353,
-          78.083,
-          85.451,
-          93.53,
-          102.38,
-          112.077,
-          122.694
+          53.7,
+          52.5,
+          52.07,
+          52.15,
+          54.86,
+          57.71,
+          60.71,
+          63.87,
+          67.19,
+          70.68
         ]
       }
     },
@@ -389,6 +533,22 @@
         "FY34-35",
         "FY35-36",
         "FY36-37"
+      ],
+      "steady_state_buckets_b": {
+        "core_sil": 15.272,
+        "core_daily_non_sil": 5.581,
+        "core_social_civic": 4.395,
+        "core_transport_consumables": 0.811,
+        "cb_therapy": 2.698,
+        "cb_relationships": 0.673,
+        "cb_intermediaries": 0.58,
+        "cb_other": 0.195,
+        "capital_at_sda": 1.297
+      },
+      "steady_state_spillover_low_cen_hi_b": [
+        1.36,
+        2.12,
+        3.18
       ],
       "annual_flows_real_b": {
         "fiscal_cash_cth_b": [
@@ -466,16 +626,16 @@
       },
       "annual_nominal_levels_b": {
         "ndis_spend_b": [
-          56.365,
-          57.1,
-          57.483,
-          59.893,
-          64.263,
-          70.791,
-          77.97,
-          85.88,
-          94.577,
-          104.134
+          53.7,
+          49.18,
+          44.2,
+          40.69,
+          41.04,
+          43.05,
+          45.15,
+          47.37,
+          49.69,
+          52.12
         ],
         "spillover_b": [
           0.0,
@@ -490,16 +650,16 @@
           3.53
         ],
         "net_taxpayer_b": [
-          56.365,
-          57.88,
-          59.183,
-          62.263,
-          67.023,
-          73.691,
-          81.02,
-          89.08,
-          97.937,
-          107.664
+          53.7,
+          49.96,
+          45.9,
+          43.06,
+          43.8,
+          45.95,
+          48.2,
+          50.57,
+          53.05,
+          55.65
         ]
       }
     },
@@ -518,6 +678,22 @@
         "FY34-35",
         "FY35-36",
         "FY36-37"
+      ],
+      "steady_state_buckets_b": {
+        "core_sil": 11.869,
+        "core_daily_non_sil": 5.581,
+        "core_social_civic": 4.395,
+        "core_transport_consumables": 0.811,
+        "cb_therapy": 2.698,
+        "cb_relationships": 0.673,
+        "cb_intermediaries": 0.58,
+        "cb_other": 0.195,
+        "capital_at_sda": 1.297
+      },
+      "steady_state_spillover_low_cen_hi_b": [
+        1.88,
+        2.82,
+        4.06
       ],
       "annual_flows_real_b": {
         "fiscal_cash_cth_b": [
@@ -595,16 +771,16 @@
       },
       "annual_nominal_levels_b": {
         "ndis_spend_b": [
-          56.365,
-          55.86,
-          54.763,
-          56.093,
-          59.723,
-          65.921,
-          72.76,
-          80.28,
-          88.577,
-          97.714
+          53.7,
+          47.94,
+          41.48,
+          36.89,
+          36.5,
+          38.18,
+          39.94,
+          41.77,
+          43.69,
+          45.7
         ],
         "spillover_b": [
           0.0,
@@ -619,16 +795,16 @@
           4.69
         ],
         "net_taxpayer_b": [
-          56.365,
-          56.89,
-          57.023,
-          59.243,
-          63.403,
-          69.781,
-          76.81,
-          84.54,
-          93.047,
-          102.414
+          53.7,
+          48.97,
+          43.74,
+          40.04,
+          40.18,
+          42.04,
+          43.99,
+          46.03,
+          48.16,
+          50.4
         ]
       }
     },
@@ -647,6 +823,22 @@
         "FY34-35",
         "FY35-36",
         "FY36-37"
+      ],
+      "steady_state_buckets_b": {
+        "core_sil": 12.67,
+        "core_daily_non_sil": 5.581,
+        "core_social_civic": 4.395,
+        "core_transport_consumables": 0.811,
+        "cb_therapy": 2.698,
+        "cb_relationships": 0.673,
+        "cb_intermediaries": 0.58,
+        "cb_other": 0.195,
+        "capital_at_sda": 1.297
+      },
+      "steady_state_spillover_low_cen_hi_b": [
+        1.76,
+        2.65,
+        3.86
       ],
       "annual_flows_real_b": {
         "fiscal_cash_cth_b": [
@@ -724,16 +916,16 @@
       },
       "annual_nominal_levels_b": {
         "ndis_spend_b": [
-          56.365,
-          56.15,
-          55.403,
-          56.983,
-          60.803,
-          67.091,
-          74.01,
-          81.64,
-          90.037,
-          99.294
+          53.7,
+          48.23,
+          42.12,
+          37.78,
+          37.58,
+          39.35,
+          41.19,
+          43.13,
+          45.15,
+          47.28
         ],
         "spillover_b": [
           0.0,
@@ -748,16 +940,16 @@
           4.41
         ],
         "net_taxpayer_b": [
-          56.365,
-          57.12,
-          57.523,
-          59.953,
-          64.253,
-          70.711,
-          77.82,
-          85.64,
-          94.237,
-          103.704
+          53.7,
+          49.2,
+          44.24,
+          40.75,
+          41.03,
+          42.97,
+          45.0,
+          47.13,
+          49.35,
+          51.69
         ]
       }
     },
@@ -776,6 +968,22 @@
         "FY34-35",
         "FY35-36",
         "FY36-37"
+      ],
+      "steady_state_buckets_b": {
+        "core_sil": 10.095,
+        "core_daily_non_sil": 3.606,
+        "core_social_civic": 2.149,
+        "core_transport_consumables": 0.568,
+        "cb_therapy": 1.768,
+        "cb_relationships": 0.48,
+        "cb_intermediaries": 0.332,
+        "cb_other": 0.108,
+        "capital_at_sda": 1.297
+      },
+      "steady_state_spillover_low_cen_hi_b": [
+        2.21,
+        3.33,
+        4.82
       ],
       "annual_flows_real_b": {
         "fiscal_cash_cth_b": [
@@ -853,16 +1061,16 @@
       },
       "annual_nominal_levels_b": {
         "ndis_spend_b": [
-          56.365,
-          53.04,
-          48.603,
-          47.483,
-          49.643,
-          55.301,
-          61.56,
-          68.49,
-          76.157,
-          84.624
+          53.7,
+          45.12,
+          35.32,
+          28.28,
+          26.42,
+          27.56,
+          28.74,
+          29.98,
+          31.27,
+          32.61
         ],
         "spillover_b": [
           0.0,
@@ -877,16 +1085,16 @@
           5.54
         ],
         "net_taxpayer_b": [
-          56.365,
-          54.26,
-          51.273,
-          51.213,
-          53.993,
-          59.861,
-          66.35,
-          73.52,
-          81.437,
-          90.174
+          53.7,
+          46.34,
+          37.99,
+          32.01,
+          30.77,
+          32.12,
+          33.53,
+          35.01,
+          36.55,
+          38.16
         ]
       }
     },
@@ -905,6 +1113,22 @@
         "FY34-35",
         "FY35-36",
         "FY36-37"
+      ],
+      "steady_state_buckets_b": {
+        "core_sil": 3.36,
+        "core_daily_non_sil": 0.687,
+        "core_social_civic": 0.0,
+        "core_transport_consumables": 0.068,
+        "cb_therapy": 0.093,
+        "cb_relationships": 0.048,
+        "cb_intermediaries": 0.05,
+        "cb_other": 0.0,
+        "capital_at_sda": 0.432
+      },
+      "steady_state_spillover_low_cen_hi_b": [
+        12.4,
+        17.72,
+        23.82
       ],
       "annual_flows_real_b": {
         "fiscal_cash_cth_b": [
@@ -982,16 +1206,16 @@
       },
       "annual_nominal_levels_b": {
         "ndis_spend_b": [
-          56.365,
-          47.31,
-          36.083,
-          29.983,
-          29.313,
-          34.051,
-          39.35,
-          45.26,
-          51.877,
-          59.254
+          53.7,
+          39.39,
+          22.8,
+          10.78,
+          6.09,
+          6.31,
+          6.53,
+          6.75,
+          6.99,
+          7.24
         ],
         "spillover_b": [
           0.0,
@@ -1006,16 +1230,16 @@
           29.49
         ],
         "net_taxpayer_b": [
-          56.365,
-          53.8,
-          50.253,
-          49.793,
-          52.423,
-          58.311,
-          64.82,
-          72.01,
-          79.967,
-          88.744
+          53.7,
+          45.88,
+          36.97,
+          30.59,
+          29.2,
+          30.57,
+          32.0,
+          33.5,
+          35.08,
+          36.73
         ]
       }
     },
@@ -1034,6 +1258,22 @@
         "FY34-35",
         "FY35-36",
         "FY36-37"
+      ],
+      "steady_state_buckets_b": {
+        "core_sil": 0.0,
+        "core_daily_non_sil": 0.0,
+        "core_social_civic": 0.0,
+        "core_transport_consumables": 0.0,
+        "cb_therapy": 0.0,
+        "cb_relationships": 0.0,
+        "cb_intermediaries": 0.017,
+        "cb_other": 0.0,
+        "capital_at_sda": 0.476
+      },
+      "steady_state_spillover_low_cen_hi_b": [
+        16.7,
+        23.65,
+        31.44
       ],
       "annual_flows_real_b": {
         "fiscal_cash_cth_b": [
@@ -1111,16 +1351,16 @@
       },
       "annual_nominal_levels_b": {
         "ndis_spend_b": [
-          56.365,
-          45.76,
-          32.683,
-          25.233,
-          23.853,
-          28.391,
-          33.48,
-          39.19,
-          45.597,
-          52.744
+          53.7,
+          37.84,
+          19.4,
+          6.03,
+          0.63,
+          0.65,
+          0.66,
+          0.68,
+          0.71,
+          0.73
         ],
         "spillover_b": [
           0.0,
@@ -1135,16 +1375,16 @@
           39.36
         ],
         "net_taxpayer_b": [
-          56.365,
-          54.41,
-          51.603,
-          51.663,
-          54.693,
-          60.771,
-          67.48,
-          74.89,
-          83.077,
-          92.094
+          53.7,
+          46.49,
+          38.32,
+          32.46,
+          31.47,
+          33.03,
+          34.66,
+          36.38,
+          38.19,
+          40.08
         ]
       }
     }
@@ -1260,29 +1500,5 @@
       "upper_bound": 45.0
     }
   ],
-  "claim_table_checks": [
-    {
-      "doc": "reforms/scenario_matrix.md",
-      "scenario_id": "S3R_realistic_package",
-      "metric": "cumulative_10y_saving_nominal_b",
-      "claimed_value_b": 158.0,
-      "tolerance_pct": 0.5
-    },
-    {
-      "doc": "reforms/scenario_matrix.md",
-      "scenario_id": "S2_access_means_bundled_only",
-      "metric": "cumulative_10y_saving_nominal_b",
-      "claimed_value_b": 125.0,
-      "tolerance_pct": 0.5
-    }
-  ],
-  "prose_ranking_claims": [
-    {
-      "doc": "reforms/scenario_matrix.md",
-      "winner": "S3R_realistic_package",
-      "loser": "S4_10x_legal_only",
-      "metric": "gni_npv_7pct_b",
-      "statement": "S3-Realistic beats S4 legal rationing on 10-year real GNI NPV once spillovers are counted."
-    }
-  ]
+  "verified_docs": []
 }
