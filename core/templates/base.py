@@ -183,3 +183,73 @@ def check_material_evidence_grades(payload: dict) -> list[str]:
                     f"missing valid evidence_grade in {sorted(EVIDENCE_GRADES)} or evidence_basis."
                 )
     return flags
+
+
+def check_entry_barrier_closures(config: dict, result: dict, *, tol: float = 1e-6) -> dict[str, bool]:
+    """
+    Independent closure verification for `entry_barrier` outputs against primitive
+    `config` inputs (never reuses template intermediates; seeded output corruptions fail).
+    """
+    def _v(x) -> float:
+        return float(x["central"]) if isinstance(x, dict) and "central" in x else float(x)
+
+    market_b = _v(config["affected_market_size_b"])
+    wedge = _v(config["price_wedge_pct"])
+    e_sr = _v(config["demand_elasticity_sr"])
+    e_lr = _v(config["demand_elasticity_lr"])
+    rent_share = _v(config["rent_share_of_wedge"])
+    rent_dissip = _v(config["rent_dissipation_share"])
+    cap_gap = _v(config.get("binding_price_cap_gap_pct", 0.0))
+    rationing_share = _v(config.get("rationing_cost_share", 0.0))
+    direct_budget_cost_b = _v(config.get("direct_budget_cost_b", 0.0))
+    meb_rate = _v(config["meb_rate"]) if "meb_rate" in config else 0.0
+
+    horizon = CORE_HORIZON_YEARS
+    _, r_cen, _ = CORE_DISCOUNT_RATES
+
+    # 1. Fiscal closure: emitted Budget series & 10-yr total match primitive direct fiscal cost
+    bud = result.get("budget_impact", {}).get("central", {})
+    bud_series = bud.get("net_fiscal_nom_saving_b", [])
+    bud_total = float(bud.get("ten_year_net_nom_b", float("nan")))
+    fiscal_ok = (
+        len(bud_series) == horizon
+        and abs(sum(bud_series) - bud_total) <= tol
+        and abs(bud_total - (-direct_budget_cost_b * horizon)) <= tol
+    )
+
+    # 2. Resource closure: wedge rectangle partitions exhaustively into resource saving + dissipated + undissipated rent
+    md = result.get("micro_diagnostics", {})
+    gross_drop = wedge * market_b
+    emitted_parts = (
+        float(md.get("resource_saving_b", float("nan")))
+        + float(md.get("dissipated_rent_gain_b", float("nan")))
+        + float(md.get("undissipated_rent_transfer_b", float("nan")))
+    )
+    resource_ok = abs(emitted_parts - gross_drop) <= tol
+
+    # 3. Output closure: independent recomputation of yearly GNI & 7% NPV from primitive config
+    indep_gni: list[float] = []
+    res_sav = (1.0 - rent_share) * gross_drop
+    diss_rent = rent_dissip * rent_share * gross_drop
+    rat_dwl = (cap_gap * market_b) * rationing_share if cap_gap > 0.0 else 0.0
+    fisc_gni = -direct_budget_cost_b * (1.0 + meb_rate)
+    for t in range(horizon):
+        e_t = e_sr if t == 0 else (0.5 * (e_sr + e_lr) if t == 1 else e_lr)
+        harb_t = 0.5 * e_t * (wedge ** 2) * market_b
+        indep_gni.append(res_sav + harb_t + diss_rent - rat_dwl + fisc_gni)
+    indep_npv7 = sum(cf / ((1.0 + r_cen) ** (t + 1)) for t, cf in enumerate(indep_gni))
+
+    econ = result.get("economic_impact", {}).get("central", {})
+    emitted_gni = econ.get("gni_level_delta_b", [])
+    emitted_npv7 = float(econ.get("npv_real_7pct_b", float("nan")))
+    output_ok = (
+        len(emitted_gni) == horizon
+        and all(abs(emitted_gni[t] - indep_gni[t]) <= tol for t in range(horizon))
+        and abs(emitted_npv7 - indep_npv7) <= tol
+    )
+
+    return {
+        "fiscal_closure_ok": fiscal_ok,
+        "resource_closure_ok": resource_ok,
+        "output_closure_ok": output_ok,
+    }

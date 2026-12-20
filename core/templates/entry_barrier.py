@@ -14,7 +14,7 @@ restricted-entry barriers on the shared core.
 
 from __future__ import annotations
 
-from .base import CORE_DISCOUNT_RATES, CORE_HORIZON_YEARS, InputSpec
+from .base import CORE_DISCOUNT_RATES, CORE_HORIZON_YEARS, InputSpec, check_entry_barrier_closures
 
 TEMPLATE_ID = "entry_barrier"
 
@@ -168,15 +168,7 @@ def run_entry_barrier(config: dict) -> dict:
     ]
     interaction_residual_gni_b = npv_7 - sum(c["gni_npv_7pct_central_b"] for c in clauses)
 
-    # Computed closures (never hardcoded True)
-    fiscal_closure_ok = abs(sum(budget_net_series) - (-direct_budget_cost_b * horizon)) <= 1e-6
-    resource_closure_ok = abs(
-        (resource_saving_b + dissipated_rent_b + undissipated_rent_transfer_b) - gross_price_drop_b
-    ) <= 1e-6
-    expected_lr_gni = resource_saving_b + dwl_series[-1] + dissipated_rent_b - rationing_dwl_b + fiscal_gni_b
-    output_closure_ok = abs(gni_series[-1] - expected_lr_gni) <= 1e-6
-
-    return {
+    result = {
         "template_id": TEMPLATE_ID,
         "horizon_years": horizon,
         "discount_rates": CORE_DISCOUNT_RATES,
@@ -200,6 +192,7 @@ def run_entry_barrier(config: dict) -> dict:
         "per_clause": {
             "clauses": clauses,
             "interaction_residual_gni_b": interaction_residual_gni_b,
+            "interaction_residual_note": "Single-clause template; multi-clause interaction residual applies only when multiple clauses are combined.",
         },
         "micro_diagnostics": {
             "harberger_dwl_sr_b": dwl_series[0],
@@ -213,9 +206,6 @@ def run_entry_barrier(config: dict) -> dict:
             "direct_fiscal_gni_impact_b": fiscal_gni_b,
             "pass_through_sensitivities": pass_through_sens,
         },
-        "closures": {
-            "fiscal_closure_ok": fiscal_closure_ok,
-            "resource_closure_ok": resource_closure_ok,
-            "output_closure_ok": output_closure_ok,
-        },
     }
+    result["closures"] = check_entry_barrier_closures(config, result)
+    return result

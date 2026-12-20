@@ -20,6 +20,8 @@ from __future__ import annotations
 
 import math
 import random
+import re
+from pathlib import Path
 
 from core.band import Band, monte_carlo_summary
 from core.data_entry import assumption, derive, get
@@ -112,7 +114,12 @@ def _pt_band(x, unit: str = "u") -> Band:
     if isinstance(x, Band):
         return x
     if isinstance(x, dict) and "central" in x:
-        return Band(float(x.get("low", x["central"])), float(x["central"]), float(x.get("high", x["central"])), unit=unit)
+        return Band(
+            float(x.get("low", x["central"])),
+            float(x["central"]),
+            float(x.get("high", x["central"])),
+            unit=str(x.get("unit") or unit),
+        )
     v = float(x)
     return Band(v, v, v, unit=unit)
 
@@ -341,8 +348,61 @@ def _load_ndis_cohort_response_multiplier() -> Band:
     )
 
 
+def _parse_means_test_rule_section6() -> dict:
+    """
+    Parse statutory income thresholds, Band 2 linear taper rate, and Band 3-5
+    annual out-of-pocket cap cliff notches directly from
+    `reforms/package/01_rule_means_testing_2027.md` (Section 6).
+    """
+    rule_path = Path(__file__).resolve().parents[2] / "reforms" / "package" / "01_rule_means_testing_2027.md"
+    txt = rule_path.read_text(encoding="utf-8")
+
+    b2 = re.search(
+        r"\*\*2\*\*[^|]*\|[^|]*\|[^|]*\$(?P<lo>[\d,]+)\s*[–-]\s*\$(?P<hi>[\d,]+)[^|]*\|[^|]*from 0% to (?P<rate>\d+)%[^|]*\|\s*\$(?P<cap>[\d,]+)",
+        txt,
+    )
+    b3 = re.search(
+        r"\*\*3\*\*[^|]*\|[^|]*\|[^|]*\$(?P<lo>[\d,]+)\s*[–-]\s*\$(?P<hi>[\d,]+)[^|]*\|[^|]*\*\*(?P<rate>\d+)%\*\*[^|]*\|\s*\$(?P<cap>[\d,]+)",
+        txt,
+    )
+    b4 = re.search(
+        r"\*\*4\*\*[^|]*\|[^|]*\|[^|]*\$(?P<lo>[\d,]+)\s*[–-]\s*\$(?P<hi>[\d,]+)[^|]*\|[^|]*\*\*(?P<rate>\d+)%\*\*[^|]*\|\s*\$(?P<cap>[\d,]+)",
+        txt,
+    )
+    b5 = re.search(
+        r"\*\*5\*\*[^|]*\|[^|]*\|[^|]*[≥>=]+\s*\$(?P<lo>[\d,]+)[^|]*\|[^|]*\*\*(?P<rate>\d+)%\*\*[^|]*\|\s*\$(?P<cap>[\d,]+)",
+        txt,
+    )
+    if not (b2 and b3 and b4 and b5):
+        raise ValueError(f"Could not parse Section 6 means-test table in {rule_path}")
+
+    def _num(s: str) -> float:
+        return float(s.replace(",", ""))
+
+    taper_start = _num(b2.group("lo"))
+    taper_end = _num(b2.group("hi"))
+    taper_rate = _num(b2.group("rate")) / 100.0
+    cap_b2 = _num(b2.group("cap"))
+
+    inc_b3, cap_b3 = _num(b3.group("lo")), _num(b3.group("cap"))
+    inc_b4, cap_b4 = _num(b4.group("lo")), _num(b4.group("cap"))
+    inc_b5, cap_b5 = _num(b5.group("lo")), _num(b5.group("cap"))
+
+    return {
+        "rule_source": "reforms/package/01_rule_means_testing_2027.md (Section 6)",
+        "taper_start_aud": taper_start,
+        "taper_end_aud": taper_end,
+        "taper_rate": taper_rate,
+        "cliff_notches": [
+            {"income_aud": inc_b3, "benefit_drop_aud": cap_b3 - cap_b2},
+            {"income_aud": inc_b4, "benefit_drop_aud": cap_b4 - cap_b3},
+            {"income_aud": inc_b5, "benefit_drop_aud": cap_b5 - cap_b4},
+        ],
+    }
+
+
 def _load_ndis_emtr_and_long_run(reg: list[dict], src: dict, ass: dict) -> tuple[dict, dict | None]:
-    """Compute Schedule 2 C1 EMTR/notches and Schedule 1 >30y OIA declining side line."""
+    """Compute Schedule 2 C1 EMTR/notches (parsed from Rule 1 s 6) and Schedule 1 >30y OIA declining side line."""
     base_mtr = assumption(
         "s2_base_marginal_tax_rate",
         low=0.30,
@@ -350,48 +410,20 @@ def _load_ndis_emtr_and_long_run(reg: list[dict], src: dict, ass: dict) -> tuple
         high=0.39,
         unit="rate",
         expires="2028-06-30",
-        rationale="Representative marginal income tax + Medicare levy rate across Schedule 2 taper band.",
-        no_source_reason="Participant household income distribution across brackets is not published by NDIA.",
+        rationale="Representative marginal income tax + Medicare levy rate across Schedule 2 Band 2 income range ($165k-$220k).",
+        no_source_reason="Participant household income distribution across tax brackets is not published by NDIA.",
     )
-    taper_rate = assumption(
-        "s2_means_test_taper_rate",
-        low=0.10,
-        central=0.15,
-        high=0.25,
-        unit="rate",
-        expires="2028-06-30",
-        rationale="Schedule 2 non-core support means-test taper rate above household income threshold.",
-        no_source_reason="Final taper schedule is delegated to legislative Rules under Schedule 2.",
-    )
-    taper_start = assumption(
-        "s2_taper_start_aud",
-        low=120_000.0,
-        central=150_000.0,
-        high=180_000.0,
-        unit="AUD",
-        expires="2028-06-30",
-        rationale="Household income threshold where Schedule 2 means test commences.",
-        no_source_reason="Exact dollar threshold is specified in subordinate Rules.",
-    )
-    taper_end = assumption(
-        "s2_taper_end_aud",
-        low=220_000.0,
-        central=250_000.0,
-        high=300_000.0,
-        unit="AUD",
-        expires="2028-06-30",
-        rationale="Upper household income where Schedule 2 non-core taper reaches full phase-out.",
-        no_source_reason="Exact upper taper bound is specified in subordinate Rules.",
-    )
+    rule_s6 = _parse_means_test_rule_section6()
     emtr_out = compute_emtr_and_notches(
         {
             "base_income_tax_mtr": base_mtr.central,
-            "taper_start_aud": taper_start.central,
-            "taper_end_aud": taper_end.central,
-            "taper_rate": taper_rate.central,
-            "cliff_notches": [],
+            "taper_start_aud": rule_s6["taper_start_aud"],
+            "taper_end_aud": rule_s6["taper_end_aud"],
+            "taper_rate": rule_s6["taper_rate"],
+            "cliff_notches": rule_s6["cliff_notches"],
         }
     )
+    emtr_out["rule_source"] = rule_s6["rule_source"]
 
     s1_rec = next((m for m in reg if m["clause_unit"] == "Schedule 1"), None)
     s1_cohort = float(src["dev_delay_total_participants"]["central"])
@@ -705,6 +737,11 @@ def _run_ndis_package_via_template(config: dict) -> dict:
             "delivery_costs_10yr_nom_b": deliv_10yr_b,
             "delivery_inputs_provenance": {k: v.to_dict() for k, v in delivery_inputs.items()},
             "delivery_reconciliation_step": deliv_step,
+            "delivery_allocation_note": (
+                "Admin and tribunal costs are allocated proportionally to each active clause's gross saving share; "
+                "note that Schedule 4 (direct-pay / provider registration) likely triggers fewer participant functional "
+                "assessments than Schedules 1-3 (simplification flagged until clause-level operational counts are available)."
+            ),
             "emtr_and_notches_schedule_2": emtr_s2,
             "long_run_side_line_schedule_1": long_run_s1,
         },

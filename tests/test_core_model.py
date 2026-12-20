@@ -277,8 +277,18 @@ def test_band_sample_calibrates_low_and_high_as_exact_p10_p90():
     assert abs(s["p50"] - 20.0) < 0.5
     assert abs(s["p90"] - 35.0) < 0.5
 
+    # Physical domain bounds: non-negative rates/MEB never go < 0; shares stay in [0, 1]
+    rate_b = Band(low=0.16, central=0.34, high=0.48, unit="meb_rate")
+    share_b = Band(low=0.15, central=0.30, high=0.90, unit="share_of_cth_saving")
+    for z in (-5.0, -3.0, 0.0, 3.0, 5.0):
+        assert rate_b.sample_from_z(z) >= 0.0
+        sv = share_b.sample_from_z(z)
+        assert 0.0 <= sv <= 1.0
+
 
 def test_run2b_fix_entry_barrier_zero_dissipation_and_fiscal_cost_plus_meb():
+    import copy
+    from core.templates.base import check_entry_barrier_closures
     from core.templates.entry_barrier import run_entry_barrier
 
     # 0% rent dissipation is allowed (undissipated rent is pure transfer -> 0 rent gain)
@@ -296,6 +306,20 @@ def test_run2b_fix_entry_barrier_zero_dissipation_and_fiscal_cost_plus_meb():
     assert out["micro_diagnostics"]["dissipated_rent_gain_b"] == pytest.approx(0.0, abs=1e-6)
     # Direct fiscal cost + MEB = -1.0 * (1 + 0.34) = -1.34
     assert out["micro_diagnostics"]["direct_fiscal_gni_impact_b"] == pytest.approx(-1.34, abs=1e-6)
+    assert all(out["closures"].values())
+
+    # Seeded failures: independent closure checks MUST fail when emitted outputs are corrupted
+    bad_fiscal = copy.deepcopy(out)
+    bad_fiscal["budget_impact"]["central"]["ten_year_net_nom_b"] += 0.5
+    assert check_entry_barrier_closures(cfg, bad_fiscal)["fiscal_closure_ok"] is False
+
+    bad_res = copy.deepcopy(out)
+    bad_res["micro_diagnostics"]["undissipated_rent_transfer_b"] = 0.0
+    assert check_entry_barrier_closures(cfg, bad_res)["resource_closure_ok"] is False
+
+    bad_out = copy.deepcopy(out)
+    bad_out["economic_impact"]["central"]["npv_real_7pct_b"] += 5.0
+    assert check_entry_barrier_closures(cfg, bad_out)["output_closure_ok"] is False
 
     # Missing meb_rate when direct_budget_cost_b != 0 must raise ValueError
     cfg_no_meb = dict(cfg)
@@ -309,7 +333,12 @@ def test_run2b_fix_ndis_delivery_clause_split_mc_and_diagnostics():
 
     out = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": True})
     md = out["micro_diagnostics"]
-    assert md["emtr_and_notches_schedule_2"]["max_continuous_emtr"] > 0.40
+    emtr = md["emtr_and_notches_schedule_2"]
+    assert emtr["max_continuous_emtr"] > 0.40
+    assert emtr["notch_incomes_aud"] == [220_000.0, 275_000.0, 330_000.0]
+    assert emtr["max_notch_drop_aud"] == pytest.approx(13_000.0, abs=1e-6)
+    assert "01_rule_means_testing_2027.md" in emtr["rule_source"]
+    assert "Schedule 4" in md["delivery_allocation_note"]
     lr1 = md["long_run_side_line_schedule_1"]
     assert lr1["included_in_10yr_headline"] is False
     assert lr1["npv_oia_declining_low_b"] < 0.0 < lr1["npv_oia_declining_high_b"]
