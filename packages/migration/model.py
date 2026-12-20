@@ -303,9 +303,11 @@ def build_results(*, root: Path = ROOT) -> dict:
     """The full results payload: package run plus legacy-claims reconciliation, in one run."""
     from scripts.reconcile_migration import build_reconciliation
 
+    from scripts.bill_parts import annotate_results
+
     payload = run_migration_package(root=root)
     payload["reconciliation_from_legacy_claims"] = build_reconciliation(payload, load_migration_inputs(root=root))
-    return payload
+    return annotate_results(payload, root.joinpath("packages", "migration"), root=root)
 
 
 def render_results(payload: dict) -> str:

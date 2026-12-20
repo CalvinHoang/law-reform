@@ -2,6 +2,8 @@
 
 Every figure below is filled from [`packages/migration/results.json`](./results.json), which only `packages/migration/model.py` writes (its run includes the legacy-claims reconciliation). Policy parameters come from the package config through the same file.
 
+{{part:financial_impact}}
+
 ## Headline two-ledger summary (ten-year window)
 
 | Output | Central | Correlated MC range (tenth to ninetieth percentile) | Notes |
@@ -44,3 +46,11 @@ Each step is a separate model run inside `packages/migration/model.py` (step log
   - Rebase housing relief and bounded complementarity, behavioural ramp, Schedule 1 compliance saving: **{{r:reconciliation_from_legacy_claims.economic_bridge.steps[step=E2_rebase_existing_resident_flows_and_add_lmt].delta_b|sb3}}** → {{r:reconciliation_from_legacy_claims.economic_bridge.steps[step=E2_rebase_existing_resident_flows_and_add_lmt].value_b|sb3}}.
   - Add MEB on the Ledger A saving (MEB {{r:inputs.sourced.meb_rate.central|num}}) and offshore debt-interest savings: **{{r:reconciliation_from_legacy_claims.economic_bridge.steps[step=E3_add_fiscal_meb_and_offshore_debt_interest].delta_b|sb3}}** → {{r:reconciliation_from_legacy_claims.economic_bridge.steps[step=E3_add_fiscal_meb_and_offshore_debt_interest].value_b|sb3}}.
   - Discount at the OIA {{r:inputs.conventions.oia_r_central.central|pct0}} real rate: **{{r:reconciliation_from_legacy_claims.economic_bridge.steps[step=E4_oia_7pct_real_discounting].delta_b|sb3}}** → **{{r:reconciliation_from_legacy_claims.economic_bridge.steps[step=E4_oia_7pct_real_discounting].value_b|sb3}}**.
+
+{{part:delivery_path}}
+
+{{part:notes_on_clauses}}
+
+{{part:human_rights}}
+
+{{part:scrutiny}}
