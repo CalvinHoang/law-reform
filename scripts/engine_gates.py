@@ -1,6 +1,6 @@
 """
-Engine gates added after the blind NDIS review (`scripts/engine_gates.py`)
-=========================================================================
+Engine gates (`scripts/engine_gates.py`)
+========================================
 Called by `scripts/check_package.py` for every non-legacy package.
 
   Gate 1b  Self-cancelling derives: `derive("subtract", [x, x])` or `derive("divide", [x, x])`

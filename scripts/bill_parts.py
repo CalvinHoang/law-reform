@@ -115,7 +115,7 @@ def parse_bill(text: str) -> dict:
 def extract_refs(text: str, *, keep_other_acts: bool = False) -> list[dict]:
     """Provision references in `text`: [{section, sub, ref, start, end}].
 
-    `sub` is the first parenthetical (e.g. "1" in 32K(1)), or None for a whole-section reference.
+    `sub` is the first parenthetical (e.g. "1" in 10(1)), or None for a whole-section reference.
     References followed by "of the <X> Act" are references to another law and are dropped.
     A bare "(7A)" in a list ("subsections 32L(6) and (7A)") inherits the preceding section.
     """

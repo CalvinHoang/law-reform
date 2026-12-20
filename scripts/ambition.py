@@ -1,8 +1,8 @@
 """
 Ambition gates (`scripts/ambition.py`)
 ======================================
-The blind NDIS run saved 2.6% of program spend because the workflow steered toward small,
-easily sourced red-tape changes. These checks keep the rigour and remove the steer:
+A workflow that only takes forward what existing blocks and sources make easy steers toward
+small red-tape changes. These checks keep the rigour and remove the steer:
 
   Gate 14  Cost-driver map and lever coverage. Before ideation, `cost_driver_map.json` maps
            where the program's money goes: annual spend and at least three cost drivers, each a
