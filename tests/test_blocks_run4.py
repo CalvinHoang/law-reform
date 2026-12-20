@@ -399,3 +399,75 @@ def test_timeline_seeded_mutations_fail_known_answer():
         rel, "        level = level * (1.0 + g)", "        level = level", "test_timeline_commencement_ramp_growth_and_scale"
     )
     assert ok, f"a flat nominal path escaped:\n{log}"
+
+
+# ============================================================================
+# structural_levers (after the blind NDIS review): growth cap, boundary shift, price setting
+# General: any demand-driven program (disability, aged care, childcare, health, pensions).
+# Synthetic cases: a care program on a booked path, a cohort moved to a lower tier, a tender.
+# ============================================================================
+def test_structural_growth_cap_known_answer():
+    from core.blocks.structural_levers import compute_growth_cap
+
+    # Booked path grows 10% a year; cap of 5% from commencement in year 1; 80% enforced.
+    base = [100.0, 110.0, 121.0, 133.1]
+    out = compute_growth_cap(baseline_path=base, cap_growth=0.05, in_force=[0.0, 1.0, 1.0, 1.0], enforcement_share=0.8)
+    assert out["cap_path"][1:] == pytest.approx([110.0, 115.5, 121.275], abs=1e-9)
+    assert out["excess_path"] == pytest.approx([0.0, 0.0, 5.5, 11.825], abs=1e-9)
+    assert out["saving_path"] == pytest.approx([0.0, 0.0, 4.4, 9.46], abs=1e-9)
+    # A cap above the booked path saves nothing: the saving is already booked.
+    slack = compute_growth_cap(baseline_path=base, cap_growth=0.12, in_force=[1.0] * 4, enforcement_share=1.0)
+    assert slack["saving_path"] == pytest.approx([0.0] * 4, abs=TOL)
+    with pytest.raises(ValueError):
+        compute_growth_cap(baseline_path=base, cap_growth=0.05, in_force=[1.0] * 3, enforcement_share=1.0)
+    with pytest.raises(ValueError):
+        compute_growth_cap(baseline_path=base, cap_growth=0.05, in_force=[1.0] * 4, enforcement_share=1.5)
+
+
+def test_structural_boundary_shift_known_answer():
+    from core.blocks.structural_levers import compute_boundary_shift
+
+    # 10,000 people moved; program costs $40,000 each; 60% use a $10,000 lower tier, half paid by Cth.
+    out = compute_boundary_shift(
+        persons_path=[0.0, 10000.0],
+        program_cost_per_person_aud=40000.0,
+        alternative_cost_per_person_aud=10000.0,
+        alternative_uptake_share=0.6,
+        alternative_cth_share=0.5,
+    )
+    assert out["program_saving_b"] == pytest.approx([0.0, 0.4], abs=1e-12)
+    assert out["alternative_cost_b"] == pytest.approx([0.0, 0.06], abs=1e-12)
+    assert out["cth_net_saving_b"] == pytest.approx([0.0, 0.37], abs=1e-12)
+    assert out["state_cost_b"] == pytest.approx([0.0, 0.03], abs=1e-12)
+    assert out["measured_services_change_b"] == pytest.approx([0.0, -0.34], abs=1e-12)
+    with pytest.raises(ValueError):
+        compute_boundary_shift(
+            persons_path=[-1.0], program_cost_per_person_aud=1.0, alternative_cost_per_person_aud=1.0,
+            alternative_uptake_share=0.5, alternative_cth_share=0.5,
+        )
+
+
+def test_structural_price_setting_known_answer():
+    from core.blocks.structural_levers import compute_price_setting
+
+    # $10B of services; price cut 10%; supply elasticity 1 -> 10% of supply withdrawn.
+    out = compute_price_setting(affected_spend_path=[10.0], price_cut=0.1, supply_elasticity=1.0)
+    assert out["saving_path"] == pytest.approx([10.0 - 10.0 * 0.9 * 0.9], abs=1e-12)
+    assert out["provider_transfer_path"] == pytest.approx([0.9], abs=1e-12)
+    assert out["unmet_service_path"] == pytest.approx([1.0], abs=1e-12)
+    # Inelastic supply: the whole saving is a transfer from providers.
+    rigid = compute_price_setting(affected_spend_path=[10.0], price_cut=0.1, supply_elasticity=0.0)
+    assert rigid["saving_path"] == pytest.approx([1.0], abs=1e-12)
+    assert rigid["unmet_service_path"] == pytest.approx([0.0], abs=1e-12)
+    with pytest.raises(ValueError):
+        compute_price_setting(affected_spend_path=[10.0], price_cut=1.0, supply_elasticity=0.5)
+
+
+def test_structural_levers_seeded_mutations_fail_known_answer():
+    rel = "core/blocks/structural_levers.py"
+    ok, log = _mutation_fails_test(rel, "        saving.append(shares[t] * e * ex)", "        saving.append(shares[t] * ex)", "test_structural_growth_cap_known_answer")
+    assert ok, f"ignoring enforcement escaped:\n{log}"
+    ok, log = _mutation_fails_test(rel, "        cth.append(p_b - a_b * cs)", "        cth.append(p_b)", "test_structural_boundary_shift_known_answer")
+    assert ok, f"dropping the lower-tier cost escaped:\n{log}"
+    ok, log = _mutation_fails_test(rel, "    vol = max(0.0, 1.0 - eps * p)", "    vol = 1.0", "test_structural_price_setting_known_answer")
+    assert ok, f"ignoring the supply response escaped:\n{log}"

@@ -220,10 +220,12 @@ def test_check_package_valid_synthetic_package_passes(tmp_path: Path):
     # undrafted package is not complete.
     # Gates 11-13 (tests/test_engine_fixes.py) likewise report what an undrafted, uncosted package
     # lacks: a commencement timeline, additionality declarations and an explorer record.
-    later = ("Gate 10", "Gate 11", "Gate 12", "Gate 13")
+    later = ("Gate 10", "Gate 11", "Gate 12", "Gate 13", "Gate 14")
     assert [e for e in errs if not any(g in e for g in later)] == [], f"Valid synthetic package failed check_package: {errs}"
     assert any("Gate 10" in e and "bill.template.md" in e for e in errs), errs
     assert any("Gate 11" in e for e in errs) and any("Gate 12" in e for e in errs) and any("Gate 13" in e for e in errs), errs
+    # Gates 14-17 (tests/test_big_ideas.py): no cost-driver map yet, so Gate 14 reports it.
+    assert any("Gate 14" in e and "cost_driver_map.json" in e for e in errs), errs
 
 
 def test_check_package_seeded_failure_1_unwrapped_literal(tmp_path: Path):

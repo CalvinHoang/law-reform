@@ -1,0 +1,217 @@
+"""
+Big-ideas gates (`scripts/ambition.py`, Gates 14-17)
+===================================================
+Seeded failures for the steer the blind NDIS run showed: no map of where the money goes, levers
+never considered, ideas dropped for lack of a source, ideas modelled far below their own sizing
+with no explanation, a package that is tiny against program spend with no stated reason, and no
+sized shortlist for review before drafting.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from scripts.ambition import LEVERS, check_ambition, render_shortlist
+
+SOURCE_TEXT = (
+    "Program Budget Statement\n"
+    "Total program expenses 50,000 million in 2027-28.\n"
+    "Supported living payments 12,500 million.\n"
+    "Therapy supports 6,000 million.\n"
+    "Participant growth 8.4 per cent a year.\n"
+    "Measure: plan growth moderated through new framework planning.\n"
+)
+
+
+def fig(line: int, q: str, scale: float, value: float) -> dict:
+    return {"source_id": "pbs", "line": line, "quoted_figure": q, "scale": scale, "value_b": value}
+
+
+def base_map() -> dict:
+    return {
+        "annual_spend": fig(2, "50,000", 0.001, 50.0),
+        "drivers": [
+            {"driver": "Supported living per participant cost", "figure": fig(3, "12,500", 0.001, 12.5)},
+            {"driver": "Therapy price times volume", "figure": fig(4, "6,000", 0.001, 6.0)},
+            {"driver": "Participant number growth rate", "figure": fig(5, "8.4", 1.0, 8.4)},
+        ],
+        "booked_measures": [{"source_id": "pbs", "line": 6, "description": "Plan growth moderated through new framework planning"}],
+        "levers": {},
+    }
+
+
+def card(iid: str, lever: str, gni_low=1.0, gni_high=4.0, b_low=10.0, b_high=40.0) -> dict:
+    return {
+        "idea_id": iid,
+        "provision": "s 24",
+        "mechanism": "A structural change to the program boundary.",
+        "rough_gni_sign": "positive",
+        "gni_low_b": gni_low,
+        "gni_high_b": gni_high,
+        "biggest_uncertainty": "Take-up of the alternative",
+        "lever": lever,
+        "budget_low_b": b_low,
+        "budget_high_b": b_high,
+    }
+
+
+@pytest.fixture()
+def pkg(tmp_path: Path) -> Path:
+    (tmp_path / "sources" / "extracted").mkdir(parents=True)
+    (tmp_path / "sources" / "extracted" / "pbs.txt").write_text(SOURCE_TEXT, encoding="utf-8")
+    (tmp_path / "sources" / "manifest.json").write_text(
+        json.dumps({"sources": [{"id": "pbs", "title": "Portfolio Budget Statements", "extracted_path": "sources/extracted/pbs.txt"}]}),
+        encoding="utf-8",
+    )
+    p = tmp_path / "packages" / "demo"
+    (p / "ideas").mkdir(parents=True)
+    for i, lever in enumerate(LEVERS):
+        (p / "ideas" / f"i{i}.json").write_text(json.dumps(card(f"i{i}", lever)), encoding="utf-8")
+    (p / "gate_log.jsonl").write_text("", encoding="utf-8")
+    (p / "cost_driver_map.json").write_text(json.dumps(base_map()), encoding="utf-8")
+    (p / "shortlist.md").write_text(render_shortlist(p, root=tmp_path), encoding="utf-8")
+    return p
+
+
+MECHS = [{"id": "m0", "clause_unit": "Schedule 1", "idea_ids": ["i0"]}]
+RESULTS = {
+    "budget_impact": {"central": {"ten_year_net_nom_b": 60.0}},
+    "per_clause": [{"clause_unit": "Schedule 1", "gni_npv_7pct_central_b": 2.0}],
+}
+
+
+def run(pkg: Path, mechs=MECHS, results=RESULTS):
+    return check_ambition(pkg, mechs, results, root=pkg.parents[1])
+
+
+def rewrite(pkg: Path, name: str, obj) -> None:
+    (pkg / name).write_text(json.dumps(obj), encoding="utf-8")
+    (pkg / "shortlist.md").write_text(render_shortlist(pkg, root=pkg.parents[1]), encoding="utf-8")
+
+
+def test_complete_package_passes(pkg: Path):
+    assert run(pkg) == ([], [])
+
+
+def test_missing_cost_driver_map_fails(pkg: Path):
+    (pkg / "cost_driver_map.json").unlink()
+    errs, _ = run(pkg)
+    assert any("cost_driver_map.json is missing" in e for e in errs)
+
+
+def test_misquoted_spend_figure_fails(pkg: Path):
+    m = base_map()
+    m["annual_spend"] = fig(2, "50,000", 0.001, 80.0)
+    rewrite(pkg, "cost_driver_map.json", m)
+    assert any("value_b 80.0" in e for e in run(pkg)[0])
+    m["annual_spend"] = fig(3, "50,000", 0.001, 50.0)
+    rewrite(pkg, "cost_driver_map.json", m)
+    assert any("is not on line 3" in e for e in run(pkg)[0])
+
+
+def test_too_few_drivers_fails(pkg: Path):
+    m = base_map()
+    m["drivers"] = m["drivers"][:2]
+    rewrite(pkg, "cost_driver_map.json", m)
+    assert any("at least 3 cost drivers" in e for e in run(pkg)[0])
+
+
+def test_uncovered_lever_fails_unless_reasoned(pkg: Path):
+    (pkg / "ideas" / "i2.json").unlink()  # the growth_cap card
+    rewrite(pkg, "cost_driver_map.json", base_map())
+    assert any("covers 'growth_cap'" in e for e in run(pkg)[0])
+    m = base_map()
+    m["levers"] = {"growth_cap": {"not_applicable": "too hard"}}
+    rewrite(pkg, "cost_driver_map.json", m)
+    assert any("covers 'growth_cap'" in e for e in run(pkg)[0])
+    m["levers"] = {
+        "growth_cap": {
+            "not_applicable": "The program is a fixed capped grant appropriated each year, so a statutory growth cap would "
+            "add nothing to the cap that already binds through the annual appropriation."
+        }
+    }
+    rewrite(pkg, "cost_driver_map.json", m)
+    assert run(pkg)[0] == []
+
+
+def test_card_without_lever_or_budget_range_fails(pkg: Path):
+    c = card("i0", "eligibility_boundary")
+    del c["lever"], c["budget_low_b"]
+    (pkg / "ideas" / "i0.json").write_text(json.dumps(c), encoding="utf-8")
+    rewrite(pkg, "cost_driver_map.json", base_map())
+    errs = run(pkg)[0]
+    assert any("'i0' has no lever" in e for e in errs)
+    assert any("'i0' needs a rough ten-year Budget range" in e for e in errs)
+
+
+def test_drop_for_lack_of_evidence_fails(pkg: Path):
+    log = [
+        {"idea_id": "i1", "resolution": "redesigned", "note": "Narrowed to new entrants only after the first sizing."},
+        {"idea_id": "i1", "resolution": "dropped", "note": "No source quantifies the supply response, so dropped."},
+    ]
+    (pkg / "gate_log.jsonl").write_text("".join(json.dumps(e) + "\n" for e in log), encoding="utf-8")
+    rewrite(pkg, "cost_driver_map.json", base_map())
+    assert any("dropped for lack of evidence" in e for e in run(pkg)[0])
+
+
+def test_mechanism_far_below_its_card_needs_fidelity_note(pkg: Path):
+    res = {**RESULTS, "per_clause": [{"clause_unit": "Schedule 1", "gni_npv_7pct_central_b": 0.2}]}
+    assert any("below its idea card's low end" in e for e in run(pkg, results=res)[0])
+    note = (
+        "The card sized the full boundary change, but the Budget already books the new framework planning path, so only "
+        "the part above that path is modelled here and the remainder is netted out as booked."
+    )
+    mechs = [{**MECHS[0], "fidelity_note": note}]
+    assert run(pkg, mechs=mechs, results=res)[0] == []
+
+
+def test_small_package_needs_ambition_note(pkg: Path):
+    res = {**RESULTS, "budget_impact": {"central": {"ten_year_net_nom_b": 10.0}}}  # 2% of 500B
+    assert any("2.0% of ten years of program spend" in e for e in run(pkg, results=res)[0])
+    m = base_map()
+    m["ambition_note"] = (
+        "The larger boundary and pricing levers were sized and taken forward as separate schedules but each depends on "
+        "a State agreement, so only the unconditional part is in the Budget line; the contingent part is shown separately."
+    )
+    rewrite(pkg, "cost_driver_map.json", m)
+    assert run(pkg, results=res)[0] == []
+
+
+def test_ambition_flag_uses_spend_not_the_objective(pkg: Path):
+    # A big package passes without a note; the flag never caps or penalises it.
+    res = {**RESULTS, "budget_impact": {"central": {"ten_year_net_nom_b": 200.0}}}
+    assert run(pkg, results=res)[0] == []
+
+
+def test_stale_shortlist_fails(pkg: Path):
+    (pkg / "ideas" / "i0.json").write_text(json.dumps(card("i0", "eligibility_boundary", b_high=99.0)), encoding="utf-8")
+    assert any("shortlist.md is missing or stale" in e for e in run(pkg)[0])
+
+
+def test_shortlist_lists_every_lever_with_ranges(pkg: Path):
+    text = render_shortlist(pkg, root=pkg.parents[1])
+    for title in LEVERS.values():
+        assert f"## {title}" in text
+    assert "$10.0B to $40.0B" in text and "8.0%" in text  # 40B of a 500B ten-year spend
+
+
+def test_package_without_explorer_run_is_skipped_visibly(tmp_path: Path):
+    p = tmp_path / "packages" / "old"
+    p.mkdir(parents=True)
+    (p / "exploration_status.json").write_text(
+        json.dumps({"status": "pending_migration", "reason": "Archived package rebuilt before the explorer stage existed."}),
+        encoding="utf-8",
+    )
+    errs, warns = check_ambition(p, [], {}, root=tmp_path)
+    assert errs == [] and warns and "skipped" in warns[0]
+
+
+def test_real_packages_pass_ambition_gates():
+    from scripts.check_package import ROOT, check_package, discover_non_legacy_packages
+
+    for p in discover_non_legacy_packages(ROOT):
+        errs = [e for e in check_package(p, root=ROOT) if any(f"Gate {g}" in e for g in (14, 15, 16, 17))]
+        assert errs == [], (p, errs)

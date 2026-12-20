@@ -108,6 +108,10 @@ BLOCK_INVENTORY: dict[str, tuple[str, tuple[str, ...]]] = {
     "compute_commencement_ramp": ("core/blocks/timeline.py", ("test_timeline_commencement_ramp_growth_and_scale",)),
     "compute_growth_index": ("core/blocks/timeline.py", ("test_timeline_commencement_ramp_growth_and_scale",)),
     "scale_series": ("core/blocks/timeline.py", ("test_timeline_commencement_ramp_growth_and_scale",)),
+    # Big structural levers (test-first): growth cap, scheme boundary, price setting
+    "compute_growth_cap": ("core/blocks/structural_levers.py", ("test_structural_growth_cap_known_answer",)),
+    "compute_boundary_shift": ("core/blocks/structural_levers.py", ("test_structural_boundary_shift_known_answer",)),
+    "compute_price_setting": ("core/blocks/structural_levers.py", ("test_structural_price_setting_known_answer",)),
 }
 
 
