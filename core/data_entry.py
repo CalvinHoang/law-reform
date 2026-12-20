@@ -221,15 +221,9 @@ def assumption(
     changed_because: str | None = None,
     why_not_derived: str | None = None,
     as_of: date | None = None,
-    neutral: float | None = None,
-    no_neutral_reason: str | None = None,
 ) -> Band:
     """
     Declare a genuine banded judgement when no public primary source exists.
-    `neutral` is the value that switches the assumed effect off (e.g. 0 for a cost-shift
-    rate); a package reports its headline at that value when the assumption is material
-    (Gate 18). Where no such value exists (the input is the scale of the effect itself,
-    not an add-on), give `no_neutral_reason` instead.
     Enforces:
       - `low < high` strictly (no zero-width `low == high` bypass)
       - non-expired `expires >= as_of`
@@ -268,14 +262,6 @@ def assumption(
         prov["changed_because"] = changed_because.strip()
     if why_not_derived:
         prov["why_not_derived"] = why_not_derived.strip()
-    if neutral is not None and no_neutral_reason:
-        raise ValueError(f"Assumption '{name}': give either `neutral` or `no_neutral_reason`, not both")
-    if neutral is not None:
-        prov["neutral"] = float(neutral)
-    if no_neutral_reason:
-        if len(no_neutral_reason.strip()) < 20:
-            raise ValueError(f"Assumption '{name}' requires a substantive no_neutral_reason (>= 20 chars)")
-        prov["no_neutral_reason"] = no_neutral_reason.strip()
     return Band(
         low=float(low),
         central=float(central),

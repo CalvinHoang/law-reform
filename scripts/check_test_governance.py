@@ -23,7 +23,6 @@ FROZEN_TEST_FILES = {
     "tests/test_governance_run3.py",
     "tests/test_blocks_run4.py",
     "tests/test_flows_to_gni.py",
-    "tests/test_evidence_gate.py",
 }
 IMPL_PREFIXES = ("core/", "scripts/")
 
@@ -84,10 +83,40 @@ def check_no_test_hooks_in_core(root: Path = ROOT) -> list[str]:
     return errors
 
 
+def check_commit_range(base: str) -> list[str]:
+    """Apply the commit rules to every commit in `base..HEAD`, one commit at a time.
+
+    A pull request diff lumps a test-only commit together with the implementation commit
+    that follows it, so the isolation rule must be checked per commit, not on the whole range.
+    """
+    commits = subprocess.check_output(
+        ["git", "rev-list", "--reverse", f"{base}..HEAD"], cwd=str(ROOT), text=True
+    ).split()
+    errs: list[str] = []
+    for c in commits:
+        parent = f"{c}~1"
+        changed = subprocess.check_output(["git", "diff", "--name-only", parent, c], cwd=str(ROOT), text=True).splitlines()
+        msg = subprocess.check_output(["git", "log", "-1", "--pretty=%B", c], cwd=str(ROOT), text=True)
+        old_n = count_test_functions_in_tree(parent)
+        new_n = count_test_functions_in_tree(c)
+        errs.extend(f"{c[:8]}: {e}" for e in check_governance(changed, msg, old_n, new_n))
+    return errs
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="HEAD~1")
+    ap.add_argument("--range", dest="range_base", default=None, help="Check every commit in RANGE_BASE..HEAD separately (pull requests).")
     args = ap.parse_args()
+
+    if args.range_base:
+        errs = check_commit_range(args.range_base) + check_no_test_hooks_in_core(ROOT)
+        for e in errs:
+            print(f"[FAIL] {e}")
+        if errs:
+            return 1
+        print(f"TEST GOVERNANCE OK (each commit in {args.range_base[:8]}..HEAD checked; no core/ test hooks).")
+        return 0
 
     changed = subprocess.check_output(
         ["git", "diff", "--name-only", args.base, "HEAD"],

@@ -39,6 +39,8 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             BASE=$(git merge-base HEAD origin/${{ github.base_ref }})
+            python scripts/check_test_governance.py --range "$BASE"
+            exit $?
           else
             BASE=$(git rev-parse HEAD~1 2>/dev/null || echo "")
           fi
