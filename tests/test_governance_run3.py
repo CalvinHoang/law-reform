@@ -112,6 +112,9 @@ BLOCK_INVENTORY: dict[str, tuple[str, tuple[str, ...]]] = {
     "compute_growth_cap": ("core/blocks/structural_levers.py", ("test_structural_growth_cap_known_answer",)),
     "compute_boundary_shift": ("core/blocks/structural_levers.py", ("test_structural_boundary_shift_known_answer",)),
     "compute_price_setting": ("core/blocks/structural_levers.py", ("test_structural_price_setting_known_answer",)),
+    # Cohort exit by tier and destination, and neutral cases for material guesses (test-first)
+    "compute_cohort_exit": ("core/blocks/cohort_exit.py", ("test_cohort_exit_known_answer_and_destinations",)),
+    "compute_neutral_cases": ("core/blocks/neutral_case.py", ("test_neutral_case_known_answer",)),
 }
 
 
