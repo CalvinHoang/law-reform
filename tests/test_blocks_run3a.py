@@ -511,8 +511,20 @@ def test_block_per_clause_loo_and_interaction_residual():
         b = 0.0 if "Clause B" in disabled else 20.0
         return (a + b, a + b + 0.05 * a * b)
 
-    out = per_clause.run_per_clause_loo(clauses, _eval_sub)
+    def _eval_draws(disabled: set[str]) -> list[float]:
+        scale_grid = [0.8, 0.9, 1.0, 1.1, 1.2]
+        out_draws: list[float] = []
+        for s in scale_grid:
+            a = 0.0 if "Clause A" in disabled else 10.0 * s
+            b = 0.0 if "Clause B" in disabled else 20.0 * s
+            out_draws.append(a + b + 0.05 * a * b)
+        return out_draws
+
+    out = per_clause.run_per_clause_loo(clauses, _eval_sub, evaluate_mc_draws=_eval_draws)
     assert out["interaction_residual_gni_b"] == pytest.approx(-10.0, abs=PROP_TOL)
+    for row in out["clauses"]:
+        mc = row["gni_npv_7pct_mc"]
+        assert mc["p10"] < mc["central"] < mc["p90"], f"Degenerate MC band for {row['clause_unit']}: {mc}"
 
 
 def test_block_additionality_known_answer_and_inframarginal_meb():
