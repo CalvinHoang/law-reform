@@ -334,3 +334,68 @@ def test_capacity_cap_seeded_mutations_fail_known_answer():
     assert ok, f"removing demand below capacity escaped:\n{log}"
     ok, log = _mutation_fails_test(rel, "        removed_t = share * excess_t", "        removed_t = excess_t", name)
     assert ok, f"ignoring the removed share escaped:\n{log}"
+
+
+# ============================================================================
+# timeline (after the blind NDIS review): commencement-aware ramp, growth index
+# General: any measure with a commencement date and per-unit amounts that grow (payments,
+# fees, wages, prices). The synthetic cases are a fee change and a payment indexation.
+# ============================================================================
+def test_timeline_in_force_path_from_commencement():
+    from datetime import date
+
+    from core.blocks.timeline import compute_in_force_path
+
+    # Costed on 20 December; window starts 1 July of that financial year.
+    out = compute_in_force_path(as_of=date(2030, 12, 20), commencement=date(2031, 7, 1), horizon_years=3)
+    assert out["window_start"] == "2030-07-01"
+    assert out["fy_labels"] == ["2030-31", "2031-32", "2032-33"]
+    assert out["in_force"] == pytest.approx([0.0, 1.0, 1.0], abs=TOL)
+
+    # Part-year commencement: only the days from 1 January count (181 of 365).
+    part = compute_in_force_path(as_of=date(2030, 12, 20), commencement=date(2031, 1, 1), horizon_years=2)
+    assert part["in_force"] == pytest.approx([181 / 365, 1.0], abs=TOL)
+
+    # Commencement before the costing date would book days that have passed.
+    with pytest.raises(ValueError):
+        compute_in_force_path(as_of=date(2030, 12, 20), commencement=date(2030, 7, 1), horizon_years=3)
+    with pytest.raises(ValueError):
+        compute_in_force_path(as_of=date(2030, 12, 20), commencement=date(2031, 7, 1), horizon_years=0)
+
+
+def test_timeline_commencement_ramp_growth_and_scale():
+    from core.blocks.timeline import compute_commencement_ramp, compute_growth_index, scale_series
+
+    # Ramp counts from the commencement year, scaled by the share in force.
+    ramp = compute_commencement_ramp(0.4, 0.8, [0.0, 0.5, 1.0, 1.0])
+    assert ramp == pytest.approx([0.0, 0.5 * 0.4, 0.6, 0.8], abs=TOL)
+    with pytest.raises(ValueError):
+        compute_commencement_ramp(0.9, 0.5, [1.0, 1.0])  # Le Chatelier
+    with pytest.raises(ValueError):
+        compute_commencement_ramp(0.4, 0.8, [1.5])  # share above one
+
+    # Growth index: 1 at the price base, compounding each year; offset shifts the base back.
+    assert compute_growth_index(0.05, 3) == pytest.approx([1.0, 1.05, 1.1025], abs=TOL)
+    assert compute_growth_index([0.10, 0.20, 0.10], 2, offset_years=1) == pytest.approx([1.10, 1.32], abs=TOL)
+    with pytest.raises(ValueError):
+        compute_growth_index([0.1], 2)
+
+    assert scale_series([2.0, 3.0], [1.0, 1.5]) == pytest.approx([2.0, 4.5], abs=TOL)
+    with pytest.raises(ValueError):
+        scale_series([1.0], [1.0, 1.0])
+
+
+def test_timeline_seeded_mutations_fail_known_answer():
+    rel = "core/blocks/timeline.py"
+    ok, log = _mutation_fails_test(
+        rel, "        live = (y1 - max(y0, commencement)).days", "        live = (y1 - y0).days", "test_timeline_in_force_path_from_commencement"
+    )
+    assert ok, f"booking years before commencement escaped:\n{log}"
+    ok, log = _mutation_fails_test(
+        rel, "        out.append(s * (sr + w * (lr - sr)))", "        out.append(sr + w * (lr - sr))", "test_timeline_commencement_ramp_growth_and_scale"
+    )
+    assert ok, f"ignoring the part-year share escaped:\n{log}"
+    ok, log = _mutation_fails_test(
+        rel, "        level = level * (1.0 + g)", "        level = level", "test_timeline_commencement_ramp_growth_and_scale"
+    )
+    assert ok, f"a flat nominal path escaped:\n{log}"

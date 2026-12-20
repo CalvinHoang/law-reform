@@ -103,6 +103,11 @@ BLOCK_INVENTORY: dict[str, tuple[str, tuple[str, ...]]] = {
     "combine_clause_flows": ("core/blocks/clause_flows.py", ("test_combine_clause_flows_sums_enabled_clauses",)),
     # Run 4 follow-up (test-first): rule-based cap on demand above capacity
     "compute_capacity_cap": ("core/blocks/capacity_cap.py", ("test_capacity_cap_known_answer_threshold_and_share",)),
+    # Blind NDIS review fixes (test-first): commencement-aware timeline and nominal growth
+    "compute_in_force_path": ("core/blocks/timeline.py", ("test_timeline_in_force_path_from_commencement",)),
+    "compute_commencement_ramp": ("core/blocks/timeline.py", ("test_timeline_commencement_ramp_growth_and_scale",)),
+    "compute_growth_index": ("core/blocks/timeline.py", ("test_timeline_commencement_ramp_growth_and_scale",)),
+    "scale_series": ("core/blocks/timeline.py", ("test_timeline_commencement_ramp_growth_and_scale",)),
 }
 
 
