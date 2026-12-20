@@ -1,9 +1,0 @@
-{
-  "idea_id": "formula_budgets_replace_planning",
-  "provision": "National Disability Insurance Scheme Act 2013 ss 32D, 32E, 32K, 32L, 34",
-  "mechanism": "Replace individual needs-assessment and discretionary 'reasonable and necessary' budget-setting with a published formula budget (diagnosis, age, assessed functional capacity from a single standardised instrument), auto-renewed on a multi-year cycle. Cuts planner/assessor touchpoints, appeals and agency cost, and curbs price and volume drift.",
-  "rough_gni_sign": "positive",
-  "gni_low_b": 5.0,
-  "gni_high_b": 60.0,
-  "biggest_uncertainty": "Whether formula budgets track true need closely enough to avoid under-support (higher unmet need, worse participant and carer outcomes) or gaming of diagnosis."
-}

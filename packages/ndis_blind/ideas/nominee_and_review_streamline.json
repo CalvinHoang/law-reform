@@ -1,9 +1,0 @@
-{
-  "idea_id": "nominee_and_review_streamline",
-  "provision": "National Disability Insurance Scheme Act 2013 ss 86, 87, 88, 99, 100, 103",
-  "mechanism": "Replace nominee appointment and CEO cancellation procedures with a standing one-click default (family or guardian by default, notify-on-use) and replace internal review with a direct right to ART with time-limited default approval. Fewer touchpoints for participants and families, less agency cost and litigation.",
-  "rough_gni_sign": "positive",
-  "gni_low_b": 0.3,
-  "gni_high_b": 3.0,
-  "biggest_uncertainty": "Whether easier nominee defaults enable abuse of participants, and the effect on tribunal caseload."
-}

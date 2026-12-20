@@ -1,9 +1,0 @@
-{
-  "idea_id": "self_managed_default_with_price_formula",
-  "provision": "National Disability Insurance Scheme Act 2013 ss 42, 43, 45C, 46, 46A",
-  "mechanism": "Make participant-managed funding the default (no plan-manager intermediary), pay a prepaid flexible budget to a participant account, and set price caps in s 45C by formula from published wage and CPI data rather than negotiated determinations. Removes the plan-management layer and price-setting negotiation; consumer choice disciplines prices.",
-  "rough_gni_sign": "positive",
-  "gni_low_b": 2.0,
-  "gni_high_b": 20.0,
-  "biggest_uncertainty": "Participant capacity to self-manage and the fraud and exploitation risk once intermediaries are removed."
-}

@@ -1,9 +1,0 @@
-{
-  "idea_id": "compensation_recovery_simplify",
-  "provision": "National Disability Insurance Scheme Act 2013 ss 104, 105, 106, 107, 109, 111, 114",
-  "mechanism": "Replace case-by-case compensation recovery notices with a flat statutory levy on compensation payers and insurers (e.g. motor, workers compensation) tied to NDIS support costs caused, notified automatically. Cuts litigation and administrative interactions and improves cost internalisation by insurers, strengthening accident prevention incentives.",
-  "rough_gni_sign": "positive",
-  "gni_low_b": 0.5,
-  "gni_high_b": 6.0,
-  "biggest_uncertainty": "Insurer pricing response and whether a flat levy accurately reflects the cost of injury-caused disability."
-}

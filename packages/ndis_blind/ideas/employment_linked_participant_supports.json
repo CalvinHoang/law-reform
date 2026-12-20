@@ -1,9 +1,0 @@
-{
-  "idea_id": "employment_linked_participant_supports",
-  "provision": "National Disability Insurance Scheme Act 2013 ss 3, 4, 34, 32F",
-  "mechanism": "Make workforce-participation supports (job coaching, workplace aids, transport) a broad default entitlement and include in the s 34 reasonable and necessary test a presumption of funding for supports raising employment, lifting participant employment (23% at ages 25-64). Channel: more earnings and taxable output per participant, plus higher carer participation.",
-  "rough_gni_sign": "positive",
-  "gni_low_b": 1.0,
-  "gni_high_b": 30.0,
-  "biggest_uncertainty": "Causal effect of supports on actual job take-up for people with severe impairment, and displacement of existing disability employment services."
-}

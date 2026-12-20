@@ -1,9 +1,0 @@
-{
-  "idea_id": "sil_cost_reform_housing_choice",
-  "provision": "National Disability Insurance Scheme Act 2013 ss 10, 34, 45C",
-  "mechanism": "Narrow funding of supported independent living (about $437k a year average vs about $46k otherwise) by moving housing and accommodation costs to the general housing and rent assistance system, and funding support hours by formula with a participant voucher for non-SIL housing. Shifts funding from bundled congregate models to cheaper lower-intensity options.",
-  "rough_gni_sign": "positive",
-  "gni_low_b": 5.0,
-  "gni_high_b": 40.0,
-  "biggest_uncertainty": "Whether lower-cost community living models give equivalent outcomes for high-need participants, and the transition speed."
-}

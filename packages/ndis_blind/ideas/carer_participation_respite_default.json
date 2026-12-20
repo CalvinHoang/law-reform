@@ -1,9 +1,0 @@
-{
-  "idea_id": "carer_participation_respite_default",
-  "provision": "National Disability Insurance Scheme Act 2013 ss 4, 34, 32D",
-  "mechanism": "Add statutory weight to carer workforce capacity in funding decisions (s 34 criteria) and fund formula-based respite and day-support hours by default, aimed at closing part of the primary carer employment gap (62.6% vs 77.4%). Raises paid hours and output, partly offset by higher scheme costs.",
-  "rough_gni_sign": "positive",
-  "gni_low_b": 0.5,
-  "gni_high_b": 25.0,
-  "biggest_uncertainty": "Elasticity of carer hours to funded support, given caring intensity and availability of local provider supply."
-}

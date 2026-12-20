@@ -1,9 +1,0 @@
-{
-  "idea_id": "utilisation_rollover_cash_cashout",
-  "provision": "National Disability Insurance Scheme Act 2013 ss 32K, 37, 45, 47A",
-  "mechanism": "Allow unspent budget (utilisation is about 74%) to roll forward automatically and be partly cashed out as a capped lump-sum wage-subsidy or earned-income credit, removing use-it-or-lose-it spending and the reassessment churn (ss 47A, 48). Participants economise on low-value supports.",
-  "rough_gni_sign": "uncertain",
-  "gni_low_b": -8.0,
-  "gni_high_b": 20.0,
-  "biggest_uncertainty": "Whether cash-out induces under-consumption of necessary supports, and whether utilisation shortfall reflects thin supply rather than low demand."
-}
