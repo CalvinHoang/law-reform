@@ -30,7 +30,28 @@ Each package contains:
 - The earlier proof-of-concept packages (`projects/*`) are archived references, not templates to copy.
 
 ### When asked to "reform law X"
-Create `packages/<x>/`, fetch and hash its sources, choose templates (or propose a new general template), then follow the stages below. Never special-case a package inside `core/` or `core/templates/`.
+Create `packages/<x>/` using `python scripts/law_tools.py skeleton <x>`, then follow the numbered six-stage workflow below. Never special-case a package inside `core/` or `core/templates/`. Before reporting, run `python scripts/check_package.py <x>` and require it to pass.
+
+#### Numbered "Reform law X" workflow
+1. **Read the law → `packages/<x>/clause_map.json`**
+   - *Read first:* [`references/theory_reference.md` — Constitutional and administrative law, federalism and competition policy](./references/theory_reference.md#constitutional-and-administrative-law-federalism-and-competition-policy).
+   - *Mechanical tools:* Fetch and hash the Act/instrument into `sources/` via `scripts/law_tools.py fetch`, split into sections via `scripts/law_tools.py split`, and build the cross-reference and uncommenced-amendment map via `scripts/law_tools.py xref` / `audit`.
+   - *Artefact:* `packages/<x>/clause_map.json` recording every provision touched (section number, heading, what it does, who it affects, cross-references, and uncommenced amendment collision status).
+2. **Diagnose → `packages/<x>/diagnosis.md`**
+   - *Read first:* [`references/theory_reference.md` — Price theory, Public finance, Public choice and rents, Law and economics and regulatory design, Map: concept to where it is used](./references/theory_reference.md#price-theory).
+   - *Artefact:* `packages/<x>/diagnosis.md`. Tie every problem to canonical theory codes (`M1–M9`, `C1–C4`, `D1–D5`) and examine it through **all four lenses**: **Price theory**, **Public finance**, **Public choice**, and **Law & economics**. If a lens has nothing to say for a provision, state that explicitly rather than skipping it.
+3. **Choose reforms and recipes → `packages/<x>/config.py` (or `config.json`)**
+   - *Read first:* [`references/theory_reference.md` — Objective and accounting foundations, Industrial organisation, Labour economics, Spatial economics, Actuarial and human-capital economics](./references/theory_reference.md#objective-and-accounting-foundations).
+   - *Artefact:* `packages/<x>/config.py` (and/or `config.json`). Every mechanism must name its `core/templates/` recipe or `core/blocks/` block **and** cite at least one valid theory code from `references/theory_reference.md`. If no existing block fits, propose a new general block (test-first, with generality rationale) — never hand-code economic formulas into the package.
+4. **Enter data → `packages/<x>/config.py` (`get` / `convention` / `assumption` only)**
+   - *Read first:* [`references/theory_reference.md` — Evidence quality](./references/theory_reference.md#evidence-quality).
+   - *Artefact:* Every numeric input enters exclusively via `get(...)`, `convention(...)`, `assumption(...)`, or `derive(...)` with SHA-256 primary source or explicit rationale/expiry. Zero bare numeric literals or copied figures.
+5. **Run → `packages/<x>/results.json`**
+   - *Read first:* [`references/theory_reference.md` — Objective and accounting foundations, Public finance](./references/theory_reference.md#objective-and-accounting-foundations).
+   - *Artefact:* One single results file (`packages/<x>/results.json`) containing both outputs (`budget_impact` and `economic_impact`), the per-clause table with `losers`, and uncertainty ranges (`p10`/`p50`/`p90` with declared correlations). Results that contradict the rationale are reported, not removed.
+6. **Draft Bill clauses and Explanatory Memorandum → `packages/<x>/bill.md` and `packages/<x>/explanatory_memorandum.md`**
+   - *Read first:* [`references/theory_reference.md` — Institutional economics, Constitutional and administrative law](./references/theory_reference.md#institutional-economics) and [`references/gates_and_checklists.md`](./references/gates_and_checklists.md).
+   - *Artefact:* Draft Bill clauses and Explanatory Memorandum text citing only figures from `packages/<x>/results.json` and sections verified in `packages/<x>/clause_map.json`. Run `python scripts/check_package.py <x>` before reporting.
 
 ---
 
