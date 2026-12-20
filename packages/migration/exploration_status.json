@@ -1,0 +1,4 @@
+{
+  "status": "pending_migration",
+  "reason": "This package rebuilds the archived projects/migration proof generically; its three schedules came from that archive, not from an explorer run, so there are no idea cards to account for. Run Stage -1 before adding schedules."
+}

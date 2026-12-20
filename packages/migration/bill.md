@@ -5,6 +5,18 @@
 > **Collision coordination:** Drafted with explicit commencement coordination for the uncommenced *Administrative and Judicial Review Legislation Amendment Act 2026* (C2026A00110, Schedule 1 Part 1 touching section 85); the housing-capacity trigger is inserted as new **section 85A** rather than amending section 85 directly.
 > **Figures:** every amount, threshold and rate below is filled from `packages/migration/results.json`; policy parameters come from the package config (`policy()`), through the same file.
 
+### Section 1 — Short title
+
+This Act is the *Migration Amendment (Productivity & Housing Capacity) Act 2027*.
+
+### Section 2 — Commencement
+
+This Act commences on 1 July 2027. If it receives the Royal Assent after that day, it commences at the start of the first financial year that begins after the Royal Assent.
+
+### Section 3 — Schedules
+
+Legislation that is specified in a Schedule to this Act is amended or repealed as set out in the applicable items in the Schedule concerned.
+
 ## Schedule 1 — Top-Tier Labour Market Testing Exemption & Automated STP Verification
 *(Amends sections 140E, 140GB and 140GBA of the Migration Act 1958)*
 

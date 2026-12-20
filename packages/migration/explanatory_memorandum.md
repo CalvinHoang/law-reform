@@ -3,13 +3,31 @@
 
 Every figure below is filled from [`packages/migration/results.json`](./results.json), which only `packages/migration/model.py` writes (its run includes the legacy-claims reconciliation). Policy parameters come from the package config through the same file.
 
+## Financial impact statement
+
+Nominal Commonwealth Budget effect (positive is a saving), by year after commencement, from `results.json` (`budget_impact`, `per_clause`, `delivery_path`).
+
+| Year 1 | Year 2 | Year 3 | Year 4 | Year 5 | Year 6 | Year 7 | Year 8 | Year 9 | Year 10 | Forward estimates | Ten years |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| $0.00B | +$0.51B | +$0.84B | +$1.19B | +$1.23B | +$1.27B | +$1.31B | +$1.36B | +$1.41B | +$1.46B | +$2.53B | +$10.57B |
+
+Forward estimates are the first 4 years after commencement.
+
+| Schedule | Ten-year Budget effect | Ten-year GNI (present value, central rate) | Delivery |
+|---|---:|---:|---|
+| Schedule 1 — Tier-1 LMT Exemption & STP Verification | -$0.27B | +$0.398B | Commonwealth alone |
+| Schedule 2 — Wage-Tier Skilled Rebalance & Parent Fiscal Contribution | +$10.84B | +$2.214B | Commonwealth alone |
+| Schedule 3 — Formulaic Housing-Capacity Trigger (s 85A) | +$1.19B | +$3.332B | Commonwealth alone |
+
+**Unconditional ten-year saving:** +$10.57B. **Contingent on State and Territory agreement:** $0.00B. Contingent amounts are each schedule's leave-one-out ten-year Budget effect; with interactions between schedules they need not add to the package total.
+
 ## Headline two-ledger summary (ten-year window)
 
 | Output | Central | Correlated MC range (tenth to ninetieth percentile) | Notes |
 |---|---:|---:|---|
-| **Ledger A — Budget impact (ten-year nominal net fiscal saving)** | **+$15.79B** | — | Direct Commonwealth cash receipts minus recurrent outlays and LMT IT cost; excludes non-budgetary spillovers. |
-| **Ledger B — Economic impact (ten-year real GNI NPV at 7%, existing residents)** | **+$13.58B** | **$8.27B – $20.25B** | Real GNI accruing to **existing residents only** (`flows_to_gni`); excludes newcomers' own wages. |
-| **Final-year real GNI per existing resident** | **+$71.33 / resident / yr** | — | Denominator is strictly existing residents (`abs_erp_australia_q`), never the post-reform population. |
+| **Ledger A — Budget impact (ten-year nominal net fiscal saving)** | **+$10.57B** | — | Direct Commonwealth cash receipts minus recurrent outlays and LMT IT cost; excludes non-budgetary spillovers. |
+| **Ledger B — Economic impact (ten-year real GNI NPV at 7%, existing residents)** | **+$2.61B** | **$1.64B – $7.33B** | Real GNI accruing to **existing residents only** (`flows_to_gni`); excludes newcomers' own wages. |
+| **Final-year real GNI per existing resident** | **+$18.40 / resident / yr** | — | Denominator is strictly existing residents (`abs_erp_australia_q`), never the post-reform population. |
 
 Net savings retire Commonwealth debt: the fiscal closure shares are a policy of the package (tax cut 0%, debt repayment 100%, other spending 0%).
 
@@ -17,31 +35,280 @@ Net savings retire Commonwealth debt: the fiscal closure shares are a policy of 
 
 | Clause | Sections | Ten-year Budget | Ten-year GNI NPV | Paired MC range (tenth to ninetieth percentile) | Primary losers |
 |---|---|---:|---:|---:|---|
-| Schedule 1 — Tier-1 LMT Exemption & STP Verification | ss 140E, 140GB, 140GBA | -$0.25B | +$0.464B | $0.191B – $0.830B | Migration agents & LMT intermediaries (`rent`) |
-| Schedule 2 — Wage-Tier Skilled Rebalance & Parent Fiscal Contribution | ss 31, 45, 140ZM | +$13.28B | +$3.195B | $1.623B – $4.915B | Prospective parent-visa applicants (`vulnerable_or_capped`) |
-| Schedule 3 — Formulaic Housing-Capacity Trigger (s 85A) | s 85 (new s 85A) | +$4.34B | +$15.429B | $8.796B – $24.369B | Urban land-rent beneficiaries (`rent`); universities and employers reliant on non-skilled temporary visa holders (`can_adjust`); deferred non-skilled temporary applicants (`can_adjust`) |
-| *Interaction residual* | — | — | -$5.5059B | — | — |
+| Schedule 1 — Tier-1 LMT Exemption & STP Verification | ss 140E, 140GB, 140GBA | -$0.27B | +$0.398B | $0.157B – $0.713B | Migration agents & LMT intermediaries (`rent`) |
+| Schedule 2 — Wage-Tier Skilled Rebalance & Parent Fiscal Contribution | ss 31, 45, 140ZM | +$10.84B | +$2.214B | $1.086B – $3.442B | Prospective parent-visa applicants (`vulnerable_or_capped`) |
+| Schedule 3 — Formulaic Housing-Capacity Trigger (s 85A) | s 85 (new s 85A) | +$1.19B | +$3.332B | $0.000B – $8.030B | Urban land-rent beneficiaries (`rent`); universities and employers reliant on non-skilled temporary visa holders (`can_adjust`); deferred non-skilled temporary applicants (`can_adjust`) |
+| *Interaction residual* | — | — | -$3.3323B | — | — |
 
 ## Finding that contradicts naive intuition (reported, not removed)
 
-Baseline ABS net overseas migration (286,410 a year) is above modelled dwelling capacity (225,000 a year). Schedule 2 adds skilled arrivals and cuts no one by itself. The only provision that cuts non-skilled temporary arrivals is the new s 85A trigger: by the final modelled year it throttles 99,410 of them a year, which holds net overseas migration at capacity.
+The package is costed against the Budget, not against last year's migration. The ABS outcome (286,410 net overseas arrivals a year) is well above modelled dwelling capacity (225,000 a year), but the Budget already forecasts net overseas migration falling to 225,000 a year through measures it has booked (planning levels, Working Holiday Maker ballots, student-visa scrutiny). On that path there is no excess for the new s 85A trigger to remove until Schedule 2 adds skilled arrivals. By the final modelled year the trigger throttles 26,600 non-skilled temporary arrivals a year, which is the skilled intake Schedule 2 adds: the trigger converts Schedule 2 from extra arrivals into a change in their mix.
 
-So the two schedules work together. In the one-at-a-time sensitivity table (`uncertainty_by_input` in `results.json`), raising `skilled_rebalance_delta_persons` from its low bound (25,000 a year) to its high bound (55,000 a year) moves ten-year existing-resident GNI NPV from $12.531B to $14.633B, because each extra skilled arrival displaces a throttled non-skilled temporary arrival instead of adding to congestion. Without the trigger, the same skilled arrivals would push migration further above capacity. That is why the per-clause interaction residual (-$5.506B) is negative: Schedule 2 is worth more with Schedule 3 in force than on its own.
+That is why the per-clause interaction residual (-$3.332B) is negative and as large as Schedule 3's own leave-one-out value: Schedule 3 has value only because Schedule 2 exists. In the one-at-a-time sensitivity table (`uncertainty_by_input` in `results.json`), raising `skilled_rebalance_delta_persons` from its low bound (25,000 a year) to its high bound (55,000 a year) moves ten-year existing-resident GNI from $1.926B to $3.297B.
 
-The result leans on one unsourced number and one missing channel. Moving `housing_congestion_cost_per_excess_aud` across its range ($14,000 to $32,000 per excess person a year) moves GNI NPV from $10.132B to $17.895B. And the model counts no loss to existing residents from fewer students and working holiday makers other than their net fiscal cost: university fee margins and the work they do for resident employers are not yet modelled, so the gain from the trigger is an upper estimate.
+Part of Schedule 2 is booked too: the Budget's Skill-stream allocation and points-test reform already shift selection toward skilled migrants, so only the unbooked share (70% central) of the rebalance is counted. Savings start at commencement (1 July 2027); nothing is booked for the current financial year, and per-person fiscal amounts grow with the Budget's wage price index forecast (3.5% a year) rather than staying flat.
+
+The result still leans on one unsourced number and one missing channel. Moving `housing_congestion_cost_per_excess_aud` across its range ($14,000 to $32,000 per excess person a year) moves GNI from $2.612B to $2.612B. And the model counts no loss to existing residents from fewer students and working holiday makers other than their net fiscal cost, so the trigger's value is an upper estimate.
 
 ## Reconciliation from archived legacy claims
 
 Each step is a separate model run inside `packages/migration/model.py` (step logic in `scripts/reconcile_migration.py`). Old claims are starting points, not targets.
 
-- **Fiscal bridge ($31.19B → $15.79B, residual 0.0027%):**
+- **Fiscal bridge ($31.19B → $10.57B, residual 0.0021%):**
   - Legacy scenario (archived `projects/migration/scripts/scenario_model.py`): **+$31.190B**.
   - Two-ledger separation (removes non-budgetary housing congestion, the welfare tail and the regional macro-feedback credit from Ledger A): **-$12.095B** → +$19.095B.
-  - Rebase to hashed ABS anchors and explicit assumptions: **-$8.863B** → +$10.232B.
-  - Behavioural ramp in place of the legacy friction haircut, plus Schedule 1 IT/admin cost: **+$5.560B** → **+$15.792B**.
-- **Economic bridge (+3.93% per-capita GDP, $111.439B → $13.582B real GNI NPV, residual 0.0005%):**
+  - Rebase to hashed ABS anchors and explicit assumptions: **-$11.250B** → +$7.845B.
+  - Behavioural ramp in place of the legacy friction haircut, plus Schedule 1 IT/admin cost: **+$2.722B** → **+$10.567B**.
+- **Economic bridge (+3.93% per-capita GDP, $111.439B → $2.612B real GNI NPV, residual 0.0138%):**
   - Legacy cumulative per-capita GDP level on a $2,835.6B base: **+$111.439B**.
   - *Own step:* per-capita GDP → GNI per existing resident via `flows_to_gni` (excludes newcomers' own wages; divides only by existing residents): **-$98.140B** → +$13.299B.
-  - Rebase housing relief and bounded complementarity, behavioural ramp, Schedule 1 compliance saving: **+$2.677B** → +$15.977B.
-  - Add MEB on the Ledger A saving (MEB 0.34) and offshore debt-interest savings: **+$3.492B** → +$19.469B.
-  - Discount at the OIA 7% real rate: **-$5.886B** → **+$13.582B**.
+  - Rebase housing relief and bounded complementarity, behavioural ramp, Schedule 1 compliance saving: **-$11.562B** → +$1.737B.
+  - Add MEB on the Ledger A saving (MEB 0.34) and offshore debt-interest savings: **+$2.240B** → +$3.977B.
+  - Discount at the OIA 7% real rate: **-$1.365B** → **+$2.612B**.
+
+## Delivery path and intergovernmental dependencies
+
+The Acts and instruments cited in `clause_map.json` were scanned for provisions requiring State or Territory agreement or consultation: 0 requirement(s) found.
+
+### Schedule 1 — deliverable by the Commonwealth alone
+
+No provision this schedule relies on is governed by a consent or consultation requirement.
+
+### Schedule 2 — deliverable by the Commonwealth alone
+
+No provision this schedule relies on is governed by a consent or consultation requirement.
+
+### Schedule 3 — deliverable by the Commonwealth alone
+
+No provision this schedule relies on is governed by a consent or consultation requirement.
+
+### Other intergovernmental dependencies
+
+- *Schedule 3:* The trigger's capacity measure is dwelling completions, which depend on State and Territory planning and land release. No agreement is needed for the Commonwealth to apply the formula, but States that approve more housing raise the cap automatically; the formula therefore gives States a migration dividend for supply without any intergovernmental agreement.
+
+No schedule is contingent on intergovernmental agreement, so no intergovernmental agreement is drafted.
+
+## Notes on clauses
+
+**Section 1 — Short title**
+
+Gives the Act its short title, so it can be cited as the Migration Amendment Act once enacted.
+
+**Section 2 — Commencement**
+
+The Act commences on 1 July 2027, the start of a financial year, because grant caps, the payroll match and the parent contribution are administered by financial year. A later Royal Assent moves commencement to the start of the next financial year rather than part-way through a year, and no saving is costed before commencement.
+
+**Section 3 — Schedules**
+
+Gives the Schedules effect: each Schedule item amends the Migration Act or Regulations as it states.
+
+### Schedule 1 — Top-Tier Labour Market Testing Exemption & Automated STP Verification
+
+*Modelled effect (leave one out):* ten-year Budget -$0.27B; GNI present value +$0.398B. *Who loses:* Migration agents and LMT recruitment intermediaries.
+
+Schedule 1 removes labour market testing for the highest-paid employer nominations and replaces documentary pre-approval with an after-the-fact wage check against payroll data the employer already reports.
+
+**Item 1 — section 140GBA (Labour market testing—condition)**
+
+*Current law:* Section 140GBA (Labour market testing—condition): Mandates prescriptive job-advertising periods and documentary proof before nominating a skilled worker.
+
+Inserts subsection 140GBA(1A). A nomination whose guaranteed annual earnings are at or above the top-tier threshold (1.25x AWOTE, indexed each year and rounded to $100) is no longer subject to the labour market testing condition in section 140GBA. Nominations below the threshold keep the existing condition.
+
+*Reason:* At that wage the employer's willingness to pay is itself the evidence of scarcity that advertising was meant to produce, so testing adds delay and cost without correcting a market failure (M1, M7). A published indexed threshold replaces a judgement call (D3).
+
+**Item 2 — sections 140E and 140GB (Sponsor and nomination approval)**
+
+*Current law:* Section 140E (Minister to approve work and family sponsors): Requires employers to obtain ministerial approval as standard business sponsors. Section 140GB (Minister to approve nominations): Sets statutory nomination approval criteria including occupation lists and salary floors.
+
+Changes how sponsor approval under section 140E and nomination approval under section 140GB are evidenced for top-tier nominations: instead of supplying wage documents before approval, the employer is approved on notice and the nominated salary is verified afterwards against Single Touch Payroll records. Employer touchpoints per nomination fall from 5 to 1.5.
+
+*Reason:* Notify-and-verify keeps enforcement against the actual harm (underpayment) while cutting the routine interactions with the state that every compliant employer now bears (D3, M7).
+
+### Schedule 2 — Wage-Tier Skilled Rebalance & Actuarial Parent Fiscal Contribution
+
+*Modelled effect (leave one out):* ten-year Budget +$10.84B; GNI present value +$2.214B. *Who loses:* Prospective parent-visa applicants facing actuarial fiscal contribution.
+
+Schedule 2 reweights the permanent program toward higher-earning skilled arrivals and prices the expected public cost of contributory parent visas.
+
+**Item 1 — section 31 (Classes of visas)**
+
+*Current law:* Section 31 (Classes of visas): Establishes statutory and prescribed visa classes and authorises criteria in the Migration Regulations 1994.
+
+Uses the visa-class power in section 31 to create two statutory skilled wage tiers, a top tier at 1.25x AWOTE and a core tier at 1.00x AWOTE, in place of occupation lists as the main eligibility filter. The humanitarian program is outside the tiers and its size is unchanged.
+
+*Reason:* Wages are a better and harder-to-lobby signal of a skilled worker's contribution than occupation lists drawn up by agencies under industry pressure (M2, D1); higher earners also carry a larger net fiscal surplus (M7, C1).
+
+**Item 2 — section 45 (Application for visa)**
+
+*Current law:* Section 45 (Application for visa): Governs valid visa application requirements and prescribed fees/charges.
+
+Adds to the application requirements under section 45 an upfront contribution of $85,000 for each contributory parent visa grant, set to the actuarial expected net cost of health and aged care for an entrant of that age.
+
+*Reason:* Parent-visa entrants arrive after their tax-paying years, so their expected public health and aged-care cost is borne by existing residents unless it is priced; charging it upfront makes the sponsoring family face the cost (M6, M7).
+
+**Item 3 — section 140ZM (Nomination training contribution charge)**
+
+*Current law:* Section 140ZM (Nomination training contribution charge): Imposes the Skilling Australians Fund (SAF) levy on employer-sponsored nominations.
+
+Makes no change to the nomination training contribution charge in section 140ZM. The item records that the package counts that charge only as Commonwealth revenue (Ledger A) and never again as an economic gain, so the per-clause figures for Schedule 2 contain no double count.
+
+*Reason:* A transfer from employers to the Commonwealth is a cash receipt, not new output; counting it in both ledgers would overstate the gain (M7).
+
+### Schedule 3 — Formulaic Housing-Capacity Trigger (New Section 85A)
+
+*Modelled effect (leave one out):* ten-year Budget +$1.19B; GNI present value +$3.332B. *Who loses:* Urban landowners and rent-seeking congestion beneficiaries; Universities, hospitality and farm employers reliant on non-skilled temporary visa holders; Offshore non-skilled temporary applicants deferred when NOM exceeds dwelling capacity.
+
+Schedule 3 is the only provision that reduces arrivals: it ties non-skilled temporary grants to the country's published capacity to house new residents.
+
+**Item 1 — new section 85A (Housing-capacity trigger)**
+
+Inserts section 85A. When net overseas migration over the latest 4 quarters exceeds published ABS net dwelling completions, the maximum number of non-skilled temporary visa grants is reduced by formula to remove the excess, and section 86 then stops further grants of those classes in the year. Skilled, family, parent and humanitarian classes are not throttled. In the modelled final year the trigger defers 26,600 non-skilled temporary arrivals.
+
+*Reason:* Arrivals above housing capacity impose unpriced congestion on existing residents while supply cannot respond in the short run (M1, M6, M8); a published formula in place of a discretionary cap under section 85 removes the room for ad hoc adjustment (D1).
+
+**Item 2 — commencement coordination**
+
+Places the trigger in a new section 85A rather than amending section 85, because uncommenced amendments in the Administrative and Judicial Review Legislation Amendment Act 2026 touch section 85. The two sets of amendments can then commence in either order without a textual clash.
+
+*Reason:* Drafting around a pending amendment avoids a defect that would otherwise need a corrective Bill, which is a cost of legal uncertainty borne by everyone relying on the provision (D4).
+
+## Statement of Compatibility with Human Rights
+
+*Prepared in accordance with Part 3 of the Human Rights (Parliamentary Scrutiny) Act 2011*
+
+**Migration Amendment (Productivity & Housing Capacity) Bill 2027** is assessed against the rights and freedoms recognised in the seven treaties listed in section 3 of that Act.
+
+### Overview of the Bill
+
+The Bill changes who may come to Australia and on what terms. Most of the rights engaged belong to people outside Australia, to whom Australia's obligations largely do not extend, but several also engage Australian citizens and residents: employers and workers in Schedule 1, sponsoring families in Schedule 2, and residents affected by housing pressure and by fewer students and working holiday makers in Schedule 3.
+
+### Schedule 1 — Top-Tier Labour Market Testing Exemption & Automated STP Verification
+
+**Right to work and to just and favourable conditions of work** (ICESCR arts 6 and 7). Promotes.
+
+Removing labour market testing for top-tier nominations shortens hiring for well-paid skilled roles. Resident workers keep their protection: below the threshold testing continues, and at the threshold the guaranteed wage is far above the market rate for the roles that testing was designed to protect, so the risk of undercutting resident workers is low.
+
+**Right to privacy** (ICCPR art 17; CRPD art 22). Limits.
+
+Verifying the nominated salary against Single Touch Payroll means the Department uses payroll records about the nominee that were reported to the tax office for a different purpose. That is a new use of personal information about identifiable workers and engages the right to privacy.
+
+- *Legitimate objective:* Ensuring that a nomination exempted from labour market testing actually pays the guaranteed wage, which protects both the nominee from exploitation and resident workers from undercutting.
+- *Rational connection:* Payroll data show the wage actually paid, so matching it against the nominated salary is a direct test of the condition the exemption depends on.
+- *Proportionality:* Only the earnings of the nominated worker for the nominated position are matched, only for exempt nominations, and the data are already held by a Commonwealth agency under existing secrecy rules, so no new collection occurs.
+- *Less rights-restrictive alternatives considered:* Self-declared payslips were considered but would restore the documentary step the reform removes and are easier to falsify than reported payroll.
+
+*Considered and not engaged:*
+- Protection of the family (ICCPR arts 17 and 23; ICESCR art 10): The schedule changes only employer sponsorship and nomination steps for skilled workers; the reference to family sponsors comes from the heading of section 140E, whose family-sponsor provisions are untouched.
+
+### Schedule 2 — Wage-Tier Skilled Rebalance & Actuarial Parent Fiscal Contribution
+
+**Protection of the family** (ICCPR arts 17 and 23; ICESCR art 10). Limits.
+
+The contribution makes it more expensive for Australian residents to bring an aged parent to live with them, and some families will be unable to pay. Protection of the family under ICCPR art 23 is engaged for the resident sponsor, even though the parent abroad is outside Australia's jurisdiction.
+
+- *Legitimate objective:* Ensuring that the expected net public cost of health and aged care for parents who arrive after their working lives is met by the sponsoring family rather than by other residents.
+- *Rational connection:* The contribution is set to the actuarial expected net cost for an entrant of that age, so the charge tracks the cost it is meant to recover rather than acting as a general deterrent.
+- *Proportionality:* Family reunion remains available to any family able to meet the cost; partner and child migration and the humanitarian program are untouched, and the contributory stream already charges a large second instalment, so the change is one of degree.
+- *Less rights-restrictive alternatives considered:* A means-tested contribution or an instalment loan would reduce the burden on lower-income sponsors; either can be added as a severable compensation module, and its fiscal cost would be reported in the module ledger.
+
+**Rights to equality and non-discrimination** (ICCPR arts 2 and 26; ICESCR art 2(2); CERD art 5; CEDAW art 2; CRPD art 5). Limits.
+
+Selecting skilled entrants by wage tier and charging parents by age treat applicants differently by earnings and age. Distinctions by nationality and visa status in migration law are generally permissible, but differential treatment by age is a ground that must be justified.
+
+- *Legitimate objective:* Admitting entrants whose expected tax contributions exceed the public services they use, so that migration raises income per existing resident.
+- *Rational connection:* Earnings and age are the two strongest predictors of an entrant's lifetime net fiscal contribution, so classing by them serves the fiscal aim directly.
+- *Proportionality:* The criteria are published, objective and applied equally to every applicant regardless of race, sex or country of origin, and no one already in Australia loses a visa or status.
+- *Less rights-restrictive alternatives considered:* Keeping occupation lists would avoid an explicit wage line but would leave selection to agency judgement that the diagnosis shows is captured by industry lobbying, which is less transparent and no less exclusionary.
+
+*Considered and not engaged:*
+- Right to health (ICESCR art 12; CRPD art 25): Access to health care for anyone in Australia is unchanged; the contribution prices expected public cost at entry but does not limit services once a parent is resident.
+- Right to work and to just and favourable conditions of work (ICESCR arts 6 and 7): Resident workers' conditions are untouched; the tiers set eligibility thresholds for prospective entrants abroad, to whom the right to work in Australia is not owed.
+- Right to education (ICESCR art 13; CRC art 28; CRPD art 24): Student visas and education providers are not affected by Schedule 2; the trigger in Schedule 3 is where student arrivals change.
+- Freedom of movement (ICCPR art 12): ICCPR art 12 protects movement within, and leaving, a country; it does not give non-citizens a right to enter Australia, which is all Schedule 2 regulates.
+
+### Schedule 3 — Formulaic Housing-Capacity Trigger (New Section 85A)
+
+**Right to an adequate standard of living, including housing** (ICESCR art 11; CRPD art 28). Promotes.
+
+Holding arrivals to dwelling capacity reduces upward pressure on rents and the crowding that falls hardest on low-income renters already in Australia, which supports the right to adequate housing for residents.
+
+**Right to education** (ICESCR art 13; CRC art 28; CRPD art 24). Limits.
+
+In years when the trigger binds, fewer international student visas are granted. Students abroad are outside Australia's jurisdiction, but resident education providers lose fee income that funds places and services for domestic students, so the right to education of residents is engaged indirectly.
+
+- *Legitimate objective:* Preventing population growth from outrunning housing supply, which imposes congestion costs on existing residents that no one prices.
+- *Rational connection:* Non-skilled temporary arrivals, including students, are the stream that can be adjusted within a year, so throttling it is what brings arrivals back to capacity.
+- *Proportionality:* The throttle removes only the excess over published capacity and lapses as soon as completions catch up; students already in Australia keep their visas.
+- *Less rights-restrictive alternatives considered:* Exempting students and throttling only working holiday makers was considered; it would require a deeper cut to a smaller stream and leave most of the excess, so it is less effective rather than less restrictive.
+
+**Right to work and to just and favourable conditions of work** (ICESCR arts 6 and 7). Limits.
+
+Employers in hospitality, farming and care that depend on working holiday makers and students face fewer available workers in binding years, which may reduce hours or employment for some resident workers in complementary roles.
+
+- *Legitimate objective:* The same housing-capacity aim: limiting congestion costs borne by existing residents when arrivals exceed dwelling completions.
+- *Rational connection:* Temporary workers occupy housing in the same constrained urban markets, so reducing their arrivals relieves the pressure the trigger targets.
+- *Proportionality:* Skilled and family streams continue, and Schedule 2 adds skilled arrivals, so labour supply shifts toward higher-wage work rather than falling overall.
+- *Less rights-restrictive alternatives considered:* A regional exemption for farm work would protect those employers at some cost to the trigger's effect, and could be drafted as a severable module with its GNI cost reported.
+
+*Considered and not engaged:*
+- Right to health (ICESCR art 12; CRPD art 25): No health service or entitlement changes; the term appears only in the model's description of fiscal costs of temporary entrants.
+- Rights to equality and non-discrimination (ICCPR arts 2 and 26; ICESCR art 2(2); CERD art 5; CEDAW art 2; CRPD art 5): The trigger applies to visa classes by stream, not to any person's race, sex, religion or national origin, and is the same for applicants from every country.
+- Protection of the family (ICCPR arts 17 and 23; ICESCR art 10): Family and partner visas are expressly excluded from the throttle, and section 87 continues to allow grants to spouses and dependent children of residents.
+- Freedom of movement (ICCPR art 12): Non-citizens abroad have no Covenant right to enter Australia; residents' movement within and out of Australia is unaffected.
+
+### Conclusion
+
+The Bill is compatible with human rights. To the extent that it limits rights, the limitations are for a legitimate objective, rationally connected to it, and proportionate, for the reasons given above.
+
+Each limitation falls mainly on people outside Australia or on resident businesses, pursues an aim tied to the incomes and housing of existing residents, and goes no further than its formula requires: payroll matching only for exempt nominations, a contribution set to expected cost, and a throttle that ends when housing supply catches up.
+
+## Scrutiny of Bills matters
+
+Each matter below was detected in the Bill text by `scripts/legal/scrutiny_catalogue.json`; the response explains how the Bill deals with it.
+
+### Delegation of legislative power
+
+*Senate standing order 24(1)(a)(iv): inappropriate delegation of legislative power.* Detected in: Schedule 2.
+
+- *Schedule 2:* The contribution amount is set in the Bill and indexed; the regulations prescribe only how it is paid and refunded, which is administrative detail suited to disallowable regulations.
+
+### Parliamentary oversight of delegated legislation
+
+*Senate standing order 24(1)(a)(v): insufficient parliamentary scrutiny of the exercise of legislative power.* Detected in: Schedule 3.
+
+- *Schedule 3:* The trigger relies on ABS series as published from time to time, an incorporation by reference of material outside Parliament's control. The series are produced by an independent statutory agency under its own Act, and section 85A names them precisely, so the risk of manipulation is low.
+
+### Review of decisions
+
+*Senate standing order 24(1)(a)(iii): rights, liberties or obligations unduly dependent on non-reviewable decisions.* Detected in: Schedule 2, Schedule 3.
+
+- *Schedule 2:* A visa refused because the contribution is unpaid is refused under the existing criteria, so the existing review pathway applies unchanged; the Bill adds no new non-reviewable decision.
+- *Schedule 3:* When the formula cap is reached, section 86 stops further grants in the year and sections 88 and 89 provide that this is neither a refusal nor a failure to decide. There is therefore no individual decision to review; the applicant's application stays on hand for the next year.
+
+### Automated and formula decisions
+
+*Senate standing order 24(1)(a)(ii) and (iii): administrative powers and reviewability where decisions are made by computer program or formula.* Detected in: Schedule 1, Schedule 3.
+
+- *Schedule 1:* Wage verification is a data match, not a decision: a mismatch starts the existing compliance process under the sponsorship obligations, where an officer decides and the sponsor can respond before any sanction.
+- *Schedule 3:* The cap is calculated by formula from two published ABS series, so no officer exercises discretion over its size; the calculation and its inputs must be published so anyone can check it, which is more transparent than a ministerial determination under section 85.
+
+### Privacy and the use of personal information
+
+*Senate standing order 24(1)(a)(i): trespass on personal rights and liberties.* Detected in: Schedule 1.
+
+- *Schedule 1:* Payroll data reported to the tax office are matched only for exempt nominations and only for the nominee's earnings in the nominated role; disclosure is authorised by the item and remains subject to existing taxation secrecy provisions.
+
+### Fees, charges and levies
+
+*Senate standing order 24(1)(a)(iv): significant matters such as charges in delegated legislation; section 55 of the Constitution.* Detected in: Schedule 2.
+
+- *Schedule 2:* The parent contribution is a charge set by the Bill itself, not by regulation, and is calculated to recover an expected public cost; it should be imposed by a separate charges Act if drafting counsel advises that it is a tax for section 55 of the Constitution.
+
+### Review rights by schedule
+
+| Unit | Decision | Review | Justification |
+|---|---|---|---|
+| Bill sections | No new or changed decision | — | The short title, commencement and Schedules provisions create no power and no decision about any person; commencement is fixed by date, not by Proclamation or ministerial choice. |
+| Schedule 1 | Approval of a top-tier nomination without labour market testing | Merits review | A refusal to approve a nomination remains a reviewable migration decision under Part 5 to the same extent as now; the item removes an evidentiary step, not a review right. |
+| Schedule 2 | Refusal of a contributory parent visa for non-payment of the contribution | Merits review | Refusal for failing a criterion is reviewed on the same basis as any other refusal of that visa; non-payment is an objective fact, so review will rarely change the outcome but remains available. |
+| Schedule 3 | Application of the formula cap to a non-skilled temporary visa application | No review | There is no individual decision: once the published cap is reached, section 86 bars further grants for the year, and sections 88 and 89 keep the application on hand without refusal. The applicant loses only time, not the application, and the cap itself is computed from published data anyone can check, so merits review would have nothing to correct. |

@@ -2,6 +2,8 @@
 
 Every figure below is filled from [`packages/migration/results.json`](./results.json), which only `packages/migration/model.py` writes (its run includes the legacy-claims reconciliation). Policy parameters come from the package config through the same file.
 
+{{part:financial_impact}}
+
 ## Headline two-ledger summary (ten-year window)
 
 | Output | Central | Correlated MC range (tenth to ninetieth percentile) | Notes |
@@ -23,11 +25,13 @@ Net savings retire Commonwealth debt: the fiscal closure shares are a policy of 
 
 ## Finding that contradicts naive intuition (reported, not removed)
 
-Baseline ABS net overseas migration ({{r:inputs.sourced.nom_total_base.central|int}} a year) is above modelled dwelling capacity ({{r:inputs.assumptions.dwelling_capacity_nom.central|int}} a year). Schedule 2 adds skilled arrivals and cuts no one by itself. The only provision that cuts non-skilled temporary arrivals is the new s 85A trigger: by the final modelled year it throttles {{r:micro_diagnostics.clause3_throttled_persons_steady|int}} of them a year, which holds net overseas migration at capacity.
+The package is costed against the Budget, not against last year's migration. The ABS outcome ({{r:inputs.sourced.nom_total_base.central|int}} net overseas arrivals a year) is well above modelled dwelling capacity ({{r:inputs.assumptions.dwelling_capacity_nom.central|int}} a year), but the Budget already forecasts net overseas migration falling to {{r:inputs.sourced.nom_budget_forecast.central|int}} a year through measures it has booked (planning levels, Working Holiday Maker ballots, student-visa scrutiny). On that path there is no excess for the new s 85A trigger to remove until Schedule 2 adds skilled arrivals. By the final modelled year the trigger throttles {{r:micro_diagnostics.clause3_throttled_persons_steady|int}} non-skilled temporary arrivals a year, which is the skilled intake Schedule 2 adds: the trigger converts Schedule 2 from extra arrivals into a change in their mix.
 
-So the two schedules work together. In the one-at-a-time sensitivity table (`uncertainty_by_input` in `results.json`), raising `skilled_rebalance_delta_persons` from its low bound ({{r:inputs.assumptions.skilled_rebalance_delta_persons.low|int}} a year) to its high bound ({{r:inputs.assumptions.skilled_rebalance_delta_persons.high|int}} a year) moves ten-year existing-resident GNI NPV from {{r:economic_impact.uncertainty_by_input[input=skilled_rebalance_delta_persons].npv7_at_low_b|b3}} to {{r:economic_impact.uncertainty_by_input[input=skilled_rebalance_delta_persons].npv7_at_high_b|b3}}, because each extra skilled arrival displaces a throttled non-skilled temporary arrival instead of adding to congestion. Without the trigger, the same skilled arrivals would push migration further above capacity. That is why the per-clause interaction residual ({{r:per_clause_interaction_residual_gni_b|sb3}}) is negative: Schedule 2 is worth more with Schedule 3 in force than on its own.
+That is why the per-clause interaction residual ({{r:per_clause_interaction_residual_gni_b|sb3}}) is negative and as large as Schedule 3's own leave-one-out value: Schedule 3 has value only because Schedule 2 exists. In the one-at-a-time sensitivity table (`uncertainty_by_input` in `results.json`), raising `skilled_rebalance_delta_persons` from its low bound ({{r:inputs.assumptions.skilled_rebalance_delta_persons.low|int}} a year) to its high bound ({{r:inputs.assumptions.skilled_rebalance_delta_persons.high|int}} a year) moves ten-year existing-resident GNI from {{r:economic_impact.uncertainty_by_input[input=skilled_rebalance_delta_persons].npv7_at_low_b|b3}} to {{r:economic_impact.uncertainty_by_input[input=skilled_rebalance_delta_persons].npv7_at_high_b|b3}}.
 
-The result leans on one unsourced number and one missing channel. Moving `housing_congestion_cost_per_excess_aud` across its range ({{r:inputs.assumptions.housing_congestion_cost_per_excess_aud.low|aud0}} to {{r:inputs.assumptions.housing_congestion_cost_per_excess_aud.high|aud0}} per excess person a year) moves GNI NPV from {{r:economic_impact.uncertainty_by_input[input=housing_congestion_cost_per_excess_aud].npv7_at_low_b|b3}} to {{r:economic_impact.uncertainty_by_input[input=housing_congestion_cost_per_excess_aud].npv7_at_high_b|b3}}. And the model counts no loss to existing residents from fewer students and working holiday makers other than their net fiscal cost: university fee margins and the work they do for resident employers are not yet modelled, so the gain from the trigger is an upper estimate.
+Part of Schedule 2 is booked too: the Budget's Skill-stream allocation and points-test reform already shift selection toward skilled migrants, so only the unbooked share ({{r:inputs.assumptions.unbooked_skill_shift_share.central|pct0}} central) of the rebalance is counted. Savings start at commencement ({{p:commencement_date|date}}); nothing is booked for the current financial year, and per-person fiscal amounts grow with the Budget's wage price index forecast ({{r:inputs.sourced.wpi_growth.central|pct1}} a year) rather than staying flat.
+
+The result still leans on one unsourced number and one missing channel. Moving `housing_congestion_cost_per_excess_aud` across its range ({{r:inputs.assumptions.housing_congestion_cost_per_excess_aud.low|aud0}} to {{r:inputs.assumptions.housing_congestion_cost_per_excess_aud.high|aud0}} per excess person a year) moves GNI from {{r:economic_impact.uncertainty_by_input[input=housing_congestion_cost_per_excess_aud].npv7_at_low_b|b3}} to {{r:economic_impact.uncertainty_by_input[input=housing_congestion_cost_per_excess_aud].npv7_at_high_b|b3}}. And the model counts no loss to existing residents from fewer students and working holiday makers other than their net fiscal cost, so the trigger's value is an upper estimate.
 
 ## Reconciliation from archived legacy claims
 
@@ -44,3 +48,11 @@ Each step is a separate model run inside `packages/migration/model.py` (step log
   - Rebase housing relief and bounded complementarity, behavioural ramp, Schedule 1 compliance saving: **{{r:reconciliation_from_legacy_claims.economic_bridge.steps[step=E2_rebase_existing_resident_flows_and_add_lmt].delta_b|sb3}}** → {{r:reconciliation_from_legacy_claims.economic_bridge.steps[step=E2_rebase_existing_resident_flows_and_add_lmt].value_b|sb3}}.
   - Add MEB on the Ledger A saving (MEB {{r:inputs.sourced.meb_rate.central|num}}) and offshore debt-interest savings: **{{r:reconciliation_from_legacy_claims.economic_bridge.steps[step=E3_add_fiscal_meb_and_offshore_debt_interest].delta_b|sb3}}** → {{r:reconciliation_from_legacy_claims.economic_bridge.steps[step=E3_add_fiscal_meb_and_offshore_debt_interest].value_b|sb3}}.
   - Discount at the OIA {{r:inputs.conventions.oia_r_central.central|pct0}} real rate: **{{r:reconciliation_from_legacy_claims.economic_bridge.steps[step=E4_oia_7pct_real_discounting].delta_b|sb3}}** → **{{r:reconciliation_from_legacy_claims.economic_bridge.steps[step=E4_oia_7pct_real_discounting].value_b|sb3}}**.
+
+{{part:delivery_path}}
+
+{{part:notes_on_clauses}}
+
+{{part:human_rights}}
+
+{{part:scrutiny}}
