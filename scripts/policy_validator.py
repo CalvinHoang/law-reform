@@ -33,11 +33,12 @@ OIA_DECLINING_SCHEDULE: list[tuple[int, float]] = [
 ]
 
 
-def compute_real_npv(flows: list[float], rate: float) -> float:
-    return round(sum(cf / ((1.0 + rate) ** (t + 1)) for t, cf in enumerate(flows)), 3)
+def compute_real_npv(flows: list[float], rate: float, *, ndigits: int | None = 3) -> float:
+    pv = sum(cf / ((1.0 + rate) ** (t + 1)) for t, cf in enumerate(flows))
+    return round(pv, ndigits) if ndigits is not None else pv
 
 
-def compute_oia_declining_npv(flows: list[float]) -> float:
+def compute_oia_declining_npv(flows: list[float], *, ndigits: int | None = 3) -> float:
     """Compute real NPV using the OIA Environmental Valuation declining schedule."""
     pv = 0.0
     cum_df = 1.0
@@ -46,7 +47,7 @@ def compute_oia_declining_npv(flows: list[float]) -> float:
         r = next(rate for max_yr, rate in OIA_DECLINING_SCHEDULE if yr <= max_yr)
         cum_df /= 1.0 + r
         pv += cf * cum_df
-    return round(pv, 3)
+    return round(pv, ndigits) if ndigits is not None else pv
 
 
 def validate_model_output(payload: dict) -> dict:

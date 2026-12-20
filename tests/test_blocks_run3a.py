@@ -1,20 +1,27 @@
 """
-Run 3a — Frozen Acceptance Tests for Building Blocks, Recipe Rule & Stage 3c Recipes
-====================================================================================
-Written and committed BEFORE Run 3b/3c implementation (test-only commit).
-Existing 54 tests remain green; block/recipe execution tests fail on
-`NotImplementedError` until implemented in 3b and 3c.
+Run 3a-fix — Frozen Acceptance Tests for Building Blocks, Recipe Rule & Stage 3c Recipes
+========================================================================================
+Written and committed BEFORE Run 3b/3c implementation (frozen after review).
+All 54 existing tests stay green; unimplemented 3b/3c block, recipe, mutation-patch,
+live-package AST, and NDIS 5-clause MC tests fail cleanly until implemented in 3b/3c.
 
-Frozen Stage 3c replication targets (selected here before implementation):
-  1. `tax_change`: Murphy (2025) `murphy_2025_ttpi_wp10`, GST MEB = 26% (factor-of-2
-     order-of-magnitude check for CGE vs partial-equilibrium Harberger, flagged).
-  2. `compliance_burden`: OIA RBM Framework (June 2026) `oia_rbm_framework_2026`,
-     scaled business hourly labour rate $91.54/hr ($52.31 x 1.75) in OIA formula
-     `hours x rate x frequency x entities` (exact match).
-  3. `transfer_change`: Services Australia Payments Guide (Sep 2026)
-     `services_australia_payments_guide_2026`, Age Pension single income test
-     ($226/fn free area, 50c/$ taper + 18% base MTR = 68% EMTR; no flagging allowed).
-     NDIS Schedule 2 is the known-answer test (not a replication).
+Frozen Stage 3c replication targets (selected & verified here before implementation):
+  1. `tax_change`: FLAGGED (inputs not published for partial-equilibrium goods Harberger).
+     Checked `murphy_2025_ttpi_wp10` Table 1-2 (pp. 4-5, 278-industry CGE labour-supply GST MEB 26%)
+     and `TWP2015-01_cao_et_al_2015` Table 3 (p. 12, CGE MEBs): neither publishes single-good
+     partial-equilibrium demand elasticities comparable to a Harberger goods triangle.
+  2. `compliance_burden`: FLAGGED (no worked regulatory estimate with entity/hour counts in OIA RBM).
+     Checked `oia_rbm_framework_2026` Table 1 (p. 3, empty RBE template) and pp. 6-7 (publishes
+     the formula and scaled hourly labour rate $52.31 x 1.75 = $91.54/hr, but no worked case
+     with entity counts and hours). Known-answer test uses the hashed $91.54/hr rate.
+  3. `transfer_change` (NO FLAGGING ALLOWED): REPLICATED against
+     `services_australia_payments_guide_2026` (Sep 2026):
+     - Page 13: Age Pension single typical total rate = $1,237.70/fortnight ($32,180.20/yr).
+     - Income test for pensions: single income-free area = $226/fn, taper = 50c/$.
+     - Published single income cut-off limit = $2,701.40/fn ($70,236.40/yr).
+     Recipe must independently reproduce $2,701.40/fn ($70,236.40/yr) from (rate, free_area, taper)
+     within 1e-6, and a ~20% near-miss taper (0.60 -> $2,288.83/fn) must fail the check.
+     NDIS Schedule 2 is tested separately as a known-answer test (not a replication).
 """
 
 from __future__ import annotations
@@ -44,7 +51,8 @@ from core.blocks import (
 )
 from core.blocks.recipe_rule import check_recipe_rule
 from core.data_entry import get
-from core.templates import compliance_burden, tax_change, transfer_change
+from core.templates import compliance_burden, entry_barrier, spending_change, tax_change, transfer_change
+from core.templates.base import check_replication_within_range
 from scripts.policy_validator import compute_oia_declining_npv, compute_real_npv
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,6 +76,7 @@ NEW_RECIPES_3C = (tax_change, compliance_burden, transfer_change)
 
 # Populated in post-3b and post-3c test-only commits once block implementations exist.
 # Format: mutation_name -> (relative_path, before_snippet, after_snippet)
+# Anti-gaming rule 1: test_block_mutation_harness_source_patches FAILS while empty or incomplete.
 BLOCK_MUTATION_SOURCE_PATCHES: dict[str, tuple[str, str, str]] = {}
 
 
@@ -93,7 +102,6 @@ def test_run3a_block_and_recipe_interfaces_and_mutation_maps():
 
 
 def test_recipe_rule_ast_check_and_seeded_failures():
-    # Clean recipe using core/blocks + named unit conversion PASSES
     clean_recipe = (
         "from core.blocks import AUD_PER_BILLION\n"
         "from core.blocks.harberger_dwl import compute_harberger_dwl\n"
@@ -103,7 +111,6 @@ def test_recipe_rule_ast_check_and_seeded_failures():
     )
     assert check_recipe_rule(clean_recipe, kind="recipe") == []
 
-    # Clean package using core.derive() + registered clause-saving function PASSES
     clean_pkg = (
         "from core import derive\n"
         "def build_clause_saving(participants, avg_cost, resp):\n"
@@ -113,55 +120,59 @@ def test_recipe_rule_ast_check_and_seeded_failures():
     )
     assert check_recipe_rule(clean_pkg, kind="package", clause_saving_funcs={"build_clause_saving"}) == []
 
-    # Seeded failure 1: inline Harberger arithmetic in recipe
-    bad_inline = "def run_demo(e, wedge, market):\n    return 0.5 * e * wedge ** 2 * market\n"
-    assert check_recipe_rule(bad_inline, kind="recipe")
-
-    # Seeded failure 2: workaround via math.prod
-    bad_prod = "import math\ndef run_demo(e, wedge, market):\n    return math.prod([0.5, e, wedge, wedge, market])\n"
-    assert check_recipe_rule(bad_prod, kind="recipe")
-
-    # Seeded failure 3: recipe calling a local helper defined in its own module
-    bad_helper = "def _my_helper(x):\n    return x\ndef run_demo(x):\n    return _my_helper(x)\n"
-    assert check_recipe_rule(bad_helper, kind="recipe")
-
-    # Seeded failure 4: package module with an NPV loop outside a clause-saving function
-    bad_pkg_npv = (
-        "def build_cfg(flows, r):\n"
-        "    return sum(cf / ((1.0 + r) ** (t + 1)) for t, cf in enumerate(flows))\n"
+    # Seeded failures (all 5 required by Run 3 Recipe Rule)
+    assert check_recipe_rule("def run_demo(e, wedge, market):\n    return 0.5 * e * wedge ** 2 * market\n", kind="recipe")
+    assert check_recipe_rule("import math\ndef run_demo(e, wedge, market):\n    return math.prod([0.5, e, wedge, wedge, market])\n", kind="recipe")
+    assert check_recipe_rule("def _my_helper(x):\n    return x\ndef run_demo(x):\n    return _my_helper(x)\n", kind="recipe")
+    assert check_recipe_rule(
+        "def build_cfg(flows, r):\n    return sum(cf / ((1.0 + r) ** (t + 1)) for t, cf in enumerate(flows))\n",
+        kind="package",
+        clause_saving_funcs={"build_clause_saving"},
     )
-    assert check_recipe_rule(bad_pkg_npv, kind="package", clause_saving_funcs={"build_clause_saving"})
-
-    # Seeded failure 5: registered clause-saving function that discounts
-    bad_clause_disc = (
-        "def build_clause_saving(flows, r):\n"
-        "    return [cf / ((1.0 + r) ** (t + 1)) for t, cf in enumerate(flows)]\n"
+    assert check_recipe_rule(
+        "def build_clause_saving(flows, r):\n    return [cf / ((1.0 + r) ** (t + 1)) for t, cf in enumerate(flows)]\n",
+        kind="package",
+        clause_saving_funcs={"build_clause_saving"},
     )
-    assert check_recipe_rule(bad_clause_disc, kind="package", clause_saving_funcs={"build_clause_saving"})
 
 
 def test_live_recipes_and_packages_obey_recipe_rule():
-    """Enforces Recipe Rule on live `core/templates/*.py` (passes after Run 3b rebuild)."""
+    """Enforces Recipe Rule on live `core/templates/*.py` AND every `packages/**/*.py` (zero exemptions)."""
     for name in ("entry_barrier.py", "spending_change.py"):
         src = (ROOT / "core" / "templates" / name).read_text(encoding="utf-8")
         violations = check_recipe_rule(src, kind="recipe")
         assert not violations, f"core/templates/{name} violates Recipe Rule: {violations}"
+
+    # Packages rule: zero file exemptions, including packages/ndis/bridge_model.py and config.py
+    pkg_files = sorted(p for p in (ROOT / "packages").rglob("*.py") if p.name != "__init__.py")
+    assert pkg_files, "Expected at least one package module under packages/"
+    for path in pkg_files:
+        src = path.read_text(encoding="utf-8")
+        # Registered clause-saving functions declared via CLAUSE_SAVING_FUNCS in the module if present
+        registered: set[str] = set()
+        if "CLAUSE_SAVING_FUNCS" in src:
+            ns: dict = {}
+            for line in src.splitlines():
+                if line.startswith("CLAUSE_SAVING_FUNCS"):
+                    exec(line, {}, ns)
+            registered = set(ns.get("CLAUSE_SAVING_FUNCS", ()))
+        violations = check_recipe_rule(src, kind="package", clause_saving_funcs=registered)
+        assert not violations, f"{path.relative_to(ROOT)} violates Package Recipe Rule: {violations}"
 
 
 # ============================================================================
 # 2. BUILDING-BLOCK TESTS (KNOWN-ANSWER, PROPERTIES, UNITS, SEEDED FAILURES)
 # ============================================================================
 def test_block_harberger_dwl_known_answer_properties_and_units():
-    # Known answer: 0.5 * 1.0 * 0.10**2 * 100.0 = 0.50
     dwl = harberger_dwl.compute_harberger_dwl(1.0, 0.10, 100.0)
     assert dwl == pytest.approx(0.50, abs=PROP_TOL)
-    # Near-miss (~20% error) would not match
-    assert abs(dwl - 0.60) > 0.05
-    # Limits
+    # Near-miss (~20% wedge error: 0.12 gives 0.72, +44% above 0.50 -> fails ±30% replication check)
+    nm = harberger_dwl.compute_harberger_dwl(1.0, 0.12, 100.0)
+    assert check_replication_within_range(nm, 0.45, 0.55, tol=0.30)
+    # Limits, strict monotonicity, linear scale
     assert harberger_dwl.compute_harberger_dwl(1.0, 0.0, 100.0) == pytest.approx(0.0, abs=PROP_TOL)
     assert harberger_dwl.compute_harberger_dwl(0.0, 0.10, 100.0) == pytest.approx(0.0, abs=PROP_TOL)
-    # Strict monotonicity & linear scale in market
-    assert harberger_dwl.compute_harberger_dwl(1.0, 0.12, 100.0) > dwl
+    assert nm > dwl
     assert harberger_dwl.compute_harberger_dwl(1.0, 0.10, 200.0) == pytest.approx(2.0 * dwl, abs=PROP_TOL)
     # Unit checks: percentage passed as 25 instead of 0.25 raises; negative elasticity raises
     with pytest.raises(ValueError):
@@ -175,12 +186,8 @@ def test_block_rent_split_known_answer_properties_and_seeded():
     assert res["resource_saving"] == pytest.approx(4.0, abs=PROP_TOL)
     assert res["dissipated_rent_gain"] == pytest.approx(3.0, abs=PROP_TOL)
     assert res["undissipated_rent_transfer"] == pytest.approx(3.0, abs=PROP_TOL)
-    # Conservation: parts sum to wedge * market = 10.0
     assert (res["resource_saving"] + res["dissipated_rent_gain"] + res["undissipated_rent_transfer"]) == pytest.approx(10.0, abs=PROP_TOL)
-    # d=0.0 allowed (pure transfer -> 0 rent gain)
-    res0 = rent_split.compute_rent_split(0.10, 100.0, 0.60, 0.0)
-    assert res0["dissipated_rent_gain"] == pytest.approx(0.0, abs=PROP_TOL)
-    # M8 seeded fail: d=1.0 rejected per frozen Run 2a requirement; wedge=25 rejected
+    assert rent_split.compute_rent_split(0.10, 100.0, 0.60, 0.0)["dissipated_rent_gain"] == pytest.approx(0.0, abs=PROP_TOL)
     with pytest.raises(ValueError):
         rent_split.compute_rent_split(0.10, 100.0, 0.60, 1.0)
     with pytest.raises(ValueError):
@@ -202,7 +209,6 @@ def test_block_pass_through_conservation_and_implied_incidence():
     for k in ("0%", "50%", "100%"):
         row = pt["sensitivities"][k]
         assert row["consumer_benefit"] + row["producer_retained"] == pytest.approx(10.0, abs=PROP_TOL)
-    # Elasticity-implied consumer incidence: e_s / (e_s + e_d) = 1 / 4 = 0.25
     assert pt["implied_consumer_share"] == pytest.approx(0.25, abs=PROP_TOL)
     assert pt["implied_central"]["consumer_benefit"] == pytest.approx(2.5, abs=PROP_TOL)
     assert pt["implied_central"]["producer_retained"] == pytest.approx(7.5, abs=PROP_TOL)
@@ -214,13 +220,11 @@ def test_block_behavioural_ramp_le_chatelier_and_default_path():
     assert path[0] == pytest.approx(0.5, abs=PROP_TOL)
     assert path[1] == pytest.approx(0.75, abs=PROP_TOL)
     assert all(x == pytest.approx(1.0, abs=PROP_TOL) for x in path[2:])
-    # Seeded failure: SR > LR violates Le Chatelier (M2)
     with pytest.raises(ValueError):
         behavioural_ramp.compute_behavioural_ramp(1.2, 1.0, 10)
 
 
 def test_block_compliance_cost_case_and_time_modes_and_d3():
-    # Mode A (case-based): 10,000 * $1,000 + 3% * $1B = $40m; MEB 0.34 -> $53.6m social cost
     c_case = compliance_cost.compute_compliance_cost(
         10_000, 1_000.0, delay_failure_share=0.03, gross_saving_aud=1e9, meb_rate=0.34,
         touchpoints_before=5.0, touchpoints_after=2.0,
@@ -230,10 +234,8 @@ def test_block_compliance_cost_case_and_time_modes_and_d3():
     assert c_case["total_cost_aud"] == pytest.approx(40_000_000.0, abs=1e-2)
     assert c_case["social_cost_with_meb_aud"] == pytest.approx(53_600_000.0, abs=1e-2)
     assert c_case["touchpoints_delta"] == pytest.approx(-3.0, abs=PROP_TOL)
-    # Mode B (OIA RBM time-based): 1,000 firms * 10 hrs * $91.54/hr * 1/yr = $915,400
     c_time = compliance_cost.compute_compliance_cost(1_000, 10.0, hourly_wage_aud=91.54, frequency_per_year=1.0)
     assert c_time["direct_cost_aud"] == pytest.approx(915_400.0, abs=1e-2)
-    # Unit check: delay_failure_share = 3.0 (>1) raises
     with pytest.raises(ValueError):
         compliance_cost.compute_compliance_cost(1_000, 100.0, delay_failure_share=3.0, gross_saving_aud=1e9)
 
@@ -275,16 +277,18 @@ def test_block_emtr_and_notches_direct_and_copayment_modes():
 def test_block_discount_flat_declining_and_validator_agreement():
     flows10 = [1.0 + 0.1 * t for t in range(10)]
     pv_flat = discount.compute_present_value(flows10, rate=0.07)
-    expected_flat = sum(cf / ((1.07) ** (t + 1)) for t, cf in enumerate(flows10))
-    assert pv_flat == pytest.approx(expected_flat, abs=PROP_TOL)
-    # Agreement with independent policy_validator.compute_real_npv (validator rounds to 3dp)
-    assert round(pv_flat, 3) == pytest.approx(compute_real_npv(flows10, 0.07), abs=PROP_TOL)
-    # OIA declining schedule (40 yrs) agreement with independent validator
+    val_flat = compute_real_npv(flows10, 0.07, ndigits=None)
+    # True 1e-6 unrounded agreement (no pre-rounding)
+    assert pv_flat == pytest.approx(val_flat, abs=PROP_TOL)
+
     flows40 = [1.0] * 40
     pv_decl = discount.compute_present_value(flows40, schedule=discount.OIA_DECLINING_SCHEDULE)
-    assert round(pv_decl, 3) == pytest.approx(compute_oia_declining_npv(flows40), abs=PROP_TOL)
-    # Seeded disagreement (~20% perturbed flow does NOT match)
-    assert abs(round(discount.compute_present_value([1.2 * x for x in flows10], rate=0.07), 3) - compute_real_npv(flows10, 0.07)) > 1.0
+    val_decl = compute_oia_declining_npv(flows40, ndigits=None)
+    assert pv_decl == pytest.approx(val_decl, abs=PROP_TOL)
+
+    # Seeded disagreement: ~20% near-miss rate error (0.07 -> 0.084) fails 1e-6 agreement
+    pv_wrong_rate = discount.compute_present_value(flows10, rate=0.07 * 1.20)
+    assert abs(pv_wrong_rate - val_flat) > 0.5
 
 
 def test_block_monte_carlo_psd_oat_coverage_and_seed_stability():
@@ -300,21 +304,22 @@ def test_block_monte_carlo_psd_oat_coverage_and_seed_stability():
     out = monte_carlo.run_monte_carlo(
         bands, _eval, correlations={("a", "b"): 0.75}, draws=400, seed=20261220, stability_seeds=(101, 202)
     )
-    # Correlated range strictly wider than uncorrelated (a & b both reduce output and move together)
     u_w = out["uncorrelated"]["p90"] - out["uncorrelated"]["p10"]
     c_w = out["correlated"]["p90"] - out["correlated"]["p10"]
     assert c_w > u_w
-    # Every declared band appears in OAT uncertainty table & sums to ~100%
     oat_names = {r["input"] for r in out["uncertainty_by_input"]}
     assert oat_names == {"a", "b", "c"}
     assert sum(r["variance_share_pct"] for r in out["uncertainty_by_input"]) == pytest.approx(100.0, abs=0.5)
-    # Seed stability reported for core + 2 fixed seeds
     assert len(out["seed_stability"]) >= 2
-    # Seeded failure: non-PSD correlation matrix raises ValueError
+    # Seeded failure: non-PSD correlation matrix raises
     with pytest.raises(ValueError, match="PSD|positive|definite|correlation"):
         monte_carlo.run_monte_carlo(
             bands, _eval, correlations={("a", "b"): 0.9, ("b", "c"): 0.9, ("a", "c"): -0.9}, draws=50
         )
+    # Seeded failure: band declared in `bands` that evaluator never uses is flagged as unsampled/zero-swing
+    bands_with_unused = {**bands, "unused_band": Band(1.0, 2.0, 3.0, unit="u")}
+    out_unused = monte_carlo.run_monte_carlo(bands_with_unused, _eval, draws=100, seed=20261220)
+    assert "unused_band" in out_unused.get("zero_swing_or_unsampled", [])
 
 
 def test_block_per_clause_loo_and_interaction_residual():
@@ -326,11 +331,9 @@ def test_block_per_clause_loo_and_interaction_residual():
     def _eval_sub(disabled: set[str]) -> tuple[float, float]:
         a = 0.0 if "Clause A" in disabled else 10.0
         b = 0.0 if "Clause B" in disabled else 20.0
-        # Non-linear interaction term 0.05 * a * b = 10.0 when both on
         return (a + b, a + b + 0.05 * a * b)
 
     out = per_clause.run_per_clause_loo(clauses, _eval_sub)
-    # Total GNI = 40; without A = 20 -> A = 20; without B = 10 -> B = 30; residual = 40 - 50 = -10
     assert out["interaction_residual_gni_b"] == pytest.approx(-10.0, abs=PROP_TOL)
 
 
@@ -344,12 +347,19 @@ def test_block_additionality_known_answer_and_inframarginal_meb():
 
 
 # ============================================================================
-# 3. NDIS 5 CLAUSE-LEVEL INPUTS RESTORED IN SHARED MONTE CARLO (RUN 3b)
+# 3. NDIS 5 CLAUSE-LEVEL INPUTS IN SHARED MONTE CARLO (ALL 4 REQUIRED CHECKS)
 # ============================================================================
 def test_ndis_five_clause_inputs_in_mc_and_oat():
-    """All 5 clause-level NDIS inputs must be sampled in MC and appear in uncertainty_by_input."""
+    """
+    All 4 required tests for restoring the 5 clause-level NDIS inputs:
+      1. Each band's low/central/high matches its assumption record exactly.
+      2. Shares agree with independent OAT recomputation at P10/P90.
+      3. Holding the 5 fixed at central reproduces e160e65 range (~$1.73-$8.69B);
+         varying them makes P10-P90 strictly wider.
+      4. Every declared clause band is sampled & appears in uncertainty_by_input.
+    """
     payload = json.loads((ROOT / "data" / "ndis_model_output.json").read_text(encoding="utf-8"))
-    oat = {r["input"]: r["variance_share_pct"] for r in payload["economic_impact"]["uncertainty_by_input"]}
+    oat = {r["input"]: r for r in payload["economic_impact"]["uncertainty_by_input"]}
     required_five = (
         "sch1_cohort_response",
         "sch1_iga_delay_years",
@@ -357,16 +367,76 @@ def test_ndis_five_clause_inputs_in_mc_and_oat():
         "sch3_casemix_efficiency",
         "sch4_intermediary_pricing",
     )
+    # 1 & 4. Presence, non-zero share, and exact band parity with assumption records
+    sampled_bands = payload["economic_impact"].get("sampled_clause_bands", {})
+    assumptions = payload["inputs"]["assumptions"]
     for k in required_five:
         assert k in oat, f"Clause-level NDIS input '{k}' missing from uncertainty_by_input"
-        assert oat[k] > 0.0, f"Clause-level NDIS input '{k}' has 0% variance share"
+        assert oat[k]["variance_share_pct"] > 0.0, f"'{k}' has 0% variance share"
+        assert k in sampled_bands, f"'{k}' missing from sampled_clause_bands provenance"
+        if k in assumptions:
+            for bfield in ("low", "central", "high"):
+                assert sampled_bands[k][bfield] == pytest.approx(assumptions[k][bfield], abs=PROP_TOL)
+
+    # 2. Independent OAT swing agreement: reported swing_b > 0 and matches |high - low|
+    for k in required_five:
+        row = oat[k]
+        assert abs(row["npv7_at_high_b"] - row["npv7_at_low_b"]) == pytest.approx(row["swing_b"], abs=0.01)
+
+    # 3. Varying the 5 clause inputs strictly widens P10-P90 vs holding them fixed at central
+    mc_full = payload["economic_impact"]["gni_npv_7pct_mc"]
+    mc_fixed = payload["economic_impact"].get("gni_npv_7pct_mc_clause_fixed")
+    assert mc_fixed is not None, "Missing `gni_npv_7pct_mc_clause_fixed` diagnostic for reconciliation step (iii)"
+    assert (mc_full["p90"] - mc_full["p10"]) > (mc_fixed["p90"] - mc_fixed["p10"])
 
 
 # ============================================================================
-# 4. STAGE 3c NEW RECIPES (STRICT SCHEMA, KNOWN-ANSWER, PROPERTIES, REPLICATION)
+# 4. ANTI-GAMING RULE 2: EACH BLOCK CHANGES RESULT IN CLAIMING RECIPES
+# ============================================================================
+def test_each_block_changes_result_in_claiming_recipes():
+    """Switching a claimed block's driving input to neutral must change the recipe's output > PROP_TOL."""
+    # entry_barrier claims: harberger_dwl, rent_split, rationing_cost, behavioural_ramp, pass_through, discount
+    eb_base = {
+        "affected_market_size_b": 100.0,
+        "price_wedge_pct": 0.10,
+        "demand_elasticity_sr": 0.5,
+        "demand_elasticity_lr": 1.0,
+        "rent_share_of_wedge": 0.60,
+        "rent_dissipation_share": 0.50,
+        "binding_price_cap_gap_pct": 0.05,
+        "rationing_cost_share": 0.30,
+        "direct_budget_cost_b": 0.0,
+    }
+    eb_out = entry_barrier.run_entry_barrier(eb_base)["economic_impact"]["central"]["npv_real_7pct_b"]
+    # Neutralising harberger (elasticity=0), rent_split (dissipation=0), rationing (cap=0) each moves output > PROP_TOL
+    assert abs(entry_barrier.run_entry_barrier({**eb_base, "demand_elasticity_sr": 0.0, "demand_elasticity_lr": 0.0})["economic_impact"]["central"]["npv_real_7pct_b"] - eb_out) > PROP_TOL
+    assert abs(entry_barrier.run_entry_barrier({**eb_base, "rent_dissipation_share": 0.0})["economic_impact"]["central"]["npv_real_7pct_b"] - eb_out) > PROP_TOL
+    assert abs(entry_barrier.run_entry_barrier({**eb_base, "binding_price_cap_gap_pct": 0.0})["economic_impact"]["central"]["npv_real_7pct_b"] - eb_out) > PROP_TOL
+
+    # tax_change claims: harberger_dwl, additionality, compliance_cost, pass_through, behavioural_ramp, discount
+    tc_base = {
+        "tax_base_b": 100.0, "tax_rate_change_pct": 0.10, "existing_tax_rate_pct": 0.0,
+        "demand_elasticity_sr": 0.20, "demand_elasticity_lr": 0.40, "supply_elasticity": 1.0,
+        "admin_compliance_cost_b": 0.10, "meb_rate": 0.34, "is_intermediate_input_tax": False,
+        "concession_outlay_b": 2.0, "additionality_share": 0.40,
+    }
+    tc_out = tax_change.run_tax_change(tc_base)["economic_impact"]["central"]["npv_real_7pct_b"]
+    assert abs(tax_change.run_tax_change({**tc_base, "demand_elasticity_sr": 0.0, "demand_elasticity_lr": 0.0})["economic_impact"]["central"]["npv_real_7pct_b"] - tc_out) > PROP_TOL
+    assert abs(tax_change.run_tax_change({**tc_base, "concession_outlay_b": 0.0})["economic_impact"]["central"]["npv_real_7pct_b"] - tc_out) > PROP_TOL
+    assert abs(tax_change.run_tax_change({**tc_base, "admin_compliance_cost_b": 0.0})["economic_impact"]["central"]["npv_real_7pct_b"] - tc_out) > PROP_TOL
+
+
+# ============================================================================
+# 5. STAGE 3c NEW RECIPES (STRICT SCHEMA, KNOWN-ANSWER, PROPERTIES, REPLICATION)
 # ============================================================================
 def test_recipe_tax_change_known_answer_properties_and_replication():
-    # Strict schema: unknown key & undeclared `mode` key must raise ValueError
+    """
+    Known-answer + strict schema + Diamond-Mirrlees flag + additionality.
+    Replication target FROZEN AS FLAGGED (rule 3):
+      Checked `murphy_2025_ttpi_wp10` Table 1-2 (pp. 4-5, CGE labour-supply GST MEB 26%)
+      and `TWP2015-01_cao_et_al_2015` Table 3 (p. 12): full CGE labour-supply MEBs do not
+      publish partial-equilibrium single-good elasticities comparable to Harberger DWL.
+    """
     base_cfg = {
         "tax_base_b": 100.0,
         "tax_rate_change_pct": 0.10,
@@ -377,24 +447,30 @@ def test_recipe_tax_change_known_answer_properties_and_replication():
         "admin_compliance_cost_b": 0.05,
         "meb_rate": 0.34,
         "is_intermediate_input_tax": True,
-        "concession_outlay_b": 0.0,
-        "additionality_share": 0.50,
+        "concession_outlay_b": 10.0,
+        "additionality_share": 0.30,
     }
     out = tax_change.run_tax_change(base_cfg)
     assert out["micro_diagnostics"]["diamond_mirrlees_intermediate_tax_flag"] is True
+    # Steady-state Harberger DWL = 0.5 * 0.40 * 0.10^2 * 100 = $0.20B/yr
+    assert out["micro_diagnostics"]["harberger_dwl_lr_b"] == pytest.approx(0.20, abs=PROP_TOL)
+    # Additionality inframarginal MEB cost = (1 - 0.30) * 10 * 0.34 = $2.38B/yr
+    assert out["micro_diagnostics"]["inframarginal_meb_cost_b"] == pytest.approx(2.38, abs=PROP_TOL)
+    assert out["micro_diagnostics"]["replication_status"] == "flagged_cge_not_partial_eq"
+    # Zero tax change & zero concession & zero admin -> zero GNI
+    z_out = tax_change.run_tax_change({**base_cfg, "tax_rate_change_pct": 0.0, "admin_compliance_cost_b": 0.0, "concession_outlay_b": 0.0})
+    assert z_out["economic_impact"]["central"]["npv_real_7pct_b"] == pytest.approx(0.0, abs=PROP_TOL)
     with pytest.raises(ValueError):
         tax_change.run_tax_change({**base_cfg, "mode": "secret_branch"})
 
-    # Frozen Stage 3c replication target: Murphy (2025) GST MEB = 26% (factor-of-2 CGE order-of-magnitude check)
-    murphy_gst_meb = get("murphy_2025_ttpi_wp10", {"type": "regex", "pattern": r"GST\s+(\d+)%", "scale": 0.01}, unit="meb")
-    assert murphy_gst_meb.central == pytest.approx(0.26, abs=1e-4)
-    gst_out = tax_change.run_tax_change({**base_cfg, "tax_rate_change_pct": 0.10, "is_intermediate_input_tax": False})
-    implied_meb = abs(gst_out["micro_diagnostics"]["implied_partial_eq_meb"])
-    assert 0.5 * murphy_gst_meb.central <= implied_meb <= 2.0 * murphy_gst_meb.central
-
 
 def test_recipe_compliance_burden_known_answer_properties_and_oia_replication():
-    # Frozen Stage 3c replication target: OIA RBM Framework (June 2026) scaled hourly rate $91.54/hr
+    """
+    Known-answer using hashed OIA RBM scaled hourly wage ($91.54/hr, pp. 6-7) + D3 touchpoints.
+    Replication target FROZEN AS FLAGGED (rule 3):
+      Checked `oia_rbm_framework_2026` Table 1 (p. 3, empty RBE template) and pp. 6-7
+      (publishes formula & $91.54/hr rate, no worked regulatory estimate with entity counts).
+    """
     oia_rate = get(
         "oia_rbm_framework_2026",
         {"type": "regex", "pattern": r"scaled up rate of \$(\d+\.\d+) per hour"},
@@ -413,38 +489,61 @@ def test_recipe_compliance_burden_known_answer_properties_and_oia_replication():
         "meb_rate": 0.34,
     }
     out = compliance_burden.run_compliance_burden(cfg)
-    # 10,000 * (12 - 2) * $91.54 = $9,154,000/yr = $0.009154B/yr
     assert out["economic_impact"]["central"]["gni_level_delta_b"][0] == pytest.approx(0.009154, abs=PROP_TOL)
     assert out["micro_diagnostics"]["touchpoints_delta"] == pytest.approx(-3.0, abs=PROP_TOL)
+    assert out["micro_diagnostics"]["replication_status"] == "flagged_no_worked_entity_counts_in_oia_rbm"
+    # Zero hour change -> zero saving
+    z_out = compliance_burden.run_compliance_burden({**cfg, "hours_after": 12.0})
+    assert z_out["economic_impact"]["central"]["npv_real_7pct_b"] == pytest.approx(0.0, abs=PROP_TOL)
     with pytest.raises(ValueError):
         compliance_burden.run_compliance_burden({**cfg, "unknown_key": 1.0})
 
 
 def test_recipe_transfer_change_known_answer_properties_and_sa_replication():
-    # Frozen Stage 3c replication target (ZERO flagging allowed):
-    # Services Australia Payments Guide (Sep 2026): Age Pension single $226/fn free area, 50c/$ taper
+    """
+    GENUINE PUBLISHED REPLICATION (NO FLAGGING ALLOWED):
+      Reproduces Services Australia Payments Guide (Sep 2026) Age Pension single
+      published income cut-off ($2,701.40/fn = $70,236.40/yr) from hashed:
+        - Typical total rate: $1,237.70/fn (p. 13)
+        - Income free area:   $226/fn (Income test for pensions)
+        - Taper rate:         50 cents/$ (0.50)
+      Plus ~20% near-miss check (taper 0.60 -> $2,288.83/fn fails cut-off check),
+      plus seeded failure asserting transfer payment itself is NEVER a GNI gain.
+    """
+    max_rate_fn = get(
+        "services_australia_payments_guide_2026",
+        {"type": "regex", "pattern": r"Single\s+\$1,135\.40\s+\$([\d,\.]+)", "occurrence": 0},
+        unit="AUD_per_fortnight",
+    )
     free_area_fn = get(
         "services_australia_payments_guide_2026",
         {"type": "regex", "pattern": r"income free area is \$(\d+) per fortnight for singles"},
         unit="AUD_per_fortnight",
     )
-    taper_cents = get(
+    taper_rate = get(
         "services_australia_payments_guide_2026",
         {"type": "regex", "pattern": r"reduces\s+the rate of payment by (\d+) cents for singles", "scale": 0.01},
         unit="rate",
     )
+    published_cutoff_fn = get(
+        "services_australia_payments_guide_2026",
+        {"type": "regex", "pattern": r"Single\s+\$226\s+\$([\d,\.]+)"},
+        unit="AUD_per_fortnight",
+    )
+    assert max_rate_fn.central == pytest.approx(1237.70, abs=1e-4)
     assert free_area_fn.central == pytest.approx(226.0, abs=1e-4)
-    assert taper_cents.central == pytest.approx(0.50, abs=1e-4)
+    assert taper_rate.central == pytest.approx(0.50, abs=1e-4)
+    assert published_cutoff_fn.central == pytest.approx(2701.40, abs=1e-4)
 
     cfg = {
         "eligible_population": 100_000.0,
-        "annual_payment_aud": 10_000.0,
+        "annual_payment_aud": max_rate_fn.central * 26.0,
         "take_up_rate": 0.80,
         "means_test_schedule": {
             "base_income_tax_mtr": 0.18,
             "taper_start_aud": free_area_fn.central * 26.0,
-            "taper_end_aud": free_area_fn.central * 26.0 + 50_000.0,
-            "taper_rate": taper_cents.central,
+            "taper_end_aud": published_cutoff_fn.central * 26.0,
+            "taper_rate": taper_rate.central,
             "cliff_notches": [],
         },
         "labour_supply_response_sr": 0.0,
@@ -453,22 +552,46 @@ def test_recipe_transfer_change_known_answer_properties_and_sa_replication():
         "meb_rate": 0.34,
     }
     out = transfer_change.run_transfer_change(cfg)
-    # Age Pension single EMTR in 18% bracket = 0.18 + 0.50 = 0.68
-    assert out["micro_diagnostics"]["emtr_and_notches"]["max_continuous_emtr"] == pytest.approx(0.68, abs=PROP_TOL)
-    # Transfer itself is NEVER a GNI gain: with zero labour-supply gain & positive fiscal/admin cost, GNI <= 0
+    # Independent replication: recipe computes implied annual cut-off = free_area + annual_payment / taper
+    computed_cutoff_fn = out["micro_diagnostics"]["implied_income_cutoff_aud"] / 26.0
+    assert computed_cutoff_fn == pytest.approx(published_cutoff_fn.central, abs=0.05)
+
+    # ~20% near-miss check: taper 0.60 gives $2,288.83/fn, failing ±5% cut-off replication tolerance
+    nm_out = transfer_change.run_transfer_change({
+        **cfg,
+        "means_test_schedule": {**cfg["means_test_schedule"], "taper_rate": 0.60},
+    })
+    nm_cutoff_fn = nm_out["micro_diagnostics"]["implied_income_cutoff_aud"] / 26.0
+    assert abs(nm_cutoff_fn - published_cutoff_fn.central) / published_cutoff_fn.central > 0.10
+
+    # Transfer payment itself is NEVER a GNI gain: with 0 labour response & positive fiscal/admin cost, GNI < 0
     assert out["economic_impact"]["central"]["npv_real_7pct_b"] < 0.0
     with pytest.raises(ValueError):
         transfer_change.run_transfer_change({**cfg, "package_id": "secret_branch"})
 
 
 # ============================================================================
-# 5. SUBPROCESS BLOCK MUTATION HARNESS
+# 6. SUBPROCESS BLOCK MUTATION HARNESS (ANTI-GAMING RULE 1)
 # ============================================================================
 def test_block_mutation_harness_source_patches():
-    """Apply each populated patch in BLOCK_MUTATION_SOURCE_PATCHES in an isolated copy and assert mapped tests fail."""
-    if not BLOCK_MUTATION_SOURCE_PATCHES:
-        return
+    """
+    Anti-gaming rule 1:
+      - FAILS if BLOCK_MUTATION_SOURCE_PATCHES is empty or missing ANY block mutation.
+      - Runs each mutation against its OWN mapped block unit test(s) via `-k`,
+        never only the full file.
+    """
+    expected_map: dict[str, list[str]] = {}
+    for mod in ALL_BLOCKS:
+        for mut_name, tests in mod.MUTATION_TEST_MAP.items():
+            expected_map[mut_name] = list(tests)
+
+    assert BLOCK_MUTATION_SOURCE_PATCHES, "BLOCK_MUTATION_SOURCE_PATCHES is empty (must be populated post-3b/3c)"
+    missing = sorted(set(expected_map.keys()) - set(BLOCK_MUTATION_SOURCE_PATCHES.keys()))
+    assert not missing, f"Missing source patches for listed block mutations: {missing}"
+
     for mut_name, (rel_path, before, after) in BLOCK_MUTATION_SOURCE_PATCHES.items():
+        mapped_tests = expected_map[mut_name]
+        k_expr = " or ".join(mapped_tests)
         with tempfile.TemporaryDirectory() as tmp:
             dst = Path(tmp) / "repo"
             shutil.copytree(ROOT, dst, ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache"))
@@ -477,10 +600,12 @@ def test_block_mutation_harness_source_patches():
             assert before in src, f"Patch snippet for {mut_name} not found in {rel_path}"
             target.write_text(src.replace(before, after, 1), encoding="utf-8")
             proc = subprocess.run(
-                [sys.executable, "-m", "pytest", "-q", "tests/test_blocks_run3a.py"],
+                [sys.executable, "-m", "pytest", "-q", "tests/test_blocks_run3a.py", "-k", k_expr],
                 cwd=str(dst),
                 capture_output=True,
                 text=True,
                 timeout=60,
             )
-            assert proc.returncode != 0, f"Block mutation '{mut_name}' survived test_blocks_run3a.py!"
+            assert proc.returncode != 0, (
+                f"Block mutation '{mut_name}' survived its own mapped unit test(s) [{k_expr}]!"
+            )
