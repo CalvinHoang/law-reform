@@ -26,7 +26,7 @@ Each package contains:
   - `core/blocks/` holds small, single-purpose economic building blocks (e.g. `harberger_dwl`, `rent_split`, `rationing_cost`, `pass_through`, `behavioural_ramp`, `compliance_cost`, `emtr_and_notches`, `discount`, `monte_carlo`, `per_clause`, `additionality`), each tested independently on synthetic inputs.
   - `core/templates/` holds short, pure **recipes** that compose `core/blocks/` and `core/gni_bridge.py` with zero inline multiplication/division/exponentiation (enforced mechanically by `core/blocks/recipe_rule.py`).
 - Everything specific to one law lives in `packages/<name>/` (sourced inputs via `get`/`convention`/`assumption`/`derive`, plus explicitly registered `CLAUSE_SAVING_FUNCS` with no discounting, sampling, DWL, or `run_gni_bridge` calls).
-- NDIS (`packages/ndis/`) is the reference package. It is an example and a regression test, not the product.
+- NDIS (`packages/ndis/`), `core/templates/spending_change.py`, and `core/gni_bridge.py` are legacy: they predate the block design and are kept as the working reference and regression check. `packages/ndis/` and `core/templates/spending_change.py` are moved onto blocks when the NDIS means-test redraft uses `transfer_change`; `core/gni_bridge.py` stays legacy until Step 4's `flows_to_gni` replaces it. No new code may copy them.
 - The earlier proof-of-concept packages (`projects/*`) are archived references, not templates to copy.
 
 ### When asked to "reform law X"
