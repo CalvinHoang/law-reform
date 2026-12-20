@@ -17,7 +17,11 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FROZEN_TEST_FILES = {"tests/test_templates_run2a.py"}
+FROZEN_TEST_FILES = {
+    "tests/test_templates_run2a.py",
+    "tests/test_blocks_run3a.py",
+    "tests/test_governance_run3.py",
+}
 IMPL_PREFIXES = ("core/", "scripts/")
 
 

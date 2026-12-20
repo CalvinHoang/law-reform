@@ -64,3 +64,6 @@ jobs:
           if [ -n "$BASE" ]; then
             python scripts/check_test_governance.py --base "$BASE"
           fi
+
+      - name: Verify Run 3 step reports and anti-bypass analysis
+        run: python scripts/check_run_reports.py
