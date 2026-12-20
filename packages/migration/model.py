@@ -15,6 +15,7 @@ Follows Run 3 Step 5 end-to-end:
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -317,10 +318,33 @@ def run_migration_package(*, root: Path = ROOT, draws: int = CORE_MC_DRAWS) -> d
     return payload
 
 
+def build_results(*, root: Path = ROOT) -> dict:
+    """The full results payload: package run plus legacy-claims reconciliation, in one run."""
+    from scripts.reconcile_migration import build_reconciliation
+
+    payload = run_migration_package(root=root)
+    payload["reconciliation_from_legacy_claims"] = build_reconciliation(payload, load_migration_inputs(root=root))
+    return payload
+
+
+def render_results(payload: dict) -> str:
+    return json.dumps(payload, indent=2) + "\n"
+
+
 def main() -> int:
-    payload = run_migration_package()
+    ap = argparse.ArgumentParser(description="Run packages/migration and write its single results file.")
+    ap.add_argument("--check", action="store_true", help="Fail if the committed results.json differs from a fresh run.")
+    args = ap.parse_args()
     out_path = ROOT.joinpath("packages", "migration", "results.json")
-    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    payload = build_results()
+    fresh = render_results(payload)
+    if args.check:
+        if out_path.read_text(encoding="utf-8") != fresh:
+            print(f"[FAIL] {out_path} is stale: re-run python packages/migration/model.py")
+            return 1
+        print(f"FRESH: {out_path}")
+        return 0
+    out_path.write_text(fresh, encoding="utf-8")
     print(f"Wrote {out_path}")
     print(f"  Ledger A (10-yr Budget net nom): ${payload['budget_impact']['central']['ten_year_net_nom_b']:.2f}B")
     print(f"  Ledger B (10-yr GNI NPV 7%):     ${payload['economic_impact']['central']['npv_real_7pct_b']:.2f}B "

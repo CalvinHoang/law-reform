@@ -5,6 +5,10 @@ Reconciles the archived legacy migration claims (`S2 $31.19B` 10-year fiscal gai
 `+3.93%` 10-year cumulative per-capita GDP level) against the new general-engine
 `packages/migration/results.json`.
 
+This module no longer writes any file. `packages/migration/model.py` is the single
+writer of `packages/migration/results.json`: its run calls `build_reconciliation()` and
+stores the result under `reconciliation_from_legacy_claims` in the same write.
+
 Rules enforced:
   - Every step is a SEPARATE model run (no hand-typed deltas).
   - The change from per-capita GDP to GNI per existing resident is its OWN explicit step.
@@ -26,12 +30,6 @@ if str(ROOT) not in sys.path:
 from core.blocks.behavioural_ramp import compute_behavioural_ramp  # noqa: E402
 from core.blocks.discount import compute_present_value  # noqa: E402
 from core.blocks.flows_to_gni import compute_flows_to_gni  # noqa: E402
-from packages.migration.config import load_migration_inputs  # noqa: E402
-from packages.migration.model import (  # noqa: E402
-    build_clause2_annual_flows,
-    evaluate_migration_point,
-    run_migration_package,
-)
 
 
 def _load_legacy_migration_module():
@@ -44,7 +42,14 @@ def _load_legacy_migration_module():
     return mod
 
 
-def run_reconciliation(*, root: Path = ROOT) -> dict:
+def build_reconciliation(new_payload: dict, inputs: dict) -> dict:
+    """Build the legacy-claims reconciliation for an already-run migration package payload.
+
+    Pure: reads the archived legacy model and runs the new model at the steps below,
+    returns the reconciliation dict, and writes nothing.
+    """
+    from packages.migration.model import build_clause2_annual_flows, evaluate_migration_point
+
     legacy = _load_legacy_migration_module()
     s0 = legacy.SCENARIOS[0]
     s2 = legacy.SCENARIOS[2]
@@ -58,9 +63,7 @@ def run_reconciliation(*, root: Path = ROOT) -> dict:
     gdp_base_b = (legacy.AUS_POP_BASE * legacy.AUS_GDP_PER_CAPITA_BASE) / 1e9  # $2,835.6B
     legacy_gdp_cum_b = (legacy_gdp_pct / 100.0) * gdp_base_b
 
-    # --- New general-engine migration package run ---
-    inputs = load_migration_inputs(root=root)
-    new_payload = run_migration_package(root=root)
+    # --- New general-engine migration package run (passed in by model.py) ---
     central_draw = {k: b.central for k, b in inputs["assumptions"].items()}
     central_draw["meb_rate"] = inputs["sourced"]["meb_rate"].central
     new_fisc_b = float(new_payload["budget_impact"]["central"]["ten_year_net_nom_b"])
@@ -224,15 +227,13 @@ def run_reconciliation(*, root: Path = ROOT) -> dict:
         },
     }
 
-    # Persist reconciliation directly into the single results file
-    new_payload["reconciliation_from_legacy_claims"] = reconciliation
-    out_path = root / "packages" / "migration" / "results.json"
-    out_path.write_text(json.dumps(new_payload, indent=2) + "\n", encoding="utf-8")
     return reconciliation
 
 
 def main() -> int:
-    rec = run_reconciliation()
+    """Print the reconciliation stored in the committed results file (read-only)."""
+    res = json.loads((ROOT / "packages" / "migration" / "results.json").read_text(encoding="utf-8"))
+    rec = res["reconciliation_from_legacy_claims"]
     fb = rec["fiscal_bridge"]
     eb = rec["economic_bridge"]
     print(f"FISCAL RECONCILIATION: ${fb['legacy_claim_b']:.2f}B -> ${fb['new_model_b']:.2f}B (residual={fb['residual_pct']:.4f}%)")

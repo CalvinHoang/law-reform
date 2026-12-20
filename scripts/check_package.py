@@ -16,6 +16,8 @@ Fails when ANY of the 6 Step 3(c) gate conditions is violated:
   5. Results file: `results.json` lacks either output (`budget_impact` or
      `economic_impact`), the per-clause table with `losers`, or uncertainty ranges
      (`p10`/`p90`).
+  7. Single writer (run with --all): any module other than `packages/<x>/model.py`
+     that names `results.json` and writes files.
   6. Sources & clause map: a cited source is not hashed in `sources/manifest.json`
      (or its SHA-256 fails verification), or a cited statutory section is missing
      from `clause_map.json`.
@@ -262,6 +264,49 @@ def check_package(
     return errors
 
 
+RESULTS_FILE_NAME = "results.json"
+WRITE_CALL_ATTRS = {"write_text", "write_bytes", "dump"}
+
+
+def _module_writes_files(tree: ast.AST) -> bool:
+    """True if the module calls write_text / write_bytes / json.dump, or open() in a write/append mode."""
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        if isinstance(node.func, ast.Attribute) and node.func.attr in WRITE_CALL_ATTRS:
+            return True
+        if isinstance(node.func, ast.Name) and node.func.id == "open":
+            modes = [a for a in node.args[1:2]] + [k.value for k in node.keywords if k.arg == "mode"]
+            for m in modes:
+                if isinstance(m, ast.Constant) and isinstance(m.value, str) and any(c in m.value for c in "wax+"):
+                    return True
+    return False
+
+
+def find_results_file_writers(root: Path = ROOT) -> list[str]:
+    """Single-writer rule: only `packages/<x>/model.py` may write a package's results file.
+
+    Flags any other module under `scripts/`, `packages/` or `core/` that both names
+    `results.json` and writes files. Returns the offending paths.
+    """
+    offenders: list[str] = []
+    for sub in ("scripts", "packages", "core"):
+        base = root / sub
+        if not base.exists():
+            continue
+        for p in sorted(base.rglob("*.py")):
+            rel = p.relative_to(root).as_posix()
+            parts = rel.split("/")
+            if len(parts) == 3 and parts[0] == "packages" and parts[2] == "model.py":
+                continue
+            src = p.read_text(encoding="utf-8")
+            if RESULTS_FILE_NAME not in src:
+                continue
+            if _module_writes_files(ast.parse(src)):
+                offenders.append(rel)
+    return offenders
+
+
 def discover_non_legacy_packages(root: Path = ROOT) -> list[str]:
     pkg_root = root / "packages"
     if not pkg_root.exists():
@@ -291,6 +336,10 @@ def main() -> int:
         return 2
 
     all_errs: list[str] = []
+    for rel in find_results_file_writers(ROOT):
+        msg = f"[Gate 7: single writer] {rel} writes a results file; only packages/<x>/model.py may"
+        print(f"[FAIL] {msg}")
+        all_errs.append(msg)
     for pkg in pkgs:
         errs = check_package(pkg, root=ROOT)
         if errs:
