@@ -1,0 +1,24 @@
+STRUCTURE,STRUCTURE_ID,STRUCTURE_NAME,ACTION,MEASURE,Measure,SEX,Sex,AGE,Age,TSEST,Adjustment Type,REGION,Region,FREQ,Frequency,TIME_PERIOD,Time Period,OBS_VALUE,Observation Value,UNIT_MEASURE,Unit of Measure,UNIT_MULT,Unit of Multiplier,OBS_STATUS,Observation Status,OBS_COMMENT,Observation Comment,DECIMALS,Decimals
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2025-09,,14608.21759007,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2025-10,,14649.14547113,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2025-04,,14602.36660662,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2025-05,,14589.50791499,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2025-06,,14559.98991783,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2026-10,,14713.17275221,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2026-11,,14731.06854569,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2025-07,,14605.54644048,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2025-11,,14622.46385786,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2025-12,,14665.40681057,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2026-01,,14696.80723925,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2026-02,,14718.10278812,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2026-03,,14737.96072223,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2026-04,,14694.59031568,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2026-05,,14726.85245151,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2026-06,,14801.93823913,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2026-07,,14777.88415826,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2026-08,,14800.96859012,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2026-09,,14757.08720393,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2025-01,,14546.54378248,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2025-02,,14469.09158667,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2025-03,,14501.41237481,,NUM,Number,3,Thousands,,,,,1,One
+DATAFLOW,ABS:LF(1.0.0),Labour Force,I,M3,Employed persons,3,Persons,1599,Total (age),20,Seasonally Adjusted,AUS,Australia,M,Monthly,2025-08,,14594.53743664,,NUM,Number,3,Thousands,,,,,1,One
