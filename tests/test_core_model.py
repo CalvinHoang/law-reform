@@ -403,3 +403,30 @@ def test_run2b_fix_ndis_delivery_clause_split_mc_and_diagnostics():
     assert dc["spillover_carer"] > 0.0 and dc["cohort_spillover"] > 0.0
 
 
+def test_core_is_law_and_package_agnostic():
+    """
+    Layout rule: `core/` and `core/templates/` are general. Nothing in them may
+    name a specific law/package or import from `packages/` or `scripts/`.
+    (Test names inside MUTATION_TEST_MAP are exempt from the package-name substring scan.)
+    """
+    import re
+
+    forbidden_patterns = [
+        r"\bndis_v7_reference\b",
+        r"\bndia_annual_report\b",
+        r"\bart_annual_report\b",
+        r"01_rule_means_testing",
+        r"\bfrom\s+packages\b",
+        r"\bimport\s+packages\b",
+        r"\bfrom\s+scripts\b",
+        r"\bimport\s+scripts\b",
+    ]
+    violations: list[str] = []
+    for path in sorted((ROOT / "core").rglob("*.py")):
+        txt = path.read_text(encoding="utf-8")
+        for pat in forbidden_patterns:
+            if re.search(pat, txt):
+                violations.append(f"{path.relative_to(ROOT)} matched forbidden pattern {pat!r}")
+    assert not violations, f"Law/package-specific coupling found in core/: {violations}"
+
+

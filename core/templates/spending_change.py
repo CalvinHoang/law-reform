@@ -564,18 +564,6 @@ def _default_generic_reemployment() -> tuple[Band, Band]:
 
 def run_spending_change(config: dict) -> dict:
     """Execute the general `spending_change` template on the shared core."""
-    if config.get("package") == "ndis_v7_reference":
-        # Temporary transition shim removed after frozen test commit updates its caller
-        from packages.ndis.config import build_ndis_spending_change_config
-
-        return _run_multi_clause_spending_change(
-            build_ndis_spending_change_config(
-                include_delivery_costs=bool(config.get("include_delivery_costs", False)),
-                disabled_clauses=config.get("disabled_clauses"),
-                declared_correlations=config.get("declared_correlations"),
-            )
-        )
-
     if config.get("mode") == "multi_clause" or "clauses" in config:
         return _run_multi_clause_spending_change(config)
 
