@@ -42,6 +42,7 @@ FROZEN_TEST_PATHS = (
     ROOT / "tests" / "test_blocks_run3a.py",
     ROOT / "tests" / "test_templates_run2a.py",
     ROOT / "tests" / "test_governance_run3.py",
+    ROOT / "tests" / "test_flows_to_gni.py",
 )
 
 # Infrastructure exemption approved by Calvin (Run 3 revised, Step 1).
@@ -90,6 +91,11 @@ BLOCK_INVENTORY: dict[str, tuple[str, tuple[str, ...]]] = {
     "run_per_clause_loo_cached": ("core/blocks/per_clause.py", ("test_block_per_clause_loo_cached_helper",)),
     # core/blocks/additionality.py
     "compute_additionality": ("core/blocks/additionality.py", ("test_block_additionality_known_answer_and_inframarginal_meb",)),
+    # core/blocks/flows_to_gni.py (Step 4, test-first)
+    "compute_flows_to_gni": (
+        "core/blocks/flows_to_gni.py",
+        ("test_flows_to_gni_known_answer_pure_output_and_fiscal", "test_flows_to_gni_population_change_uses_existing_residents_denominator"),
+    ),
 }
 
 
