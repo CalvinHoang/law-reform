@@ -1,0 +1,9 @@
+{
+  "idea_id": "early_intervention_gate_children",
+  "provision": "National Disability Insurance Scheme Act 2013 ss 24, 25, 27, 74",
+  "mechanism": "Redirect developmental delay and mild autism (autism 39.9% of participants, developmental delay 11.3%) from individual plans to a universal, automatic early-childhood funding tier outside the Scheme (formula allowance on diagnosis, no access application). Cuts access applications, plan churn and the long-term growth in child participants.",
+  "rough_gni_sign": "uncertain",
+  "gni_low_b": -10.0,
+  "gni_high_b": 45.0,
+  "biggest_uncertainty": "Whether early support given outside individual plans improves long-run outcomes and employment, or just displaces demand to states and schools; counterfactual child trajectories are very uncertain."
+}

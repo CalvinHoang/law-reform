@@ -1,0 +1,9 @@
+{
+  "idea_id": "remove_private_gatekeeper_registration",
+  "provision": "National Disability Insurance Scheme Act 2013 ss 73B, 73C, 73E, 73T, 73U",
+  "mechanism": "Drop mandatory registration and third-party approved quality auditors for most supports; any provider may be paid, with notify-and-enforce after the fact against actual harm via the Commission (ss 73V, 73ZN). Cuts compliance cost for 270k providers and widens supply; only high-risk supports (e.g. restrictive practices) keep a licence.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 3.0,
+  "gni_high_b": 25.0,
+  "biggest_uncertainty": "Whether lighter entry raises supply and cuts prices enough to outweigh fraud and harm from rogue providers."
+}

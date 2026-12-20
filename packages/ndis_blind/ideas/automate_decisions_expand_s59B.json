@@ -1,0 +1,9 @@
+{
+  "idea_id": "automate_decisions_expand_s59B",
+  "provision": "National Disability Insurance Scheme Act 2013 ss 59B, 59C, 59E, 20, 47A",
+  "mechanism": "Extend computerised decision-making (s 59B) to access decisions (80% of applicants succeed; 98% for ages 0-8), plan renewals and variations, with human review on request only. Cuts agency cost (about $2.5b a year) and wait times, and moves to approve-by-default for low-risk categories.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 1.5,
+  "gni_high_b": 10.0,
+  "biggest_uncertainty": "Error and bias rates in automated decisions and whether faster approval raises take-up and total scheme spend."
+}

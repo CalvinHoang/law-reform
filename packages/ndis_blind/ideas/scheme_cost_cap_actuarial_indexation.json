@@ -1,0 +1,9 @@
+{
+  "idea_id": "scheme_cost_cap_actuarial_indexation",
+  "provision": "National Disability Insurance Scheme Act 2013 ss 180A, 180B, 45C, 209",
+  "mechanism": "Link a growth indexation rule for total scheme funding to GDP and the scheme actuary's projection, with automatic adjustment of price caps and budgets when expenses exceed the path (about $54-56b a year). A hard rule replaces discretionary Ministerial Council bargaining over annual growth and caps the fiscal debt cost.",
+  "rough_gni_sign": "uncertain",
+  "gni_low_b": -15.0,
+  "gni_high_b": 80.0,
+  "biggest_uncertainty": "Whether the cap bites on waste or on real need, and political and welfare response; the counterfactual growth path is highly uncertain."
+}

@@ -1,0 +1,1877 @@
+{
+  "package": "ndis_blind",
+  "statute": "National Disability Insurance Scheme Act 2013 (Cth), Compilation No. 30 (C2026C00517); uncommenced amendments of C2026A00066 audited",
+  "budget_impact": {
+    "central": {
+      "net_fiscal_nom_saving_b": [
+        0.9497340175,
+        1.3793643253749999,
+        1.80899463325,
+        1.80899463325,
+        1.80899463325,
+        1.80899463325,
+        1.80899463325,
+        1.80899463325,
+        1.80899463325,
+        1.80899463325
+      ],
+      "ten_year_net_nom_b": 16.801055408875,
+      "commonwealth_nom_saving_b": [
+        0.98972265,
+        1.4373478425,
+        1.884973035,
+        1.884973035,
+        1.884973035,
+        1.884973035,
+        1.884973035,
+        1.884973035,
+        1.884973035,
+        1.884973035
+      ],
+      "commonwealth_ten_year_nom_b": 17.5068547725,
+      "state_spillover_cost_nom_b": [
+        0.0399886325,
+        0.057983517124999995,
+        0.07597840175000001,
+        0.07597840175000001,
+        0.07597840175000001,
+        0.07597840175000001,
+        0.07597840175000001,
+        0.07597840175000001,
+        0.07597840175000001,
+        0.07597840175000001
+      ],
+      "state_ten_year_cost_nom_b": 0.7057993636250001
+    }
+  },
+  "economic_impact": {
+    "central": {
+      "gni_level_delta_b": [
+        0.1663965513360898,
+        0.24108920457737748,
+        0.3142257896476539,
+        0.3171365391251286,
+        0.3199762947129087,
+        0.3227467879692796,
+        0.3254497082193975,
+        0.3280867035853661,
+        0.33065938199118927,
+        0.33316931214321177
+      ],
+      "gni_per_existing_resident_aud": [
+        5.9446744878896105,
+        8.613140309993243,
+        11.226014122026045,
+        11.330003405580559,
+        11.431456365145936,
+        11.530434862282888,
+        11.626999249733574,
+        11.721208408222045,
+        11.813119782357145,
+        11.902789415659676
+      ],
+      "npv_real_3pct_b": 2.5293894916773576,
+      "npv_real_7pct_b": 2.0505760739425685,
+      "npv_real_10pct_b": 1.7728152080650512
+    },
+    "gni_npv_7pct_mc": {
+      "p10": -0.007,
+      "p50": 1.584,
+      "central": 2.051,
+      "p90": 3.77
+    },
+    "gni_npv_7pct_mc_uncorrelated": {
+      "p10": -0.005,
+      "p50": 1.576,
+      "central": 2.051,
+      "p90": 3.8
+    },
+    "declared_correlations": {
+      "cash_takeup_share__cash_nonmeasured_share": 0.3,
+      "sil_saving_share__sil_spillover_share": 0.4
+    },
+    "uncertainty_by_input": [
+      {
+        "input": "care_destination_ratio",
+        "kind": "derived",
+        "npv7_at_low_b": 0.909,
+        "npv7_at_high_b": 3.192,
+        "swing_b": 2.283,
+        "variance_share_pct": 34.0
+      },
+      {
+        "input": "meb_rate",
+        "kind": "derived",
+        "npv7_at_low_b": 0.892,
+        "npv7_at_high_b": 2.952,
+        "swing_b": 2.059,
+        "variance_share_pct": 27.7
+      },
+      {
+        "input": "sil_saving_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 1.429,
+        "npv7_at_high_b": 2.879,
+        "swing_b": 1.45,
+        "variance_share_pct": 13.7
+      },
+      {
+        "input": "non_participation_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 2.466,
+        "npv7_at_high_b": 1.219,
+        "swing_b": 1.247,
+        "variance_share_pct": 10.2
+      },
+      {
+        "input": "reg_hours_before",
+        "kind": "assumption",
+        "npv7_at_low_b": 1.688,
+        "npv7_at_high_b": 2.776,
+        "swing_b": 1.088,
+        "variance_share_pct": 7.7
+      },
+      {
+        "input": "sil_informal_substitution",
+        "kind": "assumption",
+        "npv7_at_low_b": 2.235,
+        "npv7_at_high_b": 1.498,
+        "swing_b": 0.736,
+        "variance_share_pct": 3.5
+      },
+      {
+        "input": "admin_destination_ratio",
+        "kind": "derived",
+        "npv7_at_low_b": 1.858,
+        "npv7_at_high_b": 2.244,
+        "swing_b": 0.386,
+        "variance_share_pct": 1.0
+      },
+      {
+        "input": "automation_opex_saving_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 1.888,
+        "npv7_at_high_b": 2.237,
+        "swing_b": 0.349,
+        "variance_share_pct": 0.8
+      },
+      {
+        "input": "ramp_lr_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 1.864,
+        "npv7_at_high_b": 2.144,
+        "swing_b": 0.28,
+        "variance_share_pct": 0.5
+      },
+      {
+        "input": "ramp_sr_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 1.937,
+        "npv7_at_high_b": 2.165,
+        "swing_b": 0.228,
+        "variance_share_pct": 0.3
+      },
+      {
+        "input": "care_labour_share",
+        "kind": "derived",
+        "npv7_at_low_b": 2.145,
+        "npv7_at_high_b": 1.956,
+        "swing_b": 0.19,
+        "variance_share_pct": 0.2
+      },
+      {
+        "input": "sil_spillover_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 2.105,
+        "npv7_at_high_b": 1.942,
+        "swing_b": 0.164,
+        "variance_share_pct": 0.2
+      },
+      {
+        "input": "admin_labour_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 2.097,
+        "npv7_at_high_b": 2.004,
+        "swing_b": 0.093,
+        "variance_share_pct": 0.1
+      },
+      {
+        "input": "care_turnover_rate",
+        "kind": "assumption",
+        "npv7_at_low_b": 2.051,
+        "npv7_at_high_b": 2.051,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "admin_turnover_rate",
+        "kind": "assumption",
+        "npv7_at_low_b": 2.051,
+        "npv7_at_high_b": 2.051,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "transition_years_lost",
+        "kind": "assumption",
+        "npv7_at_low_b": 2.051,
+        "npv7_at_high_b": 2.051,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "admin_informal_substitution",
+        "kind": "assumption",
+        "npv7_at_low_b": 2.051,
+        "npv7_at_high_b": 2.029,
+        "swing_b": 0.021,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "reg_hours_after",
+        "kind": "assumption",
+        "npv7_at_low_b": 2.069,
+        "npv7_at_high_b": 2.014,
+        "swing_b": 0.054,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "notification_system_cost_b",
+        "kind": "assumption",
+        "npv7_at_low_b": 2.055,
+        "npv7_at_high_b": 2.043,
+        "swing_b": 0.013,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "cash_takeup_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 2.051,
+        "npv7_at_high_b": 2.051,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "cash_nonmeasured_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 2.051,
+        "npv7_at_high_b": 2.051,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "cash_informal_substitution",
+        "kind": "assumption",
+        "npv7_at_low_b": 2.051,
+        "npv7_at_high_b": 2.051,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "pm_fee_months_avoided",
+        "kind": "assumption",
+        "npv7_at_low_b": 2.051,
+        "npv7_at_high_b": 2.051,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      }
+    ],
+    "seed_stability": [
+      {
+        "seed": 101,
+        "p10": 0.12,
+        "p50": 1.636,
+        "central": 2.051,
+        "p90": 3.577
+      },
+      {
+        "seed": 202,
+        "p10": 0.091,
+        "p50": 1.736,
+        "central": 2.051,
+        "p90": 3.735
+      }
+    ]
+  },
+  "per_clause": [
+    {
+      "clause_unit": "Schedule 1 \u2014 Notify, don't register: provider registration only for restrictive practices",
+      "budget_10yr_net_nom_b": 0.309,
+      "gni_npv_7pct_central_b": 0.736,
+      "losers": [
+        {
+          "group": "Approved quality auditors (s 73U)",
+          "class": "rent",
+          "mechanism": "Mandatory third-party audits for registration end except for providers using regulated restrictive practices"
+        },
+        {
+          "group": "Registered incumbents who market registration status",
+          "class": "rent",
+          "mechanism": "Agency-managed participants may use any provider, so registration stops being a barrier to entry"
+        },
+        {
+          "group": "Participants who relied on registration as a quality signal",
+          "class": "vulnerable_or_capped",
+          "mechanism": "Quality is enforced after the fact (banning orders, Code of Conduct, worker screening) rather than by prior audit; severable Module A keeps registration for shared living"
+        }
+      ],
+      "gni_npv_7pct_mc": {
+        "p10": 0.375,
+        "p50": 0.693,
+        "central": 0.736,
+        "p90": 1.459
+      },
+      "sections": [
+        "33",
+        "73B",
+        "73E",
+        "73T",
+        "73U"
+      ]
+    },
+    {
+      "clause_unit": "Schedule 2 \u2014 Automated formula decisions: budgets and renewals by rule, one replacement assessment",
+      "budget_10yr_net_nom_b": 3.082,
+      "gni_npv_7pct_central_b": 0.279,
+      "losers": [
+        {
+          "group": "NDIA planning and review staff and early childhood and local area partners",
+          "class": "can_adjust",
+          "mechanism": "Fewer discretionary planning, replacement-assessment and internal-review tasks; normal turnover absorbs most of the change"
+        },
+        {
+          "group": "Participants whose needs fall outside the formula's assessed levels",
+          "class": "vulnerable_or_capped",
+          "mechanism": "One replacement assessment per plan on request; further disputes go to the Administrative Review Tribunal on the formula's application"
+        }
+      ],
+      "gni_npv_7pct_mc": {
+        "p10": -0.02,
+        "p50": 0.215,
+        "central": 0.279,
+        "p90": 0.589
+      },
+      "sections": [
+        "59C",
+        "32L",
+        "100"
+      ]
+    },
+    {
+      "clause_unit": "Schedule 3 \u2014 Supported independent living funded by statutory formula at shared-support levels",
+      "budget_10yr_net_nom_b": 13.41,
+      "gni_npv_7pct_central_b": 1.036,
+      "losers": [
+        {
+          "group": "Participants in supported independent living",
+          "class": "vulnerable_or_capped",
+          "mechanism": "Support hours funded at the formula's shared-support level for their assessed need; less one-to-one rostering (non-market loss reported, not offset); severable Module B phases the change in"
+        },
+        {
+          "group": "SIL providers",
+          "class": "can_adjust",
+          "mechanism": "Revenue per resident falls to the formula amount; rosters are redesigned around shared supports"
+        },
+        {
+          "group": "Disability support workers in shared living",
+          "class": "can_adjust",
+          "mechanism": "Fewer rostered hours; most released workers move to other care or service jobs, with displacement only above normal turnover"
+        },
+        {
+          "group": "State hospitals, justice and aged-care systems",
+          "class": "can_adjust",
+          "mechanism": "A share of the saving shifts to state services (spillover), reported as a state fiscal cost"
+        }
+      ],
+      "gni_npv_7pct_mc": {
+        "p10": -0.792,
+        "p50": 0.535,
+        "central": 1.036,
+        "p90": 2.357
+      },
+      "sections": [
+        "32K",
+        "34"
+      ]
+    }
+  ],
+  "per_clause_interaction_residual_gni_b": -0.000424,
+  "module_ledger": [
+    {
+      "module": "module_a_keep_shared_living_registration",
+      "label": "Module A \u2014 keep registration and prior audit for shared-living (SIL) providers",
+      "risk_addressed": "Abuse or neglect in shared living going undetected without prior audit",
+      "default": "off",
+      "gni_npv_7pct_change_b": -0.23430033834662334,
+      "budget_10yr_change_b": -0.35917750000000126,
+      "sections": [],
+      "losers": [],
+      "micro_diagnostics_with_module": {
+        "s1_registered_providers_affected": 12090.0,
+        "s1_private_compliance_saving_steady_b": 0.07990508292,
+        "s1_provider_touchpoints_delta": -2.0,
+        "s2_agency_saving_steady_b": 0.33174,
+        "s2_agency_output_delta_steady_b": -0.0292997346012,
+        "s2_participant_touchpoints_delta": -2.5,
+        "s3_sil_payments_base_b": 15.995453,
+        "s3_sil_cth_saving_steady_b": 1.519568035,
+        "s3_workers_released_steady": 20745.905665080667,
+        "s3_displaced_workers_total": 0.0,
+        "market_output_delta_steady_b": -0.07603532422824126,
+        "informal_carer_output_delta_steady_b": -0.028871792665
+      }
+    },
+    {
+      "module": "module_b_sil_glide_path",
+      "label": "Module B \u2014 SIL glide path: no resident's SIL funding falls by more than the set share a year",
+      "risk_addressed": "Abrupt roster changes for residents with high and complex needs",
+      "default": "off",
+      "gni_npv_7pct_change_b": -0.022093366266389136,
+      "budget_10yr_change_b": -0.15195680350000274,
+      "sections": [],
+      "losers": [],
+      "micro_diagnostics_with_module": {
+        "s1_registered_providers_affected": 16363.0,
+        "s1_private_compliance_saving_steady_b": 0.10814614324400001,
+        "s1_provider_touchpoints_delta": -2.0,
+        "s2_agency_saving_steady_b": 0.33174,
+        "s2_agency_output_delta_steady_b": -0.0292997346012,
+        "s2_participant_touchpoints_delta": -2.5,
+        "s3_sil_payments_base_b": 15.995453,
+        "s3_sil_cth_saving_steady_b": 1.519568035,
+        "s3_workers_released_steady": 20745.905665080667,
+        "s3_displaced_workers_total": 0.0,
+        "market_output_delta_steady_b": -0.04779426390424124,
+        "informal_carer_output_delta_steady_b": -0.028871792665
+      }
+    },
+    {
+      "module": "module_c_cash_budget_option",
+      "label": "Module C \u2014 Cash budget option: unacquitted direct payment of part of flexible funding",
+      "risk_addressed": "Loss of choice and control for participants who would rather manage a cash budget than acquitted services",
+      "default": "off",
+      "gni_npv_7pct_change_b": -0.7678239634138655,
+      "budget_10yr_change_b": 8.061192708287457,
+      "sections": [
+        "42",
+        "43",
+        "45",
+        "46"
+      ],
+      "losers": [
+        {
+          "group": "Registered plan management providers",
+          "class": "rent",
+          "mechanism": "Participants who elect the cash budget need no plan manager, so monthly plan management fees stop"
+        },
+        {
+          "group": "Participants who elect the cash budget",
+          "class": "can_adjust",
+          "mechanism": "Receive a set share of flexible funding with no acquittal; the election is voluntary and can be revoked at each funding period"
+        },
+        {
+          "group": "Providers paid from flexible funding",
+          "class": "can_adjust",
+          "mechanism": "Electors buy fewer measured services and use more family or informal support"
+        }
+      ],
+      "micro_diagnostics_with_module": {
+        "s1_registered_providers_affected": 16363.0,
+        "s1_private_compliance_saving_steady_b": 0.10814614324400001,
+        "s1_provider_touchpoints_delta": -2.0,
+        "s2_agency_saving_steady_b": 0.33174,
+        "s2_agency_output_delta_steady_b": -0.0292997346012,
+        "s2_participant_touchpoints_delta": -2.5,
+        "s3_sil_payments_base_b": 15.995453,
+        "s3_sil_cth_saving_steady_b": 1.519568035,
+        "s3_workers_released_steady": 20745.905665080667,
+        "s3_displaced_workers_total": 0.0,
+        "module_c_electors_steady": 90643.56,
+        "module_c_fiscal_saving_per_elector_aud": 10077.380000000001,
+        "module_c_measured_purchase_cut_per_elector_aud": 19277.38,
+        "market_output_delta_steady_b": -0.193419962327124,
+        "informal_carer_output_delta_steady_b": -0.194871975978916
+      }
+    }
+  ],
+  "diagnostics": {
+    "existing_residents": 27990860.0,
+    "population_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "aggregate_gni_delta_b": [
+      0.1663965513360898,
+      0.24108920457737748,
+      0.3142257896476539,
+      0.3171365391251286,
+      0.3199762947129087,
+      0.3227467879692796,
+      0.3254497082193975,
+      0.3280867035853661,
+      0.33065938199118927,
+      0.33316931214321177
+    ],
+    "fiscal_real_b": [
+      0.9497340175,
+      1.3457212930487805,
+      1.7218271345627605,
+      1.6798313507929374,
+      1.6388598544321342,
+      1.5988876628606188,
+      1.5598904027908478,
+      1.521844295405705,
+      1.4847261418592248,
+      1.448513309130951
+    ],
+    "meb_gni_b": [
+      0.20009896930266416,
+      0.28352932373269385,
+      0.3627708691011144,
+      0.35392279912303853,
+      0.3452905357297937,
+      0.3368688153461402,
+      0.3286525027767222,
+      0.3206365880748509,
+      0.3128161834876595,
+      0.30518652047576533
+    ],
+    "offshore_interest_b": [
+      0.0066481381225,
+      0.016068187173841463,
+      0.028120977115780786,
+      0.039879796571331345,
+      0.05135181555235628,
+      0.06254402919238061,
+      0.07346326201191655,
+      0.08411617207975648,
+      0.09450925507277105,
+      0.10464884823668771
+    ]
+  },
+  "micro_diagnostics": {
+    "s1_registered_providers_affected": 16363.0,
+    "s1_private_compliance_saving_steady_b": 0.10814614324400001,
+    "s1_provider_touchpoints_delta": -2.0,
+    "s2_agency_saving_steady_b": 0.33174,
+    "s2_agency_output_delta_steady_b": -0.0292997346012,
+    "s2_participant_touchpoints_delta": -2.5,
+    "s3_sil_payments_base_b": 15.995453,
+    "s3_sil_cth_saving_steady_b": 1.519568035,
+    "s3_workers_released_steady": 20745.905665080667,
+    "s3_displaced_workers_total": 0.0,
+    "market_output_delta_steady_b": -0.04779426390424124,
+    "informal_carer_output_delta_steady_b": -0.028871792665
+  },
+  "non_market_outcomes_c2": [
+    "Schedule 3: residents of shared living receive fewer one-to-one support hours; quality-of-life loss is not valued in GNI.",
+    "Schedule 1: prior audit no longer screens provider quality; harm is handled after the fact by the Commission.",
+    "Module C (off by default): electors would gain choice and control and lose acquittal protection against misuse of funds.",
+    "Schedule 2: participants and families spend less time in planning and review (non-market time saving, not counted)."
+  ],
+  "long_run_side_line": {
+    "status": "not_applicable",
+    "reason": "No schedule changes early intervention or human-capital supports; the early-childhood idea was dropped (see dropped_ideas)."
+  },
+  "dropped_ideas": {
+    "early_intervention_gate_children": "Dropped at VERIFY: the 2026-27 Budget's Thriving Kids measure (budget_2026_27_bp2, lines 5062-5100) and the uncommenced s 25B alternative-support requirements (ndis_amendment_2026, Sch 1 Part 9) already move children aged eight and under with low to moderate needs out of individual plans. A separate saving would double count already-booked savings."
+  },
+  "creativity_metrics": {
+    "card_count": 12,
+    "high_variance_count": 12,
+    "high_variance_share": 1.0,
+    "gate_failures_logged": 2,
+    "redesigned_count": 0,
+    "redesign_share": 0.0,
+    "card_errors": [],
+    "log_errors": []
+  },
+  "inputs": {
+    "conventions": {
+      "oia_r_low": {
+        "low": 0.03,
+        "central": 0.03,
+        "high": 0.03,
+        "unit": "annual_real_rate",
+        "provenance": {
+          "kind": "convention",
+          "source_id": "oia_cost_benefit_analysis_2023",
+          "source_sha256": "84691ca74b61295fffa1a37a1f680855771c78c9adcae3c200e0bc2880de278b",
+          "reference_period": "2023-08-01",
+          "location": {
+            "type": "regex",
+            "pattern": "The discount rates are (\\d+) per\\s+cent, 7 per\\s+cent and 10 per\\s+cent",
+            "scale": 0.01
+          },
+          "quoted_figure": "The discount rates are 3 per cent, 7 per \ncent and 10 per cent",
+          "name": "oia_real_discount_low",
+          "rationale": "OIA CBA Guidance Note lower sensitivity real discount rate."
+        }
+      },
+      "oia_r_central": {
+        "low": 0.07,
+        "central": 0.07,
+        "high": 0.07,
+        "unit": "annual_real_rate",
+        "provenance": {
+          "kind": "convention",
+          "source_id": "oia_cost_benefit_analysis_2023",
+          "source_sha256": "84691ca74b61295fffa1a37a1f680855771c78c9adcae3c200e0bc2880de278b",
+          "reference_period": "2023-08-01",
+          "location": {
+            "type": "regex",
+            "pattern": "The discount rates are 3 per\\s+cent, (\\d+) per\\s+cent and 10 per\\s+cent",
+            "scale": 0.01
+          },
+          "quoted_figure": "The discount rates are 3 per cent, 7 per \ncent and 10 per cent",
+          "name": "oia_real_discount_central",
+          "rationale": "OIA CBA Guidance Note central real discount rate."
+        }
+      },
+      "oia_r_high": {
+        "low": 0.1,
+        "central": 0.1,
+        "high": 0.1,
+        "unit": "annual_real_rate",
+        "provenance": {
+          "kind": "convention",
+          "source_id": "oia_cost_benefit_analysis_2023",
+          "source_sha256": "84691ca74b61295fffa1a37a1f680855771c78c9adcae3c200e0bc2880de278b",
+          "reference_period": "2023-08-01",
+          "location": {
+            "type": "regex",
+            "pattern": "The discount rates are 3 per\\s+cent, 7 per\\s+cent and (\\d+) per\\s+cent",
+            "scale": 0.01
+          },
+          "quoted_figure": "The discount rates are 3 per cent, 7 per \ncent and 10 per cent",
+          "name": "oia_real_discount_high",
+          "rationale": "OIA CBA Guidance Note upper sensitivity real discount rate."
+        }
+      }
+    },
+    "sourced": {
+      "existing_residents": {
+        "low": 27990860.0,
+        "central": 27990860.0,
+        "high": 27990860.0,
+        "unit": "persons",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "abs_erp_australia_q",
+          "source_sha256": "8601202cbf8c035d09f83bcc31abf211091b7c1e3f00436d549764e72d0e28c7",
+          "reference_period": "2026-06-30",
+          "location": {
+            "type": "abs_csv_latest",
+            "scale": 1.0
+          },
+          "quoted_figure": "2026-Q2:27990860"
+        }
+      },
+      "oia_hourly_wage": {
+        "low": 91.54,
+        "central": 91.54,
+        "high": 91.54,
+        "unit": "AUD_per_hour",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "oia_rbm_framework_2026",
+          "source_sha256": "646848f921eff3a80f6366f1eb03dec61254a3a6f0190877f19e51f640c74ac8",
+          "reference_period": "2026-06-01",
+          "location": {
+            "type": "regex",
+            "pattern": "scaled up rate of \\$(\\d+\\.\\d+) per hour"
+          },
+          "quoted_figure": "scaled up rate of $91.54 per hour"
+        }
+      },
+      "cpi": {
+        "low": 0.025,
+        "central": 0.025,
+        "high": 0.025,
+        "unit": "annual_rate",
+        "provenance": {
+          "kind": "derived",
+          "formula": "sum",
+          "inputs": [
+            {
+              "kind": "sourced",
+              "source_id": "budget_2026_27_bp1_bs2",
+              "source_sha256": "fb1897f0d9a177fbdd47dd3cf9156f7d44b32487755e8918a939c386724b4677",
+              "reference_period": "2026-05-12",
+              "location": {
+                "type": "regex",
+                "pattern": "Consumer price index\\(e\\)\\s+2\\.1\\s+5\\s+(\\d+)\\s+1/2",
+                "scale": 0.01
+              },
+              "quoted_figure": "Consumer price index(e) 2.1 5     2 1/2"
+            },
+            {
+              "kind": "sourced",
+              "source_id": "budget_2026_27_bp1_bs2",
+              "source_sha256": "fb1897f0d9a177fbdd47dd3cf9156f7d44b32487755e8918a939c386724b4677",
+              "reference_period": "2026-05-12",
+              "location": {
+                "type": "regex",
+                "pattern": "Consumer price index\\(e\\)\\s+2\\.1\\s+5\\s+2\\s+(\\d+)/2",
+                "scale": 0.005
+              },
+              "quoted_figure": "Consumer price index(e) 2.1 5     2 1/2"
+            }
+          ]
+        }
+      },
+      "meb_rate": {
+        "low": 0.16,
+        "central": 0.34,
+        "high": 0.48,
+        "unit": "dollars_dwl_per_dollar_revenue",
+        "provenance": {
+          "kind": "derived",
+          "formula": "cao2015_low_tw2017_murphy2025_central_murphy2025_high",
+          "low_provenance": {
+            "kind": "sourced",
+            "source_id": "twp2015_01_cao_et_al_2015",
+            "source_sha256": "8bc4d02caac56a5584f252cc5cbfd4d3191be45eace392b251445d325d8b4663",
+            "reference_period": "2015-04-01",
+            "location": {
+              "type": "regex",
+              "pattern": "\\(that is, personal income\\) is (\\d+) cents",
+              "scale": 0.01
+            },
+            "quoted_figure": "(that is, personal income) is 16 cents"
+          },
+          "high_provenance": {
+            "kind": "sourced",
+            "source_id": "murphy_2025_ttpi_wp10",
+            "source_sha256": "ae17de96084e7c1a98f8c6938810361a136360bbf5a2772fa46b01da4c414c8a",
+            "reference_period": "2025-08-01",
+            "location": {
+              "type": "regex",
+              "pattern": "tax surcharge, which has an MEB of (\\d+) per cent",
+              "scale": 0.01
+            },
+            "quoted_figure": "tax surcharge, which has an MEB of 48 per cent"
+          },
+          "central_provenance": {
+            "kind": "sourced",
+            "source_id": "tran_wende_2017_wp652",
+            "source_sha256": "734c226dc2856f6f7adc084866ce5f83253d14b28aad0924f2d2e689fe556190",
+            "reference_period": "2017-08-01",
+            "location": {
+              "type": "regex",
+              "pattern": "compared to (\\d+) cents and 24 cents for the personal income",
+              "occurrence": 0,
+              "scale": 0.01
+            },
+            "quoted_figure": "compared to 34 cents and 24 cents for the personal income"
+          },
+          "cross_check_provenance": {
+            "kind": "sourced",
+            "source_id": "murphy_2025_ttpi_wp10",
+            "source_sha256": "ae17de96084e7c1a98f8c6938810361a136360bbf5a2772fa46b01da4c414c8a",
+            "reference_period": "2025-08-01",
+            "location": {
+              "type": "regex",
+              "pattern": "income levy, which has an MEB of (\\d+) per cent",
+              "scale": 0.01
+            },
+            "quoted_figure": "income levy, which has an MEB of 34 per cent"
+          }
+        }
+      },
+      "ndis_expenses_2026_27_b": {
+        "low": 56.125,
+        "central": 56.125,
+        "high": 56.125,
+        "unit": "AUD_billions_per_year",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "budget_2026_27_bp1_bs6",
+          "source_sha256": "a1bf75166d51bf2593e0e9bd8ebb635804058be943e7648ec0fce0a8abdbd390",
+          "reference_period": "2026-05-12",
+          "location": {
+            "type": "regex",
+            "pattern": "National Disability Insurance Scheme\\(b\\)\\s+53,778\\s+(\\d+,\\d+)",
+            "scale": 0.001
+          },
+          "quoted_figure": "National Disability Insurance Scheme(b)   53,778 56,125"
+        }
+      },
+      "participants_total": {
+        "low": 792304.0,
+        "central": 792304.0,
+        "high": 792304.0,
+        "unit": "persons",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "ndia_quarterly_report_q1_2026_27",
+          "source_sha256": "e3b6c247f078de1d35db5e3db9a0419add6e7e01d43b61fce37d47162536786a",
+          "reference_period": "2026-09-30",
+          "location": {
+            "type": "regex",
+            "pattern": "there were (\\d+,\\d+) participants with approved NDIS plans"
+          },
+          "quoted_figure": "there were 792,304 participants with approved NDIS plans"
+        }
+      },
+      "sil_participants": {
+        "low": 36941.0,
+        "central": 36941.0,
+        "high": 36941.0,
+        "unit": "persons",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "ndia_quarterly_report_q1_2026_27",
+          "source_sha256": "e3b6c247f078de1d35db5e3db9a0419add6e7e01d43b61fce37d47162536786a",
+          "reference_period": "2026-09-30",
+          "location": {
+            "type": "regex",
+            "pattern": "there were (\\d+,\\d+) participants in SIL"
+          },
+          "quoted_figure": "there were 36,941 participants in SIL"
+        }
+      },
+      "non_sil_participants": {
+        "low": 755363.0,
+        "central": 755363.0,
+        "high": 755363.0,
+        "unit": "persons",
+        "provenance": {
+          "kind": "derived",
+          "formula": "subtract",
+          "inputs": [
+            {
+              "kind": "sourced",
+              "source_id": "ndia_quarterly_report_q1_2026_27",
+              "source_sha256": "e3b6c247f078de1d35db5e3db9a0419add6e7e01d43b61fce37d47162536786a",
+              "reference_period": "2026-09-30",
+              "location": {
+                "type": "regex",
+                "pattern": "there were (\\d+,\\d+) participants with approved NDIS plans"
+              },
+              "quoted_figure": "there were 792,304 participants with approved NDIS plans"
+            },
+            {
+              "kind": "sourced",
+              "source_id": "ndia_quarterly_report_q1_2026_27",
+              "source_sha256": "e3b6c247f078de1d35db5e3db9a0419add6e7e01d43b61fce37d47162536786a",
+              "reference_period": "2026-09-30",
+              "location": {
+                "type": "regex",
+                "pattern": "there were (\\d+,\\d+) participants in SIL"
+              },
+              "quoted_figure": "there were 36,941 participants in SIL"
+            }
+          ]
+        }
+      },
+      "ndia_opex_b": {
+        "low": 2.91,
+        "central": 2.91,
+        "high": 2.91,
+        "unit": "AUD_billions_per_year",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "ndia_quarterly_report_q1_2026_27",
+          "source_sha256": "e3b6c247f078de1d35db5e3db9a0419add6e7e01d43b61fce37d47162536786a",
+          "reference_period": "2026-09-30",
+          "location": {
+            "type": "regex",
+            "pattern": "NDIA operating expenses for the year ending 30 June 2026 were \\$(\\d+\\.\\d+) billion"
+          },
+          "quoted_figure": "NDIA operating expenses for the year ending 30 June 2026 were $2.91 billion"
+        }
+      },
+      "avg_payment_sil_aud": {
+        "low": 433000.0,
+        "central": 433000.0,
+        "high": 433000.0,
+        "unit": "AUD_per_participant_per_year",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "rogs_2026_s15_disability",
+          "source_sha256": "7f7f547797deac55b626532476613f77ff7e96ef427a24eb25a80c7985679ce3",
+          "reference_period": "2025-06-30",
+          "location": {
+            "type": "csv_cell",
+            "row": 5386,
+            "col": 31,
+            "row_contains": "Participants with SIL",
+            "scale": 1000.0
+          },
+          "quoted_figure": "R5386C31:15A.69=433"
+        }
+      },
+      "avg_payment_non_sil_aud": {
+        "low": 46000.0,
+        "central": 46000.0,
+        "high": 46000.0,
+        "unit": "AUD_per_participant_per_year",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "rogs_2026_s15_disability",
+          "source_sha256": "7f7f547797deac55b626532476613f77ff7e96ef427a24eb25a80c7985679ce3",
+          "reference_period": "2025-06-30",
+          "location": {
+            "type": "csv_cell",
+            "row": 5376,
+            "col": 31,
+            "row_contains": "Participants without SIL",
+            "scale": 1000.0
+          },
+          "quoted_figure": "R5376C31:15A.69=46"
+        }
+      },
+      "registered_providers": {
+        "low": 16363.0,
+        "central": 16363.0,
+        "high": 16363.0,
+        "unit": "providers",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "rogs_2026_s15_disability",
+          "source_sha256": "7f7f547797deac55b626532476613f77ff7e96ef427a24eb25a80c7985679ce3",
+          "reference_period": "2025-06-30",
+          "location": {
+            "type": "csv_cell",
+            "row": 1491,
+            "col": 31,
+            "row_contains": "Registered NDIS providers"
+          },
+          "quoted_figure": "R1491C31:15A.14=16363"
+        }
+      },
+      "registered_shared_living_providers": {
+        "low": 4273.0,
+        "central": 4273.0,
+        "high": 4273.0,
+        "unit": "providers",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "rogs_2026_s15_disability",
+          "source_sha256": "7f7f547797deac55b626532476613f77ff7e96ef427a24eb25a80c7985679ce3",
+          "reference_period": "2025-06-30",
+          "location": {
+            "type": "csv_cell",
+            "row": 1457,
+            "col": 31,
+            "row_contains": "group/shared living"
+          },
+          "quoted_figure": "R1457C31:15A.14=4273"
+        }
+      },
+      "mandatory_registration_cost_b": {
+        "low": 0.0461,
+        "central": 0.0461,
+        "high": 0.0461,
+        "unit": "AUD_billions_per_year",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "budget_2026_27_bp2",
+          "source_sha256": "10cd9fae6f980fa7d5fd6be8e896da2ca870287687c5bd99f78d563319bdd98d",
+          "reference_period": "2026-05-12",
+          "location": {
+            "type": "regex",
+            "pattern": "\\(and \\$(\\d+\\.\\d) million per year ongoing\\) to \\nintroduce mandatory registration",
+            "scale": 0.001
+          },
+          "quoted_figure": "(and $46.1 million per year ongoing) to \nintroduce mandatory registration"
+        }
+      },
+      "mandatory_registration_receipts_b": {
+        "low": 0.0054,
+        "central": 0.0054,
+        "high": 0.0054,
+        "unit": "AUD_billions_per_year",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "budget_2026_27_bp2",
+          "source_sha256": "10cd9fae6f980fa7d5fd6be8e896da2ca870287687c5bd99f78d563319bdd98d",
+          "reference_period": "2026-05-12",
+          "location": {
+            "type": "regex",
+            "pattern": "\\(and \\$(\\d+\\.\\d) million per year ongoing\\) \\nin receipts from expanded cost",
+            "scale": 0.001
+          },
+          "quoted_figure": "(and $5.4 million per year ongoing) \nin receipts from expanded cost"
+        }
+      },
+      "registration_net_cost_b": {
+        "low": 0.0407,
+        "central": 0.0407,
+        "high": 0.0407,
+        "unit": "AUD_billions_per_year",
+        "provenance": {
+          "kind": "derived",
+          "formula": "subtract",
+          "inputs": [
+            {
+              "kind": "sourced",
+              "source_id": "budget_2026_27_bp2",
+              "source_sha256": "10cd9fae6f980fa7d5fd6be8e896da2ca870287687c5bd99f78d563319bdd98d",
+              "reference_period": "2026-05-12",
+              "location": {
+                "type": "regex",
+                "pattern": "\\(and \\$(\\d+\\.\\d) million per year ongoing\\) to \\nintroduce mandatory registration",
+                "scale": 0.001
+              },
+              "quoted_figure": "(and $46.1 million per year ongoing) to \nintroduce mandatory registration"
+            },
+            {
+              "kind": "sourced",
+              "source_id": "budget_2026_27_bp2",
+              "source_sha256": "10cd9fae6f980fa7d5fd6be8e896da2ca870287687c5bd99f78d563319bdd98d",
+              "reference_period": "2026-05-12",
+              "location": {
+                "type": "regex",
+                "pattern": "\\(and \\$(\\d+\\.\\d) million per year ongoing\\) \\nin receipts from expanded cost",
+                "scale": 0.001
+              },
+              "quoted_figure": "(and $5.4 million per year ongoing) \nin receipts from expanded cost"
+            }
+          ]
+        }
+      },
+      "plan_management_fee_month_aud": {
+        "low": 104.45,
+        "central": 104.45,
+        "high": 104.45,
+        "unit": "AUD_per_month",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "ndis_pricing_schedule_dec2026",
+          "source_sha256": "f303bac72289d729ecbe8d4a7f232c787bc7b8e2458e112cb161dad79158f507",
+          "reference_period": "2026-12-01",
+          "location": {
+            "type": "regex",
+            "pattern": "Plan Management - Monthly Fee \\| Month \\| \\$(\\d+\\.\\d+) \\|"
+          },
+          "quoted_figure": "Plan Management - Monthly Fee | Month | $104.45 |"
+        }
+      },
+      "care_labour_share": {
+        "low": 0.69108,
+        "central": 0.783165,
+        "high": 0.875251,
+        "unit": "share_of_service_cost",
+        "provenance": {
+          "kind": "derived",
+          "formula": "low=worker_cost_after_on_costs/price; high=cost_after_operational_overheads/price; central=midpoint",
+          "low_provenance": {
+            "kind": "derived",
+            "formula": "divide",
+            "inputs": [
+              {
+                "kind": "sourced",
+                "source_id": "ndis_dsw_cost_model_2026_27",
+                "source_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36",
+                "reference_period": "2026-07-01",
+                "location": {
+                  "type": "regex",
+                  "pattern": "after Direct On-costs \\| \\$52\\.94 \\| \\$(\\d+\\.\\d+)"
+                },
+                "quoted_figure": "after Direct On-costs | $52.94 | $55.01"
+              },
+              {
+                "kind": "sourced",
+                "source_id": "ndis_dsw_cost_model_2026_27",
+                "source_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36",
+                "reference_period": "2026-07-01",
+                "location": {
+                  "type": "regex",
+                  "pattern": "after Margin \\| \\$73\\.58 \\| \\$(\\d+\\.\\d+)"
+                },
+                "quoted_figure": "after Margin | $73.58 | $79.60"
+              }
+            ]
+          },
+          "high_provenance": {
+            "kind": "derived",
+            "formula": "divide",
+            "inputs": [
+              {
+                "kind": "sourced",
+                "source_id": "ndis_dsw_cost_model_2026_27",
+                "source_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36",
+                "reference_period": "2026-07-01",
+                "location": {
+                  "type": "regex",
+                  "pattern": "after Operational Overheads \\| \\$64\\.41 \\| \\$(\\d+\\.\\d+)"
+                },
+                "quoted_figure": "after Operational Overheads | $64.41 | $69.67"
+              },
+              {
+                "kind": "sourced",
+                "source_id": "ndis_dsw_cost_model_2026_27",
+                "source_sha256": "90475f10143920acb88e1dac041584ee71fa2b60dc0d28f05f55296fb9bf9a36",
+                "reference_period": "2026-07-01",
+                "location": {
+                  "type": "regex",
+                  "pattern": "after Margin \\| \\$73\\.58 \\| \\$(\\d+\\.\\d+)"
+                },
+                "quoted_figure": "after Margin | $73.58 | $79.60"
+              }
+            ]
+          }
+        }
+      },
+      "care_destination_ratio": {
+        "low": 0.81068,
+        "central": 0.98665,
+        "high": 1.162621,
+        "unit": "ratio",
+        "provenance": {
+          "kind": "derived",
+          "formula": "low=sales_workers/community_and_personal_service_workers; high=all_occupations/CPSW (JSA: carers leave mostly for other care, sales and cleaning roles)",
+          "low_provenance": {
+            "kind": "derived",
+            "formula": "divide",
+            "inputs": [
+              {
+                "kind": "sourced",
+                "source_id": "abs_eeh_may2025_cube4_occ",
+                "source_sha256": "562b634ee44a6ce05e01f87c393c564d64bccc4c89fcc0fd23ed6657775d1253",
+                "reference_period": "2025-05-01",
+                "location": {
+                  "type": "csv_cell",
+                  "row": 42,
+                  "col": 6,
+                  "row_contains": "Sales workers"
+                },
+                "quoted_figure": "R42C6:Sales workers=33.4"
+              },
+              {
+                "kind": "sourced",
+                "source_id": "abs_eeh_may2025_cube4_occ",
+                "source_sha256": "562b634ee44a6ce05e01f87c393c564d64bccc4c89fcc0fd23ed6657775d1253",
+                "reference_period": "2025-05-01",
+                "location": {
+                  "type": "csv_cell",
+                  "row": 40,
+                  "col": 6,
+                  "row_contains": "Community and personal service workers"
+                },
+                "quoted_figure": "R40C6:Community and personal service workers=41.2"
+              }
+            ]
+          },
+          "high_provenance": {
+            "kind": "derived",
+            "formula": "divide",
+            "inputs": [
+              {
+                "kind": "sourced",
+                "source_id": "abs_eeh_may2025_cube4_occ",
+                "source_sha256": "562b634ee44a6ce05e01f87c393c564d64bccc4c89fcc0fd23ed6657775d1253",
+                "reference_period": "2025-05-01",
+                "location": {
+                  "type": "csv_cell",
+                  "row": 45,
+                  "col": 6,
+                  "row_contains": "All occupations"
+                },
+                "quoted_figure": "R45C6:All occupations=47.9"
+              },
+              {
+                "kind": "sourced",
+                "source_id": "abs_eeh_may2025_cube4_occ",
+                "source_sha256": "562b634ee44a6ce05e01f87c393c564d64bccc4c89fcc0fd23ed6657775d1253",
+                "reference_period": "2025-05-01",
+                "location": {
+                  "type": "csv_cell",
+                  "row": 40,
+                  "col": 6,
+                  "row_contains": "Community and personal service workers"
+                },
+                "quoted_figure": "R40C6:Community and personal service workers=41.2"
+              }
+            ]
+          }
+        }
+      },
+      "admin_destination_ratio": {
+        "low": 0.778555,
+        "central": 0.947553,
+        "high": 1.11655,
+        "unit": "ratio",
+        "provenance": {
+          "kind": "derived",
+          "formula": "low=sales_workers/clerical_and_administrative; high=all_occupations/clerical_and_administrative",
+          "low_provenance": {
+            "kind": "derived",
+            "formula": "divide",
+            "inputs": [
+              {
+                "kind": "sourced",
+                "source_id": "abs_eeh_may2025_cube4_occ",
+                "source_sha256": "562b634ee44a6ce05e01f87c393c564d64bccc4c89fcc0fd23ed6657775d1253",
+                "reference_period": "2025-05-01",
+                "location": {
+                  "type": "csv_cell",
+                  "row": 42,
+                  "col": 6,
+                  "row_contains": "Sales workers"
+                },
+                "quoted_figure": "R42C6:Sales workers=33.4"
+              },
+              {
+                "kind": "sourced",
+                "source_id": "abs_eeh_may2025_cube4_occ",
+                "source_sha256": "562b634ee44a6ce05e01f87c393c564d64bccc4c89fcc0fd23ed6657775d1253",
+                "reference_period": "2025-05-01",
+                "location": {
+                  "type": "csv_cell",
+                  "row": 41,
+                  "col": 6,
+                  "row_contains": "Clerical and administrative workers"
+                },
+                "quoted_figure": "R41C6:Clerical and administrative workers=42.9"
+              }
+            ]
+          },
+          "high_provenance": {
+            "kind": "derived",
+            "formula": "divide",
+            "inputs": [
+              {
+                "kind": "sourced",
+                "source_id": "abs_eeh_may2025_cube4_occ",
+                "source_sha256": "562b634ee44a6ce05e01f87c393c564d64bccc4c89fcc0fd23ed6657775d1253",
+                "reference_period": "2025-05-01",
+                "location": {
+                  "type": "csv_cell",
+                  "row": 45,
+                  "col": 6,
+                  "row_contains": "All occupations"
+                },
+                "quoted_figure": "R45C6:All occupations=47.9"
+              },
+              {
+                "kind": "sourced",
+                "source_id": "abs_eeh_may2025_cube4_occ",
+                "source_sha256": "562b634ee44a6ce05e01f87c393c564d64bccc4c89fcc0fd23ed6657775d1253",
+                "reference_period": "2025-05-01",
+                "location": {
+                  "type": "csv_cell",
+                  "row": 41,
+                  "col": 6,
+                  "row_contains": "Clerical and administrative workers"
+                },
+                "quoted_figure": "R41C6:Clerical and administrative workers=42.9"
+              }
+            ]
+          }
+        }
+      },
+      "care_annual_wage": {
+        "low": 53448.0,
+        "central": 54496.0,
+        "high": 54705.6,
+        "unit": "AUD_per_worker_per_year",
+        "provenance": {
+          "kind": "derived",
+          "formula": "multiply",
+          "inputs": [
+            {
+              "kind": "sourced",
+              "source_id": "abs_eeh_may2025_cube4_occ",
+              "source_sha256": "562b634ee44a6ce05e01f87c393c564d64bccc4c89fcc0fd23ed6657775d1253",
+              "reference_period": "2025-05-01",
+              "location": {
+                "type": "csv_cell",
+                "row": 20,
+                "col": 6,
+                "row_contains": "Community and personal service workers"
+              },
+              "quoted_figure": "R20C6:Community and personal service workers=1048"
+            },
+            {
+              "kind": "assumption",
+              "name": "weeks_paid_per_year",
+              "source_class": "generic_prior",
+              "expires": "2027-12-31",
+              "rationale": "Converts ABS weekly total cash earnings to an annual wage per employee (paid leave is included in weekly earnings).",
+              "no_source_reason": "Calendar conversion; no hashed source states the number of paid weeks in a year."
+            }
+          ]
+        }
+      },
+      "admin_annual_wage": {
+        "low": 70181.1,
+        "central": 71557.2,
+        "high": 71832.42,
+        "unit": "AUD_per_worker_per_year",
+        "provenance": {
+          "kind": "derived",
+          "formula": "multiply",
+          "inputs": [
+            {
+              "kind": "sourced",
+              "source_id": "abs_eeh_may2025_cube4_occ",
+              "source_sha256": "562b634ee44a6ce05e01f87c393c564d64bccc4c89fcc0fd23ed6657775d1253",
+              "reference_period": "2025-05-01",
+              "location": {
+                "type": "csv_cell",
+                "row": 21,
+                "col": 6,
+                "row_contains": "Clerical and administrative workers"
+              },
+              "quoted_figure": "R21C6:Clerical and administrative workers=1376.1"
+            },
+            {
+              "kind": "assumption",
+              "name": "weeks_paid_per_year",
+              "source_class": "generic_prior",
+              "expires": "2027-12-31",
+              "rationale": "Converts ABS weekly total cash earnings to an annual wage per employee (paid leave is included in weekly earnings).",
+              "no_source_reason": "Calendar conversion; no hashed source states the number of paid weeks in a year."
+            }
+          ]
+        }
+      }
+    },
+    "assumptions": {
+      "weeks_paid_per_year": {
+        "low": 51.0,
+        "central": 52.0,
+        "high": 52.2,
+        "unit": "weeks_per_year",
+        "provenance": {
+          "kind": "assumption",
+          "name": "weeks_paid_per_year",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Converts ABS weekly total cash earnings to an annual wage per employee (paid leave is included in weekly earnings).",
+          "no_source_reason": "Calendar conversion; no hashed source states the number of paid weeks in a year."
+        }
+      },
+      "care_turnover_rate": {
+        "low": 0.17,
+        "central": 0.21,
+        "high": 0.25,
+        "unit": "annual_rate",
+        "provenance": {
+          "kind": "assumption",
+          "name": "care_turnover_rate",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Annual turnover of the NDIS workforce; range is the 17-25% stated in the title of the hashed BETA/DSS retention study.",
+          "no_source_reason": "beta_ndis_workforce_retention is a raster PDF with no extractable text, so get() cannot quote it."
+        }
+      },
+      "admin_turnover_rate": {
+        "low": 0.08,
+        "central": 0.12,
+        "high": 0.18,
+        "unit": "annual_rate",
+        "provenance": {
+          "kind": "assumption",
+          "name": "admin_turnover_rate",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Annual separation rate of Commonwealth agency and partner staff doing planning and review work.",
+          "no_source_reason": "No hashed APS or NDIA separation-rate series is in sources/."
+        }
+      },
+      "non_participation_share": {
+        "low": 0.05,
+        "central": 0.1,
+        "high": 0.2,
+        "unit": "share_of_released_workers",
+        "provenance": {
+          "kind": "assumption",
+          "name": "non_participation_share",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Share of released care and agency workers who leave the labour force rather than take another job.",
+          "no_source_reason": "No hashed displaced-worker study for care or agency workers is in sources/.",
+          "why_not_derived": "Checked abs_eeh_may2025_cube4_occ (earnings only, no flows), jsa_occupation_mobility_2024 (occupation transitions, not exits from the labour force) and the BETA and NDS workforce reports (raster PDFs with no text extraction). None gives exits to non-participation after a demand fall."
+        }
+      },
+      "transition_years_lost": {
+        "low": 0.1,
+        "central": 0.25,
+        "high": 0.5,
+        "unit": "years",
+        "provenance": {
+          "kind": "assumption",
+          "name": "transition_years_lost",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Output lost per displaced worker while between jobs; care roles have high job mobility (JSA occupation mobility case study).",
+          "no_source_reason": "JSA reports flows, not durations; no hashed unemployment-duration figure for displaced carers."
+        }
+      },
+      "admin_labour_share": {
+        "low": 0.45,
+        "central": 0.6,
+        "high": 0.75,
+        "unit": "share_of_service_cost",
+        "provenance": {
+          "kind": "assumption",
+          "name": "admin_labour_share",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Share of NDIA operating expenses paid as wages to staff and partner staff (the rest is IT, property and contracts).",
+          "no_source_reason": "The hashed NDIA annual report gives total operating expenses but no wage share that get() can isolate."
+        }
+      },
+      "admin_informal_substitution": {
+        "low": 0.0,
+        "central": 0.0,
+        "high": 0.01,
+        "unit": "AUD_market_output_per_AUD_cut",
+        "provenance": {
+          "kind": "assumption",
+          "name": "admin_informal_substitution",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Agency planning and review work removed by formula decisions is not replaced by family members giving up paid work; the high bound allows for families preparing evidence a formula still needs.",
+          "no_source_reason": "No hashed time-use study of participants' and families' dealings with the NDIA."
+        }
+      },
+      "reg_hours_before": {
+        "low": 40.0,
+        "central": 80.0,
+        "high": 160.0,
+        "unit": "hours_per_provider_per_year",
+        "provenance": {
+          "kind": "assumption",
+          "name": "reg_hours_before",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Annual staff time per registered provider on practice-standards documentation, audit preparation and audit days (amortised over the registration cycle).",
+          "no_source_reason": "No hashed OIA regulatory burden measurement of NDIS registration exists."
+        }
+      },
+      "reg_hours_after": {
+        "low": 2.0,
+        "central": 4.0,
+        "high": 8.0,
+        "unit": "hours_per_provider_per_year",
+        "provenance": {
+          "kind": "assumption",
+          "name": "reg_hours_after",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Annual time to keep a provider notification current and meet Code of Conduct and incident reporting.",
+          "no_source_reason": "Prospective design; no historical notification scheme exists."
+        }
+      },
+      "reg_touchpoints_before": {
+        "low": 2.0,
+        "central": 3.0,
+        "high": 4.0,
+        "unit": "touchpoints_per_provider_per_year",
+        "provenance": {
+          "kind": "assumption",
+          "name": "reg_touchpoints_before",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Application or renewal, audit and Commission assessment interactions per registered provider per year.",
+          "no_source_reason": "Touchpoint count is a design classification of current Commission steps."
+        }
+      },
+      "reg_touchpoints_after": {
+        "low": 0.5,
+        "central": 1.0,
+        "high": 1.5,
+        "unit": "touchpoints_per_provider_per_year",
+        "provenance": {
+          "kind": "assumption",
+          "name": "reg_touchpoints_after",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "One notification update per provider per year.",
+          "no_source_reason": "Prospective workflow count."
+        }
+      },
+      "notification_system_cost_b": {
+        "low": 0.002,
+        "central": 0.005,
+        "high": 0.01,
+        "unit": "AUD_billions_per_year",
+        "provenance": {
+          "kind": "assumption",
+          "name": "notification_system_cost_b",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Annual Commission cost of running the provider notification register.",
+          "no_source_reason": "No published costing of a notification register."
+        }
+      },
+      "automation_opex_saving_share": {
+        "low": 0.05,
+        "central": 0.12,
+        "high": 0.2,
+        "unit": "share_of_ndia_operating_expenses",
+        "provenance": {
+          "kind": "assumption",
+          "name": "automation_opex_saving_share",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Share of NDIA operating expenses spent on discretionary planning, replacement assessments, variations and internal reviews that formula decisions remove.",
+          "no_source_reason": "The NDIA does not publish operating expenses by function in a hashed source."
+        }
+      },
+      "participant_touchpoints_before": {
+        "low": 3.0,
+        "central": 4.0,
+        "high": 6.0,
+        "unit": "touchpoints_per_participant_per_year",
+        "provenance": {
+          "kind": "assumption",
+          "name": "participant_touchpoints_before",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Planning meeting, needs assessment, check-ins, variation or review requests per participant per year.",
+          "no_source_reason": "Design classification of current NDIA steps."
+        }
+      },
+      "participant_touchpoints_after": {
+        "low": 1.0,
+        "central": 1.5,
+        "high": 2.0,
+        "unit": "touchpoints_per_participant_per_year",
+        "provenance": {
+          "kind": "assumption",
+          "name": "participant_touchpoints_after",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Needs assessment at plan start and an automated renewal notice.",
+          "no_source_reason": "Prospective workflow count."
+        }
+      },
+      "sil_saving_share": {
+        "low": 0.04,
+        "central": 0.1,
+        "high": 0.18,
+        "unit": "share_of_sil_payments",
+        "provenance": {
+          "kind": "assumption",
+          "name": "sil_saving_share",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Reduction in SIL payments when support hours are funded at the formula's shared-support level for each assessed need level instead of negotiated rosters.",
+          "no_source_reason": "The NDIA has not published SIL roster ratios by need level; the Budget measure only commits to consult on commissioning home and living supports.",
+          "why_not_derived": "Checked rogs_2026_s15_disability (average payment with and without SIL, no roster ratios), ndia_quarterly_report_q1_2026_27 (SIL participants and payments only) and ndis_pricing_schedule_dec2026 (hourly price limits, no shared-support ratios). Deriving the saving needs current one-to-one versus shared hours by need level, which is not published in any hashed source."
+        }
+      },
+      "sil_spillover_share": {
+        "low": 0.0,
+        "central": 0.05,
+        "high": 0.15,
+        "unit": "share_of_sil_saving",
+        "provenance": {
+          "kind": "assumption",
+          "name": "sil_spillover_share",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Share of the SIL saving that shifts to state hospitals, justice and aged-care services (cost shifting).",
+          "no_source_reason": "No hashed study of cost shifting from NDIS SIL to state services."
+        }
+      },
+      "sil_informal_substitution": {
+        "low": 0.0,
+        "central": 0.02,
+        "high": 0.08,
+        "unit": "AUD_market_output_per_AUD_cut",
+        "provenance": {
+          "kind": "assumption",
+          "name": "sil_informal_substitution",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Family members of adults in shared living who give up paid work to fill rostering gaps; small because residents live away from family.",
+          "no_source_reason": "No hashed carer-response study for shared living."
+        }
+      },
+      "cash_takeup_share": {
+        "low": 0.04,
+        "central": 0.12,
+        "high": 0.25,
+        "unit": "share_of_non_sil_participants",
+        "provenance": {
+          "kind": "assumption",
+          "name": "cash_takeup_share",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Share of participants outside SIL who elect a cash budget at the discount; bounded above by the 25% who already self-manage some or all funding (NDIA Quarterly Report Q1 2026-27, s 4.2).",
+          "no_source_reason": "No Australian take-up data for an unacquitted cash option exist."
+        }
+      },
+      "cash_nonmeasured_share": {
+        "low": 0.1,
+        "central": 0.25,
+        "high": 0.4,
+        "unit": "share_of_cash_paid",
+        "provenance": {
+          "kind": "assumption",
+          "name": "cash_nonmeasured_share",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Share of the cash budget spent on family or informal support, equipment or household needs that is not purchased as measured services.",
+          "no_source_reason": "No hashed evaluation of cash-for-care spending patterns in Australia."
+        }
+      },
+      "cash_informal_substitution": {
+        "low": 0.0,
+        "central": 0.1,
+        "high": 0.25,
+        "unit": "AUD_market_output_per_AUD_cut",
+        "provenance": {
+          "kind": "assumption",
+          "name": "cash_informal_substitution",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Market output family carers give up per dollar of measured services the elector no longer buys (paid from the cash budget instead of working elsewhere).",
+          "no_source_reason": "No hashed carer labour-supply response to cash-for-care in Australia."
+        }
+      },
+      "pm_fee_months_avoided": {
+        "low": 6.0,
+        "central": 8.4,
+        "high": 12.0,
+        "unit": "months_per_elector_per_year",
+        "provenance": {
+          "kind": "assumption",
+          "name": "pm_fee_months_avoided",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Plan management fee-months avoided per elector a year: twelve months for plan-managed electors, none for those already self-managing; central reflects 70% plan-managed (NDIA Quarterly Report Q1 2026-27, s 4.2).",
+          "no_source_reason": "Electors' prior management type is unknown before the option exists."
+        }
+      },
+      "ramp_sr_share": {
+        "low": 0.3,
+        "central": 0.5,
+        "high": 0.7,
+        "unit": "share_of_steady_state",
+        "provenance": {
+          "kind": "assumption",
+          "name": "ramp_sr_share",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Year-1 share of steady-state effect: schedules apply as plans renew and rules are made.",
+          "no_source_reason": "Prospective commencement and plan-renewal lag."
+        }
+      },
+      "ramp_lr_share": {
+        "low": 0.85,
+        "central": 0.95,
+        "high": 1.0,
+        "unit": "share_of_steady_state",
+        "provenance": {
+          "kind": "assumption",
+          "name": "ramp_lr_share",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Steady-state realisation from year 3 (residual non-compliance, disputes and phasing).",
+          "no_source_reason": "Prospective implementation realisation."
+        }
+      },
+      "real_borrowing_rate": {
+        "low": 0.01,
+        "central": 0.02,
+        "high": 0.03,
+        "unit": "annual_real_rate",
+        "provenance": {
+          "kind": "assumption",
+          "name": "real_borrowing_rate",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Real Commonwealth borrowing rate used to value debt repaid from net savings.",
+          "no_source_reason": "No hashed AOFM yield series is in sources/."
+        }
+      },
+      "offshore_debt_share": {
+        "low": 0.25,
+        "central": 0.35,
+        "high": 0.5,
+        "unit": "share_of_cgs_held_offshore",
+        "provenance": {
+          "kind": "assumption",
+          "name": "offshore_debt_share",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Share of Commonwealth debt held by non-residents, so interest saved on it is a GNI gain to residents.",
+          "no_source_reason": "No hashed AOFM non-resident holdings series is in sources/."
+        }
+      },
+      "debt_deferral_years": {
+        "low": 5.0,
+        "central": 10.0,
+        "high": 15.0,
+        "unit": "years",
+        "provenance": {
+          "kind": "assumption",
+          "name": "debt_deferral_years",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Years until taxes avoided by repaying debt would otherwise have been levied.",
+          "no_source_reason": "No official convention for the deferral horizon."
+        }
+      },
+      "corr_cash_takeup_nonmeasured": {
+        "low": 0.1,
+        "central": 0.3,
+        "high": 0.5,
+        "unit": "correlation",
+        "provenance": {
+          "kind": "assumption",
+          "name": "corr_cash_takeup_nonmeasured",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Participants with family able to provide support are both likelier to elect cash and likelier to spend it outside measured services.",
+          "no_source_reason": "Declared structural correlation for the joint Monte Carlo."
+        }
+      },
+      "corr_sil_saving_spillover": {
+        "low": 0.2,
+        "central": 0.4,
+        "high": 0.6,
+        "unit": "correlation",
+        "provenance": {
+          "kind": "assumption",
+          "name": "corr_sil_saving_spillover",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Deeper SIL funding reductions are likelier to push residents into hospital, justice or aged-care services.",
+          "no_source_reason": "Declared structural correlation for the joint Monte Carlo."
+        }
+      }
+    },
+    "policy": {
+      "cash_option_share_paid": {
+        "low": 0.8,
+        "central": 0.8,
+        "high": 0.8,
+        "unit": "share_of_flexible_funding",
+        "provenance": {
+          "kind": "policy",
+          "name": "cash_option_share_paid",
+          "enacted_by": "Module C (severable Schedule 6 item 1, new s 45D)",
+          "rationale": "An elector receives this share of each funding period's flexible funding as an unacquitted payment; the remainder is the price of dropping acquittal and plan management."
+        }
+      },
+      "replacement_assessments_per_plan": {
+        "low": 1.0,
+        "central": 1.0,
+        "high": 1.0,
+        "unit": "assessments_per_plan",
+        "provenance": {
+          "kind": "policy",
+          "name": "replacement_assessments_per_plan",
+          "enacted_by": "Bill Schedule 2 item 2 (new s 32L(7B))",
+          "rationale": "A participant may request this many replacement needs assessments per plan; the CEO has no own-motion replacement power."
+        }
+      },
+      "review_after_years": {
+        "low": 3.0,
+        "central": 3.0,
+        "high": 3.0,
+        "unit": "years",
+        "provenance": {
+          "kind": "policy",
+          "name": "review_after_years",
+          "enacted_by": "Bill clause 4 (statutory review)",
+          "rationale": "Independent review of the amendments, with repeal of the registration carve-outs as the default if harm rates rise."
+        }
+      },
+      "sil_glide_path_annual_share": {
+        "low": 0.04,
+        "central": 0.04,
+        "high": 0.04,
+        "unit": "share_of_sil_funding_per_year",
+        "provenance": {
+          "kind": "policy",
+          "name": "sil_glide_path_annual_share",
+          "enacted_by": "Module B (severable Schedule 5 item 1)",
+          "rationale": "If Module B is enacted, no resident's SIL funding falls by more than this share of their prior funding in any year."
+        }
+      },
+      "fiscal_closure_tax_cut_share": {
+        "low": 0.0,
+        "central": 0.0,
+        "high": 0.0,
+        "unit": "share_of_net_saving",
+        "provenance": {
+          "kind": "policy",
+          "name": "fiscal_closure_tax_cut_share",
+          "enacted_by": "Explanatory Memorandum fiscal rule: net savings retire Commonwealth debt",
+          "rationale": "An NDIS Bill cannot cut tax (Constitution s 55), so none of the saving is modelled as a tax cut."
+        }
+      },
+      "fiscal_closure_debt_repay_share": {
+        "low": 1.0,
+        "central": 1.0,
+        "high": 1.0,
+        "unit": "share_of_net_saving",
+        "provenance": {
+          "kind": "policy",
+          "name": "fiscal_closure_debt_repay_share",
+          "enacted_by": "Explanatory Memorandum fiscal rule: net savings retire Commonwealth debt",
+          "rationale": "All net savings retire debt; shares sum to one."
+        }
+      },
+      "fiscal_closure_spending_share": {
+        "low": 0.0,
+        "central": 0.0,
+        "high": 0.0,
+        "unit": "share_of_net_saving",
+        "provenance": {
+          "kind": "policy",
+          "name": "fiscal_closure_spending_share",
+          "enacted_by": "Explanatory Memorandum fiscal rule: net savings retire Commonwealth debt",
+          "rationale": "None of the saving funds other spending."
+        }
+      }
+    }
+  },
+  "hand_coded_report": [
+    {
+      "item": "product, scale_series, spend_b, workforce_from_spend",
+      "reason": "Packages may not multiply outside registered functions; these are products of a phase-in path, a share or a head count by an annual amount.",
+      "proposed_general_work": "A general `scale` / `amount_from_count` block (count x per-unit amount / unit constant) would remove all four."
+    },
+    {
+      "item": "cash_fiscal_saving_per_elector, cash_purchase_cut_per_elector",
+      "reason": "Per-elector saving and measured-purchase cut for an opt-in discounted cash payment.",
+      "proposed_general_work": "A general `cash_out_option` block: discount, admin fee avoided, share spent outside measured services, returning fiscal and purchase-cut per elector."
+    },
+    {
+      "item": "sil_glide_shares (Module B)",
+      "reason": "Caps the yearly reduction share for a phased transition.",
+      "proposed_general_work": "Add an optional per-year cap to `behavioural_ramp`."
+    },
+    {
+      "item": "zero_b and one_event via derive()",
+      "reason": "The literal ban has no way to enter an exact zero or one; derived from a sourced figure minus or divided by itself.",
+      "proposed_general_work": "Allow `policy()`-style named constants for structural zeros and ones, or let compliance_burden default frequency to one event."
+    }
+  ],
+  "missing_blocks": [
+    {
+      "block": "service_reallocation",
+      "status": "added (core/blocks/service_reallocation.py, test-first in tests/test_blocks_run4.py)",
+      "why": "No block valued measured care output removed at cost, worker re-employment net of turnover and displacement, and informal-carer substitution."
+    },
+    {
+      "block": "cost_shift_spillover",
+      "status": "not built; spillover handled as a product in the package",
+      "why": "A general block splitting a saving into Commonwealth saving and state cost by a spillover share would serve every Commonwealth program cut."
+    },
+    {
+      "block": "cash_out_option",
+      "status": "not built; see hand_coded_report",
+      "why": "Opt-in cash instead of acquitted services recurs in aged care, childcare and disability."
+    }
+  ]
+}
