@@ -1,0 +1,112 @@
+Summary of changes to NDIS prices from 1 January 2027
+Note: this document is not the NDIS Pricing Schedule. This document provides a summary of price changes from 1 January 2027.
+To ensure you are using the most current NDIS Pricing Schedule, please visit: https://www.ndis.gov.au/providers/pricing-and-payments/pricing/pricing-arrangements
+Introduction
+What are the changes?
+From 1 January 2027, some NDIS supports for NDIA and plan-managed participants will have different price limits for unregistered providers.
+For affected supports, the price for an unregistered provider will be lower.
+For some Assistance with Daily Life supports, it will be 6% lower.
+For some Social, Economic and Community Participation supports, it will be 20% lower.
+There are no changes to price limits for registered providers.
+This document shows which support items will have price changes and what the price limits will be from 1 January 2027.
+What supports are excluded?
+Different price limits for unregistered providers do not apply to the following supports:
+Supported Independent Living
+Disability-related health supports
+Group Social, Economic and Community Participation supports
+Therapy supports
+Other Capacity Building supports such as daily living, relationships, employment, lifelong learning, choice and control
+Support Coordination
+Plan Management
+House and yard maintenance, house cleaning and other household activities, assistance with personal domestic activities and specialised home-based assistance for a child.
+What happens on 1 January 2027?
+We have published a draft NDIS Pricing Schedule on our website: https://www.ndis.gov.au/providers/pricing-and-payments/pricing/pricing-arrangements
+The final NDIS Pricing Schedule will be republished on 1 January 2027. The updated Support Catalogue will also be published on this day.
+Contact us
+Telephone: Participants: 1800 800 110 Providers: 1300 311 675
+Webchat or send an enquiry: ndis.gov.au (external)
+For people who need help with English.
+Translating and Interpreting Service (TIS): 131 450
+For people who are deaf or hard of hearing.
+Type and Listen (TYY): 1800 555 677
+Voice relay: 1800 555 727
+National Relay Service: accesshub.gov.au (external)
+Assistance with Daily Life
+When delivered by an unregistered provider, price limits for some Assistance with Daily Life supports will be 6% lower.
+Supported Independent Living and disability related health supports are excluded from the pricing changes to minimise risk to continuity of care, particularly for participants with more complex needs.
+Table 1: Maximum amounts from 1 January 2027 for supports in the Assistance with Daily Life support category subject to registration-based price differentiation
+Support Item Number | Support Item Name | Unit | National Registered | Remote Registered | Very Remote Registered | National Unregistered | Remote Unregistered | Very Remote Unregistered
+01_002_0107_1_1 | Assistance With Self-Care Activities - Standard - Weekday Night | Hour | $82.57 | $115.60 | $123.86 | $77.62 | $108.67 | $116.43
+01_010_0107_1_1 | Assistance With Self-Care Activities - Night-Time Sleepover | Each | $311.79 | $436.51 | $467.69 | $293.08 | $410.31 | $439.62
+01_011_0107_1_1 | Assistance With Self-Care Activities - Standard - Weekday Daytime | Hour | $73.58 | $103.01 | $110.37 | $69.17 | $96.84 | $103.76
+01_012_0107_1_1 | Assistance With Self-Care Activities - Standard - Public Holiday | Hour | $163.46 | $228.84 | $245.19 | $153.65 | $215.11 | $230.48
+01_013_0107_1_1 | Assistance With Self-Care Activities - Standard - Saturday | Hour | $103.54 | $144.96 | $155.31 | $97.33 | $136.26 | $146.00
+01_014_0107_1_1 | Assistance With Self-Care Activities - Standard - Sunday | Hour | $133.50 | $186.90 | $200.25 | $125.49 | $175.69 | $188.24
+01_015_0107_1_1 | Assistance With Self-Care Activities - Standard - Weekday Evening | Hour | $81.07 | $113.50 | $121.61 | $76.21 | $106.69 | $114.32
+01_049_0104_1_1 | Establishment Fee For Personal Care/Participation | Each | $735.80 | $1,030.12 | $1,103.70 | $691.65 | $968.31 | $1,037.48
+01_049_0107_1_1 | Establishment Fee For Personal Care/Participation | Each | $735.80 | $1,030.12 | $1,103.70 | $691.65 | $968.31 | $1,037.48
+01_082_0115_1_1 | Medium Term Accommodation | Day | $162.85 | $227.99 | $244.28 | $153.08 | $214.31 | $229.62
+01_134_0117_8_1 | Capacity Building and Training in Self-Management and Plan Management | Hour | $83.87 | $117.42 | $125.81 | $78.84 | $110.38 | $118.26
+01_200_0115_1_1 | Short Term Accommodation - Standard - Weekday Daytime | Hour | $73.58 | $103.01 | $110.37 | $69.17 | $96.84 | $103.76
+01_201_0115_1_1 | Short Term Accommodation - Standard - Weekday Evening | Hour | $81.07 | $113.50 | $121.61 | $76.21 | $106.69 | $114.32
+01_202_0115_1_1 | Short Term Accommodation - Standard - Saturday | Hour | $103.54 | $144.96 | $155.31 | $97.33 | $136.26 | $146.00
+01_203_0115_1_1 | Short Term Accommodation - Standard - Sunday | Hour | $133.50 | $186.90 | $200.25 | $125.49 | $175.69 | $188.24
+01_204_0115_1_1 | Short Term Accommodation - Standard - Public Holiday | Hour | $163.46 | $228.84 | $245.19 | $153.65 | $215.11 | $230.48
+01_205_0115_1_1 | Short Term Accommodation - Standard - Weekday Night | Hour | $82.57 | $115.60 | $123.86 | $77.62 | $108.67 | $116.43
+01_206_0115_1_1 | Short Term Accommodation - Sleepover | Each | $311.79 | $436.51 | $467.69 | $293.08 | $410.31 | $439.62
+01_250_0115_1_1 | Short Term Accommodation - Participant Accommodation | Day | $162.85 | $227.99 | $244.28 | $153.08 | $214.31 | $229.62
+01_251_0115_1_1 | Short Term Accommodation - Support Worker Accommodation | Day | $162.85 | $227.99 | $244.28 | $153.08 | $214.31 | $229.62
+01_252_0115_1_1 | Short Term Accommodation - High Intensity - Weekday Daytime | Hour | $79.60 | $111.44 | $119.40 | $74.82 | $104.75 | $112.23
+01_253_0115_1_1 | Short Term Accommodation - High Intensity - Weekday Evening | Hour | $87.70 | $122.78 | $131.55 | $82.44 | $115.42 | $123.66
+01_254_0115_1_1 | Short Term Accommodation - High Intensity - Weekday Night | Hour | $89.32 | $125.05 | $133.98 | $83.96 | $117.54 | $125.94
+01_255_0115_1_1 | Short Term Accommodation - High Intensity - Saturday | Hour | $112.01 | $156.81 | $168.02 | $105.29 | $147.41 | $157.94
+01_256_0115_1_1 | Short Term Accommodation - High Intensity - Sunday | Hour | $144.42 | $202.19 | $216.63 | $135.75 | $190.05 | $203.63
+01_257_0115_1_1 | Short Term Accommodation - High Intensity - Public Holiday | Hour | $176.84 | $247.58 | $265.26 | $166.23 | $232.72 | $249.35
+01_400_0104_1_1 | Assistance With Self-Care Activities - High Intensity - Weekday Daytime | Hour | $79.60 | $111.44 | $119.40 | $74.82 | $104.75 | $112.23
+01_401_0104_1_1 | Assistance With Self-Care Activities - High Intensity - Weekday Evening | Hour | $87.70 | $122.78 | $131.55 | $82.44 | $115.42 | $123.66
+01_402_0104_1_1 | Assistance With Self-Care Activities - High Intensity - Saturday | Hour | $112.01 | $156.81 | $168.02 | $105.29 | $147.41 | $157.94
+01_403_0104_1_1 | Assistance With Self-Care Activities - High Intensity - Sunday | Hour | $144.42 | $202.19 | $216.63 | $135.75 | $190.05 | $203.63
+01_404_0104_1_1 | Assistance With Self-Care Activities - High Intensity - Public Holiday | Hour | $176.84 | $247.58 | $265.26 | $166.23 | $232.72 | $249.35
+01_405_0104_1_1 | Assistance With Self-Care Activities - High Intensity - Weekday Night | Hour | $89.32 | $125.05 | $133.98 | $83.96 | $117.54 | $125.94
+01_450_0107_1_1 | Intensive and Complex Behaviour Supports - Weekday Daytime | Hour | $79.60 | $111.44 | $119.40 | $74.82 | $104.75 | $112.23
+01_450_0115_1_1 | Intensive and Complex Behaviour Supports - Weekday Daytime | Hour | $79.60 | $111.44 | $119.40 | $74.82 | $104.75 | $112.23
+01_451_0107_1_1 | Intensive and Complex Behaviour Supports - Weekday Evening | Hour | $87.70 | $122.78 | $131.55 | $82.44 | $115.42 | $123.66
+01_451_0115_1_1 | Intensive and Complex Behaviour Supports - Weekday Evening | Hour | $87.70 | $122.78 | $131.55 | $82.44 | $115.42 | $123.66
+01_452_0107_1_1 | Intensive and Complex Behaviour Supports - Saturday | Hour | $112.01 | $156.81 | $168.02 | $105.29 | $147.41 | $157.94
+01_452_0115_1_1 | Intensive and Complex Behaviour Supports - Saturday | Hour | $112.01 | $156.81 | $168.02 | $105.29 | $147.41 | $157.94
+01_453_0107_1_1 | Intensive and Complex Behaviour Supports - Sunday | Hour | $144.42 | $202.19 | $216.63 | $135.75 | $190.05 | $203.63
+01_453_0115_1_1 | Intensive and Complex Behaviour Supports - Sunday | Hour | $144.42 | $202.19 | $216.63 | $135.75 | $190.05 | $203.63
+01_454_0107_1_1 | Intensive and Complex Behaviour Supports - Public Holiday | Hour | $176.84 | $247.58 | $265.26 | $166.23 | $232.72 | $249.35
+01_454_0115_1_1 | Intensive and Complex Behaviour Supports - Public Holiday | Hour | $176.84 | $247.58 | $265.26 | $166.23 | $232.72 | $249.35
+01_455_0107_1_1 | Intensive and Complex Behaviour Supports - Weekday Night | Hour | $89.32 | $125.05 | $133.98 | $83.96 | $117.54 | $125.94
+01_455_0115_1_1 | Intensive and Complex Behaviour Supports - Weekday Night | Hour | $89.32 | $125.05 | $133.98 | $83.96 | $117.54 | $125.94
+Social, Economic and Community Participation
+When delivered by an unregistered provider, price limits for some Social, Economic and Community Participation supports will be 20% lower.
+Group-based Social, Economic and Community Participation supports are excluded from the pricing changes to encourage genuine community participation.
+Table 2: Maximum amounts from 1 January 2027 for supports in the Social, Economic and Community Participation support category subject to registration-based price differentiation
+Support Item Number | Support Item Name | Unit | National Registered | Remote Registered | Very Remote Registered | National Unregistered | Remote Unregistered | Very Remote Unregistered
+04_049_0104_1_1 | Establishment Fee For Personal Care/Participation | Each | $735.80 | $1,030.12 | $1,103.70 | $588.64 | $824.10 | $882.96
+04_049_0125_1_1 | Establishment Fee For Personal Care/Participation | Each | $735.80 | $1,030.12 | $1,103.70 | $588.64 | $824.10 | $882.96
+04_049_0133_5_1 | Establishment Fee For Personal Care/Participation | Each | $735.80 | $1,030.12 | $1,103.70 | $588.64 | $824.10 | $882.96
+04_102_0125_6_1 | Access Community Social and Rec Activ - Standard - Public Holiday | Hour | $163.46 | $228.84 | $245.19 | $130.77 | $183.08 | $196.16
+04_103_0125_6_1 | Access Community Social and Rec Activ - Standard - Weekday Evening | Hour | $81.07 | $113.50 | $121.61 | $64.86 | $90.80 | $97.29
+04_104_0125_6_1 | Access Community Social and Rec Activ - Standard - Weekday Daytime | Hour | $73.58 | $103.01 | $110.37 | $58.86 | $82.40 | $88.29
+04_105_0125_6_1 | Access Community Social and Rec Activ - Standard - Saturday | Hour | $103.54 | $144.96 | $155.31 | $82.83 | $115.96 | $124.25
+04_106_0125_6_1 | Access Community Social and Rec Activ - Standard - Sunday | Hour | $133.50 | $186.90 | $200.25 | $106.80 | $149.52 | $160.20
+04_400_0104_1_1 | Access Community Social and Rec Activ - High Intensity - Weekday Daytime | Hour | $79.60 | $111.44 | $119.40 | $63.68 | $89.15 | $95.52
+04_401_0104_1_1 | Access Community Social and Rec Activ - High Intensity - Weekday Evening | Hour | $87.70 | $122.78 | $131.55 | $70.16 | $98.22 | $105.24
+04_402_0104_1_1 | Access Community Social and Rec Activ - High Intensity - Saturday | Hour | $112.01 | $156.81 | $168.02 | $89.61 | $125.45 | $134.42
+04_403_0104_1_1 | Access Community Social and Rec Activ - High Intensity - Sunday | Hour | $144.42 | $202.19 | $216.63 | $115.54 | $161.76 | $173.31
+04_404_0104_1_1 | Access Community Social and Rec Activ - High Intensity - Public Holiday | Hour | $176.84 | $247.58 | $265.26 | $141.47 | $198.06 | $212.21
+04_450_0125_1_1 | Intensive and Complex Behaviour Supports - Weekday Daytime | Hour | $79.60 | $111.44 | $119.40 | $63.68 | $89.15 | $95.52
+04_451_0125_1_1 | Intensive and Complex Behaviour Supports - Weekday Evening | Hour | $87.70 | $122.78 | $131.55 | $70.16 | $98.22 | $105.24
+04_452_0125_1_1 | Intensive and Complex Behaviour Supports - Saturday | Hour | $112.01 | $156.81 | $168.02 | $89.61 | $125.45 | $134.42
+04_453_0125_1_1 | Intensive and Complex Behaviour Supports - Sunday | Hour | $144.42 | $202.19 | $216.63 | $115.54 | $161.76 | $173.31
+04_454_0125_1_1 | Intensive and Complex Behaviour Supports - Public Holiday | Hour | $176.84 | $247.58 | $265.26 | $141.47 | $198.06 | $212.21
+04_599_0104_6_1 | Centre Capital Cost | Hour | $2.71 | $3.79 | $4.07 | $2.17 | $3.04 | $3.26
+04_599_0133_5_1 | Centre Capital Cost | Hour | $2.71 | $3.79 | $4.07 | $2.17 | $3.04 | $3.26
+04_801_0133_5_1 | Supports in Employment - Weekday Daytime | Hour | $73.58 | $103.01 | $110.37 | $58.86 | $82.40 | $88.29
+04_802_0133_5_1 | Supports in Employment - Weekday Evening | Hour | $81.07 | $113.50 | $121.61 | $64.86 | $90.80 | $97.29
+04_803_0133_5_1 | Supports in Employment - Saturday | Hour | $103.54 | $144.96 | $155.31 | $82.83 | $115.96 | $124.25
+04_804_0133_5_1 | Supports in Employment - Sunday | Hour | $133.50 | $186.90 | $200.25 | $106.80 | $149.52 | $160.20
+04_805_0133_5_1 | Supports in Employment - Public Holiday | Hour | $163.46 | $228.84 | $245.19 | $130.77 | $183.08 | $196.16
