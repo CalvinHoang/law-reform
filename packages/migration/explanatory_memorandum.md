@@ -9,25 +9,25 @@ Nominal Commonwealth Budget effect (positive is a saving), by year after commenc
 
 | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 | Year 6 | Year 7 | Year 8 | Year 9 | Year 10 | Forward estimates | Ten years |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| +$0.93B | +$1.31B | +$1.69B | +$1.69B | +$1.69B | +$1.69B | +$1.69B | +$1.69B | +$1.69B | +$1.69B | +$5.63B | +$15.79B |
+| $0.00B | +$0.51B | +$0.84B | +$1.19B | +$1.23B | +$1.27B | +$1.31B | +$1.36B | +$1.41B | +$1.46B | +$2.53B | +$10.57B |
 
 Forward estimates are the first 4 years after commencement.
 
 | Schedule | Ten-year Budget effect | Ten-year GNI (present value, central rate) | Delivery |
 |---|---:|---:|---|
-| Schedule 1 — Tier-1 LMT Exemption & STP Verification | -$0.25B | +$0.464B | Commonwealth alone |
-| Schedule 2 — Wage-Tier Skilled Rebalance & Parent Fiscal Contribution | +$13.28B | +$3.195B | Commonwealth alone |
-| Schedule 3 — Formulaic Housing-Capacity Trigger (s 85A) | +$4.34B | +$15.429B | Commonwealth alone |
+| Schedule 1 — Tier-1 LMT Exemption & STP Verification | -$0.27B | +$0.398B | Commonwealth alone |
+| Schedule 2 — Wage-Tier Skilled Rebalance & Parent Fiscal Contribution | +$10.84B | +$2.214B | Commonwealth alone |
+| Schedule 3 — Formulaic Housing-Capacity Trigger (s 85A) | +$1.19B | +$3.332B | Commonwealth alone |
 
-**Unconditional ten-year saving:** +$15.79B. **Contingent on State and Territory agreement:** $0.00B. Contingent amounts are each schedule's leave-one-out ten-year Budget effect; with interactions between schedules they need not add to the package total.
+**Unconditional ten-year saving:** +$10.57B. **Contingent on State and Territory agreement:** $0.00B. Contingent amounts are each schedule's leave-one-out ten-year Budget effect; with interactions between schedules they need not add to the package total.
 
 ## Headline two-ledger summary (ten-year window)
 
 | Output | Central | Correlated MC range (tenth to ninetieth percentile) | Notes |
 |---|---:|---:|---|
-| **Ledger A — Budget impact (ten-year nominal net fiscal saving)** | **+$15.79B** | — | Direct Commonwealth cash receipts minus recurrent outlays and LMT IT cost; excludes non-budgetary spillovers. |
-| **Ledger B — Economic impact (ten-year real GNI NPV at 7%, existing residents)** | **+$13.58B** | **$8.27B – $20.25B** | Real GNI accruing to **existing residents only** (`flows_to_gni`); excludes newcomers' own wages. |
-| **Final-year real GNI per existing resident** | **+$71.33 / resident / yr** | — | Denominator is strictly existing residents (`abs_erp_australia_q`), never the post-reform population. |
+| **Ledger A — Budget impact (ten-year nominal net fiscal saving)** | **+$10.57B** | — | Direct Commonwealth cash receipts minus recurrent outlays and LMT IT cost; excludes non-budgetary spillovers. |
+| **Ledger B — Economic impact (ten-year real GNI NPV at 7%, existing residents)** | **+$2.61B** | **$1.64B – $7.33B** | Real GNI accruing to **existing residents only** (`flows_to_gni`); excludes newcomers' own wages. |
+| **Final-year real GNI per existing resident** | **+$18.40 / resident / yr** | — | Denominator is strictly existing residents (`abs_erp_australia_q`), never the post-reform population. |
 
 Net savings retire Commonwealth debt: the fiscal closure shares are a policy of the package (tax cut 0%, debt repayment 100%, other spending 0%).
 
@@ -35,34 +35,36 @@ Net savings retire Commonwealth debt: the fiscal closure shares are a policy of 
 
 | Clause | Sections | Ten-year Budget | Ten-year GNI NPV | Paired MC range (tenth to ninetieth percentile) | Primary losers |
 |---|---|---:|---:|---:|---|
-| Schedule 1 — Tier-1 LMT Exemption & STP Verification | ss 140E, 140GB, 140GBA | -$0.25B | +$0.464B | $0.191B – $0.830B | Migration agents & LMT intermediaries (`rent`) |
-| Schedule 2 — Wage-Tier Skilled Rebalance & Parent Fiscal Contribution | ss 31, 45, 140ZM | +$13.28B | +$3.195B | $1.623B – $4.915B | Prospective parent-visa applicants (`vulnerable_or_capped`) |
-| Schedule 3 — Formulaic Housing-Capacity Trigger (s 85A) | s 85 (new s 85A) | +$4.34B | +$15.429B | $8.796B – $24.369B | Urban land-rent beneficiaries (`rent`); universities and employers reliant on non-skilled temporary visa holders (`can_adjust`); deferred non-skilled temporary applicants (`can_adjust`) |
-| *Interaction residual* | — | — | -$5.5059B | — | — |
+| Schedule 1 — Tier-1 LMT Exemption & STP Verification | ss 140E, 140GB, 140GBA | -$0.27B | +$0.398B | $0.157B – $0.713B | Migration agents & LMT intermediaries (`rent`) |
+| Schedule 2 — Wage-Tier Skilled Rebalance & Parent Fiscal Contribution | ss 31, 45, 140ZM | +$10.84B | +$2.214B | $1.086B – $3.442B | Prospective parent-visa applicants (`vulnerable_or_capped`) |
+| Schedule 3 — Formulaic Housing-Capacity Trigger (s 85A) | s 85 (new s 85A) | +$1.19B | +$3.332B | $0.000B – $8.030B | Urban land-rent beneficiaries (`rent`); universities and employers reliant on non-skilled temporary visa holders (`can_adjust`); deferred non-skilled temporary applicants (`can_adjust`) |
+| *Interaction residual* | — | — | -$3.3323B | — | — |
 
 ## Finding that contradicts naive intuition (reported, not removed)
 
-Baseline ABS net overseas migration (286,410 a year) is above modelled dwelling capacity (225,000 a year). Schedule 2 adds skilled arrivals and cuts no one by itself. The only provision that cuts non-skilled temporary arrivals is the new s 85A trigger: by the final modelled year it throttles 99,410 of them a year, which holds net overseas migration at capacity.
+The package is costed against the Budget, not against last year's migration. The ABS outcome (286,410 net overseas arrivals a year) is well above modelled dwelling capacity (225,000 a year), but the Budget already forecasts net overseas migration falling to 225,000 a year through measures it has booked (planning levels, Working Holiday Maker ballots, student-visa scrutiny). On that path there is no excess for the new s 85A trigger to remove until Schedule 2 adds skilled arrivals. By the final modelled year the trigger throttles 26,600 non-skilled temporary arrivals a year, which is the skilled intake Schedule 2 adds: the trigger converts Schedule 2 from extra arrivals into a change in their mix.
 
-So the two schedules work together. In the one-at-a-time sensitivity table (`uncertainty_by_input` in `results.json`), raising `skilled_rebalance_delta_persons` from its low bound (25,000 a year) to its high bound (55,000 a year) moves ten-year existing-resident GNI NPV from $12.531B to $14.633B, because each extra skilled arrival displaces a throttled non-skilled temporary arrival instead of adding to congestion. Without the trigger, the same skilled arrivals would push migration further above capacity. That is why the per-clause interaction residual (-$5.506B) is negative: Schedule 2 is worth more with Schedule 3 in force than on its own.
+That is why the per-clause interaction residual (-$3.332B) is negative and as large as Schedule 3's own leave-one-out value: Schedule 3 has value only because Schedule 2 exists. In the one-at-a-time sensitivity table (`uncertainty_by_input` in `results.json`), raising `skilled_rebalance_delta_persons` from its low bound (25,000 a year) to its high bound (55,000 a year) moves ten-year existing-resident GNI from $1.926B to $3.297B.
 
-The result leans on one unsourced number and one missing channel. Moving `housing_congestion_cost_per_excess_aud` across its range ($14,000 to $32,000 per excess person a year) moves GNI NPV from $10.132B to $17.895B. And the model counts no loss to existing residents from fewer students and working holiday makers other than their net fiscal cost: university fee margins and the work they do for resident employers are not yet modelled, so the gain from the trigger is an upper estimate.
+Part of Schedule 2 is booked too: the Budget's Skill-stream allocation and points-test reform already shift selection toward skilled migrants, so only the unbooked share (70% central) of the rebalance is counted. Savings start at commencement (1 July 2027); nothing is booked for the current financial year, and per-person fiscal amounts grow with the Budget's wage price index forecast (3.5% a year) rather than staying flat.
+
+The result still leans on one unsourced number and one missing channel. Moving `housing_congestion_cost_per_excess_aud` across its range ($14,000 to $32,000 per excess person a year) moves GNI from $2.612B to $2.612B. And the model counts no loss to existing residents from fewer students and working holiday makers other than their net fiscal cost, so the trigger's value is an upper estimate.
 
 ## Reconciliation from archived legacy claims
 
 Each step is a separate model run inside `packages/migration/model.py` (step logic in `scripts/reconcile_migration.py`). Old claims are starting points, not targets.
 
-- **Fiscal bridge ($31.19B → $15.79B, residual 0.0027%):**
+- **Fiscal bridge ($31.19B → $10.57B, residual 0.0021%):**
   - Legacy scenario (archived `projects/migration/scripts/scenario_model.py`): **+$31.190B**.
   - Two-ledger separation (removes non-budgetary housing congestion, the welfare tail and the regional macro-feedback credit from Ledger A): **-$12.095B** → +$19.095B.
-  - Rebase to hashed ABS anchors and explicit assumptions: **-$8.863B** → +$10.232B.
-  - Behavioural ramp in place of the legacy friction haircut, plus Schedule 1 IT/admin cost: **+$5.560B** → **+$15.792B**.
-- **Economic bridge (+3.93% per-capita GDP, $111.439B → $13.582B real GNI NPV, residual 0.0005%):**
+  - Rebase to hashed ABS anchors and explicit assumptions: **-$11.250B** → +$7.845B.
+  - Behavioural ramp in place of the legacy friction haircut, plus Schedule 1 IT/admin cost: **+$2.722B** → **+$10.567B**.
+- **Economic bridge (+3.93% per-capita GDP, $111.439B → $2.612B real GNI NPV, residual 0.0138%):**
   - Legacy cumulative per-capita GDP level on a $2,835.6B base: **+$111.439B**.
   - *Own step:* per-capita GDP → GNI per existing resident via `flows_to_gni` (excludes newcomers' own wages; divides only by existing residents): **-$98.140B** → +$13.299B.
-  - Rebase housing relief and bounded complementarity, behavioural ramp, Schedule 1 compliance saving: **+$2.677B** → +$15.977B.
-  - Add MEB on the Ledger A saving (MEB 0.34) and offshore debt-interest savings: **+$3.492B** → +$19.469B.
-  - Discount at the OIA 7% real rate: **-$5.886B** → **+$13.582B**.
+  - Rebase housing relief and bounded complementarity, behavioural ramp, Schedule 1 compliance saving: **-$11.562B** → +$1.737B.
+  - Add MEB on the Ledger A saving (MEB 0.34) and offshore debt-interest savings: **+$2.240B** → +$3.977B.
+  - Discount at the OIA 7% real rate: **-$1.365B** → **+$2.612B**.
 
 ## Delivery path and intergovernmental dependencies
 
@@ -88,9 +90,21 @@ No schedule is contingent on intergovernmental agreement, so no intergovernmenta
 
 ## Notes on clauses
 
+**Section 1 — Short title**
+
+Gives the Act its short title, so it can be cited as the Migration Amendment Act once enacted.
+
+**Section 2 — Commencement**
+
+The Act commences on 1 July 2027, the start of a financial year, because grant caps, the payroll match and the parent contribution are administered by financial year. A later Royal Assent moves commencement to the start of the next financial year rather than part-way through a year, and no saving is costed before commencement.
+
+**Section 3 — Schedules**
+
+Gives the Schedules effect: each Schedule item amends the Migration Act or Regulations as it states.
+
 ### Schedule 1 — Top-Tier Labour Market Testing Exemption & Automated STP Verification
 
-*Modelled effect (leave one out):* ten-year Budget -$0.25B; GNI present value +$0.464B. *Who loses:* Migration agents and LMT recruitment intermediaries.
+*Modelled effect (leave one out):* ten-year Budget -$0.27B; GNI present value +$0.398B. *Who loses:* Migration agents and LMT recruitment intermediaries.
 
 Schedule 1 removes labour market testing for the highest-paid employer nominations and replaces documentary pre-approval with an after-the-fact wage check against payroll data the employer already reports.
 
@@ -112,7 +126,7 @@ Changes how sponsor approval under section 140E and nomination approval under se
 
 ### Schedule 2 — Wage-Tier Skilled Rebalance & Actuarial Parent Fiscal Contribution
 
-*Modelled effect (leave one out):* ten-year Budget +$13.28B; GNI present value +$3.195B. *Who loses:* Prospective parent-visa applicants facing actuarial fiscal contribution.
+*Modelled effect (leave one out):* ten-year Budget +$10.84B; GNI present value +$2.214B. *Who loses:* Prospective parent-visa applicants facing actuarial fiscal contribution.
 
 Schedule 2 reweights the permanent program toward higher-earning skilled arrivals and prices the expected public cost of contributory parent visas.
 
@@ -142,13 +156,13 @@ Makes no change to the nomination training contribution charge in section 140ZM.
 
 ### Schedule 3 — Formulaic Housing-Capacity Trigger (New Section 85A)
 
-*Modelled effect (leave one out):* ten-year Budget +$4.34B; GNI present value +$15.429B. *Who loses:* Urban landowners and rent-seeking congestion beneficiaries; Universities, hospitality and farm employers reliant on non-skilled temporary visa holders; Offshore non-skilled temporary applicants deferred when NOM exceeds dwelling capacity.
+*Modelled effect (leave one out):* ten-year Budget +$1.19B; GNI present value +$3.332B. *Who loses:* Urban landowners and rent-seeking congestion beneficiaries; Universities, hospitality and farm employers reliant on non-skilled temporary visa holders; Offshore non-skilled temporary applicants deferred when NOM exceeds dwelling capacity.
 
 Schedule 3 is the only provision that reduces arrivals: it ties non-skilled temporary grants to the country's published capacity to house new residents.
 
 **Item 1 — new section 85A (Housing-capacity trigger)**
 
-Inserts section 85A. When net overseas migration over the latest 4 quarters exceeds published ABS net dwelling completions, the maximum number of non-skilled temporary visa grants is reduced by formula to remove the excess, and section 86 then stops further grants of those classes in the year. Skilled, family, parent and humanitarian classes are not throttled. In the modelled final year the trigger defers 99,410 non-skilled temporary arrivals.
+Inserts section 85A. When net overseas migration over the latest 4 quarters exceeds published ABS net dwelling completions, the maximum number of non-skilled temporary visa grants is reduced by formula to remove the excess, and section 86 then stops further grants of those classes in the year. Skilled, family, parent and humanitarian classes are not throttled. In the modelled final year the trigger defers 26,600 non-skilled temporary arrivals.
 
 *Reason:* Arrivals above housing capacity impose unpriced congestion on existing residents while supply cannot respond in the short run (M1, M6, M8); a published formula in place of a discretionary cap under section 85 removes the room for ad hoc adjustment (D1).
 
@@ -294,6 +308,7 @@ Each matter below was detected in the Bill text by `scripts/legal/scrutiny_catal
 
 | Unit | Decision | Review | Justification |
 |---|---|---|---|
+| Bill sections | No new or changed decision | — | The short title, commencement and Schedules provisions create no power and no decision about any person; commencement is fixed by date, not by Proclamation or ministerial choice. |
 | Schedule 1 | Approval of a top-tier nomination without labour market testing | Merits review | A refusal to approve a nomination remains a reviewable migration decision under Part 5 to the same extent as now; the item removes an evidentiary step, not a review right. |
 | Schedule 2 | Refusal of a contributory parent visa for non-payment of the contribution | Merits review | Refusal for failing a criterion is reviewed on the same basis as any other refusal of that visa; non-payment is an objective fact, so review will rarely change the outcome but remains available. |
 | Schedule 3 | Application of the formula cap to a non-skilled temporary visa application | No review | There is no individual decision: once the published cap is reached, section 86 bars further grants for the year, and sections 88 and 89 keep the application on hand without refusal. The applicant loses only time, not the application, and the cap itself is computed from published data anyone can check, so merits review would have nothing to correct. |

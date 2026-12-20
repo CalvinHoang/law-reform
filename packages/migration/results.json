@@ -4,61 +4,61 @@
   "budget_impact": {
     "central": {
       "net_fiscal_nom_saving_b": [
-        0.9342199999999999,
-        1.3135949999999998,
-        1.6929699999999999,
-        1.6929699999999999,
-        1.6929699999999999,
-        1.6929699999999999,
-        1.6929699999999999,
-        1.6929699999999999,
-        1.6929699999999999,
-        1.6929699999999999
+        0.0,
+        0.510436125,
+        0.8366802862499999,
+        1.1851362545343747,
+        1.2266160234430776,
+        1.2695475842635853,
+        1.3139817497128106,
+        1.359971110952759,
+        1.4075700998361054,
+        1.456835053330369
       ],
-      "ten_year_net_nom_b": 15.791574999999998
+      "ten_year_net_nom_b": 10.566774287323081
     }
   },
   "economic_impact": {
     "central": {
       "gni_level_delta_b": [
-        1.7160363961735907,
-        1.8481873517403455,
-        1.9789603167744134,
-        1.9816843776711708,
-        1.984341998058251,
-        1.9869347984358905,
-        1.989464359779929,
-        1.99193222450582,
-        1.9943398974091286,
-        1.9966888465830879
+        0.0,
+        0.24305294304985978,
+        0.3464925743576427,
+        0.45327792230989883,
+        0.46331881756294074,
+        0.4734576727696707,
+        0.48369544363695416,
+        0.4940330951956259,
+        0.5044716018914553,
+        0.5150119476770001
       ],
       "gni_per_existing_resident_aud": [
-        61.307026514140354,
-        66.02824463915526,
-        70.70023274648986,
-        70.7975524035764,
-        70.8924984104901,
-        70.98512866113762,
-        71.0754996373791,
-        71.16366644346833,
-        71.24968283965296,
-        71.33360127495503
+        0.0,
+        8.683296727926894,
+        12.378775584517328,
+        16.193783338914876,
+        16.5525038374291,
+        16.91472404812395,
+        17.280478114532894,
+        17.649800513297052,
+        18.022726057415003,
+        18.399289899524348
       ],
-      "npv_real_3pct_b": 16.559901736077975,
-      "npv_real_7pct_b": 13.582141576725732,
-      "npv_real_10pct_b": 11.847258732104478
+      "npv_real_3pct_b": 3.298233971250512,
+      "npv_real_7pct_b": 2.6117193726403483,
+      "npv_real_10pct_b": 2.2169161007361615
     },
     "gni_npv_7pct_mc": {
-      "p10": 8.27,
-      "p50": 13.249,
-      "central": 13.582,
-      "p90": 20.247
+      "p10": 1.64,
+      "p50": 3.115,
+      "central": 2.612,
+      "p90": 7.325
     },
     "gni_npv_7pct_mc_uncorrelated": {
-      "p10": 8.355,
-      "p50": 13.293,
-      "central": 13.582,
-      "p90": 20.396
+      "p10": 1.679,
+      "p50": 3.138,
+      "central": 2.612,
+      "p90": 7.232
     },
     "declared_correlations": {
       "net_fiscal_gain_per_rebalanced_skilled_aud__existing_resident_complementarity_per_skilled_aud": 0.5
@@ -67,162 +67,170 @@
       {
         "input": "dwelling_capacity_nom",
         "kind": "assumption",
-        "npv7_at_low_b": 17.622,
-        "npv7_at_high_b": 9.542,
-        "swing_b": 8.08,
-        "variance_share_pct": 47.1
-      },
-      {
-        "input": "housing_congestion_cost_per_excess_aud",
-        "kind": "assumption",
-        "npv7_at_low_b": 10.132,
-        "npv7_at_high_b": 17.895,
-        "swing_b": 7.764,
-        "variance_share_pct": 43.5
+        "npv7_at_low_b": 6.676,
+        "npv7_at_high_b": 2.456,
+        "swing_b": 4.22,
+        "variance_share_pct": 73.7
       },
       {
         "input": "skilled_rebalance_delta_persons",
         "kind": "assumption",
-        "npv7_at_low_b": 12.531,
-        "npv7_at_high_b": 14.633,
-        "swing_b": 2.102,
-        "variance_share_pct": 3.2
+        "npv7_at_low_b": 1.926,
+        "npv7_at_high_b": 3.297,
+        "swing_b": 1.371,
+        "variance_share_pct": 7.8
       },
       {
         "input": "meb_rate",
         "kind": "derived",
-        "npv7_at_low_b": 12.491,
-        "npv7_at_high_b": 14.431,
-        "swing_b": 1.939,
-        "variance_share_pct": 2.7
+        "npv7_at_low_b": 1.936,
+        "npv7_at_high_b": 3.137,
+        "swing_b": 1.201,
+        "variance_share_pct": 6.0
+      },
+      {
+        "input": "unbooked_skill_shift_share",
+        "kind": "derived",
+        "npv7_at_low_b": 2.089,
+        "npv7_at_high_b": 3.134,
+        "swing_b": 1.045,
+        "variance_share_pct": 4.5
       },
       {
         "input": "existing_resident_complementarity_per_skilled_aud",
         "kind": "assumption",
-        "npv7_at_low_b": 12.864,
-        "npv7_at_high_b": 14.54,
-        "swing_b": 1.676,
-        "variance_share_pct": 2.0
+        "npv7_at_low_b": 2.18,
+        "npv7_at_high_b": 3.188,
+        "swing_b": 1.008,
+        "variance_share_pct": 4.2
       },
       {
         "input": "net_fiscal_gain_per_rebalanced_skilled_aud",
         "kind": "assumption",
-        "npv7_at_low_b": 13.161,
-        "npv7_at_high_b": 14.003,
-        "swing_b": 0.842,
-        "variance_share_pct": 0.5
-      },
-      {
-        "input": "net_fiscal_cost_saved_per_reduced_temp_aud",
-        "kind": "assumption",
-        "npv7_at_low_b": 13.209,
-        "npv7_at_high_b": 13.955,
-        "swing_b": 0.746,
-        "variance_share_pct": 0.4
-      },
-      {
-        "input": "ramp_lr_share",
-        "kind": "assumption",
-        "npv7_at_low_b": 13.136,
-        "npv7_at_high_b": 13.731,
-        "swing_b": 0.595,
-        "variance_share_pct": 0.3
+        "npv7_at_low_b": 2.321,
+        "npv7_at_high_b": 2.902,
+        "swing_b": 0.581,
+        "variance_share_pct": 1.4
       },
       {
         "input": "lmt_hours_before",
         "kind": "assumption",
-        "npv7_at_low_b": 13.345,
-        "npv7_at_high_b": 13.878,
-        "swing_b": 0.533,
-        "variance_share_pct": 0.2
+        "npv7_at_low_b": 2.406,
+        "npv7_at_high_b": 2.868,
+        "swing_b": 0.462,
+        "variance_share_pct": 0.9
+      },
+      {
+        "input": "ramp_lr_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 2.302,
+        "npv7_at_high_b": 2.715,
+        "swing_b": 0.413,
+        "variance_share_pct": 0.7
       },
       {
         "input": "tier1_lmt_exempt_share",
         "kind": "assumption",
-        "npv7_at_low_b": 13.431,
-        "npv7_at_high_b": 13.733,
-        "swing_b": 0.302,
+        "npv7_at_low_b": 2.481,
+        "npv7_at_high_b": 2.743,
+        "swing_b": 0.262,
+        "variance_share_pct": 0.3
+      },
+      {
+        "input": "parent_visa_count",
+        "kind": "assumption",
+        "npv7_at_low_b": 2.501,
+        "npv7_at_high_b": 2.722,
+        "swing_b": 0.221,
+        "variance_share_pct": 0.2
+      },
+      {
+        "input": "net_fiscal_cost_saved_per_reduced_temp_aud",
+        "kind": "assumption",
+        "npv7_at_low_b": 2.521,
+        "npv7_at_high_b": 2.703,
+        "swing_b": 0.182,
+        "variance_share_pct": 0.1
+      },
+      {
+        "input": "ramp_sr_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 2.527,
+        "npv7_at_high_b": 2.697,
+        "swing_b": 0.17,
         "variance_share_pct": 0.1
       },
       {
         "input": "lmt_hours_after",
         "kind": "assumption",
-        "npv7_at_low_b": 13.612,
-        "npv7_at_high_b": 13.523,
-        "swing_b": 0.089,
+        "npv7_at_low_b": 2.637,
+        "npv7_at_high_b": 2.56,
+        "swing_b": 0.077,
         "variance_share_pct": 0.0
       },
       {
         "input": "lmt_touchpoints_before",
         "kind": "assumption",
-        "npv7_at_low_b": 13.582,
-        "npv7_at_high_b": 13.582,
+        "npv7_at_low_b": 2.612,
+        "npv7_at_high_b": 2.612,
         "swing_b": 0.0,
         "variance_share_pct": 0.0
       },
       {
         "input": "lmt_touchpoints_after",
         "kind": "assumption",
-        "npv7_at_low_b": 13.582,
-        "npv7_at_high_b": 13.582,
+        "npv7_at_low_b": 2.612,
+        "npv7_at_high_b": 2.612,
         "swing_b": 0.0,
         "variance_share_pct": 0.0
       },
       {
         "input": "lmt_agency_it_cost_b",
         "kind": "assumption",
-        "npv7_at_low_b": 13.598,
-        "npv7_at_high_b": 13.551,
-        "swing_b": 0.047,
-        "variance_share_pct": 0.0
-      },
-      {
-        "input": "parent_visa_count",
-        "kind": "assumption",
-        "npv7_at_low_b": 13.47,
-        "npv7_at_high_b": 13.694,
-        "swing_b": 0.224,
+        "npv7_at_low_b": 2.627,
+        "npv7_at_high_b": 2.581,
+        "swing_b": 0.046,
         "variance_share_pct": 0.0
       },
       {
         "input": "newcomer_avg_earnings_skilled_aud",
         "kind": "assumption",
-        "npv7_at_low_b": 13.582,
-        "npv7_at_high_b": 13.582,
+        "npv7_at_low_b": 2.612,
+        "npv7_at_high_b": 2.612,
         "swing_b": 0.0,
         "variance_share_pct": 0.0
       },
       {
-        "input": "ramp_sr_share",
+        "input": "housing_congestion_cost_per_excess_aud",
         "kind": "assumption",
-        "npv7_at_low_b": 13.46,
-        "npv7_at_high_b": 13.704,
-        "swing_b": 0.245,
+        "npv7_at_low_b": 2.612,
+        "npv7_at_high_b": 2.612,
+        "swing_b": 0.0,
         "variance_share_pct": 0.0
       }
     ],
     "seed_stability": [
       {
         "seed": 101,
-        "p10": 7.752,
-        "p50": 12.744,
-        "central": 13.582,
-        "p90": 19.303
+        "p10": 1.596,
+        "p50": 3.086,
+        "central": 2.612,
+        "p90": 6.3
       },
       {
         "seed": 202,
-        "p10": 8.421,
-        "p50": 13.425,
-        "central": 13.582,
-        "p90": 19.834
+        "p10": 1.686,
+        "p50": 3.199,
+        "central": 2.612,
+        "p90": 6.954
       }
     ]
   },
   "per_clause": [
     {
       "clause_unit": "Schedule 1 \u2014 Tier-1 LMT Exemption & STP Verification",
-      "budget_10yr_net_nom_b": -0.25,
-      "gni_npv_7pct_central_b": 0.464,
+      "budget_10yr_net_nom_b": -0.268,
+      "gni_npv_7pct_central_b": 0.398,
       "losers": [
         {
           "group": "Migration agents and LMT recruitment intermediaries",
@@ -231,10 +239,10 @@
         }
       ],
       "gni_npv_7pct_mc": {
-        "p10": 0.191,
-        "p50": 0.427,
-        "central": 0.464,
-        "p90": 0.83
+        "p10": 0.157,
+        "p50": 0.366,
+        "central": 0.398,
+        "p90": 0.713
       },
       "sections": [
         "140E",
@@ -244,8 +252,8 @@
     },
     {
       "clause_unit": "Schedule 2 \u2014 Wage-Tier Skilled Rebalance & Parent Fiscal Contribution",
-      "budget_10yr_net_nom_b": 13.278,
-      "gni_npv_7pct_central_b": 3.195,
+      "budget_10yr_net_nom_b": 10.835,
+      "gni_npv_7pct_central_b": 2.214,
       "losers": [
         {
           "group": "Prospective parent-visa applicants facing actuarial fiscal contribution",
@@ -254,10 +262,10 @@
         }
       ],
       "gni_npv_7pct_mc": {
-        "p10": 1.623,
-        "p50": 3.05,
-        "central": 3.195,
-        "p90": 4.915
+        "p10": 1.086,
+        "p50": 1.982,
+        "central": 2.214,
+        "p90": 3.442
       },
       "sections": [
         "31",
@@ -267,8 +275,8 @@
     },
     {
       "clause_unit": "Schedule 3 \u2014 Formulaic Housing-Capacity Trigger (s 85A)",
-      "budget_10yr_net_nom_b": 4.338,
-      "gni_npv_7pct_central_b": 15.429,
+      "budget_10yr_net_nom_b": 1.186,
+      "gni_npv_7pct_central_b": 3.332,
       "losers": [
         {
           "group": "Urban landowners and rent-seeking congestion beneficiaries",
@@ -287,87 +295,116 @@
         }
       ],
       "gni_npv_7pct_mc": {
-        "p10": 8.796,
-        "p50": 15.047,
-        "central": 15.429,
-        "p90": 24.369
+        "p10": 0.0,
+        "p50": 2.965,
+        "central": 3.332,
+        "p90": 8.03
       },
       "sections": [
         "85"
       ]
     }
   ],
-  "per_clause_interaction_residual_gni_b": -5.505858,
+  "per_clause_interaction_residual_gni_b": -3.332281,
+  "timeline": {
+    "as_of": "2026-12-20",
+    "commencement": "2027-07-01",
+    "window_start": "2026-07-01",
+    "fy_labels": [
+      "2026-27",
+      "2027-28",
+      "2028-29",
+      "2029-30",
+      "2030-31",
+      "2031-32",
+      "2032-33",
+      "2033-34",
+      "2034-35",
+      "2035-36"
+    ],
+    "in_force": [
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
   "diagnostics": {
     "existing_residents": 27990860.0,
     "population_delta": [
-      -61410.0,
-      -61410.0,
-      -61410.0,
-      -61410.0,
-      -61410.0,
-      -61410.0,
-      -61410.0,
-      -61410.0,
-      -61410.0,
-      -61410.0
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
     ],
     "aggregate_gni_delta_b": [
-      4.14603639617359,
-      5.628187351740346,
-      7.1089603167744135,
-      7.111684377671171,
-      7.114341998058251,
-      7.11693479843589,
-      7.119464359779929,
-      7.121932224505819,
-      7.124339897409128,
-      7.126688846583088
+      0.0,
+      1.9440529430498596,
+      2.9924925743576427,
+      4.044277922309899,
+      4.05431881756294,
+      4.06445767276967,
+      4.074695443636954,
+      4.085033095195626,
+      4.095471601891455,
+      4.106011947677
     ],
     "fiscal_real_b": [
-      0.9342199999999999,
-      1.2815560975609757,
-      1.611393218322427,
-      1.5720909447048073,
-      1.5337472631266413,
-      1.4963387932942844,
-      1.4598427251651558,
-      1.4242368050391763,
-      1.3894993219894405,
-      1.3556090946238444
+      0.0,
+      0.4979864634146342,
+      0.7963643414634146,
+      1.100516827820258,
+      1.1112535773599679,
+      1.122095075675675,
+      1.1330423447066569,
+      1.1440964163623317,
+      1.1552583326195254,
+      1.1665291456206912
     ],
     "meb_gni_b": [
-      0.19683032897359065,
-      0.2700103918574189,
-      0.33950360436322957,
-      0.33122302864705333,
-      0.32314441819224715,
-      0.31526284701682655,
-      0.3075735092847089,
-      0.3000717163753257,
-      0.29275289402470805,
-      0.28561257953630054
+      0.0,
+      0.10492051060595729,
+      0.16778559152349637,
+      0.23186732168101068,
+      0.23412944189253276,
+      0.23641363156953307,
+      0.23872010602386995,
+      0.24104908266800532,
+      0.24340078103549806,
+      0.245775422801698
     ],
     "offshore_interest_b": [
-      0.00653954,
-      0.015510432682926829,
-      0.026790185211183815,
-      0.03779482182411746,
-      0.04853105266600396,
-      0.05900542421906395,
-      0.06922432329522005,
-      0.07919398093049428,
-      0.08892047618442037,
-      0.09840973984678728
+      0.0,
+      0.003485905243902439,
+      0.009060455634146342,
+      0.016764073428888145,
+      0.02454284847040792,
+      0.03239751400013764,
+      0.04032881041308424,
+      0.04833748532762057,
+      0.05642429365595725,
+      0.06458999767530207
     ]
   },
   "micro_diagnostics": {
     "lmt_touchpoints_delta": -3.5,
-    "clause1_private_saving_yr1_b": 0.0716465272,
-    "clause3_throttled_persons_steady": 99410.0,
-    "housing_congestion_relief_steady_b": 1.35102,
-    "newcomer_own_income_steady_b": 5.13,
-    "population_delta_steady_persons": -61410.0
+    "clause1_private_saving_yr1_b": 0.0,
+    "clause3_throttled_persons_steady": 26600.0,
+    "housing_congestion_relief_steady_b": 0.0,
+    "newcomer_own_income_steady_b": 3.5909999999999997,
+    "population_delta_steady_persons": 0.0
   },
   "inputs": {
     "conventions": {
@@ -1017,6 +1054,59 @@
           },
           "quoted_figure": "R96C7:Total population=66793"
         }
+      },
+      "wpi_growth": {
+        "low": 0.035,
+        "central": 0.035,
+        "high": 0.035,
+        "unit": "annual_rate",
+        "provenance": {
+          "kind": "derived",
+          "formula": "sum",
+          "inputs": [
+            {
+              "kind": "sourced",
+              "source_id": "budget_2026_27_bp1_bs2",
+              "source_sha256": "fb1897f0d9a177fbdd47dd3cf9156f7d44b32487755e8918a939c386724b4677",
+              "reference_period": "2026-05-12",
+              "location": {
+                "type": "regex",
+                "pattern": "Wage price index\\(f\\)\\s+3\\.4\\s+3 1/4\\s+(\\d+) 1/2",
+                "scale": 0.01
+              },
+              "quoted_figure": "Wage price index(f) 3.4 3 1/4 3 1/2"
+            },
+            {
+              "kind": "sourced",
+              "source_id": "budget_2026_27_bp1_bs2",
+              "source_sha256": "fb1897f0d9a177fbdd47dd3cf9156f7d44b32487755e8918a939c386724b4677",
+              "reference_period": "2026-05-12",
+              "location": {
+                "type": "regex",
+                "pattern": "Wage price index\\(f\\)\\s+3\\.4\\s+3 1/4\\s+3 (\\d+)/2",
+                "scale": 0.005
+              },
+              "quoted_figure": "Wage price index(f) 3.4 3 1/4 3 1/2"
+            }
+          ]
+        }
+      },
+      "nom_budget_forecast": {
+        "low": 225000.0,
+        "central": 225000.0,
+        "high": 225000.0,
+        "unit": "persons_per_year",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "budget_2026_27_bp1_bs2",
+          "source_sha256": "fb1897f0d9a177fbdd47dd3cf9156f7d44b32487755e8918a939c386724b4677",
+          "reference_period": "2026-05-12",
+          "location": {
+            "type": "regex",
+            "pattern": "Net overseas migration is forecast to be ([\\d,]+) in 2028"
+          },
+          "quoted_figure": "Net overseas migration is forecast to be 225,000 in 2028"
+        }
       }
     },
     "assumptions": {
@@ -1313,6 +1403,45 @@
           "rationale": "Years until the taxes avoided by repaying debt would otherwise have been levied, which sets how the MEB on debt repayment is timed. Central equals the former silent default in flows_to_gni.",
           "no_source_reason": "No official convention for the deferral horizon; band is a judgement around the former default."
         }
+      },
+      "booked_skill_shift_share": {
+        "low": 0.1,
+        "central": 0.3,
+        "high": 0.5,
+        "unit": "share_of_schedule2_rebalance",
+        "provenance": {
+          "kind": "assumption",
+          "name": "booked_skill_shift_share",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Share of Schedule 2's skilled rebalance that the Budget's Skill-stream allocation and points-test reform already deliver. The Budget measure sets one year's planning level and selects within the points-tested stream; Schedule 2 changes selection across all employer and temporary streams for ten years, so most of the shift is additional.",
+          "no_source_reason": "Budget Paper No. 2 does not publish the expected change in the wage mix of entrants from the measure."
+        }
+      },
+      "unbooked_skill_shift_share": {
+        "low": 0.5,
+        "central": 0.7,
+        "high": 0.9,
+        "unit": "share_of_schedule2_rebalance",
+        "provenance": {
+          "kind": "derived",
+          "formula": "subtract",
+          "inputs": [
+            {
+              "kind": "structural",
+              "name": "full_share",
+              "reason": "A share of a whole is measured against one: the unbooked part of the rebalance is one minus the booked share."
+            },
+            {
+              "kind": "assumption",
+              "name": "booked_skill_shift_share",
+              "source_class": "generic_prior",
+              "expires": "2027-12-31",
+              "rationale": "Share of Schedule 2's skilled rebalance that the Budget's Skill-stream allocation and points-test reform already deliver. The Budget measure sets one year's planning level and selects within the points-tested stream; Schedule 2 changes selection across all employer and temporary streams for ten years, so most of the shift is additional.",
+              "no_source_reason": "Budget Paper No. 2 does not publish the expected change in the wage mix of entrants from the measure."
+            }
+          ]
+        }
       }
     },
     "policy": {
@@ -1423,6 +1552,32 @@
           "enacted_by": "Explanatory Memorandum fiscal rule: net savings retire Commonwealth debt",
           "rationale": "The package directs net savings to debt repayment, so none funds other spending."
         }
+      },
+      "costing_date": {
+        "low": 739970.0,
+        "central": 739970.0,
+        "high": 739970.0,
+        "unit": "date_ordinal",
+        "provenance": {
+          "kind": "policy",
+          "name": "costing_date",
+          "enacted_by": "Explanatory Memorandum financial impact statement (costing date)",
+          "rationale": "Date the package's sources were ingested and the figures are as at.",
+          "iso_date": "2026-12-20"
+        }
+      },
+      "commencement_date": {
+        "low": 740163.0,
+        "central": 740163.0,
+        "high": 740163.0,
+        "unit": "date_ordinal",
+        "provenance": {
+          "kind": "policy",
+          "name": "commencement_date",
+          "enacted_by": "Bill section 2 (Commencement)",
+          "rationale": "Start of the 2027-28 financial year: a Bill introduced in 2027 cannot pass and be administered earlier, and Home Affairs grant caps and payroll matching run by financial year.",
+          "iso_date": "2027-07-01"
+        }
       }
     },
     "dropped_legacy_parameters": {
@@ -1436,6 +1591,11 @@
   },
   "hand_coded_report": [
     {
+      "item": "unbooked_rebalance_persons (single multiplication of the rebalance by the unbooked share)",
+      "reason": "Additionality netting of Schedule 2 against the Budget's Skill-stream measure; one operation, registered.",
+      "proposed_general_work": "An additionality option on population_flows cohorts (persons x unbooked share)."
+    },
+    {
       "item": "build_clause1_lmt_entities (single multiplication of arrivals x eligible share)",
       "reason": "Packages cannot multiply two floats outside registered CLAUSE_SAVING_FUNCS; trivial eligibility scaling could be handled by a general scale/share block.",
       "proposed_general_work": "Support Band/share eligibility scaling inside compliance_burden or a general eligibility_count block."
@@ -1444,8 +1604,8 @@
   "reconciliation_from_legacy_claims": {
     "fiscal_bridge": {
       "legacy_claim_b": 31.19,
-      "new_model_b": 15.792,
-      "residual_pct": 0.0027,
+      "new_model_b": 10.567,
+      "residual_pct": 0.0021,
       "within_5pct_tolerance": true,
       "steps": [
         {
@@ -1463,14 +1623,14 @@
         {
           "step": "F2_rebase_to_hashed_abs_and_assumptions",
           "description": "Separate run rebasing NOM & fiscal surplus parameters to SHA-256-hashed ABS 2025-26 anchors and explicit assumptions (under legacy ramp)",
-          "value_b": 10.232,
-          "delta_b": -8.863
+          "value_b": 7.845,
+          "delta_b": -11.25
         },
         {
           "step": "F3_m2_ramp_and_lmt_it_cost",
           "description": "Separate run replacing hardcoded 15% friction ramp with M2 behavioural_ramp and adding Schedule 1 LMT agency IT/admin cost",
-          "value_b": 15.792,
-          "delta_b": 5.56
+          "value_b": 10.567,
+          "delta_b": 2.722
         }
       ]
     },
@@ -1478,9 +1638,9 @@
       "legacy_claim_per_capita_gdp_pct": 3.93,
       "legacy_claim_cum_gdp_equiv_b": 111.439,
       "legacy_gdp_base_b": 2835.6,
-      "new_model_gni_npv7_b": 13.582,
-      "new_model_yr10_gni_per_existing_resident_aud": 71.33,
-      "residual_pct": 0.0005,
+      "new_model_gni_npv7_b": 2.612,
+      "new_model_yr10_gni_per_existing_resident_aud": 18.4,
+      "residual_pct": 0.0138,
       "within_5pct_tolerance": true,
       "steps": [
         {
@@ -1499,20 +1659,20 @@
         {
           "step": "E2_rebase_existing_resident_flows_and_add_lmt",
           "description": "Separate run rebasing housing congestion relief & bounded labour complementarity to hashed ABS anchors, M2 ramp, and Schedule 1 LMT compliance saving (before fiscal MEB, undiscounted)",
-          "value_b": 15.977,
-          "delta_b": 2.677
+          "value_b": 1.737,
+          "delta_b": -11.562
         },
         {
           "step": "E3_add_fiscal_meb_and_offshore_debt_interest",
           "description": "Separate run valuing Ledger A fiscal surplus in Ledger B via MEB (0.34) and offshore debt-servicing savings in flows_to_gni (undiscounted)",
-          "value_b": 19.469,
-          "delta_b": 3.492
+          "value_b": 3.977,
+          "delta_b": 2.24
         },
         {
           "step": "E4_oia_7pct_real_discounting",
           "description": "Separate run discounting real existing-resident GNI stream at OIA 7% real discount rate to 10-year NPV",
-          "value_b": 13.582,
-          "delta_b": -5.886
+          "value_b": 2.612,
+          "delta_b": -1.365
         }
       ]
     }
@@ -1551,77 +1711,77 @@
     "years": [
       {
         "year": 1,
-        "net_b": 0.9342199999999999
+        "net_b": 0.0
       },
       {
         "year": 2,
-        "net_b": 1.3135949999999998
+        "net_b": 0.510436125
       },
       {
         "year": 3,
-        "net_b": 1.6929699999999999
+        "net_b": 0.8366802862499999
       },
       {
         "year": 4,
-        "net_b": 1.6929699999999999
+        "net_b": 1.1851362545343747
       },
       {
         "year": 5,
-        "net_b": 1.6929699999999999
+        "net_b": 1.2266160234430776
       },
       {
         "year": 6,
-        "net_b": 1.6929699999999999
+        "net_b": 1.2695475842635853
       },
       {
         "year": 7,
-        "net_b": 1.6929699999999999
+        "net_b": 1.3139817497128106
       },
       {
         "year": 8,
-        "net_b": 1.6929699999999999
+        "net_b": 1.359971110952759
       },
       {
         "year": 9,
-        "net_b": 1.6929699999999999
+        "net_b": 1.4075700998361054
       },
       {
         "year": 10,
-        "net_b": 1.6929699999999999
+        "net_b": 1.456835053330369
       }
     ],
     "forward_estimates_years": 4,
-    "forward_estimates_net_b": 5.633755,
-    "ten_year_net_b": 15.791574999999998,
+    "forward_estimates_net_b": 2.5322526657843745,
+    "ten_year_net_b": 10.566774287323081,
     "other_ten_year_lines": [],
     "schedules": [
       {
         "schedule": "Schedule 1",
         "clause_unit": "Schedule 1 \u2014 Tier-1 LMT Exemption & STP Verification",
-        "budget_10yr_net_nom_b": -0.25,
-        "gni_npv_7pct_central_b": 0.464,
+        "budget_10yr_net_nom_b": -0.268,
+        "gni_npv_7pct_central_b": 0.398,
         "contingent": false,
         "contingent_on": []
       },
       {
         "schedule": "Schedule 2",
         "clause_unit": "Schedule 2 \u2014 Wage-Tier Skilled Rebalance & Parent Fiscal Contribution",
-        "budget_10yr_net_nom_b": 13.278,
-        "gni_npv_7pct_central_b": 3.195,
+        "budget_10yr_net_nom_b": 10.835,
+        "gni_npv_7pct_central_b": 2.214,
         "contingent": false,
         "contingent_on": []
       },
       {
         "schedule": "Schedule 3",
         "clause_unit": "Schedule 3 \u2014 Formulaic Housing-Capacity Trigger (s 85A)",
-        "budget_10yr_net_nom_b": 4.338,
-        "gni_npv_7pct_central_b": 15.429,
+        "budget_10yr_net_nom_b": 1.186,
+        "gni_npv_7pct_central_b": 3.332,
         "contingent": false,
         "contingent_on": []
       }
     ],
     "contingent_ten_year_b": 0.0,
-    "unconditional_ten_year_b": 15.791574999999998,
+    "unconditional_ten_year_b": 10.566774287323081,
     "contingent_note": "Contingent amounts are each schedule's leave-one-out ten-year Budget effect; with interactions between schedules they need not add to the package total.",
     "modules": []
   }

@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,7 +28,6 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from core.blocks import AUD_PER_BILLION, CORE_MC_STABILITY_SEEDS  # noqa: E402
-from core.blocks.behavioural_ramp import compute_behavioural_ramp  # noqa: E402
 from core.blocks.capacity_cap import compute_capacity_cap  # noqa: E402
 from core.blocks.capacity_congestion import compute_capacity_congestion  # noqa: E402
 from core.blocks.clause_flows import combine_clause_flows  # noqa: E402
@@ -35,6 +35,12 @@ from core.blocks.flows_to_gni import compute_flows_to_gni  # noqa: E402
 from core.blocks.monte_carlo import run_monte_carlo  # noqa: E402
 from core.blocks.per_clause import run_per_clause_loo_cached  # noqa: E402
 from core.blocks.population_flows import compute_population_flows  # noqa: E402
+from core.blocks.timeline import (  # noqa: E402
+    compute_commencement_ramp,
+    compute_growth_index,
+    compute_in_force_path,
+    scale_series,
+)
 from core.templates.base import CORE_HORIZON_YEARS, CORE_MC_DRAWS, CORE_MC_SEED  # noqa: E402
 from core.templates.compliance_burden import run_compliance_burden  # noqa: E402
 from packages.migration.config import (  # noqa: E402
@@ -44,7 +50,7 @@ from packages.migration.config import (  # noqa: E402
 )
 
 # Kept on one line: the frozen recipe-rule test reads this registration line by line.
-CLAUSE_SAVING_FUNCS = ("build_clause1_lmt_entities",)
+CLAUSE_SAVING_FUNCS = ("build_clause1_lmt_entities", "unbooked_rebalance_persons")
 
 FLOW_KEYS = ["fiscal_nom_b", "output_b", "labour_b", "own_income_b", "population_delta"]
 
@@ -54,12 +60,27 @@ def build_clause1_lmt_entities(arr_temp_skilled: float, tier1_share: float) -> f
     return arr_temp_skilled * tier1_share
 
 
+def unbooked_rebalance_persons(persons: float, unbooked_share: float) -> float:
+    """Registered clause-saving helper: the part of Schedule 2's rebalance the Budget has not already booked."""
+    return persons * unbooked_share
+
+
+def package_timeline(inputs: dict, horizon: int) -> dict:
+    """Financial years and share in force, from the costing and commencement dates (core.blocks.timeline)."""
+    pol = inputs["policy"]
+    return compute_in_force_path(
+        as_of=date.fromisoformat(pol["costing_date"].provenance["iso_date"]),
+        commencement=date.fromisoformat(pol["commencement_date"].provenance["iso_date"]),
+        horizon_years=horizon,
+    )
+
+
 def schedule2_cohorts(draw: dict[str, float], parent_contribution_aud: float) -> list[dict]:
     """Schedule 2 as signed cohort changes for the general `population_flows` block (no arithmetic here)."""
     return [
         {
             "name": "rebalanced_skilled_arrivals",
-            "persons": draw["skilled_rebalance_delta_persons"],
+            "persons": unbooked_rebalance_persons(draw["skilled_rebalance_delta_persons"], draw["unbooked_skill_shift_share"]),
             "net_fiscal_per_person_aud": draw["net_fiscal_gain_per_rebalanced_skilled_aud"],
             "resident_spillover_per_person_aud": draw["existing_resident_complementarity_per_skilled_aud"],
             "own_income_per_person_aud": draw["newcomer_avg_earnings_skilled_aud"],
@@ -96,7 +117,11 @@ def evaluate_migration_point(
     c3_unit = MECHANISMS[2]["clause_unit"]
 
     ramp_sr = min(draw["ramp_sr_share"], draw["ramp_lr_share"])
-    ramp_path = compute_behavioural_ramp(ramp_sr, draw["ramp_lr_share"], horizon)
+    in_force = package_timeline(inputs, horizon)["in_force"]
+    # Behaviour starts at commencement; nothing is booked before it (Gate 11).
+    ramp_path = compute_commencement_ramp(ramp_sr, draw["ramp_lr_share"], in_force)
+    # Per-person fiscal amounts grow with nominal wages (Budget WPI forecast), not flat.
+    wage_index = compute_growth_index(src["wpi_growth"].central, horizon)
 
     contributions: list[dict[str, list[float]]] = []
     micro: dict[str, float] = {}
@@ -118,10 +143,9 @@ def evaluate_migration_point(
                 "meb_rate": draw["meb_rate"],
             }
         )
-        c1_priv = [cb_out["micro_diagnostics"]["private_compliance_saving_b"] for _ in range(horizon)]
-        contributions.append(
-            {"fiscal_nom_b": cb_out["budget_impact"]["central"]["net_fiscal_nom_saving_b"], "output_b": c1_priv}
-        )
+        c1_priv = scale_series([cb_out["micro_diagnostics"]["private_compliance_saving_b"] for _ in range(horizon)], in_force)
+        c1_fiscal = scale_series(scale_series(cb_out["budget_impact"]["central"]["net_fiscal_nom_saving_b"], in_force), wage_index)
+        contributions.append({"fiscal_nom_b": c1_fiscal, "output_b": c1_priv})
         micro["lmt_touchpoints_delta"] = cb_out["micro_diagnostics"]["touchpoints_delta"]
         micro["clause1_private_saving_yr1_b"] = c1_priv[0]
 
@@ -133,7 +157,7 @@ def evaluate_migration_point(
         )
         contributions.append(
             {
-                "fiscal_nom_b": pf["fiscal_nom_b"],
+                "fiscal_nom_b": scale_series(pf["fiscal_nom_b"], wage_index),
                 "labour_b": pf["resident_spillover_b"],
                 "own_income_b": pf["own_income_b"],
                 "population_delta": pf["population_delta"],
@@ -147,7 +171,7 @@ def evaluate_migration_point(
     if c3_unit not in disabled:
         before_cap = combine_clause_flows(contributions, keys=FLOW_KEYS, horizon=horizon)
         capped = compute_capacity_cap(
-            baseline_demand=src["nom_total_base"].central,
+            baseline_demand=src["nom_budget_forecast"].central,
             demand_change_path=before_cap["population_delta"],
             capacity=draw["dwelling_capacity_nom"],
             excess_removed_share=inputs["policy"]["capacity_trigger_excess_removed_share"].central,
@@ -163,7 +187,9 @@ def evaluate_migration_point(
             ],
             ramp_path=ramp_path,
         )
-        contributions.append({"fiscal_nom_b": throttled["fiscal_nom_b"], "population_delta": throttled["population_delta"]})
+        contributions.append(
+            {"fiscal_nom_b": scale_series(throttled["fiscal_nom_b"], wage_index), "population_delta": throttled["population_delta"]}
+        )
         micro["clause3_throttled_persons_steady"] = capped["steady_removed"]
 
     flows = combine_clause_flows(contributions, keys=FLOW_KEYS, horizon=horizon)
@@ -171,7 +197,7 @@ def evaluate_migration_point(
     # Housing congestion is an effect of the package's total population change, whichever
     # schedule causes it; leave-one-out attributes it between schedules.
     cc = compute_capacity_congestion(
-        baseline_demand=src["nom_total_base"].central,
+        baseline_demand=src["nom_budget_forecast"].central,
         demand_change_path=flows["population_delta"],
         capacity=draw["dwelling_capacity_nom"],
         cost_per_excess_unit_aud=draw["housing_congestion_cost_per_excess_aud"],
@@ -228,6 +254,7 @@ def run_migration_package(*, root: Path = ROOT, draws: int = CORE_MC_DRAWS) -> d
         "housing_congestion_cost_per_excess_aud": assump["housing_congestion_cost_per_excess_aud"],
         "ramp_sr_share": assump["ramp_sr_share"],
         "ramp_lr_share": assump["ramp_lr_share"],
+        "unbooked_skill_shift_share": assump["unbooked_skill_shift_share"],
     }
     central_draw = {k: b.central for k, b in sampled_bands.items()}
     correlations = {
@@ -279,6 +306,7 @@ def run_migration_package(*, root: Path = ROOT, draws: int = CORE_MC_DRAWS) -> d
         },
         "per_clause": loo["clauses"],
         "per_clause_interaction_residual_gni_b": loo["interaction_residual_gni_b"],
+        "timeline": package_timeline(inputs, CORE_HORIZON_YEARS),
         "diagnostics": central_out["diagnostics"],
         "micro_diagnostics": central_out["micro_diagnostics"],
         "inputs": {
@@ -289,6 +317,11 @@ def run_migration_package(*, root: Path = ROOT, draws: int = CORE_MC_DRAWS) -> d
             "dropped_legacy_parameters": DROPPED_LEGACY_PARAMETERS,
         },
         "hand_coded_report": [
+            {
+                "item": "unbooked_rebalance_persons (single multiplication of the rebalance by the unbooked share)",
+                "reason": "Additionality netting of Schedule 2 against the Budget's Skill-stream measure; one operation, registered.",
+                "proposed_general_work": "An additionality option on population_flows cohorts (persons x unbooked share).",
+            },
             {
                 "item": "build_clause1_lmt_entities (single multiplication of arrivals x eligible share)",
                 "reason": "Packages cannot multiply two floats outside registered CLAUSE_SAVING_FUNCS; trivial eligibility scaling could be handled by a general scale/share block.",

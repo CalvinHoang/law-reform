@@ -1,5 +1,14 @@
 {
   "notes_on_clauses": {
+    "Section 1": {
+      "explanation": "Gives the Act its short title, so it can be cited as the Migration Amendment Act once enacted."
+    },
+    "Section 2": {
+      "explanation": "The Act commences on {{p:commencement_date|date}}, the start of a financial year, because grant caps, the payroll match and the parent contribution are administered by financial year. A later Royal Assent moves commencement to the start of the next financial year rather than part-way through a year, and no saving is costed before commencement."
+    },
+    "Section 3": {
+      "explanation": "Gives the Schedules effect: each Schedule item amends the Migration Act or Regulations as it states."
+    },
     "Schedule 1": {
       "overview": "Schedule 1 removes labour market testing for the highest-paid employer nominations and replaces documentary pre-approval with an after-the-fact wage check against payroll data the employer already reports.",
       "items": {
@@ -164,50 +173,69 @@
     "issues": {
       "automated_decisions": [
         {
-          "units": ["Schedule 1"],
+          "units": [
+            "Schedule 1"
+          ],
           "response": "Wage verification is a data match, not a decision: a mismatch starts the existing compliance process under the sponsorship obligations, where an officer decides and the sponsor can respond before any sanction."
         },
         {
-          "units": ["Schedule 3"],
+          "units": [
+            "Schedule 3"
+          ],
           "response": "The cap is calculated by formula from two published ABS series, so no officer exercises discretion over its size; the calculation and its inputs must be published so anyone can check it, which is more transparent than a ministerial determination under section 85."
         }
       ],
       "privacy_and_information": [
         {
-          "units": ["Schedule 1"],
+          "units": [
+            "Schedule 1"
+          ],
           "response": "Payroll data reported to the tax office are matched only for exempt nominations and only for the nominee's earnings in the nominated role; disclosure is authorised by the item and remains subject to existing taxation secrecy provisions."
         }
       ],
       "delegated_legislation": [
         {
-          "units": ["Schedule 2"],
+          "units": [
+            "Schedule 2"
+          ],
           "response": "The contribution amount is set in the Bill and indexed; the regulations prescribe only how it is paid and refunded, which is administrative detail suited to disallowable regulations."
         }
       ],
       "review_rights": [
         {
-          "units": ["Schedule 2"],
+          "units": [
+            "Schedule 2"
+          ],
           "response": "A visa refused because the contribution is unpaid is refused under the existing criteria, so the existing review pathway applies unchanged; the Bill adds no new non-reviewable decision."
         },
         {
-          "units": ["Schedule 3"],
+          "units": [
+            "Schedule 3"
+          ],
           "response": "When the formula cap is reached, section 86 stops further grants in the year and sections 88 and 89 provide that this is neither a refusal nor a failure to decide. There is therefore no individual decision to review; the applicant's application stays on hand for the next year."
         }
       ],
       "fees_and_charges": [
         {
-          "units": ["Schedule 2"],
+          "units": [
+            "Schedule 2"
+          ],
           "response": "The parent contribution is a charge set by the Bill itself, not by regulation, and is calculated to recover an expected public cost; it should be imposed by a separate charges Act if drafting counsel advises that it is a tax for section 55 of the Constitution."
         }
       ],
       "parliamentary_oversight": [
         {
-          "units": ["Schedule 3"],
+          "units": [
+            "Schedule 3"
+          ],
           "response": "The trigger relies on ABS series as published from time to time, an incorporation by reference of material outside Parliament's control. The series are produced by an independent statutory agency under its own Act, and section 85A names them precisely, so the risk of manipulation is low."
         }
       ]
     },
     "review_rights": {
+      "Bill sections": {
+        "no_decision_reason": "The short title, commencement and Schedules provisions create no power and no decision about any person; commencement is fixed by date, not by Proclamation or ministerial choice."
+      },
       "Schedule 1": {
         "decisions": [
           {
@@ -241,7 +269,9 @@
     "dispositions": {},
     "other_intergovernmental_dependencies": [
       {
-        "units": ["Schedule 3"],
+        "units": [
+          "Schedule 3"
+        ],
         "dependency": "The trigger's capacity measure is dwelling completions, which depend on State and Territory planning and land release.",
         "treatment": "No agreement is needed for the Commonwealth to apply the formula, but States that approve more housing raise the cap automatically; the formula therefore gives States a migration dividend for supply without any intergovernmental agreement."
       }

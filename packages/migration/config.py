@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from core.data_entry import assumption, band_from_bounds, convention, derive, get, policy
+from core.data_entry import assumption, band_from_bounds, convention, derive, get, policy, policy_date, structural
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -25,6 +25,16 @@ MECHANISMS: list[dict] = [
         "recipe": "compliance_burden",
         "theory_codes": ["M1", "M7", "D3"],
         "sections": ["140E", "140GB", "140GBA"],
+        "additionality": {
+            "booked_sources": ["budget_2026_27_bp2"],
+            "search_terms": ["labour market testing", "Single Touch Payroll", "employer sponsored", "Skills in Demand"],
+            "overlap": "none",
+            "reason": (
+                "No Budget measure removes labour market testing or changes employer nomination evidence. The only hit, "
+                "Budget Paper No. 2 line 5993, extends Single Touch Payroll data sharing for child support assessments; "
+                "it is a different use of the same payroll data and books no migration saving, so nothing is netted."
+            ),
+        },
         "losers": [
             {
                 "group": "Migration agents and LMT recruitment intermediaries",
@@ -39,6 +49,17 @@ MECHANISMS: list[dict] = [
         "block": "flows_to_gni",
         "theory_codes": ["M2", "M6", "M7", "C1"],
         "sections": ["31", "45", "140ZM"],
+        "additionality": {
+            "booked_sources": ["budget_2026_27_bp2"],
+            "search_terms": ["Skill stream", "points test", "parent visa", "Contributory Parent"],
+            "overlap": "partial",
+            "netted_by": "unbooked_skill_shift_share",
+            "reason": (
+                "Budget Paper No. 2 lines 636-650 set the 2026-27 permanent program with most places in the Skill stream "
+                "and reform the points test toward higher-skilled migrants. That books part of the shift Schedule 2 makes, "
+                "so only the unbooked share of the skilled rebalance is counted. No measure prices parent visas."
+            ),
+        },
         "losers": [
             {
                 "group": "Prospective parent-visa applicants facing actuarial fiscal contribution",
@@ -53,6 +74,17 @@ MECHANISMS: list[dict] = [
         "block": "flows_to_gni",
         "theory_codes": ["M1", "M6", "M8", "D1"],
         "sections": ["85"],
+        "additionality": {
+            "booked_sources": ["budget_2026_27_bp2", "budget_2026_27_bp1_bs2"],
+            "search_terms": ["net overseas migration", "Working Holiday Maker", "student visa"],
+            "overlap": "partial",
+            "netted_by": "nom_budget_forecast",
+            "reason": (
+                "The Budget already forecasts net overseas migration falling to 225,000 a year (Statement 2 lines 580 and 594), "
+                "through the planning level, Working Holiday Maker ballots and student-visa scrutiny in Budget Paper No. 2 "
+                "lines 636-652. The trigger is costed against that forecast path, so it only removes migration above it."
+            ),
+        },
         "losers": [
             {
                 "group": "Urban landowners and rent-seeking congestion beneficiaries",
@@ -165,6 +197,33 @@ def load_migration_inputs(*, root: Path = ROOT) -> dict:
         root=root,
     )
     cpi = derive("sum", [cpi_whole, cpi_half_num], unit="annual_rate")
+    # Nominal growth of per-person fiscal amounts: Wage Price Index forecast for 2026-27 (3 1/2 per
+    # cent), Budget 2026-27 Statement 2 Table 2.1. Taxes paid and the cost of public services both
+    # move with nominal wages, so per-person amounts grow at this rate instead of staying flat.
+    wpi_whole = get(
+        "budget_2026_27_bp1_bs2",
+        {"type": "regex", "pattern": r"Wage price index\(f\)\s+3\.4\s+3 1/4\s+(\d+) 1/2", "scale": 0.01},
+        unit="annual_rate",
+        root=root,
+    )
+    wpi_half_num = get(
+        "budget_2026_27_bp1_bs2",
+        {"type": "regex", "pattern": r"Wage price index\(f\)\s+3\.4\s+3 1/4\s+3 (\d+)/2", "scale": 0.005},
+        unit="annual_rate",
+        root=root,
+    )
+    wpi_growth = derive("sum", [wpi_whole, wpi_half_num], unit="annual_rate")
+    # Budget baseline for net overseas migration once the package is in force: 225,000 a year
+    # from 2027-28 (Statement 2 Table 2.1 and note (i), "forecast to be 225,000 in 2028-29 and
+    # 2029-30"). The Budget's planning levels, WHM ballots and student-visa scrutiny (Budget Paper
+    # No. 2) already bring migration down to this path, so the package is costed against it, not
+    # against the higher ABS outcome.
+    nom_budget_forecast = get(
+        "budget_2026_27_bp1_bs2",
+        {"type": "regex", "pattern": r"Net overseas migration is forecast to be ([\d,]+) in 2028"},
+        unit="persons_per_year",
+        root=root,
+    )
 
     meb_low_cao = get(
         "twp2015_01_cao_et_al_2015",
@@ -290,6 +349,31 @@ def load_migration_inputs(*, root: Path = ROOT) -> dict:
         rationale="Annualised Home Affairs / ATO STP interface build and maintenance cost ($15M-$45M/yr).",
         no_source_reason="No published PBO costing of an ATO-Home Affairs STP nomination verification link.",
     )
+
+    # Additionality (Gate 12): the 2026-27 Budget sets the permanent program at a Skill-stream
+    # majority and reforms the points test toward higher-skilled migrants (Budget Paper No. 2
+    # lines 636-650). Part of Schedule 2's shift toward high-wage entrants is therefore booked.
+    booked_skill_shift_share = assumption(
+        "booked_skill_shift_share",
+        low=0.1,
+        central=0.3,
+        high=0.5,
+        unit="share_of_schedule2_rebalance",
+        expires="2027-12-31",
+        rationale=(
+            "Share of Schedule 2's skilled rebalance that the Budget's Skill-stream allocation and points-test reform "
+            "already deliver. The Budget measure sets one year's planning level and selects within the points-tested "
+            "stream; Schedule 2 changes selection across all employer and temporary streams for ten years, so most "
+            "of the shift is additional."
+        ),
+        no_source_reason="Budget Paper No. 2 does not publish the expected change in the wage mix of entrants from the measure.",
+    )
+    no_overlap_full = structural(
+        "full_share",
+        value=1,
+        reason="A share of a whole is measured against one: the unbooked part of the rebalance is one minus the booked share.",
+    )
+    unbooked_skill_shift_share = derive("subtract", [no_overlap_full, booked_skill_shift_share], unit="share_of_schedule2_rebalance")
 
     # Clause 2: Skilled rebalance & actuarial parent contribution
     skilled_rebalance_delta_persons = assumption(
@@ -465,6 +549,23 @@ def load_migration_inputs(*, root: Path = ROOT) -> dict:
         ),
         no_source_reason="No official convention for the deferral horizon; band is a judgement around the former default.",
     )
+    # Dates (Gate 11): figures are as at the costing date; the Bill commences at the start of the
+    # first full financial year after it could pass, so nothing is booked for 2026-27.
+    costing_date = policy_date(
+        "costing_date",
+        value="2026-12-20",
+        enacted_by="Explanatory Memorandum financial impact statement (costing date)",
+        rationale="Date the package's sources were ingested and the figures are as at.",
+    )
+    commencement_date = policy_date(
+        "commencement_date",
+        value="2027-07-01",
+        enacted_by="Bill section 2 (Commencement)",
+        rationale=(
+            "Start of the 2027-28 financial year: a Bill introduced in 2027 cannot pass and be administered "
+            "earlier, and Home Affairs grant caps and payroll matching run by financial year."
+        ),
+    )
     # Policy parameters the Bill enacts (Run 4 item 5). bill.md / explanatory_memorandum.md
     # render these through results.json (inputs.policy), so the Bill and the model read
     # one value each.
@@ -563,6 +664,8 @@ def load_migration_inputs(*, root: Path = ROOT) -> dict:
             "inc_family": inc_family,
             "inc_humanitarian": inc_humanitarian,
             "inc_total_pop": inc_total_pop,
+            "wpi_growth": wpi_growth,
+            "nom_budget_forecast": nom_budget_forecast,
         },
         "assumptions": {
             "tier1_lmt_exempt_share": tier1_lmt_exempt_share,
@@ -586,6 +689,8 @@ def load_migration_inputs(*, root: Path = ROOT) -> dict:
             "real_borrowing_rate": real_borrowing_rate,
             "offshore_debt_share": offshore_debt_share,
             "debt_deferral_years": debt_deferral_years,
+            "booked_skill_shift_share": booked_skill_shift_share,
+            "unbooked_skill_shift_share": unbooked_skill_shift_share,
         },
         "policy": {
             "parent_fiscal_contribution_aud": parent_fiscal_contribution_aud,
@@ -597,5 +702,7 @@ def load_migration_inputs(*, root: Path = ROOT) -> dict:
             "fiscal_closure_tax_cut_share": closure_tax_cut_share,
             "fiscal_closure_debt_repay_share": closure_debt_repay_share,
             "fiscal_closure_spending_share": closure_spending_share,
+            "costing_date": costing_date,
+            "commencement_date": commencement_date,
         },
     }

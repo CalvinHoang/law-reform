@@ -56,6 +56,7 @@ FORMATS = {
     "num": lambda v: f"{v:,.6g}" if abs(v) < 1e6 else f"{v:,.0f}",
     "x2": lambda v: f"{v:.2f}x",
     "pct0": lambda v: f"{v * 100:.0f}%",
+    "pct1": lambda v: f"{v * 100:.1f}%",
     "pct2": lambda v: f"{v:.2f}%",
     "pct4": lambda v: f"{v:.4f}%",
     "spct2": lambda v: _signed(round(v, 2), f"{abs(v):.2f}%"),
