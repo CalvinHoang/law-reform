@@ -579,7 +579,7 @@
           "kind": "sourced",
           "source_id": "abs_34070do004_t4_1",
           "source_sha256": "a68e709c8151dac2bd15fc93cc3b06c97c0338c531b59e91d990636e009d09b8",
-          "reference_period": "2026-12-01",
+          "reference_period": "2026-06-30",
           "location": {
             "type": "csv_cell",
             "row": 32,
@@ -598,7 +598,7 @@
           "kind": "sourced",
           "source_id": "abs_34070do004_t4_1",
           "source_sha256": "a68e709c8151dac2bd15fc93cc3b06c97c0338c531b59e91d990636e009d09b8",
-          "reference_period": "2026-12-01",
+          "reference_period": "2026-06-30",
           "location": {
             "type": "csv_cell",
             "row": 49,
@@ -621,7 +621,7 @@
               "kind": "sourced",
               "source_id": "abs_34070do004_t4_1",
               "source_sha256": "a68e709c8151dac2bd15fc93cc3b06c97c0338c531b59e91d990636e009d09b8",
-              "reference_period": "2026-12-01",
+              "reference_period": "2026-06-30",
               "location": {
                 "type": "csv_cell",
                 "row": 32,
@@ -634,7 +634,7 @@
               "kind": "sourced",
               "source_id": "abs_34070do004_t4_1",
               "source_sha256": "a68e709c8151dac2bd15fc93cc3b06c97c0338c531b59e91d990636e009d09b8",
-              "reference_period": "2026-12-01",
+              "reference_period": "2026-06-30",
               "location": {
                 "type": "csv_cell",
                 "row": 49,
@@ -655,7 +655,7 @@
           "kind": "sourced",
           "source_id": "abs_34070do004_t4_1",
           "source_sha256": "a68e709c8151dac2bd15fc93cc3b06c97c0338c531b59e91d990636e009d09b8",
-          "reference_period": "2026-12-01",
+          "reference_period": "2026-06-30",
           "location": {
             "type": "csv_cell",
             "row": 17,
@@ -674,7 +674,7 @@
           "kind": "sourced",
           "source_id": "abs_34070do004_t4_1",
           "source_sha256": "a68e709c8151dac2bd15fc93cc3b06c97c0338c531b59e91d990636e009d09b8",
-          "reference_period": "2026-12-01",
+          "reference_period": "2026-06-30",
           "location": {
             "type": "csv_cell",
             "row": 34,
@@ -697,7 +697,7 @@
               "kind": "sourced",
               "source_id": "abs_34070do004_t4_1",
               "source_sha256": "a68e709c8151dac2bd15fc93cc3b06c97c0338c531b59e91d990636e009d09b8",
-              "reference_period": "2026-12-01",
+              "reference_period": "2026-06-30",
               "location": {
                 "type": "csv_cell",
                 "row": 17,
@@ -710,7 +710,7 @@
               "kind": "sourced",
               "source_id": "abs_34070do004_t4_1",
               "source_sha256": "a68e709c8151dac2bd15fc93cc3b06c97c0338c531b59e91d990636e009d09b8",
-              "reference_period": "2026-12-01",
+              "reference_period": "2026-06-30",
               "location": {
                 "type": "csv_cell",
                 "row": 34,
@@ -731,7 +731,7 @@
           "kind": "sourced",
           "source_id": "abs_34070do004_t4_1",
           "source_sha256": "a68e709c8151dac2bd15fc93cc3b06c97c0338c531b59e91d990636e009d09b8",
-          "reference_period": "2026-12-01",
+          "reference_period": "2026-06-30",
           "location": {
             "type": "csv_cell",
             "row": 25,
@@ -750,7 +750,7 @@
           "kind": "sourced",
           "source_id": "abs_34070do004_t4_1",
           "source_sha256": "a68e709c8151dac2bd15fc93cc3b06c97c0338c531b59e91d990636e009d09b8",
-          "reference_period": "2026-12-01",
+          "reference_period": "2026-06-30",
           "location": {
             "type": "csv_cell",
             "row": 42,
@@ -773,7 +773,7 @@
               "kind": "sourced",
               "source_id": "abs_34070do004_t4_1",
               "source_sha256": "a68e709c8151dac2bd15fc93cc3b06c97c0338c531b59e91d990636e009d09b8",
-              "reference_period": "2026-12-01",
+              "reference_period": "2026-06-30",
               "location": {
                 "type": "csv_cell",
                 "row": 25,
@@ -786,7 +786,7 @@
               "kind": "sourced",
               "source_id": "abs_34070do004_t4_1",
               "source_sha256": "a68e709c8151dac2bd15fc93cc3b06c97c0338c531b59e91d990636e009d09b8",
-              "reference_period": "2026-12-01",
+              "reference_period": "2026-06-30",
               "location": {
                 "type": "csv_cell",
                 "row": 42,
@@ -815,7 +815,7 @@
                   "kind": "sourced",
                   "source_id": "abs_34070do004_t4_1",
                   "source_sha256": "a68e709c8151dac2bd15fc93cc3b06c97c0338c531b59e91d990636e009d09b8",
-                  "reference_period": "2026-12-01",
+                  "reference_period": "2026-06-30",
                   "location": {
                     "type": "csv_cell",
                     "row": 17,
@@ -828,7 +828,7 @@
                   "kind": "sourced",
                   "source_id": "abs_34070do004_t4_1",
                   "source_sha256": "a68e709c8151dac2bd15fc93cc3b06c97c0338c531b59e91d990636e009d09b8",
-                  "reference_period": "2026-12-01",
+                  "reference_period": "2026-06-30",
                   "location": {
                     "type": "csv_cell",
                     "row": 34,
@@ -847,7 +847,7 @@
                   "kind": "sourced",
                   "source_id": "abs_34070do004_t4_1",
                   "source_sha256": "a68e709c8151dac2bd15fc93cc3b06c97c0338c531b59e91d990636e009d09b8",
-                  "reference_period": "2026-12-01",
+                  "reference_period": "2026-06-30",
                   "location": {
                     "type": "csv_cell",
                     "row": 25,
@@ -860,7 +860,7 @@
                   "kind": "sourced",
                   "source_id": "abs_34070do004_t4_1",
                   "source_sha256": "a68e709c8151dac2bd15fc93cc3b06c97c0338c531b59e91d990636e009d09b8",
-                  "reference_period": "2026-12-01",
+                  "reference_period": "2026-06-30",
                   "location": {
                     "type": "csv_cell",
                     "row": 42,
@@ -887,7 +887,7 @@
               "kind": "sourced",
               "source_id": "abs_34070do004_t4_1",
               "source_sha256": "a68e709c8151dac2bd15fc93cc3b06c97c0338c531b59e91d990636e009d09b8",
-              "reference_period": "2026-12-01",
+              "reference_period": "2026-06-30",
               "location": {
                 "type": "csv_cell",
                 "row": 16,
@@ -900,7 +900,7 @@
               "kind": "sourced",
               "source_id": "abs_34070do004_t4_1",
               "source_sha256": "a68e709c8151dac2bd15fc93cc3b06c97c0338c531b59e91d990636e009d09b8",
-              "reference_period": "2026-12-01",
+              "reference_period": "2026-06-30",
               "location": {
                 "type": "csv_cell",
                 "row": 33,
@@ -925,7 +925,7 @@
               "kind": "sourced",
               "source_id": "abs_34070do004_t4_1",
               "source_sha256": "a68e709c8151dac2bd15fc93cc3b06c97c0338c531b59e91d990636e009d09b8",
-              "reference_period": "2026-12-01",
+              "reference_period": "2026-06-30",
               "location": {
                 "type": "csv_cell",
                 "row": 18,
@@ -938,7 +938,7 @@
               "kind": "sourced",
               "source_id": "abs_34070do004_t4_1",
               "source_sha256": "a68e709c8151dac2bd15fc93cc3b06c97c0338c531b59e91d990636e009d09b8",
-              "reference_period": "2026-12-01",
+              "reference_period": "2026-06-30",
               "location": {
                 "type": "csv_cell",
                 "row": 35,
@@ -959,7 +959,7 @@
           "kind": "sourced",
           "source_id": "abs_msodc01_t3b",
           "source_sha256": "1deb00c1f300dec37b40180441a619fbfe7c7c9de4850f6cfb00592dc0449b6f",
-          "reference_period": "2026-12-01",
+          "reference_period": "2024-06-30",
           "location": {
             "type": "csv_cell",
             "row": 60,
@@ -978,7 +978,7 @@
           "kind": "sourced",
           "source_id": "abs_msodc01_t3b",
           "source_sha256": "1deb00c1f300dec37b40180441a619fbfe7c7c9de4850f6cfb00592dc0449b6f",
-          "reference_period": "2026-12-01",
+          "reference_period": "2024-06-30",
           "location": {
             "type": "csv_cell",
             "row": 69,
@@ -997,7 +997,7 @@
           "kind": "sourced",
           "source_id": "abs_msodc01_t3b",
           "source_sha256": "1deb00c1f300dec37b40180441a619fbfe7c7c9de4850f6cfb00592dc0449b6f",
-          "reference_period": "2026-12-01",
+          "reference_period": "2024-06-30",
           "location": {
             "type": "csv_cell",
             "row": 78,
@@ -1016,7 +1016,7 @@
           "kind": "sourced",
           "source_id": "abs_msodc01_t3b",
           "source_sha256": "1deb00c1f300dec37b40180441a619fbfe7c7c9de4850f6cfb00592dc0449b6f",
-          "reference_period": "2026-12-01",
+          "reference_period": "2024-06-30",
           "location": {
             "type": "csv_cell",
             "row": 96,

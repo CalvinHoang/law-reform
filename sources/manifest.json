@@ -639,7 +639,11 @@
       "size_bytes": 540284,
       "effective_date": "2026-11-27",
       "ingested_at": "2026-12-20T05:25:34.814611+00:00",
-      "update_mode": "semi"
+      "update_mode": "semi",
+      "release_cadence": "as_amended",
+      "reference_period": "2026-11-27",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "migration_act_1958_vol2",
@@ -653,7 +657,11 @@
       "size_bytes": 606233,
       "effective_date": "2026-11-27",
       "ingested_at": "2026-12-20T05:25:35.565166+00:00",
-      "update_mode": "semi"
+      "update_mode": "semi",
+      "release_cadence": "as_amended",
+      "reference_period": "2026-11-27",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "migration_regs_1994_vol1",
@@ -667,7 +675,11 @@
       "size_bytes": 742556,
       "effective_date": "2026-12-05",
       "ingested_at": "2026-12-20T05:25:36.345780+00:00",
-      "update_mode": "semi"
+      "update_mode": "semi",
+      "release_cadence": "as_amended",
+      "reference_period": "2026-12-05",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "admin_judicial_review_act_2026",
@@ -682,7 +694,11 @@
       "effective_date": "2026-11-26",
       "ingested_at": "2026-12-20T05:25:36.478735+00:00",
       "update_mode": "one_off",
-      "review_by": "2028-12-01"
+      "review_by": "2028-12-01",
+      "release_cadence": "as_amended",
+      "reference_period": "2026-11-26",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "abs_34070do004_t4_2",
@@ -696,7 +712,11 @@
       "size_bytes": 7658,
       "effective_date": "2026-12-01",
       "ingested_at": "2026-12-20T05:25:36.509124+00:00",
-      "update_mode": "semi"
+      "update_mode": "semi",
+      "release_cadence": "annual",
+      "reference_period": "2026-06-30",
+      "next_expected_release": "2027-12-15",
+      "max_age_months": 18
     },
     {
       "id": "abs_msodc01_t3b",
@@ -710,7 +730,11 @@
       "size_bytes": 10989,
       "effective_date": "2026-12-01",
       "ingested_at": "2026-12-20T05:25:36.547507+00:00",
-      "update_mode": "semi"
+      "update_mode": "semi",
+      "release_cadence": "annual",
+      "reference_period": "2024-06-30",
+      "next_expected_release": "2027-12-31",
+      "max_age_months": 36
     },
     {
       "id": "abs_34070do004_t4_1",
@@ -724,7 +748,11 @@
       "size_bytes": 8041,
       "effective_date": "2026-12-01",
       "ingested_at": "2026-12-20T05:25:59.718387+00:00",
-      "update_mode": "semi"
+      "update_mode": "semi",
+      "release_cadence": "annual",
+      "reference_period": "2026-06-30",
+      "next_expected_release": "2027-12-15",
+      "max_age_months": 18
     }
   ],
   "extractor_versions": {

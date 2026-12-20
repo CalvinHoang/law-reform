@@ -25,7 +25,7 @@ import re
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Callable
 
@@ -88,6 +88,10 @@ def fetch_and_hash_source(
     effective_date: str | None = None,
     update_mode: str = "semi",
     review_by: str | None = None,
+    release_cadence: str | None = None,
+    reference_period: str | None = None,
+    next_expected_release: str | None = None,
+    max_age_months: float | None = None,
     root: Path = ROOT,
 ) -> dict:
     """
@@ -96,13 +100,28 @@ def fetch_and_hash_source(
     in `sources/manifest.json`.
 
     Every manifest entry carries an `update_mode` (auto / semi / manual / one_off);
-    a `one_off` source must also carry a `review_by` date. Both are validated here so
-    an ingested source can never be written without them.
+    a `one_off` source must also carry a `review_by` date; and every source carries the
+    currency metadata (`release_cadence`, `reference_period`, `next_expected_release`,
+    `max_age_months`) that `ingest_sources.py --check-currency` requires. All are validated
+    here so an ingested source can never be written without them.
     """
     if update_mode not in VALID_UPDATE_MODES:
         raise ValueError(f"update_mode must be one of {sorted(VALID_UPDATE_MODES)}, got {update_mode!r}")
     if update_mode == "one_off" and not review_by:
         raise ValueError("update_mode='one_off' requires a review_by date")
+    currency = {
+        "release_cadence": release_cadence,
+        "reference_period": reference_period,
+        "next_expected_release": next_expected_release,
+        "max_age_months": max_age_months,
+    }
+    missing_currency = sorted(k for k, v in currency.items() if v in (None, ""))
+    if missing_currency:
+        raise ValueError(
+            f"Currency metadata required for every source (checked by ingest_sources.py --check-currency): missing {missing_currency}"
+        )
+    for k in ("reference_period", "next_expected_release"):
+        date.fromisoformat(str(currency[k]))
     raw_dir = root / "sources" / "raw"
     ext_dir = root / "sources" / "extracted"
     manifest_path = root / "sources" / "manifest.json"
@@ -159,6 +178,7 @@ def fetch_and_hash_source(
         "effective_date": effective_date,
         "ingested_at": datetime.now(timezone.utc).isoformat(),
         "update_mode": update_mode,
+        **currency,
     }
     if review_by:
         entry["review_by"] = review_by
@@ -458,6 +478,10 @@ def main() -> int:
     p_fetch.add_argument("--effective-date", default=None)
     p_fetch.add_argument("--update-mode", default="semi", choices=sorted(VALID_UPDATE_MODES))
     p_fetch.add_argument("--review-by", default=None, help="Required when --update-mode one_off")
+    p_fetch.add_argument("--release-cadence", required=True, help="e.g. as_amended, annual, quarterly, irregular")
+    p_fetch.add_argument("--reference-period", required=True, help="ISO date the data or compilation refers to")
+    p_fetch.add_argument("--next-expected-release", required=True, help="ISO date")
+    p_fetch.add_argument("--max-age-months", required=True, type=float)
 
     p_split = sub.add_parser("split", help="Split an extracted Act text into sections")
     p_split.add_argument("act_path", type=Path)
@@ -490,6 +514,10 @@ def main() -> int:
             effective_date=args.effective_date,
             update_mode=args.update_mode,
             review_by=args.review_by,
+            release_cadence=args.release_cadence,
+            reference_period=args.reference_period,
+            next_expected_release=args.next_expected_release,
+            max_age_months=args.max_age_months,
         )
         print(json.dumps(entry, indent=2))
         return 0

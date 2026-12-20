@@ -95,6 +95,14 @@ def test_law_tools_seeded_failures_missing_dangling_and_collision():
     )
 
 
+CURRENCY = {
+    "release_cadence": "as_amended",
+    "reference_period": "2026-11-27",
+    "next_expected_release": "2027-07-01",
+    "max_age_months": 24,
+}
+
+
 def test_law_tools_fetch_local_hash_and_skeleton(tmp_path: Path):
     sample = tmp_path / "demo_act.txt"
     sample.write_text(SYNTHETIC_TWO_SECTION_ACT, encoding="utf-8")
@@ -103,6 +111,7 @@ def test_law_tools_fetch_local_hash_and_skeleton(tmp_path: Path):
         title="Demo Reform Act 2026",
         register_id="C2026A99999",
         local_raw_path=sample,
+        **CURRENCY,
         root=tmp_path,
     )
     assert entry["sha256"] == hashlib.sha256(sample.read_bytes()).hexdigest()
@@ -295,16 +304,22 @@ def test_check_package_seeded_failure_6_unhashed_source_and_uncited_section(tmp_
     assert any("Gate 6" in e and "999" in e for e in errs)
 
 
-def test_law_tools_fetch_requires_update_mode_and_review_by(tmp_path: Path):
+def test_law_tools_fetch_requires_update_mode_review_by_and_currency(tmp_path: Path):
     """Seeded failures: an ingested source cannot reach the manifest without a valid
-    update_mode, and a one_off source cannot reach it without a review_by date."""
+    update_mode, a one_off source without a review_by date, or any source without the
+    currency metadata that ingest_sources.py --check-currency requires."""
     sample = tmp_path / "demo_act.txt"
     sample.write_text(SYNTHETIC_TWO_SECTION_ACT, encoding="utf-8")
     with pytest.raises(ValueError):
-        fetch_and_hash_source("demo_bad_mode", title="Demo", local_raw_path=sample, update_mode="sometimes", root=tmp_path)
+        fetch_and_hash_source("demo_bad_mode", title="Demo", local_raw_path=sample, update_mode="sometimes", **CURRENCY, root=tmp_path)
     with pytest.raises(ValueError):
-        fetch_and_hash_source("demo_one_off", title="Demo", local_raw_path=sample, update_mode="one_off", root=tmp_path)
+        fetch_and_hash_source("demo_one_off", title="Demo", local_raw_path=sample, update_mode="one_off", **CURRENCY, root=tmp_path)
+    for missing in CURRENCY:
+        partial = {k: v for k, v in CURRENCY.items() if k != missing}
+        with pytest.raises(ValueError, match=missing):
+            fetch_and_hash_source("demo_no_currency", title="Demo", local_raw_path=sample, **partial, root=tmp_path)
     entry = fetch_and_hash_source(
-        "demo_one_off", title="Demo", local_raw_path=sample, update_mode="one_off", review_by="2028-01-01", root=tmp_path
+        "demo_one_off", title="Demo", local_raw_path=sample, update_mode="one_off", review_by="2028-01-01", **CURRENCY, root=tmp_path
     )
     assert entry["update_mode"] == "one_off" and entry["review_by"] == "2028-01-01"
+    assert entry["max_age_months"] == 24 and entry["reference_period"] == "2026-11-27"
