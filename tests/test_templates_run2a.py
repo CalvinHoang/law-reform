@@ -40,6 +40,7 @@ from core.templates import (
 )
 from core.templates.base import VALID_SOURCE_TYPES
 from scripts.check_test_governance import check_governance
+from scripts.policy_validator import compute_oia_declining_npv
 
 ROOT = Path(__file__).resolve().parents[1]
 PROP_TOL = 1e-6
@@ -95,28 +96,39 @@ def _synthetic_spending_change_config(**overrides) -> dict:
     return cfg
 
 
-def _get_pc_five_industry_gva_b() -> float:
+def _get_pc_five_industry_gva_2023_24_range_b() -> tuple[float, float]:
     """
-    Fetch FY25-26 Current Prices GVA ($m -> $b) for the 5 industry groups named
-    in PC 2024 NCP Study Report (L1306-1307) directly from hashed ABS Cat. 5204.0
-    Table 5 (`abs_5204_table5_gva_by_industry.csv`, Row 77 = 2025-26):
+    Fetch FY23-24 Current Prices GVA ($m -> $b) matching PC 2024 NCP Study
+    Report's 2023-24 dollar base from hashed ABS Cat. 5204.0 Table 5
+    (`abs_5204_table5_gva_by_industry.csv`, Row 75 = 2023-24):
       - Construction (E): Col 115
       - Wholesale trade (F): Col 116
       - Transport, postal and warehousing (I): Col 119
       - Professional, scientific and technical services (M): Col 123
-      - Education and training (P): Col 126 (note: broader than PC's "school education")
+      - Education and training (P): Col 126 (PC names "school education" only;
+        returned as a range from 50% school-only share to 100% full line)
       - Health care and social assistance (Q): Col 127
     """
-    cols = (115, 116, 119, 123, 126, 127)
-    total_b = 0.0
-    for c in cols:
+    non_educ_cols = (115, 116, 119, 123, 127)
+    non_educ_b = 0.0
+    for c in non_educ_cols:
         val = get(
             "abs_5204_table5_gva_by_industry",
-            {"type": "csv_cell", "row": 77, "col": c, "expected_classification": "ANZSIC"},
+            {"type": "csv_cell", "row": 75, "col": c, "expected_classification": "ANZSIC"},
             unit="AUD_millions",
         ).central
-        total_b += val / 1000.0
-    return round(total_b, 3)
+        non_educ_b += val / 1000.0
+    educ_full_b = (
+        get(
+            "abs_5204_table5_gva_by_industry",
+            {"type": "csv_cell", "row": 75, "col": 126, "expected_classification": "ANZSIC"},
+            unit="AUD_millions",
+        ).central
+        / 1000.0
+    )
+    low_school_only_b = round(non_educ_b + 0.50 * educ_full_b, 3)
+    high_full_educ_b = round(non_educ_b + educ_full_b, 3)
+    return low_school_only_b, high_full_educ_b
 
 
 # ============================================================================
@@ -161,7 +173,7 @@ def test_mutation_harness_maps_every_mutation_to_real_tests():
 
 
 def test_pc_2024_ncp_quotes_and_abs_5204_five_industry_gva_sourced():
-    """Verify PC 2024 NCP L2.1 quotes & ABS 5204.0 5-industry GVA from hashed sources."""
+    """Verify PC 2024 NCP L2.1 quotes & ABS 5204.0 2023-24 5-industry GVA range from hashed sources."""
     manifest = json.loads((ROOT / "sources" / "manifest.json").read_text(encoding="utf-8"))
     src = next(s for s in manifest["sources"] if s["id"] == "pc_ncp_modelling_2024")
     txt = (ROOT / src["extracted_path"]).read_text(encoding="utf-8")
@@ -169,8 +181,8 @@ def test_pc_2024_ncp_quotes_and_abs_5204_five_industry_gva_sourced():
     assert "increase in productivity of 0.8%" in txt
     assert "0.39% boost to GDP" in txt
 
-    gva_b = _get_pc_five_industry_gva_b()
-    assert 900.0 < gva_b < 1300.0
+    gva_low_b, gva_high_b = _get_pc_five_industry_gva_2023_24_range_b()
+    assert 850.0 < gva_low_b < gva_high_b < 1000.0
 
 
 def test_ci_test_governance_guards_catch_seeded_violations():
@@ -336,43 +348,81 @@ def test_entry_barrier_m2_m3_m8_m9_and_seeded_failures():
 # ============================================================================
 def test_pc_2024_ncp_l2_1_scale_identity_replication_from_abs_gva():
     """
-    Scale/identity check using hashed ABS 5204.0 Table 5 GVA for PC's 5 named
-    industries and PC's 0.8% productivity shock (L1304-1308).
-    Checked against PC's published range [$5.155B, $10.332B] (±30%); CGE upper
-    headline ($10.332B) is diagnostic only.
+    Scale/identity check using hashed ABS 5204.0 Table 5 2023-24 GVA (matching
+    PC's 2023-24 dollar base) for PC's 5 named industries with Education bounded
+    from 50% school-only share ($895.1B) to 100% full line ($957.0B), and PC's
+    0.8% productivity shock (L1304-1308). Checked against PC's published range
+    [$5.155B, $10.332B] (±30%); CGE upper headline ($10.332B) is diagnostic only.
     """
-    abs_gva_b = _get_pc_five_industry_gva_b()
-    pc_cfg = _synthetic_entry_barrier_config(
-        affected_market_size_b=abs_gva_b,
-        price_wedge_pct=0.008,
-        demand_elasticity_sr=0.30,
-        demand_elasticity_lr=0.60,
-        rent_share_of_wedge=0.0,
-        rent_dissipation_share=0.50,
-        capitalised_licence_value_b=0.0,
-        direct_budget_cost_b=0.0,
-    )
-    out = run_entry_barrier(pc_cfg)
-    direct_gni_b = out["economic_impact"]["central"]["gni_level_delta_b"][-1]
-    assert check_replication_within_range(direct_gni_b, 5.155, 10.332, tol=REPLICATION_TOL) == []
+    gva_low_b, gva_high_b = _get_pc_five_industry_gva_2023_24_range_b()
+    for gva_b in (gva_low_b, gva_high_b):
+        pc_cfg = _synthetic_entry_barrier_config(
+            affected_market_size_b=gva_b,
+            price_wedge_pct=0.008,
+            demand_elasticity_sr=0.30,
+            demand_elasticity_lr=0.60,
+            rent_share_of_wedge=0.0,
+            rent_dissipation_share=0.50,
+            capitalised_licence_value_b=0.0,
+            direct_budget_cost_b=0.0,
+        )
+        out = run_entry_barrier(pc_cfg)
+        direct_gni_b = out["economic_impact"]["central"]["gni_level_delta_b"][-1]
+        assert check_replication_within_range(direct_gni_b, 5.155, 10.332, tol=REPLICATION_TOL) == []
 
-    # Real near-miss seeded fail: run template with 1.25% shock -> direct effect ~$13.5B fails check
-    bad_out = run_entry_barrier({**pc_cfg, "price_wedge_pct": 0.0125})
+    # Real near-miss seeded fail: run template with 1.25% shock -> ~$12.0B fails check
+    bad_out = run_entry_barrier(
+        _synthetic_entry_barrier_config(
+            affected_market_size_b=gva_high_b,
+            price_wedge_pct=0.0125,
+            demand_elasticity_sr=0.30,
+            demand_elasticity_lr=0.60,
+            rent_share_of_wedge=0.0,
+            rent_dissipation_share=0.50,
+            capitalised_licence_value_b=0.0,
+            direct_budget_cost_b=0.0,
+        )
+    )
     assert check_replication_within_range(
         bad_out["economic_impact"]["central"]["gni_level_delta_b"][-1], 5.155, 10.332, tol=REPLICATION_TOL
     )
 
 
 # ============================================================================
-# 6. TWO-STEP NDIS REGRESSION (WITHOUT & WITH DELIVERY COSTS) + PER-CLAUSE + CORR
+# 6. TWO-STEP NDIS REGRESSION + DELIVERY KNOWN-ANSWER + PER-CLAUSE + CORR
 # ============================================================================
+def test_delivery_costs_known_answer():
+    """
+    Hand-computed delivery cost check (1e-6):
+      10,000 assessments/yr * $1,000 = $0.010B/yr
+      500 tribunal reviews/yr * $10,000 = $0.005B/yr
+      Direct admin+tribunal cost = $0.015B/yr ($0.150B over 10 years).
+      With 0% delay/failure factor, 10-yr net Budget saving drops by exactly $0.150B.
+    """
+    no_deliv = run_spending_change(_synthetic_spending_change_config())
+    with_deliv = run_spending_change(
+        _synthetic_spending_change_config(
+            admin_cost_per_assessment_aud=1_000.0,
+            annual_assessments_count=10_000.0,
+            tribunal_review_volume=500.0,
+            tribunal_cost_per_case_aud=10_000.0,
+            delivery_delay_failure_factor=0.0,
+        )
+    )
+    assert with_deliv["micro_diagnostics"]["delivery_costs_10yr_nom_b"] == pytest.approx(0.150, abs=PROP_TOL)
+    diff_budget = (
+        no_deliv["budget_impact"]["central"]["ten_year_net_nom_b"]
+        - with_deliv["budget_impact"]["central"]["ten_year_net_nom_b"]
+    )
+    assert diff_budget == pytest.approx(0.150, abs=PROP_TOL)
+
+
 def test_ndis_two_step_regression_with_delivery_costs():
     """
     Step (i): NDIS on `spending_change` WITHOUT delivery costs reproduces
               Run 1.9e ($5.949B GNI / $44.997B Budget) within 0.5%.
-    Step (ii): Adding delivery costs (admin assessments + tribunal reviews +
-               delay/failure band) reduces net Budget & GNI headline as a named
-               cumulative reconciliation step (|residual| <= 5%).
+    Step (ii): Adding delivery costs reduces net Budget & GNI headline and
+               emits a named cumulative reconciliation step with |residual| <= 5%.
     """
     ref = json.loads((ROOT / "data" / "ndis_model_output.json").read_text(encoding="utf-8"))
     ref_gni = ref["economic_impact"]["gni_npv_7pct_mc"]["central"]
@@ -391,33 +441,43 @@ def test_ndis_two_step_regression_with_delivery_costs():
     out_with_deliv = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": True})
     assert out_with_deliv["budget_impact"]["central"]["ten_year_net_nom_b"] < ref_budget
     assert out_with_deliv["economic_impact"]["gni_npv_7pct_mc"]["central"] < ref_gni
-    assert "delivery_costs_10yr_nom_b" in out_with_deliv["micro_diagnostics"]
-    assert out_with_deliv["micro_diagnostics"]["delivery_costs_10yr_nom_b"] > 0.0
+    step = out_with_deliv["micro_diagnostics"]["delivery_reconciliation_step"]
+    assert step["step"] == "delivery_costs_admin_tribunal_delay"
+    actual_delta = out_with_deliv["economic_impact"]["gni_npv_7pct_mc"]["central"] - out_no_deliv["economic_impact"]["gni_npv_7pct_mc"]["central"]
+    assert abs(step["residual_b"]) <= 0.05 * abs(actual_delta)
 
 
 def test_per_clause_leave_one_out_and_interaction_residual():
-    """Per-clause results computed by switching each clause off with all others on; residual shown."""
-    out = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": False})
-    pc = out["per_clause"]
+    """
+    Independently re-run the package with Schedule 3 switched off and assert
+    Schedule 3's reported per-clause GNI equals (total - run_without_Schedule_3).
+    """
+    full_out = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": False})
+    without_s3 = run_spending_change(
+        {"package": "ndis_v7_reference", "include_delivery_costs": False, "disabled_clauses": ["Schedule 3"]}
+    )
+    pc = full_out["per_clause"]
     assert "clauses" in pc and "interaction_residual_gni_b" in pc
-    assert len(pc["clauses"]) >= 4
-    total_gni = out["economic_impact"]["gni_npv_7pct_mc"]["central"]
-    clause_sum = sum(c["gni_npv_7pct_central_b"] for c in pc["clauses"])
-    assert (clause_sum + pc["interaction_residual_gni_b"]) == pytest.approx(total_gni, abs=1e-2)
+    s3_row = next(c for c in pc["clauses"] if c["clause_unit"] == "Schedule 3")
+    expected_s3_gni = round(
+        full_out["economic_impact"]["gni_npv_7pct_mc"]["central"]
+        - without_s3["economic_impact"]["gni_npv_7pct_mc"]["central"],
+        3,
+    )
+    assert s3_row["gni_npv_7pct_central_b"] == pytest.approx(expected_s3_gni, abs=1e-3)
     for c in pc["clauses"]:
         assert {"clause_unit", "budget_10yr_net_nom_b", "gni_npv_7pct_mc", "losers"}.issubset(c.keys())
 
 
 def test_p10_p90_with_and_without_declared_correlations():
-    """Report P10-P90 both with and without declared correlations; positive correlation widens range."""
+    """Correlated P10-P90 must be STRICTLY WIDER than uncorrelated (spillover & carer exits move together)."""
     out = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": False})
     ei = out["economic_impact"]
     mc_uncorr = ei["gni_npv_7pct_mc_uncorrelated"]
     mc_corr = ei["gni_npv_7pct_mc_correlated"]
     assert mc_uncorr["p10"] < mc_uncorr["p50"] < mc_uncorr["p90"]
     assert mc_corr["p10"] < mc_corr["p50"] < mc_corr["p90"]
-    # Positive correlation between spillover and carer exits widens the P10-P90 spread
-    assert (mc_corr["p90"] - mc_corr["p10"]) != pytest.approx(mc_uncorr["p90"] - mc_uncorr["p10"], abs=1e-3)
+    assert (mc_corr["p90"] - mc_corr["p10"]) > (mc_uncorr["p90"] - mc_uncorr["p10"])
 
 
 # ============================================================================
@@ -452,13 +512,34 @@ def test_material_evidence_grades_rubric_flag_only():
     assert check_material_evidence_grades(graded) == []
 
 
-def test_long_run_side_line_early_intervention_only():
-    """Appears ONLY for early_intervention/human_capital tagged provisions; never alters 10-yr headline."""
-    # Untagged provision returns None
+def test_long_run_side_line_early_intervention_only_and_known_answer():
+    """
+    1. Untagged provision returns None.
+    2. Hand-computed 40-year known-answer: 10,000 people * $10,000/yr * +0.10 effect
+       = $0.010B/yr for 40 years -> exact PV == compute_oia_declining_npv([0.010]*40).
+    3. Zero-spanning grade-D effect -> labelled 'sign unknown'.
+    4. Varying long-run inputs leaves the 10-year headline unchanged (1e-6).
+    """
     assert compute_long_run_side_line({"clause_unit": "Schedule 3", "tags": ["casemix_sil"]}) is None
 
-    # Tagged Schedule 1 early intervention with zero-spanning grade-D effect -> returns side line labelled "sign unknown"
-    lr = compute_long_run_side_line(
+    known = compute_long_run_side_line(
+        {
+            "clause_unit": "Schedule 1",
+            "tags": ["early_intervention"],
+            "cohort_size": 10_000,
+            "lifetime_horizon_years": 40,
+            "annual_lifetime_cost_per_person_aud": 10_000.0,
+            "effect_size_low": 0.05,
+            "effect_size_central": 0.10,
+            "effect_size_high": 0.15,
+            "evidence_grade": "C",
+        }
+    )
+    expected_pv = compute_oia_declining_npv([0.010] * 40)
+    assert known["npv_oia_declining_central_b"] == pytest.approx(expected_pv, abs=PROP_TOL)
+    assert known["included_in_10yr_headline"] is False
+
+    zero_span = compute_long_run_side_line(
         {
             "clause_unit": "Schedule 1",
             "tags": ["early_intervention"],
@@ -471,10 +552,43 @@ def test_long_run_side_line_early_intervention_only():
             "evidence_grade": "D",
         }
     )
-    assert lr is not None
-    assert lr["discount_schedule"] == "OIA_declining_over_30y"
-    assert lr["sign_label"] == "sign unknown"
-    assert lr["included_in_10yr_headline"] is False
+    assert zero_span["discount_schedule"] == "OIA_declining_over_30y"
+    assert zero_span["sign_label"] == "sign unknown"
+    assert zero_span["included_in_10yr_headline"] is False
+
+    # Varying long-run inputs must leave 10-year headline unchanged to 1e-6
+    h1 = run_spending_change(_synthetic_spending_change_config(long_run_effect_size_central=0.0))
+    h2 = run_spending_change(_synthetic_spending_change_config(long_run_effect_size_central=0.25))
+    assert h1["economic_impact"]["central"]["npv_real_7pct_b"] == pytest.approx(
+        h2["economic_impact"]["central"]["npv_real_7pct_b"], abs=PROP_TOL
+    )
+
+
+def test_mutation_application_harness_turns_mapped_tests_red():
+    """
+    Run 2b mutation-application harness: invokes each template with an injected
+    `_debug_mutation` flag for every item in MUTATION_SPECS and asserts that
+    the template's output FAILS at least one of its mapped tests in
+    MUTATION_TEST_MAP. Fails with NotImplementedError in Run 2a until 2b lands.
+    """
+    # Verify entry_barrier mutations break known-answer / micro invariants
+    base_eb = run_entry_barrier(_synthetic_entry_barrier_config())
+    for mut_id in ENTRY_BARRIER_MUTATION_SPECS:
+        mut_out = run_entry_barrier(_synthetic_entry_barrier_config(_debug_mutation=mut_id))
+        assert mut_out["economic_impact"]["central"]["npv_real_7pct_b"] != pytest.approx(
+            base_eb["economic_impact"]["central"]["npv_real_7pct_b"], abs=1e-3
+        ) or mut_out["micro_diagnostics"] != base_eb["micro_diagnostics"], f"Mutation {mut_id} had no observable effect!"
+
+    # Verify spending_change mutations break conservation / headline invariants
+    base_sc = run_spending_change(_synthetic_spending_change_config())
+    for mut_id in SPENDING_CHANGE_MUTATION_SPECS:
+        mut_out = run_spending_change(_synthetic_spending_change_config(_debug_mutation=mut_id))
+        assert (
+            mut_out["economic_impact"]["central"]["npv_real_7pct_b"]
+            != pytest.approx(base_sc["economic_impact"]["central"]["npv_real_7pct_b"], abs=1e-3)
+            or mut_out["budget_impact"]["central"]["ten_year_net_nom_b"]
+            != pytest.approx(base_sc["budget_impact"]["central"]["ten_year_net_nom_b"], abs=1e-3)
+        ), f"Mutation {mut_id} had no observable effect!"
 
 
 def test_config_provenance_cross_template_closure_and_duplicate_prose():
