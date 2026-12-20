@@ -101,6 +101,8 @@ BLOCK_INVENTORY: dict[str, tuple[str, tuple[str, ...]]] = {
     "combine_clause_flows": ("core/blocks/clause_flows.py", ("test_combine_clause_flows_sums_enabled_clauses",)),
     # Run 4 follow-up (test-first): rule-based cap on demand above capacity
     "compute_capacity_cap": ("core/blocks/capacity_cap.py", ("test_capacity_cap_known_answer_threshold_and_share",)),
+    # NDIS package (test-first): output and labour reallocation when public service purchases change
+    "compute_service_reallocation": ("core/blocks/service_reallocation.py", ("test_service_reallocation_known_answer_and_flow_rule",)),
 }
 
 
