@@ -1,9 +1,6 @@
 """
-Mechanism Template Interfaces & Contracts (Run 2a-fix — Interfaces Only)
-========================================================================
-Defines the strict input/output contract shared by all mechanism templates.
-- Every template input declares: `name`, `unit`, `declared_source_type`,
-  `band_required`, and `description`.
+Mechanism Template Interfaces, Contracts & Shared Governance Checks (Run 2b)
+============================================================================
 - Horizon (10 years) and discounting (OIA 3%/7%/10% real) are CORE conventions;
   templates CANNOT override them.
 - Fixed evidence-grade rubric for sourced inputs >10% of headline variance:
@@ -12,7 +9,6 @@ Defines the strict input/output contract shared by all mechanism templates.
     C = administrative data, survey or descriptive
     D = grey literature or advocacy
   Flag only; never changes numbers.
-- Template runtime functions raise NotImplementedError until Run 2b.
 """
 
 from __future__ import annotations
@@ -66,11 +62,7 @@ def check_replication_within_range(
     *,
     tol: float = 0.30,
 ) -> list[str]:
-    """
-    Scale/identity replication check against a published range [pc_low_b, pc_high_b]:
-    passes if `direct_effect_b` lies inside `[pc_low_b * (1 - tol), pc_high_b * (1 + tol)]`
-    and within `±tol` of the published range midpoint.
-    """
+    """Scale/identity replication check against a published range [pc_low_b, pc_high_b]."""
     errs: list[str] = []
     if direct_effect_b < pc_low_b * (1.0 - tol) or direct_effect_b > pc_high_b * (1.0 + tol):
         errs.append(
@@ -105,25 +97,87 @@ def check_ndis_regression(
     return errs
 
 
-def validate_config_provenance(config: dict) -> list[str]:
-    """Run 2b: verify every numeric value in a package/template config carries get/convention/assumption provenance."""
-    raise NotImplementedError("Run 2b implementation pending")
+def validate_config_provenance(config: dict, *, _prefix: str = "") -> list[str]:
+    """
+    Verify every numeric value in a package/template config dict is wrapped in a
+    get/convention/assumption/derived record with `provenance.kind` in VALID_SOURCE_TYPES.
+    """
+    errors: list[str] = []
+    for k, v in config.items():
+        path = f"{_prefix}.{k}" if _prefix else k
+        if isinstance(v, bool) or v is None or isinstance(v, str):
+            continue
+        if isinstance(v, (int, float)):
+            errors.append(f"Unwrapped numeric literal in config at '{path}': {v!r} (must use get/convention/assumption record)")
+        elif isinstance(v, dict):
+            prov = v.get("provenance")
+            if isinstance(prov, dict) and prov.get("kind") in VALID_SOURCE_TYPES and "central" in v:
+                continue
+            errors.extend(validate_config_provenance(v, _prefix=path))
+        elif isinstance(v, list):
+            for idx, item in enumerate(v):
+                if isinstance(item, (int, float)) and not isinstance(item, bool):
+                    errors.append(f"Unwrapped numeric literal in config list at '{path}[{idx}]': {item!r}")
+                elif isinstance(item, dict):
+                    errors.extend(validate_config_provenance(item, _prefix=f"{path}[{idx}]"))
+    return errors
 
 
 def check_cross_template_output_closure(template_outputs: list[dict]) -> list[str]:
-    """Run 2b: verify each fiscal/economic flow is counted once across multiple templates."""
-    raise NotImplementedError("Run 2b implementation pending")
+    """Verify each fiscal/economic flow ID is counted once across multiple templates."""
+    seen: dict[str, str] = {}
+    errors: list[str] = []
+    for out in template_outputs:
+        tid = str(out.get("template_id", "unknown"))
+        for fid in out.get("flow_ids", []):
+            if fid in seen:
+                errors.append(
+                    f"Cross-template output closure violated: flow_id '{fid}' counted in both '{seen[fid]}' and '{tid}'"
+                )
+            else:
+                seen[fid] = tid
+    return errors
 
 
 def check_duplicate_provision_text(provisions: list[dict], *, min_chars: int = 40) -> list[str]:
-    """Run 2b: detect copy-pasted boilerplate prose repeated across distinct provisions."""
-    raise NotImplementedError("Run 2b implementation pending")
+    """Detect copy-pasted boilerplate prose repeated across distinct provisions."""
+    seen: dict[str, str] = {}
+    errors: list[str] = []
+    for rec in provisions:
+        prov_id = str(rec.get("provision", "unknown"))
+        for k, v in rec.items():
+            if k == "provision" or not isinstance(v, str):
+                continue
+            norm = " ".join(v.strip().lower().split())
+            if len(norm) < min_chars:
+                continue
+            key = f"{k}:{norm}"
+            if key in seen and seen[key] != prov_id:
+                errors.append(
+                    f"Duplicate boilerplate in field '{k}' across provisions '{seen[key]}' and '{prov_id}'"
+                )
+            else:
+                seen[key] = prov_id
+    return errors
 
 
 def check_material_evidence_grades(payload: dict) -> list[str]:
     """
-    Run 2b: flag any sourced/derived input contributing >10% of headline variance
-    that is missing an `evidence_grade` in {A, B, C, D} or `evidence_basis`.
+    Flag any sourced/derived input contributing >10% of headline variance that
+    is missing an `evidence_grade` in {A, B, C, D} or `evidence_basis`.
     Flag only; never alters numbers.
     """
-    raise NotImplementedError("Run 2b implementation pending")
+    flags: list[str] = []
+    sourced = payload.get("inputs", {}).get("sourced", {})
+    for row in payload.get("economic_impact", {}).get("uncertainty_by_input", []):
+        if row.get("kind") in {"sourced", "sourced_range", "derived"} and float(row.get("variance_share_pct", 0.0)) > 10.0:
+            name = row["input"]
+            prov = sourced.get(name, {}).get("provenance", {})
+            grade = prov.get("evidence_grade")
+            basis = str(prov.get("evidence_basis") or "").strip()
+            if grade not in EVIDENCE_GRADES or len(basis) < 10:
+                flags.append(
+                    f"Material sourced input '{name}' ({row['variance_share_pct']}% > 10% variance) "
+                    f"missing valid evidence_grade in {sorted(EVIDENCE_GRADES)} or evidence_basis."
+                )
+    return flags

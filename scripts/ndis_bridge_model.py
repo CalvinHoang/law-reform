@@ -202,6 +202,11 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         unit="dollars_dwl_per_dollar_revenue",
         formula="cao2015_low_0.16_tw2017_murphy2025_central_0.34_murphy2025_high_0.48",
     )
+    meb_rate.provenance["evidence_grade"] = "B"
+    meb_rate.provenance["evidence_basis"] = (
+        "Calibrated dynamic OLG (Tran & Wende 2017, ANU WP652) and 278-industry static CGE "
+        "(Murphy 2025, ANU TTPI WP 10/2025), bounded below by Cao et al. (2015, Treasury WP 2015-01)."
+    )
 
     # NDIS DSW Cost Model (direct labour share & award wage) + ABS EEH May 2025 (hours & destination wages)
     dsw_award_hr = get("ndis_dsw_cost_model_2026_27", {"type": "regex", "pattern": r"DSW Level 1 \| 2\.3 \| \$(\d+\.\d+)"}, unit="AUD_per_hour", root=root)

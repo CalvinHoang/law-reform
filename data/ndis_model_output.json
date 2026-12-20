@@ -744,7 +744,7 @@
       "forward_estimates_4yr_cth_nom_b": 12.575,
       "forward_estimates_4yr_net_nom_b": 9.431,
       "ten_year_cth_nom_b": 59.995,
-      "ten_year_net_nom_b": 44.997,
+      "ten_year_net_nom_b": 44.9966,
       "ten_year_net_real_b": 39.098,
       "npv_net_fiscal_real_7pct_b": 25.304
     },
@@ -1611,7 +1611,9 @@
               "scale": 0.01
             },
             "quoted_figure": "income levy, which has an MEB of 34 per cent"
-          }
+          },
+          "evidence_grade": "B",
+          "evidence_basis": "Calibrated dynamic OLG (Tran & Wende 2017, ANU WP652) and 278-industry static CGE (Murphy 2025, ANU TTPI WP 10/2025), bounded below by Cao et al. (2015, Treasury WP 2015-01)."
         }
       },
       "dsw_award_hr": {
