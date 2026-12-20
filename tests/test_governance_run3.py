@@ -43,6 +43,7 @@ FROZEN_TEST_PATHS = (
     ROOT / "tests" / "test_templates_run2a.py",
     ROOT / "tests" / "test_governance_run3.py",
     ROOT / "tests" / "test_flows_to_gni.py",
+    ROOT / "tests" / "test_blocks_run4.py",
 )
 
 # Infrastructure exemption approved by Calvin (Run 3 revised, Step 1).
@@ -96,6 +97,10 @@ BLOCK_INVENTORY: dict[str, tuple[str, tuple[str, ...]]] = {
         "core/blocks/flows_to_gni.py",
         ("test_flows_to_gni_known_answer_pure_output_and_fiscal", "test_flows_to_gni_population_change_uses_existing_residents_denominator"),
     ),
+    # Run 4 item 7 (test-first): general cohort-flow and capacity-threshold blocks
+    "compute_population_flows": ("core/blocks/population_flows.py", ("test_population_flows_known_answer_and_properties",)),
+    "compute_capacity_congestion": ("core/blocks/capacity_congestion.py", ("test_capacity_congestion_known_answer_threshold_and_sign",)),
+    "combine_clause_flows": ("core/blocks/clause_flows.py", ("test_combine_clause_flows_sums_enabled_clauses",)),
 }
 
 
