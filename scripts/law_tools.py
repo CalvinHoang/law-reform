@@ -83,6 +83,8 @@ def fetch_and_hash_source(
     source_url: str | None = None,
     local_raw_path: Path | None = None,
     effective_date: str | None = None,
+    update_mode: str | None = None,
+    review_by: str | None = None,
     root: Path = ROOT,
 ) -> dict:
     """
@@ -132,6 +134,7 @@ def fetch_and_hash_source(
     else:
         ext_out = raw_out
 
+    resolved_mode = update_mode or ("auto" if register_id else "semi")
     digest = sha256_file(raw_out)
     entry = {
         "id": source_id,
@@ -144,8 +147,11 @@ def fetch_and_hash_source(
         "sha256": digest,
         "size_bytes": raw_out.stat().st_size,
         "effective_date": effective_date,
+        "update_mode": resolved_mode,
         "ingested_at": datetime.now(timezone.utc).isoformat(),
     }
+    if resolved_mode == "one_off":
+        entry["review_by"] = review_by or "2027-12-31"
 
     if manifest_path.exists():
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
