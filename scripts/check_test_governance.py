@@ -67,6 +67,16 @@ def check_governance(
     return errors
 
 
+def check_no_test_hooks_in_core(root: Path = ROOT) -> list[str]:
+    """Fail CI if `_debug_mutation` or any debug test hook appears anywhere under `core/`."""
+    errors: list[str] = []
+    for p in sorted((root / "core").rglob("*.py")):
+        txt = p.read_text(encoding="utf-8", errors="ignore")
+        if "_debug_mutation" in txt:
+            errors.append(f"Forbidden test hook '_debug_mutation' found in {p.relative_to(root)}")
+    return errors
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="HEAD~1")
@@ -80,12 +90,12 @@ def main() -> int:
     msg = subprocess.check_output(["git", "log", "-1", "--pretty=%B"], cwd=str(ROOT), text=True)
     old_n = count_test_functions_in_tree(args.base)
     new_n = count_test_functions_in_tree(None)
-    errs = check_governance(changed, msg, old_n, new_n)
+    errs = check_governance(changed, msg, old_n, new_n) + check_no_test_hooks_in_core(ROOT)
     if errs:
         for e in errs:
             print(f"[FAIL] {e}")
         return 1
-    print(f"TEST GOVERNANCE OK (tests: {old_n} -> {new_n}; frozen test isolation verified).")
+    print(f"TEST GOVERNANCE OK (tests: {old_n} -> {new_n}; frozen test isolation & no core/ test hooks verified).")
     return 0
 
 
