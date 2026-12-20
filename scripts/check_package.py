@@ -22,6 +22,19 @@ Fails when ANY of the 6 Step 3(c) gate conditions is violated:
      `*.template.md` by `scripts/render_package_docs.py`; a template may hold no bare
      number outside `{{...}}` placeholders except section/provision references, Act
      titles with their year, and register identifiers; rendered files must be fresh.
+  10. Bill parts (`scripts/bill_parts.py`): the EM template carries the five generated parts
+     ({{part:financial_impact}}, notes_on_clauses, human_rights, scrutiny, delivery_path);
+     `bill_parts.json` answers every Bill item, every right and scrutiny matter the text engages,
+     and every consent provision the Bill relies on, with no boilerplate or typed figures; a
+     schedule needing State agreement is contingent in results.json and has a draft IGA.
+  1b, 4b, 11, 12, 13 (`scripts/engine_gates.py`): no self-cancelling derives; registered clause
+     functions hold at most one operation; results carry a commencement-aware timeline with
+     nothing booked before commencement; every mechanism declares additionality against booked
+     Budget measures; no idea card disappears without a logged resolution (redesign before drop).
+  14-17 (`scripts/ambition.py`): a sourced cost-driver map before ideation and every structural
+     lever covered or ruled out with a reason; no drop for lack of a source and a fidelity note
+     when a mechanism falls below its card; a stated reason when the Budget effect is under 5% of
+     ten years of program spend; a fresh sized shortlist (`shortlist.md`).
   7. Single writer (run with --all): any module other than `packages/<x>/model.py`
      that names `results.json` and writes files.
   6. Sources & clause map: a cited source is not hashed in `sources/manifest.json`
@@ -46,6 +59,15 @@ if str(ROOT) not in sys.path:
 
 from core.blocks.recipe_rule import check_recipe_rule  # noqa: E402
 from core.data_entry import check_no_unwrapped_literals  # noqa: E402
+from scripts.bill_parts import check_bill_parts  # noqa: E402
+from scripts.ambition import check_ambition  # noqa: E402
+from scripts.engine_gates import (  # noqa: E402
+    check_additionality,
+    check_clause_funcs,
+    check_idea_attrition,
+    check_timeline,
+    find_self_cancelling_derives,
+)
 from scripts.render_package_docs import check_package_docs  # noqa: E402
 
 THEORY_REF_PATH = ROOT / ".agents" / "skills" / "legislative-fiscal-reform" / "references" / "theory_reference.md"
@@ -159,6 +181,10 @@ def check_package(
         rec_viols = check_recipe_rule(src, kind="package", clause_saving_funcs=registered)
         for v in rec_viols:
             errors.append(f"[Gate 4: recipe rule] {rel}: {v}")
+        for v in check_clause_funcs(src, registered):
+            errors.append(f"[Gate 4b: clause functions] {rel}: {v}")
+        for v in find_self_cancelling_derives(src):
+            errors.append(f"[Gate 1b: self-cancelling derive] {rel}: {v}")
 
     # Gate 2 (theory codes on every mechanism)
     valid_codes = load_valid_theory_codes(theory_ref_path)
@@ -233,6 +259,26 @@ def check_package(
 
     # Gate 9 (Bill / EM rendered from templates; no typed figures; fresh)
     errors.extend(check_package_docs(pkg_name, root=root))
+
+    # Gates 11-13 (timeline from commencement; additionality against booked measures; idea attrition)
+    if results_data is not None:
+        errors.extend(check_timeline(results_data))
+        errors.extend(check_additionality(mechanisms, results_data, root))
+    attr_errs, attr_warn = check_idea_attrition(pkg_dir, mechanisms)
+    errors.extend(attr_errs)
+    for w in attr_warn:
+        print(f"[WARN] {w}")
+
+    # Gates 14-17 (cost-driver map and lever coverage; evidence symmetry and fidelity;
+    # ambition flag against program spend; fresh sized shortlist)
+    amb_errs, amb_warn = check_ambition(pkg_dir, mechanisms, results_data or {}, root)
+    errors.extend(amb_errs)
+    for w in amb_warn:
+        print(f"[WARN] {w}")
+
+    # Gate 10 (required Bill parts: notes on clauses, human rights statement, scrutiny,
+    # delivery path / IGA, financial impact statement)
+    errors.extend(check_bill_parts(pkg_name, root=root))
 
     # Gate 6 (hashed sources in sources/manifest.json + cited sections in clause_map.json)
     cmap_path = pkg_dir / "clause_map.json"

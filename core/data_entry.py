@@ -46,7 +46,8 @@ ROOT = Path(__file__).resolve().parents[1]
 # core.blocks.AUD_PER_BILLION.
 ALLOWED_BARE_LITERALS = {0, 1, 0.0, 1.0, 1e9, 1000, 1000.0, 100, 100.0}
 # Band(...) is intentionally EXCLUDED here — Band may only be constructed inside core/!
-DATA_ENTRY_CALLS = {"get", "convention", "assumption", "policy", "range"}
+DATA_ENTRY_CALLS = {"get", "convention", "assumption", "policy", "policy_date", "structural", "range"}
+STRUCTURAL_VALUES = (0.0, 1.0)
 PENDING_RE = re.compile(r"\b(pending|to be sourced|tbd|placeholder|unsourced)\b", re.I)
 
 
@@ -301,6 +302,38 @@ def policy(
             "rationale": rationale.strip(),
         },
     )
+
+
+def policy_date(
+    name: str,
+    *,
+    value: str,
+    enacted_by: str,
+    rationale: str,
+) -> Band:
+    """
+    A date the reform itself sets or the package is costed at (commencement, costing date).
+    `value` is an ISO date string; the Band carries its ordinal so it can sit in `inputs.policy`
+    beside the numeric policy values, and the renderer's `date` format prints it back as a date.
+    """
+    d = date.fromisoformat(value)
+    b = policy(name, value=d.toordinal(), unit="date_ordinal", enacted_by=enacted_by, rationale=rationale)
+    b.provenance["iso_date"] = d.isoformat()
+    return b
+
+
+def structural(name: str, *, value: float, reason: str) -> Band:
+    """
+    An exact structural 0 or 1 (an identity element, an on/off switch, a full share), entered with
+    a stated reason instead of being manufactured as `x - x` or `x / x`. Any other value must come
+    through `get`, `convention`, `assumption` or `policy`.
+    """
+    v = float(value)
+    if v not in STRUCTURAL_VALUES:
+        raise ValueError(f"structural('{name}') accepts only 0 or 1, got {value!r}; enter other values with get/assumption/policy")
+    if not reason or len(reason.strip()) < 20:
+        raise ValueError(f"structural('{name}') needs a reason of at least 20 characters saying why the value is exactly {v:g}")
+    return Band(low=v, central=v, high=v, unit="structural", provenance={"kind": "structural", "name": name, "reason": reason.strip()})
 
 
 def band_from_bounds(

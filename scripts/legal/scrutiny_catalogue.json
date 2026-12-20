@@ -1,0 +1,154 @@
+{
+  "description": "Matters the Senate Standing Committee for the Scrutiny of Bills examines under Senate standing order 24(1)(a), and the delegated-legislation matters the Senate Standing Committee for the Scrutiny of Delegated Legislation examines under standing order 23(3). A pattern hit in a schedule obliges the package to answer the matter for that schedule; it never decides the answer.",
+  "jurisdiction": "cth",
+  "issues": [
+    {
+      "id": "delegated_legislation",
+      "title": "Delegation of legislative power",
+      "principle": "Senate standing order 24(1)(a)(iv): inappropriate delegation of legislative power",
+      "triggers": [
+        "\\brules?\\b(?! of)",
+        "\\bregulations? may\\b",
+        "\\bby legislative instrument\\b",
+        "\\bmethod specified\\b",
+        "\\bprescrib",
+        "\\bdetermination\\b",
+        "\\bmay determine\\b"
+      ]
+    },
+    {
+      "id": "parliamentary_oversight",
+      "title": "Parliamentary oversight of delegated legislation",
+      "principle": "Senate standing order 24(1)(a)(v): insufficient parliamentary scrutiny of the exercise of legislative power",
+      "triggers": [
+        "\\bnot subject to disallowance\\b",
+        "\\bnot a legislative instrument\\b",
+        "\\bsection 42 of the Legislation Act\\b",
+        "\\bsunsetting\\b",
+        "\\bas in force (?:or existing )?from time to time\\b",
+        "\\bincorporat",
+        "\\bpublished (?:by|ABS|data|statistics|series|index)\\b"
+      ]
+    },
+    {
+      "id": "henry_viii",
+      "title": "Power to modify primary legislation (Henry VIII clause)",
+      "principle": "Senate standing order 24(1)(a)(iv): inappropriate delegation of legislative power",
+      "triggers": [
+        "\\b(?:rules|regulations) may (?:modify|amend|override)\\b",
+        "\\bdespite anything in this Act\\b",
+        "\\bmodif(?:y|ies) the operation of this Act\\b"
+      ]
+    },
+    {
+      "id": "broad_discretion",
+      "title": "Broad or insufficiently defined administrative powers",
+      "principle": "Senate standing order 24(1)(a)(ii): rights, liberties or obligations unduly dependent on insufficiently defined administrative powers",
+      "triggers": [
+        "\\b(?:Minister|CEO|Commissioner|Secretary|Agency|Registrar|delegate) may\\b",
+        "\\bis satisfied\\b",
+        "\\bin the opinion of\\b",
+        "\\bconsiders? appropriate\\b",
+        "\\bdiscretion"
+      ]
+    },
+    {
+      "id": "review_rights",
+      "title": "Review of decisions",
+      "principle": "Senate standing order 24(1)(a)(iii): rights, liberties or obligations unduly dependent on non-reviewable decisions",
+      "triggers": [
+        "\\breview",
+        "\\bconfine",
+        "\\bnot reviewable\\b",
+        "\\breviewable decision\\b",
+        "\\bappeal",
+        "\\bdecisions?\\b",
+        "\\brefus",
+        "\\bgrants?\\b"
+      ]
+    },
+    {
+      "id": "automated_decisions",
+      "title": "Automated and formula decisions",
+      "principle": "Senate standing order 24(1)(a)(ii) and (iii): administrative powers and reviewability where decisions are made by computer program or formula",
+      "triggers": [
+        "\\bautomat",
+        "\\bcomputer program\\b",
+        "\\bby formula\\b",
+        "\\bformula\\b",
+        "\\bmethod\\b"
+      ]
+    },
+    {
+      "id": "privacy_and_information",
+      "title": "Privacy and the use of personal information",
+      "principle": "Senate standing order 24(1)(a)(i): trespass on personal rights and liberties",
+      "triggers": [
+        "\\bpersonal information\\b",
+        "\\bdisclos",
+        "\\bpayroll\\b",
+        "\\bdata[- ]matching\\b",
+        "\\bverif",
+        "\\binformation\\b"
+      ]
+    },
+    {
+      "id": "offences_and_penalties",
+      "title": "Offences, civil penalties and strict liability",
+      "principle": "Senate standing order 24(1)(a)(i): trespass on personal rights and liberties",
+      "triggers": [
+        "\\boffences?\\b",
+        "\\bcivil penalt",
+        "\\bpenalty units?\\b",
+        "\\bstrict liability\\b",
+        "\\babsolute liability\\b"
+      ]
+    },
+    {
+      "id": "reversal_of_burden",
+      "title": "Reversal of the evidential or legal burden of proof",
+      "principle": "Senate standing order 24(1)(a)(i): trespass on personal rights and liberties",
+      "triggers": [
+        "\\bevidential burden\\b",
+        "\\blegal burden\\b",
+        "\\bbears? the burden\\b",
+        "\\bonus\\b"
+      ]
+    },
+    {
+      "id": "retrospectivity",
+      "title": "Retrospective application",
+      "principle": "Senate standing order 24(1)(a)(i): trespass on personal rights and liberties",
+      "triggers": [
+        "\\bretrospect",
+        "\\bin force immediately before\\b",
+        "\\bbefore the commencement\\b",
+        "\\bapplies? in relation to\\b"
+      ]
+    },
+    {
+      "id": "fees_and_charges",
+      "title": "Fees, charges and levies",
+      "principle": "Senate standing order 24(1)(a)(iv): significant matters such as charges in delegated legislation; section 55 of the Constitution",
+      "triggers": [
+        "\\bfees?\\b",
+        "\\bcharges?\\b",
+        "\\blevy\\b",
+        "\\bcontribution\\b"
+      ]
+    },
+    {
+      "id": "coercive_powers",
+      "title": "Coercive powers (entry, search, seizure, detention)",
+      "principle": "Senate standing order 24(1)(a)(i): trespass on personal rights and liberties",
+      "triggers": [
+        "\\bentry\\b.{0,20}\\bpremises\\b",
+        "\\bsearch\\b",
+        "\\bseiz",
+        "\\bdetain",
+        "\\bdetention\\b",
+        "\\barrest\\b"
+      ]
+    }
+  ]
+}
