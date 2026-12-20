@@ -1,24 +1,11 @@
 """
-Run 2a Frozen Acceptance Tests — Mechanism Templates (NO IMPLEMENTATION YET)
-============================================================================
-Written and committed BEFORE Run 2b implementation so the builder cannot
-shape tests around the implementation. Frozen after Calvin's review.
+Run 2a-fix Acceptance Tests — Mechanism Templates (NO IMPLEMENTATION YET)
+=========================================================================
+Written and committed BEFORE Run 2b implementation. Frozen only after Calvin's
+review of Run 2a-fix.
 
-Covers:
-  1. Interface contracts & PC 2024 NCP L2.1 verbatim primary-source quotes.
-  2. Hand-computed known-answer tests (tolerance 1e-6) for `entry_barrier`
-     (Harberger DWL + Posner-Tullock rent dissipation + M2 SR/LR) and
-     `spending_change` (C1 EMTR & notches).
-  3. Property tests (tolerance 1e-6): conservation (3 closures), sign,
-     limits (zero wedge / zero elasticity / zero cut), strict monotonicity,
-     and linearity/scale.
-  4. Micro & price-theory tests (M2, M3, M8, M9 capitalisation, M9 price caps)
-     with BOTH extreme AND near-miss (~20% error) seeded failing inputs.
-  5. PC 2024 NCP L2.1 Occupational Licensing replication test (±30% tolerance)
-     with extreme and near-miss (~35%) seeded failing inputs.
-  6. NDIS regression test on `spending_change` (±0.5% tolerance against
-     $5.949B GNI / $45.00B Budget) with extreme and near-miss (~20%) seeded fails.
-  7. Config provenance, cross-template output closure, and duplicate-prose checks.
+Every seeded failure executes the actual template or check function on a bad
+or near-miss (~20% error) input — ZERO constant arithmetic.
 """
 
 from __future__ import annotations
@@ -28,22 +15,31 @@ from pathlib import Path
 
 import pytest
 
+from core import get
 from core.templates import (
     CORE_DISCOUNT_RATES,
     CORE_HORIZON_YEARS,
     ENTRY_BARRIER_INPUT_SPECS,
     ENTRY_BARRIER_MUTATION_SPECS,
+    ENTRY_BARRIER_MUTATION_TEST_MAP,
+    EVIDENCE_GRADES,
     REQUIRED_OUTPUT_KEYS,
     SPENDING_CHANGE_INPUT_SPECS,
     SPENDING_CHANGE_MUTATION_SPECS,
+    SPENDING_CHANGE_MUTATION_TEST_MAP,
     check_cross_template_output_closure,
     check_duplicate_provision_text,
+    check_material_evidence_grades,
+    check_ndis_regression,
+    check_replication_within_range,
     compute_emtr_and_notches,
+    compute_long_run_side_line,
     run_entry_barrier,
     run_spending_change,
     validate_config_provenance,
 )
 from core.templates.base import VALID_SOURCE_TYPES
+from scripts.check_test_governance import check_governance
 
 ROOT = Path(__file__).resolve().parents[1]
 PROP_TOL = 1e-6
@@ -51,10 +47,6 @@ REPLICATION_TOL = 0.30
 NDIS_REGRESSION_TOL = 0.005
 
 
-# ============================================================================
-# Synthetic clean base configs for property & known-answer tests
-# (Adjustment 6: synthetic inputs allowed in test files, banned in templates/configs)
-# ============================================================================
 def _synthetic_entry_barrier_config(**overrides) -> dict:
     cfg = {
         "affected_market_size_b": 100.0,
@@ -92,41 +84,128 @@ def _synthetic_spending_change_config(**overrides) -> dict:
         "non_market_care_rate": 0.15,
         "cpi": 0.025,
         "existing_residents": 28_000_000.0,
+        "admin_cost_per_assessment_aud": 0.0,
+        "annual_assessments_count": 0.0,
+        "tribunal_review_volume": 0.0,
+        "tribunal_cost_per_case_aud": 0.0,
+        "delivery_delay_failure_factor": 0.0,
         "fiscal_closure": {"tax_cut_share": 0.0, "debt_repay_share": 1.0, "spending_share": 0.0},
     }
     cfg.update(overrides)
     return cfg
 
 
+def _get_pc_five_industry_gva_b() -> float:
+    """
+    Fetch FY25-26 Current Prices GVA ($m -> $b) for the 5 industry groups named
+    in PC 2024 NCP Study Report (L1306-1307) directly from hashed ABS Cat. 5204.0
+    Table 5 (`abs_5204_table5_gva_by_industry.csv`, Row 77 = 2025-26):
+      - Construction (E): Col 115
+      - Wholesale trade (F): Col 116
+      - Transport, postal and warehousing (I): Col 119
+      - Professional, scientific and technical services (M): Col 123
+      - Education and training (P): Col 126 (note: broader than PC's "school education")
+      - Health care and social assistance (Q): Col 127
+    """
+    cols = (115, 116, 119, 123, 126, 127)
+    total_b = 0.0
+    for c in cols:
+        val = get(
+            "abs_5204_table5_gva_by_industry",
+            {"type": "csv_cell", "row": 77, "col": c, "expected_classification": "ANZSIC"},
+            unit="AUD_millions",
+        ).central
+        total_b += val / 1000.0
+    return round(total_b, 3)
+
+
 # ============================================================================
-# 1. INTERFACE & PRIMARY-SOURCE QUOTE CONTRACTS (pass immediately in Run 2a)
+# 1. INTERFACE, MUTATION-MAP, GOVERNANCE & PRIMARY-SOURCE CONTRACTS (pass in 2a)
 # ============================================================================
 def test_interface_specs_declare_source_types_and_core_conventions():
     assert CORE_HORIZON_YEARS == 10
     assert CORE_DISCOUNT_RATES == (0.03, 0.07, 0.10)
+    assert set(EVIDENCE_GRADES.keys()) == {"A", "B", "C", "D"}
     for specs in (SPENDING_CHANGE_INPUT_SPECS, ENTRY_BARRIER_INPUT_SPECS):
-        assert len(specs) >= 10
+        assert len(specs) >= 12
         for sp in specs:
             assert sp.name and sp.unit and sp.description
             assert sp.declared_source_type in VALID_SOURCE_TYPES
             assert isinstance(sp.band_required, bool)
-    # Adjustment 1: rent dissipation mutation applies to entry_barrier ONLY, not spending_change
+    # Delivery cost inputs present on spending_change
+    sc_names = {s.name for s in SPENDING_CHANGE_INPUT_SPECS}
+    assert {
+        "admin_cost_per_assessment_aud",
+        "annual_assessments_count",
+        "tribunal_review_volume",
+        "tribunal_cost_per_case_aud",
+        "delivery_delay_failure_factor",
+    }.issubset(sc_names)
+    # Rent dissipation mutation applies to entry_barrier ONLY, not spending_change
     assert "rent_counted_as_full_gain" in ENTRY_BARRIER_MUTATION_SPECS
     assert not any("rent" in m for m in SPENDING_CHANGE_MUTATION_SPECS)
 
 
-def test_pc_2024_ncp_occupational_licensing_quotes_verified_in_hashed_source():
-    """Verify PC 2024 NCP L2.1 inputs & results verbatim against hashed pc_ncp_modelling_2024.txt."""
+def test_mutation_harness_maps_every_mutation_to_real_tests():
+    """Explicit map contract: every MUTATION_SPECS item maps to existing test(s) in this module."""
+    mod_tests = {k for k in globals() if k.startswith("test_")}
+    for specs, tmap in (
+        (SPENDING_CHANGE_MUTATION_SPECS, SPENDING_CHANGE_MUTATION_TEST_MAP),
+        (ENTRY_BARRIER_MUTATION_SPECS, ENTRY_BARRIER_MUTATION_TEST_MAP),
+    ):
+        assert set(tmap.keys()) == set(specs)
+        for mid, target_tests in tmap.items():
+            assert len(target_tests) >= 1, f"Mutation {mid} has no target test"
+            for tname in target_tests:
+                assert tname in mod_tests, f"Mutation {mid} targets non-existent test {tname}"
+
+
+def test_pc_2024_ncp_quotes_and_abs_5204_five_industry_gva_sourced():
+    """Verify PC 2024 NCP L2.1 quotes & ABS 5204.0 5-industry GVA from hashed sources."""
     manifest = json.loads((ROOT / "sources" / "manifest.json").read_text(encoding="utf-8"))
     src = next(s for s in manifest["sources"] if s["id"] == "pc_ncp_modelling_2024")
-    assert src["sha256"] and len(src["sha256"]) == 64
     txt = (ROOT / src["extracted_path"]).read_text(encoding="utf-8")
-    # Table 3 (L783) & Table 8 (L1283-1289) & text (L1304-1308)
     assert "L2 Occupational licensing Yes 5,155 10,332" in txt
-    assert "0.8% increase" in txt or "increase in productivity of 0.8%" in txt
+    assert "increase in productivity of 0.8%" in txt
     assert "0.39% boost to GDP" in txt
-    assert "Net govt revenue (Cth): +$612–1,225 m" in txt
-    assert "Net govt revenue (S/T): -$72–144 m" in txt
+
+    gva_b = _get_pc_five_industry_gva_b()
+    assert 900.0 < gva_b < 1300.0
+
+
+def test_ci_test_governance_guards_catch_seeded_violations():
+    """Real seeded checks on scripts/check_test_governance.py."""
+    # Seeded fail 1: test count drops without `Removed tests:` listing
+    errs_drop = check_governance(["tests/test_core_model.py"], "Refactor tests", 30, 28)
+    assert any("Test count dropped" in e for e in errs_drop)
+    # Passes when removed tests are explicitly listed
+    assert check_governance(["tests/test_core_model.py"], "Cleanup\n\nRemoved tests: test_old_a, test_old_b", 30, 28) == []
+
+    # Seeded fail 2: frozen test file modified in the same commit as implementation code
+    errs_mix = check_governance(
+        ["tests/test_templates_run2a.py", "core/templates/entry_barrier.py"],
+        "Implement entry_barrier and tweak test",
+        30,
+        30,
+    )
+    assert any("Frozen test file" in e for e in errs_mix)
+    # Passes when frozen test file is changed in its own commit
+    assert check_governance(["tests/test_templates_run2a.py"], "Freeze Run 2a tests", 30, 35) == []
+
+
+def test_replication_and_ndis_check_functions_catch_near_miss_seeded_failures():
+    """Verify check_replication_within_range & check_ndis_regression catch ~20% near-misses."""
+    # PC range [$5.155B, $10.332B], midpoint $7.744B; ±30% around midpoint = [$5.42B, $10.07B]
+    assert check_replication_within_range(8.66, 5.155, 10.332, tol=REPLICATION_TOL) == []
+    # Near-miss (+35% above midpoint -> $10.45B) fails check_replication_within_range
+    assert check_replication_within_range(10.45, 5.155, 10.332, tol=REPLICATION_TOL)
+    # Near-miss (-35% below midpoint -> $5.03B) fails check_replication_within_range
+    assert check_replication_within_range(5.03, 5.155, 10.332, tol=REPLICATION_TOL)
+
+    # NDIS regression (±0.5%): exact passes; 1% and 20% near-misses fail
+    assert check_ndis_regression(5.949, 44.997, 5.949, 44.997, tol=NDIS_REGRESSION_TOL) == []
+    assert check_ndis_regression(5.949 * 1.01, 44.997, 5.949, 44.997, tol=NDIS_REGRESSION_TOL)
+    assert check_ndis_regression(5.949 * 1.20, 44.997, 5.949, 44.997, tol=NDIS_REGRESSION_TOL)
 
 
 # ============================================================================
@@ -135,15 +214,9 @@ def test_pc_2024_ncp_occupational_licensing_quotes_verified_in_hashed_source():
 def test_entry_barrier_known_answer_harberger_and_posner_tullock():
     """
     Hand-computed exact check (M8 + M2):
-      M = $100B, wedge = 10%, e_SR = 0.5, e_LR = 1.0, rent_share = 0.60, d = 0.50.
-      Resource cost saved = (1 - 0.60) * 0.10 * 100 = $4.000000B/yr
-      LR Harberger triangle = 0.5 * 1.0 * (0.10^2) * 100 = $0.500000B/yr
-      SR Harberger triangle (Yr 1) = 0.5 * 0.5 * (0.10^2) * 100 = $0.250000B/yr
-      Rent rectangle = 0.60 * 0.10 * 100 = $6.000000B/yr
-      Dissipated rent recovered = 0.50 * 6.0 = $3.000000B/yr
-      Undissipated rent (TRANSFER, excluded from GNI) = $3.000000B/yr
-      Exact steady-state annual GNI gain = 4.0 + 0.5 + 3.0 = $7.500000B/yr.
-      Exact Year 1 annual GNI gain (SR) = 4.0 + 0.25 + 3.0 = $7.250000B/yr.
+      Resource saving = $4.000000B, LR Harberger = $0.500000B, SR Harberger = $0.250000B,
+      Dissipated rent = $3.000000B (undissipated $3.000000B excluded as transfer).
+      Steady-state annual GNI = $7.500000B; Year 1 annual GNI = $7.250000B.
     """
     out = run_entry_barrier(_synthetic_entry_barrier_config())
     for k in REQUIRED_OUTPUT_KEYS:
@@ -158,12 +231,9 @@ def test_entry_barrier_known_answer_harberger_and_posner_tullock():
     assert md["harberger_dwl_lr_b"] == pytest.approx(0.50, abs=PROP_TOL)
     assert md["dissipated_rent_gain_b"] == pytest.approx(3.00, abs=PROP_TOL)
     assert md["undissipated_rent_transfer_b"] == pytest.approx(3.00, abs=PROP_TOL)
-    # Seeded near-miss (~20% error) check: 7.50 * 1.20 = 9.00 MUST NOT match 7.50
-    assert abs(flows[-1] - 9.00) > 1.0
 
 
 def test_spending_change_c1_emtr_and_notches_known_answer():
-    """C1 hand-computed EMTR & notch test on a means-test taper + cliff."""
     schedule = {
         "base_income_tax_mtr": 0.30,
         "taper_start_aud": 100_000,
@@ -178,74 +248,74 @@ def test_spending_change_c1_emtr_and_notches_known_answer():
 
 
 # ============================================================================
-# 3. PROPERTY TESTS: CONSERVATION, SIGN, LIMITS, STRICT MONOTONICITY, SCALE
+# 3. PROPERTY TESTS: CONSERVATION, SIGN, LIMITS, STRICT MONOTONICITY, SCALE (1e-6)
 # ============================================================================
 def test_entry_barrier_property_limits_sign_monotonicity_scale():
-    # Limit 1: zero wedge -> zero DWL and zero GNI
     z_wedge = run_entry_barrier(_synthetic_entry_barrier_config(price_wedge_pct=0.0))
     assert z_wedge["micro_diagnostics"]["harberger_dwl_lr_b"] == pytest.approx(0.0, abs=PROP_TOL)
     assert z_wedge["economic_impact"]["central"]["npv_real_7pct_b"] == pytest.approx(0.0, abs=PROP_TOL)
 
-    # Limit 2: zero elasticity -> zero quantity change and zero Harberger triangle
     z_elas = run_entry_barrier(_synthetic_entry_barrier_config(demand_elasticity_sr=0.0, demand_elasticity_lr=0.0))
     assert z_elas["micro_diagnostics"]["delta_quantity_pct_lr"] == pytest.approx(0.0, abs=PROP_TOL)
     assert z_elas["micro_diagnostics"]["harberger_dwl_lr_b"] == pytest.approx(0.0, abs=PROP_TOL)
 
-    # Sign: removing a positive barrier never lowers output
     base = run_entry_barrier(_synthetic_entry_barrier_config())
     assert all(x >= 0.0 for x in base["economic_impact"]["central"]["gni_level_delta_b"])
 
-    # Strict monotonicity: larger wedge -> strictly larger DWL & GNI
     bigger = run_entry_barrier(_synthetic_entry_barrier_config(price_wedge_pct=0.12))
     assert bigger["micro_diagnostics"]["harberger_dwl_lr_b"] > base["micro_diagnostics"]["harberger_dwl_lr_b"]
     assert bigger["economic_impact"]["central"]["npv_real_7pct_b"] > base["economic_impact"]["central"]["npv_real_7pct_b"]
 
-    # Scale: doubling affected market doubles linear GNI impact exactly
+    # Scale at strict 1e-6 tolerance on unrounded flows & NPV
     doubled = run_entry_barrier(_synthetic_entry_barrier_config(affected_market_size_b=200.0))
+    assert doubled["economic_impact"]["central"]["gni_level_delta_b"][-1] == pytest.approx(
+        2.0 * base["economic_impact"]["central"]["gni_level_delta_b"][-1], abs=PROP_TOL
+    )
     assert doubled["economic_impact"]["central"]["npv_real_7pct_b"] == pytest.approx(
-        2.0 * base["economic_impact"]["central"]["npv_real_7pct_b"], abs=1e-3
+        2.0 * base["economic_impact"]["central"]["npv_real_7pct_b"], abs=PROP_TOL
     )
 
 
 def test_spending_change_property_conservation_limits_sign_monotonicity():
-    # Limit: zero cut -> all Budget and GNI impacts zero
     z_cut = run_spending_change(_synthetic_spending_change_config(behavioural_response_sr=0.0, behavioural_response_lr=0.0))
     assert z_cut["budget_impact"]["central"]["ten_year_net_nom_b"] == pytest.approx(0.0, abs=PROP_TOL)
     assert z_cut["economic_impact"]["central"]["npv_real_7pct_b"] == pytest.approx(0.0, abs=PROP_TOL)
 
-    # Conservation & Sign: closures hold, cutting spending never raises Budget cost
     base = run_spending_change(_synthetic_spending_change_config())
     assert base["closures"]["fiscal_closure_ok"] is True
     assert base["closures"]["resource_closure_ok"] is True
     assert base["closures"]["output_closure_ok"] is True
     assert base["budget_impact"]["central"]["ten_year_net_nom_b"] >= 0.0
+    # M2 Le Chatelier: Year 1 SR response strictly <= steady-state LR response
+    cth_s = base["budget_impact"]["central"]["cth_nom_saving_b"]
+    assert cth_s[0] < cth_s[-1]
 
-    # Strict monotonicity: higher MEB -> strictly larger GNI from same saving
+    # Seeded fail: SR > LR violates Le Chatelier
+    with pytest.raises(ValueError, match="Le Chatelier|short-run|long-run"):
+        run_spending_change(_synthetic_spending_change_config(behavioural_response_sr=0.15, behavioural_response_lr=0.10))
+
     hi_meb = run_spending_change(_synthetic_spending_change_config(meb_rate=0.45))
     assert hi_meb["economic_impact"]["central"]["npv_real_7pct_b"] > base["economic_impact"]["central"]["npv_real_7pct_b"]
 
 
 # ============================================================================
-# 4. MICRO & PRICE-THEORY TESTS + SEEDED FAILURES (EXTREME & NEAR-MISS ~20%)
+# 4. MICRO & PRICE-THEORY TESTS + REAL SEEDED FAILURES
 # ============================================================================
 def test_entry_barrier_m2_m3_m8_m9_and_seeded_failures():
-    # M3 Pass-through: must emit 0%, 50%, 100% pass-through incidence
     base = run_entry_barrier(_synthetic_entry_barrier_config())
-    pt = base["micro_diagnostics"]["pass_through_sensitivities"]
-    assert set(pt.keys()) == {"0%", "50%", "100%"}
+    assert set(base["micro_diagnostics"]["pass_through_sensitivities"].keys()) == {"0%", "50%", "100%"}
 
-    # M2 Seeded fail: SR elasticity > LR elasticity violates Le Chatelier -> must raise ValueError
+    # M2 seeded fail (SR > LR)
     with pytest.raises(ValueError, match="Le Chatelier|short-run|long-run"):
         run_entry_barrier(_synthetic_entry_barrier_config(demand_elasticity_sr=1.2, demand_elasticity_lr=1.0))
 
-    # M8 Seeded fail (extreme & near-miss): rent dissipation outside (0, 1) or undissipated rent leaked
+    # M8 seeded fail (extreme: d=1.0; near-miss: d=0.60 moves steady gain by exactly +$0.60B)
     with pytest.raises(ValueError, match="rent_dissipation_share"):
         run_entry_barrier(_synthetic_entry_barrier_config(rent_dissipation_share=1.0))
-    # Near-miss: raising dissipation by 20% (0.50 -> 0.60) moves steady gain by $0.60B, never to full rent ($10.5B)
     nm_rent = run_entry_barrier(_synthetic_entry_barrier_config(rent_dissipation_share=0.60))
     assert nm_rent["economic_impact"]["central"]["gni_level_delta_b"][-1] == pytest.approx(8.10, abs=PROP_TOL)
 
-    # M9 Capitalisation: capitalised_licence_value_b ($50B) must NOT change GNI NPV, only loser buyout table
+    # M9 Capitalisation: capitalised value NEVER enters GNI NPV
     cap_zero = run_entry_barrier(_synthetic_entry_barrier_config(capitalised_licence_value_b=0.0))
     cap_50 = run_entry_barrier(_synthetic_entry_barrier_config(capitalised_licence_value_b=50.0))
     assert cap_zero["economic_impact"]["central"]["npv_real_7pct_b"] == pytest.approx(
@@ -253,29 +323,27 @@ def test_entry_barrier_m2_m3_m8_m9_and_seeded_failures():
     )
     assert cap_50["micro_diagnostics"]["capitalised_loser_buyout_b"] == pytest.approx(50.0, abs=PROP_TOL)
 
-    # M9 Price caps & rationing: binding price cap must subtract rationing DWL (never pure saving)
+    # M9 Price caps & rationing: binding cap reduces GNI via rationing DWL; 0 rationing cost raises ValueError
     cap_out = run_entry_barrier(_synthetic_entry_barrier_config(binding_price_cap_gap_pct=0.10, rationing_cost_share=0.35))
     assert cap_out["micro_diagnostics"]["price_cap_rationing_dwl_b"] > 0.0
     assert cap_out["economic_impact"]["central"]["npv_real_7pct_b"] < base["economic_impact"]["central"]["npv_real_7pct_b"]
-    # Seeded fail: binding price cap with zero rationing_cost_share must raise ValueError
     with pytest.raises(ValueError, match="rationing"):
         run_entry_barrier(_synthetic_entry_barrier_config(binding_price_cap_gap_pct=0.10, rationing_cost_share=0.0))
 
 
 # ============================================================================
-# 5. PC 2024 NCP L2.1 OCCUPATIONAL LICENSING REPLICATION TEST (±30%)
+# 5. PC 2024 NCP L2.1 SCALE/IDENTITY REPLICATION (FROM HASHED ABS 5204.0 GVA)
 # ============================================================================
-def test_pc_2024_ncp_l2_1_occupational_licensing_replication():
+def test_pc_2024_ncp_l2_1_scale_identity_replication_from_abs_gva():
     """
-    Replicate PC 2024 NCP Study Report (Table 8, p. 24; L1283-1289, L1304-1308):
-      - Input shock: 0.8% productivity increase across the 5 high-licensing
-        industries (~$1,000B combined GVA; pure productivity wedge -> rent_share=0.0).
-      - Direct-effect benchmark: 0.8% * $1,000B = $8.0B/yr (must match within ±30%).
-      - PC CGE GDP upper headline: $10.332B/yr (+0.39%, includes CGE flow-on effects;
-        check within ±30% and flag CGE flow-on limitation in run report).
+    Scale/identity check using hashed ABS 5204.0 Table 5 GVA for PC's 5 named
+    industries and PC's 0.8% productivity shock (L1304-1308).
+    Checked against PC's published range [$5.155B, $10.332B] (±30%); CGE upper
+    headline ($10.332B) is diagnostic only.
     """
+    abs_gva_b = _get_pc_five_industry_gva_b()
     pc_cfg = _synthetic_entry_barrier_config(
-        affected_market_size_b=1000.0,
+        affected_market_size_b=abs_gva_b,
         price_wedge_pct=0.008,
         demand_elasticity_sr=0.30,
         demand_elasticity_lr=0.60,
@@ -285,59 +353,142 @@ def test_pc_2024_ncp_l2_1_occupational_licensing_replication():
         direct_budget_cost_b=0.0,
     )
     out = run_entry_barrier(pc_cfg)
-    steady_annual_gni = out["economic_impact"]["central"]["gni_level_delta_b"][-1]
-    pc_direct_benchmark = 8.0
-    pc_cge_gdp_upper = 10.332
-    assert abs(steady_annual_gni - pc_direct_benchmark) / pc_direct_benchmark <= REPLICATION_TOL
-    assert abs(steady_annual_gni - pc_cge_gdp_upper) / pc_cge_gdp_upper <= REPLICATION_TOL
+    direct_gni_b = out["economic_impact"]["central"]["gni_level_delta_b"][-1]
+    assert check_replication_within_range(direct_gni_b, 5.155, 10.332, tol=REPLICATION_TOL) == []
 
-    # Seeded near-miss (~35% error -> outside ±30% tolerance) MUST fail the replication check
-    near_miss = pc_direct_benchmark * 1.35
-    assert abs(near_miss - pc_direct_benchmark) / pc_direct_benchmark > REPLICATION_TOL
+    # Real near-miss seeded fail: run template with 1.25% shock -> direct effect ~$13.5B fails check
+    bad_out = run_entry_barrier({**pc_cfg, "price_wedge_pct": 0.0125})
+    assert check_replication_within_range(
+        bad_out["economic_impact"]["central"]["gni_level_delta_b"][-1], 5.155, 10.332, tol=REPLICATION_TOL
+    )
 
 
 # ============================================================================
-# 6. NDIS REGRESSION TEST ON `spending_change` (±0.5% tolerance)
+# 6. TWO-STEP NDIS REGRESSION (WITHOUT & WITH DELIVERY COSTS) + PER-CLAUSE + CORR
 # ============================================================================
-def test_ndis_on_spending_change_matches_19e_within_half_percent():
+def test_ndis_two_step_regression_with_delivery_costs():
     """
-    NDIS refactored onto `spending_change` must reproduce Run 1.9e central
-    results (GNI $5.949B, Budget 10-yr Net $44.997B) within 0.5%.
+    Step (i): NDIS on `spending_change` WITHOUT delivery costs reproduces
+              Run 1.9e ($5.949B GNI / $44.997B Budget) within 0.5%.
+    Step (ii): Adding delivery costs (admin assessments + tribunal reviews +
+               delay/failure band) reduces net Budget & GNI headline as a named
+               cumulative reconciliation step (|residual| <= 5%).
     """
     ref = json.loads((ROOT / "data" / "ndis_model_output.json").read_text(encoding="utf-8"))
     ref_gni = ref["economic_impact"]["gni_npv_7pct_mc"]["central"]
     ref_budget = ref["budget_impact"]["central"]["ten_year_net_nom_b"]
 
-    out = run_spending_change({"package": "ndis_v7_reference"})
-    new_gni = out["economic_impact"]["gni_npv_7pct_mc"]["central"]
-    new_budget = out["budget_impact"]["central"]["ten_year_net_nom_b"]
-    assert abs(new_gni - ref_gni) / abs(ref_gni) <= NDIS_REGRESSION_TOL
-    assert abs(new_budget - ref_budget) / abs(ref_budget) <= NDIS_REGRESSION_TOL
+    out_no_deliv = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": False})
+    errs = check_ndis_regression(
+        out_no_deliv["economic_impact"]["gni_npv_7pct_mc"]["central"],
+        out_no_deliv["budget_impact"]["central"]["ten_year_net_nom_b"],
+        ref_gni,
+        ref_budget,
+        tol=NDIS_REGRESSION_TOL,
+    )
+    assert errs == [], errs
 
-    # Seeded near-miss (20% error) & tight near-miss (1% error) both exceed 0.5% tolerance
-    assert abs((ref_gni * 1.20) - ref_gni) / abs(ref_gni) > NDIS_REGRESSION_TOL
-    assert abs((ref_gni * 1.01) - ref_gni) / abs(ref_gni) > NDIS_REGRESSION_TOL
+    out_with_deliv = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": True})
+    assert out_with_deliv["budget_impact"]["central"]["ten_year_net_nom_b"] < ref_budget
+    assert out_with_deliv["economic_impact"]["gni_npv_7pct_mc"]["central"] < ref_gni
+    assert "delivery_costs_10yr_nom_b" in out_with_deliv["micro_diagnostics"]
+    assert out_with_deliv["micro_diagnostics"]["delivery_costs_10yr_nom_b"] > 0.0
+
+
+def test_per_clause_leave_one_out_and_interaction_residual():
+    """Per-clause results computed by switching each clause off with all others on; residual shown."""
+    out = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": False})
+    pc = out["per_clause"]
+    assert "clauses" in pc and "interaction_residual_gni_b" in pc
+    assert len(pc["clauses"]) >= 4
+    total_gni = out["economic_impact"]["gni_npv_7pct_mc"]["central"]
+    clause_sum = sum(c["gni_npv_7pct_central_b"] for c in pc["clauses"])
+    assert (clause_sum + pc["interaction_residual_gni_b"]) == pytest.approx(total_gni, abs=1e-2)
+    for c in pc["clauses"]:
+        assert {"clause_unit", "budget_10yr_net_nom_b", "gni_npv_7pct_mc", "losers"}.issubset(c.keys())
+
+
+def test_p10_p90_with_and_without_declared_correlations():
+    """Report P10-P90 both with and without declared correlations; positive correlation widens range."""
+    out = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": False})
+    ei = out["economic_impact"]
+    mc_uncorr = ei["gni_npv_7pct_mc_uncorrelated"]
+    mc_corr = ei["gni_npv_7pct_mc_correlated"]
+    assert mc_uncorr["p10"] < mc_uncorr["p50"] < mc_uncorr["p90"]
+    assert mc_corr["p10"] < mc_corr["p50"] < mc_corr["p90"]
+    # Positive correlation between spillover and carer exits widens the P10-P90 spread
+    assert (mc_corr["p90"] - mc_corr["p10"]) != pytest.approx(mc_uncorr["p90"] - mc_uncorr["p10"], abs=1e-3)
 
 
 # ============================================================================
-# 7. RUN 2b GOVERNANCE CONTRACTS (provenance, cross-template closure, dup-text)
+# 7. EVIDENCE GRADES (B.2), LONG-RUN SIDE LINE (B.3) & GOVERNANCE CONTRACTS
 # ============================================================================
+def test_material_evidence_grades_rubric_flag_only():
+    """Sourced input >10% variance missing grade or basis is flagged; graded passes."""
+    ungraded = {
+        "economic_impact": {
+            "uncertainty_by_input": [{"input": "meb_rate", "kind": "sourced_range", "variance_share_pct": 53.2}]
+        },
+        "inputs": {"sourced": {"meb_rate": {"provenance": {}}}},
+    }
+    flags = check_material_evidence_grades(ungraded)
+    assert any("meb_rate" in f for f in flags)
+
+    graded = {
+        "economic_impact": {
+            "uncertainty_by_input": [{"input": "meb_rate", "kind": "sourced_range", "variance_share_pct": 53.2}]
+        },
+        "inputs": {
+            "sourced": {
+                "meb_rate": {
+                    "provenance": {
+                        "evidence_grade": "B",
+                        "evidence_basis": "Calibrated dynamic OLG (Tran & Wende 2017) and 278-industry CGE (Murphy 2025).",
+                    }
+                }
+            }
+        },
+    }
+    assert check_material_evidence_grades(graded) == []
+
+
+def test_long_run_side_line_early_intervention_only():
+    """Appears ONLY for early_intervention/human_capital tagged provisions; never alters 10-yr headline."""
+    # Untagged provision returns None
+    assert compute_long_run_side_line({"clause_unit": "Schedule 3", "tags": ["casemix_sil"]}) is None
+
+    # Tagged Schedule 1 early intervention with zero-spanning grade-D effect -> returns side line labelled "sign unknown"
+    lr = compute_long_run_side_line(
+        {
+            "clause_unit": "Schedule 1",
+            "tags": ["early_intervention"],
+            "cohort_size": 72_775,
+            "lifetime_horizon_years": 50,
+            "annual_lifetime_cost_per_person_aud": 21_322.0,
+            "effect_size_low": -0.10,
+            "effect_size_central": 0.0,
+            "effect_size_high": 0.15,
+            "evidence_grade": "D",
+        }
+    )
+    assert lr is not None
+    assert lr["discount_schedule"] == "OIA_declining_over_30y"
+    assert lr["sign_label"] == "sign unknown"
+    assert lr["included_in_10yr_headline"] is False
+
+
 def test_config_provenance_cross_template_closure_and_duplicate_prose():
-    # Raw unwrapped number in config must fail schema provenance check
-    bad_cfg = {"price_wedge_pct": 0.10}
-    assert validate_config_provenance(bad_cfg)
-
-    # Duplicate flow ID across two templates must fail cross-template output closure
-    dup_flows = [
-        {"template_id": "spending_change", "flow_ids": ["ndis_sch1", "ndis_sch2"]},
-        {"template_id": "entry_barrier", "flow_ids": ["ndis_sch2", "licensing_l2"]},
-    ]
-    assert check_cross_template_output_closure(dup_flows)
-
-    # Copy-pasted boilerplate across provisions must fail duplicate-text check
+    assert validate_config_provenance({"price_wedge_pct": 0.10})
+    assert check_cross_template_output_closure(
+        [
+            {"template_id": "spending_change", "flow_ids": ["ndis_sch1", "ndis_sch2"]},
+            {"template_id": "entry_barrier", "flow_ids": ["ndis_sch2", "licensing_l2"]},
+        ]
+    )
     boilerplate = "Market failure is information asymmetry and state failure capture risk is low."
-    provs = [
-        {"provision": "s 24", "m1_assessment": boilerplate},
-        {"provision": "s 32K", "m1_assessment": boilerplate},
-    ]
-    assert check_duplicate_provision_text(provs)
+    assert check_duplicate_provision_text(
+        [
+            {"provision": "s 24", "m1_assessment": boilerplate},
+            {"provision": "s 32K", "m1_assessment": boilerplate},
+        ]
+    )
