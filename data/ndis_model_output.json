@@ -3007,9 +3007,7 @@
     "ndis_sch2_scope_parity_outcome_gates",
     "ndis_sch2_means_testing",
     "ndis_sch3_sil_casemix",
-    "ndis_sch4_direct_pay_pricing",
-    "ndis_sch5_review_and_iga_authority",
-    "ndis_sch6_transitional_safeguards"
+    "ndis_sch4_direct_pay_pricing"
   ],
   "per_clause": {
     "clauses": [
@@ -3331,6 +3329,7 @@
           "no_source_reason": "NDIA public tables do not disaggregate individual non-SIL plans into s 5 exempt capital/clinical vs non-exempt supports."
         }
       },
+      "household_income_distribution_note": "NDIA does not publish participant household income distributions; EMTR and notch sizes are computed for a typical non-SIL participant's non-exempt support spending (primary: non_sil_avg_payment_aud x s2_non_exempt_plan_share; sensitivity: 100% full non-SIL plan), not participant counts per income band.",
       "full_non_sil_plan_sensitivity": {
         "base_income_tax_mtr": 0.32,
         "support_spending_aud": 47382.52,
@@ -3351,8 +3350,7 @@
           4738.25
         ],
         "max_notch_drop_aud": 7107.38
-      },
-      "household_income_distribution_note": "NDIA does not publish participant household income distributions; EMTR and notch sizes are computed for a typical non-SIL participant's non-exempt support spending (primary: non_sil_avg_payment_aud x s2_non_exempt_plan_share; sensitivity: 100% full non-SIL plan), not participant counts per income band."
+      }
     },
     "long_run_side_line_schedule_1": {
       "clause_unit": "Schedule 1",

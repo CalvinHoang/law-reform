@@ -10,6 +10,28 @@ description: >-
 
 # Deterministic Legislative & Productivity Reform Workflow
 
+## Purpose
+
+This repo is a general engine for reforming any Australian law (Commonwealth, State, or Territory). Given a law (by legislation register ID) and a reform idea, it produces a Bill-ready package that maximises GNI per existing resident, reasoned through four lenses: **price theory, public finance, public choice, and law and economics** (see [`references/theory_reference.md`](./references/theory_reference.md)).
+
+Each package contains:
+- sourced, hashed inputs (no typed-in numbers);
+- a model run through `core/` and `core/templates/`;
+- checks that can fail;
+- a draft Bill, Rules and an Explanatory Memorandum;
+- one results file, which also feeds a plain-English citizen web page.
+
+### Layout rules
+- `core/` and `core/templates/` are general. Nothing in them may name a specific law or package.
+- Everything specific to one law lives in `packages/<name>/`.
+- NDIS (`packages/ndis/`) is the reference package. It is an example and a regression test, not the product.
+- The earlier proof-of-concept packages (`projects/*`) are archived references, not templates to copy.
+
+### When asked to "reform law X"
+Create `packages/<x>/`, fetch and hash its sources, choose templates (or propose a new general template), then follow the stages below. Never special-case a package inside `core/` or `core/templates/`.
+
+---
+
 ## Charter
 
 ### Identity

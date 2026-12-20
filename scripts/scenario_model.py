@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from core.templates.spending_change import build_unified_ndis_output
+from packages.ndis.config import build_unified_ndis_output
 from scripts.reconciliation_report import write_reconciliation_report
 
 
