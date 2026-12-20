@@ -368,7 +368,9 @@ def test_run2b_fix_ndis_delivery_clause_split_mc_and_diagnostics():
     # (0.25 - 0.15) * $30,000 = $3,000 (NOT $7,500 cap difference)
     assert s30k["max_notch_drop_aud"] == pytest.approx(3_000.0, abs=1e-6)
 
-    out = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": True})
+    from packages.ndis.config import build_ndis_spending_change_config
+
+    out = run_spending_change(build_ndis_spending_change_config(include_delivery_costs=True))
     md = out["micro_diagnostics"]
     emtr = md["emtr_and_notches_schedule_2"]
     # Derive expected EMTR and max notch analytically from stated inputs (never copied from output)

@@ -434,7 +434,9 @@ def test_ndis_two_step_regression_with_delivery_costs():
     ref_gni = ref_base["economic_impact"]["gni_npv_7pct_mc"]["central"]
     ref_budget = ref_base["budget_impact"]["central"]["ten_year_net_nom_b"]
 
-    out_no_deliv = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": False})
+    from packages.ndis.config import build_ndis_spending_change_config
+
+    out_no_deliv = run_spending_change(build_ndis_spending_change_config(include_delivery_costs=False))
     errs = check_ndis_regression(
         out_no_deliv["economic_impact"]["gni_npv_7pct_mc"]["central"],
         out_no_deliv["budget_impact"]["central"]["ten_year_net_nom_b"],
@@ -444,7 +446,7 @@ def test_ndis_two_step_regression_with_delivery_costs():
     )
     assert errs == [], errs
 
-    out_with_deliv = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": True})
+    out_with_deliv = run_spending_change(build_ndis_spending_change_config(include_delivery_costs=True))
     assert out_with_deliv["budget_impact"]["central"]["ten_year_net_nom_b"] < ref_budget
     assert out_with_deliv["economic_impact"]["gni_npv_7pct_mc"]["central"] < ref_gni
     step = out_with_deliv["micro_diagnostics"]["delivery_reconciliation_step"]
@@ -458,9 +460,11 @@ def test_per_clause_leave_one_out_and_interaction_residual():
     Independently re-run the package with Schedule 3 switched off and assert
     Schedule 3's reported per-clause GNI equals (total - run_without_Schedule_3).
     """
-    full_out = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": False})
+    from packages.ndis.config import build_ndis_spending_change_config
+
+    full_out = run_spending_change(build_ndis_spending_change_config(include_delivery_costs=False))
     without_s3 = run_spending_change(
-        {"package": "ndis_v7_reference", "include_delivery_costs": False, "disabled_clauses": ["Schedule 3"]}
+        build_ndis_spending_change_config(include_delivery_costs=False, disabled_clauses=["Schedule 3"])
     )
     pc = full_out["per_clause"]
     assert "clauses" in pc and "interaction_residual_gni_b" in pc
@@ -477,7 +481,9 @@ def test_per_clause_leave_one_out_and_interaction_residual():
 
 def test_p10_p90_with_and_without_declared_correlations():
     """Correlated P10-P90 must be STRICTLY WIDER than uncorrelated (spillover & carer exits move together)."""
-    out = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": False})
+    from packages.ndis.config import build_ndis_spending_change_config
+
+    out = run_spending_change(build_ndis_spending_change_config(include_delivery_costs=False))
     ei = out["economic_impact"]
     mc_uncorr = ei["gni_npv_7pct_mc_uncorrelated"]
     mc_corr = ei["gni_npv_7pct_mc_correlated"]
