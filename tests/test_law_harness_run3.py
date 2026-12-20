@@ -215,7 +215,11 @@ def _make_valid_synthetic_package(tmp_path: Path, pkg_name: str = "demo_pkg") ->
 def test_check_package_valid_synthetic_package_passes(tmp_path: Path):
     _make_valid_synthetic_package(tmp_path)
     errs = check_package("demo_pkg", root=tmp_path)
-    assert errs == [], f"Valid synthetic package failed check_package: {errs}"
+    # This fixture stops before drafting (Gates 1-6 and 9 pass). Gate 10 (tests/test_bill_parts.py,
+    # which covers a fully drafted package) must report that the Bill and EM are missing: an
+    # undrafted package is not complete.
+    assert [e for e in errs if "Gate 10" not in e] == [], f"Valid synthetic package failed check_package: {errs}"
+    assert any("Gate 10" in e and "bill.template.md" in e for e in errs), errs
 
 
 def test_check_package_seeded_failure_1_unwrapped_literal(tmp_path: Path):
