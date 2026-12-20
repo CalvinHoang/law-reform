@@ -28,7 +28,7 @@ Results (central, ten-year):
 - The large residual is real: both schedules act on the same excess, so each looks smaller when the other is already in force.
 - The EM finding flipped. More skilled intake now raises GNI, because extra skilled arrivals displace throttled temporary arrivals. Schedule 2's assumed cut in temporary arrivals barely matters ($13.58B to $13.61B across its range), because the trigger would have made most of it anyway. The EM paragraph is rewritten, with every figure still rendered from `results.json`.
 
-**A judgement Calvin may want to revisit:** `nonskilled_temp_reduction_persons` (85,000, unsourced) was described as covering "the s 85A trigger and the wage-tier rebalance". It now means Schedule 2 only, because the throttle's effect is computed, not assumed. If the 85,000 was meant to include the throttle, the model now counts up to 18,660 of those arrivals twice. Under the binding cap, the headline is not very sensitive to this value (see above).
+**Double count settled (second follow-up, below):** the assumed 85,000 cut is removed; s 85A is the only source of the cut.
 
 ## Tests and their seeded failures
 
@@ -71,3 +71,31 @@ Nothing in `core/` names migration.
 The data already hashed does not answer the question. ABS EEH cube 4 gives averages by occupation, not a distribution. MSODC01 gives medians for permanent streams. Estimating the share from those would be a new guess presented as a derivation, so the assumption stays as is, with its `no_source_reason`.
 
 **To close it:** either allow those three hosts in the environment's network settings, or upload the two files. Then `law_tools.fetch_and_hash_source` plus a `derive()` from the salary bands will replace the assumption.
+
+## Second follow-up — the 85,000 cut and the trigger
+
+**What the Bill says.** Schedule 2 sets two skilled wage tiers and the parent contribution, and no item in it cuts non-skilled temporary arrivals. The archived Bill's s 85A is a "non-skilled temporary visa capacity allocation", so the only legal mechanism for the cut is the trigger. The 85,000 was therefore an assumed outcome with no provision behind it.
+
+**Treatment.** I dropped `nonskilled_temp_reduction_persons` and its correlation, with the reason recorded in `DROPPED_LEGACY_PARAMETERS`. `capacity_cap` now computes the cut as whatever excess over capacity remains after the other schedules. The Bill's s 85A now says it throttles non-skilled temporary grants (students, working holiday makers and similar streams) and leaves skilled, family, parent and humanitarian grants alone. The losers from fewer temporary workers moved from Schedule 2 to Schedule 3, which causes that loss.
+
+**Result.** The headline is unchanged: Budget +$15.79B and GNI NPV +$13.58B. While the trigger binds it holds migration at capacity, so the total cut is the same either way: 99,410 a year by year ten, compared with 80,750 from the old assumption plus 18,660 from the throttle. So the earlier version did not double count the total. It mislabelled who did the cutting. Attribution now changes:
+
+| | Before | After |
+|---|---:|---:|
+| Schedule 2 GNI | +$3.20B | +$3.20B |
+| Schedule 3 GNI | +$3.73B | +$15.43B |
+| Interaction residual | +$6.19B | −$5.51B |
+
+The residual is negative because Schedule 2 adds skilled arrivals that the trigger offsets. Without the trigger, the whole package is −$1.85B, because the extra skilled arrivals push migration further above capacity.
+
+**Does the +$9.85B to +$13.58B jump hold up?** Mechanically, yes. The jump is the throttle removing the 18,660 excess the old model left in place, at a congestion cost of $22,000 per excess person a year plus $4,500 of net fiscal cost. Economically, it is an upper estimate, for three reasons:
+
+1. Almost all of the package's value comes from the trigger, valued at an unsourced $22,000 per excess person. Across that assumption's band, GNI ranges from $10.13B to $17.90B.
+2. Fewer students and working holiday makers cost existing residents nothing in the model except their net fiscal cost. University fee margins and their work for resident employers are omitted, so the trigger's gain is overstated. This is the next modelling item. It needs a sourced value, for example the ABS education-export figures, not a guess.
+3. Congestion is zero at or below capacity and linear above it. Above capacity, every removed arrival is worth the full congestion cost.
+
+The reversed finding (more skilled intake raises GNI) holds only while the trigger binds. The EM now says that, and states the caveats above.
+
+**Test change:** `tests/test_migration_package_run3.py` (not frozen) required at least two declared correlations. One was dropped with its parameter, because that correlation is now produced inside the model. The test now requires at least one, and checks that every declared pair names inputs that are actually sampled. This was committed test-only before the model change.
+
+**Check gap found:** `check_param_diff.py` reported "0 assumption changes" when two assumptions were removed, so it does not notice removals. This is reported here, not fixed.
