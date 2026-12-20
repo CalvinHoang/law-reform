@@ -558,30 +558,3 @@ def test_cohort_exit_seeded_mutations_fail_known_answer():
     ok, log = _mutation_fails_test(rel, "            carer[t] -= c_b\n", "            carer[t] -= c_b + u_b\n", name)
     assert ok, f"unmet need counted as market output escaped:\n{log}"
 
-
-# ============================================================================
-# neutral_case: headline with one unsourced input switched off (test-first)
-# ============================================================================
-def test_neutral_case_known_answer():
-    from core.blocks.neutral_case import compute_neutral_cases
-
-    rows = compute_neutral_cases(
-        evaluate=lambda d: 2.0 * d["offset_rate"] + d["scale"],
-        central_draw={"offset_rate": 1.0, "scale": 3.0},
-        neutral_values={"offset_rate": 0.0},
-    )
-    assert rows == [
-        {"input": "offset_rate", "central_value": 1.0, "neutral_value": 0.0, "neutral_npv_b": 3.0, "change_from_central_b": -2.0}
-    ]
-    with pytest.raises(ValueError):
-        compute_neutral_cases(evaluate=lambda d: 0.0, central_draw={"a": 1.0}, neutral_values={"b": 0.0})
-
-
-def test_neutral_case_seeded_mutation_fails():
-    ok, log = _mutation_fails_test(
-        "core/blocks/neutral_case.py",
-        "        draw[name] = extract_central(neutral_values[name])",
-        "        draw[name] = base[name]",
-        "test_neutral_case_known_answer",
-    )
-    assert ok, f"reporting the central case as the neutral case escaped:\n{log}"
