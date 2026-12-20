@@ -88,9 +88,11 @@ def check_commit_range(base: str) -> list[str]:
 
     A pull request diff lumps a test-only commit together with the implementation commit
     that follows it, so the isolation rule must be checked per commit, not on the whole range.
+    Merge commits are skipped: on a pull request, CI checks out GitHub's merge of the head into
+    the base, whose diff against the base is the whole PR again.
     """
     commits = subprocess.check_output(
-        ["git", "rev-list", "--reverse", f"{base}..HEAD"], cwd=str(ROOT), text=True
+        ["git", "rev-list", "--reverse", "--no-merges", f"{base}..HEAD"], cwd=str(ROOT), text=True
     ).split()
     errs: list[str] = []
     for c in commits:
