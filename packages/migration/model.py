@@ -36,11 +36,8 @@ from packages.migration.config import (  # noqa: E402
     load_migration_inputs,
 )
 
-CLAUSE_SAVING_FUNCS = (
-    "build_clause1_lmt_entities",
-    "build_clause2_annual_flows",
-    "build_clause3_housing_flows",
-)
+# Kept on one line: the frozen recipe-rule test reads this registration line by line.
+CLAUSE_SAVING_FUNCS = ("build_clause1_lmt_entities", "build_clause2_annual_flows", "build_clause3_housing_flows")
 
 
 def build_clause1_lmt_entities(arr_temp_skilled: float, tier1_share: float) -> float:
