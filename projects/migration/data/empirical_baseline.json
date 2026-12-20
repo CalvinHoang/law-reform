@@ -1,0 +1,8120 @@
+{
+  "nom_aus_by_visa": [
+    {
+      "row": 16,
+      "direction": "Overseas migrant arrivals(e)",
+      "group": "Permanent visas",
+      "sub_visa": "Family",
+      "values": {
+        "2018-19": 24290.0,
+        "2019-20": 20300.0,
+        "2020-21": 15650.0,
+        "2021-22": 25910.0,
+        "2022-23": 21100.0,
+        "2023-24": 23120.0,
+        "2025-26": 24440.0
+      }
+    },
+    {
+      "row": 17,
+      "direction": "Overseas migrant arrivals(e)",
+      "group": "Permanent visas",
+      "sub_visa": "Skilled (permanent)",
+      "values": {
+        "2018-19": 38230.0,
+        "2019-20": 27280.0,
+        "2020-21": 14620.0,
+        "2021-22": 28100.0,
+        "2022-23": 35390.0,
+        "2023-24": 40880.0,
+        "2025-26": 40370.0
+      }
+    },
+    {
+      "row": 18,
+      "direction": "Overseas migrant arrivals(e)",
+      "group": "Permanent visas",
+      "sub_visa": "Humanitarian",
+      "values": {
+        "2018-19": 15320.0,
+        "2019-20": 12990.0,
+        "2020-21": 580.0,
+        "2021-22": 7770.0,
+        "2022-23": 12960.0,
+        "2023-24": 17580.0,
+        "2025-26": 14920.0
+      }
+    },
+    {
+      "row": 19,
+      "direction": "Overseas migrant arrivals(e)",
+      "group": "Permanent visas",
+      "sub_visa": "Other (permanent)",
+      "values": {
+        "2018-19": 7550.0,
+        "2019-20": 10330.0,
+        "2020-21": 6100.0,
+        "2021-22": 9320.0,
+        "2022-23": 10940.0,
+        "2023-24": 9350.0,
+        "2025-26": 8480.0
+      }
+    },
+    {
+      "row": 20,
+      "direction": "Overseas migrant arrivals(e)",
+      "group": "Total permanent visas",
+      "sub_visa": "Total permanent visas",
+      "values": {
+        "2018-19": 85390.0,
+        "2019-20": 70890.0,
+        "2020-21": 36950.0,
+        "2021-22": 71100.0,
+        "2022-23": 80390.0,
+        "2023-24": 90930.0,
+        "2025-26": 88210.0
+      }
+    },
+    {
+      "row": 21,
+      "direction": "Overseas migrant arrivals(e)",
+      "group": "Temporary visas",
+      "sub_visa": "Student",
+      "values": {
+        "2018-19": 164340.0,
+        "2019-20": 110440.0,
+        "2020-21": 1510.0,
+        "2021-22": 141420.0,
+        "2022-23": 277760.0,
+        "2023-24": 204130.0,
+        "2025-26": 155860.0
+      }
+    },
+    {
+      "row": 22,
+      "direction": "Overseas migrant arrivals(e)",
+      "group": "Temporary visas",
+      "sub_visa": "Student - vocational education and training",
+      "values": {
+        "2018-19": 22650.0,
+        "2019-20": 11420.0,
+        "2020-21": 120.0,
+        "2021-22": 21470.0,
+        "2022-23": 38140.0,
+        "2023-24": 20020.0,
+        "2025-26": 9050.0
+      }
+    },
+    {
+      "row": 23,
+      "direction": "Overseas migrant arrivals(e)",
+      "group": "Temporary visas",
+      "sub_visa": "Student - higher education",
+      "values": {
+        "2018-19": 111310.0,
+        "2019-20": 75950.0,
+        "2020-21": 730.0,
+        "2021-22": 98410.0,
+        "2022-23": 177400.0,
+        "2023-24": 146660.0,
+        "2025-26": 125460.0
+      }
+    },
+    {
+      "row": 24,
+      "direction": "Overseas migrant arrivals(e)",
+      "group": "Temporary visas",
+      "sub_visa": "Student - other",
+      "values": {
+        "2018-19": 30390.0,
+        "2019-20": 23070.0,
+        "2020-21": 670.0,
+        "2021-22": 21540.0,
+        "2022-23": 62220.0,
+        "2023-24": 37450.0,
+        "2025-26": 21350.0
+      }
+    },
+    {
+      "row": 25,
+      "direction": "Overseas migrant arrivals(e)",
+      "group": "Temporary visas",
+      "sub_visa": "Skilled (temporary)",
+      "values": {
+        "2018-19": 32600.0,
+        "2019-20": 22840.0,
+        "2020-21": 8950.0,
+        "2021-22": 24420.0,
+        "2022-23": 49250.0,
+        "2023-24": 48870.0,
+        "2025-26": 45900.0
+      }
+    },
+    {
+      "row": 26,
+      "direction": "Overseas migrant arrivals(e)",
+      "group": "Temporary visas",
+      "sub_visa": "Working holiday",
+      "values": {
+        "2018-19": 49090.0,
+        "2019-20": 43950.0,
+        "2020-21": 1020.0,
+        "2021-22": 20470.0,
+        "2022-23": 73670.0,
+        "2023-24": 80070.0,
+        "2025-26": 80340.0
+      }
+    },
+    {
+      "row": 27,
+      "direction": "Overseas migrant arrivals(e)",
+      "group": "Temporary visas",
+      "sub_visa": "Visitors",
+      "values": {
+        "2018-19": 91220.0,
+        "2019-20": 117740.0,
+        "2020-21": 7700.0,
+        "2021-22": 47410.0,
+        "2022-23": 108350.0,
+        "2023-24": 85330.0,
+        "2025-26": 56390.0
+      }
+    },
+    {
+      "row": 28,
+      "direction": "Overseas migrant arrivals(e)",
+      "group": "Temporary visas",
+      "sub_visa": "Other (temporary)",
+      "values": {
+        "2018-19": 13410.0,
+        "2019-20": 18680.0,
+        "2020-21": 10390.0,
+        "2021-22": 32490.0,
+        "2022-23": 47600.0,
+        "2023-24": 39510.0,
+        "2025-26": 26650.0
+      }
+    },
+    {
+      "row": 29,
+      "direction": "Overseas migrant arrivals(e)",
+      "group": "Total temporary visas",
+      "sub_visa": "Total temporary visas",
+      "values": {
+        "2018-19": 350670.0,
+        "2019-20": 313660.0,
+        "2020-21": 29580.0,
+        "2021-22": 266210.0,
+        "2022-23": 556620.0,
+        "2023-24": 457920.0,
+        "2025-26": 365130.0
+      }
+    },
+    {
+      "row": 30,
+      "direction": "Overseas migrant arrivals(e)",
+      "group": "New Zealand citizens (subclass 444)(h)",
+      "sub_visa": "New Zealand citizens (subclass 444)(h)",
+      "values": {
+        "2018-19": 30540.0,
+        "2019-20": 22220.0,
+        "2020-21": 16950.0,
+        "2021-22": 24120.0,
+        "2022-23": 42660.0,
+        "2023-24": 51680.0,
+        "2025-26": 53550.0
+      }
+    },
+    {
+      "row": 31,
+      "direction": "Overseas migrant arrivals(e)",
+      "group": "Australian citizens (no visa)",
+      "sub_visa": "Australian citizens (no visa)",
+      "values": {
+        "2018-19": 78900.0,
+        "2019-20": 96410.0,
+        "2020-21": 61370.0,
+        "2021-22": 62480.0,
+        "2022-23": 58750.0,
+        "2023-24": 60840.0,
+        "2025-26": 64470.0
+      }
+    },
+    {
+      "row": 32,
+      "direction": "Overseas migrant arrivals(e)",
+      "group": "Total(i)",
+      "sub_visa": "Total(i)",
+      "values": {
+        "2018-19": 550400.0,
+        "2019-20": 506850.0,
+        "2020-21": 146000.0,
+        "2021-22": 423910.0,
+        "2022-23": 738410.0,
+        "2023-24": 661360.0,
+        "2025-26": 571360.0
+      }
+    },
+    {
+      "row": 33,
+      "direction": "Overseas migrant departures(f)",
+      "group": "Permanent visas",
+      "sub_visa": "Family",
+      "values": {
+        "2018-19": 5780.0,
+        "2019-20": 6380.0,
+        "2020-21": 4180.0,
+        "2021-22": 6370.0,
+        "2022-23": 5610.0,
+        "2023-24": 5110.0,
+        "2025-26": 4770.0
+      }
+    },
+    {
+      "row": 34,
+      "direction": "Overseas migrant departures(f)",
+      "group": "Permanent visas",
+      "sub_visa": "Skilled (permanent)",
+      "values": {
+        "2018-19": 7490.0,
+        "2019-20": 8500.0,
+        "2020-21": 6560.0,
+        "2021-22": 6930.0,
+        "2022-23": 4850.0,
+        "2023-24": 4890.0,
+        "2025-26": 5290.0
+      }
+    },
+    {
+      "row": 35,
+      "direction": "Overseas migrant departures(f)",
+      "group": "Permanent visas",
+      "sub_visa": "Humanitarian",
+      "values": {
+        "2018-19": 150.0,
+        "2019-20": 100.0,
+        "2020-21": 70.0,
+        "2021-22": 90.0,
+        "2022-23": 110.0,
+        "2023-24": 160.0,
+        "2025-26": 160.0
+      }
+    },
+    {
+      "row": 36,
+      "direction": "Overseas migrant departures(f)",
+      "group": "Permanent visas",
+      "sub_visa": "Other (permanent)",
+      "values": {
+        "2018-19": 8130.0,
+        "2019-20": 9430.0,
+        "2020-21": 7130.0,
+        "2021-22": 10270.0,
+        "2022-23": 9570.0,
+        "2023-24": 8390.0,
+        "2025-26": 8390.0
+      }
+    },
+    {
+      "row": 37,
+      "direction": "Overseas migrant departures(f)",
+      "group": "Total permanent visas",
+      "sub_visa": "Total permanent visas",
+      "values": {
+        "2018-19": 21540.0,
+        "2019-20": 24410.0,
+        "2020-21": 17930.0,
+        "2021-22": 23650.0,
+        "2022-23": 20140.0,
+        "2023-24": 18540.0,
+        "2025-26": 18610.0
+      }
+    },
+    {
+      "row": 38,
+      "direction": "Overseas migrant departures(f)",
+      "group": "Temporary visas",
+      "sub_visa": "Student",
+      "values": {
+        "2018-19": 67440.0,
+        "2019-20": 100920.0,
+        "2020-21": 62190.0,
+        "2021-22": 26870.0,
+        "2022-23": 15490.0,
+        "2023-24": 32820.0,
+        "2025-26": 49630.0
+      }
+    },
+    {
+      "row": 39,
+      "direction": "Overseas migrant departures(f)",
+      "group": "Temporary visas",
+      "sub_visa": "Student - vocational education and training",
+      "values": {
+        "2018-19": 16980.0,
+        "2019-20": 22160.0,
+        "2020-21": 11060.0,
+        "2021-22": 7000.0,
+        "2022-23": 4550.0,
+        "2023-24": 7960.0,
+        "2025-26": 12140.0
+      }
+    },
+    {
+      "row": 40,
+      "direction": "Overseas migrant departures(f)",
+      "group": "Temporary visas",
+      "sub_visa": "Student - higher education",
+      "values": {
+        "2018-19": 40930.0,
+        "2019-20": 66030.0,
+        "2020-21": 43580.0,
+        "2021-22": 15530.0,
+        "2022-23": 7930.0,
+        "2023-24": 18950.0,
+        "2025-26": 29500.0
+      }
+    },
+    {
+      "row": 41,
+      "direction": "Overseas migrant departures(f)",
+      "group": "Temporary visas",
+      "sub_visa": "Student - other",
+      "values": {
+        "2018-19": 9540.0,
+        "2019-20": 12730.0,
+        "2020-21": 7550.0,
+        "2021-22": 4330.0,
+        "2022-23": 3010.0,
+        "2023-24": 5910.0,
+        "2025-26": 7990.0
+      }
+    },
+    {
+      "row": 42,
+      "direction": "Overseas migrant departures(f)",
+      "group": "Temporary visas",
+      "sub_visa": "Skilled (temporary)",
+      "values": {
+        "2018-19": 15660.0,
+        "2019-20": 13650.0,
+        "2020-21": 11320.0,
+        "2021-22": 8730.0,
+        "2022-23": 5630.0,
+        "2023-24": 7340.0,
+        "2025-26": 10180.0
+      }
+    },
+    {
+      "row": 43,
+      "direction": "Overseas migrant departures(f)",
+      "group": "Temporary visas",
+      "sub_visa": "Working holiday",
+      "values": {
+        "2018-19": 25080.0,
+        "2019-20": 25520.0,
+        "2020-21": 7820.0,
+        "2021-22": 4580.0,
+        "2022-23": 2960.0,
+        "2023-24": 11680.0,
+        "2025-26": 25860.0
+      }
+    },
+    {
+      "row": 44,
+      "direction": "Overseas migrant departures(f)",
+      "group": "Temporary visas",
+      "sub_visa": "Visitors",
+      "values": {
+        "2018-19": 27310.0,
+        "2019-20": 16880.0,
+        "2020-21": 15020.0,
+        "2021-22": 17100.0,
+        "2022-23": 18400.0,
+        "2023-24": 17190.0,
+        "2025-26": 18620.0
+      }
+    },
+    {
+      "row": 45,
+      "direction": "Overseas migrant departures(f)",
+      "group": "Temporary visas",
+      "sub_visa": "Other (temporary)",
+      "values": {
+        "2018-19": 33040.0,
+        "2019-20": 39870.0,
+        "2020-21": 50180.0,
+        "2021-22": 42180.0,
+        "2022-23": 31850.0,
+        "2023-24": 44530.0,
+        "2025-26": 50610.0
+      }
+    },
+    {
+      "row": 46,
+      "direction": "Overseas migrant departures(f)",
+      "group": "Total temporary visas",
+      "sub_visa": "Total temporary visas",
+      "values": {
+        "2018-19": 168530.0,
+        "2019-20": 196830.0,
+        "2020-21": 146530.0,
+        "2021-22": 99450.0,
+        "2022-23": 74330.0,
+        "2023-24": 113560.0,
+        "2025-26": 154900.0
+      }
+    },
+    {
+      "row": 47,
+      "direction": "Overseas migrant departures(f)",
+      "group": "New Zealand citizens (subclass 444)(h)",
+      "sub_visa": "New Zealand citizens (subclass 444)(h)",
+      "values": {
+        "2018-19": 22410.0,
+        "2019-20": 20850.0,
+        "2020-21": 19050.0,
+        "2021-22": 15230.0,
+        "2022-23": 16390.0,
+        "2023-24": 14280.0,
+        "2025-26": 14960.0
+      }
+    },
+    {
+      "row": 48,
+      "direction": "Overseas migrant departures(f)",
+      "group": "Australian citizens (no visa)",
+      "sub_visa": "Australian citizens (no visa)",
+      "values": {
+        "2018-19": 85890.0,
+        "2019-20": 60390.0,
+        "2020-21": 44010.0,
+        "2021-22": 77670.0,
+        "2022-23": 89220.0,
+        "2023-24": 85820.0,
+        "2025-26": 81420.0
+      }
+    },
+    {
+      "row": 49,
+      "direction": "Overseas migrant departures(f)",
+      "group": "Total(i)",
+      "sub_visa": "Total(i)",
+      "values": {
+        "2018-19": 309060.0,
+        "2019-20": 314160.0,
+        "2020-21": 230930.0,
+        "2021-22": 216000.0,
+        "2022-23": 200070.0,
+        "2023-24": 232200.0,
+        "2025-26": 269880.0
+      }
+    }
+  ],
+  "state_nom": {
+    "NSW": {
+      "arrivals": {
+        "2018-19": 30750.0,
+        "2019-20": 25670.0,
+        "2020-21": 18040.0,
+        "2021-22": 25110.0,
+        "2022-23": 25580.0,
+        "2023-24": 28850.0,
+        "2024-25": 28560.0,
+        "2025-26": 24030.0
+      },
+      "departures": {
+        "2018-19": 7890.0,
+        "2019-20": 8910.0,
+        "2020-21": 6220.0,
+        "2021-22": 9420.0,
+        "2022-23": 7520.0,
+        "2023-24": 6520.0,
+        "2024-25": 6370.0,
+        "2025-26": 6210.0
+      },
+      "net": {
+        "2018-19": 22860.0,
+        "2019-20": 16760.0,
+        "2020-21": 11820.0,
+        "2021-22": 15690.0,
+        "2022-23": 18060.0,
+        "2023-24": 22330.0,
+        "2024-25": 22190.0,
+        "2025-26": 17820.0
+      }
+    },
+    "VIC": {
+      "arrivals": {
+        "2018-19": 27030.0,
+        "2019-20": 21780.0,
+        "2020-21": 9000.0,
+        "2021-22": 23100.0,
+        "2022-23": 25590.0,
+        "2023-24": 28960.0,
+        "2024-25": 26520.0,
+        "2025-26": 24520.0
+      },
+      "departures": {
+        "2018-19": 6350.0,
+        "2019-20": 7970.0,
+        "2020-21": 7030.0,
+        "2021-22": 7380.0,
+        "2022-23": 5850.0,
+        "2023-24": 5380.0,
+        "2024-25": 5470.0,
+        "2025-26": 5600.0
+      },
+      "net": {
+        "2018-19": 20680.0,
+        "2019-20": 13810.0,
+        "2020-21": 1970.0,
+        "2021-22": 15720.0,
+        "2022-23": 19740.0,
+        "2023-24": 23580.0,
+        "2024-25": 21050.0,
+        "2025-26": 18920.0
+      }
+    },
+    "QLD": {
+      "arrivals": {
+        "2018-19": 10790.0,
+        "2019-20": 8870.0,
+        "2020-21": 4090.0,
+        "2021-22": 8700.0,
+        "2022-23": 10410.0,
+        "2023-24": 12080.0,
+        "2024-25": 11610.0,
+        "2025-26": 11290.0
+      },
+      "departures": {
+        "2018-19": 3030.0,
+        "2019-20": 3160.0,
+        "2020-21": 2110.0,
+        "2021-22": 2890.0,
+        "2022-23": 2930.0,
+        "2023-24": 2980.0,
+        "2024-25": 2970.0,
+        "2025-26": 2930.0
+      },
+      "net": {
+        "2018-19": 7760.0,
+        "2019-20": 5710.0,
+        "2020-21": 1980.0,
+        "2021-22": 5810.0,
+        "2022-23": 7480.0,
+        "2023-24": 9100.0,
+        "2024-25": 8640.0,
+        "2025-26": 8360.0
+      }
+    },
+    "SA": {
+      "arrivals": {
+        "2018-19": 6760.0,
+        "2019-20": 5930.0,
+        "2020-21": 1860.0,
+        "2021-22": 5170.0,
+        "2022-23": 6950.0,
+        "2023-24": 7790.0,
+        "2024-25": 7650.0,
+        "2025-26": 6440.0
+      },
+      "departures": {
+        "2018-19": 970.0,
+        "2019-20": 1120.0,
+        "2020-21": 720.0,
+        "2021-22": 960.0,
+        "2022-23": 960.0,
+        "2023-24": 1020.0,
+        "2024-25": 870.0,
+        "2025-26": 960.0
+      },
+      "net": {
+        "2018-19": 5790.0,
+        "2019-20": 4810.0,
+        "2020-21": 1140.0,
+        "2021-22": 4210.0,
+        "2022-23": 5990.0,
+        "2023-24": 6770.0,
+        "2024-25": 6780.0,
+        "2025-26": 5480.0
+      }
+    },
+    "WA": {
+      "arrivals": {
+        "2018-19": 6590.0,
+        "2019-20": 6000.0,
+        "2020-21": 2910.0,
+        "2021-22": 5960.0,
+        "2022-23": 8160.0,
+        "2023-24": 9310.0,
+        "2024-25": 8850.0,
+        "2025-26": 8160.0
+      },
+      "departures": {
+        "2018-19": 2550.0,
+        "2019-20": 2320.0,
+        "2020-21": 1310.0,
+        "2021-22": 2100.0,
+        "2022-23": 2120.0,
+        "2023-24": 1970.0,
+        "2024-25": 2160.0,
+        "2025-26": 2160.0
+      },
+      "net": {
+        "2018-19": 4040.0,
+        "2019-20": 3680.0,
+        "2020-21": 1600.0,
+        "2021-22": 3860.0,
+        "2022-23": 6040.0,
+        "2023-24": 7340.0,
+        "2024-25": 6690.0,
+        "2025-26": 6000.0
+      }
+    },
+    "TAS": {
+      "arrivals": {
+        "2018-19": 1300.0,
+        "2019-20": 1060.0,
+        "2020-21": 260.0,
+        "2021-22": 1010.0,
+        "2022-23": 1240.0,
+        "2023-24": 1310.0,
+        "2024-25": 1400.0,
+        "2025-26": 960.0
+      },
+      "departures": {
+        "2018-19": 190.0,
+        "2019-20": 320.0,
+        "2020-21": 190.0,
+        "2021-22": 280.0,
+        "2022-23": 240.0,
+        "2023-24": 190.0,
+        "2024-25": 250.0,
+        "2025-26": 260.0
+      },
+      "net": {
+        "2018-19": 1110.0,
+        "2019-20": 740.0,
+        "2020-21": 70.0,
+        "2021-22": 730.0,
+        "2022-23": 1000.0,
+        "2023-24": 1120.0,
+        "2024-25": 1150.0,
+        "2025-26": 700.0
+      }
+    },
+    "NT": {
+      "arrivals": {
+        "2018-19": 900.0,
+        "2019-20": 550.0,
+        "2020-21": 200.0,
+        "2021-22": 860.0,
+        "2022-23": 940.0,
+        "2023-24": 940.0,
+        "2024-25": 1170.0,
+        "2025-26": 1120.0
+      },
+      "departures": {
+        "2018-19": 210.0,
+        "2019-20": 250.0,
+        "2020-21": 100.0,
+        "2021-22": 190.0,
+        "2022-23": 150.0,
+        "2023-24": 150.0,
+        "2024-25": 140.0,
+        "2025-26": 140.0
+      },
+      "net": {
+        "2018-19": 690.0,
+        "2019-20": 300.0,
+        "2020-21": 100.0,
+        "2021-22": 670.0,
+        "2022-23": 790.0,
+        "2023-24": 790.0,
+        "2024-25": 1030.0,
+        "2025-26": 980.0
+      }
+    },
+    "ACT": {
+      "arrivals": {
+        "2018-19": 1270.0,
+        "2019-20": 1020.0,
+        "2020-21": 590.0,
+        "2021-22": 1180.0,
+        "2022-23": 1510.0,
+        "2023-24": 1690.0,
+        "2024-25": 2450.0,
+        "2025-26": 1950.0
+      },
+      "departures": {
+        "2018-19": 340.0,
+        "2019-20": 360.0,
+        "2020-21": 270.0,
+        "2021-22": 420.0,
+        "2022-23": 360.0,
+        "2023-24": 340.0,
+        "2024-25": 370.0,
+        "2025-26": 320.0
+      },
+      "net": {
+        "2018-19": 930.0,
+        "2019-20": 660.0,
+        "2020-21": 320.0,
+        "2021-22": 760.0,
+        "2022-23": 1150.0,
+        "2023-24": 1350.0,
+        "2024-25": 2080.0,
+        "2025-26": 1630.0
+      }
+    }
+  },
+  "msodc_table_3b_median_income": [
+    {
+      "row": 14,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total income (including government payments) (b)(c)",
+      "values": [
+        "73153",
+        "82803",
+        "96084",
+        "86979",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 15,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Total income (including government payments) (b)(c)",
+      "values": [
+        "80417",
+        "84368",
+        "83783",
+        "83466",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 23,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total income (including government payments) (b)(c)",
+      "values": [
+        "47790",
+        "64666",
+        "78377",
+        "70328",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 24,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Total income (including government payments) (b)(c)",
+      "values": [
+        "47216",
+        "56338",
+        "63514",
+        "58926",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 32,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total income (including government payments) (b)(c)",
+      "values": [
+        "29638",
+        "46266",
+        "58287",
+        "50596",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 33,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Total income (including government payments) (b)(c)",
+      "values": [
+        "29010",
+        "40720",
+        "49761",
+        "43910",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 41,
+      "visa_stream": "Total permanent migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total income (including government payments) (b)(c)",
+      "values": [
+        "64527",
+        "78779",
+        "88200",
+        "81004",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 42,
+      "visa_stream": "Total permanent migrants (d)",
+      "geography": "Australia (d)",
+      "indicator": "Total income (including government payments) (b)(c)",
+      "values": [
+        "61947",
+        "70577",
+        "72969",
+        "70762",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 50,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total income (including government payments) (b)(c)",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "83284",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 51,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Total income (including government payments) (b)(c)",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "64897",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 59,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Personal income (e)(c)",
+      "values": [
+        "72995",
+        "82310",
+        "96000",
+        "86702",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 60,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Personal income (e)(c)",
+      "values": [
+        "80358",
+        "83844",
+        "83721",
+        "83256",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 68,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Personal income (e)(c)",
+      "values": [
+        "48101",
+        "63464",
+        "78528",
+        "69840",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 69,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Personal income (e)(c)",
+      "values": [
+        "47781",
+        "55643",
+        "63431",
+        "58572",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 77,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Personal income (e)(c)",
+      "values": [
+        "32847",
+        "46499",
+        "59697",
+        "53847",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 78,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Personal income (e)(c)",
+      "values": [
+        "30492",
+        "39677",
+        "51384",
+        "46729",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 86,
+      "visa_stream": "Total permanent migrants (a)(f)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Personal income (e)(c)",
+      "values": [
+        "65802",
+        "78616",
+        "88744",
+        "81299",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 87,
+      "visa_stream": "Total permanent migrants (a)(f)",
+      "geography": "Australia (d)",
+      "indicator": "Personal income (e)(c)",
+      "values": [
+        "65499",
+        "71660",
+        "74037",
+        "72099",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 95,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Personal income (e)(c)",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "84898",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 96,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Personal income (e)(c)",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "66793",
+        "",
+        "",
+        ""
+      ]
+    }
+  ],
+  "msodc_table_3a_econ_participation": [
+    {
+      "row": 42,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Receiving income (including government payments) (b)(d)",
+      "values": [
+        "6160",
+        "15040",
+        "20890",
+        "42100",
+        "93.2",
+        "96.5",
+        "94.7",
+        "95.1"
+      ]
+    },
+    {
+      "row": 43,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Receiving personal income (c)(d)",
+      "values": [
+        "6150",
+        "14990",
+        "20690",
+        "41830",
+        "93",
+        "96.2",
+        "93.8",
+        "94.5"
+      ]
+    },
+    {
+      "row": 44,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Receiving own unincorporated business income (c)",
+      "values": [
+        "980",
+        "2390",
+        "2050",
+        "5430",
+        "14.8",
+        "15.3",
+        "9.3",
+        "12.3"
+      ]
+    },
+    {
+      "row": 45,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Receiving unemployment payments (e)",
+      "values": [
+        "np",
+        "90",
+        "360",
+        "460",
+        "np",
+        "0.6",
+        "1.6",
+        "1"
+      ]
+    },
+    {
+      "row": 46,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total aged 15-64 years",
+      "values": [
+        "6610",
+        "15580",
+        "22060",
+        "44250",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 47,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (f)",
+      "indicator": "Receiving income (including government payments) (b)(d)",
+      "values": [
+        "218740",
+        "479160",
+        "1035530",
+        "1733420",
+        "91.2",
+        "94.1",
+        "93.3",
+        "93.2"
+      ]
+    },
+    {
+      "row": 48,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (f)",
+      "indicator": "Receiving personal income (c)(d)",
+      "values": [
+        "217890",
+        "475860",
+        "1019670",
+        "1713420",
+        "90.8",
+        "93.4",
+        "91.8",
+        "92.1"
+      ]
+    },
+    {
+      "row": 49,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (f)",
+      "indicator": "Receiving own unincorporated business income (c)",
+      "values": [
+        "33560",
+        "78850",
+        "140810",
+        "253210",
+        "14",
+        "15.5",
+        "12.7",
+        "13.6"
+      ]
+    },
+    {
+      "row": 50,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (f)",
+      "indicator": "Receiving unemployment payments (e)",
+      "values": [
+        "250",
+        "4740",
+        "27150",
+        "32150",
+        "0.1",
+        "0.9",
+        "2.4",
+        "1.7"
+      ]
+    },
+    {
+      "row": 51,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (f)",
+      "indicator": "Total aged 15-64 years",
+      "values": [
+        "239880",
+        "509250",
+        "1110370",
+        "1859500",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 87,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Receiving income (including government payments) (b)(d)",
+      "values": [
+        "1860",
+        "3650",
+        "8440",
+        "13950",
+        "79.8",
+        "90.6",
+        "93.9",
+        "90.9"
+      ]
+    },
+    {
+      "row": 88,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Receiving personal income (c)(d)",
+      "values": [
+        "1830",
+        "3560",
+        "8150",
+        "13540",
+        "78.5",
+        "88.3",
+        "90.7",
+        "88.3"
+      ]
+    },
+    {
+      "row": 89,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Receiving own unincorporated business income (c)",
+      "values": [
+        "240",
+        "430",
+        "880",
+        "1550",
+        "10.3",
+        "10.7",
+        "9.8",
+        "10.1"
+      ]
+    },
+    {
+      "row": 90,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Receiving unemployment payments (e)",
+      "values": [
+        "np",
+        "70",
+        "390",
+        "470",
+        "np",
+        "1.7",
+        "4.3",
+        "3.1"
+      ]
+    },
+    {
+      "row": 91,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total aged 15-64 years",
+      "values": [
+        "2330",
+        "4030",
+        "8990",
+        "15340",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 92,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (f)",
+      "indicator": "Receiving income (including government payments) (b)(d)",
+      "values": [
+        "116210",
+        "225910",
+        "474640",
+        "816760",
+        "76.9",
+        "89.3",
+        "92.6",
+        "89.1"
+      ]
+    },
+    {
+      "row": 93,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (f)",
+      "indicator": "Receiving personal income (c)(d)",
+      "values": [
+        "112640",
+        "215390",
+        "440870",
+        "768910",
+        "74.5",
+        "85.1",
+        "86",
+        "83.9"
+      ]
+    },
+    {
+      "row": 94,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (f)",
+      "indicator": "Receiving own unincorporated business income (c)",
+      "values": [
+        "19510",
+        "36670",
+        "70260",
+        "126430",
+        "12.9",
+        "14.5",
+        "13.7",
+        "13.8"
+      ]
+    },
+    {
+      "row": 95,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (f)",
+      "indicator": "Receiving unemployment payments (e)",
+      "values": [
+        "730",
+        "7180",
+        "34410",
+        "42320",
+        "0.5",
+        "2.8",
+        "6.7",
+        "4.6"
+      ]
+    },
+    {
+      "row": 96,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (f)",
+      "indicator": "Total aged 15-64 years",
+      "values": [
+        "151100",
+        "253110",
+        "512590",
+        "916790",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 132,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Receiving income (including government payments) (b)(d)",
+      "values": [
+        "520",
+        "600",
+        "2250",
+        "3380",
+        "86.7",
+        "89.6",
+        "93.8",
+        "92.1"
+      ]
+    },
+    {
+      "row": 133,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Receiving personal income (c)(d)",
+      "values": [
+        "280",
+        "450",
+        "1920",
+        "2660",
+        "46.7",
+        "67.2",
+        "80",
+        "72.5"
+      ]
+    },
+    {
+      "row": 134,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Receiving own unincorporated business income (c)",
+      "values": [
+        "70",
+        "80",
+        "360",
+        "510",
+        "11.7",
+        "11.9",
+        "15",
+        "13.9"
+      ]
+    },
+    {
+      "row": 135,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Receiving unemployment payments (e)",
+      "values": [
+        "250",
+        "120",
+        "360",
+        "720",
+        "41.7",
+        "17.9",
+        "15",
+        "19.6"
+      ]
+    },
+    {
+      "row": 136,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total aged 15-64 years",
+      "values": [
+        "600",
+        "670",
+        "2400",
+        "3670",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 137,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (f)",
+      "indicator": "Receiving income (including government payments) (b)(d)",
+      "values": [
+        "37150",
+        "57960",
+        "160290",
+        "255390",
+        "87.6",
+        "89.9",
+        "93.1",
+        "91.5"
+      ]
+    },
+    {
+      "row": 138,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (f)",
+      "indicator": "Receiving personal income (c)(d)",
+      "values": [
+        "16630",
+        "38580",
+        "126120",
+        "181330",
+        "39.2",
+        "59.8",
+        "73.2",
+        "65"
+      ]
+    },
+    {
+      "row": 139,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (f)",
+      "indicator": "Receiving own unincorporated business income (c)",
+      "values": [
+        "3900",
+        "8260",
+        "27210",
+        "39370",
+        "9.2",
+        "12.8",
+        "15.8",
+        "14.1"
+      ]
+    },
+    {
+      "row": 140,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (f)",
+      "indicator": "Receiving unemployment payments (e)",
+      "values": [
+        "17510",
+        "12480",
+        "27410",
+        "57400",
+        "41.3",
+        "19.4",
+        "15.9",
+        "20.6"
+      ]
+    },
+    {
+      "row": 141,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (f)",
+      "indicator": "Total aged 15-64 years",
+      "values": [
+        "42390",
+        "64490",
+        "172230",
+        "279100",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 177,
+      "visa_stream": "Total permanent migrants (a)(g)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Receiving income (including government payments) (b)(d)",
+      "values": [
+        "8550",
+        "19290",
+        "31590",
+        "59430",
+        "89.6",
+        "95.1",
+        "94.4",
+        "93.9"
+      ]
+    },
+    {
+      "row": 178,
+      "visa_stream": "Total permanent migrants (a)(g)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Receiving personal income (c)(d)",
+      "values": [
+        "8260",
+        "19000",
+        "30780",
+        "58040",
+        "86.6",
+        "93.7",
+        "92",
+        "91.7"
+      ]
+    },
+    {
+      "row": 179,
+      "visa_stream": "Total permanent migrants (a)(g)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Receiving own unincorporated business income (c)",
+      "values": [
+        "1290",
+        "2900",
+        "3300",
+        "7490",
+        "13.5",
+        "14.3",
+        "9.9",
+        "11.8"
+      ]
+    },
+    {
+      "row": 180,
+      "visa_stream": "Total permanent migrants (a)(g)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Receiving unemployment payments (e)",
+      "values": [
+        "260",
+        "280",
+        "1110",
+        "1650",
+        "2.7",
+        "1.4",
+        "3.3",
+        "2.6"
+      ]
+    },
+    {
+      "row": 181,
+      "visa_stream": "Total permanent migrants (a)(g)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total aged 15-64 years",
+      "values": [
+        "9540",
+        "20280",
+        "33460",
+        "63270",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 182,
+      "visa_stream": "Total permanent migrants (a)(g)",
+      "geography": "Australia (f)",
+      "indicator": "Receiving income (including government payments) (b)(d)",
+      "values": [
+        "372100",
+        "763030",
+        "1671630",
+        "2806750",
+        "85.9",
+        "92.3",
+        "93.1",
+        "91.8"
+      ]
+    },
+    {
+      "row": 183,
+      "visa_stream": "Total permanent migrants (a)(g)",
+      "geography": "Australia (f)",
+      "indicator": "Receiving personal income (c)(d)",
+      "values": [
+        "347160",
+        "729840",
+        "1587750",
+        "2664740",
+        "80.1",
+        "88.3",
+        "88.4",
+        "87.2"
+      ]
+    },
+    {
+      "row": 184,
+      "visa_stream": "Total permanent migrants (a)(g)",
+      "geography": "Australia (f)",
+      "indicator": "Receiving own unincorporated business income (c)",
+      "values": [
+        "56970",
+        "123770",
+        "238410",
+        "419160",
+        "13.1",
+        "15",
+        "13.3",
+        "13.7"
+      ]
+    },
+    {
+      "row": 185,
+      "visa_stream": "Total permanent migrants (a)(g)",
+      "geography": "Australia (f)",
+      "indicator": "Receiving unemployment payments (e)",
+      "values": [
+        "18490",
+        "24400",
+        "89050",
+        "131940",
+        "4.3",
+        "3",
+        "5",
+        "4.3"
+      ]
+    },
+    {
+      "row": 186,
+      "visa_stream": "Total permanent migrants (a)(g)",
+      "geography": "Australia (f)",
+      "indicator": "Total aged 15-64 years",
+      "values": [
+        "433360",
+        "826860",
+        "1796430",
+        "3056660",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 222,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Receiving income (including government payments) (b)(d)",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "297820",
+        "na",
+        "na",
+        "na",
+        "90.4"
+      ]
+    },
+    {
+      "row": 223,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Receiving personal income (c)(d)",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "286130",
+        "na",
+        "na",
+        "na",
+        "86.9"
+      ]
+    },
+    {
+      "row": 224,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Receiving own unincorporated business income (c)",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "27750",
+        "na",
+        "na",
+        "na",
+        "8.4"
+      ]
+    },
+    {
+      "row": 225,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Receiving unemployment payments (e)",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "10900",
+        "na",
+        "na",
+        "na",
+        "3.3"
+      ]
+    },
+    {
+      "row": 226,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total aged 15-64 years",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "329350",
+        "na",
+        "na",
+        "na",
+        "100"
+      ]
+    },
+    {
+      "row": 227,
+      "visa_stream": "Total population",
+      "geography": "Australia (f)",
+      "indicator": "Receiving income (including government payments) (b)(d)",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "16496750",
+        "na",
+        "na",
+        "na",
+        "93.2"
+      ]
+    },
+    {
+      "row": 228,
+      "visa_stream": "Total population",
+      "geography": "Australia (f)",
+      "indicator": "Receiving personal income (c)(d)",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "15248510",
+        "na",
+        "na",
+        "na",
+        "86.1"
+      ]
+    },
+    {
+      "row": 229,
+      "visa_stream": "Total population",
+      "geography": "Australia (f)",
+      "indicator": "Receiving own unincorporated business income (c)",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "2027270",
+        "na",
+        "na",
+        "na",
+        "11.5"
+      ]
+    },
+    {
+      "row": 230,
+      "visa_stream": "Total population",
+      "geography": "Australia (f)",
+      "indicator": "Receiving unemployment payments (e)",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "1101760",
+        "na",
+        "na",
+        "na",
+        "6.2"
+      ]
+    },
+    {
+      "row": 231,
+      "visa_stream": "Total population",
+      "geography": "Australia (f)",
+      "indicator": "Total aged 15-64 years",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "17701760",
+        "na",
+        "na",
+        "na",
+        "100"
+      ]
+    }
+  ],
+  "msodc_table_5a_health_mbs": [
+    {
+      "row": 168,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "GP mental health treatment plans (b)",
+      "values": [
+        "70",
+        "310",
+        "810",
+        "1190",
+        "0.9",
+        "1.7",
+        "3.3",
+        "2.3"
+      ]
+    },
+    {
+      "row": 169,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Broad type of service",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 170,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "GP attendances",
+      "values": [
+        "4770",
+        "13260",
+        "19850",
+        "37880",
+        "60",
+        "71.7",
+        "80.9",
+        "74.3"
+      ]
+    },
+    {
+      "row": 171,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Practice nurse",
+      "values": [
+        "20",
+        "80",
+        "430",
+        "530",
+        "0.3",
+        "0.4",
+        "1.8",
+        "1"
+      ]
+    },
+    {
+      "row": 172,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Obstetrics",
+      "values": [
+        "150",
+        "530",
+        "240",
+        "910",
+        "1.9",
+        "2.9",
+        "1",
+        "1.8"
+      ]
+    },
+    {
+      "row": 173,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Specialist attendances",
+      "values": [
+        "690",
+        "2580",
+        "5570",
+        "8830",
+        "8.7",
+        "14",
+        "22.7",
+        "17.3"
+      ]
+    },
+    {
+      "row": 174,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Optometry",
+      "values": [
+        "1030",
+        "4240",
+        "9060",
+        "14330",
+        "13",
+        "22.9",
+        "36.9",
+        "28.1"
+      ]
+    },
+    {
+      "row": 175,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Other allied health",
+      "values": [
+        "140",
+        "620",
+        "1760",
+        "2520",
+        "1.8",
+        "3.4",
+        "7.2",
+        "4.9"
+      ]
+    },
+    {
+      "row": 176,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Pathology",
+      "values": [
+        "2620",
+        "9400",
+        "14890",
+        "26910",
+        "33",
+        "50.8",
+        "60.7",
+        "52.8"
+      ]
+    },
+    {
+      "row": 177,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Diagnostic imaging",
+      "values": [
+        "1280",
+        "4600",
+        "7510",
+        "13390",
+        "16.1",
+        "24.9",
+        "30.6",
+        "26.3"
+      ]
+    },
+    {
+      "row": 178,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Radiotherapy and therapeutic nuclear medicine",
+      "values": [
+        "np",
+        "np",
+        "30",
+        "30",
+        "np",
+        "np",
+        "0.1",
+        "0.1"
+      ]
+    },
+    {
+      "row": 179,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Operations",
+      "values": [
+        "190",
+        "800",
+        "2000",
+        "2990",
+        "2.4",
+        "4.3",
+        "8.2",
+        "5.9"
+      ]
+    },
+    {
+      "row": 180,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Anaesthetics",
+      "values": [
+        "100",
+        "420",
+        "1080",
+        "1610",
+        "1.3",
+        "2.3",
+        "4.4",
+        "3.2"
+      ]
+    },
+    {
+      "row": 181,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Other MBS services",
+      "values": [
+        "280",
+        "1170",
+        "2760",
+        "4210",
+        "3.5",
+        "6.3",
+        "11.3",
+        "8.3"
+      ]
+    },
+    {
+      "row": 182,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total MBS services (c)",
+      "values": [
+        "5060",
+        "14160",
+        "21220",
+        "40440",
+        "63.6",
+        "76.6",
+        "86.5",
+        "79.3"
+      ]
+    },
+    {
+      "row": 183,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Non-hospital specialist consultations \u2013 5 most widely accessed",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 184,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Obstetrics & gynaecology",
+      "values": [
+        "210",
+        "850",
+        "1200",
+        "2250",
+        "2.6",
+        "4.6",
+        "4.9",
+        "4.4"
+      ]
+    },
+    {
+      "row": 185,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "CP Psychiatry",
+      "values": [
+        "50",
+        "210",
+        "590",
+        "860",
+        "0.6",
+        "1.1",
+        "2.4",
+        "1.7"
+      ]
+    },
+    {
+      "row": 186,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Gastroenterology",
+      "values": [
+        "60",
+        "270",
+        "590",
+        "930",
+        "0.8",
+        "1.5",
+        "2.4",
+        "1.8"
+      ]
+    },
+    {
+      "row": 187,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Ophthalmology",
+      "values": [
+        "30",
+        "190",
+        "600",
+        "820",
+        "0.4",
+        "1",
+        "2.4",
+        "1.6"
+      ]
+    },
+    {
+      "row": 188,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Dermatology",
+      "values": [
+        "40",
+        "260",
+        "510",
+        "820",
+        "0.5",
+        "1.4",
+        "2.1",
+        "1.6"
+      ]
+    },
+    {
+      "row": 189,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total non-hospital specialist consultations (c)",
+      "values": [
+        "660",
+        "2500",
+        "5390",
+        "8540",
+        "8.3",
+        "13.5",
+        "22",
+        "16.8"
+      ]
+    },
+    {
+      "row": 190,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total",
+      "values": [
+        "7950",
+        "18490",
+        "24530",
+        "50970",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 191,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "GP mental health treatment plans (b)",
+      "values": [
+        "5320",
+        "19410",
+        "49400",
+        "74140",
+        "2",
+        "3.1",
+        "4",
+        "3.5"
+      ]
+    },
+    {
+      "row": 192,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Broad type of service",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 193,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "GP attendances",
+      "values": [
+        "171400",
+        "490420",
+        "1031460",
+        "1693280",
+        "63",
+        "78.1",
+        "83.8",
+        "79.5"
+      ]
+    },
+    {
+      "row": 194,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Practice nurse",
+      "values": [
+        "2070",
+        "10750",
+        "36050",
+        "48870",
+        "0.8",
+        "1.7",
+        "2.9",
+        "2.3"
+      ]
+    },
+    {
+      "row": 195,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Obstetrics",
+      "values": [
+        "6500",
+        "19080",
+        "15400",
+        "40970",
+        "2.4",
+        "3",
+        "1.3",
+        "1.9"
+      ]
+    },
+    {
+      "row": 196,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Specialist attendances",
+      "values": [
+        "33680",
+        "122350",
+        "327960",
+        "483990",
+        "12.4",
+        "19.5",
+        "26.7",
+        "22.7"
+      ]
+    },
+    {
+      "row": 197,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Optometry",
+      "values": [
+        "44110",
+        "175180",
+        "468070",
+        "687360",
+        "16.2",
+        "27.9",
+        "38",
+        "32.3"
+      ]
+    },
+    {
+      "row": 198,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Other allied health",
+      "values": [
+        "12670",
+        "55060",
+        "154800",
+        "222530",
+        "4.7",
+        "8.8",
+        "12.6",
+        "10.4"
+      ]
+    },
+    {
+      "row": 199,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Pathology",
+      "values": [
+        "107890",
+        "354430",
+        "795450",
+        "1257780",
+        "39.7",
+        "56.4",
+        "64.6",
+        "59"
+      ]
+    },
+    {
+      "row": 200,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Diagnostic imaging",
+      "values": [
+        "59160",
+        "210390",
+        "488070",
+        "757610",
+        "21.7",
+        "33.5",
+        "39.7",
+        "35.6"
+      ]
+    },
+    {
+      "row": 201,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Radiotherapy and therapeutic nuclear medicine",
+      "values": [
+        "80",
+        "330",
+        "1730",
+        "2130",
+        "0",
+        "0.1",
+        "0.1",
+        "0.1"
+      ]
+    },
+    {
+      "row": 202,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Operations",
+      "values": [
+        "12460",
+        "49730",
+        "149300",
+        "211490",
+        "4.6",
+        "7.9",
+        "12.1",
+        "9.9"
+      ]
+    },
+    {
+      "row": 203,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Anaesthetics",
+      "values": [
+        "6430",
+        "27580",
+        "82710",
+        "116720",
+        "2.4",
+        "4.4",
+        "6.7",
+        "5.5"
+      ]
+    },
+    {
+      "row": 204,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Other MBS services",
+      "values": [
+        "14910",
+        "56650",
+        "165340",
+        "236890",
+        "5.5",
+        "9",
+        "13.4",
+        "11.1"
+      ]
+    },
+    {
+      "row": 205,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Total MBS services (c)",
+      "values": [
+        "182870",
+        "521110",
+        "1092740",
+        "1796720",
+        "67.2",
+        "83",
+        "88.8",
+        "84.3"
+      ]
+    },
+    {
+      "row": 206,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Non-hospital specialist consultations \u2013 5 most widely accessed",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 207,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Obstetrics & gynaecology",
+      "values": [
+        "10400",
+        "38580",
+        "65830",
+        "114800",
+        "3.8",
+        "6.1",
+        "5.3",
+        "5.4"
+      ]
+    },
+    {
+      "row": 208,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "CP Psychiatry",
+      "values": [
+        "2730",
+        "11210",
+        "40640",
+        "54580",
+        "1",
+        "1.8",
+        "3.3",
+        "2.6"
+      ]
+    },
+    {
+      "row": 209,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Ophthalmology",
+      "values": [
+        "2690",
+        "10940",
+        "39590",
+        "53220",
+        "1",
+        "1.7",
+        "3.2",
+        "2.5"
+      ]
+    },
+    {
+      "row": 210,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Dermatology",
+      "values": [
+        "3900",
+        "14470",
+        "39700",
+        "58070",
+        "1.4",
+        "2.3",
+        "3.2",
+        "2.7"
+      ]
+    },
+    {
+      "row": 211,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Cardiology",
+      "values": [
+        "2420",
+        "10910",
+        "48110",
+        "61440",
+        "0.9",
+        "1.7",
+        "3.9",
+        "2.9"
+      ]
+    },
+    {
+      "row": 212,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Total non-hospital specialist consultations (c)",
+      "values": [
+        "32240",
+        "117030",
+        "313710",
+        "462990",
+        "11.8",
+        "18.6",
+        "25.5",
+        "21.7"
+      ]
+    },
+    {
+      "row": 213,
+      "visa_stream": "Permanent Skilled migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Total",
+      "values": [
+        "272090",
+        "628160",
+        "1230540",
+        "2130790",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 375,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "GP mental health treatment plans (b)",
+      "values": [
+        "60",
+        "140",
+        "350",
+        "550",
+        "2.5",
+        "2.9",
+        "3.3",
+        "3.1"
+      ]
+    },
+    {
+      "row": 376,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Broad type of service",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 377,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "GP attendances",
+      "values": [
+        "1650",
+        "3860",
+        "8590",
+        "14100",
+        "69.9",
+        "79.6",
+        "81.9",
+        "79.6"
+      ]
+    },
+    {
+      "row": 378,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Practice nurse",
+      "values": [
+        "np",
+        "60",
+        "200",
+        "270",
+        "np",
+        "1.2",
+        "1.9",
+        "1.5"
+      ]
+    },
+    {
+      "row": 379,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Obstetrics",
+      "values": [
+        "90",
+        "190",
+        "120",
+        "400",
+        "3.8",
+        "3.9",
+        "1.1",
+        "2.3"
+      ]
+    },
+    {
+      "row": 380,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Specialist attendances",
+      "values": [
+        "340",
+        "1010",
+        "2660",
+        "4010",
+        "14.4",
+        "20.8",
+        "25.4",
+        "22.6"
+      ]
+    },
+    {
+      "row": 381,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Optometry",
+      "values": [
+        "470",
+        "1340",
+        "3630",
+        "5430",
+        "19.9",
+        "27.6",
+        "34.6",
+        "30.7"
+      ]
+    },
+    {
+      "row": 382,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Other allied health",
+      "values": [
+        "90",
+        "310",
+        "740",
+        "1140",
+        "3.8",
+        "6.4",
+        "7.1",
+        "6.4"
+      ]
+    },
+    {
+      "row": 383,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Pathology",
+      "values": [
+        "1140",
+        "2950",
+        "6670",
+        "10770",
+        "48.3",
+        "60.8",
+        "63.6",
+        "60.8"
+      ]
+    },
+    {
+      "row": 384,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Diagnostic imaging",
+      "values": [
+        "680",
+        "1700",
+        "3740",
+        "6110",
+        "28.8",
+        "35.1",
+        "35.7",
+        "34.5"
+      ]
+    },
+    {
+      "row": 385,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Radiotherapy and therapeutic nuclear medicine",
+      "values": [
+        "np",
+        "np",
+        "20",
+        "30",
+        "np",
+        "np",
+        "0.2",
+        "0.2"
+      ]
+    },
+    {
+      "row": 386,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Operations",
+      "values": [
+        "110",
+        "370",
+        "990",
+        "1470",
+        "4.7",
+        "7.6",
+        "9.4",
+        "8.3"
+      ]
+    },
+    {
+      "row": 387,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Anaesthetics",
+      "values": [
+        "60",
+        "160",
+        "440",
+        "660",
+        "2.5",
+        "3.3",
+        "4.2",
+        "3.7"
+      ]
+    },
+    {
+      "row": 388,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Other MBS services",
+      "values": [
+        "180",
+        "540",
+        "1340",
+        "2060",
+        "7.6",
+        "11.1",
+        "12.8",
+        "11.6"
+      ]
+    },
+    {
+      "row": 389,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total MBS services (c)",
+      "values": [
+        "1750",
+        "4060",
+        "9130",
+        "14940",
+        "74.2",
+        "83.7",
+        "87",
+        "84.4"
+      ]
+    },
+    {
+      "row": 390,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Non-hospital specialist consultations \u2013 5 most widely accessed",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 391,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Obstetrics & gynaecology",
+      "values": [
+        "170",
+        "340",
+        "690",
+        "1190",
+        "7.2",
+        "7",
+        "6.6",
+        "6.7"
+      ]
+    },
+    {
+      "row": 392,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Ophthalmology",
+      "values": [
+        "30",
+        "130",
+        "390",
+        "550",
+        "1.3",
+        "2.7",
+        "3.7",
+        "3.1"
+      ]
+    },
+    {
+      "row": 393,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "CP Psychiatry",
+      "values": [
+        "40",
+        "120",
+        "240",
+        "390",
+        "1.7",
+        "2.5",
+        "2.3",
+        "2.2"
+      ]
+    },
+    {
+      "row": 394,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Gastroenterology",
+      "values": [
+        "30",
+        "100",
+        "330",
+        "460",
+        "1.3",
+        "2.1",
+        "3.1",
+        "2.6"
+      ]
+    },
+    {
+      "row": 395,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Cardiology",
+      "values": [
+        "30",
+        "100",
+        "330",
+        "460",
+        "1.3",
+        "2.1",
+        "3.1",
+        "2.6"
+      ]
+    },
+    {
+      "row": 396,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total non-hospital specialist consultations (c)",
+      "values": [
+        "330",
+        "980",
+        "2600",
+        "3910",
+        "14",
+        "20.2",
+        "24.8",
+        "22.1"
+      ]
+    },
+    {
+      "row": 397,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total",
+      "values": [
+        "2360",
+        "4850",
+        "10490",
+        "17710",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 398,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "GP mental health treatment plans (b)",
+      "values": [
+        "5000",
+        "13390",
+        "26440",
+        "44820",
+        "3.3",
+        "4.3",
+        "4.3",
+        "4.2"
+      ]
+    },
+    {
+      "row": 399,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Broad type of service",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 400,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "GP attendances",
+      "values": [
+        "110000",
+        "256450",
+        "529470",
+        "895920",
+        "72",
+        "82.9",
+        "85.9",
+        "83.1"
+      ]
+    },
+    {
+      "row": 401,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Practice nurse",
+      "values": [
+        "2180",
+        "9940",
+        "27760",
+        "39880",
+        "1.4",
+        "3.2",
+        "4.5",
+        "3.7"
+      ]
+    },
+    {
+      "row": 402,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Obstetrics",
+      "values": [
+        "8460",
+        "14030",
+        "8650",
+        "31140",
+        "5.5",
+        "4.5",
+        "1.4",
+        "2.9"
+      ]
+    },
+    {
+      "row": 403,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Specialist attendances",
+      "values": [
+        "23880",
+        "69960",
+        "172370",
+        "266220",
+        "15.6",
+        "22.6",
+        "28",
+        "24.7"
+      ]
+    },
+    {
+      "row": 404,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Optometry",
+      "values": [
+        "28700",
+        "82020",
+        "211450",
+        "322170",
+        "18.8",
+        "26.5",
+        "34.3",
+        "29.9"
+      ]
+    },
+    {
+      "row": 405,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Other allied health",
+      "values": [
+        "10670",
+        "36470",
+        "92860",
+        "140000",
+        "7",
+        "11.8",
+        "15.1",
+        "13"
+      ]
+    },
+    {
+      "row": 406,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Pathology",
+      "values": [
+        "81130",
+        "197190",
+        "420070",
+        "698390",
+        "53.1",
+        "63.7",
+        "68.1",
+        "64.7"
+      ]
+    },
+    {
+      "row": 407,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Diagnostic imaging",
+      "values": [
+        "50890",
+        "126960",
+        "271420",
+        "449270",
+        "33.3",
+        "41",
+        "44",
+        "41.6"
+      ]
+    },
+    {
+      "row": 408,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Radiotherapy and therapeutic nuclear medicine",
+      "values": [
+        "120",
+        "450",
+        "1500",
+        "2080",
+        "0.1",
+        "0.1",
+        "0.2",
+        "0.2"
+      ]
+    },
+    {
+      "row": 409,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Operations",
+      "values": [
+        "9290",
+        "29900",
+        "77680",
+        "116870",
+        "6.1",
+        "9.7",
+        "12.6",
+        "10.8"
+      ]
+    },
+    {
+      "row": 410,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Anaesthetics",
+      "values": [
+        "4350",
+        "15070",
+        "37370",
+        "56790",
+        "2.8",
+        "4.9",
+        "6.1",
+        "5.3"
+      ]
+    },
+    {
+      "row": 411,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Other MBS services",
+      "values": [
+        "12200",
+        "38820",
+        "97580",
+        "148600",
+        "8",
+        "12.5",
+        "15.8",
+        "13.8"
+      ]
+    },
+    {
+      "row": 412,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Total MBS services (c)",
+      "values": [
+        "115640",
+        "267640",
+        "551380",
+        "934670",
+        "75.7",
+        "86.5",
+        "89.4",
+        "86.6"
+      ]
+    },
+    {
+      "row": 413,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Non-hospital specialist consultations \u2013 5 most widely accessed",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 414,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Obstetrics & gynaecology",
+      "values": [
+        "10890",
+        "23950",
+        "36460",
+        "71300",
+        "7.1",
+        "7.7",
+        "5.9",
+        "6.6"
+      ]
+    },
+    {
+      "row": 415,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Ophthalmology",
+      "values": [
+        "1970",
+        "7470",
+        "25400",
+        "34840",
+        "1.3",
+        "2.4",
+        "4.1",
+        "3.2"
+      ]
+    },
+    {
+      "row": 416,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Cardiology",
+      "values": [
+        "2140",
+        "9160",
+        "29550",
+        "40850",
+        "1.4",
+        "3",
+        "4.8",
+        "3.8"
+      ]
+    },
+    {
+      "row": 417,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "CP Psychiatry",
+      "values": [
+        "2170",
+        "6530",
+        "17520",
+        "26210",
+        "1.4",
+        "2.1",
+        "2.8",
+        "2.4"
+      ]
+    },
+    {
+      "row": 418,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Gastroenterology",
+      "values": [
+        "2320",
+        "8530",
+        "23190",
+        "34040",
+        "1.5",
+        "2.8",
+        "3.8",
+        "3.2"
+      ]
+    },
+    {
+      "row": 419,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Total non-hospital specialist consultations (c)",
+      "values": [
+        "23060",
+        "67210",
+        "166880",
+        "257140",
+        "15.1",
+        "21.7",
+        "27.1",
+        "23.8"
+      ]
+    },
+    {
+      "row": 420,
+      "visa_stream": "Permanent Family migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Total",
+      "values": [
+        "152730",
+        "309340",
+        "616640",
+        "1078710",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 582,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "GP mental health treatment plans (b)",
+      "values": [
+        "20",
+        "30",
+        "100",
+        "150",
+        "2.7",
+        "3.1",
+        "3.8",
+        "3.4"
+      ]
+    },
+    {
+      "row": 583,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Broad type of service",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 584,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "GP attendances",
+      "values": [
+        "600",
+        "770",
+        "2080",
+        "3450",
+        "81.1",
+        "78.6",
+        "78.2",
+        "78.8"
+      ]
+    },
+    {
+      "row": 585,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Practice nurse",
+      "values": [
+        "40",
+        "30",
+        "70",
+        "140",
+        "5.4",
+        "3.1",
+        "2.6",
+        "3.2"
+      ]
+    },
+    {
+      "row": 586,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Obstetrics",
+      "values": [
+        "np",
+        "10",
+        "30",
+        "50",
+        "np",
+        "1",
+        "1.1",
+        "1.1"
+      ]
+    },
+    {
+      "row": 587,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Specialist attendances",
+      "values": [
+        "90",
+        "160",
+        "540",
+        "800",
+        "12.2",
+        "16.3",
+        "20.3",
+        "18.3"
+      ]
+    },
+    {
+      "row": 588,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Optometry",
+      "values": [
+        "220",
+        "240",
+        "670",
+        "1140",
+        "29.7",
+        "24.5",
+        "25.2",
+        "26"
+      ]
+    },
+    {
+      "row": 589,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Other allied health",
+      "values": [
+        "20",
+        "50",
+        "160",
+        "230",
+        "2.7",
+        "5.1",
+        "6",
+        "5.3"
+      ]
+    },
+    {
+      "row": 590,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Pathology",
+      "values": [
+        "440",
+        "570",
+        "1560",
+        "2570",
+        "59.5",
+        "58.2",
+        "58.6",
+        "58.7"
+      ]
+    },
+    {
+      "row": 591,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Diagnostic imaging",
+      "values": [
+        "260",
+        "330",
+        "910",
+        "1500",
+        "35.1",
+        "33.7",
+        "34.2",
+        "34.2"
+      ]
+    },
+    {
+      "row": 592,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Radiotherapy and therapeutic nuclear medicine",
+      "values": [
+        "np",
+        "np",
+        "np",
+        "np",
+        "np",
+        "np",
+        "np",
+        "np"
+      ]
+    },
+    {
+      "row": 593,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Operations",
+      "values": [
+        "20",
+        "50",
+        "150",
+        "220",
+        "2.7",
+        "5.1",
+        "5.6",
+        "5"
+      ]
+    },
+    {
+      "row": 594,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Anaesthetics",
+      "values": [
+        "np",
+        "np",
+        "60",
+        "70",
+        "np",
+        "np",
+        "2.3",
+        "1.6"
+      ]
+    },
+    {
+      "row": 595,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Other MBS services",
+      "values": [
+        "50",
+        "110",
+        "310",
+        "470",
+        "6.8",
+        "11.2",
+        "11.7",
+        "10.7"
+      ]
+    },
+    {
+      "row": 596,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total MBS services (c)",
+      "values": [
+        "630",
+        "810",
+        "2190",
+        "3640",
+        "85.1",
+        "82.7",
+        "82.3",
+        "83.1"
+      ]
+    },
+    {
+      "row": 597,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Non-hospital specialist consultations \u2013 5 most widely accessed",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 598,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Obstetrics & gynaecology",
+      "values": [
+        "20",
+        "20",
+        "110",
+        "140",
+        "2.7",
+        "2",
+        "4.1",
+        "3.2"
+      ]
+    },
+    {
+      "row": 599,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Ophthalmology",
+      "values": [
+        "10",
+        "20",
+        "80",
+        "110",
+        "1.4",
+        "2",
+        "3",
+        "2.5"
+      ]
+    },
+    {
+      "row": 600,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Renal medicine",
+      "values": [
+        "np",
+        "np",
+        "40",
+        "50",
+        "np",
+        "np",
+        "1.5",
+        "1.1"
+      ]
+    },
+    {
+      "row": 601,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Gastroenterology",
+      "values": [
+        "np",
+        "10",
+        "60",
+        "80",
+        "np",
+        "1",
+        "2.3",
+        "1.8"
+      ]
+    },
+    {
+      "row": 602,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Cardiology",
+      "values": [
+        "np",
+        "20",
+        "70",
+        "90",
+        "np",
+        "2",
+        "2.6",
+        "2.1"
+      ]
+    },
+    {
+      "row": 603,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total non-hospital specialist consultations (c)",
+      "values": [
+        "90",
+        "160",
+        "540",
+        "790",
+        "12.2",
+        "16.3",
+        "20.3",
+        "18"
+      ]
+    },
+    {
+      "row": 604,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total",
+      "values": [
+        "740",
+        "980",
+        "2660",
+        "4380",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 605,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "GP mental health treatment plans (b)",
+      "values": [
+        "2130",
+        "3650",
+        "9110",
+        "14890",
+        "3.6",
+        "4.1",
+        "4.6",
+        "4.3"
+      ]
+    },
+    {
+      "row": 606,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Broad type of service",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 607,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "GP attendances",
+      "values": [
+        "50930",
+        "75090",
+        "168320",
+        "294330",
+        "87.3",
+        "85",
+        "85.5",
+        "85.7"
+      ]
+    },
+    {
+      "row": 608,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Practice nurse",
+      "values": [
+        "2310",
+        "3860",
+        "9430",
+        "15590",
+        "4",
+        "4.4",
+        "4.8",
+        "4.5"
+      ]
+    },
+    {
+      "row": 609,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Obstetrics",
+      "values": [
+        "680",
+        "1230",
+        "2970",
+        "4880",
+        "1.2",
+        "1.4",
+        "1.5",
+        "1.4"
+      ]
+    },
+    {
+      "row": 610,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Specialist attendances",
+      "values": [
+        "9350",
+        "20040",
+        "44480",
+        "73870",
+        "16",
+        "22.7",
+        "22.6",
+        "21.5"
+      ]
+    },
+    {
+      "row": 611,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Optometry",
+      "values": [
+        "16810",
+        "20240",
+        "45360",
+        "82400",
+        "28.8",
+        "22.9",
+        "23",
+        "24"
+      ]
+    },
+    {
+      "row": 612,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Other allied health",
+      "values": [
+        "6650",
+        "13650",
+        "31260",
+        "51550",
+        "11.4",
+        "15.5",
+        "15.9",
+        "15"
+      ]
+    },
+    {
+      "row": 613,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Pathology",
+      "values": [
+        "38790",
+        "53390",
+        "126710",
+        "218900",
+        "66.5",
+        "60.5",
+        "64.4",
+        "63.7"
+      ]
+    },
+    {
+      "row": 614,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Diagnostic imaging",
+      "values": [
+        "23890",
+        "37590",
+        "84420",
+        "145900",
+        "40.9",
+        "42.6",
+        "42.9",
+        "42.5"
+      ]
+    },
+    {
+      "row": 615,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Radiotherapy and therapeutic nuclear medicine",
+      "values": [
+        "60",
+        "90",
+        "250",
+        "400",
+        "0.1",
+        "0.1",
+        "0.1",
+        "0.1"
+      ]
+    },
+    {
+      "row": 616,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Operations",
+      "values": [
+        "2650",
+        "6120",
+        "15720",
+        "24490",
+        "4.5",
+        "6.9",
+        "8",
+        "7.1"
+      ]
+    },
+    {
+      "row": 617,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Anaesthetics",
+      "values": [
+        "760",
+        "1740",
+        "5850",
+        "8350",
+        "1.3",
+        "2",
+        "3",
+        "2.4"
+      ]
+    },
+    {
+      "row": 618,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Other MBS services",
+      "values": [
+        "6250",
+        "11150",
+        "26620",
+        "44020",
+        "10.7",
+        "12.6",
+        "13.5",
+        "12.8"
+      ]
+    },
+    {
+      "row": 619,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Total MBS services (c)",
+      "values": [
+        "52360",
+        "77110",
+        "172720",
+        "302190",
+        "89.7",
+        "87.3",
+        "87.8",
+        "88"
+      ]
+    },
+    {
+      "row": 620,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Non-hospital specialist consultations \u2013 5 most widely accessed",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 621,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Cardiology",
+      "values": [
+        "1830",
+        "4240",
+        "7950",
+        "14020",
+        "3.1",
+        "4.8",
+        "4",
+        "4.1"
+      ]
+    },
+    {
+      "row": 622,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Obstetrics & gynaecology",
+      "values": [
+        "1270",
+        "2920",
+        "7420",
+        "11620",
+        "2.2",
+        "3.3",
+        "3.8",
+        "3.4"
+      ]
+    },
+    {
+      "row": 623,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Ophthalmology",
+      "values": [
+        "1290",
+        "2930",
+        "6420",
+        "10640",
+        "2.2",
+        "3.3",
+        "3.3",
+        "3.1"
+      ]
+    },
+    {
+      "row": 624,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "CP Psychiatry",
+      "values": [
+        "1220",
+        "3040",
+        "5480",
+        "9730",
+        "2.1",
+        "3.4",
+        "2.8",
+        "2.8"
+      ]
+    },
+    {
+      "row": 625,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Gastroenterology",
+      "values": [
+        "1000",
+        "2120",
+        "5550",
+        "8660",
+        "1.7",
+        "2.4",
+        "2.8",
+        "2.5"
+      ]
+    },
+    {
+      "row": 626,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Total non-hospital specialist consultations (c)",
+      "values": [
+        "9280",
+        "19880",
+        "43760",
+        "72920",
+        "15.9",
+        "22.5",
+        "22.2",
+        "21.2"
+      ]
+    },
+    {
+      "row": 627,
+      "visa_stream": "Permanent Humanitarian migrants (a)",
+      "geography": "Australia (d)",
+      "indicator": "Total",
+      "values": [
+        "58370",
+        "88320",
+        "196820",
+        "343510",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 789,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "GP mental health treatment plans (b)",
+      "values": [
+        "150",
+        "480",
+        "1250",
+        "1880",
+        "1.4",
+        "2",
+        "3.3",
+        "2.6"
+      ]
+    },
+    {
+      "row": 790,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Broad type of service",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 791,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "GP attendances",
+      "values": [
+        "7030",
+        "17900",
+        "30510",
+        "55440",
+        "63.6",
+        "73.6",
+        "80.9",
+        "75.9"
+      ]
+    },
+    {
+      "row": 792,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Practice nurse",
+      "values": [
+        "60",
+        "170",
+        "710",
+        "940",
+        "0.5",
+        "0.7",
+        "1.9",
+        "1.3"
+      ]
+    },
+    {
+      "row": 793,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Obstetrics",
+      "values": [
+        "240",
+        "730",
+        "380",
+        "1350",
+        "2.2",
+        "3",
+        "1",
+        "1.8"
+      ]
+    },
+    {
+      "row": 794,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Specialist attendances",
+      "values": [
+        "1120",
+        "3750",
+        "8770",
+        "13640",
+        "10.1",
+        "15.4",
+        "23.3",
+        "18.7"
+      ]
+    },
+    {
+      "row": 795,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Optometry",
+      "values": [
+        "1720",
+        "5820",
+        "13370",
+        "20900",
+        "15.6",
+        "23.9",
+        "35.5",
+        "28.6"
+      ]
+    },
+    {
+      "row": 796,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Other allied health",
+      "values": [
+        "260",
+        "980",
+        "2660",
+        "3900",
+        "2.4",
+        "4",
+        "7.1",
+        "5.3"
+      ]
+    },
+    {
+      "row": 797,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Pathology",
+      "values": [
+        "4210",
+        "12920",
+        "23130",
+        "40260",
+        "38.1",
+        "53.1",
+        "61.4",
+        "55.1"
+      ]
+    },
+    {
+      "row": 798,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Diagnostic imaging",
+      "values": [
+        "2220",
+        "6620",
+        "12160",
+        "21000",
+        "20.1",
+        "27.2",
+        "32.3",
+        "28.7"
+      ]
+    },
+    {
+      "row": 799,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Radiotherapy and therapeutic nuclear medicine",
+      "values": [
+        "np",
+        "10",
+        "50",
+        "60",
+        "np",
+        "0",
+        "0.1",
+        "0.1"
+      ]
+    },
+    {
+      "row": 800,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Operations",
+      "values": [
+        "320",
+        "1220",
+        "3140",
+        "4680",
+        "2.9",
+        "5",
+        "8.3",
+        "6.4"
+      ]
+    },
+    {
+      "row": 801,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Anaesthetics",
+      "values": [
+        "160",
+        "590",
+        "1590",
+        "2340",
+        "1.4",
+        "2.4",
+        "4.2",
+        "3.2"
+      ]
+    },
+    {
+      "row": 802,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Other MBS services",
+      "values": [
+        "510",
+        "1820",
+        "4410",
+        "6740",
+        "4.6",
+        "7.5",
+        "11.7",
+        "9.2"
+      ]
+    },
+    {
+      "row": 803,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total MBS services (c)",
+      "values": [
+        "7440",
+        "19040",
+        "32550",
+        "59020",
+        "67.3",
+        "78.3",
+        "86.3",
+        "80.8"
+      ]
+    },
+    {
+      "row": 804,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Non-hospital specialist consultations \u2013 5 most widely accessed",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 805,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Obstetrics & gynaecology",
+      "values": [
+        "390",
+        "1200",
+        "1990",
+        "3580",
+        "3.5",
+        "4.9",
+        "5.3",
+        "4.9"
+      ]
+    },
+    {
+      "row": 806,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "CP Psychiatry",
+      "values": [
+        "110",
+        "350",
+        "860",
+        "1320",
+        "1",
+        "1.4",
+        "2.3",
+        "1.8"
+      ]
+    },
+    {
+      "row": 807,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Ophthalmology",
+      "values": [
+        "80",
+        "340",
+        "1060",
+        "1480",
+        "0.7",
+        "1.4",
+        "2.8",
+        "2"
+      ]
+    },
+    {
+      "row": 808,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Gastroenterology",
+      "values": [
+        "100",
+        "390",
+        "980",
+        "1460",
+        "0.9",
+        "1.6",
+        "2.6",
+        "2"
+      ]
+    },
+    {
+      "row": 809,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Cardiology",
+      "values": [
+        "80",
+        "310",
+        "1040",
+        "1420",
+        "0.7",
+        "1.3",
+        "2.8",
+        "1.9"
+      ]
+    },
+    {
+      "row": 810,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total non-hospital specialist consultations (c)",
+      "values": [
+        "1080",
+        "3640",
+        "8520",
+        "13240",
+        "9.8",
+        "15",
+        "22.6",
+        "18.1"
+      ]
+    },
+    {
+      "row": 811,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total",
+      "values": [
+        "11050",
+        "24330",
+        "37700",
+        "73070",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 812,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "GP mental health treatment plans (b)",
+      "values": [
+        "12450",
+        "36450",
+        "85020",
+        "133920",
+        "2.6",
+        "3.6",
+        "4.2",
+        "3.8"
+      ]
+    },
+    {
+      "row": 813,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "Broad type of service",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 814,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "GP attendances",
+      "values": [
+        "332330",
+        "821960",
+        "1730460",
+        "2884740",
+        "68.8",
+        "80.1",
+        "84.6",
+        "81.2"
+      ]
+    },
+    {
+      "row": 815,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "Practice nurse",
+      "values": [
+        "6560",
+        "24550",
+        "73300",
+        "104410",
+        "1.4",
+        "2.4",
+        "3.6",
+        "2.9"
+      ]
+    },
+    {
+      "row": 816,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "Obstetrics",
+      "values": [
+        "15640",
+        "34330",
+        "27050",
+        "77020",
+        "3.2",
+        "3.3",
+        "1.3",
+        "2.2"
+      ]
+    },
+    {
+      "row": 817,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "Specialist attendances",
+      "values": [
+        "66910",
+        "212350",
+        "545220",
+        "824490",
+        "13.8",
+        "20.7",
+        "26.7",
+        "23.2"
+      ]
+    },
+    {
+      "row": 818,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "Optometry",
+      "values": [
+        "89620",
+        "277440",
+        "725390",
+        "1092440",
+        "18.5",
+        "27",
+        "35.5",
+        "30.7"
+      ]
+    },
+    {
+      "row": 819,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "Other allied health",
+      "values": [
+        "29980",
+        "105170",
+        "279160",
+        "414310",
+        "6.2",
+        "10.3",
+        "13.6",
+        "11.7"
+      ]
+    },
+    {
+      "row": 820,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "Pathology",
+      "values": [
+        "227820",
+        "605020",
+        "1343150",
+        "2175990",
+        "47.1",
+        "59",
+        "65.7",
+        "61.2"
+      ]
+    },
+    {
+      "row": 821,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "Diagnostic imaging",
+      "values": [
+        "133940",
+        "374940",
+        "844510",
+        "1353390",
+        "27.7",
+        "36.5",
+        "41.3",
+        "38.1"
+      ]
+    },
+    {
+      "row": 822,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "Radiotherapy and therapeutic nuclear medicine",
+      "values": [
+        "260",
+        "870",
+        "3490",
+        "4620",
+        "0.1",
+        "0.1",
+        "0.2",
+        "0.1"
+      ]
+    },
+    {
+      "row": 823,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "Operations",
+      "values": [
+        "24400",
+        "85750",
+        "242900",
+        "353050",
+        "5",
+        "8.4",
+        "11.9",
+        "9.9"
+      ]
+    },
+    {
+      "row": 824,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "Anaesthetics",
+      "values": [
+        "11540",
+        "44390",
+        "126030",
+        "181960",
+        "2.4",
+        "4.3",
+        "6.2",
+        "5.1"
+      ]
+    },
+    {
+      "row": 825,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "Other MBS services",
+      "values": [
+        "33350",
+        "106610",
+        "289770",
+        "429730",
+        "6.9",
+        "10.4",
+        "14.2",
+        "12.1"
+      ]
+    },
+    {
+      "row": 826,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "Total MBS services (c)",
+      "values": [
+        "350870",
+        "865870",
+        "1818100",
+        "3034830",
+        "72.6",
+        "84.4",
+        "88.9",
+        "85.4"
+      ]
+    },
+    {
+      "row": 827,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "Non-hospital specialist consultations \u2013 5 most widely accessed",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 828,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "Obstetrics & gynaecology",
+      "values": [
+        "22560",
+        "65450",
+        "109770",
+        "197780",
+        "4.7",
+        "6.4",
+        "5.4",
+        "5.6"
+      ]
+    },
+    {
+      "row": 829,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "CP Psychiatry",
+      "values": [
+        "6120",
+        "20770",
+        "63680",
+        "90570",
+        "1.3",
+        "2",
+        "3.1",
+        "2.5"
+      ]
+    },
+    {
+      "row": 830,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "Ophthalmology",
+      "values": [
+        "5950",
+        "21340",
+        "71490",
+        "98770",
+        "1.2",
+        "2.1",
+        "3.5",
+        "2.8"
+      ]
+    },
+    {
+      "row": 831,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "Cardiology",
+      "values": [
+        "6390",
+        "24310",
+        "85690",
+        "116390",
+        "1.3",
+        "2.4",
+        "4.2",
+        "3.3"
+      ]
+    },
+    {
+      "row": 832,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "Gastroenterology",
+      "values": [
+        "6110",
+        "23380",
+        "66350",
+        "95840",
+        "1.3",
+        "2.3",
+        "3.2",
+        "2.7"
+      ]
+    },
+    {
+      "row": 833,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "Total non-hospital specialist consultations (c)",
+      "values": [
+        "64580",
+        "204120",
+        "524740",
+        "793440",
+        "13.4",
+        "19.9",
+        "25.7",
+        "22.3"
+      ]
+    },
+    {
+      "row": 834,
+      "visa_stream": "Total permanent migrants (a)(e)",
+      "geography": "Australia (d)",
+      "indicator": "Total",
+      "values": [
+        "483210",
+        "1025840",
+        "2045400",
+        "3554450",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 996,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "GP mental health treatment plans (b)",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "20600",
+        "na",
+        "na",
+        "na",
+        "4.3"
+      ]
+    },
+    {
+      "row": 997,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Broad type of service",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 998,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "GP attendances",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "370190",
+        "na",
+        "na",
+        "na",
+        "76.9"
+      ]
+    },
+    {
+      "row": 999,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Practice nurse",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "10000",
+        "na",
+        "na",
+        "na",
+        "2.1"
+      ]
+    },
+    {
+      "row": 1000,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Obstetrics",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "4090",
+        "na",
+        "na",
+        "na",
+        "0.8"
+      ]
+    },
+    {
+      "row": 1001,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Specialist attendances",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "142390",
+        "na",
+        "na",
+        "na",
+        "29.6"
+      ]
+    },
+    {
+      "row": 1002,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Optometry",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "143860",
+        "na",
+        "na",
+        "na",
+        "29.9"
+      ]
+    },
+    {
+      "row": 1003,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Other allied health",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "42550",
+        "na",
+        "na",
+        "na",
+        "8.8"
+      ]
+    },
+    {
+      "row": 1004,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Pathology",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "254420",
+        "na",
+        "na",
+        "na",
+        "52.9"
+      ]
+    },
+    {
+      "row": 1005,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Diagnostic imaging",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "144830",
+        "na",
+        "na",
+        "na",
+        "30.1"
+      ]
+    },
+    {
+      "row": 1006,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Radiotherapy and therapeutic nuclear medicine",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "1160",
+        "na",
+        "na",
+        "na",
+        "0.2"
+      ]
+    },
+    {
+      "row": 1007,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Operations",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "63950",
+        "na",
+        "na",
+        "na",
+        "13.3"
+      ]
+    },
+    {
+      "row": 1008,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Anaesthetics",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "32370",
+        "na",
+        "na",
+        "na",
+        "6.7"
+      ]
+    },
+    {
+      "row": 1009,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Other MBS services",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "74250",
+        "na",
+        "na",
+        "na",
+        "15.4"
+      ]
+    },
+    {
+      "row": 1010,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total MBS services (c)",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "389420",
+        "na",
+        "na",
+        "na",
+        "80.9"
+      ]
+    },
+    {
+      "row": 1011,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Non-hospital specialist consultations \u2013 5 most widely accessed",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 1012,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "CP Psychiatry",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "20170",
+        "na",
+        "na",
+        "na",
+        "4.2"
+      ]
+    },
+    {
+      "row": 1013,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Ophthalmology",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "21950",
+        "na",
+        "na",
+        "na",
+        "4.6"
+      ]
+    },
+    {
+      "row": 1014,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Obstetrics & gynaecology",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "18960",
+        "na",
+        "na",
+        "na",
+        "3.9"
+      ]
+    },
+    {
+      "row": 1015,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Cardiology",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "19260",
+        "na",
+        "na",
+        "na",
+        "4"
+      ]
+    },
+    {
+      "row": 1016,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Paediatric medicine",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "17960",
+        "na",
+        "na",
+        "na",
+        "3.7"
+      ]
+    },
+    {
+      "row": 1017,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total non-hospital specialist consultations (c)",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "137620",
+        "na",
+        "na",
+        "na",
+        "28.6"
+      ]
+    },
+    {
+      "row": 1018,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "481260",
+        "na",
+        "na",
+        "na",
+        "100"
+      ]
+    },
+    {
+      "row": 1019,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "GP mental health treatment plans (b)",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "1306830",
+        "na",
+        "na",
+        "na",
+        "4.8"
+      ]
+    },
+    {
+      "row": 1020,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Broad type of service",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 1021,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "GP attendances",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "22437720",
+        "na",
+        "na",
+        "na",
+        "81.9"
+      ]
+    },
+    {
+      "row": 1022,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Practice nurse",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "1521160",
+        "na",
+        "na",
+        "na",
+        "5.6"
+      ]
+    },
+    {
+      "row": 1023,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Obstetrics",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "298800",
+        "na",
+        "na",
+        "na",
+        "1.1"
+      ]
+    },
+    {
+      "row": 1024,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Specialist attendances",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "8742150",
+        "na",
+        "na",
+        "na",
+        "31.9"
+      ]
+    },
+    {
+      "row": 1025,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Optometry",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "8517240",
+        "na",
+        "na",
+        "na",
+        "31.1"
+      ]
+    },
+    {
+      "row": 1026,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Other allied health",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "3878560",
+        "na",
+        "na",
+        "na",
+        "14.2"
+      ]
+    },
+    {
+      "row": 1027,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Pathology",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "15980900",
+        "na",
+        "na",
+        "na",
+        "58.3"
+      ]
+    },
+    {
+      "row": 1028,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Diagnostic imaging",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "10610390",
+        "na",
+        "na",
+        "na",
+        "38.7"
+      ]
+    },
+    {
+      "row": 1029,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Radiotherapy and therapeutic nuclear medicine",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "87790",
+        "na",
+        "na",
+        "na",
+        "0.3"
+      ]
+    },
+    {
+      "row": 1030,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Operations",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "4584240",
+        "na",
+        "na",
+        "na",
+        "16.7"
+      ]
+    },
+    {
+      "row": 1031,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Anaesthetics",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "2232410",
+        "na",
+        "na",
+        "na",
+        "8.2"
+      ]
+    },
+    {
+      "row": 1032,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Other MBS services",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "4897730",
+        "na",
+        "na",
+        "na",
+        "17.9"
+      ]
+    },
+    {
+      "row": 1033,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Total MBS services (c)",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "23460800",
+        "na",
+        "na",
+        "na",
+        "85.7"
+      ]
+    },
+    {
+      "row": 1034,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Non-hospital specialist consultations \u2013 5 most widely accessed",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 1035,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Ophthalmology",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "1482650",
+        "na",
+        "na",
+        "na",
+        "5.4"
+      ]
+    },
+    {
+      "row": 1036,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "CP Psychiatry",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "1086670",
+        "na",
+        "na",
+        "na",
+        "4"
+      ]
+    },
+    {
+      "row": 1037,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Cardiology",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "1523560",
+        "na",
+        "na",
+        "na",
+        "5.6"
+      ]
+    },
+    {
+      "row": 1038,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Dermatology",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "1070780",
+        "na",
+        "na",
+        "na",
+        "3.9"
+      ]
+    },
+    {
+      "row": 1039,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Obstetrics & gynaecology",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "1056800",
+        "na",
+        "na",
+        "na",
+        "3.9"
+      ]
+    },
+    {
+      "row": 1040,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Total non-hospital specialist consultations (c)",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "8433640",
+        "na",
+        "na",
+        "na",
+        "30.8"
+      ]
+    },
+    {
+      "row": 1041,
+      "visa_stream": "Total population",
+      "geography": "Australia (d)",
+      "indicator": "Total",
+      "values": [
+        "na",
+        "na",
+        "na",
+        "27391130",
+        "na",
+        "na",
+        "na",
+        "100"
+      ]
+    }
+  ],
+  "msodc_table_6_housing": [
+    {
+      "row": 119,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "In occupied private dwellings (c)",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 120,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Owned",
+      "values": [
+        "1450",
+        "6210",
+        "15260",
+        "23920",
+        "38.7",
+        "55.8",
+        "74.3",
+        "64.4"
+      ]
+    },
+    {
+      "row": 121,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Owned outright",
+      "values": [
+        "150",
+        "460",
+        "1770",
+        "2460",
+        "4",
+        "4.1",
+        "8.6",
+        "6.6"
+      ]
+    },
+    {
+      "row": 122,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Owned with a mortgage (e)",
+      "values": [
+        "1310",
+        "5750",
+        "13490",
+        "21460",
+        "34.9",
+        "51.7",
+        "65.7",
+        "57.8"
+      ]
+    },
+    {
+      "row": 123,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Rented (f)",
+      "values": [
+        "2290",
+        "4860",
+        "5170",
+        "13060",
+        "61.1",
+        "43.7",
+        "25.2",
+        "35.1"
+      ]
+    },
+    {
+      "row": 124,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Total (g)",
+      "values": [
+        "3750",
+        "11120",
+        "20530",
+        "37160",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 125,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Rental affordability: Rent payments more than 30% of household income",
+      "values": [
+        "390",
+        "670",
+        "880",
+        "2100",
+        "18.2",
+        "14.7",
+        "18.1",
+        "17.2"
+      ]
+    },
+    {
+      "row": 126,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Rental affordability: Rent payments less than or equal to 30% of household income",
+      "values": [
+        "1750",
+        "3870",
+        "3980",
+        "10100",
+        "81.8",
+        "85.1",
+        "81.9",
+        "82.7"
+      ]
+    },
+    {
+      "row": 127,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Rental affordability: Total (h)",
+      "values": [
+        "2140",
+        "4550",
+        "4860",
+        "12210",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 128,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Mortgage affordability: Mortgage repayments more than 30% of household income",
+      "values": [
+        "170",
+        "720",
+        "1510",
+        "2530",
+        "13.9",
+        "13.4",
+        "12.3",
+        "12.8"
+      ]
+    },
+    {
+      "row": 129,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Mortgage affordability: Mortgage repayments less than or equal to 30% of household income",
+      "values": [
+        "1050",
+        "4640",
+        "10820",
+        "17170",
+        "86.1",
+        "86.6",
+        "87.8",
+        "87.2"
+      ]
+    },
+    {
+      "row": 130,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Mortgage affordability: Total (h)",
+      "values": [
+        "1220",
+        "5360",
+        "12320",
+        "19700",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 131,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Housing suitability: In a dwelling that requires one or more extra bedrooms (i)",
+      "values": [
+        "670",
+        "1470",
+        "1370",
+        "3790",
+        "18.1",
+        "13.4",
+        "6.8",
+        "10.4"
+      ]
+    },
+    {
+      "row": 132,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Housing suitability: In a dwelling that requires four or more extra bedrooms (j)",
+      "values": [
+        "10",
+        "30",
+        "0",
+        "50",
+        "0.3",
+        "0.3",
+        "0",
+        "0.1"
+      ]
+    },
+    {
+      "row": 133,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Housing suitability: Total (k)",
+      "values": [
+        "3710",
+        "10970",
+        "20070",
+        "36480",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 134,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total persons in occupied private dwellings (c)",
+      "values": [
+        "3770",
+        "11230",
+        "20690",
+        "37510",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 135,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "In occupied private dwellings (c)",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 136,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Owned",
+      "values": [
+        "67710",
+        "246710",
+        "761290",
+        "1123370",
+        "35.9",
+        "57.6",
+        "74.2",
+        "65.3"
+      ]
+    },
+    {
+      "row": 137,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Owned outright",
+      "values": [
+        "11390",
+        "21900",
+        "110560",
+        "149410",
+        "6",
+        "5.1",
+        "10.8",
+        "8.7"
+      ]
+    },
+    {
+      "row": 138,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Owned with a mortgage (e)",
+      "values": [
+        "56320",
+        "224810",
+        "650720",
+        "973970",
+        "29.9",
+        "52.5",
+        "63.5",
+        "56.6"
+      ]
+    },
+    {
+      "row": 139,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Rented (f)",
+      "values": [
+        "119730",
+        "179060",
+        "257330",
+        "586480",
+        "63.5",
+        "41.8",
+        "25.1",
+        "34.1"
+      ]
+    },
+    {
+      "row": 140,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Total (g)",
+      "values": [
+        "188530",
+        "428530",
+        "1025490",
+        "1721140",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 141,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Rental affordability: Rent payments more than 30% of household income",
+      "values": [
+        "17530",
+        "25600",
+        "54780",
+        "104750",
+        "15.4",
+        "15.2",
+        "22.8",
+        "19.1"
+      ]
+    },
+    {
+      "row": 142,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Rental affordability: Rent payments less than or equal to 30% of household income",
+      "values": [
+        "96300",
+        "143170",
+        "185250",
+        "445040",
+        "84.6",
+        "84.8",
+        "77.2",
+        "80.9"
+      ]
+    },
+    {
+      "row": 143,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Rental affordability: Total (h)",
+      "values": [
+        "113840",
+        "168770",
+        "240030",
+        "549800",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 144,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Mortgage affordability: Mortgage repayments more than 30% of household income",
+      "values": [
+        "8280",
+        "33340",
+        "104880",
+        "155140",
+        "15.9",
+        "16.3",
+        "18",
+        "17.7"
+      ]
+    },
+    {
+      "row": 145,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Mortgage affordability: Mortgage repayments less than or equal to 30% of household income",
+      "values": [
+        "43640",
+        "171650",
+        "478380",
+        "721250",
+        "84.1",
+        "83.7",
+        "82",
+        "82.3"
+      ]
+    },
+    {
+      "row": 146,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Mortgage affordability: Total (h)",
+      "values": [
+        "51920",
+        "204980",
+        "583250",
+        "876380",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 147,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Housing suitability: In a dwelling that requires one or more extra bedrooms (i)",
+      "values": [
+        "21650",
+        "35000",
+        "61200",
+        "127340",
+        "11.6",
+        "8.3",
+        "6.1",
+        "7.6"
+      ]
+    },
+    {
+      "row": 148,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Housing suitability: In a dwelling that requires four or more extra bedrooms (j)",
+      "values": [
+        "150",
+        "360",
+        "690",
+        "1300",
+        "0.1",
+        "0.1",
+        "0.1",
+        "0.1"
+      ]
+    },
+    {
+      "row": 149,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Housing suitability: Total (k)",
+      "values": [
+        "186600",
+        "421750",
+        "999150",
+        "1685030",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 150,
+      "visa_stream": "Permanent Skilled migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Total persons in occupied private dwellings (c)",
+      "values": [
+        "189470",
+        "431310",
+        "1032410",
+        "1735050",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 263,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "In occupied private dwellings (c)",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 264,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Owned",
+      "values": [
+        "1280",
+        "2710",
+        "6610",
+        "10770",
+        "51.2",
+        "61.5",
+        "72.3",
+        "65.8"
+      ]
+    },
+    {
+      "row": 265,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Owned outright",
+      "values": [
+        "260",
+        "400",
+        "1370",
+        "2080",
+        "10.4",
+        "9.1",
+        "15",
+        "12.7"
+      ]
+    },
+    {
+      "row": 266,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Owned with a mortgage (e)",
+      "values": [
+        "1020",
+        "2300",
+        "5240",
+        "8690",
+        "40.8",
+        "52.2",
+        "57.3",
+        "53.1"
+      ]
+    },
+    {
+      "row": 267,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Rented (f)",
+      "values": [
+        "1170",
+        "1630",
+        "2450",
+        "5350",
+        "46.8",
+        "37",
+        "26.8",
+        "32.7"
+      ]
+    },
+    {
+      "row": 268,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Total (g)",
+      "values": [
+        "2500",
+        "4410",
+        "9140",
+        "16360",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 269,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Rental affordability: Rent payments more than 30% of household income",
+      "values": [
+        "250",
+        "330",
+        "540",
+        "1150",
+        "22.9",
+        "21.7",
+        "23.9",
+        "23.2"
+      ]
+    },
+    {
+      "row": 270,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Rental affordability: Rent payments less than or equal to 30% of household income",
+      "values": [
+        "840",
+        "1190",
+        "1710",
+        "3820",
+        "77.1",
+        "78.3",
+        "75.7",
+        "77"
+      ]
+    },
+    {
+      "row": 271,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Rental affordability: Total (h)",
+      "values": [
+        "1090",
+        "1520",
+        "2260",
+        "4960",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 272,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Mortgage affordability: Mortgage repayments more than 30% of household income",
+      "values": [
+        "140",
+        "340",
+        "640",
+        "1150",
+        "15.2",
+        "16",
+        "13.2",
+        "14.4"
+      ]
+    },
+    {
+      "row": 273,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Mortgage affordability: Mortgage repayments less than or equal to 30% of household income",
+      "values": [
+        "780",
+        "1780",
+        "4220",
+        "6850",
+        "84.8",
+        "83.6",
+        "86.8",
+        "85.5"
+      ]
+    },
+    {
+      "row": 274,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Mortgage affordability: Total (h)",
+      "values": [
+        "920",
+        "2130",
+        "4860",
+        "8010",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 275,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Housing suitability: In a dwelling that requires one or more extra bedrooms (i)",
+      "values": [
+        "260",
+        "390",
+        "530",
+        "1230",
+        "10.6",
+        "9",
+        "5.9",
+        "7.7"
+      ]
+    },
+    {
+      "row": 276,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Housing suitability: In a dwelling that requires four or more extra bedrooms (j)",
+      "values": [
+        "10",
+        "10",
+        "10",
+        "20",
+        "0.4",
+        "0.2",
+        "0.1",
+        "0.1"
+      ]
+    },
+    {
+      "row": 277,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Housing suitability: Total (k)",
+      "values": [
+        "2450",
+        "4340",
+        "8940",
+        "16010",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 278,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total persons in occupied private dwellings (c)",
+      "values": [
+        "2520",
+        "4440",
+        "9200",
+        "16480",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 279,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "In occupied private dwellings (c)",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 280,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Owned",
+      "values": [
+        "73820",
+        "153100",
+        "352860",
+        "592410",
+        "51",
+        "59.5",
+        "68.7",
+        "63.2"
+      ]
+    },
+    {
+      "row": 281,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Owned outright",
+      "values": [
+        "18410",
+        "30530",
+        "86270",
+        "139050",
+        "12.7",
+        "11.9",
+        "16.8",
+        "14.8"
+      ]
+    },
+    {
+      "row": 282,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Owned with a mortgage (e)",
+      "values": [
+        "55410",
+        "122580",
+        "266590",
+        "453360",
+        "38.3",
+        "47.6",
+        "51.9",
+        "48.4"
+      ]
+    },
+    {
+      "row": 283,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Rented (f)",
+      "values": [
+        "68760",
+        "100550",
+        "153550",
+        "331280",
+        "47.5",
+        "39",
+        "29.9",
+        "35.4"
+      ]
+    },
+    {
+      "row": 284,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Total (g)",
+      "values": [
+        "144790",
+        "257520",
+        "513310",
+        "937090",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 285,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Rental affordability: Rent payments more than 30% of household income",
+      "values": [
+        "18590",
+        "29430",
+        "53350",
+        "104020",
+        "29.1",
+        "31.5",
+        "37.5",
+        "34"
+      ]
+    },
+    {
+      "row": 286,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Rental affordability: Rent payments less than or equal to 30% of household income",
+      "values": [
+        "45380",
+        "64140",
+        "88910",
+        "202240",
+        "70.9",
+        "68.5",
+        "62.5",
+        "66"
+      ]
+    },
+    {
+      "row": 287,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Rental affordability: Total (h)",
+      "values": [
+        "63970",
+        "93570",
+        "142260",
+        "306260",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 288,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Mortgage affordability: Mortgage repayments more than 30% of household income",
+      "values": [
+        "12220",
+        "27510",
+        "56860",
+        "98430",
+        "24.5",
+        "24.8",
+        "23.6",
+        "24.1"
+      ]
+    },
+    {
+      "row": 289,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Mortgage affordability: Mortgage repayments less than or equal to 30% of household income",
+      "values": [
+        "37610",
+        "83570",
+        "183930",
+        "309470",
+        "75.5",
+        "75.2",
+        "76.4",
+        "75.9"
+      ]
+    },
+    {
+      "row": 290,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Mortgage affordability: Total (h)",
+      "values": [
+        "49830",
+        "111080",
+        "240790",
+        "407910",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 291,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Housing suitability: In a dwelling that requires one or more extra bedrooms (i)",
+      "values": [
+        "19480",
+        "28210",
+        "46710",
+        "97660",
+        "13.7",
+        "11.1",
+        "9.3",
+        "10.6"
+      ]
+    },
+    {
+      "row": 292,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Housing suitability: In a dwelling that requires four or more extra bedrooms (j)",
+      "values": [
+        "790",
+        "740",
+        "950",
+        "2570",
+        "0.6",
+        "0.3",
+        "0.2",
+        "0.3"
+      ]
+    },
+    {
+      "row": 293,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Housing suitability: Total (k)",
+      "values": [
+        "142310",
+        "253440",
+        "502220",
+        "919230",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 294,
+      "visa_stream": "Permanent Family migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Total persons in occupied private dwellings (c)",
+      "values": [
+        "146040",
+        "259950",
+        "517890",
+        "948450",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 407,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "In occupied private dwellings (c)",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 408,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Owned",
+      "values": [
+        "50",
+        "190",
+        "840",
+        "1130",
+        "9.8",
+        "28.4",
+        "39.4",
+        "33"
+      ]
+    },
+    {
+      "row": 409,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Owned outright",
+      "values": [
+        "10",
+        "30",
+        "100",
+        "140",
+        "2",
+        "4.5",
+        "4.7",
+        "4.1"
+      ]
+    },
+    {
+      "row": 410,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Owned with a mortgage (e)",
+      "values": [
+        "40",
+        "170",
+        "730",
+        "990",
+        "7.8",
+        "25.4",
+        "34.3",
+        "28.9"
+      ]
+    },
+    {
+      "row": 411,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Rented (f)",
+      "values": [
+        "460",
+        "470",
+        "1260",
+        "2260",
+        "90.2",
+        "70.1",
+        "59.2",
+        "66.1"
+      ]
+    },
+    {
+      "row": 412,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Total (g)",
+      "values": [
+        "510",
+        "670",
+        "2130",
+        "3420",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 413,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Rental affordability: Rent payments more than 30% of household income",
+      "values": [
+        "240",
+        "150",
+        "310",
+        "710",
+        "53.3",
+        "34.9",
+        "29",
+        "35.3"
+      ]
+    },
+    {
+      "row": 414,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Rental affordability: Rent payments less than or equal to 30% of household income",
+      "values": [
+        "220",
+        "290",
+        "770",
+        "1310",
+        "48.9",
+        "67.4",
+        "72",
+        "65.2"
+      ]
+    },
+    {
+      "row": 415,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Rental affordability: Total (h)",
+      "values": [
+        "450",
+        "430",
+        "1070",
+        "2010",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 416,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Mortgage affordability: Mortgage repayments more than 30% of household income",
+      "values": [
+        "0",
+        "40",
+        "150",
+        "210",
+        "0",
+        "26.7",
+        "23.1",
+        "24.1"
+      ]
+    },
+    {
+      "row": 417,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Mortgage affordability: Mortgage repayments less than or equal to 30% of household income",
+      "values": [
+        "30",
+        "110",
+        "490",
+        "660",
+        "100",
+        "73.3",
+        "75.4",
+        "75.9"
+      ]
+    },
+    {
+      "row": 418,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Mortgage affordability: Total (h)",
+      "values": [
+        "30",
+        "150",
+        "650",
+        "870",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 419,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Housing suitability: In a dwelling that requires one or more extra bedrooms (i)",
+      "values": [
+        "230",
+        "150",
+        "450",
+        "840",
+        "46",
+        "22.7",
+        "22.2",
+        "25.3"
+      ]
+    },
+    {
+      "row": 420,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Housing suitability: In a dwelling that requires four or more extra bedrooms (j)",
+      "values": [
+        "0",
+        "0",
+        "20",
+        "20",
+        "0",
+        "0",
+        "1",
+        "0.6"
+      ]
+    },
+    {
+      "row": 421,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Housing suitability: Total (k)",
+      "values": [
+        "500",
+        "660",
+        "2030",
+        "3320",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 422,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total persons in occupied private dwellings (c)",
+      "values": [
+        "510",
+        "680",
+        "2170",
+        "3490",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 423,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "In occupied private dwellings (c)",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 424,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Owned",
+      "values": [
+        "4960",
+        "22100",
+        "72160",
+        "103000",
+        "10",
+        "30.1",
+        "50.9",
+        "37.5"
+      ]
+    },
+    {
+      "row": 425,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Owned outright",
+      "values": [
+        "970",
+        "3250",
+        "9700",
+        "14560",
+        "2",
+        "4.4",
+        "6.8",
+        "5.3"
+      ]
+    },
+    {
+      "row": 426,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Owned with a mortgage (e)",
+      "values": [
+        "4000",
+        "18850",
+        "62460",
+        "88450",
+        "8.1",
+        "25.7",
+        "44.1",
+        "32.2"
+      ]
+    },
+    {
+      "row": 427,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Rented (f)",
+      "values": [
+        "44150",
+        "50700",
+        "68320",
+        "169450",
+        "89.4",
+        "69.1",
+        "48.2",
+        "61.7"
+      ]
+    },
+    {
+      "row": 428,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Total (g)",
+      "values": [
+        "49370",
+        "73340",
+        "141680",
+        "274610",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 429,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Rental affordability: Rent payments more than 30% of household income",
+      "values": [
+        "23070",
+        "21540",
+        "24210",
+        "71460",
+        "55.5",
+        "45.9",
+        "39.8",
+        "46.3"
+      ]
+    },
+    {
+      "row": 430,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Rental affordability: Rent payments less than or equal to 30% of household income",
+      "values": [
+        "18540",
+        "25410",
+        "36620",
+        "82910",
+        "44.6",
+        "54.1",
+        "60.2",
+        "53.7"
+      ]
+    },
+    {
+      "row": 431,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Rental affordability: Total (h)",
+      "values": [
+        "41600",
+        "46960",
+        "60830",
+        "154370",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 432,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Mortgage affordability: Mortgage repayments more than 30% of household income",
+      "values": [
+        "1150",
+        "5930",
+        "17100",
+        "25130",
+        "31.4",
+        "34.8",
+        "31.6",
+        "32.5"
+      ]
+    },
+    {
+      "row": 433,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Mortgage affordability: Mortgage repayments less than or equal to 30% of household income",
+      "values": [
+        "2510",
+        "11120",
+        "36990",
+        "52110",
+        "68.6",
+        "65.2",
+        "68.4",
+        "67.5"
+      ]
+    },
+    {
+      "row": 434,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Mortgage affordability: Total (h)",
+      "values": [
+        "3660",
+        "17060",
+        "54100",
+        "77250",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 435,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Housing suitability: In a dwelling that requires one or more extra bedrooms (i)",
+      "values": [
+        "21380",
+        "28040",
+        "37840",
+        "90220",
+        "43.9",
+        "39.1",
+        "27.6",
+        "33.7"
+      ]
+    },
+    {
+      "row": 436,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Housing suitability: In a dwelling that requires four or more extra bedrooms (j)",
+      "values": [
+        "810",
+        "1050",
+        "1790",
+        "3760",
+        "1.7",
+        "1.5",
+        "1.3",
+        "1.4"
+      ]
+    },
+    {
+      "row": 437,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Housing suitability: Total (k)",
+      "values": [
+        "48710",
+        "71710",
+        "136960",
+        "267340",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 438,
+      "visa_stream": "Permanent Humanitarian migrants (d)",
+      "geography": "Australia (l)",
+      "indicator": "Total persons in occupied private dwellings (c)",
+      "values": [
+        "49940",
+        "74350",
+        "144480",
+        "280390",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 551,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australian Capital Territory",
+      "indicator": "In occupied private dwellings (c)",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 552,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Owned",
+      "values": [
+        "2780",
+        "9110",
+        "22710",
+        "35820",
+        "41.1",
+        "56.2",
+        "71.4",
+        "62.9"
+      ]
+    },
+    {
+      "row": 553,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Owned outright",
+      "values": [
+        "420",
+        "880",
+        "3250",
+        "4680",
+        "6.2",
+        "5.4",
+        "10.2",
+        "8.2"
+      ]
+    },
+    {
+      "row": 554,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Owned with a mortgage (e)",
+      "values": [
+        "2360",
+        "8220",
+        "19460",
+        "31140",
+        "34.9",
+        "50.7",
+        "61.2",
+        "54.7"
+      ]
+    },
+    {
+      "row": 555,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Rented (f)",
+      "values": [
+        "3910",
+        "6950",
+        "8890",
+        "20690",
+        "57.8",
+        "42.9",
+        "27.9",
+        "36.3"
+      ]
+    },
+    {
+      "row": 556,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Total (g)",
+      "values": [
+        "6770",
+        "16200",
+        "31810",
+        "56950",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 557,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Rental affordability: Rent payments more than 30% of household income",
+      "values": [
+        "870",
+        "1150",
+        "1730",
+        "3960",
+        "23.6",
+        "17.7",
+        "21.1",
+        "20.6"
+      ]
+    },
+    {
+      "row": 558,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Rental affordability: Rent payments less than or equal to 30% of household income",
+      "values": [
+        "2810",
+        "5350",
+        "6460",
+        "15230",
+        "76.4",
+        "82.2",
+        "78.9",
+        "79.4"
+      ]
+    },
+    {
+      "row": 559,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Rental affordability: Total (h)",
+      "values": [
+        "3680",
+        "6510",
+        "8190",
+        "19190",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 560,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Mortgage affordability: Mortgage repayments more than 30% of household income",
+      "values": [
+        "320",
+        "1100",
+        "2300",
+        "3890",
+        "14.7",
+        "14.4",
+        "12.9",
+        "13.6"
+      ]
+    },
+    {
+      "row": 561,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Mortgage affordability: Mortgage repayments less than or equal to 30% of household income",
+      "values": [
+        "1860",
+        "6540",
+        "15530",
+        "24690",
+        "85.3",
+        "85.6",
+        "87.1",
+        "86.4"
+      ]
+    },
+    {
+      "row": 562,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Mortgage affordability: Total (h)",
+      "values": [
+        "2180",
+        "7640",
+        "17830",
+        "28570",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 563,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Housing suitability: In a dwelling that requires one or more extra bedrooms (i)",
+      "values": [
+        "1160",
+        "2010",
+        "2350",
+        "5850",
+        "17.4",
+        "12.6",
+        "7.6",
+        "10.5"
+      ]
+    },
+    {
+      "row": 564,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Housing suitability: In a dwelling that requires four or more extra bedrooms (j)",
+      "values": [
+        "20",
+        "40",
+        "30",
+        "90",
+        "0.3",
+        "0.3",
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "row": 565,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Housing suitability: Total (k)",
+      "values": [
+        "6670",
+        "15970",
+        "31050",
+        "55820",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 566,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total persons in occupied private dwellings (c)",
+      "values": [
+        "6800",
+        "16350",
+        "32060",
+        "57490",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 567,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australia (l)",
+      "indicator": "In occupied private dwellings (c)",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 568,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Owned",
+      "values": [
+        "146480",
+        "421930",
+        "1187040",
+        "1819590",
+        "38.3",
+        "55.6",
+        "70.6",
+        "62"
+      ]
+    },
+    {
+      "row": 569,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Owned outright",
+      "values": [
+        "30760",
+        "55680",
+        "206710",
+        "303210",
+        "8",
+        "7.3",
+        "12.3",
+        "10.3"
+      ]
+    },
+    {
+      "row": 570,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Owned with a mortgage (e)",
+      "values": [
+        "115720",
+        "366250",
+        "980330",
+        "1516370",
+        "30.2",
+        "48.2",
+        "58.3",
+        "51.7"
+      ]
+    },
+    {
+      "row": 571,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Rented (f)",
+      "values": [
+        "232650",
+        "330340",
+        "479570",
+        "1087610",
+        "60.8",
+        "43.5",
+        "28.5",
+        "37.1"
+      ]
+    },
+    {
+      "row": 572,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Total (g)",
+      "values": [
+        "382690",
+        "759440",
+        "1681580",
+        "2934050",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 573,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australia (l)",
+      "indicator": "Rental affordability: Rent payments more than 30% of household income",
+      "values": [
+        "59190",
+        "76590",
+        "132490",
+        "280390",
+        "27",
+        "24.8",
+        "29.9",
+        "27.7"
+      ]
+    },
+    {
+      "row": 574,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australia (l)",
+      "indicator": "Rental affordability: Rent payments less than or equal to 30% of household income",
+      "values": [
+        "160210",
+        "232740",
+        "310990",
+        "730430",
+        "73",
+        "75.2",
+        "70.1",
+        "72.3"
+      ]
+    },
+    {
+      "row": 575,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australia (l)",
+      "indicator": "Rental affordability: Total (h)",
+      "values": [
+        "219410",
+        "309320",
+        "443480",
+        "1010810",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 576,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australia (l)",
+      "indicator": "Mortgage affordability: Mortgage repayments more than 30% of household income",
+      "values": [
+        "21670",
+        "66780",
+        "178950",
+        "278810",
+        "20.6",
+        "20",
+        "20.4",
+        "20.5"
+      ]
+    },
+    {
+      "row": 577,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australia (l)",
+      "indicator": "Mortgage affordability: Mortgage repayments less than or equal to 30% of household income",
+      "values": [
+        "83760",
+        "266350",
+        "699670",
+        "1083250",
+        "79.5",
+        "80",
+        "79.6",
+        "79.5"
+      ]
+    },
+    {
+      "row": 578,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australia (l)",
+      "indicator": "Mortgage affordability: Total (h)",
+      "values": [
+        "105420",
+        "333120",
+        "878610",
+        "1362050",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 579,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australia (l)",
+      "indicator": "Housing suitability: In a dwelling that requires one or more extra bedrooms (i)",
+      "values": [
+        "62510",
+        "91250",
+        "145820",
+        "315310",
+        "16.6",
+        "12.2",
+        "8.9",
+        "11"
+      ]
+    },
+    {
+      "row": 580,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australia (l)",
+      "indicator": "Housing suitability: In a dwelling that requires four or more extra bedrooms (j)",
+      "values": [
+        "1750",
+        "2160",
+        "3430",
+        "7630",
+        "0.5",
+        "0.3",
+        "0.2",
+        "0.3"
+      ]
+    },
+    {
+      "row": 581,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australia (l)",
+      "indicator": "Housing suitability: Total (k)",
+      "values": [
+        "377620",
+        "746930",
+        "1639400",
+        "2872770",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 582,
+      "visa_stream": "Total permanent migrants (d)(m)",
+      "geography": "Australia (l)",
+      "indicator": "Total persons in occupied private dwellings (c)",
+      "values": [
+        "385450",
+        "765650",
+        "1695910",
+        "2965110",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 695,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "In occupied private dwellings (c)",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 696,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Owned",
+      "values": [
+        "5530",
+        "10760",
+        "60360",
+        "291040",
+        "27.3",
+        "46.6",
+        "76.2",
+        "69.2"
+      ]
+    },
+    {
+      "row": 697,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Owned outright",
+      "values": [
+        "1150",
+        "1360",
+        "25030",
+        "94450",
+        "5.7",
+        "5.9",
+        "31.6",
+        "22.5"
+      ]
+    },
+    {
+      "row": 698,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Owned with a mortgage (e)",
+      "values": [
+        "4380",
+        "9400",
+        "35330",
+        "196580",
+        "21.6",
+        "40.7",
+        "44.6",
+        "46.7"
+      ]
+    },
+    {
+      "row": 699,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Rented (f)",
+      "values": [
+        "14480",
+        "12110",
+        "17790",
+        "124700",
+        "71.5",
+        "52.4",
+        "22.5",
+        "29.6"
+      ]
+    },
+    {
+      "row": 700,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Tenure type: Total (g)",
+      "values": [
+        "20250",
+        "23090",
+        "79190",
+        "420580",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 701,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Rental affordability: Rent payments more than 30% of household income",
+      "values": [
+        "3070",
+        "2280",
+        "3760",
+        "24450",
+        "23.2",
+        "20.3",
+        "22.9",
+        "21.3"
+      ]
+    },
+    {
+      "row": 702,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Rental affordability: Rent payments less than or equal to 30% of household income",
+      "values": [
+        "10170",
+        "8950",
+        "12660",
+        "90570",
+        "76.8",
+        "79.7",
+        "77.1",
+        "78.7"
+      ]
+    },
+    {
+      "row": 703,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Rental affordability: Total (h)",
+      "values": [
+        "13240",
+        "11230",
+        "16410",
+        "115020",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 704,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Mortgage affordability: Mortgage repayments more than 30% of household income",
+      "values": [
+        "540",
+        "1230",
+        "3740",
+        "15650",
+        "13.5",
+        "14.2",
+        "11.6",
+        "8.6"
+      ]
+    },
+    {
+      "row": 705,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Mortgage affordability: Mortgage repayments less than or equal to 30% of household income",
+      "values": [
+        "3450",
+        "7440",
+        "28530",
+        "166240",
+        "86.5",
+        "85.7",
+        "88.4",
+        "91.4"
+      ]
+    },
+    {
+      "row": 706,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Mortgage affordability: Total (h)",
+      "values": [
+        "3990",
+        "8680",
+        "32270",
+        "181900",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 707,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Housing suitability: In a dwelling that requires one or more extra bedrooms (i)",
+      "values": [
+        "5460",
+        "3750",
+        "3670",
+        "24060",
+        "27.4",
+        "16.5",
+        "4.7",
+        "5.9"
+      ]
+    },
+    {
+      "row": 708,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Housing suitability: In a dwelling that requires four or more extra bedrooms (j)",
+      "values": [
+        "170",
+        "80",
+        "60",
+        "460",
+        "0.9",
+        "0.4",
+        "0.1",
+        "0.1"
+      ]
+    },
+    {
+      "row": 709,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Housing suitability: Total (k)",
+      "values": [
+        "19940",
+        "22740",
+        "77270",
+        "409520",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 710,
+      "visa_stream": "Total population",
+      "geography": "Australian Capital Territory",
+      "indicator": "Total persons in occupied private dwellings (c)",
+      "values": [
+        "20580",
+        "23370",
+        "79790",
+        "423950",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 711,
+      "visa_stream": "Total population",
+      "geography": "Australia (l)",
+      "indicator": "In occupied private dwellings (c)",
+      "values": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row": 712,
+      "visa_stream": "Total population",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Owned",
+      "values": [
+        "269800",
+        "499190",
+        "3439170",
+        "15959530",
+        "27.9",
+        "47.4",
+        "74.7",
+        "68.6"
+      ]
+    },
+    {
+      "row": 713,
+      "visa_stream": "Total population",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Owned outright",
+      "values": [
+        "66120",
+        "76010",
+        "1535070",
+        "6113570",
+        "6.8",
+        "7.2",
+        "33.4",
+        "26.3"
+      ]
+    },
+    {
+      "row": 714,
+      "visa_stream": "Total population",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Owned with a mortgage (e)",
+      "values": [
+        "203670",
+        "423180",
+        "1904100",
+        "9845960",
+        "21",
+        "40.2",
+        "41.4",
+        "42.3"
+      ]
+    },
+    {
+      "row": 715,
+      "visa_stream": "Total population",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Rented (f)",
+      "values": [
+        "687150",
+        "542120",
+        "1095900",
+        "6942560",
+        "71",
+        "51.5",
+        "23.8",
+        "29.9"
+      ]
+    },
+    {
+      "row": 716,
+      "visa_stream": "Total population",
+      "geography": "Australia (l)",
+      "indicator": "Tenure type: Total (g)",
+      "values": [
+        "968320",
+        "1052340",
+        "4601470",
+        "23249670",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 717,
+      "visa_stream": "Total population",
+      "geography": "Australia (l)",
+      "indicator": "Rental affordability: Rent payments more than 30% of household income",
+      "values": [
+        "159400",
+        "129040",
+        "338340",
+        "1921030",
+        "25.1",
+        "25.7",
+        "33.7",
+        "30.4"
+      ]
+    },
+    {
+      "row": 718,
+      "visa_stream": "Total population",
+      "geography": "Australia (l)",
+      "indicator": "Rental affordability: Rent payments less than or equal to 30% of household income",
+      "values": [
+        "475720",
+        "373020",
+        "665830",
+        "4391670",
+        "74.9",
+        "74.3",
+        "66.3",
+        "69.6"
+      ]
+    },
+    {
+      "row": 719,
+      "visa_stream": "Total population",
+      "geography": "Australia (l)",
+      "indicator": "Rental affordability: Total (h)",
+      "values": [
+        "635120",
+        "502070",
+        "1004180",
+        "6312710",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 720,
+      "visa_stream": "Total population",
+      "geography": "Australia (l)",
+      "indicator": "Mortgage affordability: Mortgage repayments more than 30% of household income",
+      "values": [
+        "37050",
+        "75750",
+        "315360",
+        "1265520",
+        "20.2",
+        "19.8",
+        "18.6",
+        "14.4"
+      ]
+    },
+    {
+      "row": 721,
+      "visa_stream": "Total population",
+      "geography": "Australia (l)",
+      "indicator": "Mortgage affordability: Mortgage repayments less than or equal to 30% of household income",
+      "values": [
+        "145920",
+        "307220",
+        "1378060",
+        "7510740",
+        "79.8",
+        "80.2",
+        "81.4",
+        "85.6"
+      ]
+    },
+    {
+      "row": 722,
+      "visa_stream": "Total population",
+      "geography": "Australia (l)",
+      "indicator": "Mortgage affordability: Total (h)",
+      "values": [
+        "182970",
+        "382980",
+        "1693410",
+        "8776260",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 723,
+      "visa_stream": "Total population",
+      "geography": "Australia (l)",
+      "indicator": "Housing suitability: In a dwelling that requires one or more extra bedrooms (i)",
+      "values": [
+        "209610",
+        "147490",
+        "275800",
+        "1543630",
+        "22",
+        "14.3",
+        "6.1",
+        "6.8"
+      ]
+    },
+    {
+      "row": 724,
+      "visa_stream": "Total population",
+      "geography": "Australia (l)",
+      "indicator": "Housing suitability: In a dwelling that requires four or more extra bedrooms (j)",
+      "values": [
+        "7260",
+        "4270",
+        "6850",
+        "47970",
+        "0.8",
+        "0.4",
+        "0.2",
+        "0.2"
+      ]
+    },
+    {
+      "row": 725,
+      "visa_stream": "Total population",
+      "geography": "Australia (l)",
+      "indicator": "Housing suitability: Total (k)",
+      "values": [
+        "952050",
+        "1033290",
+        "4492960",
+        "22640520",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "row": 726,
+      "visa_stream": "Total population",
+      "geography": "Australia (l)",
+      "indicator": "Total persons in occupied private dwellings (c)",
+      "values": [
+        "981370",
+        "1063510",
+        "4650030",
+        "23535140",
+        "100",
+        "100",
+        "100",
+        "100"
+      ]
+    }
+  ]
+}

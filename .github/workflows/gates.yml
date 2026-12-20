@@ -1,0 +1,47 @@
+name: Legislative Fiscal Reform Gates
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies (pinned pypdf)
+        run: python -m pip install --upgrade pip && pip install pytest jsonschema pypdf==7.4.2 cryptography openpyxl
+
+      - name: Run pytest suite
+        run: python -m pytest -q
+
+      - name: Verify primary-source SHA-256 hashes, re-extraction parity & currency
+        run: python scripts/ingest_sources.py --verify && python scripts/ingest_sources.py --check-currency
+
+      - name: Verify explorer prompt isolation
+        run: python scripts/creativity_metrics.py --check-explorer
+
+      - name: Enforce test count and frozen-test commit isolation
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE=$(git merge-base HEAD origin/${{ github.base_ref }})
+          else
+            BASE=$(git rev-parse HEAD~1 2>/dev/null || echo "")
+          fi
+          if [ -n "$BASE" ]; then
+            python scripts/check_test_governance.py --base "$BASE"
+          fi
+
+      - name: Run package gate on every non-legacy package (incl. results freshness + single writer)
+        run: python scripts/check_package.py --all

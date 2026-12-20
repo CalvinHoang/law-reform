@@ -1,0 +1,893 @@
+ 
+THE AUSTRALIAN NATIONAL UNIVERSITY  
+Crawford School of Public Policy 
+TTPI 
+Tax and Transfer Policy Institute 
+ 
+Modelling Reform Packages for Property, Corporate and 
+Household Taxes 
+ 
+TTPI - Working Paper 10/2025 
+August 2025 
+Chris Murphy 
+Australian National University  
+Abstract 
+At the August 2025 Economic Reform Roundtable, the Federal Treasurer committed to ‘a better tax 
+system’.  In that spirit, this paper models reform packages for Australian property, corporate and 
+household taxes to increase consumer welfare by shifting towards more efficient taxes.  The design 
+of each package is guided by recently-updated estimates for the efficiency of each tax.  Each 
+package is budget neutral and is modelled using the CGETAX model.  The three packages generate 
+large permanent gains.  Annual consumer welfare is up by $43 billion and real GDP by nearly 6 per 
+cent.  Achieving those benefits requires collecting $91 billion in tax in a way that is less harmful for 
+welfare. 
+Inefficient state conveyancing duty and land tax are abolished, with the revenue replaced by a 
+broad-based land tax.  The company tax system is modified so that normal returns to capital are 
+taxed less and economic rents and dividends are taxed more.  To broaden tax bases, GST-free 
+categories become taxable and the payroll tax threshold is cut by 75 per cent, funding a large cut 
+in personal income tax. 
+Regarding equity, it is likely that the property and corporate tax packages reduce inequality while 
+the household tax package increases it.  The net effect will be analysed in upcoming modelling work 
+incorporating equity and dynamics, and adjustments made to the combined package to maintain 
+equity. 
+ 
+Keywords: computable general equilibrium models, tax efficiency, personal income tax, business 
+tax 
+Corresponding author: Chris Murphy – Chris.Murphy@anu.edu.au 
+I am grateful for helpful comments on an earlier version of this paper at a seminar at the Grattan Institute and from 
+Robert Breunig, ANU. 
+  
+
+ 
+THE AUSTRALIAN NATIONAL UNIVERSITY  
+Tax and Transfer Policy Institute 
+Crawford School of Public Policy 
+College of Law, Governance and Policy 
++61 2 6125 9318 
+tax.policy@anu.edu.au 
+The Australian National University 
+Canberra ACT 0200 Australia 
+www.anu.edu.au 
+The Tax and Transfer Policy Institute (TTPI) is an independent policy institute that was established in 
+2013 with seed funding from the federal government. It is supported by the Crawford School of Public Policy 
+of the Australian National University. 
+TTPI contributes to public policy by improving understanding, building the evidence base, and promoting the 
+study, discussion and debate of the economic and social impacts of the tax and transfer system. 
+The Crawford School of Public Policy is the Australian National University’s public policy school, serving 
+and influencing Australia, Asia and the Pacific through advanced policy research, graduate and executive 
+education, and policy impact. 
+ 
+ 
+1 
+ 
+1 Introduction 
+At the August 2025 Economic Reform Roundtable, the Federal Treasurer committed to ‘a better tax 
+system’ (Chalmers, 2025).  This paper models how to achieve that and the benefits that would result. 
+The aim of tax policy is to generate the revenue required to fund government spending in a way that is 
+efficient, equitable and simple.  This paper develops separate reform packages for Australian 
+property, corporate and household taxes to better achieve those three objectives.  The design of each 
+package is guided by recently-updated estimates of the efficiency of each Australian tax.  Each 
+package is designed to be budget neutral. 
+The packages are modelled using the CGETAX model, which is a long run equilibrium model 
+designed to assess the efficiency of the tax system.  The modelling shows that the three packages 
+generate large permanent gains.  Annual consumer welfare is up by $43 billion and real GDP by 
+nearly 6 per cent.  Achieving those large benefits requires collecting $91 billion in tax revenue in a 
+different way that is less harmful for consumer welfare. 
+In future I aim to develop and analyse a fourth package that reforms the taxation of asset income.  
+That will require more model development work that will be informed by the literature on how asset 
+income should be taxed in advanced economies, which is surveyed by Bastani and Waldenstrӧm 
+(2020). 
+This paper is organised as follows.  Section 2 explains the modelling approach.  Section 3 presents 
+updated estimates of the excess burdens of the major taxes to help guide the design of the tax reform 
+packages.  The reform packages for property taxes, corporate tax and household taxes are presented 
+and modelled separately in sections 4, 5 and 6 respectively.  The three packages are combined 
+together in section 7 to determine whether their benefits are broadly additive.  In my final comments 
+in section 8, I discuss how these tax reforms relate to other policies.  I also flag areas for further work 
+including the development of a new model with dynamics and heterogeneous consumers, and 
+modelling a fourth reform package, which is for taxes on asset incomes. 
+ 
+2 
+ 
+2 Modelling Approach 
+Models like CGETAX start with the idea that a representative consumer makes choices in up to four 
+different areas to maximise their overall welfare.  Those areas of consumer choice are: (i) the 
+composition of their consumption; (ii) leisure versus consumption; (iii) present versus future 
+consumption; and (iv) portfolio allocation. 
+Taxes can distort these consumer choices, as well as business choices, thereby reducing consumer 
+welfare.  By definition, the larger is this reduction in consumer welfare, the more inefficient is the tax 
+system. 
+In economic models that focus on vertical equity in addition to efficiency, the representative 
+consumer is replaced with heterogeneous consumers, who typically differ in their ability to earn 
+labour income.  In that way, researchers can assess how alternative tax policies affect the welfare not 
+just of a representative consumer but of different types of consumers.  That will be possible using a 
+new Dynamic CGETAX model that is being developed.  In this paper I use the existing CGETAX 
+model, so I can quantify effects on efficiency but make only general observations on likely effects on 
+vertical equity. 
+Alongside efficiency and equity, the third objective of tax policy is simplicity.  A simpler taxation 
+system can result in lower administration and compliance costs.  Economic models are generally not 
+the best tool for analysing for simplicity, but again I make some general observations about the effects 
+of the packages on simplicity. 
+Taxes/subsidies can also promote economic welfare by correcting for negative/positive externalities 
+that are otherwise not factored into consumer and business choices.  For example, CGETAX allows 
+for negative externalities that help justify taxes on alcohol, tobacco, gambling and fuel use.1 
+Table 1 compares the general characteristics of CGETAX with those of other models that have been 
+used for tax policy work.  Like the more general research on tax policy, most of these models focus on 
+ 
+1 CGETAX is not used to model policies on carbon emissions as that is best done using models specialised for that purpose. 
+ 
+3 
+ 
+how tax policy influences consumer welfare.  Murphy (2025b) recently used CGETAX to model the 
+effects of alternative corporate tax policies in the first phase of work for the Productivity Commission 
+(PC).  The New Dynamic CGETAX model referred to above will be used in the second phase of that 
+work to take into account dynamic adjustment and equity (Table 1). 
+TABLE 1 General Characteristics of Models 
+ 
+3 Excess Burdens 
+The economic inefficiency of a tax is summarised by its average excess burden (AEB).  This is the 
+cost to consumers over and above the amount of tax that is paid, expressed relative to that tax amount.  
+The marginal excess burden (MEB) refers to the effects of an incremental change in a tax rate and is 
+useful in assessing the desirable direction of tax changes.  Excess burdens arise from the economic 
+harm caused by tax-induced distortions to economic choices. 
+Detailed model-based estimates of the excess burdens of the major Australia taxes were reported in 
+the Henry Review (Australian Government, 2009) and were influential in that Review’s 
+recommendations.  The modelling was undertaken by a team at KPMG Econtech (2010) that was led 
+by the author of this paper.  The team worked closely with the Australian Treasury.  Those estimates 
+of MEBs continue to be widely cited, including by the Parliamentary Budget Office (2024). 
+number of 
+industries
+measure of 
+economic 
+gains/losses dynamics vertical equity
+KPMG Econtech (2010) Henry Review 109 welfare no no
+Murphy (2016, 2018) CGETAX 278 welfare no no
+Dixon & Nassios (2018) 76 income yes no
+McKeehan & Zodrow (2017) 2 welfare no no
+Tran & Wende (2021) 1 welfare yes yes
+Murphy (2025b), CGETAX2025 278 welfare no no
+dynamic CGETAX, 2nd phase PC 8 welfare yes yes
+ 
+4 
+ 
+Since the Henry Review, the Australian economy has changed and there have been improvements in 
+the way excess burdens are modelled in Australia.  Table 2 shows how the estimates of marginal 
+excess burdens (MEBs) for four key taxes have evolved in selected studies. 
+TABLE 2 Marginal Excess Burdens in Selected Australian Studies 
+ 
+In the Henry Review, KPMG Econtech (2010) found that, out of those four taxes, the most efficient 
+tax is a broad-based tax on land, followed by the GST, followed by personal income tax, followed by 
+company income tax.  The three subsequent studies shown in Table 2 agree with that ranking.  The 
+ranking mainly reflects the assumption that land is in fixed supply, while the GST discourages labour 
+supply, personal income tax also discourages saving and company tax discourages investment and 
+labour supply (Gordon, 1986). 
+While the rankings are the same, the estimates of MEBs for the GST, personal income tax and 
+company tax are higher in Murphy (2018) than in the Henry Review.  This is because Murphy (2018) 
+uses the CGETAX model, which improves on the earlier modelling in four main ways.  CGETAX 
+better interprets a survey of economists on the sensitivity of the labour supply to real wages, 
+recognises the existence of oligopolies in some industries (Figure 1), distinguishes between rented and 
+owner-occupied housing (Figure 3) and takes into account international profit shifting.2 
+Murphy (2025b) uses CGETAX2025, which updates the original CGETAX for the latest information.  
+This further raises the estimates for the MEBs for GST and personal income tax, because the tax 
+ 
+2 KPMG Econtech (2010) assumed that the compensated elasticity of the labour supply with respect to the after-
+tax real wage was 0.2 using the survey of labour market economists analysed by Fuchs, Krueger and Poterba 
+(1998).  However, 0.2 was the survey estimate for the uncompensated elasticity, whereas the survey estimate for 
+the compensated elasticity was actually 0.35.  Murphy (2018, 2025b) uses 0.4 for the compensated elasticity.  
+Some recent studies obtain higher estimates for the compensated elasticity, including 0.44 in Erosa, Fuster and 
+Kambourov (2016) and 0.5 to 1.0 in Keane and Rogerson (2015). 
+Municipal rates GST
+Personal 
+Income Tax
+Company 
+Income Tax
+KPMG Econtech (2010) Henry Review 2% 8% 24% 40%
+Murphy (2018) CGETAX 0% 24% 42% 132%
+Tran & Wende (2021) n/a 23% 43% 69%
+Murphy (2025b), CGETAX2025 -4% 30% 48% 80%
+ 
+5 
+ 
+burden on labour is rising as bracket creep is being used to gradually balance the budget.  It lowers the 
+MEB for company income tax because recent studies lead us to lower my estimate of the share of the 
+company tax base lost to international profit shifting from 15 to 10 per cent (Murphy, 2025c). 
+Interestingly, the MEBs obtained by Tran and Wende (2021) are similar to the MEBs from CGETAX 
+(Table 2).  This is despite some substantial differences in the modelling approaches (Table 1). 
+While Table 2 shows the MEBs from CGETAX2025 for four major taxes, Table 3 provides more tax 
+detail and also shows AEBs.  See Murphy (2016) for an explanation of MEBs at this finer level of tax 
+detail than in the original CGETAX model. 
+The major bank levy is an interesting case.  It has been argued that it should be increased as a user 
+pays charge for government backing of the major banks.  That could lead to higher and more efficient 
+pricing for banking services provided the banking industry operated under perfect competition with 
+marginal cost pricing.  However, CGETAX takes into account that the banking industry is an 
+oligopoly where prices are marked up well above marginal cost.  The major bank levy makes that 
+situation worse, so the CGETAX model finds that the major bank levy has a very high AEB of 100 
+per cent (Table 3).  That contrasts with a hypothetical economic rent tax on financial services that has 
+an AEB of -8 per cent (Table 3).  It has long been known that production taxes on oligopolies are a 
+bad idea and rent taxes are much more appropriate. 
+It is not suggested that these latest estimates of MEBs in Table 3 are perfect.  Indeed, as mentioned 
+above, work is now being undertaken on a New Dynamic CGETAX model that will be able to 
+improve on these estimates by allowing for dynamics, equity and other issues. 
+We can make the tax system more efficient by relying less on taxes with higher marginal excess 
+burdens (MEBs) and more on taxes with lower MEBs.  In that way, the tax system does less economic 
+harm and consumer welfare is increased.  Table 3 informs much of the design of the three tax 
+packages that I now present in turn, and so I will be referring to Table 3 regularly. 
+  
+ 
+6 
+ 
+TABLE 3 Marginal and Average Excess Burdens from CGETAX2025 
+  
+Major Taxes
+MEB AEB
+Personal Income Tax 34%
+top marginal rate 76%
+tax surcharge 48%
+medicare levy 36%
+income levy 34%
+bracket creep 32%
+Franking Credit system: full to 2/3 franking 27%
+Corporate Tax rate 80% 24%
+27.5% to 30% 71%
+25% to 27.5% 58%
+22.5% to 25% 48%
+20% to 22.5% 39%
+17.5% to 20% 32%
+15% to 17.5% 25%
+Corporate Tax base
+ACE to current base 70%
+ACC/CFT to current base 85%
+full expensing to current base 64%
+GST 26%
+raise rate 30%
+broaden base to cover items that are now GST-free 13%
+remove financial services concession 1%
+Other Taxes
+MEB AEB
+Payroll Tax 34%
+raise rate 42%
+threshold reduced by three-quarters 24%
+Property taxes:
+municipal rates -4% -4%
+state land tax 92% 59%
+conveyancing duty: residential 74% 60%
+conveyancing duty: commercial 225% 155%
+Insurance taxes 69% 48%
+Mining taxes:
+royalties 57% 30%
+PRRT -8% -8%
+Financial service taxes:
+major bank levy 100%
+rent tax (hypothetical) -8%
+Wholesale & retail trade taxes:
+levy (hypothetical) 25%
+rent tax (hypothetical) -8%
+ 
+7 
+ 
+4 Property Taxes Package 
+Property Tax Issues 
+The economic harm from the existing system of property taxes, and how to address that harm, has 
+been well understood since the Henry Review (Australian Government, 2009).  The main property 
+taxes are conveyancing duty, state land tax and municipal rates. 
+Conveyancing duty is calculated as a percentage of the value of a structure with land.  However, duty 
+is only applied when ownership changes hands, so the effect of the duty is to add to ownership 
+transfer costs.  Conveyancing duty dominates ownership transfer costs, the other components being 
+fees for estate agent, legal and government services. 
+The narrowness of this tax base makes the effective tax rate high, acting as a strong disincentive to 
+changes of ownership.  The resulting artificially low frequency of changes in ownership adds to 
+mismatch between the attributes of structures (such as size and location) and the requirements of 
+owners.  In the case of housing, conveyancing duty discourages households from moving when their 
+circumstances change, resulting in poorer utilisation of the housing stock. 
+Figure 2 shows how this tax distortion from conveyancing duty is represented in the CGETAX model.  
+Transfer duty raises the price of ownership transfers, leading to an artificially low volume of transfers 
+in turn lowering the useful output of structure services.  While this occurs for both residential and 
+non-residential buildings, about 70 per cent of transfer duty is collected from the residential sector. 
+CGETAX takes the total supply of both residential and commercial land as given.  This means that a 
+tax on either type of land is potentially efficient, because it will not change total supply.  Figure 2 
+shows how land is somewhat substitutable with structures in the generation of structure services in the 
+model.  This captures the idea that, for sites of a given area, the building footprint and height can vary 
+from one site to the next. 
+ 
+8 
+ 
+State land tax introduces inefficiencies by discriminating in favour of some land uses.  Owner-
+occupied housing is exempt from the state tax on residential land.  This distorts residential land 
+allocation, favouring owner-occupied housing over rented housing.  Figure 3 shows how CGETAX 
+models substitution by households between owner-occupied housing services and rented housing 
+services. 
+Agricultural land is exempt from the state tax on industry land.  This distorts industry land allocation, 
+favouring agriculture over other industries. 
+Municipal rates are broader based than state land tax.  For example, they cover both owner-occupied 
+housing and agricultural land.  While there is some unevenness in tax rates, municipal rates function 
+as a broad land tax and so are by far the most efficient of the major property taxes. 
+Property Tax Reform Package 
+The modelling shows that municipal rates are highly efficient, with a low average excess burden 
+(AEB) of -4 per cent.3  This compares to the high AEBs of 59 per cent for state land tax and 60 per 
+cent and 155 per cent for residential and commercial conveyancing duty respectively (Table 3). 
+Thus, my property taxes reform package abolishes conveyancing duty and state land tax.  It makes up 
+the revenue shortfall with higher municipal rates, with the additional rate revenue collected by or on 
+behalf of the state government to make up for its loss of revenue from the state tax abolitions.  This 
+budget neutrality can be seen in Table 5 in the column for property taxes. 
+Property Tax Package Effects 
+The property tax row of Table 4 shows the effects in the long run of this property tax reform package.  
+The gain in consumer welfare of $27 billion on an annual basis is large.  It represents over one-half of 
+the package size of $47 billion as measured by the additional revenue raised in municipal rates (Table 
+ 
+3 While excess burdens are generally non-negative, they can become negative when some of the tax burden falls on foreign 
+residents. 
+ 
+9 
+ 
+5).  This reflects the net welfare gain from switching from the highly inefficient taxes of 
+conveyancing duty and state land tax to the highly efficient municipal rates. 
+Table 4 Economic Effects of Tax Reform Packages (deviations from baseline) 
+ 
+ 
+Table 5 Budget Effects of Tax Reform Packages (deviations from baseline, annual) 
+ 
+ 
+The higher turnover of property caused by abolishing conveyancing duty is captured in ownership 
+transfer capital, which is up 68 per cent (Table 4).  The long-term gain in real GDP is 3.2 per cent. 
+Because the reform package removes the land tax bias against rented properties, production of 
+housing services is up 21% for rented properties against 4% for owner-occupied properties.  That is, 
+renters benefit considerably from the removal of land tax, which is unsurprising because it is a tax that 
+discriminates against rented properties. 
+Scenario Business Capital Housing Capital Ownership transfer GDP Annual Welfare Annual Package Size
+% deviation % deviation % deviation % deviation $bn, 2025-26 $bn, 2025-26
+Property Tax 3.3% 4.7% 67.9% 3.2% 27 47
+Corporate Tax 6.1% 1.0% 2.3% 1.5% 7 9
+Household Tax 0.9% 1.9% 1.5% 0.8% 10 42
+All three 10.9% 7.7% 74.3% 5.8% 43 91
+Property 
+Taxes
+Corporate 
+Taxes
+Household 
+Taxes
+All 3 
+packages
+Conveyancing duty -38 0 1 -38
+State land tax -18 0 1 -18
+Municipal rates 47 0 1 51
+Company tax -1 -17 3 -15
+Personal & Super Income Tax 5 9 -43 -29
+GST -2 0 29 26
+Payroll tax 0 0 13 14
+Other budget items 6 8 -5 8
+Total budget effect 0 0 0 0
+ 
+10 
+ 
+Given that the average renter has a lower income than the average owner-occupier, it seems likely that 
+the property tax reform package reduces inequality.  However, the new Dynamic CGE model will be 
+able to quantify the effects of this package on vertical equity.  
+The property taxes package also simplifies the tax system by reducing the number of main property 
+taxes from three to one. 
+5 Corporate Taxes Package 
+Corporate Tax Issues 
+The corporate tax base of company profits includes two main components, which are normal returns 
+to capital and location-specific economic rents.  The economic effects of taxing these two components 
+are very different. 
+Taxing normal returns to capital in a small open economy such as Australia does considerable 
+economic harm.  This is because it has a double disincentive effect, as first demonstrated by Gordon 
+(1986).  First, it discourages investment, leading to a lower capital stock.  Second, this lower capital 
+intensity leads to lower productivity and hence lower real wages, which in turn discourages labour 
+supply.  With reduced inputs from both capital and labour, production is substantially lower, making a 
+tax on normal returns to capital highly inefficient. 
+The economics of taxing location-specific economic rents are very different.  Such rents are generated 
+by natural resources, such as land and minerals, and by oligopoly power.  By definition, rents are 
+payments over and above what is needed to keep a factor of production in its current use.  Thus, in 
+principle, a tax on such rents is fully efficient because it does not reduce the supply of the factor of 
+production that is being taxed. 
+Table 6 shows the relative importance of normal returns to capital and economic rents in company tax 
+collections.  The estimates refer to the model’s baseline scenario, which is designed to refer to a 
+representative year.  
+ 
+11 
+ 
+TABLE 6 Baseline company income tax revenue by base 
+ 
+Table 6 highlights a dilemma for corporate tax policy.  It is highly inefficient to tax about one-half of 
+the tax base, normal returns to capital, whereas it is highly efficient to tax the other half, location-
+specific economic rents.  This difference in efficiency can be quantified by estimating separate EBs 
+for the two components of the tax base. 
+To provide a guide to the EB for taxing economic rents, I consider hypothetical taxes on the economic 
+rents earned in banking, mining and wholesale & retail trade.  Interestingly, rather than having a zero 
+EB consistent with them being fully efficient taxes, they have negative EBs of -8 per cent (Table 3), 
+implying that they are super-efficient.  This super efficiency occurs because part of the incidence of 
+these taxes falls on foreign shareholders rather than Australian residents. 
+To provide a guide to the EB from taxing normal returns to capital, I consider the effects from moving 
+from a hypothetical broad tax on economic rents, a cash flow tax (CFT), to the existing company tax.  
+This extension of the tax base to normal returns to capital has a high MEB of 85 per cent (Table 3) 
+and so is highly inefficient. 
+This large gap in excess burdens means that the government can make the company tax system more 
+efficient by taxing normal returns to capital less and economic rents more.  For illustrative purposes, 
+the rent tax that I consider is a cash flow tax (CFT) on a real base, which was originally known as a 
+Brown tax. 
+The key features of a Brown tax compared to the traditional corporate tax are that it provides 
+immediate (i.e. full) expensing of investment but there is no interest deduction.  Full expensing of 
+$bn %
+normal returns to capital 59 46%
+oligopoly rents: financial services 25 20%
+oligopoly rents: other industries 13 11%
+mineral rents 17 13%
+land rents 13 10%
+total 128 100%
+simulated 2025-26 
+base
+ 
+12 
+ 
+investment ensures that the value of the tax deduction for an investment matches the cost of that 
+investment.  That contrasts with tax deductions based on gradual depreciation under the existing 
+corporate tax.  Those deductions have a lower present value than the original cost of the investment 
+because of the time value of money. 
+The reason that there is no deduction for interest expenses under a Brown tax is that the full cost of an 
+investment is already fully deductible under immediate expensing.  This is the case irrespective of 
+whether the investment is financed by equity or debt.  Hence, an interest deduction on top of full 
+expensing would amount to a subsidy on debt-funded investment.  An interest deduction can also 
+have the undesirable effect of lessening the tax paid on economic rents. 
+Against that background, my corporate tax package improves the efficiency of company tax by 
+making it more like a tax on economic rents.  Tax rates are unchanged.  A hybrid tax base is 
+introduced which is two-thirds standard company tax base, one-third rent tax base.  Before going into 
+more details of the package, I provide some more information on how corporate tax is modelled in 
+CGETAX. 
+One important issue is the extent to which taxing normal returns to capital reduces investment.  That 
+depends on the international mobility of capital and the substitutability between capital and labour.  
+Table 7 shows that the CGETAX assumptions in those areas are similar to those made in most other 
+models. 
+TABLE 7 Capital and Rents 
+ 
+perfect 
+international 
+capital mobility
+elasticity of 
+substitution 
+between capital 
+and labour
+fixed factor 
+rents oligopoly rents
+KPMG Econtech (2010) Henry Review yes 0.75 yes no
+Murphy (2016, 2018) CGETAX yes 0.8 yes yes
+Dixon & Nassios (2018) no 0.4 yes no
+McKeehan & Zodrow (2017) yes 1 yes no
+Tran & Wende (2021) yes 1 yes no
+Murphy (2025a), CGETAX2025 yes 0.8 yes yes
+dynamic CGETAX, 2nd phase PC yes 0.8 yes yes
+ 
+13 
+ 
+International profit shifting (IPS) is another significant issue in modelling corporate tax policy, partly 
+because of the resource costs of the associated tax avoidance activity.  IPS is allowed for in CGETAX 
+and in McKeehan and Zodrow (2017), as seen in Table 8.  Using recent studies, I estimate that 10 per 
+cent of the potential Australian corporate tax base is lost to profit shifting.  See Murphy (2025c) for 
+full details of how corporate tax policy is modelled in CGETAX, including how I arrive at that 
+estimate of 10 per cent. 
+TABLE 8 Other Corporate Tax Issues 
+ 
+CGETAX differs from the other models by relaxing the assumption of perfect competition.  It allows 
+for oligopoly rents from markup pricing in 29 out of its 278 industries (Table 7).  These are industries 
+with the attributes of an oligopoly and consistently higher rates of return on capital than in other 
+industries.  The Dynamic CGETAX model (Table 8) will also model some additional effects of 
+corporate tax (Table 8). 
+Corporate Tax Reform Package 
+As noted above, my corporate tax reform package introduces a hybrid tax base, which is two-thirds 
+standard company tax base, one-third rent tax base.  To achieve a one-third rent tax base, two changes 
+are made to the existing company tax base.  First, one-third of investment is expensed immediately.  
+Second, the proportion of net interest expenses that is deductible is reduced by one-third, from full 
+deductibility to two-thirds deductibility.  Tax rates are unchanged.  In this way, a rent tax base 
+displaces one-third of the existing tax base. 
+share of 
+corporate tax 
+base lost to 
+profit shifting
+elasticity of 
+intertemporal 
+substitution 
+benefits and 
+costs of dual 
+rate system
+bias against 
+incorporation 
+from corporate 
+tax
+KPMG Econtech (2010) Henry Review nil nil no no
+Murphy (2016, 2018) CGETAX 0.15 0.25 no no
+Dixon & Nassios (2018) nil n/a no no
+McKeehan & Zodrow (2017) 0.13 nil no no
+Tran & Wende (2021) nil 0.4 no no
+Murphy (2025a), CGETAX2025 0.1 0.25 no no
+dynamic CGETAX, 2nd phase PC 0.1 0.25 yes yes
+ 
+14 
+ 
+Instead of a Brown tax, the rent tax component could be based on an Allowance for Corporate Equity 
+(ACE).  This would involve introducing an ACE with an allowance rate set at one-third of the rate 
+appropriate for a full rent tax.  In theory, the Brown tax is a purer form of economic rent tax than the 
+ACE.  In practice, there are also transition and implementation issues to consider.4 
+The transition and implementation issues for these two forms of tax on economic rents are outside of 
+the scope of this modelling paper.  For Australia, see Garnaut, Emerson, Finnighan and Anthony 
+(2020) for arguments in favour of a Brown tax and Sobeck, Breunig and Evans (2022) for arguments 
+in favour of an ACE.  My modelling results depend much more on the fact that there is a shift one-
+third of the way further towards rent taxation than on the particular form of rent tax that is used to 
+achieve that shift. 
+One issue with a Brown tax is that, by excluding interest income and expenses, it does not tax the net 
+interest income earned by banks in providing financial intermediation services.  To address that 
+problem, under my hybrid tax base, companies with net interest income would continue to be fully 
+taxed on that income, even though companies with net interest expenses would only be able to deduct 
+two-thirds of those net expenses.  There are also other options for taxing the profits from financial 
+intermediation under a Brown tax, as discussed in Murphy (2017). 
+A shift to this 1/3-2/3 hybrid system entails a cost to the government budget.  To fully cover that cost, 
+the package modifies the franking credit system so that in future franking credits are issued at the 
+reduced rate of $2 out of $3 in corporate tax paid.  The package is then fully funded (Table 5, 
+corporate taxes column). 
+This dilution of franking credits recognises in a modest way the finding that the franking credits 
+system lacks logic if the marginal investor is foreign because foreign investors cannot utilise franking 
+ 
+4 Minimising such disruption is one reason my package involves moving only one-third of the way to a full rent tax regime.  
+Another reason is maintaining sufficient compatibility with corporate tax regimes in other countries.  My package 
+comfortably clears the hurdle of applying the OECD global minimum corporate tax rate of 15 per cent on a standard 
+corporate tax base. 
+ 
+15 
+ 
+credits (Boadway and Bruce, 1992).  Raising additional revenue in this way involves an acceptable 
+EB of 27 per cent (Table 3) and there are reasons to believe that CGETAX overstates that EB.5 
+This corporate tax policy is similar in spirit to that proposed by the Productivity Commission (2025).  
+In both cases there is a shift away from taxing normal returns to capital and towards taxing economic 
+rents.  Here, the shift is about twice as large, leading to larger effects, and some details differ.6 
+Corporate Tax Package Effects 
+The corporate tax row of Table 4 shows the effects in the long run of this package.  The gain in 
+consumer welfare of $7 billion (Table 4) on an annual basis is large, being close to the package size of 
+$9 billion, as measured by the additional revenue raised by diluting franking credits (Table 5).  This 
+mainly reflects the net welfare gain from partially switching from the highly inefficient taxation of 
+normal returns to capital and towards both the highly efficient taxation of economic rents and the 
+moderately efficient dilution of franking credits.  Rents are taxed more in indirect ways through the 
+reduction in deductibility for interest expenses and the reduction in franking credits. 
+Other measures of economic gain from the corporate tax reform package are also positive.  Business 
+capital is up 6.1 per cent due to the full expensing of one-third of investment, the biggest gain in 
+business capital of the three packages (Table 4).  This combines with a modest gain in employment to 
+lead to a permanent gain in GDP of 1.5 per cent. 
+The corporate tax package has some effects on the distribution of factor income.  It reduces tax on 
+normal returns to capital which, in a small open economy, leads to higher real wages.  Specifically, 
+the after-tax real wage is up by 1.4 per cent.  At the same time, the package reduces the value of 
+franking credits. 
+This shift in the distribution of income from shareholders to workers is likely to reduce inequality in 
+the distribution of income.  However, the new Dynamic CGE model will provide more clarity on the 
+ 
+5 Diluting franking credits has two efficiency benefits not taken into account in the modelling.  First, it reduces the taxed-
+induced home country bias in portfolios caused by franking credits.  Second, it reduces the disparity between the tax 
+treatment for dividends and that for income from some other assets. 
+6 It is twice as large in my case in the sense that the implied maximum rate of rent tax is 10 per cent rather than 5 per cent.  
+Both policies contain other elements to tax normal returns to capital less and are approximately budget neutral. 
+ 
+16 
+ 
+effects of this package on vertical equity.  The dynamic nature of the model will also help in 
+proposing timing for phasing in the package. 
+6 Household Taxes Package 
+Household Tax Issues 
+The GST, payroll tax and personal income tax are all principally taxes on labour income.  Over the 
+last decade, the tax burden on labour has risen with bracket creep, contributing to an increase in the 
+EBs of all three taxes.  These increases can be seen in Murphy (2025b) by comparing his Table 6 with 
+his Table 5. 
+Under the GST, some categories of consumption are GST-free.  This distorts the pattern of household 
+consumption away from taxable categories and towards GST-free categories.  GST-free categories 
+include home consumption of fresh food, water, child care, private education and private health. 
+CGETAX captures these substitution possibilities between consumption items using a 2-tier approach.  
+In the top tier, there is an elasticity of substitution of 0.6 between 19 broad categories of consumption.  
+Within most broad categories, including those that include items that are GST-free, the elasticity of 
+substitution between items is 1.2.  This higher value captures the idea that items that are grouped into 
+the same broad category tend to be more substitutable e.g. fresh food and processed food. 
+There are also categories of consumption that are exempt under the GST, meaning that they are input 
+taxed rather than output taxed.  The exempt categories are banking services and housing services.  
+These categories are exempt because of challenges in making them taxable but see Murphy (2017) on 
+possible ways of making banking services taxable. 
+The better way of raising more revenue from the GST than by raising its rate is to make it a more 
+efficient tax by broadening its base.  Raising additional revenue by bringing the GST-free categories 
+inside the base has an EB of 13 per cent.  The resulting GST is similar in design to the broad-based 
+ 
+17 
+ 
+GSTs in New Zealand and Singapore.  This compares to an EB of 30 per cent from raising additional 
+revenue by raising the tax rate above 10 per cent (Table 3). 
+Eliminating the GST-free categories also simplifies the GST.  This is especially true for businesses 
+that currently sell a mix of taxable and GST-free items, such as grocery stores and pharmacies. 
+Businesses with smaller payrolls are exempt from state payroll tax.  The level of this exemption varies 
+from state-to-state but, as a national average, the first $1.2 million of a payroll is exempt.  This 
+artificially favours smaller firms over larger firms causing inefficiencies in production.  It may be 
+impractical to reduce this threshold to zero, but it seems likely that it could be reduced to $300,000 
+while keeping administrative and compliance costs to moderate levels. 
+CGETAX captures the substitution possibilities under the payroll tax exemption in a simple way by 
+distinguishing between taxed and untaxed labour in each industry.  The assumed elasticity of 
+substitution between these two types of labour is 3. 
+Similar to the GST, the more efficient way of raising more revenue from payroll tax is to make it a 
+more efficient tax by broadening its base rather than by raising the tax rate.  Raising additional 
+revenue by reducing the threshold from $1.2 million to $0.3 million has an EB of 24 per cent.  That 
+compares to an EB of 42 per cent from raising additional revenue by raising the tax rate from a 
+national average rate of 5.7 per cent (Table 3). 
+Personal income tax has a progressive rate scale.  This makes it more inefficient but also more 
+redistributive.  The inefficiency from progressivity is seen by comparing raising additional personal 
+income tax revenue through a tax surcharge, which has an MEB of 48 per cent, versus through an 
+income levy, which has an MEB of 34 per cent (Table 3). 
+Personal income tax, alongside superannuation earnings tax, also taxes asset incomes.  I return to the 
+issue of the taxation of asset income in the final section. 
+  
+ 
+18 
+ 
+Household Tax reform package 
+Similar to the previous packages, the household tax reform package improves the efficiency of the tax 
+system through a shift away from taxes with higher MEBs and towards taxes with lower MEBs.  In 
+the base broadening part of the package, the GST-free categories are changed to taxable and the 
+payroll tax threshold is reduced from $1.2 million to $0.3 million. 
+This base broadening raises sufficient revenue to fund an across-the-board cut in personal income tax 
+of 11 per cent or $43 billion.  This is relative to a baseline scenario where a rise in personal income 
+tax has been used to balance the budget. 
+Without further policy measures, this personal income tax cut will be gradually eroded by bracket 
+creep.  Bracket creep is regressive and the associated increase in average tax rates adds to the 
+inefficiency costs of the tax system.  To completely avoid bracket creep, the personal income tax 
+brackets would need to be indexed to wage inflation.  Alternatively, the effects of bracket creep can 
+be diminished by indexing the tax brackets to price inflation.  For a recent analysis of bracket creep, 
+see Murphy (2025a). 
+Household Tax Package Effects 
+The household tax row of Table 4 shows the effects in the long run of this household tax reform 
+package.  There is a large gain in welfare of $10 billion (Table 4) on an annual basis, which comes 
+mainly from making the tax system more efficient by broadening the bases for the GST and payroll 
+tax.  This is larger than the welfare gain for the corporate tax package of $7 billion.  Equally, this is 
+based on a larger package size of $42 billion, being the additional revenue raised from GST and 
+payroll tax (Table 5) to fund the personal income tax cut. 
+While the household tax package produces a larger gain than the corporate tax package if the gain is 
+measured using consumer welfare, the opposite is true if the gain is measured using GDP.  This is 
+because GDP reflects only some sources of gain.  Both welfare and GDP reflect the income gain from 
+removing the payroll tax bias against larger businesses.  However, only welfare reflects the gains to 
+ 
+19 
+ 
+consumers from removing the existing bias to their consumption patterns that is caused by making 
+some consumption categories taxable and other categories GST-free. 
+Different parts of the household tax package are likely to have different effects on equity.  Broadening 
+the GST tax base to include private education and private health costs reduces inequality.  On the 
+other hand, broadening it to include home consumption of fresh food increases inequality.  Further, 
+the across-the-board cut of 11 per cent to personal income tax also increases inequality.  Overall, it 
+seems likely that the household tax package, taken by itself, would increase inequality. 
+The household tax package also involves shifting the tax mix away from income and towards 
+consumption.  It is sometimes claimed that to do this is quite regressive and requires considerable 
+compensation.  That claim is based on cross-sectional data showing that the propensity to consume 
+falls as current income rises.  However, from a lifetime perspective, we know that most households 
+eventually consume most of their income (Thomas, 2020).  That implies that changing the tax mix 
+between income and consumption has little effect on inequality on a lifetime basis.  Indeed, in 
+Thomas (2020), ‘the VAT is found to be either roughly proportional or slightly progressive in most of 
+the 27 OECD countries examined.’ 
+The new Dynamic CGE model will provide more clarity on the effects of the household tax package 
+on inequality and how those effects can be neutralised through policy adjustments. 
+7 Combining the Packages 
+I now model a larger package constructed by combining the three packages together.  There are two 
+related reasons for doing this.  One reason is to determine whether the benefits from the three 
+packages are broadly additive.  The second reason is to understand the size of the gains from pursuing 
+relatively comprehensive tax reform. 
+The gains from the larger package approximately match the result from adding the gains from the 
+individual packages together (Table 4).  For example, the annual welfare gain adds to $44 billion 
+across the three packages and is only slightly less at $43 billion for the combined package. 
+ 
+20 
+ 
+The welfare gains are approximately additive because the tax bases of the three packages are largely 
+separate.  The package effects wouldn’t add up in the same way if the three packages were in similar 
+areas.  This is because there are diminishing marginal benefits from reforming the tax system in a 
+single direction.  The combined package takes a more comprehensive approach, which results in 
+larger benefits. 
+These large benefits include permanent gains of $43 billion in annual consumer welfare, and about 6 
+per cent in real GDP, 11 per cent in the stock of business capital and 8 per cent in the stock of housing 
+(Table 4).  Comprehensive tax reform stands out as a way of delivering large benefits compared to 
+other areas of economic reform. 
+Achieving those large benefits requires a willingness to collect $91 billion in tax revenue in a 
+different way that is less harmful for consumer welfare.  As Theodore Roosevelt said: ‘In any moment 
+of decision, the best thing you can do is the right thing, the next best thing is the wrong thing, and the 
+worst thing you can do is nothing.’ 
+8 Final Comments 
+The Three Packages and Related Policies 
+The property tax package demonstrates the gains from concentrating on uniform land taxation 
+compared to the current property tax system.  Equally, there are big gains in consumer welfare from 
+increasing the effective supply of residential land, even though this may reduce land prices and 
+property tax revenue.  When we do property tax reform, we should not compromise on adequate land 
+supply. 
+A similar lesson holds for corporate tax reform.  In part, the corporate taxes package shows the gains 
+from taxing oligopoly rents more and normal returns to capital less.  But there are bigger gains in 
+consumer welfare if oligopoly rents can be eliminated through increased competition than from taxing 
+them more (Murphy, 2017).  When we do corporate tax reform, we should not compromise on 
+competition policy. 
+ 
+21 
+ 
+The household tax package shows the consumer benefits from broadening the tax bases for the GST 
+and payroll tax to fund lower personal tax.  To maintain those benefits and avoid regressive bracket 
+creep, the tax brackets need to be indexed. 
+Further Model Development 
+The three packages are likely to benefit from fine tuning informed by results from the new Dynamic 
+CGETAX model, once it is available.  The new model will provide a more complete picture of the 
+effects of the packages, including on vertical equity and the dynamic path of the economy to long run 
+outcomes. 
+Regarding equity, it has already been noted that it seems likely that the property and corporate tax 
+packages reduce inequality while the household tax package increases it.  The net effect will be 
+analysed in the upcoming work and adjustments made to the combined package to maintain equity.  
+At the same time, vertical equity should be judged not only on current incomes, but also lifetime 
+incomes. 
+Information on dynamics is likely to be important for timing the introduction and phasing out of tax 
+systems.  This is especially true in the area of corporate tax where expectations about future policies 
+influence the magnitude and timing of investment and adjustment costs can be important. 
+Taxation of Asset Income 
+In future I aim to develop and analyse a fourth package that reforms the taxation of asset income.  
+That will require more model development work that will be informed by the literature on how asset 
+incomes should be taxed in advanced economies.  Bastani and Waldenstrӧm (2020) provide a good 
+literature survey. 
+In that literature, efficiency, horizontal equity and vertical equity all feature prominently as objectives 
+in deciding to what extent to tax asset income.  Different researchers reach quite different conclusions 
+depending on which of the three objectives they emphasise.  However, it is often found that asset 
+income should be taxed at a lower rate than labour income so that thrift is not discouraged too much. 
+ 
+22 
+ 
+Some participants at August 2025 Economic Roundtable focused more on a fourth objective in 
+discussing taxation of asset income: intergenerational redistribution.  Varela, Breunig and Smith 
+(2025) show that, over recent decades, post-tax incomes of older Australians have risen relative to 
+post-tax incomes of younger Australians.  They suggest that this intergenerational redistribution has 
+gone too far and should be partly reversed. 
+Bastani and Waldenstrӧm (2020, p. 824) argue that there are better policy instruments than taxation of 
+asset income for achieving intergenerational redistribution. 
+At the end of the day, it is, however, unclear how large of a role intergenerational redistribution 
+issues should play when designing taxes on labor and capital.  There are other ways to 
+redistribute income between generations that are more effective, for example, by adjusting the 
+pension system. 
+Regarding the pension system, in 2018 Daly and Coates (2018) warned that Australians were already 
+saving enough for retirement so that ‘planned increases in the rate of compulsory superannuation 
+contributions (from 9.5 per cent) to 12 per cent by July 2025 should be abandoned,’ but that warning 
+was not heeded.  Lower superannuation contributions, together with more modest superannuation tax 
+concessions, are direct ways of rebalancing retirement incomes with working life incomes. 
+However, outside of superannuation, it seems likely that policy towards taxing asset incomes should 
+focus mainly on the usual three objectives of efficiency, horizontal equity and vertical equity.  Those 
+objectives matter for all Australians, both young and old. 
+While there are disagreements in the literature about the extent to which asset incomes should be 
+taxed, there is more agreement that tax rates should be more uniform across different assets.  
+However, none of the models referred to in Table 1 are designed to model the welfare gains from that. 
+In future, I hope to extend my modelling of consumer behaviour to include portfolio choice between 
+different assets.  That will make it possible to estimate the welfare gains from more uniform taxation 
+across assets while maintaining a consistent modelling approach. 
+ 
+23 
+ 
+References 
+Australian Government (2009), Australia’s future tax system, Canberra (‘Henry Review’). 
+Australian Government (2025), ‘Economic Reform Roundtable: Budget sustainability and tax 
+reform’, Canberra. 
+Bastani, S. and Waldenstrӧm, D. (2020), ‘How Should Capital Be Taxed’, Journal of Economic 
+Surveys, 34:4, 812-846. 
+Boadway, R. and Bruce, N. (1992), ‘Problems with integrating personal and corporate income tax in 
+an open economy’, Journal of Public Economics, 48, 39-66. 
+Chalmers, J. (2025), Federal Treasurer Press Conference, Canberra, 21 August. 
+Daley, J. and Coates, B. (2018), ‘Money in retirement: More than enough’, Grattan Institute, 
+Melbourne. 
+Dixon, J. and Nassios, J. (2018), ‘A Dynamic Economy-wide Analysis of Company Tax Cuts in 
+Australia’, CoPS Working Paper, No. G-287, Victoria University, December. 
+Erosa, A. Fuster, L. and Kambourov, G. (2016), ‘Towards a Micro-Founded Theory of Aggregate 
+Labour Supply’, The Review of Economic Studies, 83:3, 1001-1039. 
+Fuchs, V. Krueger, A and Poterba, J. (1998), ‘Economists Views about Parameters, Values, and 
+Policies: Survey Results in Labor and Public Economics’, Journal of Economic Literature, 36, 1387-
+1425. 
+Garnaut, R. Emerson, C. Finighan, R. and Anthony, S. (2020), ‘Replacing Corporate Income Tax with 
+a Cash Flow Tax’, Australian Economic Review, 53:4, 463-481. 
+Gordon, R. (1986), ‘Taxation of investment and savings in a world economy’, 76(5) The American 
+Economic Review, 1086-1102. 
+ 
+24 
+ 
+Keane, M. and Rogerson, R. (2015), ‘Reconciling Micro and Macro Labor Supply Elasticities: A 
+Structural Perspective’, Annual Review of Economics, 7, 89-117. 
+KPMG Econtech (2010), ‘CGE Analysis of the Current Australian Tax System’, commissioned by the 
+Australian Treasury. 
+McKeehan M. and Zodrow G. (2017), ‘Balancing act: weighing the factors affecting the taxation of 
+capital income in a small open economy’, International Tax and Public Finance, 24, 1–35.  
+Murphy C. (2016), ‘Efficiency of the tax system: a marginal excess burden analysis’, ANU Tax and 
+Transfer Policy Institute Working Paper, 4/2016.  
+Murphy, C. (2017), ‘GST and how to tax Australian banking’, Australian GST Journal, 17, 84-105.  
+Murphy, C. (2018), ‘Modelling Australian corporate tax reforms’, Australian Tax Forum, 33:1, 5-49. 
+Murphy, C. (2025a), “Here’s how a ‘silent’ tax hike is balancing the budget – with the heaviest 
+burden on the lowest paid”, The Conversation, 9 April, available from: 
+https://theconversation.com/heres-how-a-silent-tax-hike-is-balancing-the-budget-with-the-heaviest-
+burden-on-the-lowest-paid-253442 
+Murphy, C. (2025b), ‘Corporate Tax Reform Modelling Scenarios: First Stage Report’, commissioned 
+by the Productivity Commission. 
+Murphy, C. (2025c), ‘Modelling Corporate Tax in the CGETAX model’, available from: 
+https://murphyeconomics.com.au/tax.aspx#Corporate 
+Parliamentary Budget Office (2024), ‘Australia’s Tax Mix’, Canberra. 
+Productivity Commission (2025), ‘Creating a more dynamic and resilient economy: Interim report’’, 
+Canberra, July. 
+ 
+25 
+ 
+Sobeck, K. Breunig, R. and Evans, A. (2022), Corporate income taxation in Australia: Theory, 
+current practice and future policy directions, Tax and Transfer Policy Institute (TTPI) Policy Report 
+No. 01-2022, Canberra, Australia. 
+Thomas, A. (2020), ‘Reassessing the regressivity of the VAT’, OECD Taxation Working Papers, No. 
+49. 
+Tran, C. and Wende, S. (2021), ‘On the marginal burden of taxation in an overlapping generations 
+model’, Journal of Macroeconomics, 70, 1-31. 
+Varela, P. Breunig, R. and Smith, M. (2025), ‘ Measuring the changing size of intergenerational 
+transfers in the Australian tax and transfer system’, ANU Tax and Transfer Policy Institute Working 
+Paper, 7/2025. 
+   
+ 
+26 
+ 
+ 
+FIGURE 1 Production in each industry 
+ 
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.7 
+0.9 
+0.7 
+labour general business capital 
+labour – 
+general capital 
+structure 
+services 
+minerals resource variable primary factors 
+value  
+added 
+intermediate 
+inputs 
+local production  
+(before oligopoly markup) 
+  0.2 
+ 
+27 
+ 
+ 
+ 
+FIGURE 2 Production of Structure Services 
+ 
+ 
+ 
+FIGURE 3 Consumption of Housing Services 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.33 
+0.5 
+land structures 
+ownership transfer 
+costs 
+immobile 
+structure services 
+ 
+structure services 
+ 
+ 
+ 
+ 
+ 
+ 
+1.8 
+Rented housing 
+services 
+Owner-occupied 
+housing services 
+housing services 
