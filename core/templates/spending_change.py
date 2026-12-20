@@ -466,8 +466,22 @@ def _load_ndis_emtr_and_long_run(reg: list[dict], src: dict, ass: dict) -> tuple
     )
     rule_s6 = _parse_means_test_rule_section6()
     non_sil_avg_aud = float(src["non_sil_avg_payment_aud"]["central"])
-    affected_share = float(ass["sch2_affected_share"]["central"])
-    affected_spending_aud = non_sil_avg_aud * affected_share
+    non_exempt_plan_share = assumption(
+        "s2_non_exempt_plan_share",
+        low=0.70,
+        central=0.85,
+        high=1.00,
+        unit="share_of_participant_plan",
+        expires="2028-06-30",
+        rationale=(
+            "Share of a typical non-SIL participant's annual plan subject to Schedule 2 co-payment "
+            "(excluding s 5 exempt SDA, safety-critical Capital AT/Home Mods, and Tier 5 clinical supports)."
+        ),
+        no_source_reason=(
+            "NDIA public tables do not disaggregate individual non-SIL plans into s 5 exempt capital/clinical vs non-exempt supports."
+        ),
+    )
+    non_exempt_spending_aud = non_sil_avg_aud * non_exempt_plan_share.central
 
     base_sched = {
         "base_income_tax_mtr": base_mtr.central,
@@ -477,15 +491,17 @@ def _load_ndis_emtr_and_long_run(reg: list[dict], src: dict, ass: dict) -> tuple
         "taper_band_cap_aud": rule_s6["taper_band_cap_aud"],
         "cliff_notches": rule_s6["cliff_notches"],
     }
-    emtr_out = compute_emtr_and_notches({**base_sched, "support_spending_aud": affected_spending_aud})
+    emtr_out = compute_emtr_and_notches({**base_sched, "support_spending_aud": non_exempt_spending_aud})
     emtr_out["rule_source"] = rule_s6["rule_source"]
+    emtr_out["non_exempt_plan_share"] = non_exempt_plan_share.to_dict()
     emtr_out["full_non_sil_plan_sensitivity"] = compute_emtr_and_notches(
         {**base_sched, "support_spending_aud": non_sil_avg_aud}
     )
     emtr_out["household_income_distribution_note"] = (
         "NDIA does not publish participant household income distributions; EMTR and notch sizes are "
-        "computed for a typical non-SIL participant's support spending (primary: non_sil_avg_payment_aud "
-        "x sch2_affected_share; sensitivity: full non_sil_avg_payment_aud), not participant counts per band."
+        "computed for a typical non-SIL participant's non-exempt support spending (primary: "
+        "non_sil_avg_payment_aud x s2_non_exempt_plan_share; sensitivity: 100% full non-SIL plan), "
+        "not participant counts per income band."
     )
 
     s1_rec = next((m for m in reg if m["clause_unit"] == "Schedule 1"), None)

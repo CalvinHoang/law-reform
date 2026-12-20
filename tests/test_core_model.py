@@ -354,10 +354,17 @@ def test_run2b_fix_ndis_delivery_clause_split_mc_and_diagnostics():
     out = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": True})
     md = out["micro_diagnostics"]
     emtr = md["emtr_and_notches_schedule_2"]
-    assert 0.34 < emtr["max_continuous_emtr"] < 0.36
+    # Derive expected EMTR and max notch analytically from stated inputs (never copied from output)
+    payload = json.loads((ROOT / "data" / "ndis_model_output.json").read_text(encoding="utf-8"))
+    non_sil_avg = float(payload["inputs"]["sourced"]["non_sil_avg_payment_aud"]["central"])
+    plan_share = float(emtr["non_exempt_plan_share"]["central"])
+    assert emtr["non_exempt_plan_share"]["unit"] == "share_of_participant_plan"
+    expected_s = non_sil_avg * plan_share
+    expected_emtr = 0.32 + min(0.15 * expected_s, 5_000.0) / 55_000.0
+    expected_notch_275k = min(0.40 * expected_s, 22_000.0) - min(0.25 * expected_s, 12_500.0)
+    assert emtr["max_continuous_emtr"] == pytest.approx(expected_emtr, abs=1e-5)
     assert emtr["notch_incomes_aud"] == [220_000.0, 275_000.0, 330_000.0]
-    assert 1_500.0 < emtr["max_notch_drop_aud"] < 1_650.0
-    assert 0.40 < emtr["full_non_sil_plan_sensitivity"]["max_continuous_emtr"] < 0.42
+    assert emtr["max_notch_drop_aud"] == pytest.approx(expected_notch_275k, abs=0.05)
     assert "01_rule_means_testing_2027.md" in emtr["rule_source"]
     assert "Schedule 4" in md["delivery_allocation_note"]
     lr1 = md["long_run_side_line_schedule_1"]

@@ -49,6 +49,7 @@
 ### 6. Missing Channels & Ambition Drift
 - **Missing channels in `spending_change`:** (i) Long-run (>10 yr) human-capital/employment returns from early intervention (now reported separately via `compute_long_run_side_line` for Schedule 1, labelled `"sign unknown"`, grade D); (ii) general-equilibrium wage effects in aged care from released DSWs; (iii) provider capital write-downs.
 - **Ambition drift:** Headline fell from `$18.66B` (1.9b) to `$5.95B` (1.9e) solely due to honest cohort derivation (`-$12.54B`) and debt-repayment default (`-$0.77B`), NOT scope weakening.
+- **Drafting defect logged for Run 4 migration (frozen policy text untouched):** `reforms/package/01_rule_means_testing_2027.md` Section 6 describes Band 2 as `"10% (tapered linearly from 0% to 15%)"` (contradictory flat vs. tapered wording) and creates 3 discrete cap/rate cliff notches at `$220k`, `$275k`, and `$330k`. Reword to a clean continuous taper during Run 4 migration.
 
 ---
 
