@@ -37,6 +37,16 @@ from core.templates import entry_barrier, spending_change
 ROOT = Path(__file__).resolve().parents[1]
 TOL = 1e-6
 
+# Synthetic test values, passed explicitly: compute_flows_to_gni has no numeric defaults
+# (Run 4 follow-up), so a caller that omits one fails instead of getting a silent figure.
+SYNTH_DEBT_AND_DISCOUNT = {
+    "real_borrowing_rate": 0.02,
+    "offshore_debt_share": 0.35,
+    "debt_deferral_years": 10.0,
+    "discount_rates": (0.03, 0.07, 0.10),
+}
+SYNTH_DEBT_REPAY = {"tax_cut_share": 0.0, "debt_repay_share": 1.0, "spending_share": 0.0}
+
 
 def test_flows_to_gni_known_answer_pure_output_and_fiscal():
     from core.blocks.flows_to_gni import compute_flows_to_gni
@@ -50,6 +60,8 @@ def test_flows_to_gni_known_answer_pure_output_and_fiscal():
         existing_residents=28_000_000.0,
         cpi=0.0,
         meb_rate=0.34,
+        fiscal_closure=SYNTH_DEBT_REPAY,
+        **SYNTH_DEBT_AND_DISCOUNT,
     )
     expected_npv7 = discount.compute_present_value([1.0] * 10, rate=0.07)
     assert out_a["budget_impact"]["central"]["ten_year_net_nom_b"] == pytest.approx(0.0, abs=TOL)
@@ -67,6 +79,7 @@ def test_flows_to_gni_known_answer_pure_output_and_fiscal():
         existing_residents=28_000_000.0,
         cpi=0.0,
         meb_rate=0.34,
+        **SYNTH_DEBT_AND_DISCOUNT,
         fiscal_closure={"tax_cut_share": 1.0, "debt_repay_share": 0.0, "spending_share": 0.0},
     )
     expected_b_npv7 = discount.compute_present_value([0.34] * 10, rate=0.07)
@@ -95,6 +108,7 @@ def test_flows_to_gni_population_change_uses_existing_residents_denominator():
         newcomer_own_income_b=[20.0] * 10,
         cpi=0.0,
         meb_rate=0.34,
+        **SYNTH_DEBT_AND_DISCOUNT,
         fiscal_closure={"tax_cut_share": 1.0, "debt_repay_share": 0.0, "spending_share": 0.0},
     )
     # Existing-resident annual GNI delta = 0.5 + 0.5 + 0.34 = $1.34B/yr (NOT $21.34B/yr!)
@@ -150,6 +164,31 @@ def test_flows_to_gni_seeded_failure_total_population_denominator():
         )
 
 
+def test_flows_to_gni_missing_value_fails_instead_of_defaulting():
+    """Every economic input must be passed: omitting one raises rather than using a typed default."""
+    from core.blocks.flows_to_gni import compute_flows_to_gni
+
+    full = dict(
+        fiscal_saving_nom_b=[1.0] * 3,
+        existing_resident_output_delta_b=[0.0] * 3,
+        labour_supply_delta_b=[0.0] * 3,
+        population_delta=[0.0] * 3,
+        existing_residents=28_000_000.0,
+        cpi=0.0,
+        meb_rate=0.34,
+        fiscal_closure=SYNTH_DEBT_REPAY,
+        **SYNTH_DEBT_AND_DISCOUNT,
+    )
+    compute_flows_to_gni(**full)
+    for key in ("cpi", "meb_rate", "real_borrowing_rate", "offshore_debt_share", "debt_deferral_years", "fiscal_closure", "discount_rates"):
+        partial = {k: v for k, v in full.items() if k != key}
+        with pytest.raises(TypeError):
+            compute_flows_to_gni(**partial)
+    # A closure missing a share also fails (no silent 0.0 for the missing key)
+    with pytest.raises(ValueError):
+        compute_flows_to_gni(**{**full, "fiscal_closure": {"debt_repay_share": 1.0}})
+
+
 def test_flows_to_gni_parity_with_pc_replication_and_spending_change():
     """Frozen PC entry_barrier case and spending_change synthetic case stay unchanged through flows_to_gni."""
     from core.blocks.flows_to_gni import compute_flows_to_gni
@@ -174,6 +213,8 @@ def test_flows_to_gni_parity_with_pc_replication_and_spending_change():
         existing_residents=28_000_000.0,
         cpi=0.0,
         meb_rate=0.34,
+        fiscal_closure=SYNTH_DEBT_REPAY,
+        **SYNTH_DEBT_AND_DISCOUNT,
     )
     assert ftg_eb["economic_impact"]["central"]["npv_real_7pct_b"] == pytest.approx(
         eb_out["economic_impact"]["central"]["npv_real_7pct_b"], abs=TOL
@@ -209,6 +250,8 @@ def test_flows_to_gni_parity_with_pc_replication_and_spending_change():
         existing_residents=28_000_000.0,
         cpi=0.0,
         meb_rate=0.34,
+        fiscal_closure=SYNTH_DEBT_REPAY,
+        **SYNTH_DEBT_AND_DISCOUNT,
     )
     assert ftg_sc["economic_impact"]["central"]["npv_real_7pct_b"] == pytest.approx(
         sc_out["economic_impact"]["central"]["npv_real_7pct_b"], abs=1e-2
