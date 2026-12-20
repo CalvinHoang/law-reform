@@ -40,7 +40,15 @@ def test_migration_results_outputs_reconciliation_and_hand_coded_report():
     assert "budget_impact" in res and "economic_impact" in res
     mc = res["economic_impact"]["gni_npv_7pct_mc"]
     assert mc["p10"] < mc["central"] < mc["p90"]
-    assert len(res["economic_impact"]["declared_correlations"]) >= 2
+    # At least one declared correlation, and every one names two inputs that are actually sampled
+    # (the housing/temporary-reduction pair was dropped with its parameter when s 85A became
+    # the computed source of the cut; that correlation is now inside the model).
+    corrs = res["economic_impact"]["declared_correlations"]
+    assert len(corrs) >= 1
+    sampled = {row["input"] for row in res["economic_impact"]["uncertainty_by_input"]}
+    for pair in corrs:
+        a, b = pair.split("__")
+        assert a in sampled and b in sampled, f"correlation {pair} names an input that is not sampled"
     assert len(res["per_clause"]) == 3
     for c in res["per_clause"]:
         assert c["losers"], f"Clause {c['clause_unit']} missing losers"
