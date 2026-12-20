@@ -41,11 +41,6 @@ MECHANISMS: list[dict] = [
         "sections": ["31", "45", "140ZM"],
         "losers": [
             {
-                "group": "Low-wage hospitality/education employers reliant on temporary visa labour",
-                "class": "can_adjust",
-                "mechanism": "Reduced supply of low-wage temporary non-skilled arrivals; adjust via wages/automation",
-            },
-            {
                 "group": "Prospective parent-visa applicants facing actuarial fiscal contribution",
                 "class": "vulnerable_or_capped",
                 "mechanism": "Upfront actuarial health/aged-care contribution prices lifetime fiscal cost",
@@ -65,7 +60,12 @@ MECHANISMS: list[dict] = [
                 "mechanism": "Lower excess metro housing demand reduces scarcity rent premiums",
             },
             {
-                "group": "Offshore non-humanitarian applicants deferred when NOM exceeds dwelling capacity",
+                "group": "Universities, hospitality and farm employers reliant on non-skilled temporary visa holders",
+                "class": "can_adjust",
+                "mechanism": "s 85A throttles non-skilled temporary grants while migration exceeds dwelling capacity; adjust via wages, automation or purpose-built housing",
+            },
+            {
+                "group": "Offshore non-skilled temporary applicants deferred when NOM exceeds dwelling capacity",
                 "class": "can_adjust",
                 "mechanism": "Queue deferral until net dwelling completions expand capacity",
             },
@@ -76,6 +76,12 @@ MECHANISMS: list[dict] = [
 # Explicit audit trail of legacy parameters in projects/migration/scripts/scenario_model.py
 # that were intentionally DROPPED rather than copied in.
 DROPPED_LEGACY_PARAMETERS: dict[str, str] = {
+    "nonskilled_temp_reduction_persons (85,000 a year) and corr_housing_temp_reduction": (
+        "Dropped: an assumed cut in non-skilled temporary arrivals has no legal mechanism in Schedule 2, "
+        "which sets wage tiers and the parent contribution. The only provision that cuts those arrivals is "
+        "the s 85A trigger, so the cut is now computed by core/blocks/capacity_cap.py as the excess of "
+        "migration over dwelling capacity. Keeping the assumption as well would count the same arrivals twice."
+    ),
     "AUS_GDP_PER_CAPITA_BASE (102_000) & labour_share (0.58) -> migrant_va_per_head": (
         "Dropped: counted incoming migrants' own wages/value-added as a per-capita GDP gain to "
         "existing residents. Replaced by general core/blocks/flows_to_gni.py which excludes newcomer "
@@ -296,16 +302,6 @@ def load_migration_inputs(*, root: Path = ROOT) -> dict:
         rationale="Steady-state annual increase in high-wage skilled intake replacing lower-earning temporary non-skilled intake.",
         no_source_reason="Policy design parameter for Schedule 2 wage-tier reallocation.",
     )
-    nonskilled_temp_reduction_persons = assumption(
-        "nonskilled_temp_reduction_persons",
-        low=60000.0,
-        central=85000.0,
-        high=110000.0,
-        unit="persons_per_year",
-        expires="2027-12-31",
-        rationale="Steady-state annual reduction in lower-earning temporary non-skilled NOM from the Schedule 2 wage-tier rebalance alone; the s 85A throttle's own reduction is computed by the capacity_cap block, not included here.",
-        no_source_reason="Policy design parameter for the Schedule 2 intake composition shift.",
-    )
     net_fiscal_gain_per_rebalanced_skilled_aud = assumption(
         "net_fiscal_gain_per_rebalanced_skilled_aud",
         low=18000.0,
@@ -408,16 +404,6 @@ def load_migration_inputs(*, root: Path = ROOT) -> dict:
         unit="correlation",
         expires="2027-12-31",
         rationale="Positive correlation between skilled entrant fiscal surplus and existing-resident productivity complementarity (both rise with entrant skill).",
-        no_source_reason="Declared structural correlation pair for joint Monte Carlo.",
-    )
-    corr_housing_temp_reduction = assumption(
-        "corr_housing_temp_reduction",
-        low=0.15,
-        central=0.40,
-        high=0.65,
-        unit="correlation",
-        expires="2027-12-31",
-        rationale="Positive correlation between temporary non-skilled NOM reduction and urban housing congestion relief.",
         no_source_reason="Declared structural correlation pair for joint Monte Carlo.",
     )
 
@@ -586,7 +572,6 @@ def load_migration_inputs(*, root: Path = ROOT) -> dict:
             "lmt_touchpoints_after": lmt_touchpoints_after,
             "lmt_agency_it_cost_b": lmt_agency_it_cost_b,
             "skilled_rebalance_delta_persons": skilled_rebalance_delta_persons,
-            "nonskilled_temp_reduction_persons": nonskilled_temp_reduction_persons,
             "net_fiscal_gain_per_rebalanced_skilled_aud": net_fiscal_gain_per_rebalanced_skilled_aud,
             "net_fiscal_cost_saved_per_reduced_temp_aud": net_fiscal_cost_saved_per_reduced_temp_aud,
             "parent_visa_count": parent_visa_count,
@@ -597,7 +582,6 @@ def load_migration_inputs(*, root: Path = ROOT) -> dict:
             "ramp_sr_share": ramp_sr_share,
             "ramp_lr_share": ramp_lr_share,
             "corr_skilled_fiscal_complementarity": corr_skilled_fiscal_complementarity,
-            "corr_housing_temp_reduction": corr_housing_temp_reduction,
             "lmt_rounds_per_nomination": lmt_rounds_per_nomination,
             "real_borrowing_rate": real_borrowing_rate,
             "offshore_debt_share": offshore_debt_share,

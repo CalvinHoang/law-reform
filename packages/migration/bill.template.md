@@ -20,5 +20,5 @@
 ## Schedule 3 — Formulaic Housing-Capacity Trigger (New Section 85A)
 *(Inserts section 85A after section 85 of the Migration Act 1958)*
 
-- **Item 1 — new section 85A (Housing-capacity trigger):** Where ABS net overseas migration over the latest {{p:capacity_trigger_window_quarters|int}} quarters exceeds published ABS net dwelling completions capacity (modelled central capacity {{r:inputs.assumptions.dwelling_capacity_nom.central|int}} a year), non-humanitarian temporary visa grants are throttled by formula to remove the excess.
+- **Item 1 — new section 85A (Housing-capacity trigger):** Where ABS net overseas migration over the latest {{p:capacity_trigger_window_quarters|int}} quarters exceeds published ABS net dwelling completions capacity (modelled central capacity {{r:inputs.assumptions.dwelling_capacity_nom.central|int}} a year), non-skilled temporary visa grants (students, working holiday makers and other non-skilled temporary streams) are throttled by formula to remove the excess. Skilled, family, parent and humanitarian grants are not throttled, so a larger skilled intake under Schedule 2 is offset by fewer non-skilled temporary grants while the trigger binds.
 - **Item 2 — commencement coordination:** Inserted as new section 85A after section 85 to avoid textual collision with C2026A00110 Schedule 1 Part 1.

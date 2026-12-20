@@ -66,12 +66,6 @@ def schedule2_cohorts(draw: dict[str, float], parent_contribution_aud: float) ->
             "adds_to_population": True,
         },
         {
-            "name": "fewer_nonskilled_temporary_arrivals",
-            "persons": -draw["nonskilled_temp_reduction_persons"],
-            "net_fiscal_per_person_aud": -draw["net_fiscal_cost_saved_per_reduced_temp_aud"],
-            "adds_to_population": True,
-        },
-        {
             "name": "parent_visa_contribution_payers",
             "persons": draw["parent_visa_count"],
             "net_fiscal_per_person_aud": parent_contribution_aud,
@@ -146,9 +140,10 @@ def evaluate_migration_point(
             }
         )
 
-    # Schedule 3: Formulaic Housing-Capacity Trigger (s 85A). The throttle removes the
-    # excess of migration (after the other enabled schedules) over dwelling capacity; the
-    # removed temporary arrivals are a cohort with their own fiscal flows.
+    # Schedule 3: Formulaic Housing-Capacity Trigger (s 85A). The only provision that cuts
+    # non-skilled temporary arrivals: it removes the excess of migration (after the other
+    # enabled schedules) over dwelling capacity; the removed arrivals are a cohort with
+    # their own fiscal flows. Schedule 2 adds skilled arrivals; it cuts no one by itself.
     if c3_unit not in disabled:
         before_cap = combine_clause_flows(contributions, keys=FLOW_KEYS, horizon=horizon)
         capped = compute_capacity_cap(
@@ -160,7 +155,7 @@ def evaluate_migration_point(
         throttled = compute_population_flows(
             cohorts=[
                 {
-                    "name": "throttled_temporary_arrivals",
+                    "name": "throttled_nonskilled_temporary_arrivals",
                     "persons_path": capped["cap_change_path"],
                     "net_fiscal_per_person_aud": -draw["net_fiscal_cost_saved_per_reduced_temp_aud"],
                     "adds_to_population": True,
@@ -224,7 +219,6 @@ def run_migration_package(*, root: Path = ROOT, draws: int = CORE_MC_DRAWS) -> d
         "lmt_touchpoints_after": assump["lmt_touchpoints_after"],
         "lmt_agency_it_cost_b": assump["lmt_agency_it_cost_b"],
         "skilled_rebalance_delta_persons": assump["skilled_rebalance_delta_persons"],
-        "nonskilled_temp_reduction_persons": assump["nonskilled_temp_reduction_persons"],
         "net_fiscal_gain_per_rebalanced_skilled_aud": assump["net_fiscal_gain_per_rebalanced_skilled_aud"],
         "net_fiscal_cost_saved_per_reduced_temp_aud": assump["net_fiscal_cost_saved_per_reduced_temp_aud"],
         "parent_visa_count": assump["parent_visa_count"],
@@ -239,9 +233,6 @@ def run_migration_package(*, root: Path = ROOT, draws: int = CORE_MC_DRAWS) -> d
     correlations = {
         ("net_fiscal_gain_per_rebalanced_skilled_aud", "existing_resident_complementarity_per_skilled_aud"): assump[
             "corr_skilled_fiscal_complementarity"
-        ].central,
-        ("nonskilled_temp_reduction_persons", "housing_congestion_cost_per_excess_aud"): assump[
-            "corr_housing_temp_reduction"
         ].central,
     }
 

@@ -4,55 +4,55 @@
   "budget_impact": {
     "central": {
       "net_fiscal_nom_saving_b": [
-        0.93422,
-        1.313595,
-        1.69297,
-        1.69297,
-        1.69297,
-        1.69297,
-        1.69297,
-        1.69297,
-        1.69297,
-        1.69297
+        0.9342199999999999,
+        1.3135949999999998,
+        1.6929699999999999,
+        1.6929699999999999,
+        1.6929699999999999,
+        1.6929699999999999,
+        1.6929699999999999,
+        1.6929699999999999,
+        1.6929699999999999,
+        1.6929699999999999
       ],
-      "ten_year_net_nom_b": 15.791575000000002
+      "ten_year_net_nom_b": 15.791574999999998
     }
   },
   "economic_impact": {
     "central": {
       "gni_level_delta_b": [
         1.7160363961735907,
-        1.8481873517403458,
+        1.8481873517403455,
         1.9789603167744134,
-        1.981684377671171,
+        1.9816843776711708,
         1.984341998058251,
         1.9869347984358905,
         1.989464359779929,
         1.99193222450582,
         1.9943398974091286,
-        1.996688846583088
+        1.9966888465830879
       ],
       "gni_per_existing_resident_aud": [
         61.307026514140354,
-        66.02824463915528,
+        66.02824463915526,
         70.70023274648986,
-        70.79755240357642,
+        70.7975524035764,
         70.8924984104901,
         70.98512866113762,
         71.0754996373791,
         71.16366644346833,
         71.24968283965296,
-        71.33360127495504
+        71.33360127495503
       ],
       "npv_real_3pct_b": 16.559901736077975,
       "npv_real_7pct_b": 13.582141576725732,
       "npv_real_10pct_b": 11.847258732104478
     },
     "gni_npv_7pct_mc": {
-      "p10": 8.258,
-      "p50": 13.202,
+      "p10": 8.27,
+      "p50": 13.249,
       "central": 13.582,
-      "p90": 20.1
+      "p90": 20.247
     },
     "gni_npv_7pct_mc_uncorrelated": {
       "p10": 8.355,
@@ -61,17 +61,16 @@
       "p90": 20.396
     },
     "declared_correlations": {
-      "net_fiscal_gain_per_rebalanced_skilled_aud__existing_resident_complementarity_per_skilled_aud": 0.5,
-      "nonskilled_temp_reduction_persons__housing_congestion_cost_per_excess_aud": 0.4
+      "net_fiscal_gain_per_rebalanced_skilled_aud__existing_resident_complementarity_per_skilled_aud": 0.5
     },
     "uncertainty_by_input": [
       {
         "input": "dwelling_capacity_nom",
         "kind": "assumption",
         "npv7_at_low_b": 17.622,
-        "npv7_at_high_b": 9.574,
-        "swing_b": 8.048,
-        "variance_share_pct": 46.9
+        "npv7_at_high_b": 9.542,
+        "swing_b": 8.08,
+        "variance_share_pct": 47.1
       },
       {
         "input": "housing_congestion_cost_per_excess_aud",
@@ -79,7 +78,7 @@
         "npv7_at_low_b": 10.132,
         "npv7_at_high_b": 17.895,
         "swing_b": 7.764,
-        "variance_share_pct": 43.6
+        "variance_share_pct": 43.5
       },
       {
         "input": "skilled_rebalance_delta_persons",
@@ -178,14 +177,6 @@
         "variance_share_pct": 0.0
       },
       {
-        "input": "nonskilled_temp_reduction_persons",
-        "kind": "assumption",
-        "npv7_at_low_b": 13.582,
-        "npv7_at_high_b": 13.607,
-        "swing_b": 0.025,
-        "variance_share_pct": 0.0
-      },
-      {
         "input": "parent_visa_count",
         "kind": "assumption",
         "npv7_at_low_b": 13.47,
@@ -213,17 +204,17 @@
     "seed_stability": [
       {
         "seed": 101,
-        "p10": 8.29,
-        "p50": 12.925,
+        "p10": 7.752,
+        "p50": 12.744,
         "central": 13.582,
-        "p90": 19.345
+        "p90": 19.303
       },
       {
         "seed": 202,
-        "p10": 8.397,
-        "p50": 13.537,
+        "p10": 8.421,
+        "p50": 13.425,
         "central": 13.582,
-        "p90": 20.045
+        "p90": 19.834
       }
     ]
   },
@@ -257,19 +248,14 @@
       "gni_npv_7pct_central_b": 3.195,
       "losers": [
         {
-          "group": "Low-wage hospitality/education employers reliant on temporary visa labour",
-          "class": "can_adjust",
-          "mechanism": "Reduced supply of low-wage temporary non-skilled arrivals; adjust via wages/automation"
-        },
-        {
           "group": "Prospective parent-visa applicants facing actuarial fiscal contribution",
           "class": "vulnerable_or_capped",
           "mechanism": "Upfront actuarial health/aged-care contribution prices lifetime fiscal cost"
         }
       ],
       "gni_npv_7pct_mc": {
-        "p10": 1.648,
-        "p50": 3.092,
+        "p10": 1.623,
+        "p50": 3.05,
         "central": 3.195,
         "p90": 4.915
       },
@@ -281,8 +267,8 @@
     },
     {
       "clause_unit": "Schedule 3 \u2014 Formulaic Housing-Capacity Trigger (s 85A)",
-      "budget_10yr_net_nom_b": 0.992,
-      "gni_npv_7pct_central_b": 3.73,
+      "budget_10yr_net_nom_b": 4.338,
+      "gni_npv_7pct_central_b": 15.429,
       "losers": [
         {
           "group": "Urban landowners and rent-seeking congestion beneficiaries",
@@ -290,23 +276,28 @@
           "mechanism": "Lower excess metro housing demand reduces scarcity rent premiums"
         },
         {
-          "group": "Offshore non-humanitarian applicants deferred when NOM exceeds dwelling capacity",
+          "group": "Universities, hospitality and farm employers reliant on non-skilled temporary visa holders",
+          "class": "can_adjust",
+          "mechanism": "s 85A throttles non-skilled temporary grants while migration exceeds dwelling capacity; adjust via wages, automation or purpose-built housing"
+        },
+        {
+          "group": "Offshore non-skilled temporary applicants deferred when NOM exceeds dwelling capacity",
           "class": "can_adjust",
           "mechanism": "Queue deferral until net dwelling completions expand capacity"
         }
       ],
       "gni_npv_7pct_mc": {
-        "p10": 0.307,
-        "p50": 3.733,
-        "central": 3.73,
-        "p90": 9.879
+        "p10": 8.796,
+        "p50": 15.047,
+        "central": 15.429,
+        "p90": 24.369
       },
       "sections": [
         "85"
       ]
     }
   ],
-  "per_clause_interaction_residual_gni_b": 6.193142,
+  "per_clause_interaction_residual_gni_b": -5.505858,
   "diagnostics": {
     "existing_residents": 27990860.0,
     "population_delta": [
@@ -334,34 +325,34 @@
       7.126688846583088
     ],
     "fiscal_real_b": [
-      0.93422,
-      1.2815560975609759,
-      1.6113932183224273,
-      1.5720909447048075,
-      1.5337472631266416,
-      1.4963387932942847,
+      0.9342199999999999,
+      1.2815560975609757,
+      1.611393218322427,
+      1.5720909447048073,
+      1.5337472631266413,
+      1.4963387932942844,
       1.4598427251651558,
-      1.4242368050391765,
-      1.3894993219894407,
-      1.3556090946238446
+      1.4242368050391763,
+      1.3894993219894405,
+      1.3556090946238444
     ],
     "meb_gni_b": [
-      0.19683032897359068,
-      0.270010391857419,
+      0.19683032897359065,
+      0.2700103918574189,
       0.33950360436322957,
-      0.3312230286470534,
-      0.3231444181922472,
-      0.3152628470168266,
+      0.33122302864705333,
+      0.32314441819224715,
+      0.31526284701682655,
       0.3075735092847089,
-      0.30007171637532576,
-      0.2927528940247081,
-      0.2856125795363006
+      0.3000717163753257,
+      0.29275289402470805,
+      0.28561257953630054
     ],
     "offshore_interest_b": [
       0.00653954,
-      0.015510432682926832,
-      0.026790185211183825,
-      0.037794821824117475,
+      0.015510432682926829,
+      0.026790185211183815,
+      0.03779482182411746,
       0.04853105266600396,
       0.05900542421906395,
       0.06922432329522005,
@@ -373,7 +364,7 @@
   "micro_diagnostics": {
     "lmt_touchpoints_delta": -3.5,
     "clause1_private_saving_yr1_b": 0.0716465272,
-    "clause3_throttled_persons_steady": 18660.0,
+    "clause3_throttled_persons_steady": 99410.0,
     "housing_congestion_relief_steady_b": 1.35102,
     "newcomer_own_income_steady_b": 5.13,
     "population_delta_steady_persons": -61410.0
@@ -1127,20 +1118,6 @@
           "no_source_reason": "Policy design parameter for Schedule 2 wage-tier reallocation."
         }
       },
-      "nonskilled_temp_reduction_persons": {
-        "low": 60000.0,
-        "central": 85000.0,
-        "high": 110000.0,
-        "unit": "persons_per_year",
-        "provenance": {
-          "kind": "assumption",
-          "name": "nonskilled_temp_reduction_persons",
-          "source_class": "generic_prior",
-          "expires": "2027-12-31",
-          "rationale": "Steady-state annual reduction in lower-earning temporary non-skilled NOM from the Schedule 2 wage-tier rebalance alone; the s 85A throttle's own reduction is computed by the capacity_cap block, not included here.",
-          "no_source_reason": "Policy design parameter for the Schedule 2 intake composition shift."
-        }
-      },
       "net_fiscal_gain_per_rebalanced_skilled_aud": {
         "low": 18000.0,
         "central": 26000.0,
@@ -1278,20 +1255,6 @@
           "source_class": "generic_prior",
           "expires": "2027-12-31",
           "rationale": "Positive correlation between skilled entrant fiscal surplus and existing-resident productivity complementarity (both rise with entrant skill).",
-          "no_source_reason": "Declared structural correlation pair for joint Monte Carlo."
-        }
-      },
-      "corr_housing_temp_reduction": {
-        "low": 0.15,
-        "central": 0.4,
-        "high": 0.65,
-        "unit": "correlation",
-        "provenance": {
-          "kind": "assumption",
-          "name": "corr_housing_temp_reduction",
-          "source_class": "generic_prior",
-          "expires": "2027-12-31",
-          "rationale": "Positive correlation between temporary non-skilled NOM reduction and urban housing congestion relief.",
           "no_source_reason": "Declared structural correlation pair for joint Monte Carlo."
         }
       },
@@ -1463,6 +1426,7 @@
       }
     },
     "dropped_legacy_parameters": {
+      "nonskilled_temp_reduction_persons (85,000 a year) and corr_housing_temp_reduction": "Dropped: an assumed cut in non-skilled temporary arrivals has no legal mechanism in Schedule 2, which sets wage tiers and the parent contribution. The only provision that cuts those arrivals is the s 85A trigger, so the cut is now computed by core/blocks/capacity_cap.py as the excess of migration over dwelling capacity. Keeping the assumption as well would count the same arrivals twice.",
       "AUS_GDP_PER_CAPITA_BASE (102_000) & labour_share (0.58) -> migrant_va_per_head": "Dropped: counted incoming migrants' own wages/value-added as a per-capita GDP gain to existing residents. Replaced by general core/blocks/flows_to_gni.py which excludes newcomer own income from existing-resident GNI and divides strictly by existing residents.",
       "RAMP_REALISTIC 15% hardcoded friction haircut ([0.30..0.85])": "Dropped: arbitrary hardcoded haircut without behavioural basis. Replaced by M2 core/blocks/behavioural_ramp.py SR->LR ramp.",
       "regional_net_m * 0.25 fiscal feedback inside Ledger A": "Dropped: violates Ledger A / Charter of Budget Honesty rule excluding second-round macro feedback from budget cash balances.",
@@ -1499,14 +1463,14 @@
         {
           "step": "F2_rebase_to_hashed_abs_and_assumptions",
           "description": "Separate run rebasing NOM & fiscal surplus parameters to SHA-256-hashed ABS 2025-26 anchors and explicit assumptions (under legacy ramp)",
-          "value_b": 13.158,
-          "delta_b": -5.937
+          "value_b": 10.232,
+          "delta_b": -8.863
         },
         {
           "step": "F3_m2_ramp_and_lmt_it_cost",
           "description": "Separate run replacing hardcoded 15% friction ramp with M2 behavioural_ramp and adding Schedule 1 LMT agency IT/admin cost",
           "value_b": 15.792,
-          "delta_b": 2.634
+          "delta_b": 5.56
         }
       ]
     },
