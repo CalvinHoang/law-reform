@@ -31,6 +31,10 @@ Fails when ANY of the 6 Step 3(c) gate conditions is violated:
      functions hold at most one operation; results carry a commencement-aware timeline with
      nothing booked before commencement; every mechanism declares additionality against booked
      Budget measures; no idea card disappears without a logged resolution (redesign before drop).
+  14-17 (`scripts/ambition.py`): a sourced cost-driver map before ideation and every structural
+     lever covered or ruled out with a reason; no drop for lack of a source and a fidelity note
+     when a mechanism falls below its card; a stated reason when the Budget effect is under 5% of
+     ten years of program spend; a fresh sized shortlist (`shortlist.md`).
   7. Single writer (run with --all): any module other than `packages/<x>/model.py`
      that names `results.json` and writes files.
   6. Sources & clause map: a cited source is not hashed in `sources/manifest.json`
@@ -56,6 +60,7 @@ if str(ROOT) not in sys.path:
 from core.blocks.recipe_rule import check_recipe_rule  # noqa: E402
 from core.data_entry import check_no_unwrapped_literals  # noqa: E402
 from scripts.bill_parts import check_bill_parts  # noqa: E402
+from scripts.ambition import check_ambition  # noqa: E402
 from scripts.engine_gates import (  # noqa: E402
     check_additionality,
     check_clause_funcs,
@@ -267,6 +272,13 @@ def check_package(
     attr_errs, attr_warn = check_idea_attrition(pkg_dir, mechanisms)
     errors.extend(attr_errs)
     for w in attr_warn:
+        print(f"[WARN] {w}")
+
+    # Gates 14-17 (cost-driver map and lever coverage; evidence symmetry and fidelity;
+    # ambition flag against program spend; fresh sized shortlist)
+    amb_errs, amb_warn = check_ambition(pkg_dir, mechanisms, results_data or {}, root)
+    errors.extend(amb_errs)
+    for w in amb_warn:
         print(f"[WARN] {w}")
 
     # Gate 10 (required Bill parts: notes on clauses, human rights statement, scrutiny,

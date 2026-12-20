@@ -40,6 +40,12 @@ Create `packages/<x>/` using `python scripts/law_tools.py skeleton <x>`, then fo
 2. **Diagnose → `packages/<x>/diagnosis.md`**
    - *Read first:* [`references/theory_reference.md` — Price theory, Public finance, Public choice and rents, Law and economics and regulatory design, Map: concept to where it is used](./references/theory_reference.md#price-theory).
    - *Artefact:* `packages/<x>/diagnosis.md`. Tie every problem to canonical theory codes (`M1–M9`, `C1–C4`, `D1–D5`) and examine it through **all four lenses**: **Price theory**, **Public finance**, **Public choice**, and **Law & economics**. If a lens has nothing to say for a provision, state that explicitly rather than skipping it.
+2a. **Map the money, then explore → `cost_driver_map.json`, `ideas/`, `gate_log.jsonl`, `shortlist.md`** (Gates 14-17, `scripts/ambition.py`)
+   - *Cost-driver map first:* before any idea is written, record in `packages/<x>/cost_driver_map.json` the program's annual spend and at least three cost drivers (cohort, support type, price x volume, growth), each as a figure quoted from a hashed source line (`source_id`, `line`, `quoted_figure`, `scale`, `value_b`), plus the measures the Budget has already booked (`booked_measures`). Ideas start from the largest drivers.
+   - *Explore every structural lever:* run Stage -1 with the map. Each card carries a `lever` (`eligibility_boundary`, `pricing_and_tendering`, `growth_cap`, `delivery_model`, `red_tape`) and a rough ten-year Budget range (`budget_low_b`, `budget_high_b`) beside its GNI range. A lever with no card needs `levers.<lever>.not_applicable` with a real reason. General blocks for the big levers are in `core/blocks/structural_levers.py` (growth cap with trigger, scheme-boundary shift with lower-tier offset, price setting by formula or tender); if a big idea does not fit them, build a new general block rather than shrinking the idea to fit an old one.
+   - *Same evidence test both ways:* an idea is never dropped because no source quantifies it. Carry it with a wide `assumption` band; the status quo is not asked to prove its own effects. A failing idea is redesigned (narrower cohort, later start, opt-in, pilot) and the redesign logged before any drop.
+   - *Fidelity and ambition:* a mechanism modelled below its card's `gni_low_b` needs a `fidelity_note` (which channel was not modelled, what overlap was netted). If the package's ten-year Budget effect is under 5% of ten years of program spend, `cost_driver_map.json` needs an `ambition_note` saying why larger levers were not taken forward. This is a flag, not a cap or a target: the objective stays GNI per existing resident.
+   - *Sized shortlist:* `python scripts/ambition.py shortlist <x>` writes `shortlist.md` (every idea by lever, GNI and Budget ranges, status). Post it for review before drafting, then carry on with the strongest slate unless the reviewer objects.
 3. **Choose reforms and recipes → `packages/<x>/config.py` (or `config.json`)**
    - *Read first:* [`references/theory_reference.md` — Objective and accounting foundations, Industrial organisation, Labour economics, Spatial economics, Actuarial and human-capital economics](./references/theory_reference.md#objective-and-accounting-foundations).
    - *Artefact:* `packages/<x>/config.py` (and/or `config.json`). Every mechanism must name its `core/templates/` recipe or `core/blocks/` block **and** cite at least one valid theory code from `references/theory_reference.md`. If no existing block fits, propose a new general block (test-first, with generality rationale) — never hand-code economic formulas into the package.
@@ -81,7 +87,7 @@ Any check that serves none of the three is removed.
 
 Compensation, safety floors and fiscal limits are **not** built into the Bill by default. They are optional modules the user can switch on (see below).
 
-- **Long-run debt cost:** each dollar of net debt added is charged its future GNI cost (servicing via future taxes at their marginal excess burden). This is how fiscal sustainability enters the objective; fiscal cuts are not a separate goal.
+- **Long-run debt cost:** each dollar of net debt added is charged its future GNI cost (servicing via future taxes at their marginal excess burden). This is how fiscal sustainability enters the objective. Budget savings are not a second objective, but every package reports its ten-year Budget effect beside GNI, and a package that is small against program spend must say why (Gate 16).
 - **Dynamism:** bounded frontier-convergence upside, reported separately from the level headline, never as a permanent growth-rate increase.
 - **Welfare and distribution** (including non-market outcomes) are reported, not maximised.
 - Report results that contradict the rationale. Never tune parameters to rescue a narrative.
@@ -132,6 +138,7 @@ Depart from 2–5 only when the comparative-institutions test (M1) shows the mar
   - **VERIFY:** gates run only on ideas selected for drafting.
 - **Idea cards:** each idea gets a card (`provision`, `mechanism`, `rough GNI sign and size`, `biggest uncertainty`). No sourcing is required at this stage.
 - **Light screen:** rank cards by rough leverage; at least ~20% of the ideas taken forward must be high-variance (large upside, uncertain).
+- **Big levers first:** ideation starts from the cost-driver map and covers every structural lever (eligibility and scheme boundary, pricing and tendering, growth caps, delivery model) as well as red tape. Uncertain ideas go forward with wide bands; lack of a source is never a reason to drop one.
 - **Graveyard:** rejected ideas are kept with a one-line reason, and reviewed again when a later package touches the same law.
 - **Creativity metrics (reported per package):** number of idea cards, share that are high-variance, and share of gate failures fixed by redesigning the provision rather than dropping it.
 - **Wiring test requirement:** fail if any explorer prompt file contains a gate ID (`M1`–`M9`, `C1`–`C4`, `D1`–`D5`) or the gate checklist path (`references/gates_and_checklists.md`).
@@ -154,11 +161,12 @@ Depart from 2–5 only when the comparative-institutions test (M1) shows the mar
 
 ### Stage -1 — EXPLORE *(Unconstrained Idea Generation)*
 - The orchestrator spawns explorer subagents with **`references/explorer.md` only** (never pass `SKILL.md`, gate lists, or `references/gates_and_checklists.md` to explorer subagents).
+- Before spawning explorers, build `packages/<pkg>/cost_driver_map.json` (step 2a) and give it to them with `references/explorer.md`.
 - Explorers emit one idea card per file in `packages/<pkg>/ideas/*.json` (validated against `schemas/idea_card.schema.json`).
 - Light screen ranks cards by rough leverage and advances a slate where **at least ~20%** are high-variance (computed from `gni_low_b` and `gni_high_b`: `high >= 5x low` or range crosses zero, never self-labelled).
 - Rejected ideas are appended to `graveyard.jsonl` (`idea_id`, `reason`, `law_reference`, `date`) and re-reviewed when a later package touches the same statute.
 - Gate failures during VERIFY are logged to `packages/<pkg>/gate_log.jsonl` (`idea_id`, `gate`, `failed`, `resolution` ∈ `{redesigned, dropped, module}`), and creativity metrics are computed deterministically by `scripts/creativity_metrics.py` (never self-reported).
-- Stage 0 accepts **only** cards selected by the light screen.
+- Stage 0 accepts **only** cards selected by the light screen. Write the sized shortlist (`scripts/ambition.py shortlist`) before drafting.
 
 ### Stage 0 — Reform Leverage Triage *(Why This Law?)*
 Score candidate reforms on the 4-factor leverage matrix with an evidence reference for every factor:

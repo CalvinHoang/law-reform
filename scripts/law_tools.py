@@ -478,6 +478,15 @@ def create_package_skeleton(pkg_name: str, *, root: Path = ROOT, force: bool = F
         + "\n",
         encoding="utf-8",
     )
+    # Step 2a (scripts/ambition.py): where the money goes, filled before any idea card is written.
+    (pkg_dir / "cost_driver_map.json").write_text(
+        json.dumps(
+            {"annual_spend": {}, "drivers": [], "booked_measures": [], "levers": {}, "ambition_note": ""},
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     return pkg_dir
 
 
