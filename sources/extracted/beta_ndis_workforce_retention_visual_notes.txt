@@ -1,0 +1,3 @@
+SOURCE: BETA / DSS Understanding and Improving Retention in the NDIS Workforce (sources/raw/beta_ndis_workforce_retention.pdf)
+EXTRACTION_METHOD: visual_verified_raster_pdf (Microsoft Print To PDF raster; raw SHA-256 verified)
+Key published finding: 17-25% NDIS workforce turnover per annum (at least 45,900 workers leaving each year on ~270,000 workforce).

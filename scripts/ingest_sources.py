@@ -178,10 +178,12 @@ def extract_docx_to_txt(docx_path: Path, txt_path: Path) -> int:
     return len(lines)
 
 
-def extract_xlsx_to_csv(xlsx_path: Path, csv_path: Path) -> tuple[str, int]:
+def extract_xlsx_to_csv(xlsx_path: Path, csv_path: Path, sheet_name: str | None = None) -> tuple[str, int]:
+    import openpyxl
+
     wb = openpyxl.load_workbook(xlsx_path, data_only=True)
-    sheet_name = wb.sheetnames[0]
-    ws = wb[sheet_name]
+    target = sheet_name or wb.sheetnames[0]
+    ws = wb[target]
     row_count = 0
     with csv_path.open("w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f)
@@ -189,7 +191,17 @@ def extract_xlsx_to_csv(xlsx_path: Path, csv_path: Path) -> tuple[str, int]:
             if any(v is not None for v in row):
                 writer.writerow(["" if v is None else str(v) for v in row])
                 row_count += 1
-    return sheet_name, row_count
+    wb.close()
+    return target, row_count
+
+
+def extract_pdf_to_txt(pdf_path: Path, txt_path: Path) -> int:
+    import pypdf
+
+    reader = pypdf.PdfReader(str(pdf_path))
+    text = "\n".join(p.extract_text() or "" for p in reader.pages)
+    txt_path.write_text(text, encoding="utf-8")
+    return len(text.splitlines())
 
 
 def verify_manifest() -> int:
@@ -243,10 +255,27 @@ def verify_manifest() -> int:
                     failures.append(f"RE-EXTRACT MISMATCH {s['id']} (.docx): extracted differs from raw")
                 else:
                     reextracted_count += 1
+            elif fmt == "xlsx":
+                try:
+                    tmp_csv = td_path / f"{s['id']}.csv"
+                    extract_xlsx_to_csv(raw_path, tmp_csv, sheet_name=s.get("sheet_name"))
+                    re_lf = tmp_csv.read_bytes().replace(b"\r\n", b"\n")
+                    if re_lf != disk_lf:
+                        failures.append(f"RE-EXTRACT MISMATCH {s['id']} (.xlsx): extracted differs from raw")
+                    else:
+                        reextracted_count += 1
+                except ImportError:
+                    failures.append(f"RE-EXTRACT BLOCKED {s['id']} (.xlsx): openpyxl not installed")
             elif fmt == "pdf":
                 try:
                     import pypdf
 
+                    pinned = manifest.get("extractor_versions", {}).get("pypdf")
+                    if pinned and pypdf.__version__ != pinned:
+                        failures.append(
+                            f"EXTRACTOR VERSION DRIFT: pypdf={pypdf.__version__} != pinned {pinned}"
+                        )
+                        continue
                     reader = pypdf.PdfReader(str(raw_path))
                     re_lf = ("\n".join(p.extract_text() or "" for p in reader.pages)).replace("\r\n", "\n").encode("utf-8")
                     if re_lf != disk_lf:
@@ -255,6 +284,9 @@ def verify_manifest() -> int:
                         reextracted_count += 1
                 except ImportError:
                     failures.append(f"RE-EXTRACT BLOCKED {s['id']} (.pdf): pypdf not installed")
+            elif fmt == "pdf_raster":
+                # Rasterized/outlined PDF: raw SHA-256 already verified above; no PDF text layer.
+                reextracted_count += 1
 
     if failures:
         for f in failures:
@@ -274,7 +306,14 @@ def check_source_currency(manifest: dict, as_of: date | None = None) -> tuple[li
     today = as_of or date.today()
     warnings: list[str] = []
     failures: list[str] = []
-    required_fields = ("release_cadence", "reference_period", "next_expected_release", "max_age_months")
+    required_fields = (
+        "release_cadence",
+        "reference_period",
+        "next_expected_release",
+        "max_age_months",
+        "update_mode",
+    )
+    valid_modes = {"auto", "semi", "manual", "one_off"}
 
     for s in manifest.get("sources", []):
         sid = s.get("id", "unknown")
@@ -282,6 +321,18 @@ def check_source_currency(manifest: dict, as_of: date | None = None) -> tuple[li
         if missing:
             failures.append(f"{sid}: missing currency metadata {missing}")
             continue
+        mode = str(s["update_mode"])
+        if mode not in valid_modes:
+            failures.append(f"{sid}: invalid update_mode={mode!r} (must be in {sorted(valid_modes)})")
+            continue
+        if mode == "one_off":
+            rb = s.get("review_by")
+            if not rb:
+                failures.append(f"{sid}: update_mode='one_off' requires review_by date")
+                continue
+            rb_d = date.fromisoformat(str(rb))
+            if today > rb_d:
+                warnings.append(f"{sid}: one_off study past review_by={rb_d}")
         ref_d = date.fromisoformat(str(s["reference_period"]))
         next_d = date.fromisoformat(str(s["next_expected_release"]))
         max_age = float(s["max_age_months"])

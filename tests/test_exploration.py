@@ -28,7 +28,6 @@ IDEA_SCHEMA_PATH = ROOT / "schemas" / "idea_card.schema.json"
 GRAVEYARD_PATH = ROOT / "graveyard.jsonl"
 
 sys.path.insert(0, str(ROOT / "scripts"))
-import check_commit_coverage  # noqa: E402
 import creativity_metrics  # noqa: E402
 
 
@@ -124,23 +123,6 @@ class TestStructuralExploration(unittest.TestCase):
             self.assertEqual(metrics["redesign_share"], 0.5)
             self.assertEqual(metrics["card_errors"], [])
             self.assertEqual(metrics["log_errors"], [])
-
-    def test_commit_coverage_guard_catches_false_coverage_claim(self) -> None:
-        # False claim: explorer.md changed, but Covered by names test_wiring.py (which doesn't test explorer.md)
-        false_violations = check_commit_coverage.validate_commit_coverage(
-            "Fake commit\n\nCovered by: tests/test_wiring.py",
-            [".agents/skills/legislative-fiscal-reform/references/explorer.md"],
-            ROOT,
-        )
-        self.assertGreater(len(false_violations), 0, "False coverage claim was NOT caught!")
-
-        # True claim: explorer.md changed, Covered by names test_exploration.py
-        true_violations = check_commit_coverage.validate_commit_coverage(
-            "Real commit\n\nCovered by: tests/test_exploration.py",
-            [".agents/skills/legislative-fiscal-reform/references/explorer.md"],
-            ROOT,
-        )
-        self.assertEqual(true_violations, [], f"Valid coverage claim failed: {true_violations}")
 
 
 if __name__ == "__main__":

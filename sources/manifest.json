@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T12:06:37.105603+00:00",
+  "generated_at": "2026-12-20T00:22:51.747055+00:00",
   "sources": [
     {
       "id": "ndis_act_2013_c30",
@@ -17,7 +17,8 @@
       "release_cadence": "as_amended",
       "reference_period": "2026-12-01",
       "next_expected_release": "2027-07-01",
-      "max_age_months": 24
+      "max_age_months": 24,
+      "update_mode": "semi"
     },
     {
       "id": "ndis_amendment_2026",
@@ -35,7 +36,9 @@
       "release_cadence": "as_amended",
       "reference_period": "2026-08-20",
       "next_expected_release": "2027-07-01",
-      "max_age_months": 24
+      "max_age_months": 24,
+      "update_mode": "one_off",
+      "review_by": "2028-07-01"
     },
     {
       "id": "f2026l01268_determination",
@@ -53,7 +56,8 @@
       "release_cadence": "as_amended",
       "reference_period": "2026-09-24",
       "next_expected_release": "2027-07-01",
-      "max_age_months": 24
+      "max_age_months": 24,
+      "update_mode": "semi"
     },
     {
       "id": "f2026l01268_es",
@@ -71,7 +75,9 @@
       "release_cadence": "as_amended",
       "reference_period": "2026-09-23",
       "next_expected_release": "2027-07-01",
-      "max_age_months": 24
+      "max_age_months": 24,
+      "update_mode": "one_off",
+      "review_by": "2028-07-01"
     },
     {
       "id": "ndis_support_catalogue_2026_27",
@@ -90,7 +96,8 @@
       "release_cadence": "annual",
       "reference_period": "2026-12-01",
       "next_expected_release": "2027-07-01",
-      "max_age_months": 18
+      "max_age_months": 18,
+      "update_mode": "semi"
     },
     {
       "id": "ndis_pricing_schedule_dec2026",
@@ -108,7 +115,8 @@
       "release_cadence": "annual",
       "reference_period": "2026-12-01",
       "next_expected_release": "2027-07-01",
-      "max_age_months": 18
+      "max_age_months": 18,
+      "update_mode": "semi"
     },
     {
       "id": "ndis_price_changes_jan2027",
@@ -126,7 +134,8 @@
       "release_cadence": "annual",
       "reference_period": "2027-01-01",
       "next_expected_release": "2027-07-01",
-      "max_age_months": 18
+      "max_age_months": 18,
+      "update_mode": "semi"
     },
     {
       "id": "ndis_pricing_schedule_draft_jan2027",
@@ -144,7 +153,8 @@
       "release_cadence": "annual",
       "reference_period": "2027-01-01",
       "next_expected_release": "2027-07-01",
-      "max_age_months": 18
+      "max_age_months": 18,
+      "update_mode": "semi"
     },
     {
       "id": "ndis_dsw_cost_model_2026_27",
@@ -162,7 +172,8 @@
       "release_cadence": "annual",
       "reference_period": "2026-07-01",
       "next_expected_release": "2027-07-01",
-      "max_age_months": 18
+      "max_age_months": 18,
+      "update_mode": "semi"
     },
     {
       "id": "abs_erp_australia_q",
@@ -180,7 +191,8 @@
       "release_cadence": "quarterly",
       "reference_period": "2026-06-30",
       "next_expected_release": "2027-03-18",
-      "max_age_months": 12
+      "max_age_months": 12,
+      "update_mode": "auto"
     },
     {
       "id": "abs_lf_employed_m",
@@ -198,7 +210,8 @@
       "release_cadence": "monthly",
       "reference_period": "2026-11-01",
       "next_expected_release": "2027-01-16",
-      "max_age_months": 6
+      "max_age_months": 6,
+      "update_mode": "auto"
     },
     {
       "id": "twp2015_01_cao_et_al_2015",
@@ -216,7 +229,289 @@
       "release_cadence": "irregular",
       "reference_period": "2015-04-01",
       "next_expected_release": "2030-01-01",
-      "max_age_months": 180
+      "max_age_months": 180,
+      "update_mode": "one_off",
+      "review_by": "2030-01-01"
+    },
+    {
+      "id": "budget_2026_27_bp1_bs6",
+      "title": "2026-27 Budget Paper No. 1, Statement 6: Expenses and Net Capital Investment",
+      "source_url": "https://budget.gov.au/content/bp1/download/bp1_bs6.pdf",
+      "local_path": "sources/raw/budget_2026_27_bp1_bs6.pdf",
+      "extracted_path": "sources/extracted/budget_2026_27_bp1_bs6.txt",
+      "format": "pdf",
+      "effective_date": "2026-05-12",
+      "release_cadence": "annual",
+      "reference_period": "2026-05-12",
+      "next_expected_release": "2027-05-11",
+      "max_age_months": 15,
+      "update_mode": "semi",
+      "register_id": null,
+      "sha256": "a1bf75166d51bf2593e0e9bd8ebb635804058be943e7648ec0fce0a8abdbd390",
+      "bytes": 807588,
+      "retrieved_at": "2026-12-20T00:22:51.747055+00:00",
+      "extracted_lines": 1289
+    },
+    {
+      "id": "budget_2026_27_bp1_bs2",
+      "title": "2026-27 Budget Paper No. 1, Statement 2: Economic Outlook",
+      "source_url": "https://budget.gov.au/content/bp1/download/bp1_bs2.pdf",
+      "local_path": "sources/raw/budget_2026_27_bp1_bs2.pdf",
+      "extracted_path": "sources/extracted/budget_2026_27_bp1_bs2.txt",
+      "format": "pdf",
+      "effective_date": "2026-05-12",
+      "release_cadence": "annual",
+      "reference_period": "2026-05-12",
+      "next_expected_release": "2027-05-11",
+      "max_age_months": 15,
+      "update_mode": "semi",
+      "register_id": null,
+      "sha256": "fb1897f0d9a177fbdd47dd3cf9156f7d44b32487755e8918a939c386724b4677",
+      "bytes": 546650,
+      "retrieved_at": "2026-12-20T00:22:51.747055+00:00",
+      "extracted_lines": 1342
+    },
+    {
+      "id": "budget_2026_27_bp2",
+      "title": "2026-27 Budget Paper No. 2: Budget Measures",
+      "source_url": "https://budget.gov.au/content/bp2/download/bp2_2026-27.pdf",
+      "local_path": "sources/raw/budget_2026_27_bp2.pdf",
+      "extracted_path": "sources/extracted/budget_2026_27_bp2.txt",
+      "format": "pdf",
+      "effective_date": "2026-05-12",
+      "release_cadence": "annual",
+      "reference_period": "2026-05-12",
+      "next_expected_release": "2027-05-11",
+      "max_age_months": 15,
+      "update_mode": "semi",
+      "register_id": null,
+      "sha256": "10cd9fae6f980fa7d5fd6be8e896da2ca870287687c5bd99f78d563319bdd98d",
+      "bytes": 2056937,
+      "retrieved_at": "2026-12-20T00:22:51.747055+00:00",
+      "extracted_lines": 6382
+    },
+    {
+      "id": "ndia_quarterly_report_q1_2026_27",
+      "title": "NDIS Quarterly Report to Disability Ministers Q1 2026-27 (Full Report)",
+      "source_url": "https://www.ndis.gov.au/media/8922/download?attachment",
+      "local_path": "sources/raw/ndia_quarterly_report_q1_2026_27_full.pdf",
+      "extracted_path": "sources/extracted/ndia_quarterly_report_q1_2026_27_full.txt",
+      "format": "pdf",
+      "effective_date": "2026-09-30",
+      "release_cadence": "quarterly",
+      "reference_period": "2026-09-30",
+      "next_expected_release": "2027-02-15",
+      "max_age_months": 9,
+      "update_mode": "semi",
+      "register_id": null,
+      "sha256": "e3b6c247f078de1d35db5e3db9a0419add6e7e01d43b61fce37d47162536786a",
+      "bytes": 11337144,
+      "retrieved_at": "2026-12-20T00:22:51.747055+00:00",
+      "extracted_lines": 4719
+    },
+    {
+      "id": "oia_cost_benefit_analysis_2023",
+      "title": "Office of Impact Analysis: Cost-Benefit Analysis Guidance Note (2023)",
+      "source_url": "https://oia.pmc.gov.au/sites/default/files/2023-08/cost-benefit-analysis.pdf",
+      "local_path": "sources/raw/oia_cost_benefit_analysis_2023.pdf",
+      "extracted_path": "sources/extracted/oia_cost_benefit_analysis_2023.txt",
+      "format": "pdf",
+      "effective_date": "2023-08-01",
+      "release_cadence": "irregular",
+      "reference_period": "2023-08-01",
+      "next_expected_release": "2028-08-01",
+      "max_age_months": 72,
+      "update_mode": "one_off",
+      "review_by": "2028-08-01",
+      "register_id": null,
+      "sha256": "84691ca74b61295fffa1a37a1f680855771c78c9adcae3c200e0bc2880de278b",
+      "bytes": 292862,
+      "retrieved_at": "2026-12-20T00:22:51.747055+00:00",
+      "extracted_lines": 661
+    },
+    {
+      "id": "oia_environmental_valuation_2023",
+      "title": "Office of Impact Analysis: Environmental Valuation and Uncertainty Guidance Note (2023)",
+      "source_url": "https://oia.pmc.gov.au/sites/default/files/2023-08/environmental-valuation.pdf",
+      "local_path": "sources/raw/oia_environmental_valuation_2023.pdf",
+      "extracted_path": "sources/extracted/oia_environmental_valuation_2023.txt",
+      "format": "pdf",
+      "effective_date": "2023-08-01",
+      "release_cadence": "irregular",
+      "reference_period": "2023-08-01",
+      "next_expected_release": "2028-08-01",
+      "max_age_months": 72,
+      "update_mode": "one_off",
+      "review_by": "2028-08-01",
+      "register_id": null,
+      "sha256": "0811c05bef087f69aefddf86b9f577b56810db87ed3ba21a9a9b9cbb3628186b",
+      "bytes": 218996,
+      "retrieved_at": "2026-12-20T00:22:51.747055+00:00",
+      "extracted_lines": 164
+    },
+    {
+      "id": "abs_eeh_may2025_cube4_occ",
+      "title": "ABS Employee Earnings and Hours, May 2025 (Data cube 4, Table 5: Non-managerial by Occupation)",
+      "source_url": "https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/employee-earnings-and-hours-australia/may-2025/63060DO004_202505.xlsx",
+      "local_path": "sources/raw/abs_eeh_may2025_cube4.xlsx",
+      "extracted_path": "sources/extracted/abs_eeh_may2025_cube4_table5.csv",
+      "format": "xlsx",
+      "sheet_name": "Table_5",
+      "effective_date": "2025-05-01",
+      "release_cadence": "biennial",
+      "reference_period": "2025-05-01",
+      "next_expected_release": "2028-01-31",
+      "max_age_months": 36,
+      "update_mode": "semi",
+      "classification_standard": "ANZSCO",
+      "register_id": null,
+      "sha256": "562b634ee44a6ce05e01f87c393c564d64bccc4c89fcc0fd23ed6657775d1253",
+      "bytes": 223301,
+      "retrieved_at": "2026-12-20T00:22:51.747055+00:00",
+      "extracted_rows": 87
+    },
+    {
+      "id": "abs_hiw_2019_20_quintiles",
+      "title": "ABS Household Income and Wealth, Australia 2019-20 (Table 5.1: Equivalised Disposable Income Quintiles)",
+      "source_url": "https://www.abs.gov.au/statistics/economy/finance/household-income-and-wealth-australia/2019-20/5.%20Equivalised%20disposable%20household%20income%20quintiles.xlsx",
+      "local_path": "sources/raw/abs_hiw_2019_20_table5_quintiles.xlsx",
+      "extracted_path": "sources/extracted/abs_hiw_2019_20_table5_1.csv",
+      "format": "xlsx",
+      "sheet_name": "Table 5.1",
+      "effective_date": "2022-04-28",
+      "release_cadence": "irregular",
+      "reference_period": "2022-04-28",
+      "next_expected_release": "2027-12-31",
+      "max_age_months": 72,
+      "update_mode": "semi",
+      "register_id": null,
+      "sha256": "3f62889c91ed32da45a371a85db723e7b5c6dde1d00d980391c1dc5aede76f59",
+      "bytes": 634334,
+      "retrieved_at": "2026-12-20T00:22:51.747055+00:00",
+      "extracted_rows": 84
+    },
+    {
+      "id": "tran_wende_2017_wp652",
+      "title": "Tran & Wende (2017): On the Marginal Excess Burden of Taxation in an Overlapping Generations Model (ANU WP652)",
+      "source_url": "https://www.cbe.anu.edu.au/researchpapers/econ/wp652.pdf",
+      "local_path": "sources/raw/tran_wende_2017_wp652.pdf",
+      "extracted_path": "sources/extracted/tran_wende_2017_wp652.txt",
+      "format": "pdf",
+      "effective_date": "2017-08-01",
+      "release_cadence": "irregular",
+      "reference_period": "2017-08-01",
+      "next_expected_release": "2030-01-01",
+      "max_age_months": 180,
+      "update_mode": "one_off",
+      "review_by": "2030-01-01",
+      "register_id": null,
+      "sha256": "734c226dc2856f6f7adc084866ce5f83253d14b28aad0924f2d2e689fe556190",
+      "bytes": 1685573,
+      "retrieved_at": "2026-12-20T00:22:51.747055+00:00",
+      "extracted_lines": 1681
+    },
+    {
+      "id": "murphy_2025_ttpi_wp10",
+      "title": "Chris Murphy (2025): Modelling Reform Packages for Property, Corporate and Household Taxes (ANU TTPI WP 10/2025)",
+      "source_url": "https://crawford.anu.edu.au/sites/default/files/2025-08/Modelling%20Reform%20Packages%20for%20Property%2C%20Corporate%20and%20Household%20Taxes.pdf",
+      "local_path": "sources/raw/murphy_2025_ttpi_wp10.pdf",
+      "extracted_path": "sources/extracted/murphy_2025_ttpi_wp10.txt",
+      "format": "pdf",
+      "effective_date": "2025-08-01",
+      "release_cadence": "irregular",
+      "reference_period": "2025-08-01",
+      "next_expected_release": "2030-01-01",
+      "max_age_months": 72,
+      "update_mode": "one_off",
+      "review_by": "2028-08-01",
+      "register_id": null,
+      "sha256": "ae17de96084e7c1a98f8c6938810361a136360bbf5a2772fa46b01da4c414c8a",
+      "bytes": 462539,
+      "retrieved_at": "2026-12-20T00:22:51.747055+00:00",
+      "extracted_lines": 893
+    },
+    {
+      "id": "pbo_australias_tax_mix_2024",
+      "title": "Parliamentary Budget Office (2024): Australia's Tax Mix - Budget Explainer",
+      "source_url": "https://www.pbo.gov.au/sites/default/files/2024-11/PBO%20Australia%27s%20Tax%20Mix-Budget-Explainer.pdf",
+      "local_path": "sources/raw/pbo_australias_tax_mix_2024.pdf",
+      "extracted_path": "sources/extracted/pbo_australias_tax_mix_2024.txt",
+      "format": "pdf",
+      "effective_date": "2024-11-01",
+      "release_cadence": "irregular",
+      "reference_period": "2024-11-01",
+      "next_expected_release": "2028-11-01",
+      "max_age_months": 60,
+      "update_mode": "one_off",
+      "review_by": "2028-11-01",
+      "register_id": null,
+      "sha256": "beb7f40aa01b226466787b5f5bec2ae7ba3eef2ca1b90467c7ae134d43b6d8aa",
+      "bytes": 831933,
+      "retrieved_at": "2026-12-20T00:22:51.747055+00:00",
+      "extracted_lines": 2756
+    },
+    {
+      "id": "pc_ncp_modelling_2024",
+      "title": "Productivity Commission (2024): National Competition Policy - Modelling Proposed Reforms",
+      "source_url": "https://assets.pc.gov.au/inquiries/completed/competition-analysis/report/competition-analysis.pdf",
+      "local_path": "sources/raw/pc_ncp_modelling_2024.pdf",
+      "extracted_path": "sources/extracted/pc_ncp_modelling_2024.txt",
+      "format": "pdf",
+      "effective_date": "2024-11-29",
+      "release_cadence": "irregular",
+      "reference_period": "2024-11-29",
+      "next_expected_release": "2028-11-29",
+      "max_age_months": 60,
+      "update_mode": "one_off",
+      "review_by": "2028-11-29",
+      "register_id": null,
+      "sha256": "b249656ca157c5b2dc9c9216088d3fe39eb7ca31c24aac782d234be703a23790",
+      "bytes": 692068,
+      "retrieved_at": "2026-12-20T00:22:51.747055+00:00",
+      "extracted_lines": 1885
+    },
+    {
+      "id": "beta_ndis_workforce_retention",
+      "title": "BETA / DSS: Understanding and Improving Retention in the NDIS Workforce (17-25% annual turnover)",
+      "source_url": "https://www.pmc.gov.au/beta/project/understanding-and-improving-retention-ndis-workforce",
+      "local_path": "sources/raw/beta_ndis_workforce_retention.pdf",
+      "extracted_path": "sources/extracted/beta_ndis_workforce_retention_visual_notes.txt",
+      "format": "pdf_raster",
+      "effective_date": "2024-06-01",
+      "release_cadence": "irregular",
+      "reference_period": "2024-06-01",
+      "next_expected_release": "2027-06-01",
+      "max_age_months": 48,
+      "update_mode": "one_off",
+      "review_by": "2027-06-01",
+      "register_id": null,
+      "sha256": "d39b505f30807c31d4af31d94e86e71e74578d073385cd1a623c201a867afaf6",
+      "bytes": 17265740,
+      "retrieved_at": "2026-12-20T00:22:51.747055+00:00",
+      "extracted_lines": 3
+    },
+    {
+      "id": "nds_workforce_census_2025",
+      "title": "National Disability Services (2025): NDS Workforce Census Report 2025",
+      "source_url": "https://www.nds.org.au/resources/workforce-census",
+      "local_path": "sources/raw/nds_workforce_census_2025.pdf",
+      "extracted_path": "sources/extracted/nds_workforce_census_2025_visual_notes.txt",
+      "format": "pdf_raster",
+      "effective_date": "2025-06-01",
+      "release_cadence": "annual",
+      "reference_period": "2025-06-01",
+      "next_expected_release": "2027-06-01",
+      "max_age_months": 24,
+      "update_mode": "manual",
+      "register_id": null,
+      "sha256": "dc2cae479b7d971707575ab5845230ffa97625803af531a0c4582c548873ca4d",
+      "bytes": 10737856,
+      "retrieved_at": "2026-12-20T00:22:51.747055+00:00",
+      "extracted_lines": 6
     }
-  ]
+  ],
+  "extractor_versions": {
+    "pypdf": "7.4.2",
+    "openpyxl": "3.1.5"
+  }
 }

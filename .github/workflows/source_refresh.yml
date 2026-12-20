@@ -1,27 +1,27 @@
-name: Scheduled Source Currency & Model Freshness
+name: Weekly Source Currency & Hash Check
 
 on:
   schedule:
-    - cron: "0 6 * * 1"  # Weekly Monday 06:00 UTC
+    - cron: "0 22 * * 0" # Monday 08:00 AEST
   workflow_dispatch:
 
 jobs:
-  source-refresh-check:
+  source-refresh:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          python-version: "3.12"
 
-      - name: Verify primary-source SHA-256 hashes
+      - name: Install dependencies (pinned pypdf)
+        run: python -m pip install --upgrade pip && pip install pypdf==7.4.2 openpyxl
+
+      - name: Verify raw source hashes and re-extraction parity
         run: python scripts/ingest_sources.py --verify
 
-      - name: Check source currency (warn past next_expected_release, fail past max_age_months)
+      - name: Check source release currency & one-off review_by dates
         run: python scripts/ingest_sources.py --check-currency
-
-      - name: Verify model output freshness against scenario_model.py
-        run: python scripts/scenario_model.py --check

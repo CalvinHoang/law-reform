@@ -1,22 +1,27 @@
-"""Shared quantitative modelling core (Band, get/assumption/derive, GNI bridge)."""
+"""Shared core model library for legislative-fiscal-reform packages."""
 
 from .band import Band, monte_carlo_summary
 from .data_entry import (
     assumption,
     band_from_bounds,
     check_no_unwrapped_literals,
+    check_refresh_drift,
+    convention,
     derive,
     get,
 )
-from .gni_bridge import run_gni_bridge
+from .gni_bridge import build_reemployment_path, run_gni_bridge
 
 __all__ = [
     "Band",
+    "monte_carlo_summary",
+    "get",
+    "convention",
     "assumption",
+    "derive",
     "band_from_bounds",
     "check_no_unwrapped_literals",
-    "derive",
-    "get",
-    "monte_carlo_summary",
+    "check_refresh_drift",
+    "build_reemployment_path",
     "run_gni_bridge",
 ]

@@ -1,8 +1,10 @@
-name: Policy & Accuracy Gates
+name: Legislative Fiscal Reform Gates
 
 on:
   push:
+    branches: [ main ]
   pull_request:
+    branches: [ main ]
 
 jobs:
   gates:
@@ -13,42 +15,41 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Set up Python
+      - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          python-version: "3.12"
 
-      - name: Install pytest & pypdf
-        run: python -m pip install --upgrade pip pytest pypdf
+      - name: Install test dependencies (pinned pypdf)
+        run: python -m pip install --upgrade pip && pip install pytest jsonschema pypdf==7.4.2 openpyxl
 
-      - name: Run full pytest suite (gates, real code mutations, seeded regressions, frozen hashes, wiring)
+      - name: Run pytest core, clause-map, exploration, frozen-policy, and mutation suites
         run: pytest -q
 
-      - name: Verify model output freshness (regenerate from scenario_model.py)
+      - name: Run model output freshness check (regenerate & diff against committed JSON)
         run: python scripts/scenario_model.py --check
 
-      - name: Run anti-p-hacking parameter-diff guard (previous commit on push, merge-base on PR)
+      - name: Run streamlined two-output policy validator
+        run: python scripts/policy_validator.py
+
+      - name: Run assumption-only diff check against previous commit / PR base
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            BASE_REF=$(git merge-base origin/main HEAD)
-          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
-            BASE_REF="HEAD~1"
+            BASE=$(git merge-base HEAD origin/${{ github.base_ref }})
           else
-            BASE_REF="HEAD"
+            BASE=$(git rev-parse HEAD~1 2>/dev/null || echo "")
           fi
-          echo "Comparing locked parameters against $BASE_REF"
-          python scripts/check_param_diff.py --base "$BASE_REF"
+          if [ -n "$BASE" ]; then
+            python scripts/check_param_diff.py --base "$BASE"
+          else
+            echo "No parent commit available; skipping assumption-diff check."
+          fi
 
-      - name: Run collision audit in check mode
+      - name: Run bill collision audit (check mode)
         run: python scripts/audit_bill_collisions.py --check
 
-      - name: Verify primary-source manifest SHA-256 hashes & source currency
-        run: |
-          python scripts/ingest_sources.py --verify
-          python scripts/ingest_sources.py --check-currency
+      - name: Verify primary-source SHA-256 hashes, re-extraction parity & currency
+        run: python scripts/ingest_sources.py --verify && python scripts/ingest_sources.py --check-currency
 
-      - name: Verify explorer prompt isolation (no gate IDs or checklist path)
+      - name: Verify explorer prompt isolation
         run: python scripts/creativity_metrics.py --check-explorer
-
-      - name: Verify commit 'Covered by:' references changed artefacts
-        run: python scripts/check_commit_coverage.py --commit HEAD

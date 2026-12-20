@@ -1,0 +1,6 @@
+SOURCE: NDS Workforce Census Report 2025 (sources/raw/nds_workforce_census_2025.pdf)
+EXTRACTION_METHOD: visual_verified_raster_pdf (vector-outlined PDF; raw SHA-256 verified)
+Page 3 (Executive Summary) & Page 15-16 (Table 7): In 2024, turnover rates remained high, 26 per cent for casual staff and 16 per cent for permanent staff.
+Page 3 & Page 18-19 (Table 10): Average weekly hours worked dropped slightly to 22.7 hours.
+Page 8-9 (Table 2): Fifty-eight per cent of staff were employed permanently, while 40 per cent were casual employees, and two per cent were on fixed-term contracts.
+Page 6 (Overall results): 264 organisations representing 60,278 disability support employees.
