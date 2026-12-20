@@ -15,6 +15,7 @@ Follows Run 3 Step 5 end-to-end:
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -313,13 +314,39 @@ def run_migration_package(*, root: Path = ROOT, draws: int = CORE_MC_DRAWS) -> d
             },
         ],
     }
+    from scripts.reconcile_migration import compute_migration_reconciliation
+
+    payload["reconciliation_from_legacy_claims"] = compute_migration_reconciliation(
+        inputs,
+        payload,
+        evaluate_point_fn=evaluate_migration_point,
+        build_clause2_fn=build_clause2_annual_flows,
+        root=root,
+    )
     return payload
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser(description="Sole writer & freshness checker for packages/migration/results.json.")
+    ap.add_argument("--check", action="store_true", help="Regenerate in memory and fail if committed results.json differs.")
+    args = ap.parse_args()
+
     payload = run_migration_package()
+    rendered = json.dumps(payload, indent=2) + "\n"
     out_path = ROOT.joinpath("packages", "migration", "results.json")
-    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+    if args.check:
+        if not out_path.exists():
+            print(f"[FAIL] Missing {out_path}")
+            return 1
+        committed = out_path.read_text(encoding="utf-8")
+        if committed != rendered:
+            print(f"[FAIL] {out_path} is stale; re-run python packages/migration/model.py")
+            return 1
+        print(f"PACKAGE FRESHNESS OK: {out_path.relative_to(ROOT).as_posix()} matches model.py")
+        return 0
+
+    out_path.write_text(rendered, encoding="utf-8")
     print(f"Wrote {out_path}")
     print(f"  Ledger A (10-yr Budget net nom): ${payload['budget_impact']['central']['ten_year_net_nom_b']:.2f}B")
     print(f"  Ledger B (10-yr GNI NPV 7%):     ${payload['economic_impact']['central']['npv_real_7pct_b']:.2f}B "

@@ -23,15 +23,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from core.blocks.behavioural_ramp import compute_behavioural_ramp  # noqa: E402
 from core.blocks.discount import compute_present_value  # noqa: E402
 from core.blocks.flows_to_gni import compute_flows_to_gni  # noqa: E402
 from packages.migration.config import load_migration_inputs  # noqa: E402
-from packages.migration.model import (  # noqa: E402
-    build_clause2_annual_flows,
-    evaluate_migration_point,
-    run_migration_package,
-)
 
 
 def _load_legacy_migration_module():
@@ -44,7 +38,18 @@ def _load_legacy_migration_module():
     return mod
 
 
-def run_reconciliation(*, root: Path = ROOT) -> dict:
+def compute_migration_reconciliation(
+    inputs: dict,
+    new_payload: dict,
+    *,
+    evaluate_point_fn,
+    build_clause2_fn,
+    root: Path = ROOT,
+) -> dict:
+    """
+    Read-only multi-step reconciliation helper called by `packages/migration/model.py`.
+    NEVER writes to `packages/migration/results.json` — `model.py` is the sole writer.
+    """
     legacy = _load_legacy_migration_module()
     s0 = legacy.SCENARIOS[0]
     s2 = legacy.SCENARIOS[2]
@@ -58,19 +63,14 @@ def run_reconciliation(*, root: Path = ROOT) -> dict:
     gdp_base_b = (legacy.AUS_POP_BASE * legacy.AUS_GDP_PER_CAPITA_BASE) / 1e9  # $2,835.6B
     legacy_gdp_cum_b = (legacy_gdp_pct / 100.0) * gdp_base_b
 
-    # --- New general-engine migration package run ---
-    inputs = load_migration_inputs(root=root)
-    new_payload = run_migration_package(root=root)
     central_draw = {k: b.central for k, b in inputs["assumptions"].items()}
     central_draw["meb_rate"] = inputs["sourced"]["meb_rate"].central
     new_fisc_b = float(new_payload["budget_impact"]["central"]["ten_year_net_nom_b"])
     new_gni_npv7_b = float(new_payload["economic_impact"]["central"]["npv_real_7pct_b"])
 
     # =========================================================================
-    # A. FISCAL RECONCILIATION (Legacy S2 $31.19B -> New Ledger A $14.80B)
+    # A. FISCAL RECONCILIATION (Legacy S2 $31.19B -> New Ledger A)
     # =========================================================================
-    # Step F1 (separate run): Remove non-budgetary housing congestion, welfare-tail,
-    # and 0.25x regional macro feedback from Ledger A (direct cash rev - cost only).
     s0_ss = legacy.annual_cohort_metrics(s0, spillover)
     s2_ss = legacy.annual_cohort_metrics(s2, spillover)
     f1_direct_cum_b = sum(
@@ -78,9 +78,7 @@ def run_reconciliation(*, root: Path = ROOT) -> dict:
         for w in ramp_legacy
     ) / 1000.0
 
-    # Step F2 (separate run): Rebase intake & fiscal parameters to SHA-256-hashed ABS
-    # anchors and packages/migration/config.py assumptions, still under legacy ramp.
-    f2_c2 = build_clause2_annual_flows(
+    f2_c2 = build_clause2_fn(
         skilled_delta=central_draw["skilled_rebalance_delta_persons"],
         temp_reduction=central_draw["nonskilled_temp_reduction_persons"],
         fiscal_per_skilled_aud=central_draw["net_fiscal_gain_per_rebalanced_skilled_aud"],
@@ -93,9 +91,7 @@ def run_reconciliation(*, root: Path = ROOT) -> dict:
     )
     f2_rebased_legacy_ramp_b = sum(f2_c2["fiscal_nom_b"])
 
-    # Step F3 (separate run): Replace hardcoded 15% friction ramp with M2 behavioural_ramp
-    # and include Schedule 1 LMT agency IT/admin cost (full new model).
-    f3_new_model_b = evaluate_migration_point(inputs, central_draw)["budget_impact"]["central"]["ten_year_net_nom_b"]
+    f3_new_model_b = evaluate_point_fn(inputs, central_draw)["budget_impact"]["central"]["ten_year_net_nom_b"]
 
     fisc_steps = [
         {
@@ -148,8 +144,7 @@ def run_reconciliation(*, root: Path = ROOT) -> dict:
 
     # Step E2 (separate run): Rebase existing-resident housing congestion relief, bounded
     # labour complementarity, M2 ramp, and add Schedule 1 LMT compliance saving (MEB=0, undiscounted).
-    e2_pt = evaluate_migration_point(inputs, {**central_draw, "meb_rate": 0.0})
-    # Zero out offshore debt interest too by checking output + labour only:
+    e2_pt = evaluate_point_fn(inputs, {**central_draw, "meb_rate": 0.0})
     e2_series_b = [
         e2_pt["economic_impact"]["central"]["gni_level_delta_b"][t]
         - e2_pt["diagnostics"]["offshore_interest_b"][t]
@@ -158,7 +153,7 @@ def run_reconciliation(*, root: Path = ROOT) -> dict:
     e2_cum_undisc_b = sum(e2_series_b)
 
     # Step E3 (separate run): Add Ledger-A-to-Ledger-B fiscal MEB & offshore debt interest (undiscounted).
-    e3_pt = evaluate_migration_point(inputs, central_draw)
+    e3_pt = evaluate_point_fn(inputs, central_draw)
     e3_cum_undisc_b = sum(e3_pt["economic_impact"]["central"]["gni_level_delta_b"])
 
     # Step E4 (separate run): Discount real annual existing-resident GNI flows at OIA 7% real rate.
@@ -224,23 +219,17 @@ def run_reconciliation(*, root: Path = ROOT) -> dict:
         },
     }
 
-    # Persist reconciliation directly into the single results file
-    new_payload["reconciliation_from_legacy_claims"] = reconciliation
-    out_path = root / "packages" / "migration" / "results.json"
-    out_path.write_text(json.dumps(new_payload, indent=2) + "\n", encoding="utf-8")
     return reconciliation
 
 
 def main() -> int:
-    rec = run_reconciliation()
+    """Read-only CLI: prints reconciliation from the committed results.json without writing."""
+    res = json.loads((ROOT / "packages" / "migration" / "results.json").read_text(encoding="utf-8"))
+    rec = res["reconciliation_from_legacy_claims"]
     fb = rec["fiscal_bridge"]
     eb = rec["economic_bridge"]
     print(f"FISCAL RECONCILIATION: ${fb['legacy_claim_b']:.2f}B -> ${fb['new_model_b']:.2f}B (residual={fb['residual_pct']:.4f}%)")
-    for s in fb["steps"]:
-        print(f"  {s['step']:42s}: ${s['value_b']:+8.3f}B (delta ${s['delta_b']:+8.3f}B)")
-    print(f"ECONOMIC RECONCILIATION: +{eb['legacy_claim_per_capita_gdp_pct']:.2f}% (${eb['legacy_claim_cum_gdp_equiv_b']:.2f}B) -> ${eb['new_model_gni_npv7_b']:.2f}B NPV7 (residual={eb['residual_pct']:.4f}%)")
-    for s in eb["steps"]:
-        print(f"  {s['step']:48s}: ${s['value_b']:+8.3f}B (delta ${s['delta_b']:+8.3f}B)")
+    print(f"ECONOMIC RECONCILIATION: +{eb['legacy_claim_per_capita_gdp_pct']:.2f}% -> ${eb['new_model_gni_npv7_b']:.2f}B NPV7 (residual={eb['residual_pct']:.4f}%)")
     assert fb["within_5pct_tolerance"] and eb["within_5pct_tolerance"], "Reconciliation residual exceeded 5%!"
     return 0
 
