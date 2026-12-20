@@ -199,6 +199,17 @@ BLOCK_MUTATION_SOURCE_PATCHES: dict[str, tuple[str, str, str]] = {
         'inter_res = round(tot_gni - sum(c["gni_npv_7pct_central_b"] for c in clauses_out), 6)',
         "inter_res = 0.0",
     ),
+    # additionality (2)
+    "additionality_counts_inframarginal_as_gain": (
+        "core/blocks/additionality.py",
+        "    additional_outlay = add_share * outlay\n    inframarginal_transfer = (1.0 - add_share) * outlay",
+        "    additional_outlay = outlay\n    inframarginal_transfer = (1.0 - add_share) * outlay",
+    ),
+    "additionality_drops_inframarginal_meb_cost": (
+        "core/blocks/additionality.py",
+        "    inframarginal_meb_cost = inframarginal_transfer * meb\n    return {",
+        "    inframarginal_meb_cost = 0.0\n    return {",
+    ),
 }
 
 

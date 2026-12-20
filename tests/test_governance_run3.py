@@ -342,3 +342,93 @@ def test_check_run_reports_and_seeded_failures(tmp_path: Path):
         "- N/A\n",
     )
     assert validate_run_report_text(na_bypass, label="na.md")
+
+
+# ============================================================================
+# STEP 2 RECIPE MUTATION PATCHES (tax_change, compliance_burden, transfer_change)
+# ============================================================================
+RECIPE_3C_MUTATION_SOURCE_PATCHES: dict[str, tuple[str, str, str, str]] = {
+    "tax_change_drops_harberger_dwl": (
+        "core/templates/tax_change.py",
+        "harberger_dwl_lr_b = dwl_change_path[-1]",
+        "harberger_dwl_lr_b = 0.0",
+        "test_recipe_tax_change_known_answer_properties_and_replication",
+    ),
+    "tax_change_counts_inframarginal_concession_as_gain": (
+        "core/templates/tax_change.py",
+        "inframarginal_meb_cost_b = add[\"inframarginal_meb_cost\"]",
+        "inframarginal_meb_cost_b = -add[\"inframarginal_transfer\"]",
+        "test_recipe_tax_change_known_answer_properties_and_replication",
+    ),
+    "compliance_burden_flips_saving_sign": (
+        "core/templates/compliance_burden.py",
+        'private_saving_b = (comp_before["direct_cost_aud"] - comp_after["direct_cost_aud"]) / AUD_PER_BILLION',
+        'private_saving_b = (comp_after["direct_cost_aud"] - comp_before["direct_cost_aud"]) / AUD_PER_BILLION',
+        "test_recipe_compliance_burden_known_answer_properties_and_oia_replication",
+    ),
+    "compliance_burden_drops_touchpoints_delta": (
+        "core/templates/compliance_burden.py",
+        '"touchpoints_delta": comp_before["touchpoints_delta"],',
+        '"touchpoints_delta": 0.0,',
+        "test_recipe_compliance_burden_known_answer_properties_and_oia_replication",
+    ),
+    "transfer_change_counts_transfer_as_gni_gain": (
+        "core/templates/transfer_change.py",
+        "gni_series.append(labour_output_b - transfer_meb_cost_b - admin_social_cost_b)",
+        "gni_series.append(gross_transfer_b + labour_output_b - admin_social_cost_b)",
+        "test_recipe_transfer_change_known_answer_properties_and_sa_replication",
+    ),
+    "transfer_change_skips_emtr_computation": (
+        "core/templates/transfer_change.py",
+        '"implied_income_cutoff_aud": emtr_out.get("implied_income_cutoff_aud"),',
+        '"implied_income_cutoff_aud": 0.0,',
+        "test_recipe_transfer_change_known_answer_properties_and_sa_replication",
+    ),
+}
+
+
+def test_step2_additionality_and_3c_recipe_mutations_kill_mapped_tests():
+    """Verify additionality (2) and Stage 3c recipe (6) mutation patches kill their mapped frozen tests."""
+    import shutil
+    import subprocess
+    import sys
+    import tempfile
+    from tests.test_blocks_run3a import BLOCK_MUTATION_SOURCE_PATCHES
+
+    checks: list[tuple[str, str, str, str, str]] = [
+        (
+            "additionality_counts_inframarginal_as_gain",
+            *BLOCK_MUTATION_SOURCE_PATCHES["additionality_counts_inframarginal_as_gain"],
+            "test_block_additionality_known_answer_and_inframarginal_meb",
+        ),
+        (
+            "additionality_drops_inframarginal_meb_cost",
+            *BLOCK_MUTATION_SOURCE_PATCHES["additionality_drops_inframarginal_meb_cost"],
+            "test_block_additionality_known_answer_and_inframarginal_meb",
+        ),
+    ]
+    for mut_name, (rel_path, before, after, tname) in RECIPE_3C_MUTATION_SOURCE_PATCHES.items():
+        checks.append((mut_name, rel_path, before, after, tname))
+
+    for mut_name, rel_path, before, after, tname in checks:
+        with tempfile.TemporaryDirectory() as tmp:
+            dst = Path(tmp) / "repo"
+            shutil.copytree(
+                ROOT,
+                dst,
+                ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache", "projects"),
+            )
+            target = dst / rel_path
+            src = target.read_text(encoding="utf-8")
+            assert before in src, f"Snippet for {mut_name} not found in {rel_path}"
+            target.write_text(src.replace(before, after, 1), encoding="utf-8")
+            proc = subprocess.run(
+                [sys.executable, "-m", "pytest", "-q", "tests/test_blocks_run3a.py", "-k", tname],
+                cwd=str(dst),
+                capture_output=True,
+                text=True,
+                timeout=60,
+            )
+            assert proc.returncode == 1 and "failed" in proc.stdout.lower(), (
+                f"Mutation '{mut_name}' did not fail '{tname}' (rc={proc.returncode}):\n{proc.stdout}\n{proc.stderr}"
+            )
