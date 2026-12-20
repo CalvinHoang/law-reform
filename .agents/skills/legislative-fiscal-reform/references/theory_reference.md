@@ -139,7 +139,7 @@ When a reform moves workers between jobs, the gain is the difference in what the
 - **Reallocation gain.** In competitive labour markets, a worker’s output is roughly their wage. The gain from moving is about the wage difference between the new and old job, adjusted for hours. It is valued using the occupations workers actually move into, weighted by observed transitions, never economy-wide average productivity.
 - **Displacement and turnover.** Only the reduction in jobs not absorbed by normal departures counts as displacement, computed year by year on each year’s new reduction (a flow), not the cumulative cut (a stock). With NDIS workforce turnover of 16–26% a year, a phased cut is mostly absorbed by not replacing leavers.
 - **Transition costs.** Displaced workers who are unemployed or leave the labour force lose output until re-employed; the share and duration come from displaced-worker studies.
-- **Informal carers.** When paid care falls, family members may cut paid work to provide it. That is lost market output and is counted in GNI.
+- **Informal carers.** When paid care falls, family members may cut paid work to provide it. That is lost market output and is counted in GNI. It applies only to the people who actually move to family care, so it is counted per person in that destination (`cohort_exit`), never as a rate on every dollar saved: removing people who no longer need the service, or who have no family carer, costs no carer output.
 - **Workers per existing resident.** Labour-force figures are converted to a per-resident basis so that per-worker and per-capita measures are not mixed.
 
 **Sources used:** ABS Employee Earnings and Hours (hourly earnings by occupation), Jobs and Skills Australia occupation mobility data (transitions), NDS Workforce Census and BETA (turnover), JSA displaced-workers analysis.
@@ -211,7 +211,7 @@ These decide whether a gain is legally available and actually delivered; they ar
 
 **Federalism**
 
-- *Cost shifting.* Cutting a Commonwealth program can move costs to state hospitals, disability services and justice systems (the spillover ratio in the model).
+- *Cost shifting.* Cutting a Commonwealth program can move costs to state hospitals, disability services and justice systems. The shift depends on who is removed and what lower tier already exists: it is modelled per tier as the share of leavers who take up a funded alternative, its cost per person and the Commonwealth share of that cost (`cohort_exit`). A lower tier already funded in the baseline adds only its marginal cost. The legacy NDIS model's single spillover ratio on every dollar saved is a known simplification, not the method.
 - *GST redistribution.* The Commonwealth Grants Commission’s equalisation shifts state gains and losses across states through GST shares, with a lag.
 
 **National Competition Policy** (for state-law reforms, Run 7)

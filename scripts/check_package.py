@@ -35,6 +35,9 @@ Fails when ANY of the 6 Step 3(c) gate conditions is violated:
      lever covered or ruled out with a reason; no drop for lack of a source and a fidelity note
      when a mechanism falls below its card; a stated reason when the Budget effect is under 5% of
      ten years of program spend; a fresh sized shortlist (`shortlist.md`).
+  18 (`scripts/evidence_gate.py`): an unsourced assumption carrying >10% of headline variance
+     declares the value that switches its effect off and the headline is reported at it
+     (`economic_impact.neutral_cases`), or says why no such value exists.
   7. Single writer (run with --all): any module other than `packages/<x>/model.py`
      that names `results.json` and writes files.
   6. Sources & clause map: a cited source is not hashed in `sources/manifest.json`
@@ -61,6 +64,7 @@ from core.blocks.recipe_rule import check_recipe_rule  # noqa: E402
 from core.data_entry import check_no_unwrapped_literals  # noqa: E402
 from scripts.bill_parts import check_bill_parts  # noqa: E402
 from scripts.ambition import check_ambition  # noqa: E402
+from scripts.evidence_gate import check_neutral_cases  # noqa: E402
 from scripts.engine_gates import (  # noqa: E402
     check_additionality,
     check_clause_funcs,
@@ -280,6 +284,10 @@ def check_package(
     errors.extend(amb_errs)
     for w in amb_warn:
         print(f"[WARN] {w}")
+
+    # Gate 18 (material unsourced assumptions shown at their neutral value)
+    if results_data is not None:
+        errors.extend(check_neutral_cases(results_data))
 
     # Gate 10 (required Bill parts: notes on clauses, human rights statement, scrutiny,
     # delivery path / IGA, financial impact statement)

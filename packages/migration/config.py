@@ -447,6 +447,10 @@ def load_migration_inputs(*, root: Path = ROOT) -> dict:
         expires="2027-12-31",
         rationale="Sustainable annual NOM consistent with net dwelling completions minus natural population increase.",
         no_source_reason="Net dwelling completion capacity fluctuates with construction cycles; bounded +/-25k/yr.",
+        no_neutral_reason=(
+            "A capacity threshold, not an add-on effect: there is no value that switches congestion off, "
+            "and the OAT table already reports the headline at both ends of the band."
+        ),
     )
     housing_congestion_cost_per_excess_aud = assumption(
         "housing_congestion_cost_per_excess_aud",

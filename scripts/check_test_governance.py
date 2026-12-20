@@ -23,6 +23,7 @@ FROZEN_TEST_FILES = {
     "tests/test_governance_run3.py",
     "tests/test_blocks_run4.py",
     "tests/test_flows_to_gni.py",
+    "tests/test_evidence_gate.py",
 }
 IMPL_PREFIXES = ("core/", "scripts/")
 
