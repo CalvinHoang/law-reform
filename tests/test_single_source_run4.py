@@ -108,3 +108,32 @@ def test_every_non_legacy_package_results_file_is_fresh():
     assert pkgs, "expected at least one non-legacy package"
     for pkg in pkgs:
         assert check_results_freshness(pkg, root=ROOT) == [], pkg
+
+
+# ---------------------------------------------------------------------------
+# Item 4/5: policy parameters are a data-entry category of their own.
+# ---------------------------------------------------------------------------
+def test_policy_parameter_entry_and_seeded_failures():
+    import pytest
+
+    from core.data_entry import policy
+
+    p = policy("demo_threshold", value=1.25, unit="multiple_of_awote", enacted_by="Schedule 1 item 1", rationale="Bill sets it.")
+    assert p.low == p.central == p.high == pytest.approx(1.25)
+    assert p.provenance["kind"] == "policy" and p.provenance["enacted_by"] == "Schedule 1 item 1"
+    with pytest.raises(ValueError):
+        policy("demo_threshold", value=1.25, unit="x", enacted_by="", rationale="Bill sets it.")
+    with pytest.raises(ValueError):
+        policy("demo_threshold", value=1.25, unit="x", enacted_by="Schedule 1 item 1", rationale="")
+
+
+def test_migration_former_silent_figures_now_enter_through_config():
+    """The debt-repayment closure, LMT frequency and the flows_to_gni debt parameters
+    are entered in config, and the results file records them."""
+    res = json.loads((ROOT / "packages" / "migration" / "results.json").read_text(encoding="utf-8"))
+    pol = res["inputs"]["policy"]
+    assert pol["fiscal_closure_debt_repay_share"]["provenance"]["kind"] == "policy"
+    shares = sum(pol[k]["central"] for k in ("fiscal_closure_tax_cut_share", "fiscal_closure_debt_repay_share", "fiscal_closure_spending_share"))
+    assert abs(shares - 1.0) < 1e-12
+    for k in ("lmt_rounds_per_nomination", "real_borrowing_rate", "offshore_debt_share", "debt_deferral_years"):
+        assert res["inputs"]["assumptions"][k]["provenance"]["kind"] == "assumption", k

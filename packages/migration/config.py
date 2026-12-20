@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from core.data_entry import assumption, band_from_bounds, convention, derive, get
+from core.data_entry import assumption, band_from_bounds, convention, derive, get, policy
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -431,6 +431,86 @@ def load_migration_inputs(*, root: Path = ROOT) -> dict:
         no_source_reason="Declared structural correlation pair for joint Monte Carlo.",
     )
 
+    # ------------------------------------------------------------------
+    # Run 4 item 4: figures that were previously typed in model.py or left to silent
+    # defaults inside core/blocks/flows_to_gni.py now enter here, each with a reason.
+    # ------------------------------------------------------------------
+    lmt_rounds_per_nomination = assumption(
+        "lmt_rounds_per_nomination",
+        low=1.0,
+        central=1.0,
+        high=1.5,
+        unit="lmt_rounds_per_nomination",
+        expires="2027-12-31",
+        rationale=(
+            "Labour market testing is required for each nomination (Migration Act s 140GBA), so one "
+            "round per nomination is the floor and the central case; the high bound allows for "
+            "employers re-advertising when a first round lapses before lodgement."
+        ),
+        no_source_reason="No published count of LMT advertising rounds per nomination exists; re-advertising frequency is a judgement.",
+    )
+    real_borrowing_rate = assumption(
+        "real_borrowing_rate",
+        low=0.01,
+        central=0.02,
+        high=0.03,
+        unit="annual_real_rate",
+        expires="2027-12-31",
+        rationale=(
+            "Real Commonwealth borrowing rate used to value debt repaid from net savings (theory "
+            "reference: Fiscal closure and debt). Central equals the value flows_to_gni previously "
+            "applied as a silent default, so results are unchanged."
+        ),
+        no_source_reason="Not yet tied to a hashed AOFM yield series; band is a judgement around the former default.",
+    )
+    offshore_debt_share = assumption(
+        "offshore_debt_share",
+        low=0.25,
+        central=0.35,
+        high=0.50,
+        unit="share_of_cgs_held_offshore",
+        expires="2027-12-31",
+        rationale=(
+            "Share of Commonwealth debt held by non-residents, so that interest saved on it is a GNI "
+            "gain to residents. Central equals the former silent default in flows_to_gni."
+        ),
+        no_source_reason="Not yet tied to a hashed AOFM non-resident holdings series; band is a judgement around the former default.",
+    )
+    debt_deferral_years = assumption(
+        "debt_deferral_years",
+        low=5.0,
+        central=10.0,
+        high=15.0,
+        unit="years",
+        expires="2027-12-31",
+        rationale=(
+            "Years until the taxes avoided by repaying debt would otherwise have been levied, which sets "
+            "how the MEB on debt repayment is timed. Central equals the former silent default in flows_to_gni."
+        ),
+        no_source_reason="No official convention for the deferral horizon; band is a judgement around the former default.",
+    )
+    closure_tax_cut_share = policy(
+        "fiscal_closure_tax_cut_share",
+        value=0.0,
+        unit="share_of_net_saving",
+        enacted_by="Explanatory Memorandum fiscal rule: net savings retire Commonwealth debt",
+        rationale="The package directs net savings to debt repayment, so none is returned as a tax cut.",
+    )
+    closure_debt_repay_share = policy(
+        "fiscal_closure_debt_repay_share",
+        value=1.0,
+        unit="share_of_net_saving",
+        enacted_by="Explanatory Memorandum fiscal rule: net savings retire Commonwealth debt",
+        rationale="All net savings retire debt (theory reference: Fiscal closure and debt; shares sum to one).",
+    )
+    closure_spending_share = policy(
+        "fiscal_closure_spending_share",
+        value=0.0,
+        unit="share_of_net_saving",
+        enacted_by="Explanatory Memorandum fiscal rule: net savings retire Commonwealth debt",
+        rationale="The package directs net savings to debt repayment, so none funds other spending.",
+    )
+
     return {
         "conventions": {
             "oia_r_low": oia_r_low,
@@ -480,5 +560,14 @@ def load_migration_inputs(*, root: Path = ROOT) -> dict:
             "ramp_lr_share": ramp_lr_share,
             "corr_skilled_fiscal_complementarity": corr_skilled_fiscal_complementarity,
             "corr_housing_temp_reduction": corr_housing_temp_reduction,
+            "lmt_rounds_per_nomination": lmt_rounds_per_nomination,
+            "real_borrowing_rate": real_borrowing_rate,
+            "offshore_debt_share": offshore_debt_share,
+            "debt_deferral_years": debt_deferral_years,
+        },
+        "policy": {
+            "fiscal_closure_tax_cut_share": closure_tax_cut_share,
+            "fiscal_closure_debt_repay_share": closure_debt_repay_share,
+            "fiscal_closure_spending_share": closure_spending_share,
         },
     }

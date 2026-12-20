@@ -220,18 +220,18 @@
     ],
     "seed_stability": [
       {
-        "seed": 20261221,
-        "p10": 4.961,
-        "p50": 8.978,
+        "seed": 101,
+        "p10": 5.009,
+        "p50": 8.847,
         "central": 9.852,
-        "p90": 14.033
+        "p90": 14.153
       },
       {
-        "seed": 20261320,
-        "p10": 5.049,
-        "p50": 8.701,
+        "seed": 202,
+        "p10": 5.071,
+        "p50": 9.097,
         "central": 9.852,
-        "p90": 14.155
+        "p90": 14.678
       }
     ]
   },
@@ -1314,6 +1314,100 @@
           "expires": "2027-12-31",
           "rationale": "Positive correlation between temporary non-skilled NOM reduction and urban housing congestion relief.",
           "no_source_reason": "Declared structural correlation pair for joint Monte Carlo."
+        }
+      },
+      "lmt_rounds_per_nomination": {
+        "low": 1.0,
+        "central": 1.0,
+        "high": 1.5,
+        "unit": "lmt_rounds_per_nomination",
+        "provenance": {
+          "kind": "assumption",
+          "name": "lmt_rounds_per_nomination",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Labour market testing is required for each nomination (Migration Act s 140GBA), so one round per nomination is the floor and the central case; the high bound allows for employers re-advertising when a first round lapses before lodgement.",
+          "no_source_reason": "No published count of LMT advertising rounds per nomination exists; re-advertising frequency is a judgement."
+        }
+      },
+      "real_borrowing_rate": {
+        "low": 0.01,
+        "central": 0.02,
+        "high": 0.03,
+        "unit": "annual_real_rate",
+        "provenance": {
+          "kind": "assumption",
+          "name": "real_borrowing_rate",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Real Commonwealth borrowing rate used to value debt repaid from net savings (theory reference: Fiscal closure and debt). Central equals the value flows_to_gni previously applied as a silent default, so results are unchanged.",
+          "no_source_reason": "Not yet tied to a hashed AOFM yield series; band is a judgement around the former default."
+        }
+      },
+      "offshore_debt_share": {
+        "low": 0.25,
+        "central": 0.35,
+        "high": 0.5,
+        "unit": "share_of_cgs_held_offshore",
+        "provenance": {
+          "kind": "assumption",
+          "name": "offshore_debt_share",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Share of Commonwealth debt held by non-residents, so that interest saved on it is a GNI gain to residents. Central equals the former silent default in flows_to_gni.",
+          "no_source_reason": "Not yet tied to a hashed AOFM non-resident holdings series; band is a judgement around the former default."
+        }
+      },
+      "debt_deferral_years": {
+        "low": 5.0,
+        "central": 10.0,
+        "high": 15.0,
+        "unit": "years",
+        "provenance": {
+          "kind": "assumption",
+          "name": "debt_deferral_years",
+          "source_class": "generic_prior",
+          "expires": "2027-12-31",
+          "rationale": "Years until the taxes avoided by repaying debt would otherwise have been levied, which sets how the MEB on debt repayment is timed. Central equals the former silent default in flows_to_gni.",
+          "no_source_reason": "No official convention for the deferral horizon; band is a judgement around the former default."
+        }
+      }
+    },
+    "policy": {
+      "fiscal_closure_tax_cut_share": {
+        "low": 0.0,
+        "central": 0.0,
+        "high": 0.0,
+        "unit": "share_of_net_saving",
+        "provenance": {
+          "kind": "policy",
+          "name": "fiscal_closure_tax_cut_share",
+          "enacted_by": "Explanatory Memorandum fiscal rule: net savings retire Commonwealth debt",
+          "rationale": "The package directs net savings to debt repayment, so none is returned as a tax cut."
+        }
+      },
+      "fiscal_closure_debt_repay_share": {
+        "low": 1.0,
+        "central": 1.0,
+        "high": 1.0,
+        "unit": "share_of_net_saving",
+        "provenance": {
+          "kind": "policy",
+          "name": "fiscal_closure_debt_repay_share",
+          "enacted_by": "Explanatory Memorandum fiscal rule: net savings retire Commonwealth debt",
+          "rationale": "All net savings retire debt (theory reference: Fiscal closure and debt; shares sum to one)."
+        }
+      },
+      "fiscal_closure_spending_share": {
+        "low": 0.0,
+        "central": 0.0,
+        "high": 0.0,
+        "unit": "share_of_net_saving",
+        "provenance": {
+          "kind": "policy",
+          "name": "fiscal_closure_spending_share",
+          "enacted_by": "Explanatory Memorandum fiscal rule: net savings retire Commonwealth debt",
+          "rationale": "The package directs net savings to debt repayment, so none funds other spending."
         }
       }
     },

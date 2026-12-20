@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from core.blocks import AUD_PER_BILLION  # noqa: E402
+from core.blocks import AUD_PER_BILLION, CORE_MC_STABILITY_SEEDS  # noqa: E402
 from core.blocks.behavioural_ramp import compute_behavioural_ramp  # noqa: E402
 from core.blocks.flows_to_gni import compute_flows_to_gni  # noqa: E402
 from core.blocks.monte_carlo import run_monte_carlo  # noqa: E402
@@ -134,7 +134,7 @@ def evaluate_migration_point(
                 "affected_entities": entities,
                 "hours_before": draw["lmt_hours_before"],
                 "hours_after": draw["lmt_hours_after"],
-                "frequency_per_year": 1.0,
+                "frequency_per_year": inputs["assumptions"]["lmt_rounds_per_nomination"].central,
                 "hourly_wage_aud": src["oia_hourly_wage"].central,
                 "touchpoints_before": draw["lmt_touchpoints_before"],
                 "touchpoints_after": draw["lmt_touchpoints_after"],
@@ -196,7 +196,14 @@ def evaluate_migration_point(
         newcomer_own_income_b=c2["newcomer_inc_b"],
         cpi=src["cpi"].central,
         meb_rate=draw["meb_rate"],
-        fiscal_closure={"tax_cut_share": 0.0, "debt_repay_share": 1.0, "spending_share": 0.0},
+        real_borrowing_rate=inputs["assumptions"]["real_borrowing_rate"].central,
+        offshore_debt_share=inputs["assumptions"]["offshore_debt_share"].central,
+        debt_deferral_years=inputs["assumptions"]["debt_deferral_years"].central,
+        fiscal_closure={
+            "tax_cut_share": inputs["policy"]["fiscal_closure_tax_cut_share"].central,
+            "debt_repay_share": inputs["policy"]["fiscal_closure_debt_repay_share"].central,
+            "spending_share": inputs["policy"]["fiscal_closure_spending_share"].central,
+        },
         discount_rates=disc_rates,
     )
     ftg["micro_diagnostics"] = {
@@ -254,7 +261,7 @@ def run_migration_package(*, root: Path = ROOT, draws: int = CORE_MC_DRAWS) -> d
         correlations=correlations,
         draws=draws,
         seed=CORE_MC_SEED,
-        stability_seeds=(CORE_MC_SEED + 1, CORE_MC_SEED + 100),
+        stability_seeds=CORE_MC_STABILITY_SEEDS,
     )
 
     def _eval_subset(disabled: set[str]) -> tuple[float, float, list[float]]:
@@ -295,6 +302,7 @@ def run_migration_package(*, root: Path = ROOT, draws: int = CORE_MC_DRAWS) -> d
             "conventions": {k: b.to_dict() for k, b in inputs["conventions"].items()},
             "sourced": {k: b.to_dict() for k, b in inputs["sourced"].items()},
             "assumptions": {k: b.to_dict() for k, b in inputs["assumptions"].items()},
+            "policy": {k: b.to_dict() for k, b in inputs["policy"].items()},
             "dropped_legacy_parameters": DROPPED_LEGACY_PARAMETERS,
         },
         "hand_coded_report": [
