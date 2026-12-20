@@ -801,31 +801,55 @@ def _run_ndis_package_via_template(config: dict) -> dict:
 
     emtr_s2, long_run_s1 = _load_ndis_emtr_and_long_run(reg, src, ass)
 
-    return {
-        "template_id": TEMPLATE_ID,
-        "horizon_years": horizon,
-        "discount_rates": CORE_DISCOUNT_RATES,
-        "flow_ids": [m["id"] for m in reg if m["clause_unit"] not in disabled],
-        "budget_impact": main_res["budget_impact"],
-        "economic_impact": main_res["economic_impact"],
-        "per_clause": {
-            "clauses": clauses_out,
-            "interaction_residual_gni_b": inter_res,
-        },
-        "micro_diagnostics": {
-            "delivery_costs_10yr_nom_b": deliv_10yr_b,
-            "delivery_inputs_provenance": {k: v.to_dict() for k, v in delivery_inputs.items()},
-            "delivery_reconciliation_step": deliv_step,
-            "delivery_allocation_note": (
-                "Admin and tribunal costs are allocated proportionally to each active clause's gross saving share; "
-                "note that Schedule 4 (direct-pay / provider registration) likely triggers fewer participant functional "
-                "assessments than Schedules 1-3 (simplification flagged until clause-level operational counts are available)."
-            ),
-            "emtr_and_notches_schedule_2": emtr_s2,
-            "long_run_side_line_schedule_1": long_run_s1,
-        },
-        "closures": main_res["closures"],
+    unified = dict(base_out)
+    unified.update(
+        {
+            "template_id": TEMPLATE_ID,
+            "horizon_years": horizon,
+            "discount_rates": list(CORE_DISCOUNT_RATES),
+            "flow_ids": [m["id"] for m in reg if m["clause_unit"] not in disabled],
+            "budget_impact": main_res["budget_impact"],
+            "economic_impact": main_res["economic_impact"],
+            "per_clause": {
+                "clauses": clauses_out,
+                "interaction_residual_gni_b": inter_res,
+            },
+            "micro_diagnostics": {
+                "delivery_costs_10yr_nom_b": deliv_10yr_b,
+                "delivery_inputs_provenance": {k: v.to_dict() for k, v in delivery_inputs.items()},
+                "delivery_reconciliation_step": deliv_step,
+                "delivery_allocation_note": (
+                    "Admin and tribunal costs are allocated proportionally to each active clause's gross saving share; "
+                    "note that Schedule 4 (direct-pay / provider registration) likely triggers fewer participant functional "
+                    "assessments than Schedules 1-3 (simplification flagged until clause-level operational counts are available)."
+                ),
+                "emtr_and_notches_schedule_2": emtr_s2,
+                "long_run_side_line_schedule_1": long_run_s1,
+            },
+            "closures": main_res["closures"],
+        }
+    )
+    return unified
+
+
+def build_unified_ndis_output() -> dict:
+    """
+    Single canonical NDIS output path (Run 2b): runs `spending_change` both without
+    delivery costs (primary regression baseline) and with sourced NDIA/ART delivery
+    costs, returning one unified JSON-serialisable dict for `data/ndis_model_output.json`.
+    """
+    base_tpl = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": False})
+    deliv_tpl = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": True})
+    base_tpl["micro_diagnostics"]["delivery_costs_10yr_nom_b"] = deliv_tpl["micro_diagnostics"]["delivery_costs_10yr_nom_b"]
+    base_tpl["micro_diagnostics"]["delivery_inputs_provenance"] = deliv_tpl["micro_diagnostics"]["delivery_inputs_provenance"]
+    base_tpl["micro_diagnostics"]["delivery_reconciliation_step"] = deliv_tpl["micro_diagnostics"]["delivery_reconciliation_step"]
+    base_tpl["with_delivery_costs"] = {
+        "budget_impact": deliv_tpl["budget_impact"],
+        "economic_impact": deliv_tpl["economic_impact"],
+        "per_clause": deliv_tpl["per_clause"],
+        "closures": deliv_tpl["closures"],
     }
+    return base_tpl
 
 
 def _default_generic_reemployment() -> tuple[Band, Band]:

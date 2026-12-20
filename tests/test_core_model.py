@@ -37,6 +37,17 @@ def test_ndis_model_output_validates_both_headlines():
     assert payload["inputs"]["sourced_count"] >= 20
     assert payload["inputs"]["convention_count"] >= 4
     assert payload["inputs"]["assumption_count"] <= 20
+    # Verify single unified on-disk output contains all Run 2b template results
+    assert payload["template_id"] == "spending_change"
+    assert "gni_npv_7pct_mc_correlated" in payload["economic_impact"]
+    assert "gni_npv_7pct_mc_uncorrelated" in payload["economic_impact"]
+    assert payload["per_clause"]["clauses"]
+    md = payload["micro_diagnostics"]
+    assert "emtr_and_notches_schedule_2" in md
+    assert "long_run_side_line_schedule_1" in md
+    assert "delivery_inputs_provenance" in md
+    assert "delivery_reconciliation_step" in md
+    assert "with_delivery_costs" in payload
 
 
 def test_convention_verified_from_oia_pdfs():

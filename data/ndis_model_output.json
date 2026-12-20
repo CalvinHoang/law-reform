@@ -1019,7 +1019,23 @@
         "variance_share_pct": 0.0
       }
     ],
-    "assumption_variance_share_pct": 40.0
+    "assumption_variance_share_pct": 40.0,
+    "gni_npv_7pct_mc_uncorrelated": {
+      "p10": 1.528,
+      "p50": 5.4,
+      "central": 5.949,
+      "p90": 9.194
+    },
+    "gni_npv_7pct_mc_correlated": {
+      "p10": 0.322,
+      "p50": 5.156,
+      "central": 5.949,
+      "p90": 8.936
+    },
+    "declared_correlations_used": {
+      "spillover_carer": 0.75,
+      "cohort_spillover": 0.55
+    }
   },
   "tax_cut_sensitivity": {
     "note": "Sensitivity only: frozen NDIS v7 Bill enacts no tax-cut schedule.",
@@ -3016,6 +3032,805 @@
           "no_source_reason": "Timing of future fiscal consolidation / tax-rate adjustment is a macroeconomic policy judgement."
         }
       }
+    }
+  },
+  "template_id": "spending_change",
+  "horizon_years": 10,
+  "discount_rates": [
+    0.03,
+    0.07,
+    0.1
+  ],
+  "flow_ids": [
+    "ndis_sch1_early_intervention",
+    "ndis_sch2_scope_parity_outcome_gates",
+    "ndis_sch2_means_testing",
+    "ndis_sch3_sil_casemix",
+    "ndis_sch4_direct_pay_pricing",
+    "ndis_sch5_review_and_iga_authority",
+    "ndis_sch6_transitional_safeguards"
+  ],
+  "per_clause": {
+    "clauses": [
+      {
+        "clause_unit": "Schedule 1",
+        "budget_10yr_net_nom_b": 4.877,
+        "gni_npv_7pct_central_b": 0.587,
+        "gni_npv_7pct_mc": {
+          "p10": 0.02,
+          "p50": 0.506,
+          "central": 0.587,
+          "p90": 0.889
+        },
+        "losers": [
+          {
+            "group": "Mild/moderate developmental-delay entrants",
+            "class": "can_adjust"
+          }
+        ]
+      },
+      {
+        "clause_unit": "Schedule 2 (Items 11, 13-15)",
+        "budget_10yr_net_nom_b": 4.368,
+        "gni_npv_7pct_central_b": 0.594,
+        "gni_npv_7pct_mc": {
+          "p10": 0.035,
+          "p50": 0.516,
+          "central": 0.594,
+          "p90": 0.89
+        },
+        "losers": [
+          {
+            "group": "Non-core lifestyle support providers",
+            "class": "rent"
+          }
+        ]
+      },
+      {
+        "clause_unit": "Schedule 2 (Items 7-10, 12)",
+        "budget_10yr_net_nom_b": 7.708,
+        "gni_npv_7pct_central_b": 1.018,
+        "gni_npv_7pct_mc": {
+          "p10": 0.055,
+          "p50": 0.883,
+          "central": 1.018,
+          "p90": 1.53
+        },
+        "losers": [
+          {
+            "group": "High-income participant households",
+            "class": "can_adjust"
+          }
+        ]
+      },
+      {
+        "clause_unit": "Schedule 3",
+        "budget_10yr_net_nom_b": 16.461,
+        "gni_npv_7pct_central_b": 2.175,
+        "gni_npv_7pct_mc": {
+          "p10": 0.117,
+          "p50": 1.885,
+          "central": 2.175,
+          "p90": 3.267
+        },
+        "losers": [
+          {
+            "group": "High-margin SIL providers",
+            "class": "rent"
+          },
+          {
+            "group": "Complex SIL participants",
+            "class": "cannot_adjust"
+          }
+        ]
+      },
+      {
+        "clause_unit": "Schedule 4",
+        "budget_10yr_net_nom_b": 11.583,
+        "gni_npv_7pct_central_b": 1.575,
+        "gni_npv_7pct_mc": {
+          "p10": 0.094,
+          "p50": 1.368,
+          "central": 1.575,
+          "p90": 2.36
+        },
+        "losers": [
+          {
+            "group": "Plan managers & support coordinators",
+            "class": "rent"
+          }
+        ]
+      }
+    ],
+    "interaction_residual_gni_b": 0.0
+  },
+  "micro_diagnostics": {
+    "delivery_costs_10yr_nom_b": 2.6981,
+    "delivery_inputs_provenance": {
+      "admin_cost_per_assessment_aud": {
+        "low": 532.404309,
+        "central": 887.340516,
+        "high": 1419.744825,
+        "unit": "AUD_per_assessment",
+        "provenance": {
+          "kind": "derived",
+          "formula": "multiply",
+          "inputs": [
+            {
+              "kind": "derived",
+              "formula": "divide",
+              "inputs": [
+                {
+                  "kind": "derived",
+                  "formula": "subtract",
+                  "inputs": [
+                    {
+                      "kind": "sourced",
+                      "source_id": "ndia_annual_report_2024_25",
+                      "source_sha256": "15a39b62edf667b11069c726b041c15372ac372cecfd3a7bec67ee458b1ea889",
+                      "reference_period": "2025-06-30",
+                      "location": {
+                        "type": "regex",
+                        "pattern": "Total expenses\\s+([\\d,]+)\\s+43,978,581",
+                        "scale": 1000.0
+                      },
+                      "quoted_figure": "Total expenses 48,976,626 43,978,581"
+                    },
+                    {
+                      "kind": "sourced",
+                      "source_id": "ndia_annual_report_2024_25",
+                      "source_sha256": "15a39b62edf667b11069c726b041c15372ac372cecfd3a7bec67ee458b1ea889",
+                      "reference_period": "2025-06-30",
+                      "location": {
+                        "type": "regex",
+                        "pattern": "Participant plan expenses\\s+1\\.1G\\s+([\\d,]+)\\s+41,845,657",
+                        "scale": 1000.0
+                      },
+                      "quoted_figure": "Participant plan expenses 1.1G 46,352,178 41,845,657"
+                    }
+                  ]
+                },
+                {
+                  "kind": "sourced",
+                  "source_id": "ndia_annual_report_2024_25",
+                  "source_sha256": "15a39b62edf667b11069c726b041c15372ac372cecfd3a7bec67ee458b1ea889",
+                  "reference_period": "2025-06-30",
+                  "location": {
+                    "type": "regex",
+                    "pattern": "([\\d,]+)\\s+participants\\."
+                  },
+                  "quoted_figure": "739,414 participants."
+                }
+              ]
+            },
+            {
+              "kind": "assumption",
+              "name": "ndia_assessment_share_of_annual_admin",
+              "source_class": "generic_prior",
+              "expires": "2028-06-30",
+              "rationale": "Share of annual NDIA operating cost per participant attributable to a functional reassessment.",
+              "no_source_reason": "NDIA financial statements report aggregate operating costs and do not publish unit reassessment cost."
+            }
+          ]
+        }
+      },
+      "annual_assessments_count": {
+        "low": 59153.12,
+        "central": 88729.68,
+        "high": 133094.52,
+        "unit": "assessments_per_year",
+        "provenance": {
+          "kind": "derived",
+          "formula": "multiply",
+          "inputs": [
+            {
+              "kind": "sourced",
+              "source_id": "ndia_annual_report_2024_25",
+              "source_sha256": "15a39b62edf667b11069c726b041c15372ac372cecfd3a7bec67ee458b1ea889",
+              "reference_period": "2025-06-30",
+              "location": {
+                "type": "regex",
+                "pattern": "([\\d,]+)\\s+participants\\."
+              },
+              "quoted_figure": "739,414 participants."
+            },
+            {
+              "kind": "assumption",
+              "name": "ndia_reform_annual_reassessment_share",
+              "source_class": "generic_prior",
+              "expires": "2028-06-30",
+              "rationale": "Annual share of active participants undergoing additional reform-triggered functional assessments.",
+              "no_source_reason": "Statutory reassessment cadence under Schedules 1-3 depends on operational Rules not yet gazetted."
+            }
+          ]
+        }
+      },
+      "tribunal_cost_per_case_aud": {
+        "low": 4505.08346,
+        "central": 4505.08346,
+        "high": 4505.08346,
+        "unit": "AUD_per_case",
+        "provenance": {
+          "kind": "derived",
+          "formula": "divide",
+          "inputs": [
+            {
+              "kind": "sourced",
+              "source_id": "art_annual_report_2025_26",
+              "source_sha256": "90b52ce6795d2026bcfabdc909380ea166d9fc1a50765d820d87a91d34e65e44",
+              "reference_period": "2026-06-30",
+              "location": {
+                "type": "regex",
+                "pattern": "Total expenses for Program 1\\.1\\s+283,570\\s+([\\d,]+)",
+                "scale": 1000.0
+              },
+              "quoted_figure": "Total expenses for Program 1.1 283,570 296,885"
+            },
+            {
+              "kind": "sourced",
+              "source_id": "art_annual_report_2025_26",
+              "source_sha256": "90b52ce6795d2026bcfabdc909380ea166d9fc1a50765d820d87a91d34e65e44",
+              "reference_period": "2026-06-30",
+              "location": {
+                "type": "regex",
+                "pattern": "Applications finalised\\s+([\\d,]+)\\s+Complaints per"
+              },
+              "quoted_figure": "Applications finalised 65,900\nComplaints per"
+            }
+          ]
+        }
+      },
+      "tribunal_review_volume": {
+        "low": 2337.75,
+        "central": 4675.5,
+        "high": 7480.8,
+        "unit": "cases_per_year",
+        "provenance": {
+          "kind": "derived",
+          "formula": "multiply",
+          "inputs": [
+            {
+              "kind": "sourced",
+              "source_id": "art_annual_report_2025_26",
+              "source_sha256": "90b52ce6795d2026bcfabdc909380ea166d9fc1a50765d820d87a91d34e65e44",
+              "reference_period": "2026-06-30",
+              "location": {
+                "type": "regex",
+                "pattern": "jurisdictional area\\s+([\\d,]+)\\s+lodgements\\s+8,082\\s+finalisations"
+              },
+              "quoted_figure": "jurisdictional area\n9,351\nlodgements\n8,082\nfinalisations"
+            },
+            {
+              "kind": "assumption",
+              "name": "art_ndis_reform_surge_share",
+              "source_class": "generic_prior",
+              "expires": "2028-06-30",
+              "rationale": "Incremental ART NDIS review volume triggered by eligibility, means-test and SIL reforms.",
+              "no_source_reason": "Post-reform ART appeal surge is unobserved prior to enactment; anchored to 2025-26 ART NDIS lodgements."
+            }
+          ]
+        }
+      },
+      "delivery_delay_failure_factor": {
+        "low": 0.01,
+        "central": 0.03,
+        "high": 0.08,
+        "unit": "share_of_gross_saving",
+        "provenance": {
+          "kind": "assumption",
+          "name": "ndis_delivery_delay_failure_factor",
+          "source_class": "generic_prior",
+          "expires": "2028-06-30",
+          "rationale": "Implementation delay and delivery-leakage band for major statutory rollouts (ANAO benchmark).",
+          "no_source_reason": "No pre-enactment observation of implementation slippage exists for this Bill."
+        }
+      }
+    },
+    "delivery_reconciliation_step": {
+      "step": "delivery_costs_admin_tribunal_delay",
+      "from_npv7_b": 5.949,
+      "to_npv7_b": 5.443,
+      "delta_b": -0.506,
+      "independent_direct_fiscal_pv_b": -0.485,
+      "residual_b": -0.021
+    },
+    "delivery_allocation_note": "Admin and tribunal costs are allocated proportionally to each active clause's gross saving share; note that Schedule 4 (direct-pay / provider registration) likely triggers fewer participant functional assessments than Schedules 1-3 (simplification flagged until clause-level operational counts are available).",
+    "emtr_and_notches_schedule_2": {
+      "base_income_tax_mtr": 0.32,
+      "support_spending_aud": 40275.14,
+      "taper_band_aud": [
+        165000.0,
+        220000.0
+      ],
+      "extra_emtr_from_taper": 0.090909,
+      "max_continuous_emtr": 0.410909,
+      "notch_incomes_aud": [
+        220000.0,
+        275000.0,
+        330000.0
+      ],
+      "notch_drops_aud": [
+        5068.78,
+        6041.27,
+        4027.51
+      ],
+      "max_notch_drop_aud": 6041.27,
+      "rule_source": "reforms/package/01_rule_means_testing_2027.md (Section 6)",
+      "non_exempt_plan_share": {
+        "low": 0.7,
+        "central": 0.85,
+        "high": 1.0,
+        "unit": "share_of_participant_plan",
+        "provenance": {
+          "kind": "assumption",
+          "name": "s2_non_exempt_plan_share",
+          "source_class": "generic_prior",
+          "expires": "2028-06-30",
+          "rationale": "Share of a typical non-SIL participant's annual plan subject to Schedule 2 co-payment (excluding s 5 exempt SDA, safety-critical Capital AT/Home Mods, and Tier 5 clinical supports).",
+          "no_source_reason": "NDIA public tables do not disaggregate individual non-SIL plans into s 5 exempt capital/clinical vs non-exempt supports."
+        }
+      },
+      "full_non_sil_plan_sensitivity": {
+        "base_income_tax_mtr": 0.32,
+        "support_spending_aud": 47382.52,
+        "taper_band_aud": [
+          165000.0,
+          220000.0
+        ],
+        "extra_emtr_from_taper": 0.090909,
+        "max_continuous_emtr": 0.410909,
+        "notch_incomes_aud": [
+          220000.0,
+          275000.0,
+          330000.0
+        ],
+        "notch_drops_aud": [
+          6845.63,
+          7107.38,
+          4738.25
+        ],
+        "max_notch_drop_aud": 7107.38
+      },
+      "household_income_distribution_note": "NDIA does not publish participant household income distributions; EMTR and notch sizes are computed for a typical non-SIL participant's non-exempt support spending (primary: non_sil_avg_payment_aud x s2_non_exempt_plan_share; sensitivity: 100% full non-SIL plan), not participant counts per income band."
+    },
+    "long_run_side_line_schedule_1": {
+      "clause_unit": "Schedule 1",
+      "tags": [
+        "early_intervention",
+        "human_capital"
+      ],
+      "lifetime_horizon_years": 60,
+      "discount_schedule": "OIA_declining_over_30y",
+      "evidence_grade": "D",
+      "sign_label": "sign unknown",
+      "npv_oia_declining_low_b": -1.104,
+      "npv_oia_declining_central_b": 0.441,
+      "npv_oia_declining_high_b": 2.207,
+      "included_in_10yr_headline": false
+    }
+  },
+  "with_delivery_costs": {
+    "budget_impact": {
+      "convention": "Charter of Budget Honesty (static + direct behavioural; no MEB or growth effects)",
+      "central": {
+        "cth_nom_saving_b": [
+          0.0,
+          1.7395,
+          4.4371,
+          5.7219,
+          6.4947,
+          6.8903,
+          7.3097,
+          7.7543,
+          8.2255,
+          8.7251
+        ],
+        "state_nom_spillover_b": [
+          -0.0,
+          -0.474,
+          -1.1693,
+          -1.5004,
+          -1.6996,
+          -1.8016,
+          -1.9097,
+          -2.0242,
+          -2.1457,
+          -2.2744
+        ],
+        "net_fiscal_nom_saving_b": [
+          0.0,
+          1.2655,
+          3.2678,
+          4.2215,
+          4.7951,
+          5.0887,
+          5.4,
+          5.7301,
+          6.0798,
+          6.4507
+        ],
+        "cth_real_saving_b": [
+          0.0,
+          1.6971,
+          4.2233,
+          5.3134,
+          5.8839,
+          6.09,
+          6.3031,
+          6.5234,
+          6.7511,
+          6.9864
+        ],
+        "state_real_spillover_b": [
+          -0.0,
+          -0.4624,
+          -1.113,
+          -1.3933,
+          -1.5398,
+          -1.5924,
+          -1.6467,
+          -1.7029,
+          -1.7611,
+          -1.8212
+        ],
+        "net_fiscal_real_saving_b": [
+          0.0,
+          1.2346,
+          3.1103,
+          3.9201,
+          4.3441,
+          4.4977,
+          4.6564,
+          4.8205,
+          4.99,
+          5.1653
+        ],
+        "forward_estimates_4yr_cth_nom_b": 11.899,
+        "forward_estimates_4yr_net_nom_b": 8.755,
+        "ten_year_cth_nom_b": 57.298,
+        "ten_year_net_nom_b": 42.299,
+        "ten_year_net_real_b": 36.739,
+        "npv_net_fiscal_real_7pct_b": 23.748
+      },
+      "ten_year_net_nom_mc": {
+        "p10": 42.299,
+        "p50": 42.299,
+        "central": 42.299,
+        "p90": 42.299
+      }
+    },
+    "economic_impact": {
+      "metric": "GNI per existing resident (SNA boundary; non-market welfare reported separately)",
+      "default_use_of_funds": "debt_repayment",
+      "central": {
+        "meb_term_b": [
+          0.0,
+          0.3386,
+          0.8531,
+          1.0752,
+          1.1915,
+          1.2336,
+          1.2771,
+          1.3221,
+          1.3686,
+          1.4167
+        ],
+        "offshore_interest_gain_b": [
+          0.0,
+          0.0108,
+          0.038,
+          0.0723,
+          0.1103,
+          0.1497,
+          0.1904,
+          0.2326,
+          0.2763,
+          0.3215
+        ],
+        "realloc_term_b": [
+          0.0,
+          0.0205,
+          0.0593,
+          0.0746,
+          0.0827,
+          0.0856,
+          0.0885,
+          0.0916,
+          0.0948,
+          0.0981
+        ],
+        "transition_loss_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "carer_term_b": [
+          0.0,
+          0.1295,
+          0.3116,
+          0.3901,
+          0.4311,
+          0.4459,
+          0.4611,
+          0.4768,
+          0.4931,
+          0.5099
+        ],
+        "gni_level_delta_b": [
+          0.0,
+          0.2405,
+          0.6388,
+          0.832,
+          0.9533,
+          1.023,
+          1.095,
+          1.1696,
+          1.2466,
+          1.3264
+        ],
+        "gni_per_existing_resident_aud": [
+          0.0,
+          8.59,
+          22.82,
+          29.72,
+          34.06,
+          36.55,
+          39.12,
+          41.78,
+          44.54,
+          47.39
+        ],
+        "net_debt_delta_b": [
+          -0.0,
+          -1.2346,
+          -3.1103,
+          -3.9201,
+          -4.3441,
+          -4.4977,
+          -4.6564,
+          -4.8205,
+          -4.99,
+          -5.1653
+        ],
+        "welfare_non_market_b": [
+          -0.0,
+          -0.0694,
+          -0.1669,
+          -0.209,
+          -0.231,
+          -0.2389,
+          -0.247,
+          -0.2554,
+          -0.2642,
+          -0.2732
+        ],
+        "delta_headcount_cut": [
+          0.0,
+          21395.5,
+          31848.8,
+          13742.7,
+          7192.8,
+          2598.9,
+          2686.7,
+          2777.3,
+          2869.8,
+          2967.6
+        ],
+        "annual_attrition": [
+          139106.5,
+          139106.5,
+          134613.4,
+          127925.2,
+          125039.2,
+          123528.7,
+          122983.0,
+          122418.8,
+          121835.5,
+          121232.9
+        ],
+        "newly_displaced_workers": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "npv_real_3pct_b": 6.986,
+        "npv_real_7pct_b": 5.443,
+        "npv_real_10pct_b": 4.564
+      },
+      "gni_npv_7pct_mc": {
+        "p10": 1.731,
+        "p50": 5.419,
+        "central": 5.443,
+        "p90": 8.686
+      },
+      "uncertainty_by_input": [
+        {
+          "input": "meb_rate",
+          "kind": "sourced_range",
+          "npv7_at_low_b": 1.994,
+          "npv7_at_high_b": 8.124,
+          "swing_b": 6.13,
+          "variance_share_pct": 71.8
+        },
+        {
+          "input": "carer_penalty_rate",
+          "kind": "assumption",
+          "npv7_at_low_b": 6.539,
+          "npv7_at_high_b": 4.009,
+          "swing_b": 2.53,
+          "variance_share_pct": 12.2
+        },
+        {
+          "input": "new_use_productivity_ratio",
+          "kind": "assumption",
+          "npv7_at_low_b": 4.329,
+          "npv7_at_high_b": 6.556,
+          "swing_b": 2.227,
+          "variance_share_pct": 9.5
+        },
+        {
+          "input": "debt_deferral_years",
+          "kind": "assumption",
+          "npv7_at_low_b": 6.027,
+          "npv7_at_high_b": 4.655,
+          "swing_b": 1.372,
+          "variance_share_pct": 3.6
+        },
+        {
+          "input": "real_borrowing_rate",
+          "kind": "assumption",
+          "npv7_at_low_b": 5.117,
+          "npv7_at_high_b": 6.103,
+          "swing_b": 0.986,
+          "variance_share_pct": 1.9
+        },
+        {
+          "input": "offshore_debt_share",
+          "kind": "assumption",
+          "npv7_at_low_b": 5.082,
+          "npv7_at_high_b": 5.803,
+          "swing_b": 0.721,
+          "variance_share_pct": 1.0
+        },
+        {
+          "input": "normal_turnover_rate",
+          "kind": "sourced_range",
+          "npv7_at_low_b": 5.443,
+          "npv7_at_high_b": 5.443,
+          "swing_b": 0.0,
+          "variance_share_pct": 0.0
+        }
+      ],
+      "assumption_variance_share_pct": 28.2,
+      "gni_npv_7pct_mc_uncorrelated": {
+        "p10": 1.145,
+        "p50": 4.759,
+        "central": 5.443,
+        "p90": 8.585
+      },
+      "gni_npv_7pct_mc_correlated": {
+        "p10": -0.008,
+        "p50": 4.678,
+        "central": 5.443,
+        "p90": 8.254
+      },
+      "declared_correlations_used": {
+        "spillover_carer": 0.75,
+        "cohort_spillover": 0.55
+      }
+    },
+    "per_clause": {
+      "clauses": [
+        {
+          "clause_unit": "Schedule 1",
+          "budget_10yr_net_nom_b": 4.598,
+          "gni_npv_7pct_central_b": 0.54,
+          "gni_npv_7pct_mc": {
+            "p10": -0.011,
+            "p50": 0.46,
+            "central": 0.54,
+            "p90": 0.823
+          },
+          "losers": [
+            {
+              "group": "Mild/moderate developmental-delay entrants",
+              "class": "can_adjust"
+            }
+          ]
+        },
+        {
+          "clause_unit": "Schedule 2 (Items 11, 13-15)",
+          "budget_10yr_net_nom_b": 4.101,
+          "gni_npv_7pct_central_b": 0.543,
+          "gni_npv_7pct_mc": {
+            "p10": 0.001,
+            "p50": 0.466,
+            "central": 0.543,
+            "p90": 0.821
+          },
+          "losers": [
+            {
+              "group": "Non-core lifestyle support providers",
+              "class": "rent"
+            }
+          ]
+        },
+        {
+          "clause_unit": "Schedule 2 (Items 7-10, 12)",
+          "budget_10yr_net_nom_b": 7.248,
+          "gni_npv_7pct_central_b": 0.933,
+          "gni_npv_7pct_mc": {
+            "p10": -0.001,
+            "p50": 0.801,
+            "central": 0.933,
+            "p90": 1.414
+          },
+          "losers": [
+            {
+              "group": "High-income participant households",
+              "class": "can_adjust"
+            }
+          ]
+        },
+        {
+          "clause_unit": "Schedule 3",
+          "budget_10yr_net_nom_b": 15.478,
+          "gni_npv_7pct_central_b": 1.992,
+          "gni_npv_7pct_mc": {
+            "p10": -0.003,
+            "p50": 1.711,
+            "central": 1.992,
+            "p90": 3.02
+          },
+          "losers": [
+            {
+              "group": "High-margin SIL providers",
+              "class": "rent"
+            },
+            {
+              "group": "Complex SIL participants",
+              "class": "cannot_adjust"
+            }
+          ]
+        },
+        {
+          "clause_unit": "Schedule 4",
+          "budget_10yr_net_nom_b": 10.874,
+          "gni_npv_7pct_central_b": 1.438,
+          "gni_npv_7pct_mc": {
+            "p10": 0.004,
+            "p50": 1.236,
+            "central": 1.438,
+            "p90": 2.178
+          },
+          "losers": [
+            {
+              "group": "Plan managers & support coordinators",
+              "class": "rent"
+            }
+          ]
+        }
+      ],
+      "interaction_residual_gni_b": -0.003
+    },
+    "closures": {
+      "fiscal_closure_ok": true,
+      "resource_closure_ok": true,
+      "output_closure_ok": true
     }
   }
 }
