@@ -22,6 +22,7 @@ and (c) Federal Register of Legislation identifiers (e.g. C2026C00522).
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import json
 import re
 import sys
@@ -59,6 +60,7 @@ FORMATS = {
     "pct4": lambda v: f"{v:.4f}%",
     "spct2": lambda v: _signed(round(v, 2), f"{abs(v):.2f}%"),
     "raw": str,
+    "date": lambda v: f"{date.fromordinal(int(v)).day} {date.fromordinal(int(v)):%B %Y}",
 }
 
 ALLOWED_NUMBER_PATTERNS = (
