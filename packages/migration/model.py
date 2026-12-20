@@ -2,9 +2,10 @@
 Migration Reform Package Runner (`packages/migration/model.py`)
 ===============================================================
 Follows Run 3 Step 5 end-to-end:
-  - Composes ONLY `core/templates/compliance_burden.py`, `core/blocks/flows_to_gni.py`,
-    `core/blocks/behavioural_ramp.py`, `core/blocks/monte_carlo.py`, and
-    `core/blocks/per_clause.py` plus explicitly registered `CLAUSE_SAVING_FUNCS`.
+  - Composes ONLY `core/templates/compliance_burden.py` and the general blocks
+    `population_flows` (Schedule 2), `capacity_congestion` (Schedule 3), `clause_flows`,
+    `flows_to_gni`, `behavioural_ramp`, `monte_carlo` and `per_clause`, plus the one
+    registered clause-saving function (Tier-1 nomination count).
   - Nothing in `core/` names migration.
   - Emits one single results file (`packages/migration/results.json`) with:
       * Budget impact (Ledger A) and Economic impact (Ledger B) strictly separate,
@@ -26,9 +27,12 @@ if str(ROOT) not in sys.path:
 
 from core.blocks import AUD_PER_BILLION, CORE_MC_STABILITY_SEEDS  # noqa: E402
 from core.blocks.behavioural_ramp import compute_behavioural_ramp  # noqa: E402
+from core.blocks.capacity_congestion import compute_capacity_congestion  # noqa: E402
+from core.blocks.clause_flows import combine_clause_flows  # noqa: E402
 from core.blocks.flows_to_gni import compute_flows_to_gni  # noqa: E402
 from core.blocks.monte_carlo import run_monte_carlo  # noqa: E402
 from core.blocks.per_clause import run_per_clause_loo_cached  # noqa: E402
+from core.blocks.population_flows import compute_population_flows  # noqa: E402
 from core.templates.base import CORE_HORIZON_YEARS, CORE_MC_DRAWS, CORE_MC_SEED  # noqa: E402
 from core.templates.compliance_burden import run_compliance_burden  # noqa: E402
 from packages.migration.config import (  # noqa: E402
@@ -38,7 +42,9 @@ from packages.migration.config import (  # noqa: E402
 )
 
 # Kept on one line: the frozen recipe-rule test reads this registration line by line.
-CLAUSE_SAVING_FUNCS = ("build_clause1_lmt_entities", "build_clause2_annual_flows", "build_clause3_housing_flows")
+CLAUSE_SAVING_FUNCS = ("build_clause1_lmt_entities",)
+
+FLOW_KEYS = ["fiscal_nom_b", "output_b", "labour_b", "own_income_b", "population_delta"]
 
 
 def build_clause1_lmt_entities(arr_temp_skilled: float, tier1_share: float) -> float:
@@ -46,59 +52,30 @@ def build_clause1_lmt_entities(arr_temp_skilled: float, tier1_share: float) -> f
     return arr_temp_skilled * tier1_share
 
 
-def build_clause2_annual_flows(
-    *,
-    skilled_delta: float,
-    temp_reduction: float,
-    fiscal_per_skilled_aud: float,
-    fiscal_saved_per_temp_aud: float,
-    parent_count: float,
-    parent_bond_aud: float,
-    complementarity_per_skilled_aud: float,
-    newcomer_avg_earnings_aud: float,
-    ramp_path: list[float],
-) -> dict[str, list[float]]:
-    """
-    Registered clause-saving helper (zero discounting, zero sampling, zero DWL):
-    compute annual steady-state-ramped flows for Schedule 2 (skilled rebalance + parent bond).
-    """
-    steady_fiscal_b = (
-        skilled_delta * fiscal_per_skilled_aud
-        + temp_reduction * fiscal_saved_per_temp_aud
-        + parent_count * parent_bond_aud
-    ) / AUD_PER_BILLION
-    steady_labour_comp_b = (skilled_delta * complementarity_per_skilled_aud) / AUD_PER_BILLION
-    steady_newcomer_inc_b = (skilled_delta * newcomer_avg_earnings_aud) / AUD_PER_BILLION
-    steady_pop_delta = skilled_delta - temp_reduction
-    return {
-        "fiscal_nom_b": [steady_fiscal_b * w for w in ramp_path],
-        "labour_comp_b": [steady_labour_comp_b * w for w in ramp_path],
-        "newcomer_inc_b": [steady_newcomer_inc_b * w for w in ramp_path],
-        "pop_delta": [steady_pop_delta * w for w in ramp_path],
-    }
-
-
-def build_clause3_housing_flows(
-    *,
-    nom_total_base: float,
-    dwelling_capacity: float,
-    skilled_delta: float,
-    temp_reduction: float,
-    congestion_cost_per_excess_aud: float,
-    ramp_path: list[float],
-) -> dict[str, list[float]]:
-    """
-    Registered clause-saving helper (zero discounting, zero sampling, zero DWL):
-    compute annual existing-resident housing congestion relief from s 85A capacity trigger.
-    """
-    base_excess = max(0.0, nom_total_base - dwelling_capacity)
-    post_nom = nom_total_base + skilled_delta - temp_reduction
-    post_excess = max(0.0, post_nom - dwelling_capacity)
-    excess_cut = max(0.0, base_excess - post_excess)
-    steady_relief_b = (excess_cut * congestion_cost_per_excess_aud) / AUD_PER_BILLION
-    return {
-        "congestion_relief_b": [steady_relief_b * w for w in ramp_path],
-    }
+def schedule2_cohorts(draw: dict[str, float], parent_contribution_aud: float) -> list[dict]:
+    """Schedule 2 as signed cohort changes for the general `population_flows` block (no arithmetic here)."""
+    return [
+        {
+            "name": "rebalanced_skilled_arrivals",
+            "persons": draw["skilled_rebalance_delta_persons"],
+            "net_fiscal_per_person_aud": draw["net_fiscal_gain_per_rebalanced_skilled_aud"],
+            "resident_spillover_per_person_aud": draw["existing_resident_complementarity_per_skilled_aud"],
+            "own_income_per_person_aud": draw["newcomer_avg_earnings_skilled_aud"],
+            "adds_to_population": True,
+        },
+        {
+            "name": "fewer_nonskilled_temporary_arrivals",
+            "persons": -draw["nonskilled_temp_reduction_persons"],
+            "net_fiscal_per_person_aud": -draw["net_fiscal_cost_saved_per_reduced_temp_aud"],
+            "adds_to_population": True,
+        },
+        {
+            "name": "parent_visa_contribution_payers",
+            "persons": draw["parent_visa_count"],
+            "net_fiscal_per_person_aud": parent_contribution_aud,
+            "adds_to_population": False,
+        },
+    ]
 
 
 def evaluate_migration_point(
@@ -125,6 +102,9 @@ def evaluate_migration_point(
     ramp_sr = min(draw["ramp_sr_share"], draw["ramp_lr_share"])
     ramp_path = compute_behavioural_ramp(ramp_sr, draw["ramp_lr_share"], horizon)
 
+    contributions: list[dict[str, list[float]]] = []
+    micro: dict[str, float] = {}
+
     # Schedule 1: Tier-1 LMT Exemption via compliance_burden recipe
     if c1_unit not in disabled:
         entities = build_clause1_lmt_entities(src["arr_temp_skilled"].central, draw["tier1_lmt_exempt_share"])
@@ -142,58 +122,49 @@ def evaluate_migration_point(
                 "meb_rate": draw["meb_rate"],
             }
         )
-        c1_fisc = cb_out["budget_impact"]["central"]["net_fiscal_nom_saving_b"]
         c1_priv = [cb_out["micro_diagnostics"]["private_compliance_saving_b"] for _ in range(horizon)]
-        c1_tp_delta = cb_out["micro_diagnostics"]["touchpoints_delta"]
-    else:
-        c1_fisc = [0.0 for _ in range(horizon)]
-        c1_priv = [0.0 for _ in range(horizon)]
-        c1_tp_delta = 0.0
+        contributions.append(
+            {"fiscal_nom_b": cb_out["budget_impact"]["central"]["net_fiscal_nom_saving_b"], "output_b": c1_priv}
+        )
+        micro["lmt_touchpoints_delta"] = cb_out["micro_diagnostics"]["touchpoints_delta"]
+        micro["clause1_private_saving_yr1_b"] = c1_priv[0]
 
-    # Schedule 2: Skilled Rebalance & Parent Fiscal Contribution
+    # Schedule 2: Skilled Rebalance & Parent Fiscal Contribution (general population_flows block)
     if c2_unit not in disabled:
-        c2 = build_clause2_annual_flows(
-            skilled_delta=draw["skilled_rebalance_delta_persons"],
-            temp_reduction=draw["nonskilled_temp_reduction_persons"],
-            fiscal_per_skilled_aud=draw["net_fiscal_gain_per_rebalanced_skilled_aud"],
-            fiscal_saved_per_temp_aud=draw["net_fiscal_cost_saved_per_reduced_temp_aud"],
-            parent_count=draw["parent_visa_count"],
-            parent_bond_aud=draw["parent_fiscal_bond_aud"],
-            complementarity_per_skilled_aud=draw["existing_resident_complementarity_per_skilled_aud"],
-            newcomer_avg_earnings_aud=draw["newcomer_avg_earnings_skilled_aud"],
+        pf = compute_population_flows(
+            cohorts=schedule2_cohorts(draw, draw["parent_fiscal_bond_aud"]),
             ramp_path=ramp_path,
         )
-    else:
-        c2 = {
-            "fiscal_nom_b": [0.0 for _ in range(horizon)],
-            "labour_comp_b": [0.0 for _ in range(horizon)],
-            "newcomer_inc_b": [0.0 for _ in range(horizon)],
-            "pop_delta": [0.0 for _ in range(horizon)],
-        }
+        contributions.append(
+            {
+                "fiscal_nom_b": pf["fiscal_nom_b"],
+                "labour_b": pf["resident_spillover_b"],
+                "own_income_b": pf["own_income_b"],
+                "population_delta": pf["population_delta"],
+            }
+        )
 
-    # Schedule 3: Formulaic Housing-Capacity Trigger (s 85A)
+    # Schedule 3: Formulaic Housing-Capacity Trigger (s 85A) (general capacity_congestion block)
     if c3_unit not in disabled:
-        c3 = build_clause3_housing_flows(
-            nom_total_base=src["nom_total_base"].central,
-            dwelling_capacity=draw["dwelling_capacity_nom"],
-            skilled_delta=draw["skilled_rebalance_delta_persons"],
-            temp_reduction=draw["nonskilled_temp_reduction_persons"],
-            congestion_cost_per_excess_aud=draw["housing_congestion_cost_per_excess_aud"],
+        cc = compute_capacity_congestion(
+            baseline_demand=src["nom_total_base"].central,
+            demand_change=draw["skilled_rebalance_delta_persons"] - draw["nonskilled_temp_reduction_persons"],
+            capacity=draw["dwelling_capacity_nom"],
+            cost_per_excess_unit_aud=draw["housing_congestion_cost_per_excess_aud"],
             ramp_path=ramp_path,
         )
-    else:
-        c3 = {"congestion_relief_b": [0.0 for _ in range(horizon)]}
+        contributions.append({"output_b": cc["relief_b"]})
+        micro["clause3_housing_relief_steady_b"] = cc["relief_b"][-1]
 
-    fiscal_total = [c1_fisc[t] + c2["fiscal_nom_b"][t] for t in range(horizon)]
-    output_total = [c1_priv[t] + c3["congestion_relief_b"][t] for t in range(horizon)]
+    tot = combine_clause_flows(contributions, keys=FLOW_KEYS, horizon=horizon)
 
     ftg = compute_flows_to_gni(
-        fiscal_saving_nom_b=fiscal_total,
-        existing_resident_output_delta_b=output_total,
-        labour_supply_delta_b=c2["labour_comp_b"],
-        population_delta=c2["pop_delta"],
+        fiscal_saving_nom_b=tot["fiscal_nom_b"],
+        existing_resident_output_delta_b=tot["output_b"],
+        labour_supply_delta_b=tot["labour_b"],
+        population_delta=tot["population_delta"],
         existing_residents=src["existing_residents"].central,
-        newcomer_own_income_b=c2["newcomer_inc_b"],
+        newcomer_own_income_b=tot["own_income_b"],
         cpi=src["cpi"].central,
         meb_rate=draw["meb_rate"],
         real_borrowing_rate=inputs["assumptions"]["real_borrowing_rate"].central,
@@ -206,13 +177,9 @@ def evaluate_migration_point(
         },
         discount_rates=disc_rates,
     )
-    ftg["micro_diagnostics"] = {
-        "lmt_touchpoints_delta": c1_tp_delta,
-        "clause1_private_saving_yr1_b": c1_priv[0],
-        "clause3_housing_relief_steady_b": c3["congestion_relief_b"][-1],
-        "newcomer_own_income_steady_b": c2["newcomer_inc_b"][-1],
-        "population_delta_steady_persons": c2["pop_delta"][-1],
-    }
+    micro["newcomer_own_income_steady_b"] = tot["own_income_b"][-1]
+    micro["population_delta_steady_persons"] = tot["population_delta"][-1]
+    ftg["micro_diagnostics"] = micro
     return ftg
 
 
@@ -306,16 +273,6 @@ def run_migration_package(*, root: Path = ROOT, draws: int = CORE_MC_DRAWS) -> d
             "dropped_legacy_parameters": DROPPED_LEGACY_PARAMETERS,
         },
         "hand_coded_report": [
-            {
-                "item": "build_clause2_annual_flows (cohort fiscal-balance & complementarity aggregator)",
-                "reason": "No general cohort-composition / demographic-flow recipe exists yet in core/templates/.",
-                "proposed_general_work": "Add a general cohort_composition / demographic_flow block (test-first) for multi-cohort fiscal + labour + population reforms.",
-            },
-            {
-                "item": "build_clause3_housing_flows (capacity-threshold congestion relief)",
-                "reason": "No general capacity-threshold externality block exists yet in core/blocks/.",
-                "proposed_general_work": "Add a general capacity_congestion block (test-first) for infrastructure/housing/environmental threshold externalities.",
-            },
             {
                 "item": "build_clause1_lmt_entities (single multiplication of arrivals x eligible share)",
                 "reason": "Packages cannot multiply two floats outside registered CLAUSE_SAVING_FUNCS; trivial eligibility scaling could be handled by a general scale/share block.",

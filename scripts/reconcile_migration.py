@@ -48,7 +48,8 @@ def build_reconciliation(new_payload: dict, inputs: dict) -> dict:
     Pure: reads the archived legacy model and runs the new model at the steps below,
     returns the reconciliation dict, and writes nothing.
     """
-    from packages.migration.model import build_clause2_annual_flows, evaluate_migration_point
+    from core.blocks.population_flows import compute_population_flows
+    from packages.migration.model import evaluate_migration_point, schedule2_cohorts
 
     legacy = _load_legacy_migration_module()
     s0 = legacy.SCENARIOS[0]
@@ -83,15 +84,8 @@ def build_reconciliation(new_payload: dict, inputs: dict) -> dict:
 
     # Step F2 (separate run): Rebase intake & fiscal parameters to SHA-256-hashed ABS
     # anchors and packages/migration/config.py assumptions, still under legacy ramp.
-    f2_c2 = build_clause2_annual_flows(
-        skilled_delta=central_draw["skilled_rebalance_delta_persons"],
-        temp_reduction=central_draw["nonskilled_temp_reduction_persons"],
-        fiscal_per_skilled_aud=central_draw["net_fiscal_gain_per_rebalanced_skilled_aud"],
-        fiscal_saved_per_temp_aud=central_draw["net_fiscal_cost_saved_per_reduced_temp_aud"],
-        parent_count=central_draw["parent_visa_count"],
-        parent_bond_aud=central_draw["parent_fiscal_bond_aud"],
-        complementarity_per_skilled_aud=central_draw["existing_resident_complementarity_per_skilled_aud"],
-        newcomer_avg_earnings_aud=central_draw["newcomer_avg_earnings_skilled_aud"],
+    f2_c2 = compute_population_flows(
+        cohorts=schedule2_cohorts(central_draw, central_draw["parent_fiscal_bond_aud"]),
         ramp_path=list(ramp_legacy),
     )
     f2_rebased_legacy_ramp_b = sum(f2_c2["fiscal_nom_b"])

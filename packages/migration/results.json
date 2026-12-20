@@ -49,16 +49,16 @@
       "npv_real_10pct_b": 8.520703531022235
     },
     "gni_npv_7pct_mc": {
-      "p10": 5.077,
-      "p50": 8.437,
+      "p10": 5.03,
+      "p50": 8.565,
       "central": 9.852,
-      "p90": 13.936
+      "p90": 14.752
     },
     "gni_npv_7pct_mc_uncorrelated": {
-      "p10": 5.334,
-      "p50": 8.43,
+      "p10": 5.335,
+      "p50": 8.73,
       "central": 9.852,
-      "p90": 13.217
+      "p90": 13.633
     },
     "declared_correlations": {
       "net_fiscal_gain_per_rebalanced_skilled_aud__existing_resident_complementarity_per_skilled_aud": 0.5,
@@ -69,9 +69,9 @@
         "input": "nonskilled_temp_reduction_persons",
         "kind": "assumption",
         "npv7_at_low_b": 6.411,
-        "npv7_at_high_b": 12.161,
-        "swing_b": 5.75,
-        "variance_share_pct": 45.2
+        "npv7_at_high_b": 12.709,
+        "swing_b": 6.298,
+        "variance_share_pct": 50.2
       },
       {
         "input": "housing_congestion_cost_per_excess_aud",
@@ -79,7 +79,7 @@
         "npv7_at_low_b": 7.697,
         "npv7_at_high_b": 12.546,
         "swing_b": 4.849,
-        "variance_share_pct": 32.2
+        "variance_share_pct": 29.8
       },
       {
         "input": "skilled_rebalance_delta_persons",
@@ -87,7 +87,7 @@
         "npv7_at_low_b": 10.865,
         "npv7_at_high_b": 8.838,
         "swing_b": 2.027,
-        "variance_share_pct": 5.6
+        "variance_share_pct": 5.2
       },
       {
         "input": "meb_rate",
@@ -95,7 +95,7 @@
         "npv7_at_low_b": 8.836,
         "npv7_at_high_b": 10.642,
         "swing_b": 1.806,
-        "variance_share_pct": 4.5
+        "variance_share_pct": 4.1
       },
       {
         "input": "ramp_lr_share",
@@ -103,7 +103,7 @@
         "npv7_at_low_b": 8.529,
         "npv7_at_high_b": 10.293,
         "swing_b": 1.764,
-        "variance_share_pct": 4.3
+        "variance_share_pct": 3.9
       },
       {
         "input": "existing_resident_complementarity_per_skilled_aud",
@@ -111,15 +111,7 @@
         "npv7_at_low_b": 9.133,
         "npv7_at_high_b": 10.81,
         "swing_b": 1.676,
-        "variance_share_pct": 3.8
-      },
-      {
-        "input": "dwelling_capacity_nom",
-        "kind": "assumption",
-        "npv7_at_low_b": 9.852,
-        "npv7_at_high_b": 8.72,
-        "swing_b": 1.131,
-        "variance_share_pct": 1.8
+        "variance_share_pct": 3.6
       },
       {
         "input": "net_fiscal_gain_per_rebalanced_skilled_aud",
@@ -127,7 +119,15 @@
         "npv7_at_low_b": 9.431,
         "npv7_at_high_b": 10.273,
         "swing_b": 0.842,
-        "variance_share_pct": 1.0
+        "variance_share_pct": 0.9
+      },
+      {
+        "input": "dwelling_capacity_nom",
+        "kind": "assumption",
+        "npv7_at_low_b": 9.852,
+        "npv7_at_high_b": 9.124,
+        "swing_b": 0.727,
+        "variance_share_pct": 0.7
       },
       {
         "input": "ramp_sr_share",
@@ -221,17 +221,17 @@
     "seed_stability": [
       {
         "seed": 101,
-        "p10": 5.009,
-        "p50": 8.847,
+        "p10": 5.005,
+        "p50": 9.043,
         "central": 9.852,
-        "p90": 14.153
+        "p90": 14.397
       },
       {
         "seed": 202,
-        "p10": 5.071,
-        "p50": 9.097,
+        "p10": 5.208,
+        "p50": 9.319,
         "central": 9.852,
-        "p90": 14.678
+        "p90": 15.34
       }
     ]
   },
@@ -305,9 +305,9 @@
       ],
       "gni_npv_7pct_mc": {
         "p10": 1.425,
-        "p50": 4.561,
+        "p50": 4.781,
         "central": 5.927,
-        "p90": 9.985
+        "p90": 11.011
       },
       "sections": [
         "85"
@@ -1420,16 +1420,6 @@
     }
   },
   "hand_coded_report": [
-    {
-      "item": "build_clause2_annual_flows (cohort fiscal-balance & complementarity aggregator)",
-      "reason": "No general cohort-composition / demographic-flow recipe exists yet in core/templates/.",
-      "proposed_general_work": "Add a general cohort_composition / demographic_flow block (test-first) for multi-cohort fiscal + labour + population reforms."
-    },
-    {
-      "item": "build_clause3_housing_flows (capacity-threshold congestion relief)",
-      "reason": "No general capacity-threshold externality block exists yet in core/blocks/.",
-      "proposed_general_work": "Add a general capacity_congestion block (test-first) for infrastructure/housing/environmental threshold externalities."
-    },
     {
       "item": "build_clause1_lmt_entities (single multiplication of arrivals x eligible share)",
       "reason": "Packages cannot multiply two floats outside registered CLAUSE_SAVING_FUNCS; trivial eligibility scaling could be handled by a general scale/share block.",
