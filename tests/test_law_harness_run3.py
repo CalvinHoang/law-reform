@@ -18,6 +18,8 @@ import hashlib
 import json
 from pathlib import Path
 
+import pytest
+
 from scripts.check_package import check_package
 from scripts.law_tools import (
     audit_collisions,
@@ -291,3 +293,18 @@ def test_check_package_seeded_failure_6_unhashed_source_and_uncited_section(tmp_
     errs = check_package("demo_pkg", root=tmp_path)
     assert any("Gate 6" in e and "unhashed_secret_source" in e for e in errs)
     assert any("Gate 6" in e and "999" in e for e in errs)
+
+
+def test_law_tools_fetch_requires_update_mode_and_review_by(tmp_path: Path):
+    """Seeded failures: an ingested source cannot reach the manifest without a valid
+    update_mode, and a one_off source cannot reach it without a review_by date."""
+    sample = tmp_path / "demo_act.txt"
+    sample.write_text(SYNTHETIC_TWO_SECTION_ACT, encoding="utf-8")
+    with pytest.raises(ValueError):
+        fetch_and_hash_source("demo_bad_mode", title="Demo", local_raw_path=sample, update_mode="sometimes", root=tmp_path)
+    with pytest.raises(ValueError):
+        fetch_and_hash_source("demo_one_off", title="Demo", local_raw_path=sample, update_mode="one_off", root=tmp_path)
+    entry = fetch_and_hash_source(
+        "demo_one_off", title="Demo", local_raw_path=sample, update_mode="one_off", review_by="2028-01-01", root=tmp_path
+    )
+    assert entry["update_mode"] == "one_off" and entry["review_by"] == "2028-01-01"

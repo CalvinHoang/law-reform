@@ -638,7 +638,8 @@
       "sha256": "6143fb9f90f993d3ac56f6131b08044909aa87f016101b2dc6221d147a55143b",
       "size_bytes": 540284,
       "effective_date": "2026-11-27",
-      "ingested_at": "2026-12-20T05:25:34.814611+00:00"
+      "ingested_at": "2026-12-20T05:25:34.814611+00:00",
+      "update_mode": "semi"
     },
     {
       "id": "migration_act_1958_vol2",
@@ -651,7 +652,8 @@
       "sha256": "369986650e23bf11756026e59bab64f6a5a61c9f4d1b4888a20c476722bc3703",
       "size_bytes": 606233,
       "effective_date": "2026-11-27",
-      "ingested_at": "2026-12-20T05:25:35.565166+00:00"
+      "ingested_at": "2026-12-20T05:25:35.565166+00:00",
+      "update_mode": "semi"
     },
     {
       "id": "migration_regs_1994_vol1",
@@ -664,7 +666,8 @@
       "sha256": "9f522d64b649d464c7bfd3f917c5de0c1983b93b7f30de1756fae1cf31187849",
       "size_bytes": 742556,
       "effective_date": "2026-12-05",
-      "ingested_at": "2026-12-20T05:25:36.345780+00:00"
+      "ingested_at": "2026-12-20T05:25:36.345780+00:00",
+      "update_mode": "semi"
     },
     {
       "id": "admin_judicial_review_act_2026",
@@ -677,7 +680,9 @@
       "sha256": "d33b8c0faf8e5981b7809576f4390b768526c87164d5d41bfa34ba11e6020ddd",
       "size_bytes": 142908,
       "effective_date": "2026-11-26",
-      "ingested_at": "2026-12-20T05:25:36.478735+00:00"
+      "ingested_at": "2026-12-20T05:25:36.478735+00:00",
+      "update_mode": "one_off",
+      "review_by": "2028-12-01"
     },
     {
       "id": "abs_34070do004_t4_2",
@@ -690,7 +695,8 @@
       "sha256": "6aa758a94c14026c7651437691f397f07289bca88e3a99adf1f29243a8549c7f",
       "size_bytes": 7658,
       "effective_date": "2026-12-01",
-      "ingested_at": "2026-12-20T05:25:36.509124+00:00"
+      "ingested_at": "2026-12-20T05:25:36.509124+00:00",
+      "update_mode": "semi"
     },
     {
       "id": "abs_msodc01_t3b",
@@ -703,7 +709,8 @@
       "sha256": "1deb00c1f300dec37b40180441a619fbfe7c7c9de4850f6cfb00592dc0449b6f",
       "size_bytes": 10989,
       "effective_date": "2026-12-01",
-      "ingested_at": "2026-12-20T05:25:36.547507+00:00"
+      "ingested_at": "2026-12-20T05:25:36.547507+00:00",
+      "update_mode": "semi"
     },
     {
       "id": "abs_34070do004_t4_1",
@@ -716,7 +723,8 @@
       "sha256": "a68e709c8151dac2bd15fc93cc3b06c97c0338c531b59e91d990636e009d09b8",
       "size_bytes": 8041,
       "effective_date": "2026-12-01",
-      "ingested_at": "2026-12-20T05:25:59.718387+00:00"
+      "ingested_at": "2026-12-20T05:25:59.718387+00:00",
+      "update_mode": "semi"
     }
   ],
   "extractor_versions": {

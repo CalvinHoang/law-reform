@@ -74,6 +74,9 @@ def extract_docx_text(docx_path: Path) -> str:
     return "\n".join(lines) + "\n"
 
 
+VALID_UPDATE_MODES = {"auto", "semi", "manual", "one_off"}
+
+
 def fetch_and_hash_source(
     source_id: str,
     *,
@@ -83,13 +86,23 @@ def fetch_and_hash_source(
     source_url: str | None = None,
     local_raw_path: Path | None = None,
     effective_date: str | None = None,
+    update_mode: str = "semi",
+    review_by: str | None = None,
     root: Path = ROOT,
 ) -> dict:
     """
     Fetch an Act/instrument from the official register (or copy from `local_raw_path`),
     hash it with SHA-256, extract `.txt` into `sources/extracted/`, and upsert its entry
     in `sources/manifest.json`.
+
+    Every manifest entry carries an `update_mode` (auto / semi / manual / one_off);
+    a `one_off` source must also carry a `review_by` date. Both are validated here so
+    an ingested source can never be written without them.
     """
+    if update_mode not in VALID_UPDATE_MODES:
+        raise ValueError(f"update_mode must be one of {sorted(VALID_UPDATE_MODES)}, got {update_mode!r}")
+    if update_mode == "one_off" and not review_by:
+        raise ValueError("update_mode='one_off' requires a review_by date")
     raw_dir = root / "sources" / "raw"
     ext_dir = root / "sources" / "extracted"
     manifest_path = root / "sources" / "manifest.json"
@@ -145,7 +158,10 @@ def fetch_and_hash_source(
         "size_bytes": raw_out.stat().st_size,
         "effective_date": effective_date,
         "ingested_at": datetime.now(timezone.utc).isoformat(),
+        "update_mode": update_mode,
     }
+    if review_by:
+        entry["review_by"] = review_by
 
     if manifest_path.exists():
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -440,6 +456,8 @@ def main() -> int:
     p_fetch.add_argument("--url", default=None)
     p_fetch.add_argument("--local", type=Path, default=None)
     p_fetch.add_argument("--effective-date", default=None)
+    p_fetch.add_argument("--update-mode", default="semi", choices=sorted(VALID_UPDATE_MODES))
+    p_fetch.add_argument("--review-by", default=None, help="Required when --update-mode one_off")
 
     p_split = sub.add_parser("split", help="Split an extracted Act text into sections")
     p_split.add_argument("act_path", type=Path)
@@ -470,6 +488,8 @@ def main() -> int:
             source_url=args.url,
             local_raw_path=args.local,
             effective_date=args.effective_date,
+            update_mode=args.update_mode,
+            review_by=args.review_by,
         )
         print(json.dumps(entry, indent=2))
         return 0
