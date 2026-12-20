@@ -16,7 +16,7 @@ Theory reference:
 from __future__ import annotations
 
 from core.band import Band
-from core.blocks import InputSpec
+from core.blocks import InputSpec, check_non_negative, check_share_unit, extract_central
 
 BLOCK_ID = "additionality"
 
@@ -43,4 +43,16 @@ def compute_additionality(
     meb_rate: float | Band,
 ) -> dict[str, float]:
     """Split a concession/incentive into additional activity vs inframarginal transfer costed at MEB."""
-    raise NotImplementedError("Run 3a interface only — implemented in Run 3c")
+    outlay = check_non_negative(extract_central(gross_outlay), "gross_outlay")
+    add_share = check_share_unit(extract_central(additionality_share), "additionality_share", allow_one=True)
+    meb = check_non_negative(extract_central(meb_rate), "meb_rate")
+
+    additional_outlay = add_share * outlay
+    inframarginal_transfer = (1.0 - add_share) * outlay
+    inframarginal_meb_cost = inframarginal_transfer * meb
+    return {
+        "gross_outlay": outlay,
+        "additional_outlay": additional_outlay,
+        "inframarginal_transfer": inframarginal_transfer,
+        "inframarginal_meb_cost": inframarginal_meb_cost,
+    }
