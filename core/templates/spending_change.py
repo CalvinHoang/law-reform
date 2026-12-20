@@ -270,7 +270,12 @@ def _run_multi_clause_spending_change(config: dict) -> dict:
     clauses = config["clauses"]
     disabled = set(config.get("disabled_clauses", []))
     include_delivery = bool(config.get("include_delivery_costs", False))
-    base_payload = config.get("base_payload")
+    if "base_payload" in config:
+        raise ValueError("Precomputed `base_payload` is forbidden; templates always compute their own results.")
+    package_metadata = config.get("package_metadata") or {}
+    forbidden_meta = {"budget_impact", "economic_impact", "closures"} & set(package_metadata.keys())
+    if forbidden_meta:
+        raise ValueError(f"`package_metadata` cannot supply precomputed results: {sorted(forbidden_meta)}")
 
     sp_band = _pt_band(config["spillover_ratio"], "share_of_cth_saving")
     sp_ratio = sp_band.central
@@ -363,15 +368,8 @@ def _run_multi_clause_spending_change(config: dict) -> dict:
         )
         return res, deliv_path
 
-    if base_payload is not None and not disabled and not include_delivery:
-        main_res = {
-            "closures": base_payload["closures"],
-            "budget_impact": base_payload["budget_impact"],
-            "economic_impact": dict(base_payload["economic_impact"]),
-        }
-        deliv_path_main = [0.0] * horizon
-    else:
-        main_res, deliv_path_main = _eval_subset(disabled, include_delivery)
+    # Always compute through the template (no precomputed payload shortcut)
+    main_res, deliv_path_main = _eval_subset(disabled, include_delivery)
     deliv_10yr_b = round(sum(deliv_path_main), 4)
 
     # Joint Monte Carlo (uncorrelated vs correlated using declared pairwise correlations)
@@ -460,11 +458,8 @@ def _run_multi_clause_spending_change(config: dict) -> dict:
     # Named cumulative delivery reconciliation step with independent additive residual check
     deliv_step = None
     if include_delivery:
-        if base_payload is not None and not disabled:
-            base_gni = base_payload["economic_impact"]["gni_npv_7pct_mc"]["central"]
-        else:
-            no_deliv_res, _ = _eval_subset(disabled, False)
-            base_gni = no_deliv_res["economic_impact"]["gni_npv_7pct_mc"]["central"]
+        no_deliv_res, _ = _eval_subset(disabled, False)
+        base_gni = no_deliv_res["economic_impact"]["gni_npv_7pct_mc"]["central"]
         cur_gni = central_gni
         delta_b = round(cur_gni - base_gni, 3)
         cpi_c = _val(config["cpi"])
@@ -518,7 +513,7 @@ def _run_multi_clause_spending_change(config: dict) -> dict:
     if isinstance(lr_cfg, dict) and lr_cfg:
         micro_diag[str(lr_cfg.get("output_key", "long_run_side_line"))] = compute_long_run_side_line(lr_cfg)
 
-    unified = dict(base_payload) if isinstance(base_payload, dict) else {}
+    unified = dict(package_metadata) if isinstance(package_metadata, dict) else {}
     unified.update(
         {
             "template_id": TEMPLATE_ID,

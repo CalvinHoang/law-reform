@@ -51,8 +51,8 @@ def test_ndis_model_output_validates_both_headlines():
     # Top-level headline includes delivery costs (strictly lower than no-delivery starting point)
     assert payload["budget_impact"]["central"]["ten_year_net_nom_b"] < payload["without_delivery_costs"]["budget_impact"]["central"]["ten_year_net_nom_b"]
     assert payload["economic_impact"]["gni_npv_7pct_mc"]["central"] < payload["without_delivery_costs"]["economic_impact"]["gni_npv_7pct_mc"]["central"]
-    # Single writer invariant: legacy ndis_bridge_model.py has no __main__ writer entrypoint
-    legacy_src = (ROOT / "scripts" / "ndis_bridge_model.py").read_text(encoding="utf-8")
+    # Single writer invariant: packages/ndis/bridge_model.py has no __main__ writer entrypoint
+    legacy_src = (ROOT / "packages" / "ndis" / "bridge_model.py").read_text(encoding="utf-8")
     assert 'if __name__ == "__main__"' not in legacy_src
 
 
@@ -121,9 +121,12 @@ def test_refresh_drift_guard_50pct():
 
 
 def test_whole_file_ast_literal_and_band_ban():
-    for path in sorted((ROOT / "scripts").glob("*model*.py")):
+    model_files = list(sorted((ROOT / "scripts").glob("*model*.py"))) + list(
+        sorted((ROOT / "packages").rglob("*.py"))
+    )
+    for path in model_files:
         violations = check_no_unwrapped_literals(path.read_text(encoding="utf-8"))
-        assert not violations, f"{path.name} has unwrapped literals/Band bypasses: {violations}"
+        assert not violations, f"{path.relative_to(ROOT)} has unwrapped literals/Band bypasses: {violations}"
     assert check_no_unwrapped_literals("x = Band(1.0, 2.0, 3.0)")
     assert check_no_unwrapped_literals("x = 0.04")
 
@@ -185,8 +188,8 @@ def test_productivity_ratio_derived_from_jsa_and_no_all_occupations_average():
     pr = payload["inputs"]["sourced"]["new_use_productivity_ratio"]
     assert pr["provenance"]["kind"] == "derived"
     assert 0.95 < pr["low"] < pr["central"] < pr["high"] < 1.12
-    # Ensure All occupations row (45) is never referenced in ndis_bridge_model.py
-    model_src = (ROOT / "scripts" / "ndis_bridge_model.py").read_text(encoding="utf-8")
+    # Ensure All occupations row (45) is never referenced in packages/ndis/bridge_model.py
+    model_src = (ROOT / "packages" / "ndis" / "bridge_model.py").read_text(encoding="utf-8")
     assert "All occupations" not in model_src
 
 
@@ -403,30 +406,70 @@ def test_run2b_fix_ndis_delivery_clause_split_mc_and_diagnostics():
     assert dc["spillover_carer"] > 0.0 and dc["cohort_spillover"] > 0.0
 
 
-def test_core_is_law_and_package_agnostic():
+def _check_core_law_agnostic(core_sources: dict[str, str], package_names: list[str]) -> list[str]:
     """
-    Layout rule: `core/` and `core/templates/` are general. Nothing in them may
-    name a specific law/package or import from `packages/` or `scripts/`.
-    (Test names inside MUTATION_TEST_MAP are exempt from the package-name substring scan.)
+    Verify no file under `core/` imports from `packages/` or `scripts/`, or
+    references any package directory name discovered under `packages/` outside
+    legacy test names inside `MUTATION_TEST_MAP`.
     """
     import re
 
-    forbidden_patterns = [
-        r"\bndis_v7_reference\b",
-        r"\bndia_annual_report\b",
-        r"\bart_annual_report\b",
-        r"01_rule_means_testing",
+    structural_patterns = [
         r"\bfrom\s+packages\b",
         r"\bimport\s+packages\b",
         r"\bfrom\s+scripts\b",
         r"\bimport\s+scripts\b",
+        r"reforms/package/",
     ]
+    pkg_patterns = [rf"\b{re.escape(pkg)}\b" for pkg in package_names if pkg]
     violations: list[str] = []
-    for path in sorted((ROOT / "core").rglob("*.py")):
-        txt = path.read_text(encoding="utf-8")
-        for pat in forbidden_patterns:
-            if re.search(pat, txt):
-                violations.append(f"{path.relative_to(ROOT)} matched forbidden pattern {pat!r}")
+    for rel_path, txt in core_sources.items():
+        # Strip MUTATION_TEST_MAP block (which holds frozen Run 2a test function names)
+        scrubbed = re.sub(r"MUTATION_TEST_MAP[\s\S]*?\n\}\n", "\n", txt)
+        for pat in structural_patterns + pkg_patterns:
+            if re.search(pat, scrubbed, flags=re.IGNORECASE):
+                violations.append(f"{rel_path} matched forbidden pattern {pat!r}")
+    return violations
+
+
+def test_core_is_law_and_package_agnostic():
+    """
+    Layout rule: `core/` and `core/templates/` are general. Dynamically checks
+    every package name under `packages/` against every file under `core/`, plus
+    a seeded failing fixture proving a new package leaked into `core/` is caught.
+    """
+    from core.templates.spending_change import run_spending_change
+    from packages.ndis.config import build_ndis_spending_change_config
+
+    pkg_names = sorted(
+        p.name
+        for p in (ROOT / "packages").iterdir()
+        if p.is_dir() and not p.name.startswith("_")
+    )
+    assert "ndis" in pkg_names
+    core_sources = {
+        str(p.relative_to(ROOT)): p.read_text(encoding="utf-8")
+        for p in sorted((ROOT / "core").rglob("*.py"))
+    }
+    violations = _check_core_law_agnostic(core_sources, pkg_names)
     assert not violations, f"Law/package-specific coupling found in core/: {violations}"
+
+    # Seeded failures (SKILL.md rule 3): a second package leaked into core/ must fail
+    seeded_import = _check_core_law_agnostic(
+        {"core/templates/bad_tpl.py": "from packages.epbc_energy import cfg\n"},
+        ["ndis", "epbc_energy"],
+    )
+    assert seeded_import, "Seeded package import in core/ was not caught"
+    seeded_name = _check_core_law_agnostic(
+        {"core/templates/bad_tpl.py": "if pkg == 'epbc_energy':\n    pass\n"},
+        ["ndis", "epbc_energy"],
+    )
+    assert seeded_name, "Seeded second-package name in core/ was not caught"
+
+    # Seeded failure: precomputed `base_payload` back door must be rejected
+    cfg_bad = build_ndis_spending_change_config(include_delivery_costs=False)
+    cfg_bad["base_payload"] = {"budget_impact": {}, "economic_impact": {}}
+    with pytest.raises(ValueError, match="base_payload"):
+        run_spending_change(cfg_bad)
 
 

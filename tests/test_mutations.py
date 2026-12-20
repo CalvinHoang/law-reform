@@ -10,7 +10,7 @@ from core.data_entry import check_no_unwrapped_literals
 from scripts.policy_validator import validate_model_output
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL_SRC = (ROOT / "scripts" / "ndis_bridge_model.py").read_text(encoding="utf-8")
+MODEL_SRC = (ROOT / "packages" / "ndis" / "bridge_model.py").read_text(encoding="utf-8")
 MODEL_JSON = json.loads((ROOT / "data" / "ndis_model_output.json").read_text(encoding="utf-8"))
 
 

@@ -78,7 +78,7 @@ def check_replication_within_range(
     return errs
 
 
-def check_ndis_regression(
+def check_package_regression(
     actual_gni_b: float,
     actual_budget_b: float,
     ref_gni_b: float,
@@ -86,17 +86,20 @@ def check_ndis_regression(
     *,
     tol: float = 0.005,
 ) -> list[str]:
-    """Regression check for NDIS on `spending_change` without delivery costs (±0.5%)."""
+    """Regression check for a reference package on `spending_change` without delivery costs (±0.5%)."""
     errs: list[str] = []
     if abs(actual_gni_b - ref_gni_b) / abs(ref_gni_b) > tol:
         errs.append(
-            f"NDIS GNI regression failed: actual=${actual_gni_b:.3f}B vs ref=${ref_gni_b:.3f}B (tol={tol*100:.2f}%)"
+            f"Package GNI regression failed: actual=${actual_gni_b:.3f}B vs ref=${ref_gni_b:.3f}B (tol={tol*100:.2f}%)"
         )
     if abs(actual_budget_b - ref_budget_b) / abs(ref_budget_b) > tol:
         errs.append(
-            f"NDIS Budget regression failed: actual=${actual_budget_b:.3f}B vs ref=${ref_budget_b:.3f}B (tol={tol*100:.2f}%)"
+            f"Package Budget regression failed: actual=${actual_budget_b:.3f}B vs ref=${ref_budget_b:.3f}B (tol={tol*100:.2f}%)"
         )
     return errs
+
+
+check_ndis_regression = check_package_regression
 
 
 def validate_config_provenance(config: dict, *, _prefix: str = "") -> list[str]:

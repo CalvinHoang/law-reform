@@ -666,337 +666,6 @@
       ]
     }
   ],
-  "budget_impact": {
-    "convention": "Charter of Budget Honesty (static + direct behavioural; no MEB or growth effects)",
-    "central": {
-      "cth_nom_saving_b": [
-        0.0,
-        1.7395,
-        4.4371,
-        5.7219,
-        6.4947,
-        6.8903,
-        7.3097,
-        7.7543,
-        8.2255,
-        8.7251
-      ],
-      "state_nom_spillover_b": [
-        -0.0,
-        -0.474,
-        -1.1693,
-        -1.5004,
-        -1.6996,
-        -1.8016,
-        -1.9097,
-        -2.0242,
-        -2.1457,
-        -2.2744
-      ],
-      "net_fiscal_nom_saving_b": [
-        0.0,
-        1.2655,
-        3.2678,
-        4.2215,
-        4.7951,
-        5.0887,
-        5.4,
-        5.7301,
-        6.0798,
-        6.4507
-      ],
-      "cth_real_saving_b": [
-        0.0,
-        1.6971,
-        4.2233,
-        5.3134,
-        5.8839,
-        6.09,
-        6.3031,
-        6.5234,
-        6.7511,
-        6.9864
-      ],
-      "state_real_spillover_b": [
-        -0.0,
-        -0.4624,
-        -1.113,
-        -1.3933,
-        -1.5398,
-        -1.5924,
-        -1.6467,
-        -1.7029,
-        -1.7611,
-        -1.8212
-      ],
-      "net_fiscal_real_saving_b": [
-        0.0,
-        1.2346,
-        3.1103,
-        3.9201,
-        4.3441,
-        4.4977,
-        4.6564,
-        4.8205,
-        4.99,
-        5.1653
-      ],
-      "forward_estimates_4yr_cth_nom_b": 11.899,
-      "forward_estimates_4yr_net_nom_b": 8.755,
-      "ten_year_cth_nom_b": 57.298,
-      "ten_year_net_nom_b": 42.299,
-      "ten_year_net_real_b": 36.739,
-      "npv_net_fiscal_real_7pct_b": 23.748
-    },
-    "ten_year_net_nom_mc": {
-      "p10": 42.299,
-      "p50": 42.299,
-      "central": 42.299,
-      "p90": 42.299
-    }
-  },
-  "economic_impact": {
-    "metric": "GNI per existing resident (SNA boundary; non-market welfare reported separately)",
-    "default_use_of_funds": "debt_repayment",
-    "central": {
-      "meb_term_b": [
-        0.0,
-        0.3386,
-        0.8531,
-        1.0752,
-        1.1915,
-        1.2336,
-        1.2771,
-        1.3221,
-        1.3686,
-        1.4167
-      ],
-      "offshore_interest_gain_b": [
-        0.0,
-        0.0108,
-        0.038,
-        0.0723,
-        0.1103,
-        0.1497,
-        0.1904,
-        0.2326,
-        0.2763,
-        0.3215
-      ],
-      "realloc_term_b": [
-        0.0,
-        0.0205,
-        0.0593,
-        0.0746,
-        0.0827,
-        0.0856,
-        0.0885,
-        0.0916,
-        0.0948,
-        0.0981
-      ],
-      "transition_loss_b": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0
-      ],
-      "carer_term_b": [
-        0.0,
-        0.1295,
-        0.3116,
-        0.3901,
-        0.4311,
-        0.4459,
-        0.4611,
-        0.4768,
-        0.4931,
-        0.5099
-      ],
-      "gni_level_delta_b": [
-        0.0,
-        0.2405,
-        0.6388,
-        0.832,
-        0.9533,
-        1.023,
-        1.095,
-        1.1696,
-        1.2466,
-        1.3264
-      ],
-      "gni_per_existing_resident_aud": [
-        0.0,
-        8.59,
-        22.82,
-        29.72,
-        34.06,
-        36.55,
-        39.12,
-        41.78,
-        44.54,
-        47.39
-      ],
-      "net_debt_delta_b": [
-        -0.0,
-        -1.2346,
-        -3.1103,
-        -3.9201,
-        -4.3441,
-        -4.4977,
-        -4.6564,
-        -4.8205,
-        -4.99,
-        -5.1653
-      ],
-      "welfare_non_market_b": [
-        -0.0,
-        -0.0694,
-        -0.1669,
-        -0.209,
-        -0.231,
-        -0.2389,
-        -0.247,
-        -0.2554,
-        -0.2642,
-        -0.2732
-      ],
-      "delta_headcount_cut": [
-        0.0,
-        21395.5,
-        31848.8,
-        13742.7,
-        7192.8,
-        2598.9,
-        2686.7,
-        2777.3,
-        2869.8,
-        2967.6
-      ],
-      "annual_attrition": [
-        139106.5,
-        139106.5,
-        134613.4,
-        127925.2,
-        125039.2,
-        123528.7,
-        122983.0,
-        122418.8,
-        121835.5,
-        121232.9
-      ],
-      "newly_displaced_workers": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0
-      ],
-      "npv_real_3pct_b": 6.986,
-      "npv_real_7pct_b": 5.443,
-      "npv_real_10pct_b": 4.564
-    },
-    "gni_npv_7pct_mc": {
-      "p10": 1.731,
-      "p50": 5.419,
-      "central": 5.443,
-      "p90": 8.686
-    },
-    "uncertainty_by_input": [
-      {
-        "input": "meb_rate",
-        "kind": "sourced_range",
-        "npv7_at_low_b": 1.994,
-        "npv7_at_high_b": 8.124,
-        "swing_b": 6.13,
-        "variance_share_pct": 58.9
-      },
-      {
-        "input": "spillover_ratio_s3r",
-        "kind": "assumption",
-        "npv7_at_low_b": 6.836,
-        "npv7_at_high_b": 3.452,
-        "swing_b": 3.384,
-        "variance_share_pct": 18.0
-      },
-      {
-        "input": "carer_penalty_rate",
-        "kind": "assumption",
-        "npv7_at_low_b": 6.539,
-        "npv7_at_high_b": 4.009,
-        "swing_b": 2.53,
-        "variance_share_pct": 10.0
-      },
-      {
-        "input": "new_use_productivity_ratio",
-        "kind": "assumption",
-        "npv7_at_low_b": 4.329,
-        "npv7_at_high_b": 6.556,
-        "swing_b": 2.227,
-        "variance_share_pct": 7.8
-      },
-      {
-        "input": "debt_deferral_years",
-        "kind": "assumption",
-        "npv7_at_low_b": 6.027,
-        "npv7_at_high_b": 4.655,
-        "swing_b": 1.372,
-        "variance_share_pct": 3.0
-      },
-      {
-        "input": "real_borrowing_rate",
-        "kind": "assumption",
-        "npv7_at_low_b": 5.117,
-        "npv7_at_high_b": 6.103,
-        "swing_b": 0.986,
-        "variance_share_pct": 1.5
-      },
-      {
-        "input": "offshore_debt_share",
-        "kind": "assumption",
-        "npv7_at_low_b": 5.082,
-        "npv7_at_high_b": 5.803,
-        "swing_b": 0.721,
-        "variance_share_pct": 0.8
-      },
-      {
-        "input": "normal_turnover_rate",
-        "kind": "sourced_range",
-        "npv7_at_low_b": 5.443,
-        "npv7_at_high_b": 5.443,
-        "swing_b": 0.0,
-        "variance_share_pct": 0.0
-      }
-    ],
-    "assumption_variance_share_pct": 41.1,
-    "gni_npv_7pct_mc_uncorrelated": {
-      "p10": 1.145,
-      "p50": 4.759,
-      "central": 5.443,
-      "p90": 8.585
-    },
-    "gni_npv_7pct_mc_correlated": {
-      "p10": -0.008,
-      "p50": 4.678,
-      "central": 5.443,
-      "p90": 8.254
-    },
-    "declared_correlations_used": {
-      "spillover_carer": 0.75,
-      "cohort_spillover": 0.55
-    }
-  },
   "tax_cut_sensitivity": {
     "note": "Sensitivity only: frozen NDIS v7 Bill enacts no tax-cut schedule.",
     "economic_impact": {
@@ -1270,11 +939,6 @@
     "delta_debt_route_vs_tax_cut_b": -0.763,
     "delta_item_timing_and_iga_delay_b": -0.2,
     "realloc_above_unity_b": 0.471
-  },
-  "closures": {
-    "fiscal_closure_ok": true,
-    "resource_closure_ok": true,
-    "output_closure_ok": true
   },
   "reporting_only": {
     "quintile_tax_shares_abs_hiw": [
@@ -3009,6 +2673,337 @@
     "ndis_sch3_sil_casemix",
     "ndis_sch4_direct_pay_pricing"
   ],
+  "budget_impact": {
+    "convention": "Charter of Budget Honesty (static + direct behavioural; no MEB or growth effects)",
+    "central": {
+      "cth_nom_saving_b": [
+        0.0,
+        1.7395,
+        4.4371,
+        5.7219,
+        6.4947,
+        6.8903,
+        7.3097,
+        7.7543,
+        8.2255,
+        8.7251
+      ],
+      "state_nom_spillover_b": [
+        -0.0,
+        -0.474,
+        -1.1693,
+        -1.5004,
+        -1.6996,
+        -1.8016,
+        -1.9097,
+        -2.0242,
+        -2.1457,
+        -2.2744
+      ],
+      "net_fiscal_nom_saving_b": [
+        0.0,
+        1.2655,
+        3.2678,
+        4.2215,
+        4.7951,
+        5.0887,
+        5.4,
+        5.7301,
+        6.0798,
+        6.4507
+      ],
+      "cth_real_saving_b": [
+        0.0,
+        1.6971,
+        4.2233,
+        5.3134,
+        5.8839,
+        6.09,
+        6.3031,
+        6.5234,
+        6.7511,
+        6.9864
+      ],
+      "state_real_spillover_b": [
+        -0.0,
+        -0.4624,
+        -1.113,
+        -1.3933,
+        -1.5398,
+        -1.5924,
+        -1.6467,
+        -1.7029,
+        -1.7611,
+        -1.8212
+      ],
+      "net_fiscal_real_saving_b": [
+        0.0,
+        1.2346,
+        3.1103,
+        3.9201,
+        4.3441,
+        4.4977,
+        4.6564,
+        4.8205,
+        4.99,
+        5.1653
+      ],
+      "forward_estimates_4yr_cth_nom_b": 11.899,
+      "forward_estimates_4yr_net_nom_b": 8.755,
+      "ten_year_cth_nom_b": 57.298,
+      "ten_year_net_nom_b": 42.299,
+      "ten_year_net_real_b": 36.739,
+      "npv_net_fiscal_real_7pct_b": 23.748
+    },
+    "ten_year_net_nom_mc": {
+      "p10": 42.299,
+      "p50": 42.299,
+      "central": 42.299,
+      "p90": 42.299
+    }
+  },
+  "economic_impact": {
+    "metric": "GNI per existing resident (SNA boundary; non-market welfare reported separately)",
+    "default_use_of_funds": "debt_repayment",
+    "central": {
+      "meb_term_b": [
+        0.0,
+        0.3386,
+        0.8531,
+        1.0752,
+        1.1915,
+        1.2336,
+        1.2771,
+        1.3221,
+        1.3686,
+        1.4167
+      ],
+      "offshore_interest_gain_b": [
+        0.0,
+        0.0108,
+        0.038,
+        0.0723,
+        0.1103,
+        0.1497,
+        0.1904,
+        0.2326,
+        0.2763,
+        0.3215
+      ],
+      "realloc_term_b": [
+        0.0,
+        0.0205,
+        0.0593,
+        0.0746,
+        0.0827,
+        0.0856,
+        0.0885,
+        0.0916,
+        0.0948,
+        0.0981
+      ],
+      "transition_loss_b": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "carer_term_b": [
+        0.0,
+        0.1295,
+        0.3116,
+        0.3901,
+        0.4311,
+        0.4459,
+        0.4611,
+        0.4768,
+        0.4931,
+        0.5099
+      ],
+      "gni_level_delta_b": [
+        0.0,
+        0.2405,
+        0.6388,
+        0.832,
+        0.9533,
+        1.023,
+        1.095,
+        1.1696,
+        1.2466,
+        1.3264
+      ],
+      "gni_per_existing_resident_aud": [
+        0.0,
+        8.59,
+        22.82,
+        29.72,
+        34.06,
+        36.55,
+        39.12,
+        41.78,
+        44.54,
+        47.39
+      ],
+      "net_debt_delta_b": [
+        -0.0,
+        -1.2346,
+        -3.1103,
+        -3.9201,
+        -4.3441,
+        -4.4977,
+        -4.6564,
+        -4.8205,
+        -4.99,
+        -5.1653
+      ],
+      "welfare_non_market_b": [
+        -0.0,
+        -0.0694,
+        -0.1669,
+        -0.209,
+        -0.231,
+        -0.2389,
+        -0.247,
+        -0.2554,
+        -0.2642,
+        -0.2732
+      ],
+      "delta_headcount_cut": [
+        0.0,
+        21395.5,
+        31848.8,
+        13742.7,
+        7192.8,
+        2598.9,
+        2686.7,
+        2777.3,
+        2869.8,
+        2967.6
+      ],
+      "annual_attrition": [
+        139106.5,
+        139106.5,
+        134613.4,
+        127925.2,
+        125039.2,
+        123528.7,
+        122983.0,
+        122418.8,
+        121835.5,
+        121232.9
+      ],
+      "newly_displaced_workers": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "npv_real_3pct_b": 6.986,
+      "npv_real_7pct_b": 5.443,
+      "npv_real_10pct_b": 4.564
+    },
+    "gni_npv_7pct_mc": {
+      "p10": 1.731,
+      "p50": 5.419,
+      "central": 5.443,
+      "p90": 8.686
+    },
+    "uncertainty_by_input": [
+      {
+        "input": "meb_rate",
+        "kind": "sourced_range",
+        "npv7_at_low_b": 1.994,
+        "npv7_at_high_b": 8.124,
+        "swing_b": 6.13,
+        "variance_share_pct": 58.9
+      },
+      {
+        "input": "spillover_ratio_s3r",
+        "kind": "assumption",
+        "npv7_at_low_b": 6.836,
+        "npv7_at_high_b": 3.452,
+        "swing_b": 3.384,
+        "variance_share_pct": 18.0
+      },
+      {
+        "input": "carer_penalty_rate",
+        "kind": "assumption",
+        "npv7_at_low_b": 6.539,
+        "npv7_at_high_b": 4.009,
+        "swing_b": 2.53,
+        "variance_share_pct": 10.0
+      },
+      {
+        "input": "new_use_productivity_ratio",
+        "kind": "assumption",
+        "npv7_at_low_b": 4.329,
+        "npv7_at_high_b": 6.556,
+        "swing_b": 2.227,
+        "variance_share_pct": 7.8
+      },
+      {
+        "input": "debt_deferral_years",
+        "kind": "assumption",
+        "npv7_at_low_b": 6.027,
+        "npv7_at_high_b": 4.655,
+        "swing_b": 1.372,
+        "variance_share_pct": 3.0
+      },
+      {
+        "input": "real_borrowing_rate",
+        "kind": "assumption",
+        "npv7_at_low_b": 5.117,
+        "npv7_at_high_b": 6.103,
+        "swing_b": 0.986,
+        "variance_share_pct": 1.5
+      },
+      {
+        "input": "offshore_debt_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 5.082,
+        "npv7_at_high_b": 5.803,
+        "swing_b": 0.721,
+        "variance_share_pct": 0.8
+      },
+      {
+        "input": "normal_turnover_rate",
+        "kind": "sourced_range",
+        "npv7_at_low_b": 5.443,
+        "npv7_at_high_b": 5.443,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      }
+    ],
+    "assumption_variance_share_pct": 41.1,
+    "gni_npv_7pct_mc_uncorrelated": {
+      "p10": 1.145,
+      "p50": 4.759,
+      "central": 5.443,
+      "p90": 8.585
+    },
+    "gni_npv_7pct_mc_correlated": {
+      "p10": -0.008,
+      "p50": 4.678,
+      "central": 5.443,
+      "p90": 8.254
+    },
+    "declared_correlations_used": {
+      "spillover_carer": 0.75,
+      "cohort_spillover": 0.55
+    }
+  },
   "per_clause": {
     "clauses": [
       {
@@ -3368,6 +3363,11 @@
       "included_in_10yr_headline": false
     }
   },
+  "closures": {
+    "fiscal_closure_ok": true,
+    "resource_closure_ok": true,
+    "output_closure_ok": true
+  },
   "without_delivery_costs": {
     "budget_impact": {
       "convention": "Charter of Budget Honesty (static + direct behavioural; no MEB or growth effects)",
@@ -3375,87 +3375,87 @@
         "cth_nom_saving_b": [
           0.0,
           1.8962,
-          4.6771,
+          4.6772,
           6.0017,
-          6.7983,
+          6.7984,
           7.2063,
-          7.6386,
-          8.0969,
-          8.5827,
-          9.0977
+          7.6387,
+          8.097,
+          8.5828,
+          9.0978
         ],
         "state_nom_spillover_b": [
           -0.0,
-          -0.4741,
+          -0.474,
           -1.1693,
           -1.5004,
           -1.6996,
           -1.8016,
-          -1.9096,
+          -1.9097,
           -2.0242,
           -2.1457,
           -2.2744
         ],
         "net_fiscal_nom_saving_b": [
           0.0,
-          1.4221,
-          3.5078,
+          1.4222,
+          3.5079,
           4.5013,
-          5.0987,
+          5.0988,
           5.4047,
           5.729,
-          6.0727,
-          6.437,
-          6.8233
+          6.0728,
+          6.4371,
+          6.8234
         ],
         "cth_real_saving_b": [
           0.0,
           1.85,
-          4.4517,
+          4.4518,
           5.5732,
-          6.1589,
+          6.159,
           6.3693,
-          6.5867,
-          6.8116,
-          7.0442,
-          7.2848
+          6.5868,
+          6.8117,
+          7.0443,
+          7.2849
         ],
         "state_real_spillover_b": [
           -0.0,
-          -0.4625,
+          -0.4624,
           -1.113,
           -1.3933,
           -1.5398,
           -1.5924,
-          -1.6466,
+          -1.6467,
           -1.7029,
           -1.7611,
           -1.8212
         ],
         "net_fiscal_real_saving_b": [
           0.0,
-          1.3874,
-          3.3388,
+          1.3875,
+          3.3389,
           4.1799,
-          4.6192,
+          4.6193,
           4.777,
           4.9401,
           5.1088,
-          5.2831,
-          5.4636
+          5.2832,
+          5.4637
         ],
         "forward_estimates_4yr_cth_nom_b": 12.575,
         "forward_estimates_4yr_net_nom_b": 9.431,
-        "ten_year_cth_nom_b": 59.995,
+        "ten_year_cth_nom_b": 59.996,
         "ten_year_net_nom_b": 44.997,
         "ten_year_net_real_b": 39.098,
         "npv_net_fiscal_real_7pct_b": 25.304
       },
       "ten_year_net_nom_mc": {
-        "p10": 33.493,
-        "p50": 43.797,
+        "p10": 44.997,
+        "p50": 44.997,
         "central": 44.997,
-        "p90": 55.399
+        "p90": 44.997
       }
     },
     "economic_impact": {
@@ -3464,8 +3464,8 @@
       "central": {
         "meb_term_b": [
           0.0,
-          0.3805,
-          0.9157,
+          0.3806,
+          0.9158,
           1.1464,
           1.2669,
           1.3102,
@@ -3524,13 +3524,13 @@
         ],
         "gni_level_delta_b": [
           0.0,
-          0.2855,
+          0.2856,
           0.708,
           0.9125,
-          1.0406,
+          1.0407,
           1.1139,
-          1.1898,
-          1.2681,
+          1.1897,
+          1.2682,
           1.3492,
           1.433
         ],
@@ -3541,22 +3541,22 @@
           32.6,
           37.18,
           39.8,
-          42.51,
+          42.5,
           45.31,
           48.2,
           51.2
         ],
         "net_debt_delta_b": [
           -0.0,
-          -1.3874,
-          -3.3388,
+          -1.3875,
+          -3.3389,
           -4.1799,
-          -4.6192,
+          -4.6193,
           -4.777,
           -4.9401,
           -5.1088,
-          -5.2831,
-          -5.4636
+          -5.2832,
+          -5.4637
         ],
         "welfare_non_market_b": [
           -0.0,
@@ -3573,26 +3573,26 @@
         "delta_headcount_cut": [
           0.0,
           23322.9,
-          32801.4,
-          14138.4,
-          7384.7,
-          2652.5,
-          2741.1,
-          2835.4,
+          32802.6,
+          14137.2,
+          7385.8,
+          2651.4,
+          2742.2,
+          2835.3,
           2932.2,
-          3032.9
+          3032.8
         ],
         "annual_attrition": [
           139106.5,
           139106.5,
           134208.7,
-          127320.4,
+          127320.1,
           124351.3,
-          122800.5,
+          122800.3,
           122243.5,
-          121667.9,
-          121072.5,
-          120456.7
+          121667.7,
+          121072.2,
+          120456.5
         ],
         "newly_displaced_workers": [
           0.0,
@@ -3611,10 +3611,10 @@
         "npv_real_10pct_b": 4.993
       },
       "gni_npv_7pct_mc": {
-        "p10": 1.059,
-        "p50": 5.275,
+        "p10": 1.94,
+        "p50": 5.951,
         "central": 5.949,
-        "p90": 9.595
+        "p90": 9.367
       },
       "uncertainty_by_input": [
         {
@@ -3623,7 +3623,7 @@
           "npv7_at_low_b": 2.275,
           "npv7_at_high_b": 8.807,
           "swing_b": 6.532,
-          "variance_share_pct": 53.2
+          "variance_share_pct": 61.1
         },
         {
           "input": "spillover_ratio_s3r",
@@ -3631,7 +3631,7 @@
           "npv7_at_low_b": 7.342,
           "npv7_at_high_b": 3.959,
           "swing_b": 3.383,
-          "variance_share_pct": 14.3
+          "variance_share_pct": 16.4
         },
         {
           "input": "carer_penalty_rate",
@@ -3639,31 +3639,15 @@
           "npv7_at_low_b": 7.046,
           "npv7_at_high_b": 4.515,
           "swing_b": 2.531,
-          "variance_share_pct": 8.0
-        },
-        {
-          "input": "sch2_cohort_response",
-          "kind": "assumption",
-          "npv7_at_low_b": 4.996,
-          "npv7_at_high_b": 7.415,
-          "swing_b": 2.419,
-          "variance_share_pct": 7.3
+          "variance_share_pct": 9.2
         },
         {
           "input": "new_use_productivity_ratio",
-          "kind": "derived",
+          "kind": "assumption",
           "npv7_at_low_b": 4.782,
           "npv7_at_high_b": 7.116,
           "swing_b": 2.334,
-          "variance_share_pct": 6.8
-        },
-        {
-          "input": "sch3_casemix_efficiency",
-          "kind": "assumption",
-          "npv7_at_low_b": 5.112,
-          "npv7_at_high_b": 6.786,
-          "swing_b": 1.674,
-          "variance_share_pct": 3.5
+          "variance_share_pct": 7.8
         },
         {
           "input": "debt_deferral_years",
@@ -3671,15 +3655,7 @@
           "npv7_at_low_b": 6.572,
           "npv7_at_high_b": 5.11,
           "swing_b": 1.462,
-          "variance_share_pct": 2.7
-        },
-        {
-          "input": "sch4_intermediary_pricing",
-          "kind": "assumption",
-          "npv7_at_low_b": 5.397,
-          "npv7_at_high_b": 6.501,
-          "swing_b": 1.104,
-          "variance_share_pct": 1.5
+          "variance_share_pct": 3.1
         },
         {
           "input": "real_borrowing_rate",
@@ -3687,7 +3663,7 @@
           "npv7_at_low_b": 5.602,
           "npv7_at_high_b": 6.654,
           "swing_b": 1.052,
-          "variance_share_pct": 1.4
+          "variance_share_pct": 1.6
         },
         {
           "input": "offshore_debt_share",
@@ -3695,34 +3671,18 @@
           "npv7_at_low_b": 5.563,
           "npv7_at_high_b": 6.335,
           "swing_b": 0.772,
-          "variance_share_pct": 0.7
-        },
-        {
-          "input": "sch1_cohort_response",
-          "kind": "assumption",
-          "npv7_at_low_b": 5.682,
-          "npv7_at_high_b": 6.295,
-          "swing_b": 0.613,
-          "variance_share_pct": 0.5
-        },
-        {
-          "input": "sch1_iga_delay_years",
-          "kind": "assumption",
-          "npv7_at_low_b": 6.064,
-          "npv7_at_high_b": 5.742,
-          "swing_b": 0.322,
-          "variance_share_pct": 0.1
+          "variance_share_pct": 0.9
         },
         {
           "input": "normal_turnover_rate",
-          "kind": "derived",
+          "kind": "sourced_range",
           "npv7_at_low_b": 5.949,
           "npv7_at_high_b": 5.949,
           "swing_b": 0.0,
           "variance_share_pct": 0.0
         }
       ],
-      "assumption_variance_share_pct": 40.0,
+      "assumption_variance_share_pct": 39.0,
       "gni_npv_7pct_mc_uncorrelated": {
         "p10": 1.528,
         "p50": 5.4,

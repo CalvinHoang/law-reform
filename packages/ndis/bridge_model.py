@@ -35,7 +35,7 @@ from core import (
 )
 from core.clause_map import parse_bill_clauses, verify_clause_map
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 BILL_PATH = ROOT / "reforms" / "02_s3_sustainability_amendment_bill.md"
 FY_LABELS = [
     "FY26-27", "FY27-28", "FY28-29", "FY29-30", "FY30-31",

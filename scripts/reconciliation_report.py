@@ -96,7 +96,7 @@ def build_reconciliation_report(payload_cur: dict) -> dict:
     # For clean cumulative decomposition, step 4 swaps (pre_timing -> current) where
     # pre_timing scales current savings back by the exact ratio of pre-1.9d timing (1.9c $46.177B vs 1.9d $44.997B)
     # Using exact 1.9c-style timing paths directly via ndis_bridge_model helper:
-    from scripts.ndis_bridge_model import _ramp_for_commencement
+    from packages.ndis.bridge_model import _ramp_for_commencement
 
     horizon = len(s0_new)
     base_fy26 = sum(

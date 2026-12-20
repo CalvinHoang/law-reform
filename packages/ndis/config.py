@@ -15,7 +15,7 @@ from core.band import Band
 from core.data_entry import assumption, derive, get
 from core.templates.base import validate_config_provenance
 from core.templates.spending_change import run_spending_change
-from scripts.ndis_bridge_model import build_ndis_model_output
+from packages.ndis.bridge_model import build_ndis_model_output
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -342,9 +342,16 @@ def build_ndis_spending_change_config(
 
     delivery_inputs = load_ndis_delivery_inputs() if include_delivery_costs else {}
 
+    # Pass ONLY non-computed metadata (never budget_impact, economic_impact, or closures)
+    package_metadata = {
+        k: v
+        for k, v in base_out.items()
+        if k not in {"budget_impact", "economic_impact", "closures"}
+    }
+
     return {
         "mode": "multi_clause",
-        "base_payload": base_out,
+        "package_metadata": package_metadata,
         "baseline_s0_nom_b": base_out["baseline_s0_nom_b"],
         "clauses": clauses,
         "disabled_clauses": list(disabled_clauses or []),
