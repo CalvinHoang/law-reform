@@ -90,10 +90,18 @@ def compute_emtr_and_notches(means_test_schedule: dict) -> dict:
     max_emtr = base_mtr + taper_rate if taper_end > taper_start else base_mtr
     notch_incomes = [float(n["income_aud"]) for n in notches if float(n.get("benefit_drop_aud", 0.0)) > 0.0]
     max_drop = max((float(n.get("benefit_drop_aud", 0.0)) for n in notches), default=0.0)
-    return {
+    out = {
         "base_income_tax_mtr": base_mtr,
         "taper_band_aud": [taper_start, taper_end],
         "max_continuous_emtr": max_emtr,
         "notch_incomes_aud": notch_incomes,
         "max_notch_drop_aud": max_drop,
     }
+    if "annual_payment_aud" in means_test_schedule and means_test_schedule["annual_payment_aud"] is not None:
+        ann_pay = check_non_negative(float(means_test_schedule["annual_payment_aud"]), "annual_payment_aud")
+        if taper_rate > 0.0:
+            cutoff = taper_start + (ann_pay / taper_rate)
+            out["implied_income_cutoff_aud"] = cutoff
+            if "taper_end_aud" not in means_test_schedule:
+                out["taper_band_aud"] = [taper_start, cutoff]
+    return out
