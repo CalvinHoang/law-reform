@@ -22,6 +22,11 @@ Fails when ANY of the 6 Step 3(c) gate conditions is violated:
      `*.template.md` by `scripts/render_package_docs.py`; a template may hold no bare
      number outside `{{...}}` placeholders except section/provision references, Act
      titles with their year, and register identifiers; rendered files must be fresh.
+  10. Bill parts (`scripts/bill_parts.py`): the EM template carries the five generated parts
+     ({{part:financial_impact}}, notes_on_clauses, human_rights, scrutiny, delivery_path);
+     `bill_parts.json` answers every Bill item, every right and scrutiny matter the text engages,
+     and every consent provision the Bill relies on, with no boilerplate or typed figures; a
+     schedule needing State agreement is contingent in results.json and has a draft IGA.
   7. Single writer (run with --all): any module other than `packages/<x>/model.py`
      that names `results.json` and writes files.
   6. Sources & clause map: a cited source is not hashed in `sources/manifest.json`
@@ -46,6 +51,7 @@ if str(ROOT) not in sys.path:
 
 from core.blocks.recipe_rule import check_recipe_rule  # noqa: E402
 from core.data_entry import check_no_unwrapped_literals  # noqa: E402
+from scripts.bill_parts import check_bill_parts  # noqa: E402
 from scripts.render_package_docs import check_package_docs  # noqa: E402
 
 THEORY_REF_PATH = ROOT / ".agents" / "skills" / "legislative-fiscal-reform" / "references" / "theory_reference.md"
@@ -238,6 +244,10 @@ def check_package(
 
     # Gate 9 (Bill / EM rendered from templates; no typed figures; fresh)
     errors.extend(check_package_docs(pkg_name, root=root))
+
+    # Gate 10 (required Bill parts: notes on clauses, human rights statement, scrutiny,
+    # delivery path / IGA, financial impact statement)
+    errors.extend(check_bill_parts(pkg_name, root=root))
 
     # Gate 6 (hashed sources in sources/manifest.json + cited sections in clause_map.json)
     cmap_path = pkg_dir / "clause_map.json"

@@ -458,6 +458,26 @@ def create_package_skeleton(pkg_name: str, *, root: Path = ROOT, force: bool = F
         "from __future__ import annotations\n",
         encoding="utf-8",
     )
+    # The five generated EM parts (scripts/bill_parts.py) and the empty answers file Gate 10 checks.
+    (pkg_dir / "explanatory_memorandum.template.md").write_text(
+        f"# Explanatory Memorandum — {pkg_name}\n\n## General outline\n\n"
+        "{{part:financial_impact}}\n\n{{part:notes_on_clauses}}\n\n{{part:human_rights}}\n\n"
+        "{{part:scrutiny}}\n\n{{part:delivery_path}}\n",
+        encoding="utf-8",
+    )
+    (pkg_dir / "bill_parts.json").write_text(
+        json.dumps(
+            {
+                "notes_on_clauses": {},
+                "human_rights": {"overview": "", "schedules": {}, "conclusion": "", "conclusion_reasoning": ""},
+                "scrutiny": {"issues": {}, "review_rights": {}},
+                "delivery_path": {"dispositions": {}, "other_intergovernmental_dependencies": [], "none_reason": ""},
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     return pkg_dir
 
 
