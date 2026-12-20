@@ -94,7 +94,7 @@ def check_run_reports(
     *,
     required_steps: list[str] | None = None,
 ) -> list[str]:
-    """Check that required run reports exist and every `run3*.md` report passes validation."""
+    """Check that required run reports exist and every `run3*.md` / `run4*.md` (and later) report passes validation."""
     errors: list[str] = []
     if not reports_dir.exists():
         return [f"Run reports directory missing: {reports_dir}"]
@@ -106,9 +106,9 @@ def check_run_reports(
             if not p.exists():
                 errors.append(f"Required run report missing: {p}")
 
-    reports = sorted(reports_dir.glob("run3*.md"))
+    reports = sorted(reports_dir.glob("run[3-9]*.md"))
     if not reports:
-        errors.append(f"No run3*.md reports found in {reports_dir}")
+        errors.append(f"No run[3-9]*.md reports found in {reports_dir}")
         return errors
 
     for p in reports:
@@ -128,7 +128,7 @@ def main() -> int:
         for e in errs:
             print(f"[FAIL] {e}")
         return 1
-    found = sorted(p.name for p in args.dir.glob("run3*.md"))
+    found = sorted(p.name for p in args.dir.glob("run[3-9]*.md"))
     print(f"RUN REPORTS OK ({len(found)} verified: {', '.join(found)})")
     return 0
 
