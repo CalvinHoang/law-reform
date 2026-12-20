@@ -1,0 +1,308 @@
+"""
+General Package Gate (`scripts/check_package.py`)
+=================================================
+Run by an AI agent before reporting any non-legacy package, and in CI for every
+non-legacy package under `packages/`.
+
+Fails when ANY of the 6 Step 3(c) gate conditions is violated:
+  1. Unwrapped numeric literals: a number in `packages/<x>/*.py` is not entered
+     through `get` / `convention` / `assumption` / `derive`.
+  2. Theory codes: a mechanism in `config.py` / `config.json` cites no theory code
+     or cites a code not present in `references/theory_reference.md`.
+  3. Four lenses: `diagnosis.md` is missing any of the four lenses (Price theory,
+     Public finance, Public choice, Law & economics) or leaves a lens empty.
+  4. Recipe rule (by location): any `.py` file in `packages/<x>/` computes outside
+     blocks, recipes, `derive`, or registered `CLAUSE_SAVING_FUNCS`.
+  5. Results file: `results.json` lacks either output (`budget_impact` or
+     `economic_impact`), the per-clause table with `losers`, or uncertainty ranges
+     (`p10`/`p90`).
+  6. Sources & clause map: a cited source is not hashed in `sources/manifest.json`
+     (or its SHA-256 fails verification), or a cited statutory section is missing
+     from `clause_map.json`.
+"""
+
+from __future__ import annotations
+
+import argparse
+import ast
+import hashlib
+import importlib.util
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from core.blocks.recipe_rule import check_recipe_rule  # noqa: E402
+from core.data_entry import check_no_unwrapped_literals  # noqa: E402
+
+THEORY_REF_PATH = ROOT / ".agents" / "skills" / "legislative-fiscal-reform" / "references" / "theory_reference.md"
+LEGACY_PACKAGES = {"ndis"}
+
+FOUR_LENSES: list[tuple[str, re.Pattern[str]]] = [
+    ("price_theory", re.compile(r"^#{1,3}\s+.*price\s+theory", re.I | re.M)),
+    ("public_finance", re.compile(r"^#{1,3}\s+.*public\s+finance", re.I | re.M)),
+    ("public_choice", re.compile(r"^#{1,3}\s+.*public\s+choice", re.I | re.M)),
+    ("law_and_economics", re.compile(r"^#{1,3}\s+.*law\s*(?:&|and)\s*economics", re.I | re.M)),
+]
+
+
+def load_valid_theory_codes(theory_ref_path: Path = THEORY_REF_PATH) -> set[str]:
+    txt = theory_ref_path.read_text(encoding="utf-8")
+    return set(re.findall(r"\b([MCD]\d+)\b", txt))
+
+
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _extract_lens_body(text: str, pat: re.Pattern[str]) -> str | None:
+    m = pat.search(text)
+    if not m:
+        return None
+    rest = text[m.end():]
+    nxt = re.search(r"^#{1,3}\s+", rest, re.M)
+    body = rest[: nxt.start()] if nxt else rest
+    return body.strip()
+
+
+def _load_mechanisms(pkg_dir: Path) -> tuple[list[dict], list[str]]:
+    """Load mechanism list from `config.json` or `config.py` (`MECHANISMS`)."""
+    errors: list[str] = []
+    cfg_json = pkg_dir / "config.json"
+    if cfg_json.exists():
+        data = json.loads(cfg_json.read_text(encoding="utf-8"))
+        mechs = data.get("mechanisms")
+        if not isinstance(mechs, list) or not mechs:
+            errors.append(f"{cfg_json.name}: missing non-empty 'mechanisms' list")
+            return [], errors
+        return mechs, errors
+
+    cfg_py = pkg_dir / "config.py"
+    if cfg_py.exists():
+        spec = importlib.util.spec_from_file_location(f"_pkg_cfg_{pkg_dir.name}", cfg_py)
+        if spec is None or spec.loader is None:
+            return [], [f"Could not import {cfg_py}"]
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mechs = getattr(mod, "MECHANISMS", None)
+        if not isinstance(mechs, list) or not mechs:
+            errors.append(f"{cfg_py.name}: missing non-empty MECHANISMS list")
+            return [], errors
+        return mechs, errors
+
+    return [], [f"Missing config.py or config.json in {pkg_dir}"]
+
+
+def _extract_registered_clause_funcs(src: str) -> set[str]:
+    tree = ast.parse(src)
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            for tgt in node.targets:
+                if isinstance(tgt, ast.Name) and tgt.id == "CLAUSE_SAVING_FUNCS":
+                    val = ast.literal_eval(node.value)
+                    return set(val)
+    return set()
+
+
+def check_package(
+    pkg_name: str,
+    *,
+    root: Path = ROOT,
+    theory_ref_path: Path = THEORY_REF_PATH,
+) -> list[str]:
+    """Run all 6 package gate checks on `packages/<pkg_name>/`. Returns list of errors."""
+    errors: list[str] = []
+    pkg_dir = root / "packages" / pkg_name
+    if not pkg_dir.exists():
+        return [f"Package directory not found: {pkg_dir}"]
+
+    py_files = sorted(p for p in pkg_dir.rglob("*.py") if p.name != "__init__.py")
+    if not py_files:
+        errors.append(f"No Python modules found in {pkg_dir}")
+
+    # Gate 1 (unwrapped literals) & Gate 4 (package recipe rule by location)
+    for p in py_files:
+        rel = p.relative_to(root).as_posix()
+        src = p.read_text(encoding="utf-8")
+        lit_viols = check_no_unwrapped_literals(src)
+        for v in lit_viols:
+            errors.append(f"[Gate 1: unwrapped literal] {rel}: {v}")
+        registered = _extract_registered_clause_funcs(src)
+        rec_viols = check_recipe_rule(src, kind="package", clause_saving_funcs=registered)
+        for v in rec_viols:
+            errors.append(f"[Gate 4: recipe rule] {rel}: {v}")
+
+    # Gate 2 (theory codes on every mechanism)
+    valid_codes = load_valid_theory_codes(theory_ref_path)
+    mechanisms, mech_errs = _load_mechanisms(pkg_dir)
+    for e in mech_errs:
+        errors.append(f"[Gate 2: theory codes] {e}")
+    cited_sections: set[str] = set()
+    for idx, m in enumerate(mechanisms):
+        mid = m.get("id", f"mechanism[{idx}]")
+        codes = m.get("theory_codes")
+        if codes is None and "theory_code" in m:
+            codes = [m["theory_code"]]
+        if not codes or not isinstance(codes, list):
+            errors.append(f"[Gate 2: theory codes] Mechanism '{mid}' cites no theory code")
+        else:
+            for c in codes:
+                if str(c) not in valid_codes:
+                    errors.append(
+                        f"[Gate 2: theory codes] Mechanism '{mid}' cites unknown theory code '{c}' "
+                        f"(not in theory_reference.md)"
+                    )
+        if not m.get("recipe") and not m.get("block"):
+            errors.append(f"[Gate 2: theory codes] Mechanism '{mid}' names neither a recipe nor a block")
+        for s in m.get("sections", []):
+            cited_sections.add(str(s))
+        if m.get("section"):
+            cited_sections.add(str(m["section"]))
+
+    # Gate 3 (diagnosis.md contains all 4 lenses, each non-empty)
+    diag_path = pkg_dir / "diagnosis.md"
+    if not diag_path.exists():
+        errors.append(f"[Gate 3: diagnosis lenses] Missing {diag_path.name}")
+    else:
+        diag_txt = diag_path.read_text(encoding="utf-8")
+        for lens_name, pat in FOUR_LENSES:
+            body = _extract_lens_body(diag_txt, pat)
+            if body is None:
+                errors.append(f"[Gate 3: diagnosis lenses] diagnosis.md missing required lens '{lens_name}'")
+            elif not body:
+                errors.append(
+                    f"[Gate 3: diagnosis lenses] diagnosis.md lens '{lens_name}' is empty "
+                    "(if nothing to say, state that explicitly)"
+                )
+
+    # Gate 5 (single results file: two outputs, per-clause losers table, ranges)
+    res_path = pkg_dir / "results.json"
+    results_data: dict | None = None
+    if not res_path.exists():
+        errors.append(f"[Gate 5: results file] Missing {res_path.name}")
+    else:
+        results_data = json.loads(res_path.read_text(encoding="utf-8"))
+        if not isinstance(results_data.get("budget_impact"), dict) or not results_data["budget_impact"]:
+            errors.append("[Gate 5: results file] results.json missing 'budget_impact' output")
+        econ = results_data.get("economic_impact")
+        if not isinstance(econ, dict) or not econ:
+            errors.append("[Gate 5: results file] results.json missing 'economic_impact' output")
+        else:
+            mc = econ.get("gni_npv_7pct_mc") or econ.get("ranges")
+            if not isinstance(mc, dict) or ("p10" not in mc or "p90" not in mc):
+                errors.append("[Gate 5: results file] results.json missing uncertainty ranges (p10/p90)")
+        per_clause = results_data.get("per_clause")
+        if not isinstance(per_clause, list) or not per_clause:
+            errors.append("[Gate 5: results file] results.json missing non-empty 'per_clause' table")
+        else:
+            for c in per_clause:
+                if "losers" not in c or not isinstance(c["losers"], list):
+                    errors.append(
+                        f"[Gate 5: results file] per_clause entry '{c.get('clause_unit', '?')}' missing 'losers' list"
+                    )
+                for s in c.get("sections", []):
+                    cited_sections.add(str(s))
+
+    # Gate 6 (hashed sources in sources/manifest.json + cited sections in clause_map.json)
+    cmap_path = pkg_dir / "clause_map.json"
+    manifest_path = root / "sources" / "manifest.json"
+    manifest_by_id: dict[str, dict] = {}
+    if manifest_path.exists():
+        mdata = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest_by_id = {s["id"]: s for s in mdata.get("sources", []) if "id" in s}
+
+    if not cmap_path.exists():
+        errors.append("[Gate 6: sources & clause map] Missing clause_map.json")
+    else:
+        cmap = json.loads(cmap_path.read_text(encoding="utf-8"))
+        cmap_sections = {str(p.get("section")) for p in cmap.get("provisions", []) if p.get("section") is not None}
+        for s in sorted(cited_sections):
+            if s not in cmap_sections:
+                errors.append(f"[Gate 6: sources & clause map] Cited section '{s}' is not in clause_map.json")
+
+        # Verify every source referenced in clause_map.json or results.json is hashed & verified
+        cited_sources: set[str] = set()
+        for src in cmap.get("sources", []):
+            if isinstance(src, str):
+                cited_sources.add(src)
+            elif isinstance(src, dict) and src.get("id"):
+                cited_sources.add(str(src["id"]))
+        if results_data:
+            for srec in results_data.get("inputs", {}).get("sourced", {}).values():
+                if isinstance(srec, dict):
+                    sid = srec.get("provenance", {}).get("source_id")
+                    if sid:
+                        cited_sources.add(str(sid))
+        if not cited_sources:
+            errors.append("[Gate 6: sources & clause map] No sources listed in clause_map.json")
+        for sid in sorted(cited_sources):
+            if sid not in manifest_by_id:
+                errors.append(f"[Gate 6: sources & clause map] Source '{sid}' is not hashed in sources/manifest.json")
+                continue
+            mrec = manifest_by_id[sid]
+            raw_rel = mrec.get("local_path")
+            expected_sha = mrec.get("sha256")
+            if not raw_rel or not expected_sha:
+                errors.append(f"[Gate 6: sources & clause map] Source '{sid}' missing local_path or sha256 in manifest")
+                continue
+            raw_file = root / raw_rel
+            if not raw_file.exists():
+                errors.append(f"[Gate 6: sources & clause map] Source '{sid}' raw file missing: {raw_rel}")
+            elif _sha256_file(raw_file) != expected_sha:
+                errors.append(f"[Gate 6: sources & clause map] Source '{sid}' SHA-256 mismatch on disk")
+
+    return errors
+
+
+def discover_non_legacy_packages(root: Path = ROOT) -> list[str]:
+    pkg_root = root / "packages"
+    if not pkg_root.exists():
+        return []
+    out: list[str] = []
+    for p in sorted(pkg_root.iterdir()):
+        if p.is_dir() and not p.name.startswith("_") and p.name not in LEGACY_PACKAGES:
+            out.append(p.name)
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Package gate for non-legacy packages under packages/<x>/.")
+    ap.add_argument("package", nargs="?", help="Package name under packages/<x>/")
+    ap.add_argument("--all", action="store_true", help="Check every non-legacy package under packages/")
+    args = ap.parse_args()
+
+    if args.all:
+        pkgs = discover_non_legacy_packages(ROOT)
+        if not pkgs:
+            print("PACKAGE GATE OK (0 non-legacy packages present; legacy packages skipped).")
+            return 0
+    elif args.package:
+        pkgs = [args.package]
+    else:
+        ap.error("Specify a package name or --all")
+        return 2
+
+    all_errs: list[str] = []
+    for pkg in pkgs:
+        errs = check_package(pkg, root=ROOT)
+        if errs:
+            print(f"[FAIL] packages/{pkg}:")
+            for e in errs:
+                print(f"  - {e}")
+            all_errs.extend(errs)
+        else:
+            print(f"PACKAGE GATE OK: packages/{pkg}")
+
+    return 1 if all_errs else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
