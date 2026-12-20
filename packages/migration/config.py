@@ -336,16 +336,6 @@ def load_migration_inputs(*, root: Path = ROOT) -> dict:
         rationale="Annual parent-visa grants subject to the upfront actuarial fiscal contribution.",
         no_source_reason="Prospective statutory cap on parent-visa subclass grants.",
     )
-    parent_fiscal_bond_aud = assumption(
-        "parent_fiscal_bond_aud",
-        low=60000.0,
-        central=85000.0,
-        high=110000.0,
-        unit="AUD_per_visa",
-        expires="2027-12-31",
-        rationale="Upfront actuarial health/aged-care fiscal contribution per parent visa.",
-        no_source_reason="Prospective statutory charge parameter in Schedule 2.",
-    )
     existing_resident_complementarity_per_skilled_aud = assumption(
         "existing_resident_complementarity_per_skilled_aud",
         low=2000.0,
@@ -489,6 +479,48 @@ def load_migration_inputs(*, root: Path = ROOT) -> dict:
         ),
         no_source_reason="No official convention for the deferral horizon; band is a judgement around the former default.",
     )
+    # Policy parameters the Bill enacts (Run 4 item 5). bill.md / explanatory_memorandum.md
+    # render these through results.json (inputs.policy), so the Bill and the model read
+    # one value each.
+    parent_fiscal_contribution_aud = policy(
+        "parent_fiscal_contribution_aud",
+        value=85000.0,
+        unit="AUD_per_parent_visa_grant",
+        enacted_by="Bill Schedule 2 item 2 (Migration Act s 45)",
+        rationale=(
+            "Upfront actuarial health and aged-care contribution per contributory parent visa grant. "
+            "Previously entered as a banded assumption (60,000-110,000) although it is a charge the "
+            "Bill sets, so the model sampled a range the Bill cannot enact."
+        ),
+    )
+    tier1_wage_threshold_awote_multiple = policy(
+        "tier1_wage_threshold_awote_multiple",
+        value=1.25,
+        unit="multiple_of_AWOTE",
+        enacted_by="Bill Schedule 1 item 1 (s 140GBA(1A)) and Schedule 2 item 1 (s 31)",
+        rationale="Guaranteed annual earnings at or above this multiple of AWOTE exempt a nomination from labour market testing and define the top wage tier.",
+    )
+    core_wage_threshold_awote_multiple = policy(
+        "core_wage_threshold_awote_multiple",
+        value=1.0,
+        unit="multiple_of_AWOTE",
+        enacted_by="Bill Schedule 2 item 1 (s 31)",
+        rationale="Lower bound of the core skilled wage tier.",
+    )
+    wage_threshold_rounding_aud = policy(
+        "wage_threshold_rounding_aud",
+        value=100.0,
+        unit="AUD",
+        enacted_by="Bill Schedule 1 item 1 (s 140GBA(1A) indexation)",
+        rationale="The indexed dollar threshold is rounded to this amount each year.",
+    )
+    capacity_trigger_window_quarters = policy(
+        "capacity_trigger_window_quarters",
+        value=4.0,
+        unit="quarters",
+        enacted_by="Bill Schedule 3 item 1 (new s 85A)",
+        rationale="Net overseas migration is compared with dwelling capacity over this rolling window.",
+    )
     closure_tax_cut_share = policy(
         "fiscal_closure_tax_cut_share",
         value=0.0,
@@ -551,7 +583,6 @@ def load_migration_inputs(*, root: Path = ROOT) -> dict:
             "net_fiscal_gain_per_rebalanced_skilled_aud": net_fiscal_gain_per_rebalanced_skilled_aud,
             "net_fiscal_cost_saved_per_reduced_temp_aud": net_fiscal_cost_saved_per_reduced_temp_aud,
             "parent_visa_count": parent_visa_count,
-            "parent_fiscal_bond_aud": parent_fiscal_bond_aud,
             "existing_resident_complementarity_per_skilled_aud": existing_resident_complementarity_per_skilled_aud,
             "newcomer_avg_earnings_skilled_aud": newcomer_avg_earnings_skilled_aud,
             "dwelling_capacity_nom": dwelling_capacity_nom,
@@ -566,6 +597,11 @@ def load_migration_inputs(*, root: Path = ROOT) -> dict:
             "debt_deferral_years": debt_deferral_years,
         },
         "policy": {
+            "parent_fiscal_contribution_aud": parent_fiscal_contribution_aud,
+            "tier1_wage_threshold_awote_multiple": tier1_wage_threshold_awote_multiple,
+            "core_wage_threshold_awote_multiple": core_wage_threshold_awote_multiple,
+            "wage_threshold_rounding_aud": wage_threshold_rounding_aud,
+            "capacity_trigger_window_quarters": capacity_trigger_window_quarters,
             "fiscal_closure_tax_cut_share": closure_tax_cut_share,
             "fiscal_closure_debt_repay_share": closure_debt_repay_share,
             "fiscal_closure_spending_share": closure_spending_share,

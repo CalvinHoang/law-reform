@@ -132,7 +132,7 @@ def evaluate_migration_point(
     # Schedule 2: Skilled Rebalance & Parent Fiscal Contribution (general population_flows block)
     if c2_unit not in disabled:
         pf = compute_population_flows(
-            cohorts=schedule2_cohorts(draw, draw["parent_fiscal_bond_aud"]),
+            cohorts=schedule2_cohorts(draw, inputs["policy"]["parent_fiscal_contribution_aud"].central),
             ramp_path=ramp_path,
         )
         contributions.append(
@@ -202,7 +202,6 @@ def run_migration_package(*, root: Path = ROOT, draws: int = CORE_MC_DRAWS) -> d
         "net_fiscal_gain_per_rebalanced_skilled_aud": assump["net_fiscal_gain_per_rebalanced_skilled_aud"],
         "net_fiscal_cost_saved_per_reduced_temp_aud": assump["net_fiscal_cost_saved_per_reduced_temp_aud"],
         "parent_visa_count": assump["parent_visa_count"],
-        "parent_fiscal_bond_aud": assump["parent_fiscal_bond_aud"],
         "existing_resident_complementarity_per_skilled_aud": assump["existing_resident_complementarity_per_skilled_aud"],
         "newcomer_avg_earnings_skilled_aud": assump["newcomer_avg_earnings_skilled_aud"],
         "dwelling_capacity_nom": assump["dwelling_capacity_nom"],

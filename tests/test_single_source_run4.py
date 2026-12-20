@@ -191,3 +191,97 @@ def test_literal_ban_allows_only_non_economic_syntax():
     assert check_no_unwrapped_literals(clean) == []
     # ...but a literal exit-like return outside main() is still a number in the model
     assert check_no_unwrapped_literals("def share():\n    return 1\n")
+
+
+def test_single_writer_seeded_open_and_json_dump_is_caught_but_doc_renderer_is_not(tmp_path: Path):
+    (tmp_path / "scripts").mkdir()
+    (tmp_path / "scripts" / "dumper.py").write_text(
+        'import json\nwith open("packages/demo/results.json", "w") as fh:\n    json.dump({}, fh)\n', encoding="utf-8"
+    )
+    # Reads results.json and writes a different file (like render_package_docs.py): allowed.
+    (tmp_path / "scripts" / "renderer.py").write_text(
+        'import json\nfrom pathlib import Path\nres = json.loads(Path("packages/demo/results.json").read_text())\n'
+        'out = {"bill": str(res)}\nPath("packages/demo/bill.md").write_text(out["bill"])\n',
+        encoding="utf-8",
+    )
+    assert find_results_file_writers(tmp_path) == ["scripts/dumper.py"]
+
+
+# ---------------------------------------------------------------------------
+# Item 5: Bill and EM are rendered from templates; figures come from data.
+# ---------------------------------------------------------------------------
+def _docs_pkg(tmp_path: Path, template: str) -> Path:
+    pkg = tmp_path / "packages" / "demo_docs"
+    pkg.mkdir(parents=True)
+    (pkg / "results.json").write_text(
+        json.dumps(
+            {
+                "budget_impact": {"central": {"ten_year_net_nom_b": 14.8}},
+                "economic_impact": {"uncertainty_by_input": [{"input": "a", "npv7_at_low_b": 1.25}]},
+                "inputs": {"policy": {"threshold": {"central": 1.25}}},
+            }
+        ),
+        encoding="utf-8",
+    )
+    (pkg / "bill.template.md").write_text(template, encoding="utf-8")
+    return pkg
+
+
+CLEAN_TEMPLATE = (
+    "# Demo Amendment Bill 2027\n"
+    "Amends sections 140E, 140GB and 140GBA and subsection 140GBA(1A) of the Migration Act 1958 (C2026C00522).\n"
+    "- Item 1 — Schedule 2 Part 1: threshold {{p:threshold|x2}}; saving {{r:budget_impact.central.ten_year_net_nom_b|sb2}}; "
+    "low {{r:economic_impact.uncertainty_by_input[input=a].npv7_at_low_b|b3}}.\n"
+)
+
+
+def test_bill_rendered_from_template_passes_and_is_fresh(tmp_path: Path):
+    from scripts.render_package_docs import check_package_docs, render_package_docs
+
+    pkg = _docs_pkg(tmp_path, CLEAN_TEMPLATE)
+    text = render_package_docs("demo_docs", root=tmp_path)["bill"]
+    assert "threshold 1.25x; saving +$14.80B; low $1.250B" in text
+    (pkg / "bill.md").write_text(text, encoding="utf-8")
+    assert check_package_docs("demo_docs", root=tmp_path) == []
+
+
+def test_bill_seeded_typed_figure_in_template_fails(tmp_path: Path):
+    from scripts.render_package_docs import check_package_docs
+
+    _docs_pkg(tmp_path, CLEAN_TEMPLATE + "The contribution is $85,000 per grant.\n")
+    errs = check_package_docs("demo_docs", root=tmp_path)
+    assert any("85,000" in e for e in errs), errs
+
+
+def test_bill_seeded_hand_edited_or_stale_output_fails(tmp_path: Path):
+    from scripts.render_package_docs import check_package_docs, render_package_docs
+
+    pkg = _docs_pkg(tmp_path, CLEAN_TEMPLATE)
+    text = render_package_docs("demo_docs", root=tmp_path)["bill"]
+    (pkg / "bill.md").write_text(text.replace("+$14.80B", "+$16.00B"), encoding="utf-8")
+    assert any("stale or hand-edited" in e for e in check_package_docs("demo_docs", root=tmp_path))
+
+
+def test_bill_seeded_doc_without_template_and_bad_placeholder_fail(tmp_path: Path):
+    from scripts.render_package_docs import check_package_docs
+
+    pkg = _docs_pkg(tmp_path, CLEAN_TEMPLATE)
+    (pkg / "explanatory_memorandum.md").write_text("Saving is $14.80B.\n", encoding="utf-8")
+    assert any("has no explanatory_memorandum.template.md" in e for e in check_package_docs("demo_docs", root=tmp_path))
+    (pkg / "explanatory_memorandum.md").unlink()
+    (pkg / "bill.template.md").write_text("Saving {{r:budget_impact.central.no_such_key|sb2}}\n", encoding="utf-8")
+    assert any("missing key" in e for e in check_package_docs("demo_docs", root=tmp_path))
+
+
+def test_migration_bill_and_em_render_policy_from_config():
+    """The Bill's policy figures are the config's policy() values; the model uses the same one."""
+    from packages.migration.config import load_migration_inputs
+    from scripts.render_package_docs import check_package_docs
+
+    assert check_package_docs("migration", root=ROOT) == []
+    pol = load_migration_inputs(root=ROOT)["policy"]
+    bill = (ROOT / "packages" / "migration" / "bill.md").read_text(encoding="utf-8")
+    assert f"${pol['parent_fiscal_contribution_aud'].central:,.0f} for each contributory parent visa grant" in bill
+    assert f"{pol['tier1_wage_threshold_awote_multiple'].central:.2f}x" in bill
+    res = json.loads((ROOT / "packages" / "migration" / "results.json").read_text(encoding="utf-8"))
+    assert "parent_fiscal_bond_aud" not in res["inputs"]["assumptions"]  # no longer a sampled range

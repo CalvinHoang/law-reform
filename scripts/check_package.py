@@ -18,6 +18,10 @@ Fails when ANY of the 6 Step 3(c) gate conditions is violated:
      (`p10`/`p90`).
   8. Freshness (CLI, every package checked): `packages/<x>/model.py` must expose
      `build_results(*, root)`; its fresh payload must equal the committed `results.json`.
+  9. Bill/EM from data: `bill.md` / `explanatory_memorandum.md` must be rendered from
+     `*.template.md` by `scripts/render_package_docs.py`; a template may hold no bare
+     number outside `{{...}}` placeholders except section/provision references, Act
+     titles with their year, and register identifiers; rendered files must be fresh.
   7. Single writer (run with --all): any module other than `packages/<x>/model.py`
      that names `results.json` and writes files.
   6. Sources & clause map: a cited source is not hashed in `sources/manifest.json`
@@ -42,6 +46,7 @@ if str(ROOT) not in sys.path:
 
 from core.blocks.recipe_rule import check_recipe_rule  # noqa: E402
 from core.data_entry import check_no_unwrapped_literals  # noqa: E402
+from scripts.render_package_docs import check_package_docs  # noqa: E402
 
 THEORY_REF_PATH = ROOT / ".agents" / "skills" / "legislative-fiscal-reform" / "references" / "theory_reference.md"
 LEGACY_PACKAGES = {"ndis"}
@@ -231,6 +236,9 @@ def check_package(
                 for s in c.get("sections", []):
                     cited_sections.add(str(s))
 
+    # Gate 9 (Bill / EM rendered from templates; no typed figures; fresh)
+    errors.extend(check_package_docs(pkg_name, root=root))
+
     # Gate 6 (hashed sources in sources/manifest.json + cited sections in clause_map.json)
     cmap_path = pkg_dir / "clause_map.json"
     manifest_path = root / "sources" / "manifest.json"
@@ -325,29 +333,72 @@ def check_results_freshness(pkg_name: str, *, root: Path = ROOT) -> list[str]:
             f"{', '.join(diff_keys)}); re-run python packages/{pkg_name}/model.py"
         ]
     return []
-WRITE_CALL_ATTRS = {"write_text", "write_bytes", "dump"}
 
 
-def _module_writes_files(tree: ast.AST) -> bool:
-    """True if the module calls write_text / write_bytes / json.dump, or open() in a write/append mode."""
+def _writes_results_file(tree: ast.AST) -> bool:
+    """True if the module writes to a path built from `results.json`.
+
+    Tracks names bound to a *path* that mentions `results.json` (not data read from it),
+    then flags
+    `<target>.write_text/write_bytes(...)`, `open(<target>, "w"...)` and
+    `json.dump(obj, <target>)` where the target mentions `results.json` or such a name.
+    """
+    tainted: set[str] = set()
+
+    def _has_results_path(expr: ast.AST) -> bool:
+        return any(
+            isinstance(n, ast.Constant) and isinstance(n.value, str) and n.value.endswith(RESULTS_FILE_NAME)
+            for n in ast.walk(expr)
+        )
+
+    changed = True
+    while changed:
+        changed = False
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.Assign, ast.AnnAssign)) and node.value is not None:
+                src = ast.unparse(node.value)
+                reads_data = any(tok in src for tok in (".read_text(", ".read_bytes(", "json.load", "json.loads"))
+                hit = not reads_data and (
+                    _has_results_path(node.value) or any(re.search(rf"\b{re.escape(n)}\b", src) for n in tainted)
+                )
+                targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+                for t in targets:
+                    for n in ast.walk(t):
+                        if hit and isinstance(n, ast.Name) and n.id not in tainted:
+                            tainted.add(n.id)
+                            changed = True
+            elif isinstance(node, ast.withitem) and node.optional_vars is not None:
+                src = ast.unparse(node.context_expr)
+                if _has_results_path(node.context_expr) or any(re.search(rf"\b{re.escape(n)}\b", src) for n in tainted):
+                    for n in ast.walk(node.optional_vars):
+                        if isinstance(n, ast.Name) and n.id not in tainted:
+                            tainted.add(n.id)
+                            changed = True
+
+    def _mentions(expr: ast.AST) -> bool:
+        src = ast.unparse(expr)
+        return _has_results_path(expr) or any(re.search(rf"\b{re.escape(n)}\b", src) for n in tainted)
+
     for node in ast.walk(tree):
         if not isinstance(node, ast.Call):
             continue
-        if isinstance(node.func, ast.Attribute) and node.func.attr in WRITE_CALL_ATTRS:
+        f = node.func
+        if isinstance(f, ast.Attribute) and f.attr in {"write_text", "write_bytes"} and _mentions(f.value):
             return True
-        if isinstance(node.func, ast.Name) and node.func.id == "open":
-            modes = [a for a in node.args[1:2]] + [k.value for k in node.keywords if k.arg == "mode"]
-            for m in modes:
-                if isinstance(m, ast.Constant) and isinstance(m.value, str) and any(c in m.value for c in "wax+"):
-                    return True
+        if isinstance(f, ast.Attribute) and f.attr == "dump" and len(node.args) >= 2 and _mentions(node.args[1]):
+            return True
+        if isinstance(f, ast.Name) and f.id == "open" and node.args and _mentions(node.args[0]):
+            modes = list(node.args[1:2]) + [k.value for k in node.keywords if k.arg == "mode"]
+            if any(isinstance(m, ast.Constant) and isinstance(m.value, str) and any(c in m.value for c in "wax+") for m in modes):
+                return True
     return False
 
 
 def find_results_file_writers(root: Path = ROOT) -> list[str]:
     """Single-writer rule: only `packages/<x>/model.py` may write a package's results file.
 
-    Flags any other module under `scripts/`, `packages/` or `core/` that both names
-    `results.json` and writes files. Returns the offending paths.
+    Flags any other module under `scripts/`, `packages/` or `core/` that writes to a path
+    built from `results.json`. Returns the offending paths.
     """
     offenders: list[str] = []
     for sub in ("scripts", "packages", "core"):
@@ -362,7 +413,7 @@ def find_results_file_writers(root: Path = ROOT) -> list[str]:
             src = p.read_text(encoding="utf-8")
             if RESULTS_FILE_NAME not in src:
                 continue
-            if _module_writes_files(ast.parse(src)):
+            if _writes_results_file(ast.parse(src)):
                 offenders.append(rel)
     return offenders
 

@@ -49,16 +49,16 @@
       "npv_real_10pct_b": 8.520703531022235
     },
     "gni_npv_7pct_mc": {
-      "p10": 5.03,
-      "p50": 8.565,
+      "p10": 5.02,
+      "p50": 8.659,
       "central": 9.852,
-      "p90": 14.752
+      "p90": 14.769
     },
     "gni_npv_7pct_mc_uncorrelated": {
-      "p10": 5.335,
-      "p50": 8.73,
+      "p10": 5.279,
+      "p50": 8.697,
       "central": 9.852,
-      "p90": 13.633
+      "p90": 13.655
     },
     "declared_correlations": {
       "net_fiscal_gain_per_rebalanced_skilled_aud__existing_resident_complementarity_per_skilled_aud": 0.5,
@@ -71,7 +71,7 @@
         "npv7_at_low_b": 6.411,
         "npv7_at_high_b": 12.709,
         "swing_b": 6.298,
-        "variance_share_pct": 50.2
+        "variance_share_pct": 50.3
       },
       {
         "input": "housing_congestion_cost_per_excess_aud",
@@ -170,14 +170,6 @@
         "variance_share_pct": 0.1
       },
       {
-        "input": "parent_fiscal_bond_aud",
-        "kind": "assumption",
-        "npv7_at_low_b": 9.737,
-        "npv7_at_high_b": 9.967,
-        "swing_b": 0.23,
-        "variance_share_pct": 0.1
-      },
-      {
         "input": "lmt_hours_after",
         "kind": "assumption",
         "npv7_at_low_b": 9.881,
@@ -221,17 +213,17 @@
     "seed_stability": [
       {
         "seed": 101,
-        "p10": 5.005,
-        "p50": 9.043,
+        "p10": 5.022,
+        "p50": 9.064,
         "central": 9.852,
-        "p90": 14.397
+        "p90": 14.367
       },
       {
         "seed": 202,
-        "p10": 5.208,
-        "p50": 9.319,
+        "p10": 5.24,
+        "p50": 9.309,
         "central": 9.852,
-        "p90": 15.34
+        "p90": 15.337
       }
     ]
   },
@@ -276,10 +268,10 @@
         }
       ],
       "gni_npv_7pct_mc": {
-        "p10": 1.885,
-        "p50": 3.348,
+        "p10": 1.855,
+        "p50": 3.355,
         "central": 3.461,
-        "p90": 5.099
+        "p90": 5.177
       },
       "sections": [
         "31",
@@ -1190,20 +1182,6 @@
           "no_source_reason": "Prospective statutory cap on parent-visa subclass grants."
         }
       },
-      "parent_fiscal_bond_aud": {
-        "low": 60000.0,
-        "central": 85000.0,
-        "high": 110000.0,
-        "unit": "AUD_per_visa",
-        "provenance": {
-          "kind": "assumption",
-          "name": "parent_fiscal_bond_aud",
-          "source_class": "generic_prior",
-          "expires": "2027-12-31",
-          "rationale": "Upfront actuarial health/aged-care fiscal contribution per parent visa.",
-          "no_source_reason": "Prospective statutory charge parameter in Schedule 2."
-        }
-      },
       "existing_resident_complementarity_per_skilled_aud": {
         "low": 2000.0,
         "central": 5000.0,
@@ -1374,6 +1352,66 @@
       }
     },
     "policy": {
+      "parent_fiscal_contribution_aud": {
+        "low": 85000.0,
+        "central": 85000.0,
+        "high": 85000.0,
+        "unit": "AUD_per_parent_visa_grant",
+        "provenance": {
+          "kind": "policy",
+          "name": "parent_fiscal_contribution_aud",
+          "enacted_by": "Bill Schedule 2 item 2 (Migration Act s 45)",
+          "rationale": "Upfront actuarial health and aged-care contribution per contributory parent visa grant. Previously entered as a banded assumption (60,000-110,000) although it is a charge the Bill sets, so the model sampled a range the Bill cannot enact."
+        }
+      },
+      "tier1_wage_threshold_awote_multiple": {
+        "low": 1.25,
+        "central": 1.25,
+        "high": 1.25,
+        "unit": "multiple_of_AWOTE",
+        "provenance": {
+          "kind": "policy",
+          "name": "tier1_wage_threshold_awote_multiple",
+          "enacted_by": "Bill Schedule 1 item 1 (s 140GBA(1A)) and Schedule 2 item 1 (s 31)",
+          "rationale": "Guaranteed annual earnings at or above this multiple of AWOTE exempt a nomination from labour market testing and define the top wage tier."
+        }
+      },
+      "core_wage_threshold_awote_multiple": {
+        "low": 1.0,
+        "central": 1.0,
+        "high": 1.0,
+        "unit": "multiple_of_AWOTE",
+        "provenance": {
+          "kind": "policy",
+          "name": "core_wage_threshold_awote_multiple",
+          "enacted_by": "Bill Schedule 2 item 1 (s 31)",
+          "rationale": "Lower bound of the core skilled wage tier."
+        }
+      },
+      "wage_threshold_rounding_aud": {
+        "low": 100.0,
+        "central": 100.0,
+        "high": 100.0,
+        "unit": "AUD",
+        "provenance": {
+          "kind": "policy",
+          "name": "wage_threshold_rounding_aud",
+          "enacted_by": "Bill Schedule 1 item 1 (s 140GBA(1A) indexation)",
+          "rationale": "The indexed dollar threshold is rounded to this amount each year."
+        }
+      },
+      "capacity_trigger_window_quarters": {
+        "low": 4.0,
+        "central": 4.0,
+        "high": 4.0,
+        "unit": "quarters",
+        "provenance": {
+          "kind": "policy",
+          "name": "capacity_trigger_window_quarters",
+          "enacted_by": "Bill Schedule 3 item 1 (new s 85A)",
+          "rationale": "Net overseas migration is compared with dwelling capacity over this rolling window."
+        }
+      },
       "fiscal_closure_tax_cut_share": {
         "low": 0.0,
         "central": 0.0,
@@ -1462,6 +1500,7 @@
     "economic_bridge": {
       "legacy_claim_per_capita_gdp_pct": 3.93,
       "legacy_claim_cum_gdp_equiv_b": 111.439,
+      "legacy_gdp_base_b": 2835.6,
       "new_model_gni_npv7_b": 9.852,
       "new_model_yr10_gni_per_existing_resident_aud": 55.94,
       "residual_pct": 0.0026,

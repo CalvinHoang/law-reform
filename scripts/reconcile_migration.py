@@ -85,7 +85,7 @@ def build_reconciliation(new_payload: dict, inputs: dict) -> dict:
     # Step F2 (separate run): Rebase intake & fiscal parameters to SHA-256-hashed ABS
     # anchors and packages/migration/config.py assumptions, still under legacy ramp.
     f2_c2 = compute_population_flows(
-        cohorts=schedule2_cohorts(central_draw, central_draw["parent_fiscal_bond_aud"]),
+        cohorts=schedule2_cohorts(central_draw, inputs["policy"]["parent_fiscal_contribution_aud"].central),
         ramp_path=list(ramp_legacy),
     )
     f2_rebased_legacy_ramp_b = sum(f2_c2["fiscal_nom_b"])
@@ -211,6 +211,7 @@ def build_reconciliation(new_payload: dict, inputs: dict) -> dict:
         "economic_bridge": {
             "legacy_claim_per_capita_gdp_pct": legacy_gdp_pct,
             "legacy_claim_cum_gdp_equiv_b": round(legacy_gdp_cum_b, 3),
+            "legacy_gdp_base_b": round(gdp_base_b, 3),
             "new_model_gni_npv7_b": round(new_gni_npv7_b, 3),
             "new_model_yr10_gni_per_existing_resident_aud": round(
                 new_payload["economic_impact"]["central"]["gni_per_existing_resident_aud"][-1], 2
