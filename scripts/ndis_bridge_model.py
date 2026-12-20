@@ -381,6 +381,12 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         unit="AUD_billions",
         root=root,
     )
+    sil_total_payments_aud = get(
+        "ndia_quarterly_report_q1_2026_27",
+        {"type": "regex", "pattern": r"Total - SIL \(\$m\) 5,372 3,655 3,411 1,576 1,583 501 282 370 ([\d,]+)", "scale": 1e6},
+        unit="AUD",
+        root=root,
+    )
     dev_delay_participants = get(
         "ndia_quarterly_report_q1_2026_27",
         {"type": "regex", "pattern": r"Developmental delay 14,241 18,378 11,265 4,473 2,784 970 863 486 ([\d,]+)"},
@@ -413,7 +419,9 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
     )
 
     non_sil_total_payments_b = derive("subtract", [total_payments_fy26_b, sil_total_payments_b], unit="AUD_billions")
+    non_sil_total_payments_aud = derive("subtract", [total_payments_fy26_aud, sil_total_payments_aud], unit="AUD")
     non_sil_avg_payment_b = derive("divide", [non_sil_total_payments_b, non_sil_participants], unit="AUD_billions_per_participant")
+    non_sil_avg_payment_aud = derive("divide", [non_sil_total_payments_aud, non_sil_participants], unit="AUD_per_participant")
     dev_delay_total_participants = derive("sum", [dev_delay_participants, global_dev_delay_participants], unit="participants")
     sil_cohort_spend_b = derive("multiply", [sil_participants, sil_avg_payment_b], unit="AUD_billions")
     intermediary_spend_b = derive("sum", [plan_mgmt_fees_b, support_coord_b], unit="AUD_billions")
@@ -919,6 +927,7 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         "baseline_workforce": _rec(baseline_workforce),
         "unregistered_price_diff": _rec(unregistered_price_diff),
         "non_sil_participants": _rec(non_sil_participants),
+        "non_sil_avg_payment_aud": _rec(non_sil_avg_payment_aud),
         "sil_participants": _rec(sil_participants),
         "sil_avg_payment_b": _rec(sil_avg_payment_b),
         "sil_total_payments_b": _rec(sil_total_payments_b),

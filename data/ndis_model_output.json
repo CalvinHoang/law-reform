@@ -1311,7 +1311,7 @@
     "non_market_welfare_10yr_b": -1.955
   },
   "inputs": {
-    "sourced_count": 34,
+    "sourced_count": 35,
     "convention_count": 5,
     "assumption_count": 18,
     "sourced": {
@@ -2460,6 +2460,59 @@
             "pattern": "Total 221,101 205,678 160,508 68,073 65,245 16,077 12,197 6,376 ([\\d,]+)"
           },
           "quoted_figure": "Total 221,101 205,678 160,508 68,073 65,245 16,077 12,197 6,376 755,363"
+        }
+      },
+      "non_sil_avg_payment_aud": {
+        "low": 47382.51675,
+        "central": 47382.51675,
+        "high": 47382.51675,
+        "unit": "AUD_per_participant",
+        "provenance": {
+          "kind": "derived",
+          "formula": "divide",
+          "inputs": [
+            {
+              "kind": "derived",
+              "formula": "subtract",
+              "inputs": [
+                {
+                  "kind": "sourced",
+                  "source_id": "ndia_quarterly_report_q1_2026_27",
+                  "source_sha256": "e3b6c247f078de1d35db5e3db9a0419add6e7e01d43b61fce37d47162536786a",
+                  "reference_period": "2026-09-30",
+                  "location": {
+                    "type": "regex",
+                    "pattern": "Total \\(\\$m\\) 16,188 13,099 11,265 4,791 4,442 1,236 748 760 ([\\d,]+)",
+                    "scale": 1000000.0
+                  },
+                  "quoted_figure": "Total ($m) 16,188 13,099 11,265 4,791 4,442 1,236 748 760 52,542"
+                },
+                {
+                  "kind": "sourced",
+                  "source_id": "ndia_quarterly_report_q1_2026_27",
+                  "source_sha256": "e3b6c247f078de1d35db5e3db9a0419add6e7e01d43b61fce37d47162536786a",
+                  "reference_period": "2026-09-30",
+                  "location": {
+                    "type": "regex",
+                    "pattern": "Total - SIL \\(\\$m\\) 5,372 3,655 3,411 1,576 1,583 501 282 370 ([\\d,]+)",
+                    "scale": 1000000.0
+                  },
+                  "quoted_figure": "Total - SIL ($m) 5,372 3,655 3,411 1,576 1,583 501 282 370 16,751"
+                }
+              ]
+            },
+            {
+              "kind": "sourced",
+              "source_id": "ndia_quarterly_report_q1_2026_27",
+              "source_sha256": "e3b6c247f078de1d35db5e3db9a0419add6e7e01d43b61fce37d47162536786a",
+              "reference_period": "2026-09-30",
+              "location": {
+                "type": "regex",
+                "pattern": "Total 221,101 205,678 160,508 68,073 65,245 16,077 12,197 6,376 ([\\d,]+)"
+              },
+              "quoted_figure": "Total 221,101 205,678 160,508 68,073 65,245 16,077 12,197 6,376 755,363"
+            }
+          ]
         }
       },
       "sil_participants": {

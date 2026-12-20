@@ -136,12 +136,63 @@ def _oia_declining_npv(flows: list[float]) -> float:
 
 
 def compute_emtr_and_notches(means_test_schedule: dict) -> dict:
-    """C1: compute Effective Marginal Tax Rates (EMTRs) and discrete notches across income grid."""
+    """
+    C1: compute Effective Marginal Tax Rates (EMTRs) and discrete notches across income grid.
+    Supports two schedule types:
+      1. Direct dollar-for-dollar income taper (`support_spending_aud` omitted):
+         `taper_rate` is already AUD of benefit withdrawn per AUD of income, and
+         `cliff_notches` supply `benefit_drop_aud` directly.
+      2. Co-payment-on-spending schedule (`support_spending_aud` supplied, e.g. NDIS Rule 1 s 6):
+         `taper_rate` is the co-payment share of support spending `S` ramping across
+         `[taper_start_aud, taper_end_aud]` up to `taper_band_cap_aud`, so:
+           extra_mtr = min(taper_rate * S, taper_band_cap_aud) / (taper_end_aud - taper_start_aud)
+         and each cliff notch at a band boundary with `(prev_rate, new_rate, prev_cap_aud, new_cap_aud)` is:
+           actual_drop = min(new_rate * S, new_cap_aud) - min(prev_rate * S, prev_cap_aud).
+    """
     base_mtr = float(means_test_schedule["base_income_tax_mtr"])
     taper_rate = float(means_test_schedule["taper_rate"])
     taper_start = float(means_test_schedule["taper_start_aud"])
     taper_end = float(means_test_schedule["taper_end_aud"])
     notches = means_test_schedule.get("cliff_notches", [])
+    has_spending = "support_spending_aud" in means_test_schedule and means_test_schedule["support_spending_aud"] is not None
+
+    if has_spending:
+        spending = float(means_test_schedule["support_spending_aud"])
+        band_width = taper_end - taper_start
+        taper_cap = means_test_schedule.get("taper_band_cap_aud")
+        end_copay = taper_rate * spending
+        if taper_cap is not None and end_copay > float(taper_cap):
+            end_copay = float(taper_cap)
+        extra_mtr = (end_copay / band_width) if band_width > 0.0 else 0.0
+        max_emtr = base_mtr + extra_mtr
+
+        notch_incomes: list[float] = []
+        notch_drops: list[float] = []
+        for n in notches:
+            if "prev_rate" in n and "new_rate" in n:
+                prev_c = float(n["prev_rate"]) * spending
+                if n.get("prev_cap_aud") is not None and prev_c > float(n["prev_cap_aud"]):
+                    prev_c = float(n["prev_cap_aud"])
+                new_c = float(n["new_rate"]) * spending
+                if n.get("new_cap_aud") is not None and new_c > float(n["new_cap_aud"]):
+                    new_c = float(n["new_cap_aud"])
+                drop = new_c - prev_c
+            else:
+                drop = float(n.get("benefit_drop_aud", 0.0))
+            if drop > 0.0:
+                notch_incomes.append(float(n["income_aud"]))
+                notch_drops.append(round(drop, 2))
+        max_drop = max(notch_drops, default=0.0)
+        return {
+            "base_income_tax_mtr": base_mtr,
+            "support_spending_aud": round(spending, 2),
+            "taper_band_aud": [taper_start, taper_end],
+            "extra_emtr_from_taper": round(extra_mtr, 6),
+            "max_continuous_emtr": round(max_emtr, 6),
+            "notch_incomes_aud": notch_incomes,
+            "notch_drops_aud": notch_drops,
+            "max_notch_drop_aud": max_drop,
+        }
 
     max_emtr = base_mtr + taper_rate if taper_end > taper_start else base_mtr
     notch_incomes = [float(n["income_aud"]) for n in notches if float(n.get("benefit_drop_aud", 0.0)) > 0.0]
@@ -380,29 +431,29 @@ def _parse_means_test_rule_section6() -> dict:
         return float(s.replace(",", ""))
 
     taper_start = _num(b2.group("lo"))
-    taper_end = _num(b2.group("hi"))
-    taper_rate = _num(b2.group("rate")) / 100.0
+    rate_b2_end = _num(b2.group("rate")) / 100.0
     cap_b2 = _num(b2.group("cap"))
 
-    inc_b3, cap_b3 = _num(b3.group("lo")), _num(b3.group("cap"))
-    inc_b4, cap_b4 = _num(b4.group("lo")), _num(b4.group("cap"))
-    inc_b5, cap_b5 = _num(b5.group("lo")), _num(b5.group("cap"))
+    inc_b3, rate_b3, cap_b3 = _num(b3.group("lo")), _num(b3.group("rate")) / 100.0, _num(b3.group("cap"))
+    inc_b4, rate_b4, cap_b4 = _num(b4.group("lo")), _num(b4.group("rate")) / 100.0, _num(b4.group("cap"))
+    inc_b5, rate_b5, cap_b5 = _num(b5.group("lo")), _num(b5.group("rate")) / 100.0, _num(b5.group("cap"))
 
     return {
         "rule_source": "reforms/package/01_rule_means_testing_2027.md (Section 6)",
         "taper_start_aud": taper_start,
-        "taper_end_aud": taper_end,
-        "taper_rate": taper_rate,
+        "taper_end_aud": inc_b3,
+        "taper_rate": rate_b2_end,
+        "taper_band_cap_aud": cap_b2,
         "cliff_notches": [
-            {"income_aud": inc_b3, "benefit_drop_aud": cap_b3 - cap_b2},
-            {"income_aud": inc_b4, "benefit_drop_aud": cap_b4 - cap_b3},
-            {"income_aud": inc_b5, "benefit_drop_aud": cap_b5 - cap_b4},
+            {"income_aud": inc_b3, "prev_rate": rate_b2_end, "new_rate": rate_b3, "prev_cap_aud": cap_b2, "new_cap_aud": cap_b3},
+            {"income_aud": inc_b4, "prev_rate": rate_b3, "new_rate": rate_b4, "prev_cap_aud": cap_b3, "new_cap_aud": cap_b4},
+            {"income_aud": inc_b5, "prev_rate": rate_b4, "new_rate": rate_b5, "prev_cap_aud": cap_b4, "new_cap_aud": cap_b5},
         ],
     }
 
 
 def _load_ndis_emtr_and_long_run(reg: list[dict], src: dict, ass: dict) -> tuple[dict, dict | None]:
-    """Compute Schedule 2 C1 EMTR/notches (parsed from Rule 1 s 6) and Schedule 1 >30y OIA declining side line."""
+    """Compute Schedule 2 C1 EMTR/notches (parsed from Rule 1 s 6 + NDIA non-SIL spending) and Schedule 1 >30y side line."""
     base_mtr = assumption(
         "s2_base_marginal_tax_rate",
         low=0.30,
@@ -414,16 +465,28 @@ def _load_ndis_emtr_and_long_run(reg: list[dict], src: dict, ass: dict) -> tuple
         no_source_reason="Participant household income distribution across tax brackets is not published by NDIA.",
     )
     rule_s6 = _parse_means_test_rule_section6()
-    emtr_out = compute_emtr_and_notches(
-        {
-            "base_income_tax_mtr": base_mtr.central,
-            "taper_start_aud": rule_s6["taper_start_aud"],
-            "taper_end_aud": rule_s6["taper_end_aud"],
-            "taper_rate": rule_s6["taper_rate"],
-            "cliff_notches": rule_s6["cliff_notches"],
-        }
-    )
+    non_sil_avg_aud = float(src["non_sil_avg_payment_aud"]["central"])
+    affected_share = float(ass["sch2_affected_share"]["central"])
+    affected_spending_aud = non_sil_avg_aud * affected_share
+
+    base_sched = {
+        "base_income_tax_mtr": base_mtr.central,
+        "taper_start_aud": rule_s6["taper_start_aud"],
+        "taper_end_aud": rule_s6["taper_end_aud"],
+        "taper_rate": rule_s6["taper_rate"],
+        "taper_band_cap_aud": rule_s6["taper_band_cap_aud"],
+        "cliff_notches": rule_s6["cliff_notches"],
+    }
+    emtr_out = compute_emtr_and_notches({**base_sched, "support_spending_aud": affected_spending_aud})
     emtr_out["rule_source"] = rule_s6["rule_source"]
+    emtr_out["full_non_sil_plan_sensitivity"] = compute_emtr_and_notches(
+        {**base_sched, "support_spending_aud": non_sil_avg_aud}
+    )
+    emtr_out["household_income_distribution_note"] = (
+        "NDIA does not publish participant household income distributions; EMTR and notch sizes are "
+        "computed for a typical non-SIL participant's support spending (primary: non_sil_avg_payment_aud "
+        "x sch2_affected_share; sensitivity: full non_sil_avg_payment_aud), not participant counts per band."
+    )
 
     s1_rec = next((m for m in reg if m["clause_unit"] == "Schedule 1"), None)
     s1_cohort = float(src["dev_delay_total_participants"]["central"])

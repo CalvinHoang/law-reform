@@ -329,14 +329,35 @@ def test_run2b_fix_entry_barrier_zero_dissipation_and_fiscal_cost_plus_meb():
 
 
 def test_run2b_fix_ndis_delivery_clause_split_mc_and_diagnostics():
-    from core.templates.spending_change import run_spending_change
+    from core.templates.spending_change import compute_emtr_and_notches, run_spending_change
+
+    # Hand-computed known-answer test for co-payment-on-spending EMTR and notches ($30k support spending)
+    s30k = compute_emtr_and_notches(
+        {
+            "base_income_tax_mtr": 0.32,
+            "support_spending_aud": 30_000.0,
+            "taper_start_aud": 165_000.0,
+            "taper_end_aud": 220_000.0,
+            "taper_rate": 0.15,
+            "taper_band_cap_aud": 5_000.0,
+            "cliff_notches": [
+                {"income_aud": 220_000.0, "prev_rate": 0.15, "new_rate": 0.25, "prev_cap_aud": 5_000.0, "new_cap_aud": 12_500.0},
+            ],
+        }
+    )
+    # 0.15 * $30,000 / $55,000 = 0.081818 -> EMTR = 0.401818 (NOT 0.47)
+    assert s30k["extra_emtr_from_taper"] == pytest.approx(0.15 * 30_000.0 / 55_000.0, abs=1e-5)
+    assert s30k["max_continuous_emtr"] == pytest.approx(0.32 + 0.15 * 30_000.0 / 55_000.0, abs=1e-5)
+    # (0.25 - 0.15) * $30,000 = $3,000 (NOT $7,500 cap difference)
+    assert s30k["max_notch_drop_aud"] == pytest.approx(3_000.0, abs=1e-6)
 
     out = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": True})
     md = out["micro_diagnostics"]
     emtr = md["emtr_and_notches_schedule_2"]
-    assert emtr["max_continuous_emtr"] > 0.40
+    assert 0.34 < emtr["max_continuous_emtr"] < 0.36
     assert emtr["notch_incomes_aud"] == [220_000.0, 275_000.0, 330_000.0]
-    assert emtr["max_notch_drop_aud"] == pytest.approx(13_000.0, abs=1e-6)
+    assert 1_500.0 < emtr["max_notch_drop_aud"] < 1_650.0
+    assert 0.40 < emtr["full_non_sil_plan_sensitivity"]["max_continuous_emtr"] < 0.42
     assert "01_rule_means_testing_2027.md" in emtr["rule_source"]
     assert "Schedule 4" in md["delivery_allocation_note"]
     lr1 = md["long_run_side_line_schedule_1"]
