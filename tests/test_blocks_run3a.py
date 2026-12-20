@@ -77,7 +77,129 @@ NEW_RECIPES_3C = (tax_change, compliance_burden, transfer_change)
 # Populated in post-3b and post-3c test-only commits once block implementations exist.
 # Format: mutation_name -> (relative_path, before_snippet, after_snippet)
 # Anti-gaming rule 1: test_block_mutation_harness_source_patches FAILS while empty or incomplete.
-BLOCK_MUTATION_SOURCE_PATCHES: dict[str, tuple[str, str, str]] = {}
+# Step 1 populates the 22 patches for the 10 blocks implemented in 3b; Step 2 adds additionality (2 patches).
+BLOCK_MUTATION_SOURCE_PATCHES: dict[str, tuple[str, str, str]] = {
+    # harberger_dwl (3)
+    "harberger_missing_half": (
+        "core/blocks/harberger_dwl.py",
+        "return 0.5 * e * (w ** 2) * m",
+        "return e * (w ** 2) * m",
+    ),
+    "harberger_linear_wedge_not_squared": (
+        "core/blocks/harberger_dwl.py",
+        "return 0.5 * e * (w ** 2) * m",
+        "return 0.5 * e * w * m",
+    ),
+    "harberger_sign_flipped": (
+        "core/blocks/harberger_dwl.py",
+        "return 0.5 * e * (w ** 2) * m",
+        "return -0.5 * e * (w ** 2) * m",
+    ),
+    # rent_split (2)
+    "rent_split_counts_undissipated_as_gain": (
+        "core/blocks/rent_split.py",
+        "dissipated = d * rent_rect",
+        "dissipated = rent_rect",
+    ),
+    "rent_split_double_counts_resource_saving": (
+        "core/blocks/rent_split.py",
+        "resource_saving = (1.0 - r) * gross",
+        "resource_saving = gross",
+    ),
+    # rationing_cost (2)
+    "rationing_zero_dwl_under_binding_cap": (
+        "core/blocks/rationing_cost.py",
+        "return (gap * mkt) * rsh",
+        "return 0.0",
+    ),
+    "capitalised_value_marked_in_annual_gni": (
+        "core/blocks/rationing_cost.py",
+        '"included_in_annual_gni": False,',
+        '"included_in_annual_gni": True,',
+    ),
+    # pass_through (2)
+    "pass_through_breaks_conservation": (
+        "core/blocks/pass_through.py",
+        '"50%": {"consumer_benefit": 0.5 * g, "producer_retained": 0.5 * g, "consumer_benefit_b": 0.5 * g, "producer_retained_b": 0.5 * g},',
+        '"50%": {"consumer_benefit": 0.8 * g, "producer_retained": 0.5 * g, "consumer_benefit_b": 0.8 * g, "producer_retained_b": 0.5 * g},',
+    ),
+    "pass_through_inverts_elasticity_formula": (
+        "core/blocks/pass_through.py",
+        "p_imp = (es / denom) if denom > 0.0 else 0.5",
+        "p_imp = (ed / denom) if denom > 0.0 else 0.5",
+    ),
+    # behavioural_ramp (2)
+    "behavioural_ramp_applies_lr_year1": (
+        "core/blocks/behavioural_ramp.py",
+        "weights = [0.0 if t == 0 else (0.5 if t == 1 else 1.0) for t in range(horizon_years)]",
+        "weights = [1.0 for t in range(horizon_years)]",
+    ),
+    "behavioural_ramp_skips_le_chatelier_check": (
+        "core/blocks/behavioural_ramp.py",
+        "if abs(sr) > abs(lr) + 1e-12:",
+        "if False:",
+    ),
+    # compliance_cost (2)
+    "compliance_cost_drops_meb_excess_burden": (
+        "core/blocks/compliance_cost.py",
+        "social_with_meb = total * (1.0 + meb)",
+        "social_with_meb = total",
+    ),
+    "compliance_cost_drops_delay_leakage": (
+        "core/blocks/compliance_cost.py",
+        "leakage = gross * delay",
+        "leakage = 0.0",
+    ),
+    # emtr_and_notches (2)
+    "emtr_adds_copay_share_directly_to_mtr": (
+        "core/blocks/emtr_and_notches.py",
+        "extra_mtr = (end_copay / band_width) if band_width > 0.0 else 0.0",
+        "extra_mtr = taper_rate",
+    ),
+    "emtr_uses_cap_diff_instead_of_spending_notch": (
+        "core/blocks/emtr_and_notches.py",
+        'prev_c = check_share_unit(float(n["prev_rate"]), "prev_rate") * spending',
+        'prev_c = float(n.get("prev_cap_aud") or 0.0)',
+    ),
+    # discount (2)
+    "discount_uses_zero_based_exponent": (
+        "core/blocks/discount.py",
+        "return sum(float(cf) / ((1.0 + r) ** (t + 1)) for t, cf in enumerate(flows))",
+        "return sum(float(cf) / ((1.0 + r) ** t) for t, cf in enumerate(flows))",
+    ),
+    "discount_ignores_declining_schedule_after_yr30": (
+        "core/blocks/discount.py",
+        "r_t = next(r for max_yr, r in schedule if yr <= max_yr)",
+        "r_t = schedule[0][1]",
+    ),
+    # monte_carlo (3)
+    "monte_carlo_discards_clause_draws": (
+        "core/blocks/monte_carlo.py",
+        "draw_dict[name] = bands[name].sample_from_z(z_i)",
+        "draw_dict[name] = bands[name].central",
+    ),
+    "monte_carlo_skips_psd_validation": (
+        "core/blocks/monte_carlo.py",
+        "if diag < -tol:",
+        "if False:",
+    ),
+    "monte_carlo_ignores_correlations": (
+        "core/blocks/monte_carlo.py",
+        "corr_draws = _sample_draws(names, bands, L_corr, evaluator, draws, seed) if correlations else list(uncorr_draws)",
+        "corr_draws = list(uncorr_draws)",
+    ),
+    # per_clause (2)
+    "per_clause_hardcodes_fixed_mc_band": (
+        "core/blocks/per_clause.py",
+        'rec["gni_npv_7pct_mc"] = monte_carlo_summary(paired, c_gni)',
+        'rec["gni_npv_7pct_mc"] = {"p10": c_gni, "p50": c_gni, "central": c_gni, "p90": c_gni}',
+    ),
+    "per_clause_zeroes_interaction_residual": (
+        "core/blocks/per_clause.py",
+        'inter_res = round(tot_gni - sum(c["gni_npv_7pct_central_b"] for c in clauses_out), 6)',
+        "inter_res = 0.0",
+    ),
+}
 
 
 # ============================================================================
