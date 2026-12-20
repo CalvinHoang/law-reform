@@ -753,6 +753,24 @@
       "reference_period": "2026-06-30",
       "next_expected_release": "2027-12-15",
       "max_age_months": 18
+    },
+    {
+      "id": "rogs_2026_s15_disability",
+      "title": "Productivity Commission, Report on Government Services 2026, Part F Section 15 Services for people with disability, dataset (CSV)",
+      "register_id": null,
+      "jurisdiction": "cth",
+      "source_url": "https://assets.pc.gov.au/2026-01/rogs-2026-partf-section15-disability-services-dataset.csv?VersionId=_DOuOf7Po1J3cRcso1jg9VupzPlRGGtd",
+      "local_path": "sources/raw/rogs_2026_section15_dataset.csv",
+      "extracted_path": "sources/extracted/rogs_2026_s15_disability.txt",
+      "sha256": "7f7f547797deac55b626532476613f77ff7e96ef427a24eb25a80c7985679ce3",
+      "size_bytes": 2558882,
+      "effective_date": null,
+      "ingested_at": "2026-12-20T07:56:32.997633+00:00",
+      "update_mode": "semi",
+      "release_cadence": "annual",
+      "reference_period": "2025-06-30",
+      "next_expected_release": "2027-01-31",
+      "max_age_months": 18.0
     }
   ],
   "extractor_versions": {
