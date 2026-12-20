@@ -16,6 +16,8 @@ Fails when ANY of the 6 Step 3(c) gate conditions is violated:
   5. Results file: `results.json` lacks either output (`budget_impact` or
      `economic_impact`), the per-clause table with `losers`, or uncertainty ranges
      (`p10`/`p90`).
+  8. Freshness (CLI, every package checked): `packages/<x>/model.py` must expose
+     `build_results(*, root)`; its fresh payload must equal the committed `results.json`.
   7. Single writer (run with --all): any module other than `packages/<x>/model.py`
      that names `results.json` and writes files.
   6. Sources & clause map: a cited source is not hashed in `sources/manifest.json`
@@ -265,6 +267,48 @@ def check_package(
 
 
 RESULTS_FILE_NAME = "results.json"
+
+
+def check_results_freshness(pkg_name: str, *, root: Path = ROOT) -> list[str]:
+    """Gate 8 (freshness): regenerate `packages/<x>/results.json` and fail if it differs.
+
+    Every non-legacy package's `model.py` must expose `build_results(*, root) -> dict`,
+    the same function its own `main()` writes from. The fresh payload is compared with
+    the committed file after a JSON round-trip, so formatting is ignored but every
+    value must match.
+    """
+    pkg_dir = root / "packages" / pkg_name
+    model_path = pkg_dir / "model.py"
+    res_path = pkg_dir / RESULTS_FILE_NAME
+    if not model_path.exists():
+        return [f"[Gate 8: freshness] Missing {model_path.relative_to(root).as_posix()}"]
+    if not res_path.exists():
+        return [f"[Gate 8: freshness] Missing {res_path.relative_to(root).as_posix()}"]
+    root_str = str(root)
+    added = root_str not in sys.path
+    if added:
+        sys.path.insert(0, root_str)
+    try:
+        spec = importlib.util.spec_from_file_location(f"_pkg_model_{pkg_name}_{abs(hash(root_str))}", model_path)
+        if spec is None or spec.loader is None:
+            return [f"[Gate 8: freshness] Could not import {model_path}"]
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        build = getattr(mod, "build_results", None)
+        if not callable(build):
+            return [f"[Gate 8: freshness] packages/{pkg_name}/model.py has no build_results(*, root) function"]
+        fresh = json.loads(json.dumps(build(root=root)))
+    finally:
+        if added:
+            sys.path.remove(root_str)
+    committed = json.loads(res_path.read_text(encoding="utf-8"))
+    if fresh != committed:
+        diff_keys = sorted(k for k in set(fresh) | set(committed) if fresh.get(k) != committed.get(k))
+        return [
+            f"[Gate 8: freshness] packages/{pkg_name}/results.json is stale (differs from a fresh run in: "
+            f"{', '.join(diff_keys)}); re-run python packages/{pkg_name}/model.py"
+        ]
+    return []
 WRITE_CALL_ATTRS = {"write_text", "write_bytes", "dump"}
 
 
@@ -341,7 +385,7 @@ def main() -> int:
         print(f"[FAIL] {msg}")
         all_errs.append(msg)
     for pkg in pkgs:
-        errs = check_package(pkg, root=ROOT)
+        errs = check_package(pkg, root=ROOT) + check_results_freshness(pkg, root=ROOT)
         if errs:
             print(f"[FAIL] packages/{pkg}:")
             for e in errs:

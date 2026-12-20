@@ -54,3 +54,57 @@ def test_reconcile_script_is_read_only():
     proc = subprocess.run([sys.executable, str(ROOT / "scripts" / "reconcile_migration.py")], cwd=str(ROOT), capture_output=True, text=True)
     assert proc.returncode == 0, proc.stdout + proc.stderr
     assert res_path.read_bytes() == before
+
+
+# ---------------------------------------------------------------------------
+# Item 3: CI regenerates every non-legacy package's results file and diffs it.
+# ---------------------------------------------------------------------------
+def _make_fresh_pkg(tmp_path: Path, committed: dict, model_src: str) -> None:
+    pkg = tmp_path / "packages" / "demo_fresh"
+    pkg.mkdir(parents=True)
+    (pkg / "model.py").write_text(model_src, encoding="utf-8")
+    (pkg / "results.json").write_text(json.dumps(committed, indent=2) + "\n", encoding="utf-8")
+
+
+DEMO_MODEL = (
+    "import json\n"
+    "from pathlib import Path\n"
+    "def build_results(*, root):\n"
+    "    inp = json.loads((Path(root) / 'inputs.json').read_text())\n"
+    "    return {'total': inp['a'] + inp['b']}\n"
+)
+
+
+def test_freshness_passes_when_committed_matches_fresh_run(tmp_path: Path):
+    from scripts.check_package import check_results_freshness
+
+    (tmp_path / "inputs.json").write_text(json.dumps({"a": 2, "b": 3}), encoding="utf-8")
+    _make_fresh_pkg(tmp_path, {"total": 5}, DEMO_MODEL)
+    assert check_results_freshness("demo_fresh", root=tmp_path) == []
+
+
+def test_freshness_seeded_stale_results_file_fails(tmp_path: Path):
+    """Seeded failure: an input changed but results.json was not regenerated."""
+    from scripts.check_package import check_results_freshness
+
+    (tmp_path / "inputs.json").write_text(json.dumps({"a": 2, "b": 4}), encoding="utf-8")
+    _make_fresh_pkg(tmp_path, {"total": 5}, DEMO_MODEL)
+    errs = check_results_freshness("demo_fresh", root=tmp_path)
+    assert errs and "stale" in errs[0] and "total" in errs[0]
+
+
+def test_freshness_seeded_model_without_build_results_fails(tmp_path: Path):
+    from scripts.check_package import check_results_freshness
+
+    _make_fresh_pkg(tmp_path, {"total": 5}, "def run():\n    return {}\n")
+    errs = check_results_freshness("demo_fresh", root=tmp_path)
+    assert errs and "build_results" in errs[0]
+
+
+def test_every_non_legacy_package_results_file_is_fresh():
+    from scripts.check_package import check_results_freshness, discover_non_legacy_packages
+
+    pkgs = discover_non_legacy_packages(ROOT)
+    assert pkgs, "expected at least one non-legacy package"
+    for pkg in pkgs:
+        assert check_results_freshness(pkg, root=ROOT) == [], pkg
