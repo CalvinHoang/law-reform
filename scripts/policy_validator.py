@@ -124,9 +124,10 @@ def validate_model_output(payload: dict) -> dict:
         if cum_disp > cum_cut + 1e-6:
             errors.append(f"Stock-flow invariant violated: displaced {cum_disp} > cut {cum_cut}")
 
-    # 4. Input hygiene (no pending assumptions, strict low < high)
+    # 4. Input hygiene (no pending assumptions, strict low < high) & Material-Assumption (>10% variance) sign-off guard
     pending_re = re.compile(r"\b(pending|to be sourced|tbd|placeholder|unsourced)\b", re.I)
-    for name, rec in payload.get("inputs", {}).get("assumptions", {}).items():
+    assumptions = payload.get("inputs", {}).get("assumptions", {})
+    for name, rec in assumptions.items():
         if float(rec["low"]) >= float(rec["high"]):
             errors.append(f"Zero-width assumption '{name}': low={rec['low']} >= high={rec['high']}")
         prov = rec.get("provenance", {})
@@ -135,30 +136,58 @@ def validate_model_output(payload: dict) -> dict:
         if pending_re.search(f"{prov.get('rationale', '')} {prov.get('no_source_reason', '')}") and not prov.get("unpublished_document"):
             errors.append(f"Pending-source assumption '{name}' forbidden")
 
+    # Material-assumption rule (Run 1.9e): any assumption > 10% of headline variance
+    # must carry a substantive `why_not_derived` explanation (>= 20 chars) documenting
+    # what published data was checked and why it could not be derived from primary sources.
+    for row in payload.get("economic_impact", {}).get("uncertainty_by_input", []):
+        if row.get("kind") == "assumption" and float(row.get("variance_share_pct", 0.0)) > 10.0:
+            aname = row["input"]
+            arec = assumptions.get(aname, {})
+            aprov = arec.get("provenance", {})
+            wnd = str(aprov.get("why_not_derived") or "").strip()
+            if len(wnd) < 20:
+                errors.append(
+                    f"Material assumption '{aname}' ({row['variance_share_pct']}% > 10% of headline variance) "
+                    f"missing substantive `why_not_derived` explanation (>= 20 chars)."
+                )
+
     return {"ok": len(errors) == 0, "errors": errors}
+
+
+def validate_reconciliation_report(rec: dict, model_end_npv7: float) -> list[str]:
+    """Run 1.9e: verify cumulative two-order reconciliation and |residual| <= 5% of |total_delta|."""
+    errs: list[str] = []
+    if "adds_up_exact" in rec:
+        errs.append("Tautological 'adds_up_exact' field must be removed; use independent replay check.")
+    total_delta = float(rec.get("total_delta_b", 0.0))
+    residual = float(rec.get("residual_b", 999.0))
+    if abs(total_delta) > 1e-6 and abs(residual) > 0.05 * abs(total_delta):
+        errs.append(
+            f"Reconciliation |residual| (${abs(residual):.3f}B) exceeds 5% of |total_delta| (${abs(total_delta):.3f}B)"
+        )
+    a_end = float(rec.get("independent_replay_end_order_a_b", -999))
+    b_end = float(rec.get("independent_replay_end_order_b_b", -999))
+    if abs(a_end - model_end_npv7) > 0.01:
+        errs.append(f"Order A replay end {a_end} != model central {model_end_npv7}")
+    if abs(b_end - model_end_npv7) > 0.01:
+        errs.append(f"Order B replay end {b_end} != model central {model_end_npv7}")
+    return errs
 
 
 def main() -> int:
     payload = json.loads(DEFAULT_OUTPUT.read_text(encoding="utf-8"))
     res = validate_model_output(payload)
-    # Also verify reconciliation report exists and adds up
     rec_path = ROOT / "data" / "ndis_reconciliation.json"
     if not rec_path.exists():
         res["ok"] = False
         res["errors"].append(f"Missing required reconciliation report: {rec_path}")
     else:
         rec = json.loads(rec_path.read_text(encoding="utf-8"))
-        steps_sum = round(sum(float(s["delta_b"]) for s in rec.get("steps", [])), 3)
-        end_v = float(rec.get("end_19d_npv7_b", -999))
-        start_v = float(rec.get("start_19b_npv7_b", -999))
-        resid_v = float(rec.get("residual_b", -999))
         model_end = float(payload["economic_impact"]["gni_npv_7pct_mc"]["central"])
-        if abs((start_v + steps_sum + resid_v) - end_v) > 0.005:
+        rec_errs = validate_reconciliation_report(rec, model_end)
+        if rec_errs:
             res["ok"] = False
-            res["errors"].append("Reconciliation report does not add up (start + steps + residual != end)")
-        if abs(end_v - model_end) > 0.005:
-            res["ok"] = False
-            res["errors"].append(f"Reconciliation end {end_v} != model central {model_end}")
+            res["errors"].extend(rec_errs)
 
     if res["ok"]:
         bi = payload["budget_impact"]["central"]["ten_year_net_nom_b"]

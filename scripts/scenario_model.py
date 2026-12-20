@@ -45,7 +45,7 @@ def main() -> int:
     bi = out["budget_impact"]["central"]
     ei = out["economic_impact"]["gni_npv_7pct_mc"]
     print(f"Wrote {out_path} | Budget 10-yr Net=${bi['ten_year_net_nom_b']:.2f}B | Economic 7% GNI NPV=${ei['central']:.2f}B (P10=${ei['p10']:.2f}B, P90=${ei['p90']:.2f}B)")
-    print(f"Reconciliation written: ${rec['start_19b_npv7_b']:.3f}B -> ${rec['end_19d_npv7_b']:.3f}B (residual=${rec['residual_b']:+.3f}B)")
+    print(f"Reconciliation written: ${rec['start_19b_npv7_b']:.3f}B -> ${rec['end_19e_npv7_b']:.3f}B (residual=${rec['residual_b']:+.3f}B, {rec['residual_pct_of_total_delta']:.2f}%)")
     return 0
 
 

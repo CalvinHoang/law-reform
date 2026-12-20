@@ -2859,7 +2859,8 @@
           "source_class": "generic_prior",
           "expires": "2028-06-30",
           "rationale": "State fiscal spillover (Foundational Supports + hospital/justice offset) as share of gross Commonwealth NDIS saving.",
-          "no_source_reason": "Intergovernmental cost-shift elasticity under proposed Foundational Supports IGA has no direct empirical outturn."
+          "no_source_reason": "Intergovernmental cost-shift elasticity under proposed Foundational Supports IGA has no direct empirical outturn.",
+          "why_not_derived": "Checked 2026-27 Budget BP1 Table 6.9.2 National Partnership Payments ($280-285m/yr), National Cabinet's 50:50 Foundational Supports framework, and PC/NDIS Review hospital exit-block reports: these report baseline funding envelopes and discharge wait times, not the marginal state cost-shift elasticity per dollar of Schedule 1-4 NDIS reductions."
         }
       },
       "job_finding_yr1": {

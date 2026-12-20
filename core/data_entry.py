@@ -207,6 +207,7 @@ def assumption(
     source_class: str = "generic_prior",
     unpublished_document: str | None = None,
     changed_because: str | None = None,
+    why_not_derived: str | None = None,
     as_of: date | None = None,
 ) -> Band:
     """
@@ -247,6 +248,8 @@ def assumption(
         prov["unpublished_document"] = unpublished_document.strip()
     if changed_because:
         prov["changed_because"] = changed_because.strip()
+    if why_not_derived:
+        prov["why_not_derived"] = why_not_derived.strip()
     return Band(
         low=float(low),
         central=float(central),

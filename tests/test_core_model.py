@@ -218,9 +218,34 @@ def test_assumption_diff_requires_changed_because():
     assert res_ok["ok"], res_ok["errors"]
 
 
-def test_reconciliation_report_exists_and_adds_up():
+def test_reconciliation_report_cumulative_two_orders_and_residual_cap():
+    from scripts.policy_validator import validate_reconciliation_report
+
+    payload = json.loads((ROOT / "data" / "ndis_model_output.json").read_text(encoding="utf-8"))
     rec = json.loads((ROOT / "data" / "ndis_reconciliation.json").read_text(encoding="utf-8"))
-    assert rec["adds_up_exact"] is True
-    steps_sum = round(sum(s["delta_b"] for s in rec["steps"]), 3)
-    assert abs((rec["start_19b_npv7_b"] + steps_sum + rec["residual_b"]) - rec["end_19d_npv7_b"]) < 1e-6
+    model_end = float(payload["economic_impact"]["gni_npv_7pct_mc"]["central"])
+    assert "adds_up_exact" not in rec
+    assert rec["independent_end_matches_model"] is True
+    assert validate_reconciliation_report(rec, model_end) == []
+    assert abs(rec["residual_b"]) <= 0.05 * abs(rec["total_delta_b"])
+
+    # Seeded failure: |residual| > 5% of |total_delta| must fail
+    bad_rec = dict(rec, residual_b=2.0)
+    errs = validate_reconciliation_report(bad_rec, model_end)
+    assert any("exceeds 5%" in e for e in errs)
+
+
+def test_material_assumption_requires_why_not_derived():
+    import copy
+
+    payload = json.loads((ROOT / "data" / "ndis_model_output.json").read_text(encoding="utf-8"))
+    # Current payload passes because spillover_ratio_s3r (14.3% > 10%) carries why_not_derived
+    assert validate_model_output(payload)["ok"]
+
+    # Removing why_not_derived from a >10% variance assumption must FAIL
+    mut = copy.deepcopy(payload)
+    mut["inputs"]["assumptions"]["spillover_ratio_s3r"]["provenance"].pop("why_not_derived", None)
+    res = validate_model_output(mut)
+    assert not res["ok"]
+    assert any("why_not_derived" in e and "spillover_ratio_s3r" in e for e in res["errors"])
 

@@ -1,37 +1,114 @@
 {
   "from_version": "Phase 1.9b (commit 4027788)",
   "to_version": "4.1_run19d_jsa_item_clause_map",
-  "start_19b_npv7_b": 18.662,
-  "end_19d_npv7_b": 5.949,
-  "total_delta_b": -12.713,
-  "steps": [
-    {
-      "step": "cohort_derived_savings_and_bp1_baseline",
-      "description": "Replace ~25% typed cut shares & $53.7B anchor with NDIA Q1 2026-27 cohort costing & 2026-27 Budget BP1 forward estimates",
-      "delta_b": -14.231
-    },
-    {
-      "step": "meb_update_0.295_to_0.34",
-      "description": "Update central PIT MEB from Cao midpoint (0.295) to Tran & Wende 2017 / Murphy 2025 income levy (0.34)",
-      "delta_b": 0.918
-    },
-    {
-      "step": "debt_repayment_default_vs_tax_cut",
-      "description": "Switch default use of funds from tax cut to debt repayment (consistent valuation)",
-      "delta_b": -0.763
-    },
-    {
-      "step": "item_level_timing_and_iga_delay",
-      "description": "Split Schedule 2 commencements (Items 11,13-15 vs 7-10,12) and add 1-year central Schedule 1 IGA certification delay",
-      "delta_b": -0.2
-    },
-    {
-      "step": "jsa_abs_eeh_productivity_and_dsw_labour_share",
-      "description": "Derive new_use_productivity_ratio from JSA Fig 8 x ABS EEH May 2025 (1.022 vs 1.05) and DSW labour share (71.95% vs 78%)",
-      "delta_b": -0.706
-    }
-  ],
-  "steps_sum_b": -14.982,
-  "residual_b": 2.269,
-  "adds_up_exact": true
+  "start_19b_npv7_b": 18.661,
+  "end_19e_npv7_b": 5.949,
+  "total_delta_b": -12.712,
+  "independent_replay_start_b": 18.269,
+  "independent_replay_end_order_a_b": 5.949,
+  "independent_replay_end_order_b_b": 5.949,
+  "order_a_forward": {
+    "order": [
+      "cohort_derived_savings_and_bp1_baseline",
+      "meb_update_0.295_to_0.34",
+      "debt_repayment_default_vs_tax_cut",
+      "item_level_timing_and_iga_delay",
+      "jsa_abs_eeh_productivity_and_workforce"
+    ],
+    "steps": [
+      {
+        "step": "cohort_derived_savings_and_bp1_baseline",
+        "description": "Replace ~25% typed cut shares & $53.7B anchor with NDIA Q1 2026-27 cohort costing, 2026-27 Budget BP1 forward estimates & CPI",
+        "from_npv7_b": 18.269,
+        "to_npv7_b": 5.727,
+        "delta_b": -12.542
+      },
+      {
+        "step": "meb_update_0.295_to_0.34",
+        "description": "Update central PIT MEB from Cao midpoint (0.295) to Tran & Wende 2017 / Murphy 2025 income levy (0.34)",
+        "from_npv7_b": 5.727,
+        "to_npv7_b": 6.901,
+        "delta_b": 1.174
+      },
+      {
+        "step": "debt_repayment_default_vs_tax_cut",
+        "description": "Switch default use of funds from tax cut to debt repayment (consistent valuation)",
+        "from_npv7_b": 6.901,
+        "to_npv7_b": 6.13,
+        "delta_b": -0.771
+      },
+      {
+        "step": "item_level_timing_and_iga_delay",
+        "description": "Split Schedule 2 commencements (Items 11,13-15 vs 7-10,12) and add 1-year central Schedule 1 IGA certification delay",
+        "from_npv7_b": 6.13,
+        "to_npv7_b": 5.931,
+        "delta_b": -0.199
+      },
+      {
+        "step": "jsa_abs_eeh_productivity_and_workforce",
+        "description": "Derive new_use_productivity_ratio from JSA Fig 8 x ABS EEH May 2025 (1.022 vs 1.05), DSW labour share (71.95% vs 78%), and derived workforce",
+        "from_npv7_b": 5.931,
+        "to_npv7_b": 5.949,
+        "delta_b": 0.018
+      }
+    ],
+    "steps_sum_b": -12.32
+  },
+  "order_b_reverse": {
+    "order": [
+      "jsa_abs_eeh_productivity_and_workforce",
+      "item_level_timing_and_iga_delay",
+      "debt_repayment_default_vs_tax_cut",
+      "meb_update_0.295_to_0.34",
+      "cohort_derived_savings_and_bp1_baseline"
+    ],
+    "steps": [
+      {
+        "step": "jsa_abs_eeh_productivity_and_workforce",
+        "description": "Derive new_use_productivity_ratio from JSA Fig 8 x ABS EEH May 2025 (1.022 vs 1.05), DSW labour share (71.95% vs 78%), and derived workforce",
+        "from_npv7_b": 18.269,
+        "to_npv7_b": 18.965,
+        "delta_b": 0.696
+      },
+      {
+        "step": "item_level_timing_and_iga_delay",
+        "description": "Split Schedule 2 commencements (Items 11,13-15 vs 7-10,12) and add 1-year central Schedule 1 IGA certification delay",
+        "from_npv7_b": 18.965,
+        "to_npv7_b": 18.609,
+        "delta_b": -0.356
+      },
+      {
+        "step": "debt_repayment_default_vs_tax_cut",
+        "description": "Switch default use of funds from tax cut to debt repayment (consistent valuation)",
+        "from_npv7_b": 18.609,
+        "to_npv7_b": 16.845,
+        "delta_b": -1.764
+      },
+      {
+        "step": "meb_update_0.295_to_0.34",
+        "description": "Update central PIT MEB from Cao midpoint (0.295) to Tran & Wende 2017 / Murphy 2025 income levy (0.34)",
+        "from_npv7_b": 16.845,
+        "to_npv7_b": 19.457,
+        "delta_b": 2.612
+      },
+      {
+        "step": "cohort_derived_savings_and_bp1_baseline",
+        "description": "Replace ~25% typed cut shares & $53.7B anchor with NDIA Q1 2026-27 cohort costing, 2026-27 Budget BP1 forward estimates & CPI",
+        "from_npv7_b": 19.457,
+        "to_npv7_b": 5.949,
+        "delta_b": -13.508
+      }
+    ],
+    "steps_sum_b": -12.32
+  },
+  "order_interaction_b_minus_a": {
+    "cohort_derived_savings_and_bp1_baseline": -0.966,
+    "meb_update_0.295_to_0.34": 1.438,
+    "debt_repayment_default_vs_tax_cut": -0.993,
+    "item_level_timing_and_iga_delay": -0.157,
+    "jsa_abs_eeh_productivity_and_workforce": 0.678
+  },
+  "residual_b": -0.392,
+  "residual_pct_of_total_delta": 3.08,
+  "independent_end_matches_model": true
 }
