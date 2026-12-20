@@ -337,7 +337,7 @@ def test_capacity_cap_seeded_mutations_fail_known_answer():
 
 
 # ============================================================================
-# timeline (after the blind NDIS review): commencement-aware ramp, growth index
+# timeline: commencement-aware ramp, growth index
 # General: any measure with a commencement date and per-unit amounts that grow (payments,
 # fees, wages, prices). The synthetic cases are a fee change and a payment indexation.
 # ============================================================================
@@ -402,7 +402,7 @@ def test_timeline_seeded_mutations_fail_known_answer():
 
 
 # ============================================================================
-# structural_levers (after the blind NDIS review): growth cap, boundary shift, price setting
+# structural_levers: growth cap, boundary shift, price setting
 # General: any demand-driven program (disability, aged care, childcare, health, pensions).
 # Synthetic cases: a care program on a booked path, a cohort moved to a lower tier, a tender.
 # ============================================================================

@@ -1,7 +1,7 @@
 """
-Engine fixes from the blind NDIS review (`scripts/engine_gates.py`, `core.data_entry`)
-=====================================================================================
-Seeded failures for each loophole or missing check the review found:
+Engine gates (`scripts/engine_gates.py`, `core.data_entry`)
+===========================================================
+Seeded failures for each loophole or missing check:
   - x - x and x / x zeros and ones (Gate 1b) and the structural() entry that replaces them;
   - registered clause functions carrying a whole model (Gate 4b);
   - savings booked before commencement or in elapsed days (Gate 11);
@@ -103,7 +103,7 @@ def test_timeline_gate_fails_when_timeline_missing():
 
 
 # --- Gate 12 --------------------------------------------------------------------------
-BUDGET_TEXT = "Budget Paper No. 2\nSecuring the scheme: plan growth moderated through new framework planning.\nOther measure.\n"
+BUDGET_TEXT = "Budget Paper No. 2\nSustaining the program: claim growth moderated through new eligibility assessment.\nOther measure.\n"
 
 
 @pytest.fixture()
@@ -127,16 +127,16 @@ def budget_root(tmp_path: Path) -> Path:
 def _mech(**a):
     base = {
         "booked_sources": ["bp2"],
-        "search_terms": ["framework planning", "plan growth"],
+        "search_terms": ["eligibility assessment", "claim growth"],
         "overlap": "partial",
-        "netted_by": "booked_planning_saving_share",
-        "reason": "Budget Paper No. 2 line 2 books slower plan growth from new framework planning; this schedule's saving is counted only above that path, netted by the booked share input.",
+        "netted_by": "booked_assessment_saving_share",
+        "reason": "Budget Paper No. 2 line 2 books slower claim growth from new eligibility assessment; this schedule's saving is counted only above that path, netted by the booked share input.",
     }
     base.update(a)
     return {"id": "m1", "additionality": base}
 
 
-RESULTS_WITH_INPUT = {"inputs": {"assumptions": {"booked_planning_saving_share": {}}}}
+RESULTS_WITH_INPUT = {"inputs": {"assumptions": {"booked_assessment_saving_share": {}}}}
 
 
 def test_additionality_partial_overlap_netted_passes(budget_root: Path):

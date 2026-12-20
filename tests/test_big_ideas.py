@@ -1,7 +1,7 @@
 """
 Big-ideas gates (`scripts/ambition.py`, Gates 14-17)
 ===================================================
-Seeded failures for the steer the blind NDIS run showed: no map of where the money goes, levers
+Seeded failures for a workflow that steers toward small ideas: no map of where the money goes, levers
 never considered, ideas dropped for lack of a source, ideas modelled far below their own sizing
 with no explanation, a package that is tiny against program spend with no stated reason, and no
 sized shortlist for review before drafting.
@@ -19,10 +19,10 @@ from scripts.ambition import LEVERS, check_ambition, render_shortlist
 SOURCE_TEXT = (
     "Program Budget Statement\n"
     "Total program expenses 50,000 million in 2027-28.\n"
-    "Supported living payments 12,500 million.\n"
-    "Therapy supports 6,000 million.\n"
-    "Participant growth 8.4 per cent a year.\n"
-    "Measure: plan growth moderated through new framework planning.\n"
+    "Residential care payments 12,500 million.\n"
+    "Allied health services 6,000 million.\n"
+    "Recipient growth 8.4 per cent a year.\n"
+    "Measure: claim growth moderated through new eligibility assessment.\n"
 )
 
 
@@ -34,11 +34,11 @@ def base_map() -> dict:
     return {
         "annual_spend": fig(2, "50,000", 0.001, 50.0),
         "drivers": [
-            {"driver": "Supported living per participant cost", "figure": fig(3, "12,500", 0.001, 12.5)},
-            {"driver": "Therapy price times volume", "figure": fig(4, "6,000", 0.001, 6.0)},
-            {"driver": "Participant number growth rate", "figure": fig(5, "8.4", 1.0, 8.4)},
+            {"driver": "Residential care cost per recipient", "figure": fig(3, "12,500", 0.001, 12.5)},
+            {"driver": "Allied health price times volume", "figure": fig(4, "6,000", 0.001, 6.0)},
+            {"driver": "Recipient number growth rate", "figure": fig(5, "8.4", 1.0, 8.4)},
         ],
-        "booked_measures": [{"source_id": "pbs", "line": 6, "description": "Plan growth moderated through new framework planning"}],
+        "booked_measures": [{"source_id": "pbs", "line": 6, "description": "Claim growth moderated through new eligibility assessment"}],
         "levers": {},
     }
 
@@ -161,7 +161,7 @@ def test_mechanism_far_below_its_card_needs_fidelity_note(pkg: Path):
     res = {**RESULTS, "per_clause": [{"clause_unit": "Schedule 1", "gni_npv_7pct_central_b": 0.2}]}
     assert any("below its idea card's low end" in e for e in run(pkg, results=res)[0])
     note = (
-        "The card sized the full boundary change, but the Budget already books the new framework planning path, so only "
+        "The card sized the full boundary change, but the Budget already books the new eligibility assessment path, so only "
         "the part above that path is modelled here and the remainder is netted out as booked."
     )
     mechs = [{**MECHS[0], "fidelity_note": note}]
