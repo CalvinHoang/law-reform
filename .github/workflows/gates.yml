@@ -29,6 +29,9 @@ jobs:
       - name: Run model regenerate AND freshness check (regenerate & diff against committed JSON)
         run: python scripts/scenario_model.py && python scripts/scenario_model.py --check
 
+      - name: Verify Run 3b NDIS reconciliation file is fresh
+        run: python scripts/reconcile_run3b.py --check
+
       - name: Run streamlined two-output policy validator
         run: python scripts/policy_validator.py
 

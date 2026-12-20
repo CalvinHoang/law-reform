@@ -38,19 +38,19 @@
 
 ### 1. M1 — Comparative Institutions (Market Failure vs. State Failure)
 - **Schedule 1 (Time-Limited Early Intervention `s 25` & Foundational Supports):**
-  - *Market side:* Equity / credit-constraint failure for families of children with developmental delay (`72,775` participants, `ndia_quarterly_report_q1_2026_27` Table D.8); private alternatives include Medicare-subsidised allied health, school learning support, and community clinics.
+  - *Market side:* Equity / credit-constraint failure for families of children with developmental delay (participants: `inputs.sourced.dev_delay_total_participants` in `data/ndis_model_output.json`, from `ndia_quarterly_report_q1_2026_27` Table D.8); private alternatives include Medicare-subsidised allied health, school learning support, and community clinics.
   - *State side:* Individualised NDIS plans create open-ended provider-induced demand and administrative/assessment touchpoints; state Foundational Supports carry intergovernmental coordination lag (`sch1_iga_delay_years: 0–3 yrs`) and state delivery-capacity risk.
   - *Disposition:* Block-funded state Foundational Supports have lower per-child administrative cost than individualised NDIS packages, conditional on IGA readiness certification.
 - **Schedule 2 (Means-Testing Items 7–10, 12 & Scope Parity Items 11, 13–15):**
-  - *Market side:* No market failure justifies full public subsidy of everyday non-disability living costs for high-income households (`sch2_affected_share: 15–30%`).
+  - *Market side:* No market failure justifies full public subsidy of everyday non-disability living costs for high-income households (`inputs.assumptions.sch2_affected_share`, low–high, in `data/ndis_model_output.json`).
   - *State side:* Means-testing introduces C1 EMTRs (`base_mtr + taper_rate`), income-verification touchpoints, and ART review volume (`tribunal_review_volume`).
   - *Disposition:* Retain scope parity (removes pure leakage); flag means-testing EMTRs and administrative burden for reviewer trade-off.
 - **Schedule 3 (SIL Casemix Needs-Tier Budgets & SDA/SIL Separation):**
-  - *Market side:* Thin local markets and severe information asymmetry in 24/7 Supported Independent Living (`36,941` participants, `$455,200` avg payment, `ndia_quarterly_report_q1_2026_27` Table D.22); vertically integrated SDA/SIL providers hold captive residents.
+  - *Market side:* Thin local markets and severe information asymmetry in 24/7 Supported Independent Living (`inputs.sourced.sil_participants` and `inputs.sourced.sil_avg_payment_b` in `data/ndis_model_output.json`, from `ndia_quarterly_report_q1_2026_27` Table D.22); vertically integrated SDA/SIL providers hold captive residents.
   - *State side:* Negotiated quote-by-quote SIL pricing invites upcoding and administrative delay; casemix tiers risk tier-boundary gaming (`M5`) and regional thin-market provider exit.
   - *Disposition:* Prospective casemix benchmarks + structural SDA/SIL separation outperform negotiated quotes if paired with thin-market commissioning.
 - **Schedule 4 (Digital Direct-Pay & `s 45C` Pricing Guardrails):**
-  - *Market side:* Plan management (`$659m`) and support coordination (`$1,245m`, Table D.24) act as state-created private gatekeepers (`Design Principle 6`); unregistered providers charge ~`6.4%` below NDIA price limits (`ndis_pricing_schedule_dec2026`).
+  - *Market side:* Plan management (`inputs.sourced.plan_mgmt_fees_b`) and support coordination (`inputs.sourced.support_coord_b`, Table D.24) act as state-created private gatekeepers (`Design Principle 6`); unregistered providers charge below NDIA price limits by `inputs.sourced.unregistered_price_diff` (`ndis_pricing_schedule_dec2026`).
   - *State side:* Statutory `s 45C` price caps below market-clearing risk M9 non-price rationing (waitlists/quality erosion) in thin regional markets; direct-pay fraud requires automated post-facto auditing.
   - *Disposition:* Replace mandatory intermediaries with automatic digital direct-pay (`Design Principle 4`); keep `s 45C` caps benchmarked to market prices rather than binding below cost.
 
@@ -77,8 +77,8 @@
 
 ### 6. Missing Channels & Ambition Drift
 - **Missing channels in `spending_change`:** (i) Long-run (>10 yr) human-capital/employment returns from early intervention (now reported separately via `compute_long_run_side_line` for Schedule 1, labelled `"sign unknown"`, grade D); (ii) general-equilibrium wage effects in aged care from released DSWs; (iii) provider capital write-downs.
-- **Ambition drift:** Headline fell from `$18.66B` (1.9b) to `$5.95B` (1.9e) solely due to honest cohort derivation (`-$12.54B`) and debt-repayment default (`-$0.77B`), NOT scope weakening.
-- **Drafting defect logged for Run 4 migration (frozen policy text untouched):** `reforms/package/01_rule_means_testing_2027.md` Section 6 describes Band 2 as `"10% (tapered linearly from 0% to 15%)"` (contradictory flat vs. tapered wording) and creates 3 discrete cap/rate cliff notches at `$220k`, `$275k`, and `$330k`. Reword to a clean continuous taper during Run 4 migration.
+- **Ambition drift:** The headline moved from `start_19b_npv7_b` (Phase 1.9b) to `end_19e_npv7_b` in `data/ndis_reconciliation.json`; the largest steps are `order_a_forward.steps[step=cohort_derived_savings_and_bp1_baseline].delta_b` (honest cohort derivation) and `order_a_forward.steps[step=debt_repayment_default_vs_tax_cut].delta_b` (debt-repayment default), NOT scope weakening. (This line previously typed the figures, and its typed end-point had drifted from the reconciliation file.)
+- **Drafting defect logged for Run 4 migration (frozen policy text untouched):** `reforms/package/01_rule_means_testing_2027.md` Section 6 describes Band 2 with contradictory flat-rate and tapered wording, and creates discrete cap/rate cliff notches at its income thresholds (see that section for the figures). Reword to a clean continuous taper during Run 4 migration.
 
 ---
 
@@ -86,7 +86,7 @@
 
 ### 1. M1 — Comparative Institutions (Market Failure vs. State Failure)
 - **Market side:** Information asymmetry regarding practitioner competence and third-party safety externalities (e.g., electrical/building defects, clinical harm); private alternatives include mandatory professional indemnity insurance, tort liability, voluntary certification, and employer credentialing.
-- **State side:** Statutory licensing boards controlled by incumbents restrict entry, raise prices (`0.8%` productivity drag across 5 high-licensing industries, `pc_ncp_modelling_2024` L1304–1308), create interstate mobility barriers, and impose recurring registration touchpoints.
+- **State side:** Statutory licensing boards controlled by incumbents restrict entry, raise prices (the productivity drag across high-licensing industries reported at `pc_ncp_modelling_2024` L1304–1308), create interstate mobility barriers, and impose recurring registration touchpoints.
 - **Disposition:** Remove licensing where private insurance/liability suffices; retain narrow statutory registration only for high-harm irreversible risks, with Automatic Mutual Recognition (AMR) and independent boards.
 
 ### 2. M5 — Gaming Pass
@@ -108,5 +108,5 @@
 - **Thin markets:** Removing interstate licensing barriers *improves* supply in regional/border thin markets (e.g., Albury–Wodonga, Gold Coast–Tweed).
 
 ### 6. Missing Channels & Ambition Drift
-- **Missing channels in `entry_barrier`:** Partial-equilibrium template omits CGE capital-accumulation and downstream input-output flow-on effects (which explain why PC's CGE upper GDP headline `$10.33B` sits above our `$7.16B–$7.66B` direct-effect scale check on 2023–24 ABS GVA).
+- **Missing channels in `entry_barrier`:** Partial-equilibrium template omits CGE capital-accumulation and downstream input-output flow-on effects (which explain why PC's CGE upper GDP headline (`pc_ncp_modelling_2024`, the L2 row checked in `tests/test_templates_run2a.py`) sits above our direct-effect scale check on ABS GVA in `test_pc_2024_ncp_l2_1_scale_identity_replication_from_abs_gva`).
 - **Ambition drift:** N/A (benchmark replication case).

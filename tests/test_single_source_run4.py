@@ -285,3 +285,28 @@ def test_migration_bill_and_em_render_policy_from_config():
     assert f"{pol['tier1_wage_threshold_awote_multiple'].central:.2f}x" in bill
     res = json.loads((ROOT / "packages" / "migration" / "results.json").read_text(encoding="utf-8"))
     assert "parent_fiscal_bond_aud" not in res["inputs"]["assumptions"]  # no longer a sampled range
+
+
+# ---------------------------------------------------------------------------
+# Item 6: no stray data copies. Every file in data/ has a script that writes it.
+# ---------------------------------------------------------------------------
+def _writers_of(fname: str) -> list[str]:
+    out = []
+    for p in sorted((ROOT / "scripts").glob("*.py")):
+        src = p.read_text(encoding="utf-8")
+        if fname in src and ("write_text" in src or "json.dump(" in src):
+            out.append(p.name)
+    return out
+
+
+def test_every_data_file_has_a_writer_script():
+    """A file in data/ that no script writes is a stray copy (e.g. the old
+    data/ndis_scenario_model.json, last written in Run 1.9e and read by nothing)."""
+    for p in sorted((ROOT / "data").glob("*.json")):
+        assert _writers_of(p.name), f"data/{p.name} has no writer script: delete it or regenerate it from one"
+
+
+def test_ndis_reconciliation_files_are_checked_for_freshness():
+    for cmd in (["scripts/scenario_model.py", "--check"], ["scripts/reconcile_run3b.py", "--check"]):
+        proc = subprocess.run([sys.executable, str(ROOT / cmd[0]), *cmd[1:]], cwd=str(ROOT), capture_output=True, text=True)
+        assert proc.returncode == 0, proc.stdout + proc.stderr
