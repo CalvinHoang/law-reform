@@ -303,8 +303,8 @@ def load_migration_inputs(*, root: Path = ROOT) -> dict:
         high=110000.0,
         unit="persons_per_year",
         expires="2027-12-31",
-        rationale="Steady-state annual reduction in lower-earning temporary non-skilled NOM under s 85A housing trigger and wage-tier rebalance.",
-        no_source_reason="Policy design parameter for Schedule 2/3 intake composition shift.",
+        rationale="Steady-state annual reduction in lower-earning temporary non-skilled NOM from the Schedule 2 wage-tier rebalance alone; the s 85A throttle's own reduction is computed by the capacity_cap block, not included here.",
+        no_source_reason="Policy design parameter for the Schedule 2 intake composition shift.",
     )
     net_fiscal_gain_per_rebalanced_skilled_aud = assumption(
         "net_fiscal_gain_per_rebalanced_skilled_aud",
@@ -521,6 +521,13 @@ def load_migration_inputs(*, root: Path = ROOT) -> dict:
         enacted_by="Bill Schedule 3 item 1 (new s 85A)",
         rationale="Net overseas migration is compared with dwelling capacity over this rolling window.",
     )
+    capacity_trigger_excess_removed_share = policy(
+        "capacity_trigger_excess_removed_share",
+        value=1.0,
+        unit="share_of_excess_over_capacity",
+        enacted_by="Bill Schedule 3 item 1 (new s 85A)",
+        rationale="The s 85A formula throttles non-humanitarian temporary grants to remove the whole excess of net overseas migration over dwelling capacity.",
+    )
     closure_tax_cut_share = policy(
         "fiscal_closure_tax_cut_share",
         value=0.0,
@@ -602,6 +609,7 @@ def load_migration_inputs(*, root: Path = ROOT) -> dict:
             "core_wage_threshold_awote_multiple": core_wage_threshold_awote_multiple,
             "wage_threshold_rounding_aud": wage_threshold_rounding_aud,
             "capacity_trigger_window_quarters": capacity_trigger_window_quarters,
+            "capacity_trigger_excess_removed_share": capacity_trigger_excess_removed_share,
             "fiscal_closure_tax_cut_share": closure_tax_cut_share,
             "fiscal_closure_debt_repay_share": closure_debt_repay_share,
             "fiscal_closure_spending_share": closure_spending_share,

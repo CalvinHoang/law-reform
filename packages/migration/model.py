@@ -3,8 +3,9 @@ Migration Reform Package Runner (`packages/migration/model.py`)
 ===============================================================
 Follows Run 3 Step 5 end-to-end:
   - Composes ONLY `core/templates/compliance_burden.py` and the general blocks
-    `population_flows` (Schedule 2), `capacity_congestion` (Schedule 3), `clause_flows`,
-    `flows_to_gni`, `behavioural_ramp`, `monte_carlo` and `per_clause`, plus the one
+    `population_flows` (Schedules 2 and 3), `capacity_cap` (Schedule 3's s 85A throttle),
+    `capacity_congestion` (congestion from the package's total population change),
+    `clause_flows`, `flows_to_gni`, `behavioural_ramp`, `monte_carlo` and `per_clause`, plus the one
     registered clause-saving function (Tier-1 nomination count).
   - Nothing in `core/` names migration.
   - Emits one single results file (`packages/migration/results.json`) with:
@@ -27,6 +28,7 @@ if str(ROOT) not in sys.path:
 
 from core.blocks import AUD_PER_BILLION, CORE_MC_STABILITY_SEEDS  # noqa: E402
 from core.blocks.behavioural_ramp import compute_behavioural_ramp  # noqa: E402
+from core.blocks.capacity_cap import compute_capacity_cap  # noqa: E402
 from core.blocks.capacity_congestion import compute_capacity_congestion  # noqa: E402
 from core.blocks.clause_flows import combine_clause_flows  # noqa: E402
 from core.blocks.flows_to_gni import compute_flows_to_gni  # noqa: E402
@@ -144,19 +146,43 @@ def evaluate_migration_point(
             }
         )
 
-    # Schedule 3: Formulaic Housing-Capacity Trigger (s 85A) (general capacity_congestion block)
+    # Schedule 3: Formulaic Housing-Capacity Trigger (s 85A). The throttle removes the
+    # excess of migration (after the other enabled schedules) over dwelling capacity; the
+    # removed temporary arrivals are a cohort with their own fiscal flows.
     if c3_unit not in disabled:
-        cc = compute_capacity_congestion(
+        before_cap = combine_clause_flows(contributions, keys=FLOW_KEYS, horizon=horizon)
+        capped = compute_capacity_cap(
             baseline_demand=src["nom_total_base"].central,
-            demand_change=draw["skilled_rebalance_delta_persons"] - draw["nonskilled_temp_reduction_persons"],
+            demand_change_path=before_cap["population_delta"],
             capacity=draw["dwelling_capacity_nom"],
-            cost_per_excess_unit_aud=draw["housing_congestion_cost_per_excess_aud"],
+            excess_removed_share=inputs["policy"]["capacity_trigger_excess_removed_share"].central,
+        )
+        throttled = compute_population_flows(
+            cohorts=[
+                {
+                    "name": "throttled_temporary_arrivals",
+                    "persons_path": capped["cap_change_path"],
+                    "net_fiscal_per_person_aud": -draw["net_fiscal_cost_saved_per_reduced_temp_aud"],
+                    "adds_to_population": True,
+                }
+            ],
             ramp_path=ramp_path,
         )
-        contributions.append({"output_b": cc["relief_b"]})
-        micro["clause3_housing_relief_steady_b"] = cc["relief_b"][-1]
+        contributions.append({"fiscal_nom_b": throttled["fiscal_nom_b"], "population_delta": throttled["population_delta"]})
+        micro["clause3_throttled_persons_steady"] = capped["steady_removed"]
 
-    tot = combine_clause_flows(contributions, keys=FLOW_KEYS, horizon=horizon)
+    flows = combine_clause_flows(contributions, keys=FLOW_KEYS, horizon=horizon)
+
+    # Housing congestion is an effect of the package's total population change, whichever
+    # schedule causes it; leave-one-out attributes it between schedules.
+    cc = compute_capacity_congestion(
+        baseline_demand=src["nom_total_base"].central,
+        demand_change_path=flows["population_delta"],
+        capacity=draw["dwelling_capacity_nom"],
+        cost_per_excess_unit_aud=draw["housing_congestion_cost_per_excess_aud"],
+    )
+    tot = combine_clause_flows([flows, {"output_b": cc["relief_b"]}], keys=FLOW_KEYS, horizon=horizon)
+    micro["housing_congestion_relief_steady_b"] = cc["relief_b"][-1]
 
     ftg = compute_flows_to_gni(
         fiscal_saving_nom_b=tot["fiscal_nom_b"],

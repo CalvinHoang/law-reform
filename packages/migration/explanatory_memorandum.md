@@ -7,9 +7,9 @@ Every figure below is filled from [`packages/migration/results.json`](./results.
 
 | Output | Central | Correlated MC range (tenth to ninetieth percentile) | Notes |
 |---|---:|---:|---|
-| **Ledger A — Budget impact (ten-year nominal net fiscal saving)** | **+$14.80B** | — | Direct Commonwealth cash receipts minus recurrent outlays and LMT IT cost; excludes non-budgetary spillovers. |
-| **Ledger B — Economic impact (ten-year real GNI NPV at 7%, existing residents)** | **+$9.85B** | **$5.02B – $14.77B** | Real GNI accruing to **existing residents only** (`flows_to_gni`); excludes newcomers' own wages. |
-| **Final-year real GNI per existing resident** | **+$55.94 / resident / yr** | — | Denominator is strictly existing residents (`abs_erp_australia_q`), never the post-reform population. |
+| **Ledger A — Budget impact (ten-year nominal net fiscal saving)** | **+$15.79B** | — | Direct Commonwealth cash receipts minus recurrent outlays and LMT IT cost; excludes non-budgetary spillovers. |
+| **Ledger B — Economic impact (ten-year real GNI NPV at 7%, existing residents)** | **+$13.58B** | **$8.26B – $20.10B** | Real GNI accruing to **existing residents only** (`flows_to_gni`); excludes newcomers' own wages. |
+| **Final-year real GNI per existing resident** | **+$71.33 / resident / yr** | — | Denominator is strictly existing residents (`abs_erp_australia_q`), never the post-reform population. |
 
 Net savings retire Commonwealth debt: the fiscal closure shares are a policy of the package (tax cut 0%, debt repayment 100%, other spending 0%).
 
@@ -18,26 +18,28 @@ Net savings retire Commonwealth debt: the fiscal closure shares are a policy of 
 | Clause | Sections | Ten-year Budget | Ten-year GNI NPV | Paired MC range (tenth to ninetieth percentile) | Primary losers |
 |---|---|---:|---:|---:|---|
 | Schedule 1 — Tier-1 LMT Exemption & STP Verification | ss 140E, 140GB, 140GBA | -$0.25B | +$0.464B | $0.191B – $0.830B | Migration agents & LMT intermediaries (`rent`) |
-| Schedule 2 — Wage-Tier Skilled Rebalance & Parent Fiscal Contribution | ss 31, 45, 140ZM | +$15.05B | +$3.461B | $1.855B – $5.177B | Low-wage temporary-labour employers (`can_adjust`); prospective parent-visa applicants (`vulnerable_or_capped`) |
-| Schedule 3 — Formulaic Housing-Capacity Trigger (s 85A) | s 85 (new s 85A) | $0.00B | +$5.927B | $1.425B – $11.011B | Urban land-rent beneficiaries (`rent`); deferred offshore applicants (`can_adjust`) |
-| *Interaction residual* | — | — | -$0.0002B | — | — |
+| Schedule 2 — Wage-Tier Skilled Rebalance & Parent Fiscal Contribution | ss 31, 45, 140ZM | +$13.28B | +$3.195B | $1.648B – $4.915B | Low-wage temporary-labour employers (`can_adjust`); prospective parent-visa applicants (`vulnerable_or_capped`) |
+| Schedule 3 — Formulaic Housing-Capacity Trigger (s 85A) | s 85 (new s 85A) | +$0.99B | +$3.730B | $0.307B – $9.879B | Urban land-rent beneficiaries (`rent`); deferred offshore applicants (`can_adjust`) |
+| *Interaction residual* | — | — | +$6.1931B | — | — |
 
 ## Finding that contradicts naive intuition (reported, not removed)
 
-In the one-at-a-time sensitivity table (`uncertainty_by_input` in `results.json`), raising `skilled_rebalance_delta_persons` from its low bound (25,000 a year) to its high bound (55,000 a year) moves ten-year existing-resident GNI NPV from $10.865B to $8.838B, holding `nonskilled_temp_reduction_persons` at 85,000 a year. Baseline ABS net overseas migration (286,410) is already above modelled dwelling capacity (225,000), so extra skilled arrivals without matching reductions elsewhere push demand further above capacity, where marginal congestion ($22,000 per excess person a year) outweighs the MEB-weighted fiscal and complementarity gain per extra entrant. Expanding skilled intake raises existing-resident GNI only when paired with compositional replacement or more housing supply.
+Baseline ABS net overseas migration (286,410 a year) is above modelled dwelling capacity (225,000 a year). After Schedule 2's composition change, migration is still above capacity, so the new s 85A trigger binds and throttles 18,660 temporary arrivals a year by the final modelled year. While the trigger binds, net overseas migration is held at capacity, which changes how the other levers work.
+
+In the one-at-a-time sensitivity table (`uncertainty_by_input` in `results.json`), raising `skilled_rebalance_delta_persons` from its low bound (25,000 a year) to its high bound (55,000 a year) moves ten-year existing-resident GNI NPV from $12.531B to $14.633B: each extra skilled arrival displaces a throttled temporary arrival instead of adding congestion. Moving `nonskilled_temp_reduction_persons` across its whole range (60,000 to 110,000 a year) moves GNI NPV only from $13.582B to $13.607B, because Schedule 2's cut in temporary arrivals mostly replaces cuts the trigger would have made anyway. The two schedules overlap on the same excess, which is why the per-clause interaction residual (+$6.193B) is large: Schedule 2 and Schedule 3 each look smaller when the other is already in force than the package does with both.
 
 ## Reconciliation from archived legacy claims
 
 Each step is a separate model run inside `packages/migration/model.py` (step logic in `scripts/reconcile_migration.py`). Old claims are starting points, not targets.
 
-- **Fiscal bridge ($31.19B → $14.80B, residual 0.0000%):**
+- **Fiscal bridge ($31.19B → $15.79B, residual 0.0027%):**
   - Legacy scenario (archived `projects/migration/scripts/scenario_model.py`): **+$31.190B**.
   - Two-ledger separation (removes non-budgetary housing congestion, the welfare tail and the regional macro-feedback credit from Ledger A): **-$12.095B** → +$19.095B.
   - Rebase to hashed ABS anchors and explicit assumptions: **-$5.937B** → +$13.158B.
-  - Behavioural ramp in place of the legacy friction haircut, plus Schedule 1 IT/admin cost: **+$1.642B** → **+$14.800B**.
-- **Economic bridge (+3.93% per-capita GDP, $111.439B → $9.852B real GNI NPV, residual 0.0026%):**
+  - Behavioural ramp in place of the legacy friction haircut, plus Schedule 1 IT/admin cost: **+$2.634B** → **+$15.792B**.
+- **Economic bridge (+3.93% per-capita GDP, $111.439B → $13.582B real GNI NPV, residual 0.0005%):**
   - Legacy cumulative per-capita GDP level on a $2,835.6B base: **+$111.439B**.
   - *Own step:* per-capita GDP → GNI per existing resident via `flows_to_gni` (excludes newcomers' own wages; divides only by existing residents): **-$98.140B** → +$13.299B.
-  - Rebase housing relief and bounded complementarity, behavioural ramp, Schedule 1 compliance saving: **-$2.170B** → +$11.129B.
-  - Add MEB on the Ledger A saving (MEB 0.34) and offshore debt-interest savings: **+$3.261B** → +$14.390B.
-  - Discount at the OIA 7% real rate: **-$4.538B** → **+$9.852B**.
+  - Rebase housing relief and bounded complementarity, behavioural ramp, Schedule 1 compliance saving: **+$2.677B** → +$15.977B.
+  - Add MEB on the Ledger A saving (MEB 0.34) and offshore debt-interest savings: **+$3.492B** → +$19.469B.
+  - Discount at the OIA 7% real rate: **-$5.886B** → **+$13.582B**.
