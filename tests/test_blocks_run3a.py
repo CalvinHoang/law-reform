@@ -136,19 +136,62 @@ def test_recipe_rule_ast_check_and_seeded_failures():
     )
 
 
-def test_live_recipes_and_packages_obey_recipe_rule():
-    """Enforces Recipe Rule on live `core/templates/*.py` AND every `packages/**/*.py` (zero exemptions)."""
-    for name in ("entry_barrier.py", "spending_change.py"):
-        src = (ROOT / "core" / "templates" / name).read_text(encoding="utf-8")
-        violations = check_recipe_rule(src, kind="recipe")
-        assert not violations, f"core/templates/{name} violates Recipe Rule: {violations}"
+# Legacy exemptions approved by Calvin (Run 3 revised, Step 1).
+# Exactly 3 entries; guarded by test_legacy_exemptions_contains_only_approved_three.
+LEGACY_EXEMPTIONS: dict[str, str] = {
+    "packages/ndis/**": (
+        "NDIS is legacy (predates the block design); kept as working reference and regression check "
+        "until the NDIS means-test redraft uses transfer_change."
+    ),
+    "core/templates/spending_change.py": (
+        "Legacy template predating the block design; kept as NDIS regression check until "
+        "the NDIS means-test redraft uses transfer_change."
+    ),
+    "core/gni_bridge.py": (
+        "Legacy GNI bridge predating general flows_to_gni; kept as NDIS regression check until "
+        "Step 4's flows_to_gni replaces it."
+    ),
+}
 
-    # Packages rule: zero file exemptions, including packages/ndis/bridge_model.py and config.py
+
+def _is_legacy_exempt(rel_posix: str) -> bool:
+    import fnmatch
+    return any(fnmatch.fnmatch(rel_posix, pat) for pat in LEGACY_EXEMPTIONS)
+
+
+def test_legacy_exemptions_contains_only_approved_three():
+    """Guard: legacy list may contain ONLY the three Calvin-approved entries, each with a reason."""
+    expected = {
+        "packages/ndis/**",
+        "core/templates/spending_change.py",
+        "core/gni_bridge.py",
+    }
+    assert set(LEGACY_EXEMPTIONS.keys()) == expected, (
+        f"LEGACY_EXEMPTIONS changed without approval: {set(LEGACY_EXEMPTIONS.keys())}"
+    )
+    for k, reason in LEGACY_EXEMPTIONS.items():
+        assert isinstance(reason, str) and len(reason.strip()) >= 20, f"Missing reason for legacy entry {k}"
+
+
+def test_live_recipes_and_packages_obey_recipe_rule():
+    """Enforces Recipe Rule on all non-legacy `core/templates/*.py` and `packages/**/*.py` by location."""
+    for path in sorted((ROOT / "core" / "templates").glob("*.py")):
+        if path.name in {"__init__.py", "base.py"}:
+            continue
+        rel = path.relative_to(ROOT).as_posix()
+        if _is_legacy_exempt(rel):
+            continue
+        src = path.read_text(encoding="utf-8")
+        violations = check_recipe_rule(src, kind="recipe")
+        assert not violations, f"{rel} violates Recipe Rule: {violations}"
+
     pkg_files = sorted(p for p in (ROOT / "packages").rglob("*.py") if p.name != "__init__.py")
     assert pkg_files, "Expected at least one package module under packages/"
     for path in pkg_files:
+        rel = path.relative_to(ROOT).as_posix()
+        if _is_legacy_exempt(rel):
+            continue
         src = path.read_text(encoding="utf-8")
-        # Registered clause-saving functions declared via CLAUSE_SAVING_FUNCS in the module if present
         registered: set[str] = set()
         if "CLAUSE_SAVING_FUNCS" in src:
             ns: dict = {}
@@ -157,7 +200,7 @@ def test_live_recipes_and_packages_obey_recipe_rule():
                     exec(line, {}, ns)
             registered = set(ns.get("CLAUSE_SAVING_FUNCS", ()))
         violations = check_recipe_rule(src, kind="package", clause_saving_funcs=registered)
-        assert not violations, f"{path.relative_to(ROOT)} violates Package Recipe Rule: {violations}"
+        assert not violations, f"{rel} violates Package Recipe Rule: {violations}"
 
 
 # ============================================================================
