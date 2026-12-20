@@ -1,0 +1,625 @@
+Administrative and Judicial Review Legislation Amendment Act 2026
+No. 110, 2026
+An Act to amend the law relating to the Administrative Review Tribunal and judicial review of migration decisions, and for related purposes
+  
+  
+Contents
+1Short title1
+2Commencement2
+3Schedules3
+Schedule 1—Amendments4
+Part 1—Authorisations for registrars4
+Division 1—Amendments4
+Administrative Review Tribunal Act 20244
+Division 2—Application5
+Part 2—Period for providing reasons and documents6
+Division 1—Amendments6
+Administrative Review Tribunal Act 20246
+Child Support (Registration and Collection) Act 19887
+Division 2—Application7
+Part 3—Correcting errors in orders of registrars8
+Division 1—Amendments8
+Administrative Review Tribunal Act 20248
+Division 2—Application8
+Part 4—Jurisdictional areas9
+Administrative Review Tribunal Act 20249
+Part 5—Appointments of nonjudicial members10
+Division 1—Amendments10
+Administrative Review Tribunal Act 202410
+Division 2—Application13
+Part 6—Exempt security records14
+Division 1—Amendments14
+Administrative Review Tribunal Act 202414
+Division 2—Application14
+Part 7—Time for applying for some Taxation Administration Act reviews15
+Division 1—Amendments15
+Taxation Administration Act 195315
+Division 2—Application15
+Part 8—Approved forms for Migration Act reviews16
+Division 1—Amendments16
+Migration Act 195816
+Division 2—Application16
+Part 9—Examination and crossexamination in Migration Act reviews17
+Migration Act 195817
+Part 10—Notices of decision and reasons18
+Division 1—Amendments18
+Administrative Review Tribunal Act 202418
+Migration Act 195822
+Division 2—Application27
+Part 11—Notifying Secretary of dismissal decisions in Migration Act reviews28
+Division 1—Amendments28
+Migration Act 195828
+Division 2—Application28
+Part 12—Identity verification requirement for some Migration Act matters30
+Division 1—Applications to the Administrative Review Tribunal30
+Migration Act 195830
+Division 2—Applications etc. to the Federal Circuit and Family Court of Australia (Division 2)34
+Migration Act 195834
+Division 3—Application39
+Administrative and Judicial Review Legislation Amendment Act 2026
+No. 110, 2026
+An Act to amend the law relating to the Administrative Review Tribunal and judicial review of migration decisions, and for related purposes
+[Assented to 26 November 2026]
+The Parliament of Australia enacts:
+1  Short title
+This Act is the Administrative and Judicial Review Legislation Amendment Act 2026.
+2  Commencement
+(1)Each provision of this Act specified in column 1 of the table commences, or is taken to have commenced, in accordance with column 2 of the table. Any other statement in column 2 has effect according to its terms.
+Commencement information
+Column 1
+Column 2
+Column 3
+Provisions
+Commencement
+Date/Details
+1.  Sections 1 to 3 and anything in this Act not elsewhere covered by this table
+The day this Act receives the Royal Assent.
+27 November 2026
+2.  Schedule 1, Parts 1 to 7
+The day after this Act receives the Royal Assent.
+27 November 2026
+3.  Schedule 1, Part 8
+A single day to be fixed by Proclamation.
+However, if the provisions do not commence within the period of 6 months beginning on the day this Act receives the Royal Assent, they commence on the first day of the first calendar month to start after the end of that period.
+4.  Schedule 1, Parts 9 to 11
+The day after this Act receives the Royal Assent.
+27 November 2026
+5.  Schedule 1, Part 12
+A day or days to be fixed by Proclamation.
+However, if any of the provisions do not commence within the period of 6 months beginning on the day this Act receives the Royal Assent, they commence on the first day of the first calendar month to start after the end of that period.
+Note:This table relates only to the provisions of this Act as originally enacted. It will not be amended to deal with any later amendments of this Act.
+(2)Any information in column 3 of the table is not part of this Act. Information may be inserted in this column, or information in it may be edited, in any published version of this Act.
+3  Schedules
+Legislation that is specified in a Schedule to this Act is amended or repealed as set out in the applicable items in the Schedule concerned, and any other item in a Schedule to this Act has effect according to its terms.
+Schedule 1—Amendments
+Part 1—Authorisations for registrars
+Division 1—Amendments
+Administrative Review Tribunal Act 2024
+1A  After paragraph 242(2)(g)
+Insert:
+(ga)the number of applications dismissed by registrars under paragraph 101(1)(b) (no reasonable prospects of success) during that year; and
+(gb)the number of applications reinstated under section 102 of this Act, or section 368C of the Migration Act 1958, during that year after having been dismissed, at any time, by a registrar under paragraph 101(1)(b) of this Act; and
+(gc)the number of decisions remitted to decisionmakers under section 85 by registrars during that year in each jurisdictional area; and
+(gd)in relation to decisions remitted to decisionmakers, at any time, under section 85 by registrars—the number of applications withdrawn by applicants under section 95 during that year in each jurisdictional area; and
+1  Subsection 285(1) (after table item 19)
+Insert:
+19A
+paragraph 101(1)(b)
+Tribunal may dismiss application if no reasonable prospects of success
+19B
+subsection 101(2)
+Tribunal may make order requiring leave of the Tribunal to make subsequent applications to the Tribunal
+19C
+section 102
+Tribunal may reinstate application
+2  At the end of subsection 285(2)
+Add:
+; and (c)a function or power of the Tribunal under section 102 in relation to the reinstatement of an application may be performed or exercised by a registrar if and only if a registrar has power to dismiss such an application under this Act.
+Division 2—Application
+2A  Annual report—application of amendment
+The amendment of section 242 of the Administrative Review Tribunal Act 2024 made by Division 1 of this Part applies in relation to an application made to the Tribunal on or after 1 July 2028.
+3  Dismissal of application by registrar—application of amendment
+Items 19A and 19B of the table in subsection 285(1) of the Administrative Review Tribunal Act 2024, as inserted by Division 1 of this Part, apply in relation to an application made to the Tribunal before, on or after the commencement of this item.
+4  Reinstatement of application by registrar—application of amendment
+Item 19C of the table in subsection 285(1) of the Administrative Review Tribunal Act 2024, as inserted by Division 1 of this Part, applies in relation to the dismissal of an application before, on or after the commencement of this item.
+Part 2—Period for providing reasons and documents
+Division 1—Amendments
+Administrative Review Tribunal Act 2024
+5  Section 23
+Before “Within 28 days”, insert “(1)”.
+6  At the end of section 23
+Add:
+(2)For the purposes of counting the 28 days mentioned in subsection (1), do not take into account any day in the period starting on 24 December in a year and ending on 14 January in the next year.
+7  Section 25
+Before “If:”, insert “(1)”.
+8  At the end of section 25
+Add:
+(2)For the purposes of counting the 28 days mentioned in subsection (1), do not take into account any day in the period starting on 24 December in a year and ending on 14 January in the next year.
+(3)Subsection (2) does not apply in relation to counting the number of days of the applicable period under subsection (1) in the case of the Tribunal’s review of a decision of a kind mentioned in subsection 500(6L) of the Migration Act 1958.
+Note:Subsection 500(6L) of the Migration Act 1958 deals with the review of certain decisions under section 501 and subsection 501CA(4) of that Act not to revoke a decision to cancel a person’s visa.
+Child Support (Registration and Collection) Act 1988
+9  At the end of section 93
+Add:
+(3)For the purposes of counting the 28 days mentioned in subsection (2), do not take into account any day in the period starting on 24 December in a year and ending on 14 January in the next year.
+Division 2—Application
+10  Timeframe for giving reasons and documents—application of amendments
+The amendments of section 23 of the Administrative Review Tribunal Act 2024, and section 93 of the Child Support (Registration and Collection) Act 1988, made by Division 1 of this Part apply in relation to an application for the review of a decision by the Tribunal if notification of the application for review is given to the decisionmaker for the decision on or after the commencement of this item.
+11  Timeframe for giving additional documents—application of amendments
+The amendments of section 25 of the Administrative Review Tribunal Act 2024 made by Division 1 of this Part apply in relation to a document relevant to the Tribunal’s review of a decision that comes into the possession, or under the control, of the decisionmaker on or after the commencement of this item.
+Part 3—Correcting errors in orders of registrars
+Division 1—Amendments
+Administrative Review Tribunal Act 2024
+12  Subparagraph 281(1)(d)(ii)
+Repeal the subparagraph, substitute:
+(ii)if the decision was made otherwise than by a registrar—not if the Tribunal as constituted for the purposes of the proceeding, or the person who made the decision, is available;
+Division 2—Application
+13  Correction of error in decision or statement of reasons—application of amendment
+The amendment of section 281 of the Administrative Review Tribunal Act 2024 made by Division 1 of this Part applies in relation to the performance of a function, or exercise of a power, under subsection 114(1) of that Act on or after the commencement of this item, regardless of whether the performance of that function or the exercise of that power relates to a decision that was made before, on or after that commencement.
+Part 4—Jurisdictional areas
+Administrative Review Tribunal Act 2024
+14  Section 192
+Before “The President” (first occurring), insert “The President, and Deputy Presidents, are assigned to every jurisdictional area.”.
+15  Section 199 (after the heading)
+Insert:
+President
+(1A)The President is assigned to every jurisdictional area.
+Part 5—Appointments of nonjudicial members
+Division 1—Amendments
+Administrative Review Tribunal Act 2024
+16  Subsection 207(6) (heading)
+Repeal the heading, substitute:
+Basis of appointment—salaried or sessional
+17  At the end of subsection 207(6)
+Add:
+Note:For changing the basis of appointment, see section 208A.
+18  Subsection 207(8)
+Repeal the subsection, substitute:
+(8)Before a person is reappointed as a NonJudicial Deputy President, the Minister must seek, and take into account, the advice of the President in relation to:
+(a)the person’s performance against the performance standard; and
+(b)the person’s compliance with the code of conduct; and
+(c)the matters mentioned in subparagraphs (2)(a)(i), (ii) and (iii).
+18A  After subsection 208(4)
+Insert:
+Promotion of general member to senior member
+(4A)Paragraph (2)(b) does not apply in relation to the appointment of a person as a senior member if:
+(a)immediately before the start of the appointment as a senior member:
+(i)the person holds office as a general member; and
+(ii)the person has served at least 2 years of the person’s appointment as a general member; and
+(b)the Minister has sought, and taken into account, the advice of the President in relation to:
+(i)the person’s performance against the performance standard; and
+(ii)the person’s compliance with the code of conduct; and
+(iii)the person’s leadership and management skills, at an appropriate level for the appointment as a senior member.
+19  Subsection 208(7) (heading)
+Repeal the heading, substitute:
+Basis of appointment—salaried or sessional
+20  At the end of subsection 208(7)
+Add:
+Note:For changing the basis of appointment, see section 208A.
+21  Subsection 208(9)
+Repeal the subsection, substitute:
+(9)Before a person is reappointed as a senior member or general member, the Minister must seek, and take into account, the advice of the President in relation to:
+(a)the person’s performance against the performance standard; and
+(b)the person’s compliance with the code of conduct; and
+(c)the matters mentioned in subparagraphs (2)(a)(i), (ii) and (iii).
+21A  At the end of section 208
+Add:
+Effect of promotion
+(11)If a person is appointed as a senior member as mentioned in subsection (4A):
+(a)the person’s appointment as a general member is, by force of this subsection, terminated immediately before the start of the person’s appointment as a senior member; and
+(b)the Remuneration Tribunal (Compensation for Loss of Office for Holders of Certain Public Offices) Determination 2018 does not apply in relation to the termination of the person’s appointment as a general member.
+22  After section 208
+Insert:
+208A  Nonjudicial members—change of basis of appointments (salaried or sessional)
+Scope
+(1)This section applies if a person (the nonjudicial member) is appointed:
+(a)as a NonJudicial Deputy President by an instrument of appointment under subsection 207(1); or
+(b)as a senior member or a general member by an instrument of appointment under subsection 208(1).
+Note:NonJudicial Deputy Presidents, senior members and general members cannot be judges (see subsection 10(2)).
+Amendment by GovernorGeneral of instrument of appointment
+(2)The GovernorGeneral may, by written instrument, amend the instrument of appointment to change the basis of the nonjudicial member’s appointment from salaried to sessional (or vice versa), on the recommendation of the Minister.
+(3)Before the Minister makes a recommendation to the GovernorGeneral, the Minister must seek, and take into account, the advice of the President in relation to the following matters:
+(a)the nonjudicial member’s performance against the performance standard;
+(b)the nonjudicial member’s compliance with the code of conduct;
+(c)the effect (if any) of the amendment on the operational needs of the Tribunal;
+(d)the effect (if any) of the amendment on the financial capacity of the Tribunal.
+Effect of amendment
+(4)The amendment under subsection (2) of a nonjudicial member’s instrument of appointment does not affect the continuation of that appointment until the end of its term.
+(5)This section does not prevent the GovernorGeneral from amending or varying an instrument of appointment under another provision of this Act, or as provided under subsection 33(3) of the Acts Interpretation Act 1901.
+Note:Subsection 33(3) of the Acts Interpretation Act 1901 provides (among other things) that where an Act confers a power to make an instrument, the power shall be construed as including a power exercisable in the like manner and subject to the like conditions (if any) to amend or vary any such instrument.
+Division 2—Application
+23  Appointments of nonjudicial members—application of amendments
+(1)Subject to subitem (2), the amendments of the Administrative Review Tribunal Act 2024 made by Division 1 of this Part apply in relation to the appointment of a person as a nonjudicial member whether the person was appointed before, on or after the commencement of this item.
+(2)Subsections 208(4A) and (11) of the Administrative Review Tribunal Act 2024, as inserted by Division 1 of this Part, apply in relation to the appointment of a senior member made on or after the commencement of this item.
+Part 6—Exempt security records
+Division 1—Amendments
+Administrative Review Tribunal Act 2024
+24  Section 4 (paragraph (a) of the definition of exempt security record decision)
+Omit “an exempt document”, substitute “claimed to be an exempt document”.
+Division 2—Application
+25  Exempt security record decisions—application
+The amendment of the Administrative Review Tribunal Act 2024 made by Division 1 of this Part applies in relation to an application to the Tribunal for review of an exempt security record decision if the application is made on or after the commencement of this item.
+Part 7—Time for applying for some Taxation Administration Act reviews
+Division 1—Amendments
+Taxation Administration Act 1953
+26  Before subsection 14ZZC(1)
+Insert:
+When to apply—reviewable objection decisions
+27  After subsection 14ZZC(1)
+Insert:
+When to apply—extension of time refusal decisions
+(1A)Despite section 18 (when to apply—general rule) of the ART Act, an application to the ART for review of an extension of time refusal decision must be made within 28 days after the person making the application is given notice of the decision under subsection 14ZX(2) of this Act.
+Note:A person may, under section 19 of the ART Act, apply to the ART to extend the period.
+How to apply
+Division 2—Application
+28  Timeframe for applying for review of extension of time refusal decision—application of amendment
+The amendment of section 14ZZC of the Taxation Administration Act 1953 made by Division 1 of this Part applies in relation to an extension of time refusal decision in relation to which written notice under subsection 14ZX(2) of that Act is given on or after the commencement of this item.
+Part 8—Approved forms for Migration Act reviews
+Division 1—Amendments
+Migration Act 1958
+29  Paragraphs 347(2)(a) and (b)
+Repeal the paragraphs, substitute:
+(a)be made in the approved form; and
+Division 2—Application
+30  Requirement for approved form—application of amendments
+The amendment of the Migration Act 1958 made by Division 1 of this Part applies in relation to an application for review of a reviewable migration decision or a reviewable protection decision under that Act if the application is made on or after the commencement of this item.
+Part 9—Examination and crossexamination in Migration Act reviews
+Migration Act 1958
+31  Section 366D (heading)
+Repeal the heading, substitute:
+366D  Examination and crossexamination
+32  Section 366D
+Before “A person is not entitled”, insert “(1)”.
+33  At the end of section 366D
+Add:
+(2)To avoid doubt, subsection (1) does not prevent the ART from permitting any person appearing before the ART to examine or crossexamine any other person appearing before the ART to give evidence.
+Part 10—Notices of decision and reasons
+Division 1—Amendments
+Administrative Review Tribunal Act 2024
+34  Section 111 (heading)
+Repeal the heading, substitute:
+111  Notice of decision and reasons—review of reviewable decisions
+35  Subsection 111(2)
+Repeal the subsection, substitute:
+General rules
+(2)The Tribunal must give each party to the proceeding the following things:
+(a)the Tribunal’s decision, whether made:
+(i)in writing; or
+(ii)orally, and later in writing;
+(b)reasons for the Tribunal’s decision, whether given:
+(i)in the form of a statement of reasons; or
+(ii)orally, and later in the form of a statement of reasons if the party requests a statement of reasons under subsection (4);
+(c)notice, in writing, of the following rights of the party, if applicable:
+(i)the right to apply to refer a decision of the Tribunal to the guidance and appeals panel under Division 3 of Part 5;
+(ii)the right to apply for second review of the Tribunal’s decision under Part 5A (second review for certain social services decisions);
+(iii)the right of the party to appeal to the Federal Court under Division 2 of Part 7 (appeals on questions of law).
+Note 1:Paragraph (b) of this subsection, and subsections (4) and (4A) of this section, do not apply in relation to some decisions (see section 111A).
+Note 2:For the meaning of statement of reasons, see section 4.
+36  At the end of subsection 111(3)
+Add:
+Note:Practice directions made for the purposes of this subsection may specify different times for doing a thing orally or in writing—see subsection 33(3A) of the Acts Interpretation Act 1901.
+37  Subsections 111(4) and (4A)
+Repeal the subsections, substitute:
+Provision of statement of reasons on request
+(4)At the written request of a party to a proceeding made within 28 days after the Tribunal’s decision in the proceeding, the Tribunal must give the party a statement of reasons for the decision.
+(4A)Despite subsection (3), the requested statement of reasons must be given by the time specified in the practice directions for the purposes of this subsection. If the practice directions do not specify a time, the statement of reasons must be given within 28 days after the day the request is received.
+Failure to provide statements and notices
+(4B)A failure by the Tribunal to do any of the following things by the time required by this section does not affect the validity of the Tribunal’s decision:
+(a)give a written statement of a decision to a party to the proceeding after the decision has been made orally;
+(b)give a statement of reasons to a party to the proceeding after reasons have been given to the party orally;
+(c)give a notice to a party to the proceeding under paragraph (2)(c) of this section.
+38  After section 111
+Insert:
+111A  Statement of reasons—mandatory provision
+When this section applies
+(1)This section applies if the Tribunal makes a decision under section 105, other than a decision made in accordance with subsection 103(2) (decision agreed by parties), in a proceeding for review, including the second review, of a reviewable decision (a covered decision) covered by subsection (6) of this section.
+Statement of reasons always required for some decisions
+(2)Section 111, apart from subsections 111(4) and (4A), applies in relation to a covered decision subject to this section.
+(3)Despite paragraph 111(2)(b), the Tribunal must give each party to the proceeding reasons for the Tribunal’s decision in the form of a statement of reasons.
+(4)The reasons for the Tribunal’s decision may be given to a party orally before being given in the form of a statement of reasons.
+Note:For the meaning of statement of reasons, see section 4.
+(5)For the purposes of subsection (4), a statement of reasons must be given by the time specified in the practice directions. If the practice directions do not specify a time, the statement of reasons must be given within 28 days after the day the Tribunal’s decision is made.
+Covered decisions
+(6)The following reviewable decisions are covered by this subsection:
+(a)a reviewable decision under an Act specified in the following table (including under a legislative instrument made under such an Act);
+(b)a reviewable decision under a legislative instrument specified in the following table;
+(c)a reviewable decision under a provision of an Act or legislative instrument, if the provision is specified in the following table;
+(d)a reviewable decision under an Act or legislative instrument, or a provision of an Act or legislative instrument, prescribed by the regulations for the purposes of this paragraph.
+Item
+Statement of reasons—mandatory reasons: covered decisions
+Legislation relating to social security
+1
+A New Tax System (Family Assistance) Act 1999
+2
+A New Tax System (Family Assistance) (Administration) Act 1999
+3
+Child Support (Assessment) Act 1989
+4
+Child Support (Registration and Collection) Act 1988
+5
+Paid Parental Leave Act 2010
+6
+Social Security Act 1991
+7
+Social Security (Administration) Act 1999
+8
+Student Assistance Act 1973
+Legislation relating to veterans’ affairs
+9
+Australian Participants in British Nuclear Tests and British Commonwealth Occupation Force (Treatment) Act 2006
+10
+Defence Service Homes Act 1918
+11
+Military Rehabilitation and Compensation Act 2004
+12
+Safety, Rehabilitation and Compensation (Defencerelated Claims) Act 1988
+13
+Treatment Benefits (Special Access) Act 2019
+14
+Veterans’ Entitlements Act 1986
+Legislation relating to the National Disability Insurance Scheme
+15
+National Disability Insurance Scheme Act 2013
+Legislation relating to aged care
+16
+Aged Care Act 2024
+39  Section 112 (heading)
+Repeal the heading, substitute:
+112  Notice of decision and reasons—other proceedings
+40  Subsection 112(4) (heading)
+Repeal the heading, substitute:
+Reasons for decision
+41  Subparagraphs 161(1)(b)(iii) and 163(1)(b)(ii)
+Omit “statement of”.
+42  Paragraph 165(b)
+Omit “statement of”.
+43  Subsection 285(1) (table items 23 and 24)
+Omit “statement of”.
+Migration Act 1958
+44  Paragraph 11A(2)(a)
+Repeal the paragraph, substitute:
+(a)if the decision on review is made under section 105 of the ART Act—section 368 of this Act (written ART decisions—how made) or section 368AA of this Act (oral ART decisions);
+(aa)if the decision on review is made under paragraph 368C(3)(b) or subsection 368C(5) of this Act (which deal with the confirmation of dismissal decisions)—section 368 of this Act;
+45  Subsection 362A(3)
+Omit “a copy of the statement required by subsection 368(1)”, substitute “a copy of a written statement under subsection 368(1) of this Act, or a copy of a statement of reasons for the decision, within the meaning of the ART Act, under subsection 368AA(7) of this Act”.
+46  Before section 368
+Insert:
+367P  Written and oral ART decisions
+If the ART makes a decision on a review, the ART must make the decision:
+(a)subject to paragraph (b):
+(i)by written statement under section 368; or
+(ii)by making the decision orally under section 368AA; or
+(b)if the decision is made in relation to an application to be reviewed on the papers under section 367N—by written statement under section 368.
+Note:Paragraph 368C(3)(b) and subsection 368C(5) provide for confirmation of dismissal decisions to be made by written statement under section 368.
+47  Section 368 (heading)
+Repeal the heading, substitute:
+368  Written ART decisions—how made
+48  Subsection 368(1) (heading)
+Repeal the heading, substitute:
+Written statement of decision
+49  Subsection 368(1)
+Omit “If the ART makes a decision on a review, the ART must make”, substitute “The ART may make a written decision on a review by making”.
+50  At the end of subsection 368(1)
+Add:
+Note:For decisions made orally, see section 368AA. For dismissal decisions, see section 368B. A decision in relation to an application to be reviewed on the papers must be given under this section, unless section 368B applies to the decision.
+51  Subsections 368(3), (4) and (5)
+Repeal the subsections, substitute:
+Written decision cannot be changed
+(5)The ART has no power to vary or revoke the decision after the day and time the written statement under subsection (1) is made.
+52  Subsection 368(6)
+Omit “If the decision is not given to the applicant orally before the written statement is made, the decision”, substitute “The decision”.
+53  Subsections 368(7) and (8)
+Repeal the subsections, substitute:
+Effect of procedural irregularities
+(8)The validity of a decision on a review, and the operation of subsections (5) and (6), are not affected by a failure to record, under paragraph (1)(d), the day and time the written statement was made.
+54  Subsection 368(9)
+Omit “statement of” (wherever occurring).
+55  Section 368A (heading)
+Repeal the heading, substitute:
+368A  Written ART decisions—notice of decision
+56  Subsection 368A(1)
+Omit “The ART must notify the applicant of a decision on a review”, substitute “If the ART makes a written decision on a review under section 368, the ART must notify the applicant of the decision”.
+57  Subsection 368A(5)
+Omit “and section 112 (notice of decision and statement of reasons—other proceedings)”, substitute “(notice of decision and reasons—review of reviewable decisions) and section 112 (notice of decision and reasons—other proceedings)”.
+58  After section 368A
+Insert:
+368AA  ART decisions made orally
+Making decision orally
+(1)If the ART makes a decision on a review, the ART may give the decision orally to the applicant.
+Note:For written decisions, see section 368. For dismissal decisions, see section 368B. A decision in relation to applications to be reviewed on the papers cannot be made under this section (see paragraph 367P(b)).
+(2)If giving a decision on a review orally, the ART must also give an oral statement to the applicant:
+(a)including the matters that would be covered by a statement of reasons for the decision within the meaning of the ART Act; and
+(b)identifying the day and time the decision was given orally.
+Note:Section 4 of the ART Act defines a statement of reasons as a written statement covering various matters.
+(3)Subsections (1) and (2) are subject to:
+(a)paragraphs 375A(2)(b) and 376(3)(b) of this Act (which deal with disclosure of information to the ART); and
+(b)sections 70 (Tribunal may restrict publication or disclosure of information) and 91 (disclosure of information—public interest certificate) of the ART Act.
+Oral decision cannot be changed
+(4)The ART has no power to vary or revoke a decision made orally under this section after the day and time the decision is given orally.
+When oral decision is taken to have been made
+(5)A decision on a review given orally by the ART is taken to have been made, and notified to the applicant for the review, on the day and at the time the decision is given orally.
+Written record of decision
+(6)If the ART gives a decision orally under this section, the ART must:
+(a)prepare a written record of the decision; and
+(b)give a copy of the written record to the applicant and the Secretary:
+(i)within 14 days after the day the decision was made; or
+(ii)within a longer period prescribed by regulations made for the purposes of this subparagraph.
+Statement of reasons to be provided on request
+(7)If the ART gives a decision orally under this section, at the written request of the applicant or the Secretary made in accordance with subsection (8) or (9), the ART must give a copy of a statement of reasons for the decision, within the meaning of the ART Act, to the applicant and the Secretary:
+(a)within 14 days after the day the request was received; or
+(b)within a longer period prescribed by regulations made for the purposes of this paragraph.
+(8)If the applicant makes a request mentioned in subsection (7), the request must be made within 14 days, or a longer period prescribed by regulations made for the purposes of this subsection, after the day the decision is taken to have been made under subsection (5).
+(9)If the Secretary makes a request mentioned in subsection (7), the request may be made at any time after the decision is taken to have been made under subsection (5).
+Documents provided by the ART
+(10)A written record of a decision, or a copy of a statement of reasons (within the meaning of the ART Act), given to an applicant under subsection (6) or (7) must be given by one of the methods specified in section 379A.
+Validity etc. not affected by procedural irregularities
+(11)The validity of a decision made orally on a review, and the operation of subsections (4) and (5), are not affected by:
+(a)a failure to identify, in the oral statement given to the applicant under subsection (2), the day and time when the decision was given orally; or
+(b)a failure to comply with subsection (6) or (7).
+Interaction with the ART Act
+(12)This section applies despite sections 111 (notice of decision and reasons—review of reviewable decision) and 112 (notice of decision and reasons—other proceedings) of the ART Act.
+59  Subsection 368B(8)
+Omit “statement of”.
+60  Subsection 477(3) (paragraph (b) of the definition of date of the migration decision)
+Omit “or (7)”, substitute “, 368AA(5)”.
+Division 2—Application
+61  Notices of decision and reasons—application of amendments of the Administrative Review Tribunal Act 2024
+The amendments of the Administrative Review Tribunal Act 2024 made by Division 1 of this Part apply in relation to the review of a reviewable decision by the Administrative Review Tribunal if the Tribunal’s decision on the review is made on or after the day this item commences.
+62  Notices of decision and reasons—application of amendments of the Migration Act 1958
+The amendments of the Migration Act 1958 made by Division 1 of this Part apply in relation to the review of a reviewable migration decision or a reviewable protection decision by the Administrative Review Tribunal if the Tribunal’s decision on the review is made on or after the day this item commences.
+Part 11—Notifying Secretary of dismissal decisions in Migration Act reviews
+Division 1—Amendments
+Migration Act 1958
+63  Subsection 368B(6)
+Repeal the subsection (not including the heading), substitute:
+(6)A copy of the written statement made under subsection (2) must also be given to the Secretary within 14 days after the day on which the decision is taken to have been made if:
+(a)the decision is to dismiss an application, as mentioned in paragraph (1)(a) or (b); and
+(b)an application for reinstatement of the application cannot be made under section 368C of this Act.
+Note:If an application for reinstatement can be made under section 368C, and the ART confirms the decision to dismiss the application, notification must be given to the applicant and the Secretary under section 368A (see paragraph 368C(3)(b) and subsection 368C(5)).
+64  Subsection 368C(3) (note 2)
+After “the applicant”, insert “and the Secretary”.
+65  Subsection 368C(5) (note)
+Repeal the note, substitute:
+Note:The ART must, under section 368A, notify the applicant and the Secretary of a decision to confirm the decision to dismiss the application.
+Division 2—Application
+66  Notifying Secretary of dismissal decision—application of amendment
+The amendments of the Migration Act 1958 made by Division 1 of this Part apply in relation to the following decisions of the ART:
+(a)a decision under section 367M of that Act made before, on or after the commencement of this item to dismiss an application to be reviewed on the papers;
+(b)a decision under the Administrative Review Tribunal Act 2024 made before, on or after the commencement of this item to dismiss an application for review of a reviewable migration decision or a reviewable protection decision.
+Part 12—Identity verification requirement for some Migration Act matters
+Division 1—Applications to the Administrative Review Tribunal
+Migration Act 1958
+67  Paragraph 357A(2D)(a)
+Repeal the paragraph, substitute:
+(a)this Division, including regulations made for the purposes of a provision of this Division; and
+68  After section 357A
+Insert:
+358  Identity verification requirement for some ART reviews
+Who is subject to the identity verification requirement
+(1)An applicant for the review of a reviewable migration decision or a reviewable protection decision is subject to the identity verification requirement under this section if:
+(a)the decision is of a kind prescribed by regulations made for the purposes of this paragraph; and
+(b)the applicant is not in immigration detention at the time the application is made.
+(2)However, the applicant is not subject to the identity verification requirement under this section, or ceases to be subject to that requirement, if:
+(a)the applicant is included in a class of persons prescribed by regulations made for the purposes of this paragraph; or
+(b)the application is included in a class of applications prescribed by regulations made for the purposes of this paragraph.
+Verification of applicant’s identity—regulations
+(3)For the purposes of the review of a reviewable migration decision or reviewable protection decision in relation to which the applicant is subject to the identity verification requirement under this section, the regulations may make provision for and in relation to the verification of the applicant’s identity, including (without limitation) prescribing requirements about any or all of the following matters:
+(a)the time at which, or the period within which, the applicant must:
+(i)attend to verify the applicant’s identity; or
+(ii)do any other thing relating to the verification of the applicant’s identity;
+(b)for the purposes of subparagraph (a)(i) or (ii), in circumstances prescribed by the regulations:
+(i)attendance in person at a prescribed place or places; or
+(ii)virtual attendance in accordance with the regulations;
+(c)a thing the applicant is required to do when so attending;
+(d)the provision of documents or information at any time or place;
+(e)the circumstances in which, and how, a requirement to attend may be rescheduled (whether as to time or the place or manner of attendance);
+(f)how, and to what standard, the applicant is to comply with any requirements relating to the verification of the applicant’s identity.
+Note:Different requirements may be prescribed for different classes of applicant or application (see subsection 33(3A) of the Acts Interpretation Act 1901).
+Previous requirements
+(4)Regulations made for the purposes of subsection (3) may require an applicant to do a thing whether or not the applicant has previously done that thing for another purpose of this Act or the ART Act, or of a legislative instrument made under either Act.
+Interaction with ART Act and this Act
+(5)If an applicant for the review of a reviewable migration decision or reviewable protection decision is subject to the identity verification requirement under this section, a provision of the ART Act, or of Part 5 of this Act, prescribed by regulations made for the purposes of this subsection does not apply, or applies as modified by such regulations, in relation to the application for the review.
+Note:Other provisions of the ART Act do not apply in relation to applications for review of reviewable migration decisions and reviewable protection decisions (see, for example, subsection 336P(2) of this Act).
+(6)Subject to subsection (5), if an applicant for the review of a reviewable migration decision or reviewable protection decision is subject to the identity verification requirement under this section, nothing in this section limits any power of the ART in relation to the review.
+358A  Identity verification requirement—notice to applicants
+(1)The ART must, in accordance with regulations made for the purposes of this section, give an applicant who is subject to the identity verification requirement under section 358 a written notice that: 
+(a)states that the applicant is subject to the identity verification requirement under that section; and
+(b)sets out the requirements the applicant must comply with to verify the applicant’s identity; and
+(c)includes any information required by regulations made for the purposes of this paragraph relating to the identity verification requirement.
+(2)A requirement may be set out in the notice under paragraph (1)(b) only if the requirement is permitted or required by regulations made for the purposes of subsection 358(3).
+358B  Identity verification requirement—failure to satisfy requirement
+An applicant fails to satisfy the identity verification requirement under this section if, and only if, the applicant fails to comply with a requirement set out, under paragraph 358A(1)(b), in a notice given to the applicant under section 358A.
+358C  Identity verification requirement—dismissal of applications by ART
+(1)The ART must dismiss an application if:
+(a)the applicant is subject to the identity verification requirement under section 358; and
+(b)the applicant fails to satisfy that requirement under section 358B.
+(2)This section does not limit any other power of the ART to dismiss an application.
+Note 1:The ART may also dismiss an application, for example, if the applicant fails to comply with an order of the ART in relation to the proceeding (see section 100 of the ART Act).
+Note 2:The ART must, under section 368B, notify the applicant of a decision to dismiss the application.
+Note 3:The applicant may, within 28 days after receiving the notice, apply to the ART for reinstatement of the application (see section 368C).
+69  After paragraph 368B(1)(a)
+Insert:
+(aa)a decision under section 358C of this Act to dismiss an application for failure to satisfy the identity verification requirement;
+70  Paragraph 368B(6)(a)
+Omit “paragraph (1)(a)”, substitute “paragraph (1)(a), (aa)”.
+71  Before paragraph 368C(2)(d)
+Insert:
+(ca)section 358C of this Act (identity verification requirement—dismissal of applications by ART);
+Division 2—Applications etc. to the Federal Circuit and Family Court of Australia (Division 2)
+Migration Act 1958
+72  After section 476A
+Insert:
+476AA  Identity verification requirement for some Federal Circuit and Family Court of Australia (Division 2) matters
+Who is subject to the identity verification requirement
+(1)A person (the applicant) is subject to the identity verification requirement under this section if:
+(a)any of the following apply:
+(i)the applicant applies to the Federal Circuit and Family Court of Australia (Division 2) for a remedy to be granted in exercise of the court’s original jurisdiction under section 476 in relation to a migration decision;
+(ii)under section 476B, the High Court remits to the Federal Circuit and Family Court of Australia (Division 2) a matter, or any part of a matter, that relates to a migration decision in relation to which the applicant is the subject of the decision;
+(iii)an application made by the applicant in relation to a migration decision was dismissed under subsection 476AC(5) and later reinstated by the Federal Circuit and Family Court of Australia (Division 2); and
+(b)the migration decision is of a kind prescribed by regulations made for the purposes of this paragraph; and
+(c)the applicant is not in immigration detention at the time the application is made or reinstated; and
+(d)the applicant is not the Minister, the Secretary or the Australian Border Force Commissioner.
+(2)For the purposes of this section and section 476AC, application includes a matter, or part of a matter, remitted by the High Court to the Federal Circuit and Family Court of Australia (Division 2), as mentioned in subparagraph (1)(a)(ii) of this section, that relates to a migration decision in relation to which the applicant (within the meaning of subsection (1) of this section) is the subject of the decision.
+(3)However, the applicant is not subject to the identity verification requirement under this section, or ceases to be subject to that requirement, if:
+(a)the applicant is included in a class of persons prescribed by regulations made for the purposes of this paragraph; or
+(b)the application is included in a class of applications prescribed by regulations made for the purposes of this paragraph; or
+(c)the requirement is dispensed by order of the Federal Circuit and Family Court of Australia (Division 2), on application by the applicant or on its own initiative, in accordance with regulations (if any) made for the purposes of this paragraph.
+(4)The regulations may make provision for and in relation to how the Federal Circuit and Family Court of Australia (Division 2) may exercise its jurisdiction under section 476 in relation to a migration decision in relation to which the applicant is subject to the identity verification requirement under this section.
+Verification of applicant’s identity—regulations
+(5)For the purposes of an application in relation to which the applicant is subject to the identity verification requirement under this section, the regulations may make provision for and in relation to the verification of the applicant’s identity, including (without limitation) prescribing requirements about any or all of the following matters:
+(a)the time at which, or the period within which, the applicant must:
+(i)attend to verify the applicant’s identity; or
+(ii)do any other thing relating to the verification of the applicant’s identity;
+(b)for the purposes of subparagraph (a)(i) or (ii), in circumstances prescribed by the regulations:
+(i)attendance in person at a prescribed place or places; or
+(ii)virtual attendance in accordance with the regulations;
+(c)a thing the applicant is required to do when so attending;
+(d)the provision of documents or information at any time or place;
+(e)the circumstances in which, and how, a requirement to attend may be rescheduled (whether as to time or the place or manner of attendance);
+(f)how, and to what standard, the applicant is to comply with any requirements relating to the verification of the applicant’s identity.
+Note:Different requirements may be prescribed for different classes of applicant or application (see subsection 33(3A) of the Acts Interpretation Act 1901).
+Previous requirements
+(6)Regulations made for the purposes of subsection (5) may require an applicant to do a thing whether or not the applicant has previously done that thing for another purpose of this Act or the Federal Circuit and Family Court of Australia Act 2021, or of a legislative instrument made under either Act.
+Interaction with Federal Circuit and Family Court of Australia Act 2021 and this Act
+(7)If the applicant is subject to the identity verification requirement under this section in relation to an application, a provision of the Federal Circuit and Family Court of Australia Act 2021, or of Part 8 of this Act, prescribed by regulations made for the purposes of this subsection does not apply, or applies as modified by such regulations, in relation to the application.
+(8)Subject to subsection (7), if the applicant is subject to the identity verification requirement under this section in relation to an application, nothing in this section limits any power of the Federal Circuit and Family Court of Australia (Division 2) in relation to the application.
+476AB  Identity verification requirement—notice to applicants
+(1)The Federal Circuit and Family Court of Australia (Division 2) must, in accordance with regulations made for the purposes of this section, give an applicant who is subject to the identity verification requirement under section 476AA a written notice that:
+(a)states that the applicant is subject to the identity verification requirement under that section; and
+(b)sets out the requirements the applicant must comply with to verify the applicant’s identity; and
+(c)includes any information required by regulations made for the purposes of this paragraph relating to the identity verification requirement.
+(2)A requirement may be set out in the notice under paragraph (1)(b) only if the requirement is permitted or required by regulations made for the purposes of subsection 476AA(5).
+476AC  Identity verification requirement—failure to satisfy requirement
+(1)An applicant fails to satisfy the identity verification requirement under this subsection if, and only if:
+(a)the applicant fails to comply with a requirement set out, under paragraph 476AB(1)(b), in a notice given to the applicant under section 476AB; or
+(b)in a case in which the Federal Circuit and Family Court of Australia (Division 2) has, under subsection (2) of this section, extended the period within which, or rescheduled the time at which, the applicant is to attend pursuant to such a notice to verify the applicant’s identity—the applicant:
+(i)fails to attend within the extended period or at the rescheduled time; or
+(ii)fails to comply with any other requirement set out, under paragraph 476AB(1)(b), in such a notice.
+(2)The Federal Circuit and Family Court of Australia (Division 2) may, by order, extend the period within which, or reschedule the time at which, an applicant is to attend to verify the applicant’s identity as the Federal Circuit and Family Court of Australia (Division 2) considers appropriate if:
+(a)an application for that order has been made in writing to the Federal Circuit and Family Court of Australia (Division 2) specifying why the applicant considers that it is necessary in the interests of the administration of justice to make the order; and
+(b)the Federal Circuit and Family Court of Australia (Division 2) is satisfied that it is necessary in the interests of the administration of justice to make the order.
+Leave required to continue proceedings etc.
+(3)If an applicant in relation to an application (within the meaning of subsection 476AA(2)) fails to satisfy the identity verification requirement under subsection (1), leave of the Federal Circuit and Family Court of Australia (Division 2) is required to:
+(a)continue the proceedings relating to the application; or
+(b)if the application is dismissed under subsection (5)—reinstate the application.
+(4)Paragraph (3)(a) does not apply at a time if, at the time:
+(a)the applicant has applied under paragraph 476AA(2)(c) to dispense with the requirement, and a decision in relation to the application to dispense with the requirement is pending; or
+(b)the applicant has applied under paragraph (2)(a) of this section to extend the period within which, or reschedule the time at which, the applicant is to attend, and a decision in relation to the application to extend the period or reschedule the time is pending.
+Note:If the court does not dispense with the requirement, extend the period of time or reschedule the time, subsection (3) requires leave of the court to continue the proceedings or to reinstate the application.
+Court may dismiss application
+(5)If an applicant in relation to an application (within the meaning of subsection 476AA(2)) fails to satisfy the identity verification requirement under subsection (1), the Federal Circuit and Family Court of Australia (Division 2) may make an order dismissing the application.
+(6)Subsection (5) does not apply if the applicant has applied under paragraph (2)(a) to extend the period within which, or reschedule the time at which, the applicant is to attend, and a decision in relation to the application to extend the period or reschedule the time is pending.
+(7)This section does not limit any other power of the Federal Circuit and Family Court of Australia (Division 2) to dismiss an application.
+Other consequences
+(8)Regulations made for the purposes of this subsection may make provision for and in relation to other consequences of an applicant failing to satisfy a requirement of a notice given to the applicant under section 476AB, or failing to satisfy the identity verification requirement under subsection (1) of this section.
+Note:For example, the regulations may provide that failure to satisfy the identity verification requirement may affect the applicant’s visa status.
+Division 3—Application
+73  Identity verification requirement—applications to the Administrative Review Tribunal—application of amendments
+The amendments of the Migration Act 1958 made by Division 1 of this Part apply in relation to an application for review of a reviewable migration decision or a reviewable protection decision if the application is made on or after the commencement of this item.
+74  Identity verification requirement—applications etc. to the Federal Circuit and Family Court of Australia (Division 2)—application of amendments
+The amendments of the Migration Act 1958 made by Division 2 of this Part apply in relation to the following:
+(a)an application to the Federal Circuit and Family Court of Australia (Division 2) for a remedy to be granted in exercise of the court’s original jurisdiction under section 476 of that Act that is made on or after the commencement of this item;
+(b)a matter, or part of a matter, that is remitted to the Federal Circuit and Family Court of Australia (Division 2) under section 476B of that Act on or after the commencement of this item.
+[Minister’s second reading speech made in—
+House of Representatives on 1 July 2026
+Senate on 20 August 2026]
+(95/26)
