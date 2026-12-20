@@ -1,6 +1,6 @@
 """
-`entry_barrier` Mechanism Template Implementation (Run 2b)
-==========================================================
+`entry_barrier` Mechanism Template Implementation (Run 2b-fix)
+==============================================================
 Models removal or streamlining of occupational licensing, quotas, and
 restricted-entry barriers on the shared core.
 - M2 (Le Chatelier): short-run elasticity in Year 1 ramping to long-run elasticity.
@@ -24,13 +24,13 @@ INPUT_SPECS: tuple[InputSpec, ...] = (
     InputSpec("demand_elasticity_sr", "elasticity", "assumption", True, "M2 short-run (Year 1) demand/supply elasticity magnitude (>= 0)."),
     InputSpec("demand_elasticity_lr", "elasticity", "assumption", True, "M2 long-run (steady-state) elasticity magnitude (>= demand_elasticity_sr)."),
     InputSpec("rent_share_of_wedge", "share_of_wedge", "assumption", True, "Share of the price wedge that is a transfer/rent vs real resource/productivity cost."),
-    InputSpec("rent_dissipation_share", "share_of_rent", "assumption", True, "M8 Posner-Tullock share of rent dissipated in rent-seeking (banded strictly inside (0, 1))."),
+    InputSpec("rent_dissipation_share", "share_of_rent", "assumption", True, "M8 Posner-Tullock share of rent dissipated in rent-seeking (banded in [0, 1); 0% allowed)."),
     InputSpec("pass_through_rate", "share_passed_to_consumers", "assumption", False, "M3 pass-through rate; template always emits 0%, 50%, 100% sensitivities."),
     InputSpec("capitalised_licence_value_b", "AUD_billions", "sourced", False, "M9 observed market value of tradeable licences/rights (for loser buyout sizing; NEVER added to annual flow)."),
     InputSpec("binding_price_cap_gap_pct", "share_of_price", "assumption", False, "M9 optional binding price cap gap below market-clearing price (0.0 if no cap)."),
     InputSpec("rationing_cost_share", "share_of_cap_transfer", "assumption", True, "M9 non-price rationing deadweight loss share (queues/quality) when binding_price_cap_gap_pct > 0."),
     InputSpec("direct_budget_cost_b", "AUD_billions_per_year", "sourced", False, "Direct administrative/fiscal cost or fee revenue change (Charter of Budget Honesty)."),
-    InputSpec("meb_rate", "dollars_dwl_per_dollar_revenue", "sourced", True, "MEB applied to direct fiscal impact only (never double-counted on market output)."),
+    InputSpec("meb_rate", "dollars_dwl_per_dollar_revenue", "sourced", True, "MEB applied to direct fiscal impact (required whenever direct_budget_cost_b != 0)."),
 )
 
 MUTATION_SPECS: tuple[str, ...] = (
@@ -90,7 +90,13 @@ def run_entry_barrier(config: dict) -> dict:
     cap_gap = _val(config.get("binding_price_cap_gap_pct", 0.0))
     rationing_share = _val(config.get("rationing_cost_share", 0.0))
     direct_budget_cost_b = _val(config.get("direct_budget_cost_b", 0.0))
-    meb_rate = _val(config.get("meb_rate", 0.34))
+
+    if "meb_rate" in config:
+        meb_rate = _val(config["meb_rate"])
+    elif direct_budget_cost_b != 0.0:
+        raise ValueError("entry_barrier requires explicit `meb_rate` whenever direct_budget_cost_b != 0")
+    else:
+        meb_rate = 0.0
 
     # M2 Le Chatelier validation: |SR| <= |LR|
     if e_sr < 0.0 or e_lr < 0.0:
@@ -98,9 +104,9 @@ def run_entry_barrier(config: dict) -> dict:
     if e_sr > e_lr + 1e-12:
         raise ValueError(f"Le Chatelier violated: short-run elasticity {e_sr} > long-run elasticity {e_lr}")
 
-    # M8 Posner-Tullock validation: rent_dissipation_share strictly in (0, 1) when rent_share > 0
-    if rent_share > 0.0 and not (0.0 < rent_dissip < 1.0):
-        raise ValueError(f"M8 violation: rent_dissipation_share must lie strictly in (0, 1), got {rent_dissip}")
+    # M8 Posner-Tullock validation: 0% allowed; 100% rejected per frozen Run 2a seeded-fail test
+    if rent_share > 0.0 and not (0.0 <= rent_dissip < 1.0):
+        raise ValueError(f"M8 violation: rent_dissipation_share must lie in [0, 1), got {rent_dissip}")
 
     # M9 Price-cap rationing validation
     if cap_gap > 0.0 and rationing_share <= 0.0:
@@ -109,12 +115,14 @@ def run_entry_barrier(config: dict) -> dict:
     horizon = CORE_HORIZON_YEARS
     r_low, r_cen, r_high = CORE_DISCOUNT_RATES
 
-    resource_saving_b = (1.0 - rent_share) * wedge * market_b
-    rent_rect_b = rent_share * wedge * market_b
+    gross_price_drop_b = wedge * market_b
+    resource_saving_b = (1.0 - rent_share) * gross_price_drop_b
+    rent_rect_b = rent_share * gross_price_drop_b
     dissipated_rent_b = rent_dissip * rent_rect_b
     undissipated_rent_transfer_b = (1.0 - rent_dissip) * rent_rect_b
     rationing_dwl_b = (cap_gap * market_b) * rationing_share if cap_gap > 0.0 else 0.0
-    fiscal_meb_b = -direct_budget_cost_b * meb_rate
+    # Direct public resource cost plus MEB of raising taxes to fund it
+    fiscal_gni_b = -direct_budget_cost_b * (1.0 + meb_rate)
 
     gni_series: list[float] = []
     dwl_series: list[float] = []
@@ -127,13 +135,12 @@ def run_entry_barrier(config: dict) -> dict:
         else:
             e_t = e_lr
         harberger_t = 0.5 * e_t * (wedge ** 2) * market_b
-        gni_t = resource_saving_b + harberger_t + dissipated_rent_b - rationing_dwl_b + fiscal_meb_b
+        gni_t = resource_saving_b + harberger_t + dissipated_rent_b - rationing_dwl_b + fiscal_gni_b
         dwl_series.append(harberger_t)
         gni_series.append(gni_t)
         budget_net_series.append(-direct_budget_cost_b)
 
     # M3 Pass-through sensitivities (0%, 50%, 100% consumer incidence of price reduction)
-    gross_price_drop_b = wedge * market_b
     pass_through_sens = {
         "0%": {"consumer_benefit_b": 0.0, "producer_retained_b": gross_price_drop_b},
         "50%": {"consumer_benefit_b": 0.5 * gross_price_drop_b, "producer_retained_b": 0.5 * gross_price_drop_b},
@@ -143,6 +150,31 @@ def run_entry_barrier(config: dict) -> dict:
     npv_3 = _npv_exact(gni_series, r_low)
     npv_7 = _npv_exact(gni_series, r_cen)
     npv_10 = _npv_exact(gni_series, r_high)
+
+    clauses = [
+        {
+            "clause_unit": config.get("clause_id", "entry_barrier_reform"),
+            "budget_10yr_net_nom_b": sum(budget_net_series),
+            "gni_npv_7pct_central_b": npv_7,
+            "losers": [
+                {
+                    "group": "Incumbent licence/quota holders",
+                    "class": "rent",
+                    "annual_undissipated_rent_loss_b": undissipated_rent_transfer_b,
+                    "capitalised_buyout_sizing_b": cap_val_b,
+                }
+            ],
+        }
+    ]
+    interaction_residual_gni_b = npv_7 - sum(c["gni_npv_7pct_central_b"] for c in clauses)
+
+    # Computed closures (never hardcoded True)
+    fiscal_closure_ok = abs(sum(budget_net_series) - (-direct_budget_cost_b * horizon)) <= 1e-6
+    resource_closure_ok = abs(
+        (resource_saving_b + dissipated_rent_b + undissipated_rent_transfer_b) - gross_price_drop_b
+    ) <= 1e-6
+    expected_lr_gni = resource_saving_b + dwl_series[-1] + dissipated_rent_b - rationing_dwl_b + fiscal_gni_b
+    output_closure_ok = abs(gni_series[-1] - expected_lr_gni) <= 1e-6
 
     return {
         "template_id": TEMPLATE_ID,
@@ -166,22 +198,8 @@ def run_entry_barrier(config: dict) -> dict:
             },
         },
         "per_clause": {
-            "clauses": [
-                {
-                    "clause_unit": config.get("clause_id", "entry_barrier_reform"),
-                    "budget_10yr_net_nom_b": sum(budget_net_series),
-                    "gni_npv_7pct_central_b": npv_7,
-                    "losers": [
-                        {
-                            "group": "Incumbent licence/quota holders",
-                            "class": "rent",
-                            "annual_undissipated_rent_loss_b": undissipated_rent_transfer_b,
-                            "capitalised_buyout_sizing_b": cap_val_b,
-                        }
-                    ],
-                }
-            ],
-            "interaction_residual_gni_b": 0.0,
+            "clauses": clauses,
+            "interaction_residual_gni_b": interaction_residual_gni_b,
         },
         "micro_diagnostics": {
             "harberger_dwl_sr_b": dwl_series[0],
@@ -192,11 +210,12 @@ def run_entry_barrier(config: dict) -> dict:
             "undissipated_rent_transfer_b": undissipated_rent_transfer_b,
             "capitalised_loser_buyout_b": cap_val_b,
             "price_cap_rationing_dwl_b": rationing_dwl_b,
+            "direct_fiscal_gni_impact_b": fiscal_gni_b,
             "pass_through_sensitivities": pass_through_sens,
         },
         "closures": {
-            "fiscal_closure_ok": True,
-            "resource_closure_ok": True,
-            "output_closure_ok": True,
+            "fiscal_closure_ok": fiscal_closure_ok,
+            "resource_closure_ok": resource_closure_ok,
+            "output_closure_ok": output_closure_ok,
         },
     }

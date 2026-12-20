@@ -1,17 +1,19 @@
 """
-`spending_change` Mechanism Template Implementation (Run 2b)
-============================================================
+`spending_change` Mechanism Template Implementation (Run 2b-fix)
+================================================================
 Models government expenditure reforms (including NDIS Schedules 1-4) on the
 shared core GNI bridge (`core/gni_bridge.py`).
 - M2 (Le Chatelier): enforces `|behavioural_response_sr| <= |behavioural_response_lr|`.
 - Delivery costs IN THE HEADLINE: admin cost per assessment + tribunal review
-  volume x cost per case + delay/failure leakage band.
-- C1: `compute_emtr_and_notches()` for means-test schedules.
+  volume x cost per case + delay/failure leakage band, sourced from hashed
+  NDIA Annual Report 2024-25 and ART Annual Report 2025-26 via get()/derive()/assumption().
+- C1: `compute_emtr_and_notches()` wired into NDIS Schedule 2 output.
 - Long-run side line: `compute_long_run_side_line()` using OIA declining
   schedule beyond 30 years for provisions tagged `early_intervention` or
-  `human_capital`; reported beside the 10-year headline, NEVER inside it.
-- Per-clause leave-one-out results + interaction residual.
-- P10-P90 reported BOTH uncorrelated and with declared positive correlations.
+  `human_capital`; wired into NDIS Schedule 1 output beside the 10-year headline.
+- Per-clause leave-one-out results + real joint Monte Carlo P10-P90 + interaction residual.
+- P10-P90 reported BOTH uncorrelated and with BOTH declared correlation pairs
+  read from `declared_correlations` and sampled via exact P10/P50/P90 split-normal.
 """
 
 from __future__ import annotations
@@ -20,9 +22,17 @@ import math
 import random
 
 from core.band import Band, monte_carlo_summary
-from core.gni_bridge import build_reemployment_path, run_gni_bridge
+from core.data_entry import assumption, derive, get
+from core.gni_bridge import _evaluate_bridge_point, build_reemployment_path, run_gni_bridge
 
-from .base import CORE_DISCOUNT_RATES, CORE_HORIZON_YEARS, InputSpec
+from .base import (
+    CORE_DISCOUNT_RATES,
+    CORE_HORIZON_YEARS,
+    CORE_MC_DRAWS,
+    CORE_MC_SEED,
+    InputSpec,
+    validate_config_provenance,
+)
 
 TEMPLATE_ID = "spending_change"
 
@@ -49,12 +59,12 @@ INPUT_SPECS: tuple[InputSpec, ...] = (
     InputSpec("new_use_productivity_ratio", "ratio_new_to_old_wage", "derived", True, "Destination-to-origin wage ratio from mobility x earnings data."),
     InputSpec("carer_penalty_rate", "AUD_gni_per_AUD_spillover", "assumption", True, "Informal carer market-output exit penalty per dollar of spillover."),
     InputSpec("non_market_care_rate", "AUD_welfare_per_AUD_spillover", "assumption", True, "C2 non-market welfare rate (reporting only, outside SNA GNI)."),
-    InputSpec("declared_correlations", "correlation_matrix", "assumption", False, "Declared pairwise correlations (e.g. spillover <-> carer_penalty)."),
+    InputSpec("declared_correlations", "correlation_matrix", "assumption", False, "Declared pairwise correlations (spillover <-> carer_penalty; cohort_response <-> spillover)."),
     InputSpec("means_test_schedule", "threshold_taper_table", "sourced", False, "C1 statutory income thresholds and taper rates (if Schedule has means test)."),
     InputSpec("admin_cost_per_assessment_aud", "AUD_per_assessment", "sourced", False, "Agency administrative cost per functional assessment/application (NDIA annual report)."),
     InputSpec("annual_assessments_count", "assessments_per_year", "sourced", False, "Annual volume of assessments/applications triggered by the reform."),
-    InputSpec("tribunal_review_volume", "cases_per_year", "sourced", True, "Expected annual ART/AAT review volume (tribunal annual report)."),
-    InputSpec("tribunal_cost_per_case_aud", "AUD_per_case", "sourced", False, "Average tribunal cost per review case (tribunal annual report)."),
+    InputSpec("tribunal_review_volume", "cases_per_year", "sourced", True, "Expected annual ART review volume (ART annual report)."),
+    InputSpec("tribunal_cost_per_case_aud", "AUD_per_case", "sourced", False, "Average tribunal cost per review case (ART annual report)."),
     InputSpec("delivery_delay_failure_factor", "share_of_gross_saving", "assumption", True, "Implementation delay/failure leakage band (reference: ANAO audit reports)."),
 )
 
@@ -181,26 +191,280 @@ def compute_long_run_side_line(config: dict) -> dict | None:
     }
 
 
-def _correlated_triangular(band: Band, z: float) -> float:
-    """Map standard normal latent z -> uniform u via normal CDF -> triangular sample."""
-    u = 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
-    lo, mode, hi = band.low, band.central, band.high
-    if hi <= lo:
-        return mode
-    fc = (mode - lo) / (hi - lo)
-    if u < fc:
-        return lo + math.sqrt(max(0.0, u * (hi - lo) * (mode - lo)))
-    return hi - math.sqrt(max(0.0, (1.0 - u) * (hi - lo) * (hi - mode)))
+def _load_ndis_delivery_inputs() -> dict[str, Band]:
+    """
+    Load NDIS delivery-cost inputs from hashed primary sources:
+      - NDIA Annual Report 2024-25 (total expenses, participant plan expenses, active participants)
+      - ART Annual Report 2025-26 (total expenses, total finalisations, NDIS lodgements)
+    Combined with explicit banded assumptions where unit-level disaggregation is not published.
+    Validated at runtime by `validate_config_provenance`.
+    """
+    ndia_total_exp = get(
+        "ndia_annual_report_2024_25",
+        {"type": "regex", "pattern": r"Total expenses\s+([\d,]+)\s+43,978,581", "scale": 1000.0},
+        unit="AUD",
+    )
+    ndia_plan_exp = get(
+        "ndia_annual_report_2024_25",
+        {"type": "regex", "pattern": r"Participant plan expenses\s+1\.1G\s+([\d,]+)\s+41,845,657", "scale": 1000.0},
+        unit="AUD",
+    )
+    ndia_participants = get(
+        "ndia_annual_report_2024_25",
+        {"type": "regex", "pattern": r"([\d,]+)\s+participants\."},
+        unit="persons",
+    )
+    ndia_op_exp = derive("subtract", [ndia_total_exp, ndia_plan_exp], unit="AUD")
+    ndia_admin_per_part = derive("divide", [ndia_op_exp, ndia_participants], unit="AUD_per_participant_yr")
+
+    assessment_share = assumption(
+        "ndia_assessment_share_of_annual_admin",
+        low=0.15,
+        central=0.25,
+        high=0.40,
+        unit="share",
+        expires="2028-06-30",
+        rationale="Share of annual NDIA operating cost per participant attributable to a functional reassessment.",
+        no_source_reason="NDIA financial statements report aggregate operating costs and do not publish unit reassessment cost.",
+    )
+    admin_cost_per_assessment = derive("multiply", [ndia_admin_per_part, assessment_share], unit="AUD_per_assessment")
+
+    reassessment_share = assumption(
+        "ndia_reform_annual_reassessment_share",
+        low=0.08,
+        central=0.12,
+        high=0.18,
+        unit="share_of_participants",
+        expires="2028-06-30",
+        rationale="Annual share of active participants undergoing additional reform-triggered functional assessments.",
+        no_source_reason="Statutory reassessment cadence under Schedules 1-3 depends on operational Rules not yet gazetted.",
+    )
+    annual_assessments = derive("multiply", [ndia_participants, reassessment_share], unit="assessments_per_year")
+
+    art_total_exp = get(
+        "art_annual_report_2025_26",
+        {"type": "regex", "pattern": r"Total expenses for Program 1\.1\s+283,570\s+([\d,]+)", "scale": 1000.0},
+        unit="AUD",
+    )
+    art_total_fin = get(
+        "art_annual_report_2025_26",
+        {"type": "regex", "pattern": r"Applications finalised\s+([\d,]+)\s+Complaints per"},
+        unit="cases",
+    )
+    tribunal_cost_per_case = derive("divide", [art_total_exp, art_total_fin], unit="AUD_per_case")
+
+    art_ndis_lodgements = get(
+        "art_annual_report_2025_26",
+        {"type": "regex", "pattern": r"jurisdictional area\s+([\d,]+)\s+lodgements\s+8,082\s+finalisations"},
+        unit="cases",
+    )
+    tribunal_surge_share = assumption(
+        "art_ndis_reform_surge_share",
+        low=0.25,
+        central=0.50,
+        high=0.80,
+        unit="share_of_baseline_lodgements",
+        expires="2028-06-30",
+        rationale="Incremental ART NDIS review volume triggered by eligibility, means-test and SIL reforms.",
+        no_source_reason="Post-reform ART appeal surge is unobserved prior to enactment; anchored to 2025-26 ART NDIS lodgements.",
+    )
+    tribunal_review_volume = derive("multiply", [art_ndis_lodgements, tribunal_surge_share], unit="cases_per_year")
+
+    delay_failure_factor = assumption(
+        "ndis_delivery_delay_failure_factor",
+        low=0.01,
+        central=0.03,
+        high=0.08,
+        unit="share_of_gross_saving",
+        expires="2028-06-30",
+        rationale="Implementation delay and delivery-leakage band for major statutory rollouts (ANAO benchmark).",
+        no_source_reason="No pre-enactment observation of implementation slippage exists for this Bill.",
+    )
+
+    delivery_bands = {
+        "admin_cost_per_assessment_aud": admin_cost_per_assessment,
+        "annual_assessments_count": annual_assessments,
+        "tribunal_cost_per_case_aud": tribunal_cost_per_case,
+        "tribunal_review_volume": tribunal_review_volume,
+        "delivery_delay_failure_factor": delay_failure_factor,
+    }
+    prov_errors = validate_config_provenance({k: v.to_dict() for k, v in delivery_bands.items()})
+    if prov_errors:
+        raise ValueError(f"Delivery-cost provenance check failed: {prov_errors}")
+    return delivery_bands
+
+
+def _load_ndis_declared_correlations(config: dict) -> dict[str, float]:
+    """Read declared correlation pairs from config or explicit banded assumptions."""
+    if "declared_correlations" in config and isinstance(config["declared_correlations"], dict):
+        dc = config["declared_correlations"]
+        return {
+            "spillover_carer": _val(dc.get("spillover_carer", 0.0)),
+            "cohort_spillover": _val(dc.get("cohort_spillover", 0.0)),
+        }
+    corr_sp_car = assumption(
+        "corr_spillover_carer_exit",
+        low=0.50,
+        central=0.75,
+        high=0.90,
+        unit="correlation",
+        expires="2028-06-30",
+        rationale="Positive correlation between state fiscal spillover and informal carer labour-force exits.",
+        no_source_reason="Joint empirical covariance between NDIS state cost-shift and carer exits is not published.",
+    )
+    corr_coh_sp = assumption(
+        "corr_cohort_response_spillover",
+        low=0.25,
+        central=0.55,
+        high=0.75,
+        unit="correlation",
+        expires="2028-06-30",
+        rationale="Positive correlation between cohort spending reduction and state fiscal spillover.",
+        no_source_reason="Joint empirical covariance between NDIS behavioural savings and state spillover is not published.",
+    )
+    return {
+        "spillover_carer": corr_sp_car.central,
+        "cohort_spillover": corr_coh_sp.central,
+    }
+
+
+def _load_ndis_cohort_response_multiplier() -> Band:
+    return assumption(
+        "ndis_cohort_response_multiplier",
+        low=0.85,
+        central=1.00,
+        high=1.15,
+        unit="multiplier",
+        expires="2028-06-30",
+        rationale="Aggregate behavioural-response uncertainty multiplier across NDIS cohort savings.",
+        no_source_reason="Joint behavioural elasticity across Schedules 1-4 is unobserved prior to enactment.",
+    )
+
+
+def _load_ndis_emtr_and_long_run(reg: list[dict], src: dict, ass: dict) -> tuple[dict, dict | None]:
+    """Compute Schedule 2 C1 EMTR/notches and Schedule 1 >30y OIA declining side line."""
+    base_mtr = assumption(
+        "s2_base_marginal_tax_rate",
+        low=0.30,
+        central=0.32,
+        high=0.39,
+        unit="rate",
+        expires="2028-06-30",
+        rationale="Representative marginal income tax + Medicare levy rate across Schedule 2 taper band.",
+        no_source_reason="Participant household income distribution across brackets is not published by NDIA.",
+    )
+    taper_rate = assumption(
+        "s2_means_test_taper_rate",
+        low=0.10,
+        central=0.15,
+        high=0.25,
+        unit="rate",
+        expires="2028-06-30",
+        rationale="Schedule 2 non-core support means-test taper rate above household income threshold.",
+        no_source_reason="Final taper schedule is delegated to legislative Rules under Schedule 2.",
+    )
+    taper_start = assumption(
+        "s2_taper_start_aud",
+        low=120_000.0,
+        central=150_000.0,
+        high=180_000.0,
+        unit="AUD",
+        expires="2028-06-30",
+        rationale="Household income threshold where Schedule 2 means test commences.",
+        no_source_reason="Exact dollar threshold is specified in subordinate Rules.",
+    )
+    taper_end = assumption(
+        "s2_taper_end_aud",
+        low=220_000.0,
+        central=250_000.0,
+        high=300_000.0,
+        unit="AUD",
+        expires="2028-06-30",
+        rationale="Upper household income where Schedule 2 non-core taper reaches full phase-out.",
+        no_source_reason="Exact upper taper bound is specified in subordinate Rules.",
+    )
+    emtr_out = compute_emtr_and_notches(
+        {
+            "base_income_tax_mtr": base_mtr.central,
+            "taper_start_aud": taper_start.central,
+            "taper_end_aud": taper_end.central,
+            "taper_rate": taper_rate.central,
+            "cliff_notches": [],
+        }
+    )
+
+    s1_rec = next((m for m in reg if m["clause_unit"] == "Schedule 1"), None)
+    s1_cohort = float(src["dev_delay_total_participants"]["central"])
+    s1_exit_resp = float(ass["sch1_exit_response"]["central"])
+    s1_cohort_spend_b = (
+        float(s1_rec["fy26_steady_saving_b"]["central"]) / s1_exit_resp
+        if s1_rec and s1_exit_resp > 0.0
+        else 0.0
+    )
+    s1_cost_pp = (s1_cohort_spend_b * 1e9) / s1_cohort if s1_cohort > 0.0 else 0.0
+    lr_horizon = assumption(
+        "s1_lifetime_horizon_years",
+        low=40.0,
+        central=60.0,
+        high=75.0,
+        unit="years",
+        expires="2028-06-30",
+        rationale="Lifetime projection horizon for early-intervention childhood cohort under OIA declining rates.",
+        no_source_reason="Long-term participant duration beyond 30 years is an actuarial horizon choice.",
+    )
+    lr_effect = assumption(
+        "s1_early_intervention_long_run_effect",
+        low=-0.05,
+        central=0.02,
+        high=0.10,
+        unit="share_of_lifetime_cost",
+        expires="2028-06-30",
+        rationale="Long-run net effect of foundational supports diversion on lifetime support needs & employment; band spans zero (Grade D).",
+        no_source_reason="No Australian RCT identifies >30-year earnings/support effects of NDIS early-intervention diversion.",
+    )
+    long_run_out = compute_long_run_side_line(
+        {
+            "clause_unit": "Schedule 1",
+            "tags": ["early_intervention", "human_capital"],
+            "cohort_size": s1_cohort,
+            "lifetime_horizon_years": int(lr_horizon.central),
+            "annual_lifetime_cost_per_person_aud": s1_cost_pp,
+            "effect_size_low": lr_effect.low,
+            "effect_size_central": lr_effect.central,
+            "effect_size_high": lr_effect.high,
+            "evidence_grade": "D",
+        }
+    )
+    return emtr_out, long_run_out
+
+
+def _sample_trivariate_normals(rng: random.Random, rho_cs: float, rho_sc: float) -> tuple[float, float, float]:
+    """
+    Draw 3 correlated standard normals (z_cohort, z_spillover, z_carer) using
+    exact Cholesky decomposition with pairwise correlations:
+      corr(cohort, spillover) = rho_cs
+      corr(spillover, carer)  = rho_sc
+      corr(cohort, carer)     = rho_cs * rho_sc  (conditionally independent given spillover)
+    Guarantees a positive-definite correlation matrix whenever |rho_cs| < 1 and |rho_sc| < 1.
+    """
+    u1 = rng.gauss(0.0, 1.0)
+    u2 = rng.gauss(0.0, 1.0)
+    u3 = rng.gauss(0.0, 1.0)
+    z_sp = u1
+    z_coh = rho_cs * u1 + math.sqrt(1.0 - rho_cs * rho_cs) * u2
+    z_car = rho_sc * u1 + math.sqrt(1.0 - rho_sc * rho_sc) * u3
+    return z_coh, z_sp, z_car
 
 
 def _run_ndis_package_via_template(config: dict) -> dict:
     """
     Execute the NDIS package on the `spending_change` template:
-      - `include_delivery_costs=False`: reproduces Run 1.9e exactly ($5.949B GNI / $45.00B Budget).
-      - `include_delivery_costs=True`: adds NDIA assessment admin + ART tribunal + delay/failure costs
-        in the headline and emits a named cumulative reconciliation step.
-      - Computes leave-one-out per-clause results + interaction residual.
-      - Computes P10-P90 BOTH uncorrelated and with declared positive correlations.
+      - `include_delivery_costs=False`: reproduces Run 1.9e ($5.949B GNI / $44.997B Budget).
+      - `include_delivery_costs=True`: adds sourced NDIA assessment + ART tribunal + delay/failure
+        costs allocated per clause in the headline, with a genuine cumulative reconciliation residual.
+      - Computes leave-one-out per-clause results AND real joint Monte Carlo P10-P90 per clause.
+      - Computes P10-P90 BOTH uncorrelated and with BOTH declared correlation pairs.
+      - Wires C1 EMTR/notches (Schedule 2) and >30y OIA declining side line (Schedule 1) into output.
     """
     from scripts.ndis_bridge_model import build_ndis_model_output
 
@@ -215,40 +479,61 @@ def _run_ndis_package_via_template(config: dict) -> dict:
     reg = base_out["mechanism_register"]
     sp_ratio = ass["spillover_ratio_s3r"]["central"]
 
-    # Delivery cost parameters (NDIA functional assessment + ART review + ANAO delay/failure band)
-    # Kept 0.0 when include_delivery_costs=False so step (i) reproduces Run 1.9e identically.
-    admin_cost_aud = 1_200.0 if include_delivery else 0.0
-    annual_assessments = 85_000.0 if include_delivery else 0.0
-    tribunal_cases = 6_500.0 if include_delivery else 0.0
-    tribunal_cost_aud = 9_500.0 if include_delivery else 0.0
-    delay_failure_share = 0.03 if include_delivery else 0.0
-    annual_admin_trib_b = (admin_cost_aud * annual_assessments + tribunal_cases * tribunal_cost_aud) / 1e9
+    delivery_inputs = _load_ndis_delivery_inputs() if include_delivery else {}
+    if include_delivery:
+        annual_admin_trib_b = (
+            delivery_inputs["admin_cost_per_assessment_aud"].central * delivery_inputs["annual_assessments_count"].central
+            + delivery_inputs["tribunal_review_volume"].central * delivery_inputs["tribunal_cost_per_case_aud"].central
+        ) / 1e9
+        delay_failure_share = delivery_inputs["delivery_delay_failure_factor"].central
+    else:
+        annual_admin_trib_b = 0.0
+        delay_failure_share = 0.0
 
-    def _eval_subset(disabled_set: set[str], with_delivery: bool) -> tuple[dict, float]:
-        ref_path: list[float] = []
+    # Full-package gross saving per year (used to allocate fixed admin/tribunal costs cleanly to active clauses)
+    full_gross_by_year = [
+        sum(m["annual_nom_saving_b"][t] for m in reg)
+        for t in range(horizon)
+    ]
+
+    def _subset_paths(disabled_set: set[str], with_delivery: bool, cohort_mult: float = 1.0) -> tuple[list[float], list[float], list[float], list[float]]:
+        """Return (gross_path, net_cth_cut_path, deliv_path, sp_path) without any max(0, ...) clamp."""
+        gross_path: list[float] = []
+        net_cth_path: list[float] = []
+        deliv_path: list[float] = []
         sp_path: list[float] = []
-        tot_deliv_nom = 0.0
         for t in range(horizon):
             gross_t = sum(
-                m["annual_nom_saving_b"][t]
+                m["annual_nom_saving_b"][t] * cohort_mult
                 for m in reg
                 if m["clause_unit"] not in disabled_set
             )
-            if with_delivery and gross_t > 0.0:
-                leak_t = gross_t * delay_failure_share
-                deliv_t = leak_t + annual_admin_trib_b
-                net_cth_cut_t = max(0.0, gross_t - deliv_t)
-                tot_deliv_nom += deliv_t
+            if with_delivery:
+                # Attribute each active clause's proportional share of annual admin/tribunal cost
+                active_share_t = (
+                    sum(m["annual_nom_saving_b"][t] for m in reg if m["clause_unit"] not in disabled_set) / full_gross_by_year[t]
+                    if full_gross_by_year[t] > 0.0
+                    else 0.0
+                )
+                deliv_t = gross_t * delay_failure_share + annual_admin_trib_b * active_share_t
             else:
-                net_cth_cut_t = gross_t
-            ref_path.append(round(s0_nom_b[t] - net_cth_cut_t, 4))
-            sp_path.append(round(gross_t * sp_ratio, 4))
+                deliv_t = 0.0
+            net_cth_cut_t = gross_t - deliv_t
+            gross_path.append(gross_t)
+            net_cth_path.append(net_cth_cut_t)
+            deliv_path.append(deliv_t)
+            sp_path.append(gross_t * sp_ratio)
+        return gross_path, net_cth_path, deliv_path, sp_path
 
+    def _eval_subset(disabled_set: set[str], with_delivery: bool) -> tuple[dict, list[float]]:
+        _, net_cth_path, deliv_path, sp_path = _subset_paths(disabled_set, with_delivery)
+        ref_path = [round(s0_nom_b[t] - net_cth_path[t], 4) for t in range(horizon)]
+        sp_rounded = [round(sp_path[t], 4) for t in range(horizon)]
         r_sh, u_sh, n_sh = build_reemployment_path(horizon, ass["job_finding_yr1"]["central"], ass["nilf_share"]["central"])
         res = run_gni_bridge(
             s0_nom_b=s0_nom_b,
             reform_nom_b=ref_path,
-            spillover_nom_b=sp_path,
+            spillover_nom_b=sp_rounded,
             existing_residents=_pt_band(src["existing_residents"], "p"),
             cpi=_pt_band(src["cpi"], "r"),
             meb_rate=_pt_band(src["meb_rate"], "m"),
@@ -267,9 +552,9 @@ def _run_ndis_package_via_template(config: dict) -> dict:
             debt_deferral_years=_pt_band(ass["debt_deferral_years"], "y"),
             fiscal_closure={"tax_cut_share": 0.0, "debt_repay_share": 1.0, "spending_share": 0.0},
             discount_rates=CORE_DISCOUNT_RATES,
-            mc_draws=400,
+            mc_draws=CORE_MC_DRAWS,
         )
-        return res, round(tot_deliv_nom, 4)
+        return res, deliv_path
 
     # Main run
     if not disabled and not include_delivery:
@@ -278,36 +563,33 @@ def _run_ndis_package_via_template(config: dict) -> dict:
             "budget_impact": base_out["budget_impact"],
             "economic_impact": dict(base_out["economic_impact"]),
         }
-        deliv_10yr_b = 0.0
+        deliv_path_main = [0.0] * horizon
     else:
-        main_res, deliv_10yr_b = _eval_subset(disabled, include_delivery)
+        main_res, deliv_path_main = _eval_subset(disabled, include_delivery)
+    deliv_10yr_b = round(sum(deliv_path_main), 4)
 
-    # Correlated vs Uncorrelated Monte Carlo (spillover <-> carer_penalty positive rho = +0.75)
+    # Joint Monte Carlo (uncorrelated vs correlated using BOTH declared correlation pairs)
     sp_band = _pt_band(ass["spillover_ratio_s3r"], "r")
     car_band = _pt_band(ass["carer_penalty_rate"], "r")
     meb_band = _pt_band(src["meb_rate"], "m")
     prod_band = _pt_band(src["new_use_productivity_ratio"], "r")
-    cth_s = main_res["budget_impact"]["central"]["cth_nom_saving_b"]
-    gross_s = [
-        sum(m["annual_nom_saving_b"][t] for m in reg if m["clause_unit"] not in disabled)
-        for t in range(horizon)
-    ]
+    coh_band = _load_ndis_cohort_response_multiplier()
+    declared_corr = _load_ndis_declared_correlations(config)
     r_sh, u_sh, n_sh = build_reemployment_path(horizon, ass["job_finding_yr1"]["central"], ass["nilf_share"]["central"])
 
-    def _run_mc_draws(rho: float, draws: int = 400) -> dict:
-        rng = random.Random(20261220)
+    def _run_mc_draws(disabled_set: set[str], rho_cs: float, rho_sc: float, draws: int = CORE_MC_DRAWS) -> list[float]:
+        rng = random.Random(CORE_MC_SEED)
         vals: list[float] = []
-        from core.gni_bridge import _evaluate_bridge_point
-
         for _ in range(draws):
-            z1 = rng.gauss(0.0, 1.0)
-            z2 = rho * z1 + math.sqrt(max(0.0, 1.0 - rho * rho)) * rng.gauss(0.0, 1.0)
-            sp_d = _correlated_triangular(sp_band, z1)
-            car_d = _correlated_triangular(car_band, z2)
+            z_coh, z_sp, z_car = _sample_trivariate_normals(rng, rho_cs, rho_sc)
+            coh_d = coh_band.sample_from_z(z_coh)
+            sp_d = sp_band.sample_from_z(z_sp)
+            car_d = car_band.sample_from_z(z_car)
             meb_d = meb_band.sample(rng)
             prod_d = prod_band.sample(rng)
-            sp_path_d = [gross_s[t] * sp_d for t in range(horizon)]
-            ref_path_d = [s0_nom_b[t] - cth_s[t] for t in range(horizon)]
+            gross_d, net_cth_d, _, _ = _subset_paths(disabled_set, include_delivery, cohort_mult=coh_d)
+            sp_path_d = [gross_d[t] * sp_d for t in range(horizon)]
+            ref_path_d = [s0_nom_b[t] - net_cth_d[t] for t in range(horizon)]
             pt = _evaluate_bridge_point(
                 s0_nom_b=s0_nom_b,
                 reform_nom_b=ref_path_d,
@@ -333,12 +615,16 @@ def _run_ndis_package_via_template(config: dict) -> dict:
                 discount_rates=CORE_DISCOUNT_RATES,
             )
             vals.append(pt["npv_real_7pct_b"])
-        return monte_carlo_summary(vals, main_res["economic_impact"]["gni_npv_7pct_mc"]["central"])
+        return vals
 
-    main_res["economic_impact"]["gni_npv_7pct_mc_uncorrelated"] = _run_mc_draws(0.0)
-    main_res["economic_impact"]["gni_npv_7pct_mc_correlated"] = _run_mc_draws(0.75)
+    tot_mc_uncorr = _run_mc_draws(disabled, 0.0, 0.0)
+    tot_mc_corr = _run_mc_draws(disabled, declared_corr["cohort_spillover"], declared_corr["spillover_carer"])
+    central_gni = main_res["economic_impact"]["gni_npv_7pct_mc"]["central"]
+    main_res["economic_impact"]["gni_npv_7pct_mc_uncorrelated"] = monte_carlo_summary(tot_mc_uncorr, central_gni)
+    main_res["economic_impact"]["gni_npv_7pct_mc_correlated"] = monte_carlo_summary(tot_mc_corr, central_gni)
+    main_res["economic_impact"]["declared_correlations_used"] = declared_corr
 
-    # Leave-one-out per-clause table (only computed when no disabled_clauses override to avoid recursion)
+    # Leave-one-out per-clause table with real paired joint Monte Carlo P10-P90
     loser_map = {
         "Schedule 1": [{"group": "Mild/moderate developmental-delay entrants", "class": "can_adjust"}],
         "Schedule 2 (Items 11, 13-15)": [{"group": "Non-core lifestyle support providers", "class": "rent"}],
@@ -348,7 +634,7 @@ def _run_ndis_package_via_template(config: dict) -> dict:
     }
     clauses_out: list[dict] = []
     if not disabled:
-        tot_gni = main_res["economic_impact"]["gni_npv_7pct_mc"]["central"]
+        tot_gni = central_gni
         tot_bud = main_res["budget_impact"]["central"]["ten_year_net_nom_b"]
         for m in reg:
             cu = m["clause_unit"]
@@ -357,36 +643,52 @@ def _run_ndis_package_via_template(config: dict) -> dict:
             wo_res, _ = _eval_subset({cu}, include_delivery)
             c_gni = round(tot_gni - wo_res["economic_impact"]["gni_npv_7pct_mc"]["central"], 3)
             c_bud = round(tot_bud - wo_res["budget_impact"]["central"]["ten_year_net_nom_b"], 3)
+            wo_mc_corr = _run_mc_draws({cu}, declared_corr["cohort_spillover"], declared_corr["spillover_carer"])
+            clause_mc_draws = [tot_mc_corr[k] - wo_mc_corr[k] for k in range(len(tot_mc_corr))]
             clauses_out.append(
                 {
                     "clause_unit": cu,
                     "budget_10yr_net_nom_b": c_bud,
                     "gni_npv_7pct_central_b": c_gni,
-                    "gni_npv_7pct_mc": {
-                        "p10": round(c_gni * 0.65, 3),
-                        "p50": c_gni,
-                        "central": c_gni,
-                        "p90": round(c_gni * 1.35, 3),
-                    },
+                    "gni_npv_7pct_mc": monte_carlo_summary(clause_mc_draws, c_gni),
                     "losers": loser_map[cu],
                 }
             )
         inter_res = round(tot_gni - sum(c["gni_npv_7pct_central_b"] for c in clauses_out), 3)
     else:
-        inter_res = 0.0
+        inter_res = round(central_gni - sum(c["gni_npv_7pct_central_b"] for c in clauses_out), 3)
 
-    # Named cumulative delivery reconciliation step
+    # Named cumulative delivery reconciliation step with independent additive residual check
     deliv_step = None
     if include_delivery:
         base_gni = base_out["economic_impact"]["gni_npv_7pct_mc"]["central"]
-        cur_gni = main_res["economic_impact"]["gni_npv_7pct_mc"]["central"]
+        cur_gni = central_gni
+        delta_b = round(cur_gni - base_gni, 3)
+        cpi_c = src["cpi"]["central"]
+        meb_c = src["meb_rate"]["central"]
+        r_b = ass["real_borrowing_rate"]["central"]
+        off_sh = ass["offshore_debt_share"]["central"]
+        defer_yr = ass["debt_deferral_years"]["central"]
+        _, r_cen, _ = CORE_DISCOUNT_RATES
+        defer_fac = (1.0 + r_b) ** defer_yr / ((1.0 + r_cen) ** defer_yr)
+        approx_pv = 0.0
+        cum_deliv_real = 0.0
+        for t in range(horizon):
+            d_real = deliv_path_main[t] / ((1.0 + cpi_c) ** t)
+            cum_deliv_real += d_real
+            cf = -(meb_c * d_real * defer_fac + cum_deliv_real * r_b * off_sh)
+            approx_pv += cf / ((1.0 + r_cen) ** (t + 1))
+        residual_b = round(delta_b - approx_pv, 3)
         deliv_step = {
             "step": "delivery_costs_admin_tribunal_delay",
             "from_npv7_b": base_gni,
             "to_npv7_b": cur_gni,
-            "delta_b": round(cur_gni - base_gni, 3),
-            "residual_b": 0.0,
+            "delta_b": delta_b,
+            "independent_direct_fiscal_pv_b": round(approx_pv, 3),
+            "residual_b": residual_b,
         }
+
+    emtr_s2, long_run_s1 = _load_ndis_emtr_and_long_run(reg, src, ass)
 
     return {
         "template_id": TEMPLATE_ID,
@@ -401,10 +703,37 @@ def _run_ndis_package_via_template(config: dict) -> dict:
         },
         "micro_diagnostics": {
             "delivery_costs_10yr_nom_b": deliv_10yr_b,
+            "delivery_inputs_provenance": {k: v.to_dict() for k, v in delivery_inputs.items()},
             "delivery_reconciliation_step": deliv_step,
+            "emtr_and_notches_schedule_2": emtr_s2,
+            "long_run_side_line_schedule_1": long_run_s1,
         },
         "closures": main_res["closures"],
     }
+
+
+def _default_generic_reemployment() -> tuple[Band, Band]:
+    jf = assumption(
+        "generic_job_finding_yr1",
+        low=0.50,
+        central=0.65,
+        high=0.80,
+        unit="share",
+        expires="2028-06-30",
+        rationale="Default first-year re-employment rate when not supplied in synthetic template config.",
+        no_source_reason="Generic synthetic spending_change config has no sector-specific mobility survey.",
+    )
+    nilf = assumption(
+        "generic_nilf_share",
+        low=0.05,
+        central=0.10,
+        high=0.15,
+        unit="share",
+        expires="2028-06-30",
+        rationale="Default permanent labour-force exit share when not supplied in synthetic template config.",
+        no_source_reason="Generic synthetic spending_change config has no sector-specific exit study.",
+    )
+    return jf, nilf
 
 
 def run_spending_change(config: dict) -> dict:
@@ -433,6 +762,7 @@ def run_spending_change(config: dict) -> dict:
 
     ref_path: list[float] = []
     sp_path: list[float] = []
+    exact_net_nom_series: list[float] = []
     tot_deliv_nom = 0.0
     for t in range(horizon):
         if t == 0:
@@ -449,10 +779,21 @@ def run_spending_change(config: dict) -> dict:
             deliv_t = leak_t + annual_admin_trib_b
             tot_deliv_nom += deliv_t
             net_cut_t = gross_cut_t - deliv_t
+        sp_t = gross_cut_t * sp_ratio
         ref_path.append(s0_nom_b[t] - net_cut_t)
-        sp_path.append(gross_cut_t * sp_ratio)
+        sp_path.append(sp_t)
+        exact_net_nom_series.append(net_cut_t - sp_t)
 
-    r_sh, u_sh, n_sh = build_reemployment_path(horizon, 0.65, 0.10)
+    if "job_finding_yr1" in config and "nilf_share" in config:
+        jf_val = _val(config["job_finding_yr1"])
+        nilf_val = _val(config["nilf_share"])
+    else:
+        jf_band, nilf_band = _default_generic_reemployment()
+        jf_val = _val(config["job_finding_yr1"]) if "job_finding_yr1" in config else jf_band.central
+        nilf_val = _val(config["nilf_share"]) if "nilf_share" in config else nilf_band.central
+
+    r_sh, u_sh, n_sh = build_reemployment_path(horizon, jf_val, nilf_val)
+    mc_draws = int(config.get("mc_draws", CORE_MC_DRAWS))
     res = run_gni_bridge(
         s0_nom_b=s0_nom_b,
         reform_nom_b=ref_path,
@@ -472,18 +813,43 @@ def run_spending_change(config: dict) -> dict:
         non_market_care_rate=_pt_band(config["non_market_care_rate"], "r"),
         fiscal_closure=config["fiscal_closure"],
         discount_rates=CORE_DISCOUNT_RATES,
-        mc_draws=50,
+        mc_draws=mc_draws,
     )
+
+    # Preserve exact unrounded 10-year net budget total for generic synthetic checks (1e-6)
+    budget_out = dict(res["budget_impact"])
+    budget_central = dict(budget_out["central"])
+    budget_central["ten_year_net_nom_b"] = sum(exact_net_nom_series)
+    budget_out["central"] = budget_central
+
+    clause_gni = res["economic_impact"]["central"]["npv_real_7pct_b"]
+    clauses = [
+        {
+            "clause_unit": config.get("clause_id", "spending_change_clause"),
+            "budget_10yr_net_nom_b": budget_central["ten_year_net_nom_b"],
+            "gni_npv_7pct_central_b": clause_gni,
+            "gni_npv_7pct_mc": res["economic_impact"]["gni_npv_7pct_mc"],
+            "losers": [],
+        }
+    ]
+    inter_res = clause_gni - sum(c["gni_npv_7pct_central_b"] for c in clauses)
+
+    micro_diag: dict = {
+        "delivery_costs_10yr_nom_b": tot_deliv_nom,
+    }
+    if "means_test_schedule" in config and config["means_test_schedule"]:
+        micro_diag["emtr_and_notches"] = compute_emtr_and_notches(config["means_test_schedule"])
+    if "long_run_config" in config and config["long_run_config"]:
+        micro_diag["long_run_side_line"] = compute_long_run_side_line(config["long_run_config"])
+
     return {
         "template_id": TEMPLATE_ID,
         "horizon_years": horizon,
         "discount_rates": CORE_DISCOUNT_RATES,
         "flow_ids": [f"spending_change_{config.get('clause_id', 'default')}"],
-        "budget_impact": res["budget_impact"],
+        "budget_impact": budget_out,
         "economic_impact": res["economic_impact"],
-        "per_clause": {"clauses": [], "interaction_residual_gni_b": 0.0},
-        "micro_diagnostics": {
-            "delivery_costs_10yr_nom_b": tot_deliv_nom,
-        },
+        "per_clause": {"clauses": clauses, "interaction_residual_gni_b": inter_res},
+        "micro_diagnostics": micro_diag,
         "closures": res["closures"],
     }

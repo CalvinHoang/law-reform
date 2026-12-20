@@ -34,10 +34,23 @@ class Band:
             return float(self.high)
         raise ValueError(f"Unknown bound: {bound!r}")
 
+    def sample_from_z(self, z: float) -> float:
+        """
+        Map a standard normal draw `z ~ N(0, 1)` to a split-normal sample where
+        `low` is the exact 10th percentile (z = -1.2815515655), `central` is the
+        50th percentile (z = 0), and `high` is the exact 90th percentile (z = +1.2815515655).
+        """
+        if self.low == self.high:
+            return float(self.central)
+        z_90 = 1.2815515655446004
+        if z < 0.0:
+            return float(self.central + (self.central - self.low) * (z / z_90))
+        return float(self.central + (self.high - self.central) * (z / z_90))
+
     def sample(self, rng: random.Random) -> float:
         if self.low == self.high:
             return float(self.central)
-        return float(rng.triangular(self.low, self.high, self.central))
+        return self.sample_from_z(rng.gauss(0.0, 1.0))
 
     def to_dict(self) -> dict:
         return {

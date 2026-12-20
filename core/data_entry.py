@@ -386,3 +386,83 @@ def check_no_unwrapped_literals(src_text: str) -> list[str]:
             if node.value not in ALLOWED_BARE_LITERALS:
                 violations.append(f"Line {node.lineno}: unwrapped numeric literal {node.value!r}")
     return violations
+
+
+def check_template_hygiene(src_text: str) -> list[str]:
+    """
+    AST hygiene guard for mechanism templates (`core/templates/*.py`):
+    1. Bans hardcoded `True`/`False` literals for closure keys (`fiscal_closure_ok`,
+       `resource_closure_ok`, `output_closure_ok`) and hardcoded `0.0` literals for
+       residual keys (`residual_b`, `interaction_residual_gni_b`).
+    2. Bans `max(0, ...)` / `max(0.0, ...)` clamps on saving/cost flows.
+    3. Bans bare numeric literals in model logic outside allowed constants
+       (`0, 1, 2, 0.5, 1e-6, 1e-12, 100, 1000, 1e9`), `DATA_ENTRY_CALLS`,
+       `OIA_DECLINING_SCHEDULE`, `CORE_DISCOUNT_RATES`, `CORE_HORIZON_YEARS`,
+       `round(..., ndigits)`, `range(...)`, and subscript indices.
+    """
+    tree = ast.parse(src_text)
+    violations: list[str] = []
+    closure_keys = {"fiscal_closure_ok", "resource_closure_ok", "output_closure_ok"}
+    residual_keys = {"residual_b", "interaction_residual_gni_b"}
+    allowed_template_literals = ALLOWED_BARE_LITERALS | {2, 2.0, 0.5, 1e-6, 1e-12, 10}
+    exempt_ids: set[int] = set()
+
+    for node in ast.walk(tree):
+        # 1. Check hardcoded closure booleans & residual 0.0 in dict literals
+        if isinstance(node, ast.Dict):
+            for k, v in zip(node.keys, node.values):
+                if isinstance(k, ast.Constant) and isinstance(k.value, str):
+                    if k.value in closure_keys and isinstance(v, ast.Constant) and isinstance(v.value, bool):
+                        violations.append(
+                            f"Line {v.lineno}: hardcoded boolean {v.value!r} for closure key '{k.value}' (must be computed)"
+                        )
+                    if k.value in residual_keys and isinstance(v, ast.Constant) and v.value in (0, 0.0):
+                        violations.append(
+                            f"Line {v.lineno}: hardcoded zero for residual key '{k.value}' (must be computed)"
+                        )
+        # 2. Check max(0, ...) / max(0.0, ...) clamps
+        if isinstance(node, ast.Call):
+            fname = node.func.id if isinstance(node.func, ast.Name) else (
+                node.func.attr if isinstance(node.func, ast.Attribute) else None
+            )
+            if fname == "max" and len(node.args) >= 2:
+                if any(
+                    isinstance(a, ast.Constant) and isinstance(a.value, (int, float)) and not isinstance(a.value, bool) and a.value == 0
+                    for a in node.args
+                ):
+                    violations.append(
+                        f"Line {node.lineno}: undeclared max(0, ...) clamp forbidden in template code"
+                    )
+            if fname in DATA_ENTRY_CALLS:
+                for sub in ast.walk(node):
+                    exempt_ids.add(id(sub))
+            elif fname == "round" and len(node.args) == 2:
+                exempt_ids.add(id(node.args[1]))
+            elif fname == "Random" and len(node.args) == 1:
+                exempt_ids.add(id(node.args[0]))
+        elif isinstance(node, ast.Assign):
+            for tgt in node.targets:
+                if isinstance(tgt, ast.Name) and tgt.id in {"OIA_DECLINING_SCHEDULE", "CORE_DISCOUNT_RATES", "CORE_HORIZON_YEARS"}:
+                    for sub in ast.walk(node.value):
+                        exempt_ids.add(id(sub))
+        elif isinstance(node, ast.AnnAssign):
+            if isinstance(node.target, ast.Name) and node.target.id in {"OIA_DECLINING_SCHEDULE", "CORE_DISCOUNT_RATES", "CORE_HORIZON_YEARS"}:
+                if node.value is not None:
+                    for sub in ast.walk(node.value):
+                        exempt_ids.add(id(sub))
+        elif isinstance(node, ast.Subscript):
+            for sub in ast.walk(node.slice):
+                exempt_ids.add(id(sub))
+
+    for node in ast.walk(tree):
+        if (
+            isinstance(node, ast.Constant)
+            and isinstance(node.value, (int, float))
+            and not isinstance(node.value, bool)
+        ):
+            if id(node) in exempt_ids:
+                continue
+            if node.value not in allowed_template_literals:
+                violations.append(f"Line {node.lineno}: bare numeric literal {node.value!r} in template code")
+
+    return violations

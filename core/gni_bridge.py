@@ -191,7 +191,7 @@ def _evaluate_bridge_point(
             "forward_estimates_4yr_cth_nom_b": round(sum(cth_nom_saving[:4]), 3),
             "forward_estimates_4yr_net_nom_b": round(sum(net_nom_saving[:4]), 3),
             "ten_year_cth_nom_b": round(sum(cth_nom_saving), 3),
-            "ten_year_net_nom_b": round(sum(net_nom_saving), 6),
+            "ten_year_net_nom_b": round(sum(net_nom_saving), 3),
             "ten_year_net_real_b": round(sum(net_real_saving), 3),
             "npv_net_fiscal_real_7pct_b": _npv(net_real_saving, r_cen),
         },

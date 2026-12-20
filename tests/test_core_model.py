@@ -15,6 +15,7 @@ from core import (
     build_reemployment_path,
     check_no_unwrapped_literals,
     check_refresh_drift,
+    check_template_hygiene,
     convention,
     derive,
     get,
@@ -248,4 +249,81 @@ def test_material_assumption_requires_why_not_derived():
     res = validate_model_output(mut)
     assert not res["ok"]
     assert any("why_not_derived" in e and "spillover_ratio_s3r" in e for e in res["errors"])
+
+
+def test_template_ast_hygiene_ban_on_literals_clamps_and_hardcoded_closures():
+    for path in sorted((ROOT / "core" / "templates").glob("*.py")):
+        if path.name in {"__init__.py", "base.py"}:
+            continue
+        violations = check_template_hygiene(path.read_text(encoding="utf-8"))
+        assert not violations, f"{path.name} failed template AST hygiene: {violations}"
+
+    # Seeded failures: each pattern must be caught
+    assert check_template_hygiene("d = {'fiscal_closure_ok': True}")
+    assert check_template_hygiene("d = {'residual_b': 0.0}")
+    assert check_template_hygiene("x = max(0.0, gross - deliv)")
+    assert check_template_hygiene("x = c_gni * 0.65")
+
+
+def test_band_sample_calibrates_low_and_high_as_exact_p10_p90():
+    import random
+    from core.band import monte_carlo_summary
+
+    b = Band(low=10.0, central=20.0, high=35.0, unit="u")
+    rng = random.Random(42)
+    draws = [b.sample(rng) for _ in range(10_000)]
+    s = monte_carlo_summary(draws, b.central)
+    assert abs(s["p10"] - 10.0) < 0.5
+    assert abs(s["p50"] - 20.0) < 0.5
+    assert abs(s["p90"] - 35.0) < 0.5
+
+
+def test_run2b_fix_entry_barrier_zero_dissipation_and_fiscal_cost_plus_meb():
+    from core.templates.entry_barrier import run_entry_barrier
+
+    # 0% rent dissipation is allowed (undissipated rent is pure transfer -> 0 rent gain)
+    cfg = {
+        "affected_market_size_b": 100.0,
+        "price_wedge_pct": 0.10,
+        "demand_elasticity_sr": 0.5,
+        "demand_elasticity_lr": 1.0,
+        "rent_share_of_wedge": 0.60,
+        "rent_dissipation_share": 0.0,
+        "direct_budget_cost_b": 1.0,
+        "meb_rate": 0.34,
+    }
+    out = run_entry_barrier(cfg)
+    assert out["micro_diagnostics"]["dissipated_rent_gain_b"] == pytest.approx(0.0, abs=1e-6)
+    # Direct fiscal cost + MEB = -1.0 * (1 + 0.34) = -1.34
+    assert out["micro_diagnostics"]["direct_fiscal_gni_impact_b"] == pytest.approx(-1.34, abs=1e-6)
+
+    # Missing meb_rate when direct_budget_cost_b != 0 must raise ValueError
+    cfg_no_meb = dict(cfg)
+    del cfg_no_meb["meb_rate"]
+    with pytest.raises(ValueError, match="meb_rate"):
+        run_entry_barrier(cfg_no_meb)
+
+
+def test_run2b_fix_ndis_delivery_clause_split_mc_and_diagnostics():
+    from core.templates.spending_change import run_spending_change
+
+    out = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": True})
+    md = out["micro_diagnostics"]
+    assert md["emtr_and_notches_schedule_2"]["max_continuous_emtr"] > 0.40
+    lr1 = md["long_run_side_line_schedule_1"]
+    assert lr1["included_in_10yr_headline"] is False
+    assert lr1["npv_oia_declining_low_b"] < 0.0 < lr1["npv_oia_declining_high_b"]
+    assert md["delivery_reconciliation_step"]["step"] == "delivery_costs_admin_tribunal_delay"
+    # Per-clause delivery allocation keeps residual small (near 0, not -$0.295B)
+    assert abs(out["per_clause"]["interaction_residual_gni_b"]) < 0.05
+    # Per-clause MC P10/P90 must NOT be fixed 0.65 / 1.35 ratios
+    for c in out["per_clause"]["clauses"]:
+        g = c["gni_npv_7pct_central_b"]
+        mc = c["gni_npv_7pct_mc"]
+        assert mc["p10"] < mc["p90"]
+        assert abs(mc["p10"] / g - 0.65) > 0.01 or abs(mc["p90"] / g - 1.35) > 0.01
+    # Declared correlations reflect both pairs
+    dc = out["economic_impact"]["declared_correlations_used"]
+    assert dc["spillover_carer"] > 0.0 and dc["cohort_spillover"] > 0.0
+
 

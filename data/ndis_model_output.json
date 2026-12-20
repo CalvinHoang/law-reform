@@ -744,15 +744,15 @@
       "forward_estimates_4yr_cth_nom_b": 12.575,
       "forward_estimates_4yr_net_nom_b": 9.431,
       "ten_year_cth_nom_b": 59.995,
-      "ten_year_net_nom_b": 44.9966,
+      "ten_year_net_nom_b": 44.997,
       "ten_year_net_real_b": 39.098,
       "npv_net_fiscal_real_7pct_b": 25.304
     },
     "ten_year_net_nom_mc": {
-      "p10": 38.907,
-      "p50": 44.197,
+      "p10": 33.422,
+      "p50": 43.797,
       "central": 44.997,
-      "p90": 50.072
+      "p90": 55.399
     }
   },
   "economic_impact": {
@@ -908,10 +908,10 @@
       "npv_real_10pct_b": 4.993
     },
     "gni_npv_7pct_mc": {
-      "p10": 3.193,
-      "p50": 5.347,
+      "p10": 1.055,
+      "p50": 5.275,
       "central": 5.949,
-      "p90": 7.614
+      "p90": 9.595
     },
     "uncertainty_by_input": [
       {
@@ -1176,10 +1176,10 @@
         "npv_real_10pct_b": 5.661
       },
       "gni_npv_7pct_mc": {
-        "p10": 3.544,
-        "p50": 6.069,
+        "p10": 1.065,
+        "p50": 6.014,
         "central": 6.712,
-        "p90": 8.561
+        "p90": 11.017
       },
       "uncertainty_by_input": [
         {

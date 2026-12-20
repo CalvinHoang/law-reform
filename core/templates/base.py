@@ -19,6 +19,8 @@ VALID_SOURCE_TYPES = {"sourced", "convention", "assumption", "derived"}
 
 CORE_HORIZON_YEARS = 10
 CORE_DISCOUNT_RATES = (0.03, 0.07, 0.10)  # OIA real 3% / 7% / 10%
+CORE_MC_DRAWS = 400
+CORE_MC_SEED = 20261220
 
 EVIDENCE_GRADES = {
     "A": "randomised trial or well-identified natural experiment",

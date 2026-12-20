@@ -87,6 +87,9 @@ Depart from 2–5 only when the comparative-institutions test (M1) shows the mar
 5. **No fabricated sources.** If a data source, API or file cannot be fetched, stop and report. Never substitute remembered figures, placeholder data or synthetic files for a real source.
 6. **Judgement fields need evidence.** Free-text answers to M1, M5, D1, D2 and the market/state-failure test must cite evidence by SHA-256 or line reference; boilerplate repeated across provisions fails.
 7. **Human-only settings.** Branch protection and required CI checks are set by the repository owner; report the exact settings needed instead of attempting them.
+8. **Frozen tests are a floor, not the spec.** Before committing any implementation, walk every requirement of the run prompt against the actual code — specifically checking items the frozen tests do not pin down (distribution calibration, all declared correlation pairs, per-clause MC, outputs wired into the real package path rather than test-only helpers).
+9. **Mandatory pre-commit diff audit.** Before `git commit`, inspect the staged diff and block the commit if it introduces: (a) bare numeric literals in `scripts/*model*.py` or `core/templates/*.py`, (b) hardcoded `True`/`False`/`0.0` in closure or reconciliation-residual dicts, (c) undeclared `max(0, ...)` clamps that hide negative flows or costs, or (d) helper functions called only by unit tests and absent from real package outputs.
+10. **Guardrail 4 is a pre-commit blocker, not a post-push footnote.** Any shortcut or unsourced input identified during self-audit must be fixed — or paused to ask the user for missing primary documents — *before* committing and pushing.
 
 ---
 
