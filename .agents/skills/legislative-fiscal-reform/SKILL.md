@@ -65,6 +65,7 @@ Depart from 2–5 only when the comparative-institutions test (M1) shows the mar
 - **Blind reviewer (Stage 6.5):** a fresh, zero-history reviewer, ideally a different model, audits the *quality* of the judgements in M1, M5, D1 and D2 at the end of each phase and each package. A green test suite is never reported as proof that the economic reasoning is sound.
 
 ### Gate tiers (to avoid overhead)
+- **Canonical code definitions:** Every check code (`M1–M9`, `C1–C4`, `D1–D5`) is defined in one place — the **Concept Map** in [Theory Reference](./references/theory_reference.md#map-concept-to-where-it-is-used). Never link `theory_reference.md` from `references/explorer.md` (explorer agents stay isolated from gate codes).
 - **Core (always):** all Phase 1 accuracy gates, M1, M2, M6, M8, D3 touchpoint count.
 - **Triggered:** M3 (price/tax/levy change), M4 (per-unit cost driving >10% of saving), M5 (price, tier or threshold design), M9 (each check by its own trigger), C1–C4, D1–D2 (any new mechanism or discretionary power).
 - **Light track:** amendments touching ≤ 10 provisions and creating no new mechanism, discretionary power or payment run Core only.
@@ -108,6 +109,7 @@ Score candidate reforms on the 4-factor leverage matrix with an evidence referen
 $$\text{Leverage Score} = \text{Reach} \times \text{Exposure} \times \text{Restrictiveness} \times \text{Technology Flywheel}$$
 
 ### Stage 1 — Two-Ledger Separation & Single Source of Truth
+- **Read first:** [Theory Reference — Objective & Accounting Foundations, Public Finance](./references/theory_reference.md#objective-and-accounting-foundations).
 - **Ledger A (Fiscal):** Cash and accrual balances, Commonwealth and State separate, vs. latest Budget Forward Estimates, excluding second-round macro feedback.
 - **Ledger B (Economic):** Real NPV of GNI per existing resident at 7% (3% and 10% sensitivities), plus OIA declining schedule for horizons > 30 years (`7.0%` yrs 1–30, `5.4%` yrs 31–75, `4.8%` yrs 76–125, `4.3%` yrs 126–200, `4.0%` yrs 201–300, `3.7%` yrs 301+), plus long-run debt term.
 - Models (`scripts/scenario_model.py`) write **raw inputs only** to `data/<pkg>_model_output.json`. `scripts/policy_validator.py` recomputes every derived value.
@@ -117,6 +119,7 @@ $$\text{Leverage Score} = \text{Reach} \times \text{Exposure} \times \text{Restr
 - **Live Register Currency Rule:** Verify `isCurrent=True` directly via the Federal Register of Legislation API. Never infer staleness from a compilation date alone.
 
 ### Stage 3 — Modelling Hygiene, Parameter Lock & Benchmarks
+- **Read first:** [Theory Reference — Price Theory, Labour Economics, Actuarial & Human-Capital, Evidence Quality](./references/theory_reference.md#price-theory).
 - Lock parameters `{name, value, low, high, unit, source_sha256}` before running scenarios; enforce anti-p-hacking via `scripts/check_param_diff.py`.
 - Rebase `S0` to Budget Forward Estimates with `S0` incremental columns strictly `0.0` and zero double-counting of already-booked savings.
 - Enforce dimensional, Harberger, SNA-boundary, stock–flow, and no-double-counting rules in `scripts/policy_validator.py`.
@@ -126,12 +129,14 @@ $$\text{Leverage Score} = \text{Reach} \times \text{Exposure} \times \text{Restr
 - Run `scripts/audit_bill_collisions.py` (and `--check` in CI) before drafting any statutory clause.
 
 ### Stage 5 — Exposure Draft Package
+- **Read first:** [Theory Reference — Public Choice & Rents, Law & Economics, Institutional Economics, Constitutional & Administrative Law](./references/theory_reference.md#public-choice-and-rents).
 - Draft one maximal Primary Amendment Bill plus severable optional-module schedules, companion Rules, IGA (where federal/state), and Explanatory Memorandum. See [Verification Gates & OPC Checklists](./references/gates_and_checklists.md).
 
 ### Stage 6 — Executable Pytest Gate & Wiring Verification
 - Run `pytest -q`, which executes `scripts/policy_validator.py`, seeded-error regressions, frozen-policy hash checks, and `tests/test_wiring.py`.
 
 ### Stage 6.5 — Blind Zero-History Adversarial Reviewer Gate *(Fresh Context / Ideally Different Model)*
+- **Read first:** [Theory Reference — Map: Concept to Where It Is Used](./references/theory_reference.md#map-concept-to-where-it-is-used). Every package's reviewer checklist must include a **Concept Disposition Table** stating where each concept was applied or why it is N/A.
 Spawn a **fresh, zero-history reviewer** given **ONLY the final files on disk** to audit:
 1. Primary-source verification before asserting staleness or factual errors.
 2. Quality of qualitative economic judgements (M1, M5, D1, D2).

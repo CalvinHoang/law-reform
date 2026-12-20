@@ -1,7 +1,34 @@
 # Independent Reviewer Checklist — Run 2b (Judgement Only)
 
 > **Purpose:** Captures economic and institutional judgements that pytest cannot grade. The independent reviewer sees only the Bill, the model outputs, and this checklist (fixed prompt supplied by Calvin).
+> **Canonical theory reference:** [`.agents/skills/legislative-fiscal-reform/references/theory_reference.md`](../.agents/skills/legislative-fiscal-reform/references/theory_reference.md#map-concept-to-where-it-is-used) (single source of truth for `M1–M9`, `C1–C4`, `D1–D5`).
 > **Standing rule:** Compare the imperfect market with the imperfect state instrument (no nirvana fallacy). Cite primary evidence by source ID / SHA-256 or Bill clause.
+
+---
+
+## Concept Disposition Table (from Theory Reference Map)
+
+| Concept | Code | NDIS (`spending_change`) | PC 2024 NCP L2.1 (`entry_barrier`) |
+| --- | --- | --- | --- |
+| MEB on net saving; fiscal closure; debt valuation | M7 | Applied in `core/gni_bridge.py` (debt-repayment default, MEB `0.16/0.34/0.48`) | Applied on direct fiscal cost (`-cost × (1 + MEB)`); `$0` direct fiscal cost in PC L2.1 |
+| Two outputs (Budget vs GNI) | — | Applied (`$44.997B` Budget vs `$5.949B` GNI; `$42.299B` / `$5.443B` with delivery) | Applied (Budget `$0`; GNI `$7.18B–$7.67B/yr` direct effect) |
+| Short-run vs long-run responses | M2 | Applied (commencement ramps + Le Chatelier `|SR| <= |LR|`) | Applied (`e_sr=0.30` yr 1 ramping to `e_lr=0.60` yr 3+) |
+| Pass-through 0/50/100% | M3 | N/A — expenditure reform, not a tax/price wedge | Applied (`pass_through_sensitivities` emitted for 0/50/100%) |
+| Distributions, not averages | M4 | Applied (P10/P50/P90 split-normal MC + material-assumption flags) | Applied (`affected_market_size_b` bounded `$895.1B–$957.0B` for school-education scope) |
+| Rents, dissipation, implicit taxes | M8 | N/A — no statutory entry-licence rents (provider margins noted in M6) | Applied (dissipated rent in GNI; undissipated rent in losers table only) |
+| Capitalisation, price caps & rationing | M9 | Price-cap rationing flagged qualitatively under `s 45C` (M1/M5) | Applied (`capitalised_loser_buyout_b` excluded from GNI; binding cap subtracts rationing DWL) |
+| Effective marginal tax rates & notches | C1 | Applied (`emtr_and_notches_schedule_2`: `41.09%` EMTR, notches `$5.1k/$6.0k/$4.0k`) | N/A — no means test |
+| Delivery costs (admin, review, delay) | — | Applied in headline (`$2.698B` 10-yr from NDIA 2024–25 & ART 2025–26 reports) | N/A — direct fiscal cost passed via `direct_budget_cost_b` |
+| Evidence grades (A–D) | — | Applied (`meb_rate` Grade B; Schedule 1 long-run Grade D) | Applied (PC CGE Grade B; ABS GVA Grade C) |
+| Long-run line (>30y, OIA declining) | — | Applied for Schedule 1 (`-$1.10B` to `+$2.21B`, Grade D, `"sign unknown"`, outside 10-yr headline) | N/A — not tagged `early_intervention` / `human_capital` |
+| Comparative institutions | M1 | Applied below (Section 1) | Applied below (Section 1) |
+| Gaming (cream-skimming, upcoding, hold-up) | M5 | Applied below (Section 2) | Applied below (Section 2) |
+| Firm responses, thin markets | — | Applied below (Section 5; thin-market flag in Run 4) | Applied below (Section 5; thin-market flag in Run 4) |
+| Losers & compensation modules | M6 | Applied in per-clause losers table (module ledger in Run 4) | Applied in per-clause losers table (incumbent rent & capitalised buyout) |
+| Non-market outcomes | C2 | Applied in `core/gni_bridge.py` (`welfare_non_market_b` outside SNA GNI) | N/A — market services reform |
+| Supply capacity | C3 | Applied via workforce turnover & JSA reallocation path in `gni_bridge` | Flagged in Section 5 (3–5 yr training pipeline) |
+| Capture, discretion creep | D1, D2 | Applied qualitatively below (Section 4; Bill-text extraction in Run 5) | Applied qualitatively below (Section 4) |
+| Additionality, per-unit charges, touchpoints, decay, spatial, competition policy | M9, D3–D5, C4 | Deferred to Runs 3, 5, 6, 7 per Theory Reference Map | Deferred to Runs 3, 5, 6, 7 per Theory Reference Map |
 
 ---
 
