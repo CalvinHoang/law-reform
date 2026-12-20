@@ -140,6 +140,19 @@ def build_reconciliation(new_payload: dict, inputs: dict) -> dict:
         existing_residents=inputs["sourced"]["existing_residents"].central,
         cpi=0.0,
         meb_rate=0.0,
+        real_borrowing_rate=inputs["assumptions"]["real_borrowing_rate"].central,
+        offshore_debt_share=inputs["assumptions"]["offshore_debt_share"].central,
+        debt_deferral_years=inputs["assumptions"]["debt_deferral_years"].central,
+        fiscal_closure={
+            "tax_cut_share": inputs["policy"]["fiscal_closure_tax_cut_share"].central,
+            "debt_repay_share": inputs["policy"]["fiscal_closure_debt_repay_share"].central,
+            "spending_share": inputs["policy"]["fiscal_closure_spending_share"].central,
+        },
+        discount_rates=(
+            inputs["conventions"]["oia_r_low"].central,
+            inputs["conventions"]["oia_r_central"].central,
+            inputs["conventions"]["oia_r_high"].central,
+        ),
     )
     e1_cum_undisc_b = sum(e1_ftg["economic_impact"]["central"]["gni_level_delta_b"])
 
