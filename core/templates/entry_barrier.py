@@ -1,22 +1,8 @@
 """
-`entry_barrier` Mechanism Template Interface (Run 2a — Stub Only)
-=================================================================
+`entry_barrier` Mechanism Template Interface (Run 2a-fix — Stub Only)
+=====================================================================
 Models removal or streamlining of occupational licensing, quotas, and
 restricted-entry barriers on the shared core.
-- Micro & price-theory mechanics built directly into the headline path:
-  - M2 (Le Chatelier): distinct short-run and long-run elasticities on the
-    10-year time path (`|elasticity_lr| >= |elasticity_sr|`).
-  - M3 (Pass-through): results computed at 0%, 50%, and 100% pass-through.
-  - M8 (Posner–Tullock rents & implicit taxes): barrier wedge classified as an
-    implicit tax; social gain = Harberger triangle (0.5 * wedge * delta_Q) +
-    dissipated share of captured rent (`rent_dissipation_share` banded 0-100%);
-    undissipated rent is a transfer, NEVER counted as a GNI gain.
-  - M9 (Capitalisation): asset/licence value change is the capitalised PV of
-    the rent flow — NEVER added to the annual flow gain; current holders who
-    paid for the capitalised rent are recorded as `rent` losers.
-  - M9 (Price caps & non-price rationing): when a binding price cap is present,
-    non-price rationing cost (queues/quality degradation) is included in DWL
-    rather than counted as a pure saving.
 """
 
 from __future__ import annotations
@@ -40,15 +26,40 @@ INPUT_SPECS: tuple[InputSpec, ...] = (
     InputSpec("meb_rate", "dollars_dwl_per_dollar_revenue", "sourced", True, "MEB applied to direct fiscal impact only (never double-counted on market output)."),
 )
 
-# Mechanism-applicable mutations for entry_barrier
 MUTATION_SPECS: tuple[str, ...] = (
-    "rent_counted_as_full_gain",        # M8 violation: undissipated rent added to GNI gain
-    "wedge_counted_twice",              # Price wedge applied twice in DWL / resource gain
-    "quantity_effect_sign_flipped",     # Removing barrier lowers output instead of raising it
-    "capitalisation_added_to_flow",     # M9 violation: capitalised licence value added to annual GNI NPV
-    "price_cap_zero_rationing_cost",    # M9 violation: binding price cap treated as pure saving with 0 rationing DWL
-    "lr_elasticity_applied_year1",      # M2 violation: long-run elasticity applied in Year 1
+    "rent_counted_as_full_gain",
+    "wedge_counted_twice",
+    "quantity_effect_sign_flipped",
+    "capitalisation_added_to_flow",
+    "price_cap_zero_rationing_cost",
+    "lr_elasticity_applied_year1",
 )
+
+# Explicit map: mutation -> test(s) in tests/test_templates_run2a.py expected to fail
+MUTATION_TEST_MAP: dict[str, list[str]] = {
+    "rent_counted_as_full_gain": [
+        "test_entry_barrier_known_answer_harberger_and_posner_tullock",
+        "test_entry_barrier_m2_m3_m8_m9_and_seeded_failures",
+    ],
+    "wedge_counted_twice": [
+        "test_entry_barrier_known_answer_harberger_and_posner_tullock",
+        "test_pc_2024_ncp_l2_1_scale_identity_replication_from_abs_gva",
+    ],
+    "quantity_effect_sign_flipped": [
+        "test_entry_barrier_known_answer_harberger_and_posner_tullock",
+        "test_entry_barrier_property_limits_sign_monotonicity_scale",
+    ],
+    "capitalisation_added_to_flow": [
+        "test_entry_barrier_m2_m3_m8_m9_and_seeded_failures",
+    ],
+    "price_cap_zero_rationing_cost": [
+        "test_entry_barrier_m2_m3_m8_m9_and_seeded_failures",
+    ],
+    "lr_elasticity_applied_year1": [
+        "test_entry_barrier_known_answer_harberger_and_posner_tullock",
+        "test_entry_barrier_m2_m3_m8_m9_and_seeded_failures",
+    ],
+}
 
 
 def run_entry_barrier(config: dict) -> dict:

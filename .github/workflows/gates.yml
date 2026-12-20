@@ -53,3 +53,14 @@ jobs:
 
       - name: Verify explorer prompt isolation
         run: python scripts/creativity_metrics.py --check-explorer
+
+      - name: Enforce test count and frozen-test commit isolation
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE=$(git merge-base HEAD origin/${{ github.base_ref }})
+          else
+            BASE=$(git rev-parse HEAD~1 2>/dev/null || echo "")
+          fi
+          if [ -n "$BASE" ]; then
+            python scripts/check_test_governance.py --base "$BASE"
+          fi

@@ -1,0 +1,93 @@
+"""
+CI Test Governance Guard (Run 2a-fix)
+=====================================
+Enforces two rules in CI:
+  1. Test count cannot drop relative to the base ref unless the commit message
+     explicitly lists the removed tests (`Removed tests: <name1>, ...`).
+  2. Frozen test files (`FROZEN_TEST_FILES`) cannot be modified in the same
+     commit as implementation code (`core/` or `scripts/`, excluding pure
+     interface-only Run 2a commits). Test changes must go in their own commit.
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+FROZEN_TEST_FILES = {"tests/test_templates_run2a.py"}
+IMPL_PREFIXES = ("core/", "scripts/")
+
+
+def count_test_functions_in_tree(ref: str | None = None) -> int:
+    """Count `def test_*` functions across `tests/` (on disk if ref is None, else via git)."""
+    pat = re.compile(r"^\s*def\s+test_[A-Za-z0-9_]+\s*\(", re.M)
+    total = 0
+    if ref is None:
+        for p in sorted((ROOT / "tests").glob("test_*.py")):
+            total += len(pat.findall(p.read_text(encoding="utf-8")))
+        return total
+
+    files = subprocess.check_output(
+        ["git", "ls-tree", "-r", "--name-only", ref, "tests"],
+        cwd=str(ROOT),
+        text=True,
+    ).splitlines()
+    for rel in files:
+        if Path(rel).name.startswith("test_") and rel.endswith(".py"):
+            txt = subprocess.check_output(["git", "show", f"{ref}:{rel}"], cwd=str(ROOT), text=True)
+            total += len(pat.findall(txt))
+    return total
+
+
+def check_governance(
+    changed_files: list[str],
+    commit_msg: str,
+    old_test_count: int,
+    new_test_count: int,
+) -> list[str]:
+    errors: list[str] = []
+    # Rule 1: test count cannot drop without explicit `Removed tests:` listing
+    if new_test_count < old_test_count:
+        if not re.search(r"Removed tests:\s*\S+", commit_msg, re.I):
+            errors.append(
+                f"Test count dropped ({old_test_count} -> {new_test_count}) without listing 'Removed tests: ...' in commit message."
+            )
+
+    # Rule 2: frozen tests cannot be changed in the same commit as implementation code
+    touched_frozen = [f for f in changed_files if f in FROZEN_TEST_FILES]
+    touched_impl = [f for f in changed_files if f.startswith(IMPL_PREFIXES)]
+    if touched_frozen and touched_impl:
+        errors.append(
+            f"Frozen test file(s) {touched_frozen} modified in the same commit as implementation code {touched_impl}. "
+            "Put frozen test changes in their own commit."
+        )
+    return errors
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--base", default="HEAD~1")
+    args = ap.parse_args()
+
+    changed = subprocess.check_output(
+        ["git", "diff", "--name-only", args.base, "HEAD"],
+        cwd=str(ROOT),
+        text=True,
+    ).splitlines()
+    msg = subprocess.check_output(["git", "log", "-1", "--pretty=%B"], cwd=str(ROOT), text=True)
+    old_n = count_test_functions_in_tree(args.base)
+    new_n = count_test_functions_in_tree(None)
+    errs = check_governance(changed, msg, old_n, new_n)
+    if errs:
+        for e in errs:
+            print(f"[FAIL] {e}")
+        return 1
+    print(f"TEST GOVERNANCE OK (tests: {old_n} -> {new_n}; frozen test isolation verified).")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,15 +1,17 @@
 """
-`spending_change` Mechanism Template Interface (Run 2a — Stub Only)
-===================================================================
+`spending_change` Mechanism Template Interface (Run 2a-fix — Stub Only)
+=======================================================================
 Models government expenditure reforms (e.g. NDIS Schedules 1-4) on the shared
-core GNI bridge.
-- Outputs: Budget impact (Charter of Budget Honesty, no MEB/growth),
-  Economic impact (GNI per existing resident, P10/P50/P90 with and without
-  declared correlations), per-clause leave-one-out results + interaction residual,
-  and C1 EMTR/notch diagnostics wherever a means test or threshold exists.
-- Micro scope: M2 (short-run vs long-run behavioural response on time path),
-  C1 (EMTR & notches on Schedule 2 means test), C2 (non-market reporting only).
-- NOT applicable to `spending_change`: M8 rent dissipation (no market-entry rents).
+core GNI bridge, including:
+  - Delivery costs IN THE HEADLINE: admin cost per assessment/application,
+    tribunal review volume x cost per case, and delay/failure band.
+  - Per-clause leave-one-out results + interaction residual.
+  - P10-P90 reported BOTH with and without declared correlations.
+  - C1 EMTR & notch diagnostics wherever a means test exists.
+  - Long-run side line (OIA declining schedule beyond 30 years) for provisions
+    tagged `early_intervention` / `human_capital` (NDIS Schedule 1 only);
+    reported beside the 10-year headline, NEVER inside it.
+  - NOT applicable to `spending_change`: M8 rent dissipation.
 """
 
 from __future__ import annotations
@@ -34,17 +36,48 @@ INPUT_SPECS: tuple[InputSpec, ...] = (
     InputSpec("non_market_care_rate", "AUD_welfare_per_AUD_spillover", "assumption", True, "C2 non-market welfare rate (reporting only, outside SNA GNI)."),
     InputSpec("declared_correlations", "correlation_matrix", "assumption", False, "Declared pairwise correlations (e.g. spillover <-> carer_penalty)."),
     InputSpec("means_test_schedule", "threshold_taper_table", "sourced", False, "C1 statutory income thresholds and taper rates (if Schedule has means test)."),
+    # Delivery costs (in the headline; Run 2a-fix B.1)
+    InputSpec("admin_cost_per_assessment_aud", "AUD_per_assessment", "sourced", False, "Agency administrative cost per functional assessment/application (NDIA annual report)."),
+    InputSpec("annual_assessments_count", "assessments_per_year", "sourced", False, "Annual volume of assessments/applications triggered by the reform."),
+    InputSpec("tribunal_review_volume", "cases_per_year", "sourced", True, "Expected annual ART/AAT review volume (tribunal annual report)."),
+    InputSpec("tribunal_cost_per_case_aud", "AUD_per_case", "sourced", False, "Average tribunal cost per review case (tribunal annual report)."),
+    InputSpec("delivery_delay_failure_factor", "share_of_gross_saving", "assumption", True, "Implementation delay/failure leakage band (reference: ANAO audit reports)."),
 )
 
 # Mechanism-applicable mutations ONLY (no rent dissipation on spending_change)
 MUTATION_SPECS: tuple[str, ...] = (
-    "meb_times_total_spending",       # MEB multiplied by total S0 instead of net fiscal saving
-    "zero_spillover_in_net_fiscal",   # State spillover dropped from net fiscal saving
-    "budget_impact_includes_meb",     # MEB leaked into Charter of Budget Honesty output
-    "lr_behaviour_applied_year1",     # M2 violation: long-run behavioural response applied in Year 1
-    "stock_treated_as_flow_displaced",# Cumulative headcount cut minus 1-yr attrition instead of incremental
-    "non_market_added_to_gni",        # C2 violation: non-market care added into SNA GNI headline
+    "meb_times_total_spending",
+    "zero_spillover_in_net_fiscal",
+    "budget_impact_includes_meb",
+    "lr_behaviour_applied_year1",
+    "stock_treated_as_flow_displaced",
+    "non_market_added_to_gni",
 )
+
+# Explicit map: mutation -> test(s) in tests/test_templates_run2a.py expected to fail
+MUTATION_TEST_MAP: dict[str, list[str]] = {
+    "meb_times_total_spending": [
+        "test_spending_change_property_conservation_limits_sign_monotonicity",
+        "test_ndis_two_step_regression_with_delivery_costs",
+    ],
+    "zero_spillover_in_net_fiscal": [
+        "test_ndis_two_step_regression_with_delivery_costs",
+    ],
+    "budget_impact_includes_meb": [
+        "test_spending_change_property_conservation_limits_sign_monotonicity",
+        "test_ndis_two_step_regression_with_delivery_costs",
+    ],
+    "lr_behaviour_applied_year1": [
+        "test_spending_change_property_conservation_limits_sign_monotonicity",
+    ],
+    "stock_treated_as_flow_displaced": [
+        "test_spending_change_property_conservation_limits_sign_monotonicity",
+    ],
+    "non_market_added_to_gni": [
+        "test_spending_change_property_conservation_limits_sign_monotonicity",
+        "test_ndis_two_step_regression_with_delivery_costs",
+    ],
+}
 
 
 def run_spending_change(config: dict) -> dict:
@@ -54,4 +87,13 @@ def run_spending_change(config: dict) -> dict:
 
 def compute_emtr_and_notches(means_test_schedule: dict) -> dict:
     """C1: compute Effective Marginal Tax Rates (EMTRs) and discrete notches across income grid (Run 2b)."""
+    raise NotImplementedError("Run 2b implementation pending")
+
+
+def compute_long_run_side_line(config: dict) -> dict | None:
+    """
+    Long-run (>30 yr, OIA declining schedule) side line for provisions tagged
+    `early_intervention` or `human_capital` (NDIS Schedule 1 only in Run 2).
+    Returns None for untagged provisions; NEVER modifies the 10-year headline.
+    """
     raise NotImplementedError("Run 2b implementation pending")

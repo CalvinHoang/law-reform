@@ -529,6 +529,27 @@
       "update_mode": "one_off",
       "review_by": "2027-07-01",
       "classification_standard": "ANZSCO"
+    },
+    {
+      "id": "abs_5204_table5_gva_by_industry",
+      "title": "ABS Australian System of National Accounts (Cat. 5204.0), Table 5: Gross Value Added by Industry (2025-26)",
+      "register_id": null,
+      "source_url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-system-national-accounts/2025-26/5204005_GVA_by_Industry.xlsx",
+      "local_path": "sources/raw/abs_5204_table5_gva_by_industry.xlsx",
+      "extracted_path": "sources/extracted/abs_5204_table5_gva_by_industry.csv",
+      "sha256": "2d101a52ac9b2cf3f9e853fa3369cb1d8f21f93cdaf26de2ed9ac40e9ed5ce08",
+      "bytes": 114571,
+      "format": "xlsx",
+      "sheet_name": "Data1",
+      "effective_date": "2026-06-30",
+      "retrieved_at": "2026-12-20T02:09:28.548761+00:00",
+      "extracted_rows": 77,
+      "release_cadence": "annual",
+      "reference_period": "2026-06-30",
+      "next_expected_release": "2027-10-31",
+      "max_age_months": 18,
+      "update_mode": "semi",
+      "classification_standard": "ANZSIC"
     }
   ],
   "extractor_versions": {
