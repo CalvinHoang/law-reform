@@ -430,8 +430,9 @@ def test_ndis_two_step_regression_with_delivery_costs():
                emits a named cumulative reconciliation step with |residual| <= 5%.
     """
     ref = json.loads((ROOT / "data" / "ndis_model_output.json").read_text(encoding="utf-8"))
-    ref_gni = ref["economic_impact"]["gni_npv_7pct_mc"]["central"]
-    ref_budget = ref["budget_impact"]["central"]["ten_year_net_nom_b"]
+    ref_base = ref.get("without_delivery_costs", ref)
+    ref_gni = ref_base["economic_impact"]["gni_npv_7pct_mc"]["central"]
+    ref_budget = ref_base["budget_impact"]["central"]["ten_year_net_nom_b"]
 
     out_no_deliv = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": False})
     errs = check_ndis_regression(
