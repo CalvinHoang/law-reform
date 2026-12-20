@@ -214,3 +214,123 @@ def test_combine_clause_flows_seeded_mutation_fails():
         "test_combine_clause_flows_sums_enabled_clauses",
     )
     assert ok, f"dropping later clause contributions escaped:\n{log}"
+
+
+# ============================================================================
+# Run 4 follow-up (test-first): paths for non-linear cohorts, and a general capacity cap
+#   - `population_flows` cohorts may give `persons_path` (already phased) instead of `persons`.
+#   - `capacity_congestion` may take `demand_change_path` instead of `demand_change` + `ramp_path`.
+#   - `capacity_cap` is any rule that removes a share of demand above a capacity
+#     (school enrolment caps above places, licences withheld above a water allocation).
+# ============================================================================
+def test_population_flows_persons_path_cohort():
+    from core.blocks.population_flows import compute_population_flows
+
+    # Synthetic school-enrolment cap: removed enrolments follow their own path [-10, -20]
+    # (not scaled by the ramp again); each removed place saves $1M a year.
+    path_cohort = {"name": "capped_enrolments", "persons_path": [-10.0, -20.0],
+                   "net_fiscal_per_person_aud": -1e6, "adds_to_population": True}
+    scalar = {"name": "other", "persons": 100.0, "net_fiscal_per_person_aud": 1e6, "adds_to_population": True}
+    out = compute_population_flows(cohorts=[path_cohort, scalar], ramp_path=[0.5, 1.0])
+    # fiscal: path (-10*-1e6, -20*-1e6)/1e9 = (0.01, 0.02); scalar 0.1 * (0.5, 1.0) = (0.05, 0.1)
+    assert out["fiscal_nom_b"] == pytest.approx([0.06, 0.12], abs=TOL)
+    assert out["population_delta"] == pytest.approx([40.0, 80.0], abs=TOL)
+    rec = {c["name"]: c for c in out["by_cohort"]}
+    assert rec["capped_enrolments"]["persons_path"] == [-10.0, -20.0]
+    assert rec["capped_enrolments"]["steady_fiscal_nom_b"] == pytest.approx(0.02, abs=TOL)
+
+    # A path cohort that does not add to the population changes no population series
+    no_pop = compute_population_flows(cohorts=[dict(path_cohort, adds_to_population=False)], ramp_path=[0.5, 1.0])
+    assert no_pop["population_delta"] == [0.0, 0.0]
+
+    with pytest.raises(ValueError):  # both sizes given
+        compute_population_flows(cohorts=[dict(path_cohort, persons=1.0)], ramp_path=[0.5, 1.0])
+    with pytest.raises(ValueError):  # no size given
+        compute_population_flows(cohorts=[{"name": "x", "adds_to_population": True}], ramp_path=[1.0])
+    with pytest.raises(ValueError):  # path length differs from the horizon
+        compute_population_flows(cohorts=[path_cohort], ramp_path=[1.0, 1.0, 1.0])
+
+
+def test_population_flows_persons_path_seeded_mutation_fails():
+    ok, log = _mutation_fails_test(
+        "core/blocks/population_flows.py",
+        "                path_fiscal_b[t] += n_t * fiscal_pp / AUD_PER_BILLION",
+        "                path_fiscal_b[t] += n_t * fiscal_pp / AUD_PER_BILLION * weights[t]",
+        "test_population_flows_persons_path_cohort",
+    )
+    assert ok, f"ramping a persons_path twice escaped:\n{log}"
+
+
+def test_capacity_congestion_demand_change_path():
+    from core.blocks.capacity_congestion import compute_capacity_congestion
+
+    # Same hospital-bed case as above, given as a path: identical answer to the ramp form
+    as_path = compute_capacity_congestion(
+        baseline_demand=120.0, demand_change_path=[-15.0, -30.0], capacity=100.0, cost_per_excess_unit_aud=2e7
+    )
+    as_ramp = compute_capacity_congestion(
+        baseline_demand=120.0, demand_change=-30.0, capacity=100.0, cost_per_excess_unit_aud=2e7, ramp_path=[0.5, 1.0]
+    )
+    assert as_path["relief_b"] == pytest.approx(as_ramp["relief_b"], abs=TOL)
+    # A path that is not proportional to a ramp: yr0 -25 -> excess 0 -> relief 0.4; yr1 -5 -> excess 15 -> relief 0.1
+    odd = compute_capacity_congestion(
+        baseline_demand=120.0, demand_change_path=[-25.0, -5.0], capacity=100.0, cost_per_excess_unit_aud=2e7
+    )
+    assert odd["relief_b"] == pytest.approx([0.4, 0.1], abs=TOL)
+
+    with pytest.raises(ValueError):  # path and ramp form both given
+        compute_capacity_congestion(baseline_demand=120.0, demand_change=-30.0, ramp_path=[1.0],
+                                    demand_change_path=[-30.0], capacity=100.0, cost_per_excess_unit_aud=2e7)
+    with pytest.raises(ValueError):  # neither form given
+        compute_capacity_congestion(baseline_demand=120.0, capacity=100.0, cost_per_excess_unit_aud=2e7)
+
+
+def test_capacity_congestion_demand_change_path_seeded_mutation_fails():
+    ok, log = _mutation_fails_test(
+        "core/blocks/capacity_congestion.py",
+        "        changes = [extract_central(d) for d in demand_change_path]",
+        "        changes = [extract_central(demand_change_path[-1]) for d in demand_change_path]",
+        "test_capacity_congestion_demand_change_path",
+    )
+    assert ok, f"using the steady change for every year escaped:\n{log}"
+
+
+def test_capacity_cap_known_answer_threshold_and_share():
+    from core.blocks.capacity_cap import compute_capacity_cap
+
+    # Synthetic school places: baseline enrolments 120 vs 100 places; other reforms change
+    # enrolments by [-5, -30]; the cap removes all of any excess.
+    out = compute_capacity_cap(baseline_demand=120.0, demand_change_path=[-5.0, -30.0], capacity=100.0, excess_removed_share=1.0)
+    # yr0: 115 -> excess 15 removed; yr1: 90 -> below capacity, nothing removed
+    assert out["cap_change_path"] == pytest.approx([-15.0, 0.0], abs=TOL)
+    assert out["after_cap_change_path"] == pytest.approx([-20.0, -30.0], abs=TOL)
+    assert out["steady_removed"] == pytest.approx(0.0, abs=TOL)
+
+    # Half the excess removed
+    half = compute_capacity_cap(baseline_demand=120.0, demand_change_path=[-5.0, -30.0], capacity=100.0, excess_removed_share=0.5)
+    assert half["cap_change_path"] == pytest.approx([-7.5, 0.0], abs=TOL)
+
+    # A reform that pushes demand above capacity is capped back to it
+    up = compute_capacity_cap(baseline_demand=90.0, demand_change_path=[20.0], capacity=100.0, excess_removed_share=1.0)
+    assert up["cap_change_path"] == pytest.approx([-10.0], abs=TOL)
+    assert up["after_cap_change_path"] == pytest.approx([10.0], abs=TOL)
+
+    # Below capacity throughout: the cap never removes demand
+    below = compute_capacity_cap(baseline_demand=80.0, demand_change_path=[-10.0, 5.0], capacity=100.0, excess_removed_share=1.0)
+    assert below["cap_change_path"] == pytest.approx([0.0, 0.0], abs=TOL)
+
+    with pytest.raises(ValueError):
+        compute_capacity_cap(baseline_demand=120.0, demand_change_path=[0.0], capacity=100.0, excess_removed_share=50.0)
+    with pytest.raises(ValueError):
+        compute_capacity_cap(baseline_demand=120.0, demand_change_path=[0.0], capacity=-1.0, excess_removed_share=1.0)
+    with pytest.raises(ValueError):
+        compute_capacity_cap(baseline_demand=120.0, demand_change_path=[], capacity=100.0, excess_removed_share=1.0)
+
+
+def test_capacity_cap_seeded_mutations_fail_known_answer():
+    rel = "core/blocks/capacity_cap.py"
+    name = "test_capacity_cap_known_answer_threshold_and_share"
+    ok, log = _mutation_fails_test(rel, "        excess_t = max(0.0, base + d_t - cap)", "        excess_t = base + d_t - cap", name)
+    assert ok, f"removing demand below capacity escaped:\n{log}"
+    ok, log = _mutation_fails_test(rel, "        removed_t = share * excess_t", "        removed_t = excess_t", name)
+    assert ok, f"ignoring the removed share escaped:\n{log}"

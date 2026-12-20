@@ -101,6 +101,8 @@ BLOCK_INVENTORY: dict[str, tuple[str, tuple[str, ...]]] = {
     "compute_population_flows": ("core/blocks/population_flows.py", ("test_population_flows_known_answer_and_properties",)),
     "compute_capacity_congestion": ("core/blocks/capacity_congestion.py", ("test_capacity_congestion_known_answer_threshold_and_sign",)),
     "combine_clause_flows": ("core/blocks/clause_flows.py", ("test_combine_clause_flows_sums_enabled_clauses",)),
+    # Run 4 follow-up (test-first): rule-based cap on demand above capacity
+    "compute_capacity_cap": ("core/blocks/capacity_cap.py", ("test_capacity_cap_known_answer_threshold_and_share",)),
 }
 
 
