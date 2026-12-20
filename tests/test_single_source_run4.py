@@ -137,3 +137,57 @@ def test_migration_former_silent_figures_now_enter_through_config():
     assert abs(shares - 1.0) < 1e-12
     for k in ("lmt_rounds_per_nomination", "real_borrowing_rate", "offshore_debt_share", "debt_deferral_years"):
         assert res["inputs"]["assumptions"][k]["provenance"]["kind"] == "assumption", k
+
+
+# ---------------------------------------------------------------------------
+# Item 4: no bare numbers in package code (legacy NDIS exempt by name only).
+# ---------------------------------------------------------------------------
+def test_literal_ban_legacy_list_is_exactly_ndis():
+    from scripts.check_package import LEGACY_LITERAL_FILES, is_legacy_literal_file
+
+    assert set(LEGACY_LITERAL_FILES) == {"packages/ndis/**"}
+    assert all(len(r) >= 20 for r in LEGACY_LITERAL_FILES.values())
+    assert is_legacy_literal_file("packages/ndis/bridge_model.py")
+    assert not is_legacy_literal_file("packages/migration/model.py")
+    assert not is_legacy_literal_file("packages/ndis_v2/model.py")
+
+
+def test_literal_ban_seeded_bare_zero_one_and_unit_scaling_fail():
+    """Seeded failures: the untraced figures the old 0/1/100/1000/1e9 exemption let through."""
+    from core.data_entry import check_no_unwrapped_literals
+
+    seeded = {
+        "closure": 'fc = {"tax_cut_share": 0.0, "debt_repay_share": 1.0, "spending_share": 0.0}\n',
+        "frequency": 'cfg = {"frequency_per_year": 1.0}\n',
+        "zero_series": "s = [0.0 for _ in range(10)]\n",
+        "clamp": "x = max(0.0, a - b)\n",
+        "unit_scaling": "y = x / 1e9\n",
+        "percent": "p = share * 100\n",
+        "seed_offset": "seeds = (SEED + 1, SEED + 100)\n",
+    }
+    for label, src in seeded.items():
+        assert check_no_unwrapped_literals(src), f"strict literal ban missed {label}: {src!r}"
+
+
+def test_literal_ban_allows_only_non_economic_syntax():
+    from core.data_entry import check_no_unwrapped_literals
+
+    clean = (
+        "import json, sys\n"
+        "sys.path.insert(0, 'x')\n"
+        "first = series[0]\n"
+        "last = series[-1]\n"
+        "years = list(range(1, 11))\n"
+        "r = round(v, 3)\n"
+        "out = json.dumps(d, indent=2)\n"
+        "rows = list(enumerate(xs, start=1))\n"
+        "a = assumption('x', low=0.1, central=0.2, high=0.3, unit='u', expires='2027-01-01', rationale='r', no_source_reason='nnnnnnnnnn')\n"
+        "b = policy('y', value=1.25, unit='x', enacted_by='Sch 1 item 1', rationale='set by Bill')\n"
+        "def main():\n"
+        "    if bad:\n"
+        "        return 1\n"
+        "    return 0\n"
+    )
+    assert check_no_unwrapped_literals(clean) == []
+    # ...but a literal exit-like return outside main() is still a number in the model
+    assert check_no_unwrapped_literals("def share():\n    return 1\n")

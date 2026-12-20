@@ -39,6 +39,11 @@ from pathlib import Path
 from .band import Band, divide_bands, midpoint, multiply_bands, relative_drift, scale_raw
 
 ROOT = Path(__file__).resolve().parents[1]
+# Bare literals tolerated ONLY in legacy files, which the package gate names one by one
+# (scripts/check_package.py LEGACY_LITERAL_FILES). Every other model module gets no blanket exemption (Run 4 item 4): 0 and 1 are allowed
+# only in non-economic syntax (indexes, range(), round() digits, json indent, list.insert
+# position, main()'s exit status), and unit scaling must use named constants such as
+# core.blocks.AUD_PER_BILLION.
 ALLOWED_BARE_LITERALS = {0, 1, 0.0, 1.0, 1e9, 1000, 1000.0, 100, 100.0}
 # Band(...) is intentionally EXCLUDED here — Band may only be constructed inside core/!
 DATA_ENTRY_CALLS = {"get", "convention", "assumption", "policy", "range"}
@@ -372,17 +377,21 @@ def derive(formula: str, inputs: list[Band], *, unit: str) -> Band:
     )
 
 
-def check_no_unwrapped_literals(src_text: str) -> list[str]:
+def check_no_unwrapped_literals(src_text: str, *, legacy: bool = False) -> list[str]:
     """
     Whole-file AST literal & Band-bypass ban for model modules:
     1. Rejects any direct `Band(...)` call outside `core/`.
     2. Rejects any numeric literal outside `get(...)`, `convention(...)`,
-       `assumption(...)`, `range(...)`, `round(..., ndigits)`, subscript indices,
-       `{0, 1}`, and unit scaling `{100, 1000, 1e9}`.
+       `assumption(...)` and non-economic syntax: `range(...)`, `round(..., ndigits)`,
+       `json.dumps(indent=...)`, `enumerate(start=...)`, subscript indices,
+       `list.insert(position, ...)`, and a literal exit status returned by `main()`.
+    3. Only when `legacy=True` (legacy files named by the package gate): additionally tolerates
+       bare `{0, 1}` and unit scaling `{100, 1000, 1e9}` anywhere.
     """
     tree = ast.parse(src_text)
     exempt_ids: set[int] = set()
     violations: list[str] = []
+    allowed_bare = ALLOWED_BARE_LITERALS if legacy else set()
 
     for node in ast.walk(tree):
         if isinstance(node, ast.Call):
@@ -404,9 +413,19 @@ def check_no_unwrapped_literals(src_text: str) -> list[str]:
                 for kw in node.keywords:
                     if kw.arg == "indent":
                         exempt_ids.add(id(kw.value))
+            elif fname == "enumerate":
+                for kw in node.keywords:
+                    if kw.arg == "start":
+                        exempt_ids.add(id(kw.value))
+            elif fname == "insert" and isinstance(node.func, ast.Attribute) and node.args:
+                exempt_ids.add(id(node.args[0]))
         elif isinstance(node, ast.Subscript):
             for sub in ast.walk(node.slice):
                 exempt_ids.add(id(sub))
+        elif isinstance(node, ast.FunctionDef) and node.name == "main":
+            for sub in ast.walk(node):
+                if isinstance(sub, ast.Return) and isinstance(sub.value, ast.Constant) and isinstance(sub.value.value, int):
+                    exempt_ids.add(id(sub.value))
 
     for node in ast.walk(tree):
         if (
@@ -416,7 +435,7 @@ def check_no_unwrapped_literals(src_text: str) -> list[str]:
         ):
             if id(node) in exempt_ids:
                 continue
-            if node.value not in ALLOWED_BARE_LITERALS:
+            if node.value not in allowed_bare:
                 violations.append(f"Line {node.lineno}: unwrapped numeric literal {node.value!r}")
     return violations
 

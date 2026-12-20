@@ -45,6 +45,22 @@ from core.data_entry import check_no_unwrapped_literals  # noqa: E402
 
 THEORY_REF_PATH = ROOT / ".agents" / "skills" / "legislative-fiscal-reform" / "references" / "theory_reference.md"
 LEGACY_PACKAGES = {"ndis"}
+# Files that keep the old bare-literal tolerance (0, 1, 100, 1000, 1e9), named one by one.
+# Only legacy NDIS. Run 4 item 4: nothing else may be added without Calvin's approval
+# (tests/test_single_source_run4.py pins this set).
+LEGACY_LITERAL_FILES: dict[str, str] = {
+    "packages/ndis/**": (
+        "Legacy NDIS package predating the block design; kept as the working reference and "
+        "regression check until the NDIS means-test redraft moves it onto blocks."
+    ),
+}
+
+
+def is_legacy_literal_file(rel_posix: str) -> bool:
+    """True only for files named in LEGACY_LITERAL_FILES."""
+    import fnmatch
+
+    return any(fnmatch.fnmatch(rel_posix, pat) for pat in LEGACY_LITERAL_FILES)
 
 FOUR_LENSES: list[tuple[str, re.Pattern[str]]] = [
     ("price_theory", re.compile(r"^#{1,3}\s+.*price\s+theory", re.I | re.M)),
