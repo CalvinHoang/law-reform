@@ -16,8 +16,8 @@ MODEL_JSON = json.loads((ROOT / "data" / "ndis_model_output.json").read_text(enc
 
 def test_mutation_hardcoded_multiplier_in_model_caught_by_ast():
     mutated = MODEL_SRC.replace(
-        "gross_cut = c1 + c2 + c3 + c4",
-        "gross_cut = (c1 + c2 + c3 + c4) * 2.5",
+        "gross_cut = c1 + c2a + c2b + c3 + c4",
+        "gross_cut = (c1 + c2a + c2b + c3 + c4) * 2.5",
     )
     assert mutated != MODEL_SRC
     violations = check_no_unwrapped_literals(mutated)

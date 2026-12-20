@@ -159,3 +159,68 @@ def test_oia_declining_schedule():
     flows = [1.0] * 40
     npv = compute_oia_declining_npv(flows)
     assert npv > 12.0 and npv < 14.5
+
+
+def test_productivity_ratio_derived_from_jsa_and_no_all_occupations_average():
+    payload = json.loads((ROOT / "data" / "ndis_model_output.json").read_text(encoding="utf-8"))
+    assert "new_use_productivity_ratio" not in payload["inputs"]["assumptions"]
+    pr = payload["inputs"]["sourced"]["new_use_productivity_ratio"]
+    assert pr["provenance"]["kind"] == "derived"
+    assert 0.95 < pr["low"] < pr["central"] < pr["high"] < 1.12
+    # Ensure All occupations row (45) is never referenced in ndis_bridge_model.py
+    model_src = (ROOT / "scripts" / "ndis_bridge_model.py").read_text(encoding="utf-8")
+    assert "All occupations" not in model_src
+
+
+def test_assumption_diff_requires_changed_because():
+    from scripts.check_param_diff import diff_assumptions
+
+    old_p = {
+        "inputs": {
+            "assumptions": {
+                "carer_penalty_rate": {
+                    "low": 0.15, "central": 0.28, "high": 0.45,
+                    "provenance": {"no_source_reason": "Unidentified causal elasticity."},
+                }
+            }
+        }
+    }
+    # Silent central nudge without changed_because -> FAILS
+    silent_nudge = {
+        "inputs": {
+            "assumptions": {
+                "carer_penalty_rate": {
+                    "low": 0.15, "central": 0.10, "high": 0.45,
+                    "provenance": {"no_source_reason": "Unidentified causal elasticity."},
+                }
+            }
+        }
+    }
+    res_fail = diff_assumptions(old_p, silent_nudge)
+    assert not res_fail["ok"]
+    assert any("changed_because" in e for e in res_fail["errors"])
+
+    # With substantive changed_because -> PASSES
+    explained = {
+        "inputs": {
+            "assumptions": {
+                "carer_penalty_rate": {
+                    "low": 0.15, "central": 0.25, "high": 0.45,
+                    "provenance": {
+                        "no_source_reason": "Unidentified causal elasticity.",
+                        "changed_because": "Updated after blind review of carer labour supply.",
+                    },
+                }
+            }
+        }
+    }
+    res_ok = diff_assumptions(old_p, explained)
+    assert res_ok["ok"], res_ok["errors"]
+
+
+def test_reconciliation_report_exists_and_adds_up():
+    rec = json.loads((ROOT / "data" / "ndis_reconciliation.json").read_text(encoding="utf-8"))
+    assert rec["adds_up_exact"] is True
+    steps_sum = round(sum(s["delta_b"] for s in rec["steps"]), 3)
+    assert abs((rec["start_19b_npv7_b"] + steps_sum + rec["residual_b"]) - rec["end_19d_npv7_b"]) < 1e-6
+

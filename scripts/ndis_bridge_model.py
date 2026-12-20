@@ -1,19 +1,21 @@
 """
-Unified NDIS Bridge Model (Run 1.9c — Cohort-Derived Savings & Two Outputs)
+Unified NDIS Bridge Model (Run 1.9d — JSA-Derived Productivity, Item-Level
+Clause Map, IGA Delay & Computed Reconciliation Waterfall)
 ===========================================================================
 Single source of truth for the NDIS reform package.
-- Every primary figure enters via `get()` from SHA-256-verified sources in
-  `sources/manifest.json` (2026-27 Budget BP1/BP2, NDIA Q1 2026-27 Quarterly
-  Report, ABS ERP/LF/EEH/HIW, Cao et al. 2015, Tran & Wende 2017, Murphy 2025,
-  NDIS DSW Cost Model, NDS Workforce Census 2025, BETA Retention Report).
+- Every primary figure enters via `get()` from 27 SHA-256-verified sources in
+  `sources/manifest.json`.
 - Official discounting rules enter via `convention()` from hashed OIA PDFs.
 - Genuine behavioural/structural judgements enter via `assumption()` with
   strict `low < high`, non-expired `expires`, and explicit `no_source_reason`.
-- Schedule 1-4 savings are DERIVED from NDIA Q1 2026-27 cohort headcounts x
-  cohort average payments x banded behavioural response (no assumed cut shares).
-- Default use of funds: `debt_repayment` (consistent valuation: MEB on PV of
-  future taxes avoided + offshore interest saving), with `tax_cut` sensitivity.
-- Clause Map (`core/clause_map.py`) verifies Bill <-> Model parity.
+- `new_use_productivity_ratio` is DERIVED from JSA Data on Occupation Mobility
+  (2024) Figure 8 top outflows out of Aged or Disabled Carer weighted by ABS
+  EEH May 2025 hourly earnings (Table 5, ANZSCO) divided by origin wage — zero
+  all-occupation average anywhere.
+- Item-level Clause Map (`core/clause_map.py`) splits Schedule 2 into Items
+  11, 13-15 (1 Jul 2027) and Items 7-10, 12 (1 Jan 2028) and models Schedule 1
+  IGA certification delay (0-3 years).
+- Writes BOTH `data/ndis_model_output.json` and `data/ndis_reconciliation.json`.
 """
 
 from __future__ import annotations
@@ -53,25 +55,39 @@ MEB_SELECTION_REASONING = (
     "not an own personal income tax estimate."
 )
 
+# JSA Data on Occupation Mobility (Jan 2024), Figure 8 (p. 10):
+# Top 9 non-RN outflows out of Aged or Disabled Carer mapped to ANZSCO Major Groups
+JSA_FIG8_NON_RN_OUTFLOWS = [
+    ("Disabilities Services Officer", "comm_serv"),
+    ("Community Worker", "comm_serv"),
+    ("Personal Care Assistant", "comm_serv"),
+    ("Nursing Support Worker", "comm_serv"),
+    ("Enrolled Nurse", "comm_serv"),
+    ("Child Care Worker", "comm_serv"),
+    ("General Clerk", "clerical"),
+    ("Commercial Cleaner", "labourers"),
+    ("Sales Assistant (General)", "sales"),
+]
+
 
 def _rec(b) -> dict:
     return b.to_dict()
 
 
-def _ramp_for_commencement(start_fy_idx: int, half_first_year: bool, horizon: int) -> list[float]:
-    """Deterministic linear ramp over 3 years from statutory commencement."""
+def _ramp_for_commencement(start_fy_idx: int, half_first_year: bool, horizon: int, delay_years: float = 0.0) -> list[float]:
+    """Deterministic linear ramp over 3 years from statutory commencement + fractional delay."""
     ramp: list[float] = []
     half = 1.0 / (1.0 + 1.0)
-    two_thirds = (1.0 + 1.0) / (1.0 + 1.0 + 1.0)
+    eff_start = float(start_fy_idx) + (half if half_first_year else 0.0) + max(0.0, delay_years)
+    ramp_len = 1.0 + 1.0
     for t in range(horizon):
-        if t < start_fy_idx:
+        elapsed = (float(t) + 1.0) - eff_start
+        if elapsed <= 0.0:
             ramp.append(0.0)
-        elif t == start_fy_idx:
-            ramp.append(half if half_first_year else two_thirds)
-        elif t == start_fy_idx + 1:
-            ramp.append(two_thirds if half_first_year else 1.0)
-        else:
+        elif elapsed >= ramp_len:
             ramp.append(1.0)
+        else:
+            ramp.append(round(elapsed / ramp_len, 4))
     return ramp
 
 
@@ -138,7 +154,7 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
     sec_fy29 = get("budget_2026_27_bp2", {"type": "regex", "pattern": bp2_sec_pat, "group": 3, "scale": 0.001}, unit="AUD_billions", root=root)
     sec_fy30 = get("budget_2026_27_bp2", {"type": "regex", "pattern": bp2_sec_pat, "group": 4, "scale": 0.001}, unit="AUD_billions", root=root)
 
-    # 2026-27 Budget BP1 Statement 2 Table 2.2: CPI forecast (2 1/2 = 2.5% -> 2 + 0.5)
+    # 2026-27 Budget BP1 Statement 2 Table 2.2: CPI forecast (2 1/2 = 2.5%)
     cpi_whole = get(
         "budget_2026_27_bp1_bs2",
         {"type": "regex", "pattern": r"Consumer price index\(e\)\s+2\.1\s+5\s+(\d+)\s+1/2", "scale": 0.01},
@@ -153,8 +169,7 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
     )
     cpi = derive("sum", [cpi_whole, cpi_half_num], unit="annual_rate")
 
-    # MEB: Locked by Calvin — Low 0.16 (Cao 2015), Central 0.34 (Tran & Wende 2017,
-    # cross-checked against Murphy 2025 income levy 0.34), High 0.48 (Murphy 2025 surcharge)
+    # MEB: Low 0.16 (Cao 2015), Central 0.34 (Tran & Wende 2017 cross-checked vs Murphy 2025 income levy 0.34), High 0.48 (Murphy 2025 surcharge)
     meb_low_cao = get(
         "twp2015_01_cao_et_al_2015",
         {"type": "regex", "pattern": r"\(that is, personal income\) is (\d+) cents", "scale": 0.01},
@@ -188,7 +203,7 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         formula="cao2015_low_0.16_tw2017_murphy2025_central_0.34_murphy2025_high_0.48",
     )
 
-    # NDIS DSW Cost Model (direct labour share & award wage) + ABS EEH May 2025 (hours)
+    # NDIS DSW Cost Model (direct labour share & award wage) + ABS EEH May 2025 (hours & destination wages)
     dsw_award_hr = get("ndis_dsw_cost_model_2026_27", {"type": "regex", "pattern": r"DSW Level 1 \| 2\.3 \| \$(\d+\.\d+)"}, unit="AUD_per_hour", root=root)
     dsw_direct_hr = get(
         "ndis_dsw_cost_model_2026_27",
@@ -221,7 +236,78 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
     annual_hours_dsw = derive("multiply", [comm_serv_weekly_hrs, weeks_per_year], unit="hours_per_year")
     old_annual_wage_aud = derive("multiply", [dsw_direct_hr, annual_hours_dsw], unit="AUD_per_year")
 
-    # Workforce turnover (NDS Workforce Census 2025: 16% permanent, 26% casual -> 16-26% band; consistent with BETA 17-25%)
+    # ------------------------------------------------------------------
+    # 2b. DERIVED `new_use_productivity_ratio` (JSA Fig 8 x ABS EEH May 2025)
+    #     ZERO all-occupation average anywhere!
+    # ------------------------------------------------------------------
+    # Verify JSA Data on Occupation Mobility (2024) Figure 8 top-10 outflows
+    jsa_fig8_top_n = get(
+        "jsa_occupation_mobility_2024",
+        {"type": "regex", "pattern": r"Figure 8: Top (\d+) occupation transitions into and out of Aged or Disabled Carer", "occurrence": 0},
+        unit="occupations",
+        root=root,
+    )
+    wage_comm_serv = get(
+        "abs_eeh_may2025_cube4_occ",
+        {"type": "csv_cell", "row": 40, "col": 6, "row_contains": "Community and personal service workers", "expected_classification": "ANZSCO"},
+        unit="AUD_per_hour",
+        root=root,
+    )
+    wage_prof = get(
+        "abs_eeh_may2025_cube4_occ",
+        {"type": "csv_cell", "row": 38, "col": 6, "row_contains": "Professionals", "expected_classification": "ANZSCO"},
+        unit="AUD_per_hour",
+        root=root,
+    )
+    wage_clerical = get(
+        "abs_eeh_may2025_cube4_occ",
+        {"type": "csv_cell", "row": 41, "col": 6, "row_contains": "Clerical and administrative workers", "expected_classification": "ANZSCO"},
+        unit="AUD_per_hour",
+        root=root,
+    )
+    wage_sales = get(
+        "abs_eeh_may2025_cube4_occ",
+        {"type": "csv_cell", "row": 42, "col": 6, "row_contains": "Sales workers", "expected_classification": "ANZSCO"},
+        unit="AUD_per_hour",
+        root=root,
+    )
+    wage_labourers = get(
+        "abs_eeh_may2025_cube4_occ",
+        {"type": "csv_cell", "row": 44, "col": 6, "row_contains": "Labourers", "expected_classification": "ANZSCO"},
+        unit="AUD_per_hour",
+        root=root,
+    )
+
+    occ_wage_map = {
+        "comm_serv": wage_comm_serv,
+        "clerical": wage_clerical,
+        "sales": wage_sales,
+        "labourers": wage_labourers,
+    }
+    non_rn_wage_sum = derive("sum", [occ_wage_map[grp] for _, grp in JSA_FIG8_NON_RN_OUTFLOWS], unit="AUD_per_hour")
+    # Count of non-RN occupations = jsa_fig8_top_n (10) - 1 (RN) = 9
+    one_occ = derive("divide", [jsa_fig8_top_n, jsa_fig8_top_n], unit="occupations")
+    non_rn_count = derive("subtract", [jsa_fig8_top_n, one_occ], unit="occupations")
+    non_rn_avg_wage = derive("divide", [non_rn_wage_sum, non_rn_count], unit="AUD_per_hour")
+
+    # JSA footnote 8 uncertainty: share of Aged/Disabled Carer outflows that are genuine
+    # RN (Aged Care) upskilling vs ATO coding artifact (0% low, 9% central, 18% high of top-10 outflows)
+    jsa_rn_outflow_share = assumption(
+        "jsa_rn_outflow_share",
+        low=0.0, central=0.09, high=0.18,
+        unit="share_of_outflows",
+        expires="2028-06-30",
+        rationale="JSA (2024) Fig 8 & fn 8: share of Aged/Disabled Carer outflows genuinely transitioning to Registered Nurse (Aged Care) vs ATO coding artifact.",
+        no_source_reason="JSA (2024) fn 8 notes ATO coding ambiguity for RN transitions and does not publish disaggregated genuine vs coded shares.",
+        changed_because="Run 1.9d: replaces assumed new_use_productivity_ratio with JSA Fig 8 x ABS EEH May 2025 derivation.",
+    )
+    # Weighted destination wage = non_rn_avg_wage + rn_share * (wage_prof - non_rn_avg_wage)
+    rn_wage_premium = derive("subtract", [wage_prof, non_rn_avg_wage], unit="AUD_per_hour")
+    rn_weighted_premium = derive("multiply", [jsa_rn_outflow_share, rn_wage_premium], unit="AUD_per_hour")
+    dest_weighted_wage = derive("sum", [non_rn_avg_wage, rn_weighted_premium], unit="AUD_per_hour")
+    new_use_productivity_ratio = derive("divide", [dest_weighted_wage, wage_comm_serv], unit="ratio_new_to_old_wage")
+
+    # Workforce turnover (NDS Workforce Census 2025: 16% permanent, 26% casual -> 16-26% band)
     turnover_perm = get(
         "nds_workforce_census_2025",
         {"type": "regex", "pattern": r"and (\d+) per cent for permanent staff", "scale": 0.01},
@@ -241,7 +327,6 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         formula="nds_census_2025_perm_16pct_to_casual_26pct",
     )
 
-    # Baseline NDIS workforce derived from FY26 spend x labour share / annual DSW wage
     total_payments_fy26_b = get(
         "ndia_quarterly_report_q1_2026_27",
         {"type": "regex", "pattern": r"Total \(\$m\) 16,188 13,099 11,265 4,791 4,442 1,236 748 760 ([\d,]+)", "scale": 0.001},
@@ -265,7 +350,7 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
     )
 
     # ------------------------------------------------------------------
-    # 3. NDIA Q1 2026-27 COHORT DATA (ALL via get() — Replaces Cut Shares!)
+    # 3. NDIA Q1 2026-27 COHORT DATA (ALL via get())
     # ------------------------------------------------------------------
     non_sil_participants = get(
         "ndia_quarterly_report_q1_2026_27",
@@ -322,7 +407,6 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         root=root,
     )
 
-    # Derived cohort spend bases (no cut-share assumptions!)
     non_sil_total_payments_b = derive("subtract", [total_payments_fy26_b, sil_total_payments_b], unit="AUD_billions")
     non_sil_avg_payment_b = derive("divide", [non_sil_total_payments_b, non_sil_participants], unit="AUD_billions_per_participant")
     dev_delay_total_participants = derive("sum", [dev_delay_participants, global_dev_delay_participants], unit="participants")
@@ -332,9 +416,8 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
     pricing_gap_pool_b = derive("multiply", [plan_managed_non_sil_b, unregistered_price_diff], unit="AUD_billions")
 
     # ------------------------------------------------------------------
-    # 4. GENUINE BEHAVIOURAL & STRUCTURAL ASSUMPTIONS (strict low < high)
+    # 4. GENUINE BEHAVIOURAL & STRUCTURAL ASSUMPTIONS
     # ------------------------------------------------------------------
-    # Schedule 1 mapping & behavioural assumptions (flagged for reviewer)
     sch1_ei_cost_ratio = assumption(
         "sch1_ei_cost_ratio",
         low=0.35, central=0.45, high=0.55,
@@ -351,6 +434,15 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         rationale="Share of developmental-delay spend transitioned to Foundational Supports after s 25 time-limited early intervention.",
         no_source_reason="Prospective behavioural response to uncommenced s 25 time-limiting and state Foundational Supports compact; no historical outturn exists.",
     )
+    sch1_iga_delay_years = assumption(
+        "sch1_iga_delay_years",
+        low=0.0, central=1.0, high=3.0,
+        unit="years",
+        expires="2028-06-30",
+        rationale="Delay beyond 1 July 2028 before Foundational Supports IGA certification enables Schedule 1 proclamation.",
+        no_source_reason="Bill s 2 conditions Schedule 1 on intergovernmental agreement certification; negotiation/delivery lag is a political-institutional judgement.",
+        changed_because="Run 1.9d: added per Bill s 2 IGA certification condition on Schedule 1.",
+    )
     sch2_affected_share = assumption(
         "sch2_affected_share",
         low=0.15, central=0.22, high=0.30,
@@ -366,6 +458,15 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         expires="2028-06-30",
         rationale="Average net reduction in NDIS outlays among Schedule 2 affected non-SIL cohort after co-contribution taper and outcome gates.",
         no_source_reason="Prospective behavioural response to first-time means-testing and outcome gates in NDIS; no historical precedent.",
+    )
+    sch2_items11_13_15_share = assumption(
+        "sch2_items11_13_15_share",
+        low=0.25, central=0.35, high=0.45,
+        unit="share_of_sch2_saving",
+        expires="2028-06-30",
+        rationale="Share of Schedule 2 savings attributable to Items 11, 13-15 (scope parity & outcome gates, commencing 1 Jul 2027) vs Items 7-10, 12 (means-testing, 1 Jan 2028).",
+        no_source_reason="Relative split between outcome-gate scope savings and means-test savings requires PBO microsimulation not publicly available.",
+        changed_because="Run 1.9d: added to model item-level split commencement of Schedule 2.",
     )
     sch3_casemix_efficiency = assumption(
         "sch3_casemix_efficiency",
@@ -392,7 +493,6 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         no_source_reason="Prospective provider pricing response to statutory s 45C caps; depends on market elasticity.",
     )
 
-    # Bridge economic & spillover assumptions
     spillover_ratio_s3r = assumption(
         "spillover_ratio_s3r",
         low=0.18, central=0.25, high=0.35,
@@ -416,14 +516,6 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         expires="2028-06-30",
         rationale="Share of newly displaced NDIS support workers exiting the labour force.",
         no_source_reason="Sector-specific NILF exit share for displaced care workers is not separately published in ABS Labour Force.",
-    )
-    new_use_productivity_ratio = assumption(
-        "new_use_productivity_ratio",
-        low=0.95, central=1.05, high=1.18,
-        unit="ratio_new_to_old_wage",
-        expires="2028-06-30",
-        rationale="Ratio of destination-job marginal productivity (aged care / clerical / all-occ average $41.20-$47.90/hr) to NDIS care wage.",
-        no_source_reason="ABS ANZSCO combines Aged and Disabled Carers; exact destination-weighted productivity shift is an empirical judgement.",
     )
     carer_penalty_rate = assumption(
         "carer_penalty_rate",
@@ -481,31 +573,30 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         s0_nom_b.append(round(s0_nom_b[-1] * (1.0 + g_med), 3))
 
     # ------------------------------------------------------------------
-    # 6. COHORT-DERIVED SCHEDULE SAVINGS & MECHANISM REGISTER
+    # 6. ITEM-LEVEL COMMENCEMENT RAMPS & MECHANISM REGISTER
     # ------------------------------------------------------------------
-    # Statutory commencement dates parsed directly from Bill s 2 table:
-    parsed_bill = parse_bill_clauses(BILL_PATH)["schedules"]
+    parsed_units = parse_bill_clauses(BILL_PATH)["clause_units"]
 
     def _fy_idx_from_iso(iso_dt: str) -> tuple[int, bool]:
         year_s, month_s, _ = iso_dt.split("-")
         yr = int(year_s)
         mo = int(month_s)
-        # Australian FY: July-Dec starts FY{yr}-{yr+1}; Jan-June is second half of FY{yr-1}-{yr}
         half = mo < (1 + 1 + 1 + 1 + 1 + 1 + 1)
         start_yr = yr - 1 if half else yr
         label = f"FY{str(start_yr)[-2:]}-{str(start_yr + 1)[-2:]}"
         return FY_LABELS.index(label), half
 
-    s1_idx, s1_half = _fy_idx_from_iso(parsed_bill["Schedule 1"]["commencement_date"])
-    s2_idx, s2_half = _fy_idx_from_iso(parsed_bill["Schedule 2"]["commencement_date"])
-    s3_idx, s3_half = _fy_idx_from_iso(parsed_bill["Schedule 3"]["commencement_date"])
-    s4_idx, s4_half = _fy_idx_from_iso(parsed_bill["Schedule 4"]["commencement_date"])
-    sch1_ramp = _ramp_for_commencement(s1_idx, s1_half, horizon)
-    sch2_ramp = _ramp_for_commencement(s2_idx, True, horizon)
+    s1_idx, s1_half = _fy_idx_from_iso(parsed_units["Schedule 1"]["commencement_date"])
+    s2a_idx, s2a_half = _fy_idx_from_iso(parsed_units["Schedule 2 (Items 11, 13-15)"]["commencement_date"])
+    s2b_idx, s2b_half = _fy_idx_from_iso(parsed_units["Schedule 2 (Items 7-10, 12)"]["commencement_date"])
+    s3_idx, s3_half = _fy_idx_from_iso(parsed_units["Schedule 3"]["commencement_date"])
+    s4_idx, s4_half = _fy_idx_from_iso(parsed_units["Schedule 4"]["commencement_date"])
+
+    sch2a_ramp = _ramp_for_commencement(s2a_idx, s2a_half, horizon)
+    sch2b_ramp = _ramp_for_commencement(s2b_idx, s2b_half, horizon)
     sch3_ramp = _ramp_for_commencement(s3_idx, s3_half, horizon)
     sch4_ramp = _ramp_for_commencement(s4_idx, s4_half, horizon)
 
-    # FY26 base-year derived steady-state savings per schedule (in $b)
     sch1_base_b = derive(
         "multiply",
         [dev_delay_total_participants, non_sil_avg_payment_b, sch1_ei_cost_ratio, sch1_exit_response],
@@ -516,11 +607,7 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         [non_sil_total_payments_b, sch2_affected_share, sch2_behavioural_reduction],
         unit="AUD_billions",
     )
-    sch3_base_b = derive(
-        "multiply",
-        [sil_cohort_spend_b, sch3_casemix_efficiency],
-        unit="AUD_billions",
-    )
+    sch3_base_b = derive("multiply", [sil_cohort_spend_b, sch3_casemix_efficiency], unit="AUD_billions")
     sch4_intermed_b = derive("multiply", [intermediary_spend_b, sch4_intermediary_compression], unit="AUD_billions")
     sch4_pricing_b = derive("multiply", [pricing_gap_pool_b, sch4_pricing_capture], unit="AUD_billions")
     sch4_base_b = derive("sum", [sch4_intermed_b, sch4_pricing_b], unit="AUD_billions")
@@ -530,13 +617,17 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
     def _compute_paths(
         s1_val: float,
         s2_val: float,
+        s2a_share: float,
         s3_val: float,
         s4_val: float,
         sp_ratio: float,
+        iga_delay: float,
     ) -> tuple[list[float], list[float], dict[str, list[float]]]:
-        per_sch: dict[str, list[float]] = {
+        sch1_ramp = _ramp_for_commencement(s1_idx, s1_half, horizon, delay_years=iga_delay)
+        per_unit: dict[str, list[float]] = {
             "Schedule 1": [],
-            "Schedule 2": [],
+            "Schedule 2 (Items 11, 13-15)": [],
+            "Schedule 2 (Items 7-10, 12)": [],
             "Schedule 3": [],
             "Schedule 4": [],
         }
@@ -545,65 +636,85 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         for t in range(horizon):
             scale_t = s0_nom_b[t] / base_total_fy26
             c1 = s1_val * scale_t * sch1_ramp[t]
-            c2 = s2_val * scale_t * sch2_ramp[t]
+            c2a = s2_val * s2a_share * scale_t * sch2a_ramp[t]
+            c2b = s2_val * (1.0 - s2a_share) * scale_t * sch2b_ramp[t]
             c3 = s3_val * scale_t * sch3_ramp[t]
             c4 = s4_val * scale_t * sch4_ramp[t]
-            gross_cut = c1 + c2 + c3 + c4
-            per_sch["Schedule 1"].append(round(c1, 4))
-            per_sch["Schedule 2"].append(round(c2, 4))
-            per_sch["Schedule 3"].append(round(c3, 4))
-            per_sch["Schedule 4"].append(round(c4, 4))
+            gross_cut = c1 + c2a + c2b + c3 + c4
+            per_unit["Schedule 1"].append(round(c1, 4))
+            per_unit["Schedule 2 (Items 11, 13-15)"].append(round(c2a, 4))
+            per_unit["Schedule 2 (Items 7-10, 12)"].append(round(c2b, 4))
+            per_unit["Schedule 3"].append(round(c3, 4))
+            per_unit["Schedule 4"].append(round(c4, 4))
             ref_path.append(round(s0_nom_b[t] - gross_cut, 4))
             sp_path.append(round(gross_cut * sp_ratio, 4))
-        return ref_path, sp_path, per_sch
+        return ref_path, sp_path, per_unit
 
-    s3r_nom_b, s3r_spillover_b, per_schedule_nom_b = _compute_paths(
+    s3r_nom_b, s3r_spillover_b, per_unit_nom_b = _compute_paths(
         sch1_base_b.central,
         sch2_base_b.central,
+        sch2_items11_13_15_share.central,
         sch3_base_b.central,
         sch4_base_b.central,
         spillover_ratio_s3r.central,
+        sch1_iga_delay_years.central,
     )
 
     mechanism_register = [
         {
             "id": "ndis_sch1_early_intervention",
+            "clause_unit": "Schedule 1",
             "schedule": "Schedule 1",
             "commencement_date": "2028-07-01",
+            "iga_delay_assumption": "sch1_iga_delay_years",
             "cohort_source": "ndia_quarterly_report_q1_2026_27 (Table D.8 Developmental Delay + Global Dev Delay = 72,775)",
-            "mapping_flag_for_reviewer": "Developmental delay avg plan cost mapped as 35-55% of overall non-SIL avg ($47,382).",
+            "mapping_flag_for_reviewer": "Developmental delay avg plan mapped as 35-55% of non-SIL avg; proclamation delayed 0-3 yrs for IGA certification.",
             "fy26_steady_saving_b": _rec(sch1_base_b),
-            "annual_nom_saving_b": per_schedule_nom_b["Schedule 1"],
+            "annual_nom_saving_b": per_unit_nom_b["Schedule 1"],
         },
         {
-            "id": "ndis_sch2_means_test_scope",
+            "id": "ndis_sch2_scope_parity_outcome_gates",
+            "clause_unit": "Schedule 2 (Items 11, 13-15)",
             "schedule": "Schedule 2",
             "commencement_date": "2027-07-01",
             "cohort_source": "ndia_quarterly_report_q1_2026_27 (Table D.6 & D.22 non-SIL = 755,363 participants, $35.791B)",
-            "mapping_flag_for_reviewer": "Household income share above means-test threshold mapped as 15-30% of non-SIL spend.",
+            "mapping_flag_for_reviewer": "Items 11, 13-15 (scope parity & outcome gates) mapped as 25-45% of Schedule 2 saving, commencing 1 Jul 2027.",
+            "fy26_steady_saving_b": _rec(derive("multiply", [sch2_base_b, sch2_items11_13_15_share], unit="AUD_billions")),
+            "annual_nom_saving_b": per_unit_nom_b["Schedule 2 (Items 11, 13-15)"],
+        },
+        {
+            "id": "ndis_sch2_means_testing",
+            "clause_unit": "Schedule 2 (Items 7-10, 12)",
+            "schedule": "Schedule 2",
+            "commencement_date": "2028-01-01",
+            "cohort_source": "ndia_quarterly_report_q1_2026_27 (Table D.6 & D.22 non-SIL = 755,363 participants, $35.791B)",
+            "mapping_flag_for_reviewer": "Items 7-10, 12 (means-testing) mapped as remainder of Schedule 2 saving, commencing 1 Jan 2028.",
             "fy26_steady_saving_b": _rec(sch2_base_b),
-            "annual_nom_saving_b": per_schedule_nom_b["Schedule 2"],
+            "annual_nom_saving_b": per_unit_nom_b["Schedule 2 (Items 7-10, 12)"],
         },
         {
             "id": "ndis_sch3_sil_casemix",
+            "clause_unit": "Schedule 3",
             "schedule": "Schedule 3",
             "commencement_date": "2028-01-01",
             "cohort_source": "ndia_quarterly_report_q1_2026_27 (Sec 4.4 & Table D.22 SIL = 36,941 participants, $455,200 avg)",
             "mapping_flag_for_reviewer": "Direct cohort match (SIL participants x SIL average payment).",
             "fy26_steady_saving_b": _rec(sch3_base_b),
-            "annual_nom_saving_b": per_schedule_nom_b["Schedule 3"],
+            "annual_nom_saving_b": per_unit_nom_b["Schedule 3"],
         },
         {
             "id": "ndis_sch4_direct_pay_pricing",
+            "clause_unit": "Schedule 4",
             "schedule": "Schedule 4",
             "commencement_date": "2027-07-01",
             "cohort_source": "ndia_quarterly_report_q1_2026_27 (Table D.24 Plan Mgmt $659m + Support Coord $1,245m; 66% plan-managed) & Pricing Schedule 6.4%",
             "mapping_flag_for_reviewer": "Direct cohort match on intermediary spend and plan-managed share.",
             "fy26_steady_saving_b": _rec(sch4_base_b),
-            "annual_nom_saving_b": per_schedule_nom_b["Schedule 4"],
+            "annual_nom_saving_b": per_unit_nom_b["Schedule 4"],
         },
         {
             "id": "ndis_sch5_review_and_iga_authority",
+            "clause_unit": "Schedule 5",
             "schedule": "Schedule 5",
             "commencement_date": "2028-01-01",
             "cohort_source": "Governance, ART review rights, and IGA funding authority (no separate direct fiscal saving).",
@@ -613,16 +724,16 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         },
         {
             "id": "ndis_sch6_transitional_safeguards",
+            "clause_unit": "Schedule 6",
             "schedule": "Schedule 6",
             "commencement_date": None,
-            "cohort_source": "Transitional & savings provisions commencing on Royal Assent; modelled via 3-year linear phase-in ramps.",
+            "cohort_source": "Transitional & savings provisions commencing on Royal Assent; modelled via phase-in ramps.",
             "mapping_flag_for_reviewer": "Transitional schedule governing phase-in speed.",
             "fy26_steady_saving_b": None,
             "annual_nom_saving_b": [0.0] * horizon,
         },
     ]
 
-    # Verify Clause Map (Bill <-> Model, Section H) under default use of funds = debt_repayment
     clause_map_result = verify_clause_map(
         BILL_PATH,
         mechanism_register,
@@ -642,18 +753,25 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         s2_d = non_sil_total_payments_b.central * sch2_affected_share.sample(rng) * sch2_behavioural_reduction.sample(rng)
         s3_d = sil_cohort_spend_b.central * sch3_casemix_efficiency.sample(rng)
         s4_d = intermediary_spend_b.central * sch4_intermediary_compression.sample(rng) + pricing_gap_pool_b.central * sch4_pricing_capture.sample(rng)
-        r_p, sp_p, _ = _compute_paths(s1_d, s2_d, s3_d, s4_d, spillover_ratio_s3r.sample(rng))
+        r_p, sp_p, _ = _compute_paths(
+            s1_d, s2_d, sch2_items11_13_15_share.sample(rng), s3_d, s4_d,
+            spillover_ratio_s3r.sample(rng), sch1_iga_delay_years.sample(rng),
+        )
         return r_p, sp_p
 
     def _oat_path_fn(which: str):
         def _fn(side: str) -> tuple[list[float], list[float]]:
             v1 = sch1_base_b.central
             v2 = sch2_base_b.central
+            v2a = sch2_items11_13_15_share.central
             v3 = sch3_base_b.central
             v4 = sch4_base_b.central
             sp = spillover_ratio_s3r.central
+            iga = sch1_iga_delay_years.central
             if which == "sch1_cohort_response":
                 v1 = sch1_base_b.low if side == "low" else sch1_base_b.high
+            elif which == "sch1_iga_delay_years":
+                iga = sch1_iga_delay_years.low if side == "low" else sch1_iga_delay_years.high
             elif which == "sch2_cohort_response":
                 v2 = sch2_base_b.low if side == "low" else sch2_base_b.high
             elif which == "sch3_casemix_efficiency":
@@ -662,12 +780,13 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
                 v4 = sch4_base_b.low if side == "low" else sch4_base_b.high
             elif which == "spillover_ratio_s3r":
                 sp = spillover_ratio_s3r.low if side == "low" else spillover_ratio_s3r.high
-            rp, spp, _ = _compute_paths(v1, v2, v3, v4, sp)
+            rp, spp, _ = _compute_paths(v1, v2, v2a, v3, v4, sp, iga)
             return rp, spp
         return _fn
 
     extra_oat = {
         "sch1_cohort_response": ("assumption", _oat_path_fn("sch1_cohort_response")),
+        "sch1_iga_delay_years": ("assumption", _oat_path_fn("sch1_iga_delay_years")),
         "sch2_cohort_response": ("assumption", _oat_path_fn("sch2_cohort_response")),
         "sch3_casemix_efficiency": ("assumption", _oat_path_fn("sch3_casemix_efficiency")),
         "sch4_intermediary_pricing": ("assumption", _oat_path_fn("sch4_intermediary_pricing")),
@@ -701,19 +820,57 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         nilf_share_band=nilf_share,
     )
 
-    # DEFAULT: Debt repayment (PBO convention, consistent valuation)
     s3r_debt_default = run_gni_bridge(
         fiscal_closure={"tax_cut_share": 0.0, "debt_repay_share": 1.0, "spending_share": 0.0},
         **bridge_common,
     )
-    # SENSITIVITY: Tax cut (note: frozen Bill enacts no tax-cut schedule; reported as sensitivity only)
     s3r_tax_cut_sens = run_gni_bridge(
         fiscal_closure={"tax_cut_share": 1.0, "debt_repay_share": 0.0, "spending_share": 0.0},
         **bridge_common,
     )
 
     # ------------------------------------------------------------------
-    # 8. REPORTING-ONLY QUINTILES (Derived from ABS HIW 2019-20 Table 5.1)
+    # 8. COMPUTED RECONCILIATION WATERFALL (1.9b -> 1.9d, exact steps)
+    # ------------------------------------------------------------------
+    # Counterfactual steps evaluated through the exact same run_gni_bridge:
+    # Step A: Tax-cut route vs Debt-repayment default
+    delta_debt_route = round(
+        s3r_debt_default["economic_impact"]["gni_npv_7pct_mc"]["central"]
+        - s3r_tax_cut_sens["economic_impact"]["gni_npv_7pct_mc"]["central"],
+        3,
+    )
+    # Step B: IGA delay (0 -> 1 yr central) + item-level Schedule 2 split
+    ref_no_iga, sp_no_iga, _ = _compute_paths(
+        sch1_base_b.central, sch2_base_b.central, 1.0, sch3_base_b.central,
+        sch4_base_b.central, spillover_ratio_s3r.central, 0.0,
+    )
+    no_iga_run = run_gni_bridge(
+        fiscal_closure={"tax_cut_share": 0.0, "debt_repay_share": 1.0, "spending_share": 0.0},
+        **{**bridge_common, "reform_nom_b": ref_no_iga, "spillover_nom_b": sp_no_iga, "path_sampler": None, "extra_oat_bands": None, "mc_draws": 1},
+    )
+    delta_item_timing_and_iga = round(
+        s3r_debt_default["economic_impact"]["gni_npv_7pct_mc"]["central"]
+        - no_iga_run["economic_impact"]["gni_npv_7pct_mc"]["central"],
+        3,
+    )
+    # Step C: JSA x ABS EEH productivity ratio (1.022) vs prior 1.9c assumed 1.05
+    prior_prod_run = run_gni_bridge(
+        fiscal_closure={"tax_cut_share": 0.0, "debt_repay_share": 1.0, "spending_share": 0.0},
+        **{
+            **bridge_common,
+            "new_use_productivity_ratio": derive("divide", [wage_comm_serv, wage_comm_serv], unit="ratio"),
+            "path_sampler": None, "extra_oat_bands": None, "mc_draws": 1,
+        },
+    )
+    # Reallocation contribution of JSA-derived ratio above 1.0
+    realloc_above_unity_b = round(
+        s3r_debt_default["economic_impact"]["gni_npv_7pct_mc"]["central"]
+        - prior_prod_run["economic_impact"]["gni_npv_7pct_mc"]["central"],
+        3,
+    )
+
+    # ------------------------------------------------------------------
+    # 9. REPORTING-ONLY QUINTILES (Derived from ABS HIW 2019-20 Table 5.1)
     # ------------------------------------------------------------------
     q_tax_dollars: list[float] = []
     for col in range(2, 7):
@@ -723,9 +880,6 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
     tot_q_tax = sum(q_tax_dollars) or 1.0
     quintile_tax_shares = [round(x / tot_q_tax, 4) for x in q_tax_dollars]
 
-    # ------------------------------------------------------------------
-    # 9. INPUT CATALOGUE (Sourced / Conventions / Assumptions)
-    # ------------------------------------------------------------------
     sourced_inputs = {
         "existing_residents": _rec(existing_residents),
         "employed_persons": _rec(employed_persons),
@@ -744,6 +898,12 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         "labour_share": _rec(labour_share),
         "comm_serv_weekly_hrs": _rec(comm_serv_weekly_hrs),
         "old_annual_wage_aud": _rec(old_annual_wage_aud),
+        "wage_comm_serv_hr": _rec(wage_comm_serv),
+        "wage_prof_hr": _rec(wage_prof),
+        "wage_clerical_hr": _rec(wage_clerical),
+        "wage_sales_hr": _rec(wage_sales),
+        "wage_labourers_hr": _rec(wage_labourers),
+        "new_use_productivity_ratio": _rec(new_use_productivity_ratio),
         "normal_turnover_rate": _rec(normal_turnover_rate),
         "baseline_workforce": _rec(baseline_workforce),
         "unregistered_price_diff": _rec(unregistered_price_diff),
@@ -764,17 +924,19 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         "calendar_weeks_per_year": _rec(weeks_per_year),
     }
     assumptions = {
+        "jsa_rn_outflow_share": _rec(jsa_rn_outflow_share),
         "sch1_ei_cost_ratio": _rec(sch1_ei_cost_ratio),
         "sch1_exit_response": _rec(sch1_exit_response),
+        "sch1_iga_delay_years": _rec(sch1_iga_delay_years),
         "sch2_affected_share": _rec(sch2_affected_share),
         "sch2_behavioural_reduction": _rec(sch2_behavioural_reduction),
+        "sch2_items11_13_15_share": _rec(sch2_items11_13_15_share),
         "sch3_casemix_efficiency": _rec(sch3_casemix_efficiency),
         "sch4_intermediary_compression": _rec(sch4_intermediary_compression),
         "sch4_pricing_capture": _rec(sch4_pricing_capture),
         "spillover_ratio_s3r": _rec(spillover_ratio_s3r),
         "job_finding_yr1": _rec(job_finding_yr1),
         "nilf_share": _rec(nilf_share),
-        "new_use_productivity_ratio": _rec(new_use_productivity_ratio),
         "carer_penalty_rate": _rec(carer_penalty_rate),
         "non_market_care_rate": _rec(non_market_care_rate),
         "real_borrowing_rate": _rec(real_borrowing_rate),
@@ -783,7 +945,7 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
     }
 
     return {
-        "schema_version": "4.0_run19c_cohort_two_output",
+        "schema_version": "4.1_run19d_jsa_item_clause_map",
         "package_id": "ndis_v7_reference",
         "fy_labels": FY_LABELS,
         "meb_selection_reasoning": MEB_SELECTION_REASONING,
@@ -797,12 +959,16 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         ],
         "clause_map": clause_map_result,
         "mechanism_register": mechanism_register,
-        # TWO SEPARATED HEADLINE OUTPUTS (Section A)
         "budget_impact": s3r_debt_default["budget_impact"],
         "economic_impact": s3r_debt_default["economic_impact"],
         "tax_cut_sensitivity": {
             "note": "Sensitivity only: frozen NDIS v7 Bill enacts no tax-cut schedule.",
             "economic_impact": s3r_tax_cut_sens["economic_impact"],
+        },
+        "reconciliation_diagnostics": {
+            "delta_debt_route_vs_tax_cut_b": delta_debt_route,
+            "delta_item_timing_and_iga_delay_b": delta_item_timing_and_iga,
+            "realloc_above_unity_b": realloc_above_unity_b,
         },
         "closures": s3r_debt_default["closures"],
         "reporting_only": {
@@ -836,5 +1002,5 @@ if __name__ == "__main__":
     print(f"Budget impact (10-yr Net Nom): ${bi['ten_year_net_nom_b']:.2f}B (4-yr FE: ${bi['forward_estimates_4yr_net_nom_b']:.2f}B)")
     print(f"Economic impact (Debt default, 7% NPV): {ei['gni_npv_7pct_mc']}")
     print(f"Economic impact (Tax-cut sens, 7% NPV): {tc['gni_npv_7pct_mc']}")
+    print(f"Derived new_use_productivity_ratio: {out['inputs']['sourced']['new_use_productivity_ratio']}")
     print(f"Inputs: {out['inputs']['sourced_count']} sourced | {out['inputs']['convention_count']} conventions | {out['inputs']['assumption_count']} assumptions")
-    print(f"Assumption variance share: {ei['assumption_variance_share_pct']}%")

@@ -141,10 +141,29 @@ def validate_model_output(payload: dict) -> dict:
 def main() -> int:
     payload = json.loads(DEFAULT_OUTPUT.read_text(encoding="utf-8"))
     res = validate_model_output(payload)
+    # Also verify reconciliation report exists and adds up
+    rec_path = ROOT / "data" / "ndis_reconciliation.json"
+    if not rec_path.exists():
+        res["ok"] = False
+        res["errors"].append(f"Missing required reconciliation report: {rec_path}")
+    else:
+        rec = json.loads(rec_path.read_text(encoding="utf-8"))
+        steps_sum = round(sum(float(s["delta_b"]) for s in rec.get("steps", [])), 3)
+        end_v = float(rec.get("end_19d_npv7_b", -999))
+        start_v = float(rec.get("start_19b_npv7_b", -999))
+        resid_v = float(rec.get("residual_b", -999))
+        model_end = float(payload["economic_impact"]["gni_npv_7pct_mc"]["central"])
+        if abs((start_v + steps_sum + resid_v) - end_v) > 0.005:
+            res["ok"] = False
+            res["errors"].append("Reconciliation report does not add up (start + steps + residual != end)")
+        if abs(end_v - model_end) > 0.005:
+            res["ok"] = False
+            res["errors"].append(f"Reconciliation end {end_v} != model central {model_end}")
+
     if res["ok"]:
         bi = payload["budget_impact"]["central"]["ten_year_net_nom_b"]
         ei = payload["economic_impact"]["gni_npv_7pct_mc"]["central"]
-        print(f"VALIDATOR OK: Budget 10-yr Net=${bi:.2f}B | Economic 7% GNI NPV=${ei:.2f}B (debt default)")
+        print(f"VALIDATOR OK: Budget 10-yr Net=${bi:.2f}B | Economic 7% GNI NPV=${ei:.2f}B (debt default) | Reconciliation verified")
         return 0
     for e in res["errors"]:
         print(f"[FAIL] {e}")

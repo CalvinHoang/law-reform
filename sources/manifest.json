@@ -508,6 +508,27 @@
       "bytes": 10737856,
       "retrieved_at": "2026-12-20T00:22:51.747055+00:00",
       "extracted_lines": 6
+    },
+    {
+      "id": "jsa_occupation_mobility_2024",
+      "title": "Jobs and Skills Australia (2024): Data on Occupation Mobility",
+      "register_id": null,
+      "source_url": "https://www.jobsandskills.gov.au/publications/data-occupation-mobility",
+      "local_path": "sources/raw/data_on_occupation_mobility.pdf",
+      "extracted_path": "sources/extracted/jsa_occupation_mobility_2024.txt",
+      "sha256": "1a92623e91fcc207984809038ca3e6f9edf1a43ca737624efe439e305b3bde39",
+      "bytes": 493725,
+      "format": "pdf",
+      "effective_date": "2024-01-01",
+      "retrieved_at": "2026-12-20T01:06:46.194148+00:00",
+      "extracted_lines": 466,
+      "release_cadence": "irregular",
+      "reference_period": "2024-01-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 48,
+      "update_mode": "one_off",
+      "review_by": "2027-07-01",
+      "classification_standard": "ANZSCO"
     }
   ],
   "extractor_versions": {
