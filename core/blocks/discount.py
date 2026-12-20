@@ -71,3 +71,81 @@ def compute_present_value(
         cum_df /= 1.0 + float(r_t)
         pv += float(cf) * cum_df
     return pv
+
+
+def compute_long_run_side_line(config: dict) -> dict | None:
+    """
+    Long-run (>30 yr, OIA declining schedule) side line for provisions tagged
+    `early_intervention` or `human_capital`. Returns None for untagged provisions;
+    NEVER modifies the 10-year headline.
+    """
+    tags = {str(t).lower() for t in config.get("tags", [])}
+    if not (tags & {"early_intervention", "human_capital"}):
+        return None
+
+    cohort = float(config["cohort_size"])
+    horizon_yr = int(config["lifetime_horizon_years"])
+    cost_pp = float(config["annual_lifetime_cost_per_person_aud"])
+    eff_lo = float(config["effect_size_low"])
+    eff_cen = float(config["effect_size_central"])
+    eff_hi = float(config["effect_size_high"])
+    grade = str(config.get("evidence_grade", "D"))
+
+    def _pv(eff: float) -> float:
+        ann_b = (cohort * cost_pp * eff) / 1e9
+        return round(compute_present_value([ann_b] * horizon_yr, schedule=OIA_DECLINING_SCHEDULE), 3)
+
+    pv_lo = _pv(eff_lo)
+    pv_cen = _pv(eff_cen)
+    pv_hi = _pv(eff_hi)
+    spans_zero = eff_lo < 0.0 < eff_hi
+    sign_label = "sign unknown" if (spans_zero or grade == "D") else ("positive" if eff_cen > 0 else "negative")
+
+    return {
+        "clause_unit": config.get("clause_unit", "unknown"),
+        "tags": sorted(tags),
+        "lifetime_horizon_years": horizon_yr,
+        "discount_schedule": "OIA_declining_over_30y",
+        "evidence_grade": grade,
+        "sign_label": sign_label,
+        "npv_oia_declining_low_b": pv_lo,
+        "npv_oia_declining_central_b": pv_cen,
+        "npv_oia_declining_high_b": pv_hi,
+        "included_in_10yr_headline": False,
+    }
+
+
+def compute_delivery_reconciliation_step(
+    base_gni_b: float,
+    cur_gni_b: float,
+    deliv_path_nom_b: list[float],
+    *,
+    cpi: float,
+    meb_rate: float,
+    real_borrowing_rate: float,
+    offshore_debt_share: float,
+    debt_deferral_years: float,
+    discount_rate: float,
+) -> dict:
+    """
+    Compute the named cumulative delivery-cost reconciliation step and an
+    independent direct-fiscal PV check using `compute_present_value`.
+    """
+    delta_b = round(cur_gni_b - base_gni_b, 3)
+    defer_fac = ((1.0 + real_borrowing_rate) ** debt_deferral_years) / ((1.0 + discount_rate) ** debt_deferral_years)
+    deliv_cfs: list[float] = []
+    cum_deliv_real = 0.0
+    for t, d_nom in enumerate(deliv_path_nom_b):
+        d_real = float(d_nom) / ((1.0 + cpi) ** t)
+        cum_deliv_real += d_real
+        deliv_cfs.append(-(meb_rate * d_real * defer_fac + cum_deliv_real * real_borrowing_rate * offshore_debt_share))
+    approx_pv = compute_present_value(deliv_cfs, rate=discount_rate)
+    residual_b = round(delta_b - approx_pv, 3)
+    return {
+        "step": "delivery_costs_admin_tribunal_delay",
+        "from_npv7_b": base_gni_b,
+        "to_npv7_b": cur_gni_b,
+        "delta_b": delta_b,
+        "independent_direct_fiscal_pv_b": round(approx_pv, 3),
+        "residual_b": residual_b,
+    }

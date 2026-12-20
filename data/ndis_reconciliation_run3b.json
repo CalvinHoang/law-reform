@@ -1,0 +1,136 @@
+{
+  "schema_version": "run3b_reconciliation_v1",
+  "frozen_reference": {
+    "commit": "e160e65",
+    "with_delivery_budget_10yr_net_nom_b": 42.299,
+    "with_delivery_gni_npv_7pct_central_b": 5.443,
+    "with_delivery_gni_mc_clause_fixed": {
+      "p10": 1.731,
+      "p50": 5.419,
+      "p90": 8.686
+    },
+    "without_delivery_budget_10yr_net_nom_b": 44.997,
+    "without_delivery_gni_npv_7pct_central_b": 5.949
+  },
+  "steps": [
+    {
+      "step": "step_i_blocks_swapped_legacy_discounting",
+      "description": "Blocks swapped into spending_change with legacy inline discounting; 5 clause inputs held fixed at central.",
+      "budget_10yr_net_nom_b": 42.299,
+      "gni_npv_7pct_central_b": 5.443,
+      "delta_gni_vs_prev_b": 0.0,
+      "gni_mc_clause_fixed": {
+        "p10": 1.574,
+        "p50": 5.21,
+        "central": 5.443,
+        "p90": 8.704
+      }
+    },
+    {
+      "step": "step_ii_discounting_merged",
+      "description": "All discounting merged into core/blocks/discount.py; 5 clause inputs held fixed at central.",
+      "budget_10yr_net_nom_b": 42.299,
+      "gni_npv_7pct_central_b": 5.443,
+      "delta_gni_vs_prev_b": 0.0,
+      "gni_mc_clause_fixed": {
+        "p10": 1.574,
+        "p50": 5.21,
+        "central": 5.443,
+        "p90": 8.704
+      }
+    },
+    {
+      "step": "step_iii_five_clause_inputs_restored_to_mc",
+      "description": "5 clause-level NDIS inputs restored to shared core/blocks/monte_carlo.py (central unchanged; P10-P90 widens).",
+      "budget_10yr_net_nom_b": 42.299,
+      "gni_npv_7pct_central_b": 5.443,
+      "delta_gni_vs_prev_b": 0.0,
+      "gni_mc_clause_fixed": {
+        "p10": 1.574,
+        "p50": 5.21,
+        "central": 5.443,
+        "p90": 8.704
+      },
+      "gni_mc_uncorrelated": {
+        "p10": 0.684,
+        "p50": 4.912,
+        "central": 5.443,
+        "p90": 9.147
+      },
+      "gni_mc_correlated": {
+        "p10": 0.143,
+        "p50": 4.73,
+        "central": 5.443,
+        "p90": 9.433
+      },
+      "width_clause_fixed_b": 7.13,
+      "width_uncorrelated_b": 8.463,
+      "width_correlated_b": 9.29,
+      "restored_clause_inputs_oat": {
+        "sch1_cohort_response": {
+          "input": "sch1_cohort_response",
+          "kind": "derived",
+          "npv7_at_low_b": 5.19,
+          "npv7_at_high_b": 5.769,
+          "swing_b": 0.579,
+          "variance_share_pct": 0.5
+        },
+        "sch1_iga_delay_years": {
+          "input": "sch1_iga_delay_years",
+          "kind": "assumption",
+          "npv7_at_low_b": 5.552,
+          "npv7_at_high_b": 5.247,
+          "swing_b": 0.305,
+          "variance_share_pct": 0.1
+        },
+        "sch2_cohort_response": {
+          "input": "sch2_cohort_response",
+          "kind": "assumption",
+          "npv7_at_low_b": 4.833,
+          "npv7_at_high_b": 6.052,
+          "swing_b": 1.219,
+          "variance_share_pct": 2.1
+        },
+        "sch3_casemix_efficiency": {
+          "input": "sch3_casemix_efficiency",
+          "kind": "assumption",
+          "npv7_at_low_b": 4.652,
+          "npv7_at_high_b": 6.233,
+          "swing_b": 1.581,
+          "variance_share_pct": 3.6
+        },
+        "sch4_intermediary_pricing": {
+          "input": "sch4_intermediary_pricing",
+          "kind": "derived",
+          "npv7_at_low_b": 4.921,
+          "npv7_at_high_b": 5.964,
+          "swing_b": 1.043,
+          "variance_share_pct": 1.6
+        }
+      },
+      "seed_stability": [
+        {
+          "seed": 101,
+          "p10": 0.126,
+          "p50": 4.653,
+          "central": 5.442,
+          "p90": 9.349
+        },
+        {
+          "seed": 202,
+          "p10": 0.464,
+          "p50": 4.851,
+          "central": 5.442,
+          "p90": 9.398
+        }
+      ]
+    }
+  ],
+  "without_delivery_check": {
+    "budget_10yr_net_nom_b": 44.997,
+    "gni_npv_7pct_central_b": 5.949,
+    "delta_budget_vs_e160e65_b": 0.0,
+    "delta_gni_vs_e160e65_b": 0.0
+  },
+  "cumulative_central_delta_b": 0.0
+}

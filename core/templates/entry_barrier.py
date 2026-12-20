@@ -14,11 +14,14 @@ Obeys the Run 3 Recipe Rule (zero inline *, /, ** or local helper functions).
 
 from __future__ import annotations
 
-from core.blocks import AUD_PER_BILLION, extract_central
+from core.blocks import extract_central
 from core.blocks.behavioural_ramp import compute_behavioural_ramp
-from core.blocks.compliance_cost import compute_compliance_cost
 from core.blocks.discount import compute_present_value
-from core.blocks.harberger_dwl import compute_harberger_dwl, compute_quantity_change_pct
+from core.blocks.harberger_dwl import (
+    compute_fiscal_meb_cost,
+    compute_harberger_dwl,
+    compute_quantity_change_pct,
+)
 from core.blocks.pass_through import compute_pass_through
 from core.blocks.rationing_cost import compute_capitalised_value, compute_rationing_cost
 from core.blocks.rent_split import compute_rent_split
@@ -116,8 +119,7 @@ def run_entry_barrier(config: dict) -> dict:
     rationing_dwl_b = compute_rationing_cost(cap_gap, market_b, rationing_share)
     cap_rec = compute_capitalised_value(cap_val_b)
     pt = compute_pass_through(split["gross_wedge_value"])
-    fisc = compute_compliance_cost(1.0, direct_budget_cost_b * AUD_PER_BILLION, meb_rate=meb_rate)
-    fiscal_gni_b = -fisc["social_cost_with_meb_aud"] / AUD_PER_BILLION
+    fiscal_gni_b = -compute_fiscal_meb_cost(direct_budget_cost_b, meb_rate)
 
     dwl_series = [compute_harberger_dwl(e_path[t], wedge, market_b) for t in range(horizon)]
     gni_series = [

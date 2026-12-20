@@ -70,3 +70,27 @@ def run_per_clause_loo(
         "clauses": clauses_out,
         "interaction_residual_gni_b": inter_res,
     }
+
+
+def run_per_clause_loo_cached(
+    clauses: list[dict],
+    evaluate_all: Callable[[set[str]], tuple[float, float, list[float] | None]],
+) -> dict:
+    """
+    Convenience wrapper around `run_per_clause_loo` that evaluates each leave-one-out
+    subset ONCE (returning `(budget, gni, mc_draws)`) and caches it for both central
+    and paired MC attribution.
+    """
+    cache: dict[frozenset[str], tuple[float, float, list[float] | None]] = {}
+
+    def _get(dis: set[str]) -> tuple[float, float, list[float] | None]:
+        k = frozenset(dis)
+        if k not in cache:
+            cache[k] = evaluate_all(dis)
+        return cache[k]
+
+    return run_per_clause_loo(
+        clauses,
+        lambda dis: (_get(dis)[0], _get(dis)[1]),
+        evaluate_mc_draws=lambda dis: _get(dis)[2] or [],
+    )

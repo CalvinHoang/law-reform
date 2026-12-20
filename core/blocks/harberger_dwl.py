@@ -61,3 +61,13 @@ def compute_quantity_change_pct(
     e = check_non_negative(extract_central(elasticity), "elasticity")
     w = check_share_unit(extract_central(wedge), "wedge", allow_one=True)
     return e * w
+
+
+def compute_fiscal_meb_cost(
+    direct_budget_cost_b: float | Band,
+    meb_rate: float | Band,
+) -> float:
+    """Compute total social cost of a direct fiscal outlay inclusive of MEB: cost * (1 + meb_rate)."""
+    cost = float(extract_central(direct_budget_cost_b))
+    meb = check_non_negative(extract_central(meb_rate), "meb_rate")
+    return cost * (1.0 + meb)
