@@ -65,15 +65,20 @@ def check_replication_within_range(
     tol: float = 0.30,
 ) -> list[str]:
     """Scale/identity replication check against a published range [pc_low_b, pc_high_b]."""
+    from core.band import midpoint, relative_drift, scale_raw
+
     errs: list[str] = []
-    if direct_effect_b < pc_low_b * (1.0 - tol) or direct_effect_b > pc_high_b * (1.0 + tol):
+    lo_bound = scale_raw(pc_low_b, 1.0 - tol)
+    hi_bound = scale_raw(pc_high_b, 1.0 + tol)
+    tol_pct = scale_raw(tol, 100.0)
+    if direct_effect_b < lo_bound or direct_effect_b > hi_bound:
         errs.append(
-            f"Direct effect ${direct_effect_b:.3f}B outside PC range [${pc_low_b:.3f}B, ${pc_high_b:.3f}B] (±{tol*100:.0f}%)"
+            f"Direct effect ${direct_effect_b:.3f}B outside PC range [${pc_low_b:.3f}B, ${pc_high_b:.3f}B] (±{tol_pct:.0f}%)"
         )
-    mid = (pc_low_b + pc_high_b) / 2.0
-    if abs(direct_effect_b - mid) / mid > tol:
+    mid = midpoint(pc_low_b, pc_high_b)
+    if relative_drift(mid, direct_effect_b) > tol:
         errs.append(
-            f"Direct effect ${direct_effect_b:.3f}B deviates >{tol*100:.0f}% from PC range midpoint ${mid:.3f}B"
+            f"Direct effect ${direct_effect_b:.3f}B deviates >{tol_pct:.0f}% from PC range midpoint ${mid:.3f}B"
         )
     return errs
 
@@ -87,14 +92,17 @@ def check_package_regression(
     tol: float = 0.005,
 ) -> list[str]:
     """Regression check for a reference package on `spending_change` without delivery costs (±0.5%)."""
+    from core.band import relative_drift, scale_raw
+
     errs: list[str] = []
-    if abs(actual_gni_b - ref_gni_b) / abs(ref_gni_b) > tol:
+    tol_pct = scale_raw(tol, 100.0)
+    if relative_drift(ref_gni_b, actual_gni_b) > tol:
         errs.append(
-            f"Package GNI regression failed: actual=${actual_gni_b:.3f}B vs ref=${ref_gni_b:.3f}B (tol={tol*100:.2f}%)"
+            f"Package GNI regression failed: actual=${actual_gni_b:.3f}B vs ref=${ref_gni_b:.3f}B (tol={tol_pct:.2f}%)"
         )
-    if abs(actual_budget_b - ref_budget_b) / abs(ref_budget_b) > tol:
+    if relative_drift(ref_budget_b, actual_budget_b) > tol:
         errs.append(
-            f"Package Budget regression failed: actual=${actual_budget_b:.3f}B vs ref=${ref_budget_b:.3f}B (tol={tol*100:.2f}%)"
+            f"Package Budget regression failed: actual=${actual_budget_b:.3f}B vs ref=${ref_budget_b:.3f}B (tol={tol_pct:.2f}%)"
         )
     return errs
 
@@ -193,6 +201,12 @@ def check_entry_barrier_closures(config: dict, result: dict, *, tol: float = 1e-
     Independent closure verification for `entry_barrier` outputs against primitive
     `config` inputs (never reuses template intermediates; seeded output corruptions fail).
     """
+    from core.blocks.behavioural_ramp import compute_behavioural_ramp
+    from core.blocks.discount import compute_present_value
+    from core.blocks.harberger_dwl import compute_fiscal_meb_cost, compute_harberger_dwl
+    from core.blocks.rationing_cost import compute_rationing_cost
+    from core.blocks.rent_split import compute_rent_split
+
     def _v(x) -> float:
         return float(x["central"]) if isinstance(x, dict) and "central" in x else float(x)
 
@@ -214,15 +228,17 @@ def check_entry_barrier_closures(config: dict, result: dict, *, tol: float = 1e-
     bud = result.get("budget_impact", {}).get("central", {})
     bud_series = bud.get("net_fiscal_nom_saving_b", [])
     bud_total = float(bud.get("ten_year_net_nom_b", float("nan")))
+    expected_bud_total = sum(-direct_budget_cost_b for _ in range(horizon))
     fiscal_ok = (
         len(bud_series) == horizon
         and abs(sum(bud_series) - bud_total) <= tol
-        and abs(bud_total - (-direct_budget_cost_b * horizon)) <= tol
+        and abs(bud_total - expected_bud_total) <= tol
     )
 
     # 2. Resource closure: wedge rectangle partitions exhaustively into resource saving + dissipated + undissipated rent
     md = result.get("micro_diagnostics", {})
-    gross_drop = wedge * market_b
+    rs = compute_rent_split(wedge, market_b, rent_share, rent_dissip)
+    gross_drop = rs["gross_wedge_value"]
     emitted_parts = (
         float(md.get("resource_saving_b", float("nan")))
         + float(md.get("dissipated_rent_gain_b", float("nan")))
@@ -230,17 +246,19 @@ def check_entry_barrier_closures(config: dict, result: dict, *, tol: float = 1e-
     )
     resource_ok = abs(emitted_parts - gross_drop) <= tol
 
-    # 3. Output closure: independent recomputation of yearly GNI & 7% NPV from primitive config
-    indep_gni: list[float] = []
-    res_sav = (1.0 - rent_share) * gross_drop
-    diss_rent = rent_dissip * rent_share * gross_drop
-    rat_dwl = (cap_gap * market_b) * rationing_share if cap_gap > 0.0 else 0.0
-    fisc_gni = -direct_budget_cost_b * (1.0 + meb_rate)
-    for t in range(horizon):
-        e_t = e_sr if t == 0 else (0.5 * (e_sr + e_lr) if t == 1 else e_lr)
-        harb_t = 0.5 * e_t * (wedge ** 2) * market_b
-        indep_gni.append(res_sav + harb_t + diss_rent - rat_dwl + fisc_gni)
-    indep_npv7 = sum(cf / ((1.0 + r_cen) ** (t + 1)) for t, cf in enumerate(indep_gni))
+    # 3. Output closure: independent recomputation of yearly GNI & 7% NPV from primitive config via core.blocks
+    rat_dwl = compute_rationing_cost(cap_gap, market_b, rationing_share)
+    fisc_gni = -compute_fiscal_meb_cost(direct_budget_cost_b, meb_rate)
+    e_path = compute_behavioural_ramp(e_sr, e_lr, horizon)
+    indep_gni: list[float] = [
+        rs["resource_saving"]
+        + compute_harberger_dwl(e_t, wedge, market_b)
+        + rs["dissipated_rent_gain"]
+        - rat_dwl
+        + fisc_gni
+        for e_t in e_path
+    ]
+    indep_npv7 = compute_present_value(indep_gni, rate=r_cen)
 
     econ = result.get("economic_impact", {}).get("central", {})
     emitted_gni = econ.get("gni_level_delta_b", [])

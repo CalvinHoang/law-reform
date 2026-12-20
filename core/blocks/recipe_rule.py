@@ -171,4 +171,33 @@ def check_recipe_rule(
                 )
         return violations
 
+    if kind == "core":
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    top = alias.name.split(".")[0]
+                    if top in FORBIDDEN_IMPORTS:
+                        violations.append(f"Line {node.lineno}: forbidden import '{alias.name}' in core module")
+            elif isinstance(node, ast.ImportFrom):
+                mod = node.module or ""
+                top = mod.split(".")[0]
+                if top in FORBIDDEN_IMPORTS:
+                    violations.append(f"Line {node.lineno}: forbidden import from '{mod}' in core module")
+            elif isinstance(node, ast.BinOp) and isinstance(node.op, FORBIDDEN_ARITH_OPS):
+                if not (_is_unit_conversion_binop(node) or _is_path_join(node)):
+                    violations.append(
+                        f"Line {node.lineno}: forbidden arithmetic operator {type(node.op).__name__} in core module (use core/blocks)"
+                    )
+            elif isinstance(node, ast.AugAssign) and isinstance(node.op, FORBIDDEN_ARITH_OPS):
+                violations.append(
+                    f"Line {node.lineno}: forbidden augmented arithmetic operator {type(node.op).__name__} in core module (use core/blocks)"
+                )
+            elif isinstance(node, ast.Call):
+                cname = _call_name(node)
+                if cname in FORBIDDEN_MATH_FUNCS:
+                    violations.append(
+                        f"Line {node.lineno}: forbidden math/operator call '{cname}' in core module (use core/blocks)"
+                    )
+        return violations
+
     raise ValueError(f"Unknown check_recipe_rule kind: {kind!r}")

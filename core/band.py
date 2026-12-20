@@ -99,3 +99,33 @@ def monte_carlo_summary(samples: list[float], central: float) -> dict:
         "central": round(central, 3),
         "p90": _pct(0.90),
     }
+
+
+def scale_raw(value: float, factor: float) -> float:
+    """Scale a raw extracted source value by its declared unit scale factor."""
+    return float(value) * float(factor)
+
+
+def relative_drift(old_val: float, new_val: float) -> float:
+    """Compute relative change |new - old| / |old| for source-refresh drift checks."""
+    return abs(float(new_val) - float(old_val)) / abs(float(old_val))
+
+
+def midpoint(lo: float, hi: float) -> float:
+    """Return rounded midpoint of two bounds."""
+    return round((float(lo) + float(hi)) / 2.0, 6)
+
+
+def multiply_bands(inputs: list[Band]) -> tuple[float, float, float]:
+    """Interval multiplication for core.derive('multiply', ...)."""
+    lo = cen = hi = 1.0
+    for b in inputs:
+        lo *= b.low
+        cen *= b.central
+        hi *= b.high
+    return lo, cen, hi
+
+
+def divide_bands(a: Band, b: Band) -> tuple[float, float, float]:
+    """Interval division for core.derive('divide', ...)."""
+    return a.low / b.high, a.central / b.central, a.high / b.low

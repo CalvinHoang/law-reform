@@ -32,7 +32,7 @@ import re
 from datetime import date
 from pathlib import Path
 
-from .band import Band
+from .band import Band, divide_bands, midpoint, multiply_bands, relative_drift, scale_raw
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_BARE_LITERALS = {0, 1, 0.0, 1.0, 1e9, 1000, 1000.0, 100, 100.0}
@@ -55,10 +55,12 @@ def check_refresh_drift(old_val: float, new_val: float, label: str, max_rel_chan
         if new_val != 0:
             raise ValueError(f"Refresh drift alert for '{label}': 0 -> {new_val} (stop and ask)")
         return
-    rel = abs(new_val - old_val) / abs(old_val)
+    rel = relative_drift(old_val, new_val)
     if rel > max_rel_change:
+        rel_pct = scale_raw(rel, 100.0)
+        max_pct = scale_raw(max_rel_change, 100.0)
         raise ValueError(
-            f"Refresh drift alert for '{label}': {old_val} -> {new_val} ({rel*100:.1f}% > {max_rel_change*100:.0f}%; stop and ask)"
+            f"Refresh drift alert for '{label}': {old_val} -> {new_val} ({rel_pct:.1f}% > {max_pct:.0f}%; stop and ask)"
         )
 
 
@@ -77,7 +79,7 @@ def get(
       - classification-standard match if `expected_classification` is specified
       - no typed low/high bounds (use `band_from_bounds` or `derive`).
     """
-    manifest_path = root / "sources" / "manifest.json"
+    manifest_path = root.joinpath("sources", "manifest.json")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     src = next((s for s in manifest.get("sources", []) if s.get("id") == source_id), None)
     if src is None:
@@ -91,14 +93,14 @@ def get(
                 f"Classification standard changed for '{source_id}': expected {expected_cls!r}, got {actual_cls!r} (stop and review concordance)"
             )
 
-    raw_path = root / src["local_path"]
+    raw_path = root.joinpath(src["local_path"])
     if not raw_path.exists():
         raise FileNotFoundError(f"Missing raw source file: {raw_path}")
     actual_sha = _sha256_file(raw_path)
     if actual_sha != src["sha256"]:
         raise ValueError(f"SHA-256 mismatch for '{source_id}': {actual_sha} != {src['sha256']}")
 
-    ext_path = root / src["extracted_path"]
+    ext_path = root.joinpath(src["extracted_path"])
     if not ext_path.exists():
         raise FileNotFoundError(f"Missing extracted source file: {ext_path}")
 
@@ -108,7 +110,7 @@ def get(
         rows = list(csv.DictReader(ext_path.read_text(encoding="utf-8").splitlines()))
         latest = sorted(rows, key=lambda r: r["TIME_PERIOD"])[-1]
         scale = float(location.get("scale", 1.0))
-        val = float(latest["OBS_VALUE"]) * scale
+        val = scale_raw(float(latest["OBS_VALUE"]), scale)
         quoted_text = f"{latest['TIME_PERIOD']}:{latest['OBS_VALUE']}"
     elif loc_type == "csv_cell":
         rows = list(csv.reader(ext_path.read_text(encoding="utf-8").splitlines()))
@@ -124,7 +126,7 @@ def get(
             )
         raw_cell = row[col_idx].strip()
         scale = float(location.get("scale", 1.0))
-        val = float(raw_cell.replace(",", "")) * scale
+        val = scale_raw(float(raw_cell.replace(",", "")), scale)
         quoted_text = f"R{row_idx+1}C{col_idx+1}:{row[0].strip()}={raw_cell}"
     elif loc_type == "regex":
         txt = ext_path.read_text(encoding="utf-8", errors="ignore")
@@ -144,7 +146,7 @@ def get(
             m = matches[0]
         grp = int(location.get("group", 1))
         scale = float(location.get("scale", 1.0))
-        val = float(m.group(grp).replace(",", "")) * scale
+        val = scale_raw(float(m.group(grp).replace(",", "")), scale)
         quoted_text = m.group(0)
     else:
         raise ValueError(f"Unsupported location type: {loc_type!r}")
@@ -282,7 +284,7 @@ def band_from_bounds(
                     f"Cross-check failed in band_from_bounds: central={cen} != cross_check={cross_check_band.central}"
                 )
     else:
-        cen = round((lo + hi) / 2.0, 6)
+        cen = midpoint(lo, hi)
     prov: dict = {
         "kind": "derived",
         "formula": formula,
@@ -301,11 +303,7 @@ def derive(formula: str, inputs: list[Band], *, unit: str) -> Band:
     if not inputs:
         raise ValueError("derive() requires at least one Band input")
     if formula == "multiply":
-        lo = cen = hi = 1.0
-        for b in inputs:
-            lo *= b.low
-            cen *= b.central
-            hi *= b.high
+        lo, cen, hi = multiply_bands(inputs)
     elif formula == "sum":
         lo = sum(b.low for b in inputs)
         cen = sum(b.central for b in inputs)
@@ -321,9 +319,7 @@ def derive(formula: str, inputs: list[Band], *, unit: str) -> Band:
         if len(inputs) != 2 or inputs[1].low <= 0:
             raise ValueError("divide requires 2 positive-denominator Bands")
         a, b = inputs
-        lo = a.low / b.high
-        cen = a.central / b.central
-        hi = a.high / b.low
+        lo, cen, hi = divide_bands(a, b)
     else:
         raise ValueError(f"Unsupported derive formula: {formula!r}")
     return Band(
