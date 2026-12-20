@@ -17,7 +17,8 @@ from __future__ import annotations
 
 from typing import Callable
 
-from core.templates.base import InputSpec
+from core.band import monte_carlo_summary
+from core.blocks import InputSpec
 
 BLOCK_ID = "per_clause"
 
@@ -43,4 +44,29 @@ def run_per_clause_loo(
     evaluate_mc_draws: Callable[[set[str]], list[float]] | None = None,
 ) -> dict:
     """Compute leave-one-out Budget, GNI, paired joint MC P10-P90, and interaction residual."""
-    raise NotImplementedError("Run 3a interface only — implemented in Run 3b")
+    tot_bud, tot_gni = evaluate_subset(set())
+    tot_draws = evaluate_mc_draws(set()) if evaluate_mc_draws is not None else None
+
+    clauses_out: list[dict] = []
+    for c in clauses:
+        cu = c["clause_unit"]
+        wo_bud, wo_gni = evaluate_subset({cu})
+        c_bud = round(tot_bud - wo_bud, 3)
+        c_gni = round(tot_gni - wo_gni, 3)
+        rec: dict = {
+            "clause_unit": cu,
+            "budget_10yr_net_nom_b": c_bud,
+            "gni_npv_7pct_central_b": c_gni,
+            "losers": c.get("losers", []),
+        }
+        if tot_draws is not None and evaluate_mc_draws is not None:
+            wo_draws = evaluate_mc_draws({cu})
+            paired = [tot_draws[k] - wo_draws[k] for k in range(len(tot_draws))]
+            rec["gni_npv_7pct_mc"] = monte_carlo_summary(paired, c_gni)
+        clauses_out.append(rec)
+
+    inter_res = round(tot_gni - sum(c["gni_npv_7pct_central_b"] for c in clauses_out), 6)
+    return {
+        "clauses": clauses_out,
+        "interaction_residual_gni_b": inter_res,
+    }

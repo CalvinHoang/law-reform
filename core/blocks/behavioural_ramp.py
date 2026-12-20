@@ -15,7 +15,8 @@ Theory reference:
 from __future__ import annotations
 
 from core.band import Band
-from core.templates.base import InputSpec
+from core.blocks import check_share_unit, extract_central
+from core.blocks import InputSpec
 
 BLOCK_ID = "behavioural_ramp"
 
@@ -45,4 +46,18 @@ def compute_behavioural_ramp(
     ramp_weights: tuple[float, ...] | list[float] | None = None,
 ) -> list[float]:
     """Compute a length-`horizon_years` SR->LR path enforcing Le Chatelier (|sr| <= |lr|)."""
-    raise NotImplementedError("Run 3a interface only — implemented in Run 3b")
+    sr = extract_central(sr_value)
+    lr = extract_central(lr_value)
+    if horizon_years <= 0:
+        raise ValueError(f"horizon_years must be > 0, got {horizon_years}")
+    if abs(sr) > abs(lr) + 1e-12:
+        raise ValueError(f"Le Chatelier violated: short-run {sr} > long-run {lr}")
+
+    if ramp_weights is None:
+        weights = [0.0 if t == 0 else (0.5 if t == 1 else 1.0) for t in range(horizon_years)]
+    else:
+        if len(ramp_weights) != horizon_years:
+            raise ValueError(f"ramp_weights length {len(ramp_weights)} != horizon_years {horizon_years}")
+        weights = [check_share_unit(float(w), f"ramp_weights[{t}]") for t, w in enumerate(ramp_weights)]
+
+    return [sr + weights[t] * (lr - sr) for t in range(horizon_years)]

@@ -34,10 +34,25 @@ import random
 from typing import Callable
 
 from .band import Band, monte_carlo_summary
+from .blocks import (
+    CORE_DISCOUNT_RATES,
+    CORE_HORIZON_YEARS,
+    CORE_MC_DRAWS,
+    CORE_MC_SEED,
+    extract_central,
+    to_band,
+)
+from .blocks.behavioural_ramp import compute_behavioural_ramp
+from .blocks.compliance_cost import compute_compliance_cost
+from .blocks.discount import OIA_DECLINING_SCHEDULE, compute_present_value
+from .blocks.emtr_and_notches import compute_emtr_and_notches
+from .blocks.monte_carlo import run_monte_carlo
+from .blocks.per_clause import run_per_clause_loo
+from .data_entry import assumption
 
 
 def _npv(flows: list[float], rate: float) -> float:
-    return round(sum(cf / ((1.0 + rate) ** (t + 1)) for t, cf in enumerate(flows)), 3)
+    return round(compute_present_value(flows, rate=rate), 3)
 
 
 def build_reemployment_path(horizon: int, job_finding_yr1: float, nilf_share: float) -> tuple[list[float], list[float], list[float]]:
@@ -440,3 +455,542 @@ def run_gni_bridge(
         "central": economic_impact["central"],
         "gni_npv_7pct_mc": economic_impact["gni_npv_7pct_mc"],
     }
+
+
+def evaluate_long_run_side_line(config: dict) -> dict | None:
+    """
+    Long-run (>30 yr, OIA declining schedule) side line for provisions tagged
+    `early_intervention` or `human_capital`. Returns None for untagged provisions;
+    NEVER modifies the 10-year headline.
+    """
+    tags = {str(t).lower() for t in config.get("tags", [])}
+    if not (tags & {"early_intervention", "human_capital"}):
+        return None
+
+    cohort = float(config["cohort_size"])
+    horizon_yr = int(config["lifetime_horizon_years"])
+    cost_pp = float(config["annual_lifetime_cost_per_person_aud"])
+    eff_lo = float(config["effect_size_low"])
+    eff_cen = float(config["effect_size_central"])
+    eff_hi = float(config["effect_size_high"])
+    grade = str(config.get("evidence_grade", "D"))
+
+    def _pv(eff: float) -> float:
+        ann_b = (cohort * cost_pp * eff) / 1e9
+        return round(compute_present_value([ann_b] * horizon_yr, schedule=OIA_DECLINING_SCHEDULE), 3)
+
+    pv_lo = _pv(eff_lo)
+    pv_cen = _pv(eff_cen)
+    pv_hi = _pv(eff_hi)
+    spans_zero = eff_lo < 0.0 < eff_hi
+    sign_label = "sign unknown" if (spans_zero or grade == "D") else ("positive" if eff_cen > 0 else "negative")
+
+    return {
+        "clause_unit": config.get("clause_unit", "unknown"),
+        "tags": sorted(tags),
+        "lifetime_horizon_years": horizon_yr,
+        "discount_schedule": "OIA_declining_over_30y",
+        "evidence_grade": grade,
+        "sign_label": sign_label,
+        "npv_oia_declining_low_b": pv_lo,
+        "npv_oia_declining_central_b": pv_cen,
+        "npv_oia_declining_high_b": pv_hi,
+        "included_in_10yr_headline": False,
+    }
+
+
+def _default_generic_reemployment() -> tuple[Band, Band]:
+    jf = assumption(
+        "generic_job_finding_yr1",
+        low=0.50,
+        central=0.65,
+        high=0.80,
+        unit="share",
+        expires="2028-06-30",
+        rationale="Default first-year re-employment rate when not supplied in synthetic template config.",
+        no_source_reason="Generic synthetic spending_change config has no sector-specific mobility survey.",
+    )
+    nilf = assumption(
+        "generic_nilf_share",
+        low=0.05,
+        central=0.10,
+        high=0.15,
+        unit="share",
+        expires="2028-06-30",
+        rationale="Default permanent labour-force exit share when not supplied in synthetic template config.",
+        no_source_reason="Generic synthetic spending_change config has no sector-specific exit study.",
+    )
+    return jf, nilf
+
+
+def evaluate_single_clause_spending(config: dict, *, template_id: str = "spending_change") -> dict:
+    """Execute a single-clause `spending_change` config on the shared core and blocks."""
+    s0_nom_b = [float(x) for x in config["baseline_s0_nom_b"]]
+    horizon = CORE_HORIZON_YEARS
+    if len(s0_nom_b) != horizon:
+        raise ValueError(f"baseline_s0_nom_b length {len(s0_nom_b)} != core horizon {horizon}")
+
+    cohort_spend_b = extract_central(config["cohort_participants"]) * extract_central(config["cohort_avg_cost_b"])
+    beh_sr = extract_central(config["behavioural_response_sr"])
+    beh_lr = extract_central(config["behavioural_response_lr"])
+    beh_path = compute_behavioural_ramp(beh_sr, beh_lr, horizon_years=horizon)
+
+    sp_ratio = extract_central(config["spillover_ratio"])
+    admin_cc = compute_compliance_cost(
+        extract_central(config.get("annual_assessments_count", 0.0)),
+        extract_central(config.get("admin_cost_per_assessment_aud", 0.0)),
+    )
+    trib_cc = compute_compliance_cost(
+        extract_central(config.get("tribunal_review_volume", 0.0)),
+        extract_central(config.get("tribunal_cost_per_case_aud", 0.0)),
+    )
+    annual_admin_trib_b = (admin_cc["direct_cost_aud"] + trib_cc["direct_cost_aud"]) / 1e9
+    delay_fail = extract_central(config.get("delivery_delay_failure_factor", 0.0))
+
+    ref_path: list[float] = []
+    sp_path: list[float] = []
+    exact_net_nom_series: list[float] = []
+    tot_deliv_nom = 0.0
+    for t in range(horizon):
+        gross_cut_t = cohort_spend_b * beh_path[t]
+        if gross_cut_t == 0.0 and annual_admin_trib_b == 0.0:
+            net_cut_t = 0.0
+        else:
+            deliv_t = gross_cut_t * delay_fail + annual_admin_trib_b
+            tot_deliv_nom += deliv_t
+            net_cut_t = gross_cut_t - deliv_t
+        sp_t = gross_cut_t * sp_ratio
+        ref_path.append(s0_nom_b[t] - net_cut_t)
+        sp_path.append(sp_t)
+        exact_net_nom_series.append(net_cut_t - sp_t)
+
+    if "job_finding_yr1" in config and "nilf_share" in config:
+        jf_val = extract_central(config["job_finding_yr1"])
+        nilf_val = extract_central(config["nilf_share"])
+    else:
+        jf_band, nilf_band = _default_generic_reemployment()
+        jf_val = extract_central(config["job_finding_yr1"]) if "job_finding_yr1" in config else jf_band.central
+        nilf_val = extract_central(config["nilf_share"]) if "nilf_share" in config else nilf_band.central
+
+    r_sh, u_sh, n_sh = build_reemployment_path(horizon, jf_val, nilf_val)
+    mc_draws = int(config.get("mc_draws", CORE_MC_DRAWS))
+    res = run_gni_bridge(
+        s0_nom_b=s0_nom_b,
+        reform_nom_b=ref_path,
+        spillover_nom_b=sp_path,
+        existing_residents=to_band(config["existing_residents"], "p"),
+        cpi=to_band(config["cpi"], "r"),
+        meb_rate=to_band(config["meb_rate"], "m"),
+        labour_share=to_band(config["labour_share"], "s"),
+        old_annual_wage_aud=to_band(config["old_annual_wage_aud"], "a"),
+        normal_turnover_rate=to_band(config["normal_turnover_rate"], "r"),
+        baseline_workforce=to_band(config["baseline_workforce"], "w"),
+        reemployed_share_by_year=r_sh,
+        unemployed_share_by_year=u_sh,
+        nilf_share_by_year=n_sh,
+        new_use_productivity_ratio=to_band(config["new_use_productivity_ratio"], "r"),
+        carer_penalty_rate=to_band(config["carer_penalty_rate"], "r"),
+        non_market_care_rate=to_band(config["non_market_care_rate"], "r"),
+        fiscal_closure=config["fiscal_closure"],
+        discount_rates=CORE_DISCOUNT_RATES,
+        mc_draws=mc_draws,
+    )
+
+    budget_out = dict(res["budget_impact"])
+    budget_central = dict(budget_out["central"])
+    budget_central["ten_year_net_nom_b"] = sum(exact_net_nom_series)
+    budget_out["central"] = budget_central
+
+    clause_gni = res["economic_impact"]["central"]["npv_real_7pct_b"]
+    clauses = [
+        {
+            "clause_unit": config.get("clause_id", "spending_change_clause"),
+            "budget_10yr_net_nom_b": budget_central["ten_year_net_nom_b"],
+            "gni_npv_7pct_central_b": clause_gni,
+            "gni_npv_7pct_mc": res["economic_impact"]["gni_npv_7pct_mc"],
+            "losers": [],
+        }
+    ]
+    inter_res = clause_gni - sum(c["gni_npv_7pct_central_b"] for c in clauses)
+
+    micro_diag: dict = {
+        "delivery_costs_10yr_nom_b": tot_deliv_nom,
+    }
+    if "means_test_schedule" in config and config["means_test_schedule"]:
+        micro_diag["emtr_and_notches"] = compute_emtr_and_notches(config["means_test_schedule"])
+    if "long_run_config" in config and config["long_run_config"]:
+        micro_diag["long_run_side_line"] = evaluate_long_run_side_line(config["long_run_config"])
+
+    return {
+        "template_id": template_id,
+        "horizon_years": horizon,
+        "discount_rates": list(CORE_DISCOUNT_RATES),
+        "flow_ids": [f"spending_change_{config.get('clause_id', 'default')}"],
+        "budget_impact": budget_out,
+        "economic_impact": res["economic_impact"],
+        "per_clause": {"clauses": clauses, "interaction_residual_gni_b": inter_res},
+        "micro_diagnostics": micro_diag,
+        "closures": res["closures"],
+    }
+
+
+def evaluate_spending_package(config: dict, *, template_id: str = "spending_change") -> dict:
+    """
+    General multi-clause `spending_change` runner on the shared core and building blocks
+    (`compliance_cost`, `discount`, `monte_carlo`, `per_clause`, `emtr_and_notches`).
+    All law-specific inputs are supplied via `config` from `packages/<name>/`.
+    """
+    horizon = CORE_HORIZON_YEARS
+    s0_nom_b = [float(x) for x in config["baseline_s0_nom_b"]]
+    clauses = config["clauses"]
+    disabled = set(config.get("disabled_clauses", []))
+    include_delivery = bool(config.get("include_delivery_costs", False))
+    if "base_payload" in config:
+        raise ValueError("Precomputed `base_payload` is forbidden; templates always compute their own results.")
+    package_metadata = config.get("package_metadata") or {}
+    forbidden_meta = {"budget_impact", "economic_impact", "closures"} & set(package_metadata.keys())
+    if forbidden_meta:
+        raise ValueError(f"`package_metadata` cannot supply precomputed results: {sorted(forbidden_meta)}")
+
+    sp_band = to_band(config["spillover_ratio"], "share_of_cth_saving")
+    sp_ratio = sp_band.central
+    sp_oat_key = str(config.get("spillover_oat_key", "spillover_ratio"))
+
+    delivery_inputs: dict[str, Band] = config.get("delivery_inputs", {}) if include_delivery else {}
+    if include_delivery and delivery_inputs:
+        admin_cc = compute_compliance_cost(
+            extract_central(delivery_inputs["annual_assessments_count"]),
+            extract_central(delivery_inputs["admin_cost_per_assessment_aud"]),
+        )
+        trib_cc = compute_compliance_cost(
+            extract_central(delivery_inputs["tribunal_review_volume"]),
+            extract_central(delivery_inputs["tribunal_cost_per_case_aud"]),
+        )
+        annual_admin_trib_b = (admin_cc["direct_cost_aud"] + trib_cc["direct_cost_aud"]) / 1e9
+        delay_failure_share = extract_central(delivery_inputs["delivery_delay_failure_factor"])
+    else:
+        annual_admin_trib_b = 0.0
+        delay_failure_share = 0.0
+
+    full_gross_by_year = [
+        sum(float(c["annual_nom_saving_b"][t]) for c in clauses)
+        for t in range(horizon)
+    ]
+
+    def _subset_paths(
+        disabled_set: set[str],
+        with_delivery: bool,
+        *,
+        clause_paths_override: dict[str, list[float]] | None = None,
+        cohort_mult: float = 1.0,
+    ) -> tuple[list[float], list[float], list[float], list[float]]:
+        gross_path: list[float] = []
+        net_cth_path: list[float] = []
+        deliv_path: list[float] = []
+        sp_path: list[float] = []
+        for t in range(horizon):
+            if clause_paths_override is not None:
+                gross_t = sum(
+                    float(clause_paths_override[c["clause_unit"]][t])
+                    for c in clauses
+                    if c["clause_unit"] not in disabled_set
+                )
+                active_base_t = sum(
+                    float(c["annual_nom_saving_b"][t])
+                    for c in clauses
+                    if c["clause_unit"] not in disabled_set
+                )
+            else:
+                active_base_t = sum(
+                    float(c["annual_nom_saving_b"][t])
+                    for c in clauses
+                    if c["clause_unit"] not in disabled_set
+                )
+                gross_t = active_base_t * cohort_mult
+            if with_delivery:
+                active_share_t = (
+                    active_base_t / full_gross_by_year[t]
+                    if full_gross_by_year[t] > 0.0
+                    else 0.0
+                )
+                deliv_t = gross_t * delay_failure_share + annual_admin_trib_b * active_share_t
+            else:
+                deliv_t = 0.0
+            net_cth_cut_t = gross_t - deliv_t
+            gross_path.append(gross_t)
+            net_cth_path.append(net_cth_cut_t)
+            deliv_path.append(deliv_t)
+            sp_path.append(gross_t * sp_ratio)
+        return gross_path, net_cth_path, deliv_path, sp_path
+
+    r_sh, u_sh, n_sh = build_reemployment_path(
+        horizon, extract_central(config["job_finding_yr1"]), extract_central(config["nilf_share"])
+    )
+    fc = config["fiscal_closure"]
+    mc_draws = int(config.get("mc_draws", CORE_MC_DRAWS))
+
+    b_res = to_band(config["existing_residents"], "p")
+    b_cpi = to_band(config["cpi"], "r")
+    b_meb = to_band(config["meb_rate"], "m")
+    b_lab = to_band(config["labour_share"], "s")
+    b_wage = to_band(config["old_annual_wage_aud"], "a")
+    b_turn = to_band(config["normal_turnover_rate"], "r")
+    b_wf = to_band(config["baseline_workforce"], "w")
+    b_prod = to_band(config["new_use_productivity_ratio"], "r")
+    b_car = to_band(config["carer_penalty_rate"], "r")
+    b_nmc = to_band(config["non_market_care_rate"], "r")
+    b_rb = to_band(config["real_borrowing_rate"], "r")
+    b_off = to_band(config["offshore_debt_share"], "s")
+    b_def = to_band(config["debt_deferral_years"], "y")
+
+    def _eval_subset(disabled_set: set[str], with_delivery: bool) -> tuple[dict, list[float]]:
+        _, net_cth_path, deliv_path, sp_path = _subset_paths(disabled_set, with_delivery)
+        ref_path = [round(s0_nom_b[t] - net_cth_path[t], 4) for t in range(horizon)]
+        sp_rounded = [round(sp_path[t], 4) for t in range(horizon)]
+
+        def _sp_oat(bound: str) -> tuple[list[float], list[float]]:
+            sp_v = sp_band.at(bound)
+            gross_p, net_p, _, _ = _subset_paths(disabled_set, with_delivery)
+            return (
+                [round(s0_nom_b[t] - net_p[t], 4) for t in range(horizon)],
+                [round(gross_p[t] * sp_v, 4) for t in range(horizon)],
+            )
+
+        res = run_gni_bridge(
+            s0_nom_b=s0_nom_b,
+            reform_nom_b=ref_path,
+            spillover_nom_b=sp_rounded,
+            existing_residents=b_res,
+            cpi=b_cpi,
+            meb_rate=b_meb,
+            labour_share=b_lab,
+            old_annual_wage_aud=b_wage,
+            normal_turnover_rate=b_turn,
+            baseline_workforce=b_wf,
+            reemployed_share_by_year=r_sh,
+            unemployed_share_by_year=u_sh,
+            nilf_share_by_year=n_sh,
+            new_use_productivity_ratio=b_prod,
+            carer_penalty_rate=b_car,
+            non_market_care_rate=b_nmc,
+            real_borrowing_rate=b_rb,
+            offshore_debt_share=b_off,
+            debt_deferral_years=b_def,
+            fiscal_closure=fc,
+            discount_rates=CORE_DISCOUNT_RATES,
+            extra_oat_bands={sp_oat_key: ("assumption", _sp_oat)},
+            mc_draws=mc_draws,
+        )
+        return res, deliv_path
+
+    # Always compute central & clause-fixed MC through the shared bridge
+    main_res, deliv_path_main = _eval_subset(disabled, include_delivery)
+    deliv_10yr_b = round(sum(deliv_path_main), 4)
+    central_gni = main_res["economic_impact"]["gni_npv_7pct_mc"]["central"]
+    mc_clause_fixed = dict(main_res["economic_impact"]["gni_npv_7pct_mc"])
+
+    # Joint Monte Carlo & OAT via shared `core.blocks.monte_carlo`
+    clause_bands_raw: dict = config.get("clause_bands") or {}
+    clause_bands: dict[str, Band] = {k: to_band(v, "clause_input") for k, v in clause_bands_raw.items()}
+    clause_recompute_fn = config.get("clause_saving_recompute_fn")
+    use_clause_bands = bool(clause_bands and callable(clause_recompute_fn))
+
+    dc_in = config.get("declared_correlations", {})
+    rho_sc = extract_central(dc_in.get("spillover_carer", 0.0))
+    rho_cs = extract_central(dc_in.get("cohort_spillover", 0.0))
+    declared_corr = {"spillover_carer": rho_sc, "cohort_spillover": rho_cs}
+
+    mc_bands: dict[str, Band] = {
+        "meb_rate": b_meb,
+        "new_use_productivity_ratio": b_prod,
+        "carer_penalty_rate": b_car,
+        "labour_share": b_lab,
+        "normal_turnover_rate": b_turn,
+        "real_borrowing_rate": b_rb,
+        "offshore_debt_share": b_off,
+        "debt_deferral_years": b_def,
+        sp_oat_key: sp_band,
+    }
+    corr_map: dict[tuple[str, str], float] = {}
+    if rho_sc != 0.0:
+        corr_map[(sp_oat_key, "carer_penalty_rate")] = rho_sc
+
+    if use_clause_bands:
+        for k, b in clause_bands.items():
+            mc_bands[k] = b
+    else:
+        coh_band = to_band(config.get("cohort_response_multiplier", 1.0), "multiplier")
+        mc_bands["cohort_response_multiplier"] = coh_band
+        if rho_cs != 0.0:
+            corr_map[("cohort_response_multiplier", sp_oat_key)] = rho_cs
+
+    def _make_mc_evaluator(disabled_set: set[str]):
+        def _eval_draw(d: dict[str, float]) -> float:
+            if use_clause_bands:
+                c_draws = {k: d[k] for k in clause_bands}
+                c_paths = clause_recompute_fn(c_draws)
+                gross_d, net_cth_d, _, _ = _subset_paths(
+                    disabled_set, include_delivery, clause_paths_override=c_paths
+                )
+            else:
+                gross_d, net_cth_d, _, _ = _subset_paths(
+                    disabled_set, include_delivery, cohort_mult=d["cohort_response_multiplier"]
+                )
+            sp_d = d[sp_oat_key]
+            sp_path_d = [gross_d[t] * sp_d for t in range(horizon)]
+            ref_path_d = [s0_nom_b[t] - net_cth_d[t] for t in range(horizon)]
+            pt = _evaluate_bridge_point(
+                s0_nom_b=s0_nom_b,
+                reform_nom_b=ref_path_d,
+                spillover_nom_b=sp_path_d,
+                existing_residents=b_res.central,
+                cpi=b_cpi.central,
+                meb_rate=d["meb_rate"],
+                labour_share=d["labour_share"],
+                old_annual_wage_aud=b_wage.central,
+                normal_turnover_rate=d["normal_turnover_rate"],
+                baseline_workforce=b_wf.central,
+                reemployed_share_by_year=r_sh,
+                unemployed_share_by_year=u_sh,
+                nilf_share_by_year=n_sh,
+                new_use_productivity_ratio=d["new_use_productivity_ratio"],
+                carer_penalty_rate=d["carer_penalty_rate"],
+                non_market_care_rate=b_nmc.central,
+                tax_cut_share=float(fc["tax_cut_share"]),
+                debt_repay_share=float(fc["debt_repay_share"]),
+                real_borrowing_rate=d["real_borrowing_rate"],
+                offshore_debt_share=d["offshore_debt_share"],
+                debt_deferral_years=d["debt_deferral_years"],
+                discount_rates=CORE_DISCOUNT_RATES,
+            )
+            return pt["npv_real_7pct_b"]
+
+        return _eval_draw
+
+    mc_full = run_monte_carlo(
+        mc_bands,
+        _make_mc_evaluator(disabled),
+        correlations=corr_map or None,
+        draws=mc_draws,
+        seed=CORE_MC_SEED,
+        stability_seeds=(101, 202),
+    )
+
+    ei = main_res["economic_impact"]
+    ei["gni_npv_7pct_mc_clause_fixed"] = mc_clause_fixed
+    ei["gni_npv_7pct_mc_uncorrelated"] = monte_carlo_summary(mc_full["uncorrelated_draws"], central_gni)
+    ei["gni_npv_7pct_mc_correlated"] = monte_carlo_summary(mc_full["correlated_draws"], central_gni)
+    ei["declared_correlations_used"] = declared_corr
+    ei["seed_stability"] = mc_full["seed_stability"]
+    ei["zero_swing_or_unsampled"] = mc_full["zero_swing_or_unsampled"]
+    if use_clause_bands:
+        ei["gni_npv_7pct_mc"] = ei["gni_npv_7pct_mc_uncorrelated"]
+        ei["sampled_clause_bands"] = {k: b.to_dict() for k, b in clause_bands.items()}
+        ei["uncertainty_by_input"] = mc_full["uncertainty_by_input"]
+        ei["assumption_variance_share_pct"] = round(
+            sum(r["variance_share_pct"] for r in mc_full["uncertainty_by_input"] if r["kind"] == "assumption"),
+            1,
+        )
+
+    # Leave-one-out per-clause table via shared `core.blocks.per_clause`
+    if not disabled:
+        tot_bud = main_res["budget_impact"]["central"]["ten_year_net_nom_b"]
+
+        def _loo_central(dis_set: set[str]) -> tuple[float, float]:
+            if not dis_set:
+                return (tot_bud, central_gni)
+            wo_res, _ = _eval_subset(dis_set, include_delivery)
+            return (
+                wo_res["budget_impact"]["central"]["ten_year_net_nom_b"],
+                wo_res["economic_impact"]["gni_npv_7pct_mc"]["central"],
+            )
+
+        def _loo_mc_draws(dis_set: set[str]) -> list[float]:
+            if not dis_set:
+                return mc_full["correlated_draws"]
+            sub_mc = run_monte_carlo(
+                mc_bands,
+                _make_mc_evaluator(dis_set),
+                correlations=corr_map or None,
+                draws=mc_draws,
+                seed=CORE_MC_SEED,
+                stability_seeds=None,
+            )
+            return sub_mc["correlated_draws"]
+
+        per_clause_out = run_per_clause_loo(clauses, _loo_central, evaluate_mc_draws=_loo_mc_draws)
+    else:
+        per_clause_out = {"clauses": [], "interaction_residual_gni_b": round(central_gni, 3)}
+
+    # Named cumulative delivery reconciliation step using shared `core.blocks.discount`
+    deliv_step = None
+    if include_delivery:
+        no_deliv_res, _ = _eval_subset(disabled, False)
+        base_gni = no_deliv_res["economic_impact"]["gni_npv_7pct_mc"]["central"]
+        delta_b = round(central_gni - base_gni, 3)
+        cpi_c = b_cpi.central
+        meb_c = b_meb.central
+        r_b = b_rb.central
+        off_sh = b_off.central
+        defer_yr = b_def.central
+        _, r_cen, _ = CORE_DISCOUNT_RATES
+        defer_fac = (1.0 + r_b) ** defer_yr / ((1.0 + r_cen) ** defer_yr)
+        deliv_cfs: list[float] = []
+        cum_deliv_real = 0.0
+        for t in range(horizon):
+            d_real = deliv_path_main[t] / ((1.0 + cpi_c) ** t)
+            cum_deliv_real += d_real
+            deliv_cfs.append(-(meb_c * d_real * defer_fac + cum_deliv_real * r_b * off_sh))
+        approx_pv = compute_present_value(deliv_cfs, rate=r_cen)
+        residual_b = round(delta_b - approx_pv, 3)
+        deliv_step = {
+            "step": "delivery_costs_admin_tribunal_delay",
+            "from_npv7_b": base_gni,
+            "to_npv7_b": central_gni,
+            "delta_b": delta_b,
+            "independent_direct_fiscal_pv_b": round(approx_pv, 3),
+            "residual_b": residual_b,
+        }
+
+    micro_diag: dict = {
+        "delivery_costs_10yr_nom_b": deliv_10yr_b,
+        "delivery_inputs_provenance": {
+            k: (v.to_dict() if isinstance(v, Band) else v) for k, v in delivery_inputs.items()
+        },
+        "delivery_reconciliation_step": deliv_step,
+    }
+    if "delivery_allocation_note" in config:
+        micro_diag["delivery_allocation_note"] = config["delivery_allocation_note"]
+
+    mt_cfg = config.get("means_test_schedule")
+    if isinstance(mt_cfg, dict) and mt_cfg:
+        emtr_out = compute_emtr_and_notches(mt_cfg)
+        for meta_k in ("rule_source", "non_exempt_plan_share", "household_income_distribution_note"):
+            if meta_k in mt_cfg:
+                emtr_out[meta_k] = mt_cfg[meta_k]
+        if "sensitivity_support_spending_aud" in mt_cfg:
+            sens_key = str(mt_cfg.get("sensitivity_key", "sensitivity"))
+            emtr_out[sens_key] = compute_emtr_and_notches(
+                {**mt_cfg, "support_spending_aud": mt_cfg["sensitivity_support_spending_aud"]}
+            )
+        micro_diag[str(mt_cfg.get("output_key", "emtr_and_notches"))] = emtr_out
+
+    lr_cfg = config.get("long_run_config")
+    if isinstance(lr_cfg, dict) and lr_cfg:
+        micro_diag[str(lr_cfg.get("output_key", "long_run_side_line"))] = evaluate_long_run_side_line(lr_cfg)
+
+    unified = dict(package_metadata) if isinstance(package_metadata, dict) else {}
+    unified.update(
+        {
+            "template_id": template_id,
+            "horizon_years": horizon,
+            "discount_rates": list(CORE_DISCOUNT_RATES),
+            "flow_ids": [c.get("id", c["clause_unit"]) for c in clauses if c["clause_unit"] not in disabled],
+            "budget_impact": main_res["budget_impact"],
+            "economic_impact": ei,
+            "per_clause": per_clause_out,
+            "micro_diagnostics": micro_diag,
+            "closures": main_res["closures"],
+        }
+    )
+    return unified

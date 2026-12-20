@@ -17,7 +17,8 @@ Theory reference:
 from __future__ import annotations
 
 from core.band import Band
-from core.templates.base import InputSpec
+from core.blocks import check_non_negative, extract_central
+from core.blocks import InputSpec
 
 BLOCK_ID = "pass_through"
 
@@ -45,4 +46,21 @@ def compute_pass_through(
     demand_elasticity: float | Band | None = None,
 ) -> dict:
     """Emit 0%/50%/100% pass-through sensitivities plus optional elasticity-implied central incidence."""
-    raise NotImplementedError("Run 3a interface only — implemented in Run 3b")
+    g = check_non_negative(extract_central(gross_price_change), "gross_price_change")
+    sens = {
+        "0%": {"consumer_benefit": 0.0, "producer_retained": g, "consumer_benefit_b": 0.0, "producer_retained_b": g},
+        "50%": {"consumer_benefit": 0.5 * g, "producer_retained": 0.5 * g, "consumer_benefit_b": 0.5 * g, "producer_retained_b": 0.5 * g},
+        "100%": {"consumer_benefit": g, "producer_retained": 0.0, "consumer_benefit_b": g, "producer_retained_b": 0.0},
+    }
+    out: dict = {"sensitivities": sens}
+    if supply_elasticity is not None and demand_elasticity is not None:
+        es = check_non_negative(extract_central(supply_elasticity), "supply_elasticity")
+        ed = check_non_negative(extract_central(demand_elasticity), "demand_elasticity")
+        denom = es + ed
+        p_imp = (es / denom) if denom > 0.0 else 0.5
+        out["implied_consumer_share"] = p_imp
+        out["implied_central"] = {
+            "consumer_benefit": p_imp * g,
+            "producer_retained": (1.0 - p_imp) * g,
+        }
+    return out

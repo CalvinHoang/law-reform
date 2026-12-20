@@ -13,7 +13,8 @@ Theory reference:
 from __future__ import annotations
 
 from core.band import Band
-from core.templates.base import InputSpec
+from core.blocks import check_non_negative, check_share_unit, extract_central
+from core.blocks import InputSpec
 
 BLOCK_ID = "rationing_cost"
 
@@ -41,9 +42,20 @@ def compute_rationing_cost(
     rationing_cost_share: float | Band,
 ) -> float:
     """Compute non-price rationing DWL under a binding price cap; raises if cap_gap > 0 and rationing_cost_share <= 0."""
-    raise NotImplementedError("Run 3a interface only — implemented in Run 3b")
+    gap = check_share_unit(extract_central(cap_gap), "cap_gap", allow_one=True)
+    mkt = check_non_negative(extract_central(market_value), "market_value")
+    rsh = check_share_unit(extract_central(rationing_cost_share), "rationing_cost_share", allow_one=True)
+    if gap > 0.0 and rsh <= 0.0:
+        raise ValueError("M9 violation: binding price cap requires positive rationing_cost_share (queues/quality DWL)")
+    if gap == 0.0:
+        return 0.0
+    return (gap * mkt) * rsh
 
 
 def compute_capitalised_value(capitalised_value_b: float | Band) -> dict[str, float | bool]:
     """Return loser buyout sizing record with `included_in_annual_gni=False` (M9)."""
-    raise NotImplementedError("Run 3a interface only — implemented in Run 3b")
+    val = check_non_negative(extract_central(capitalised_value_b), "capitalised_value_b")
+    return {
+        "capitalised_buyout_sizing_b": val,
+        "included_in_annual_gni": False,
+    }

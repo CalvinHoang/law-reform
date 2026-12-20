@@ -16,7 +16,8 @@ Theory reference:
 from __future__ import annotations
 
 from core.band import Band
-from core.templates.base import InputSpec
+from core.blocks import check_non_negative, check_share_unit, extract_central
+from core.blocks import InputSpec
 
 BLOCK_ID = "rent_split"
 
@@ -45,4 +46,23 @@ def compute_rent_split(
     dissipation_share: float | Band,
 ) -> dict[str, float]:
     """Split a price wedge into resource_saving, dissipated_rent_gain, and undissipated_rent_transfer."""
-    raise NotImplementedError("Run 3a interface only — implemented in Run 3b")
+    w = check_share_unit(extract_central(wedge), "wedge", allow_one=True)
+    m = check_non_negative(extract_central(market_value), "market_value")
+    r = check_share_unit(extract_central(rent_share), "rent_share", allow_one=True)
+    d = extract_central(dissipation_share)
+    if r > 0.0:
+        check_share_unit(d, "rent_dissipation_share", allow_one=False)
+    else:
+        check_share_unit(d, "rent_dissipation_share", allow_one=True)
+
+    gross = w * m
+    resource_saving = (1.0 - r) * gross
+    rent_rect = r * gross
+    dissipated = d * rent_rect
+    undissipated = (1.0 - d) * rent_rect
+    return {
+        "gross_wedge_value": gross,
+        "resource_saving": resource_saving,
+        "dissipated_rent_gain": dissipated,
+        "undissipated_rent_transfer": undissipated,
+    }

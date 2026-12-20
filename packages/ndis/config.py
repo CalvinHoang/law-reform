@@ -12,12 +12,14 @@ import re
 from pathlib import Path
 
 from core.band import Band
+from core.blocks import AUD_PER_BILLION, PERCENT_SCALE, to_band
 from core.data_entry import assumption, derive, get
 from core.templates.base import validate_config_provenance
 from core.templates.spending_change import run_spending_change
 from packages.ndis.bridge_model import build_ndis_model_output
 
 ROOT = Path(__file__).resolve().parents[2]
+CLAUSE_SAVING_FUNCS: frozenset[str] = frozenset()
 
 NDIS_LOSER_MAP: dict[str, list[dict]] = {
     "Schedule 1": [{"group": "Mild/moderate developmental-delay entrants", "class": "can_adjust"}],
@@ -165,12 +167,12 @@ def parse_means_test_rule_section6() -> dict:
         return float(s.replace(",", ""))
 
     taper_start = _num(b2.group("lo"))
-    rate_b2_end = _num(b2.group("rate")) / 100.0
+    rate_b2_end = _num(b2.group("rate")) / PERCENT_SCALE
     cap_b2 = _num(b2.group("cap"))
 
-    inc_b3, rate_b3, cap_b3 = _num(b3.group("lo")), _num(b3.group("rate")) / 100.0, _num(b3.group("cap"))
-    inc_b4, rate_b4, cap_b4 = _num(b4.group("lo")), _num(b4.group("rate")) / 100.0, _num(b4.group("cap"))
-    inc_b5, rate_b5, cap_b5 = _num(b5.group("lo")), _num(b5.group("rate")) / 100.0, _num(b5.group("cap"))
+    inc_b3, rate_b3, cap_b3 = _num(b3.group("lo")), _num(b3.group("rate")) / PERCENT_SCALE, _num(b3.group("cap"))
+    inc_b4, rate_b4, cap_b4 = _num(b4.group("lo")), _num(b4.group("rate")) / PERCENT_SCALE, _num(b4.group("cap"))
+    inc_b5, rate_b5, cap_b5 = _num(b5.group("lo")), _num(b5.group("rate")) / PERCENT_SCALE, _num(b5.group("cap"))
 
     return {
         "rule_source": "reforms/package/01_rule_means_testing_2027.md (Section 6)",
@@ -264,11 +266,13 @@ def build_ndis_spending_change_config(
         ),
     )
     rule_s6 = parse_means_test_rule_section6()
-    non_sil_avg_aud = float(src["non_sil_avg_payment_aud"]["central"])
+    non_sil_avg_band = to_band(src["non_sil_avg_payment_aud"], "AUD")
+    non_sil_avg_aud = non_sil_avg_band.central
+    non_exempt_spend_aud = derive("multiply", [non_sil_avg_band, non_exempt_plan_share], unit="AUD").central
     means_test_cfg = {
         "output_key": "emtr_and_notches_schedule_2",
         "base_income_tax_mtr": base_mtr.central,
-        "support_spending_aud": non_sil_avg_aud * non_exempt_plan_share.central,
+        "support_spending_aud": non_exempt_spend_aud,
         "sensitivity_support_spending_aud": non_sil_avg_aud,
         "sensitivity_key": "full_non_sil_plan_sensitivity",
         "taper_start_aud": rule_s6["taper_start_aud"],
@@ -288,14 +292,15 @@ def build_ndis_spending_change_config(
 
     # Schedule 1 >30y OIA declining long-run side line
     s1_rec = next((m for m in reg if m["clause_unit"] == "Schedule 1"), None)
-    s1_cohort = float(src["dev_delay_total_participants"]["central"])
-    s1_exit_resp = float(ass["sch1_exit_response"]["central"])
-    s1_cohort_spend_b = (
-        float(s1_rec["fy26_steady_saving_b"]["central"]) / s1_exit_resp
-        if s1_rec and s1_exit_resp > 0.0
-        else 0.0
-    )
-    s1_cost_pp = (s1_cohort_spend_b * 1e9) / s1_cohort if s1_cohort > 0.0 else 0.0
+    s1_cohort_band = to_band(src["dev_delay_total_participants"], "persons")
+    s1_exit_resp_band = to_band(ass["sch1_exit_response"], "share")
+    s1_cohort = s1_cohort_band.central
+    if s1_rec and s1_exit_resp_band.central > 0.0 and s1_cohort > 0.0:
+        s1_steady_band = to_band(s1_rec["fy26_steady_saving_b"], "AUD_billions")
+        s1_cohort_spend_band = derive("divide", [s1_steady_band, s1_exit_resp_band], unit="AUD_billions")
+        s1_cost_pp = derive("divide", [s1_cohort_spend_band, s1_cohort_band], unit="AUD_billions_per_person").central * AUD_PER_BILLION
+    else:
+        s1_cost_pp = 0.0
     lr_horizon = assumption(
         "s1_lifetime_horizon_years",
         low=40.0,
@@ -342,18 +347,19 @@ def build_ndis_spending_change_config(
 
     delivery_inputs = load_ndis_delivery_inputs() if include_delivery_costs else {}
 
-    # Pass ONLY non-computed metadata (never budget_impact, economic_impact, or closures)
+    # Pass ONLY non-computed JSON-serializable metadata (never budget_impact, economic_impact, closures, or callables)
     package_metadata = {
         k: v
         for k, v in base_out.items()
-        if k not in {"budget_impact", "economic_impact", "closures"}
+        if k not in {"budget_impact", "economic_impact", "closures", "clause_bands", "clause_saving_recompute_fn"}
     }
 
     return {
-        "mode": "multi_clause",
         "package_metadata": package_metadata,
         "baseline_s0_nom_b": base_out["baseline_s0_nom_b"],
         "clauses": clauses,
+        "clause_bands": base_out["clause_bands"],
+        "clause_saving_recompute_fn": base_out["clause_saving_recompute_fn"],
         "disabled_clauses": list(disabled_clauses or []),
         "include_delivery_costs": include_delivery_costs,
         "delivery_inputs": delivery_inputs,

@@ -16,7 +16,8 @@ Theory reference:
 
 from __future__ import annotations
 
-from core.templates.base import InputSpec
+from core.blocks import check_share_unit
+from core.blocks import InputSpec
 
 BLOCK_ID = "discount"
 
@@ -53,4 +54,20 @@ def compute_present_value(
     schedule: tuple[tuple[int, float], ...] | None = None,
 ) -> float:
     """Compute exact unrounded present value under either a flat rate or a declining schedule."""
-    raise NotImplementedError("Run 3a interface only — implemented in Run 3b")
+    if (rate is None) == (schedule is None):
+        raise ValueError("Specify exactly one of `rate` or `schedule` in compute_present_value")
+
+    if rate is not None:
+        r = check_share_unit(float(rate), "rate", allow_one=False)
+        return sum(float(cf) / ((1.0 + r) ** (t + 1)) for t, cf in enumerate(flows))
+
+    assert schedule is not None
+    pv = 0.0
+    cum_df = 1.0
+    for idx, cf in enumerate(flows):
+        yr = idx + 1
+        r_t = next(r for max_yr, r in schedule if yr <= max_yr)
+        check_share_unit(float(r_t), f"schedule[{yr}]", allow_one=False)
+        cum_df /= 1.0 + float(r_t)
+        pv += float(cf) * cum_df
+    return pv

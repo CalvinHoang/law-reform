@@ -16,7 +16,7 @@ Theory reference:
 from __future__ import annotations
 
 from core.band import Band
-from core.templates.base import InputSpec
+from core.blocks import InputSpec
 
 BLOCK_ID = "additionality"
 

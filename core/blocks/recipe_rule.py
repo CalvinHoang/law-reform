@@ -59,6 +59,15 @@ def _is_unit_conversion_binop(node: ast.BinOp) -> bool:
     return False
 
 
+def _is_path_join(node: ast.BinOp) -> bool:
+    """Permit pathlib `Path / 'segment'` joins (right operand is a string literal)."""
+    return (
+        isinstance(node.op, ast.Div)
+        and isinstance(node.right, ast.Constant)
+        and isinstance(node.right.value, str)
+    )
+
+
 def _call_name(node: ast.Call) -> str | None:
     if isinstance(node.func, ast.Name):
         return node.func.id
@@ -155,7 +164,7 @@ def check_recipe_rule(
             if isinstance(node, ast.BinOp) and isinstance(node.op, FORBIDDEN_ARITH_OPS):
                 if id(node) in in_clause_func_ids or id(node) in in_derive_ids:
                     continue
-                if _is_unit_conversion_binop(node):
+                if _is_unit_conversion_binop(node) or _is_path_join(node):
                     continue
                 violations.append(
                     f"Line {node.lineno}: arithmetic operator {type(node.op).__name__} outside core.derive() or registered clause-saving function"

@@ -227,23 +227,24 @@ Every concept above is applied in exactly one or two places: a template’s calc
 | Concept | Old code | Where it is applied | Type | Run |
 | --- | --- | --- | --- | --- |
 | MEB on the net saving; fiscal closure; debt valuation | M7 | Shared core (`gni_bridge`) | Calculation | Done |
-| Two outputs (Budget vs GNI) | — | Every template’s outputs | Calculation | Done |
-| Short-run vs long-run responses | M2 | Template input contract | Calculation + test | 2 |
-| Pass-through 0/50/100% | M3 | Price-related templates | Calculation + test | 2 |
-| Distributions, not averages | M4 | Ranges and material-assumption flag | Reporting | 2 |
-| Rents, dissipation, implicit taxes | M8 | `entry_barrier` | Calculation + test | 2 |
-| Capitalisation, price caps and rationing | M9 | `entry_barrier` | Calculation + test | 2 |
-| Effective marginal tax rates and notches | C1 | `spending_change` (means tests) | Calculation + test | 2 |
-| Delivery costs (admin, review, delay) | — | `spending_change` | Calculation + test | 2 |
-| Evidence grades | — | Uncertainty table | Flag | 2 |
-| Long-run line (early intervention, human capital) | — | Side output beside headline | Reporting | 2 |
+| Two outputs (Budget vs GNI) | — | `core/gni_bridge.py` + every recipe’s outputs | Calculation | Done |
+| Short-run vs long-run responses | M2 | `core/blocks/behavioural_ramp.py` + recipe input contracts | Calculation + test | 2, 3b |
+| Pass-through 0/50/100% | M3 | `core/blocks/pass_through.py` (used by `entry_barrier`, `tax_change`) | Calculation + test | 2, 3b |
+| Distributions, not averages | M4 | `core/blocks/monte_carlo.py` (joint MC, OAT, material-assumption flag) | Calculation + reporting | 2, 3b |
+| Rents, dissipation, implicit taxes | M8 | `core/blocks/harberger_dwl.py` + `core/blocks/rent_split.py` (`entry_barrier`) | Calculation + test | 2, 3b |
+| Capitalisation, price caps and rationing | M9 | `core/blocks/rationing_cost.py` (`entry_barrier`) | Calculation + test | 2, 3b |
+| Effective marginal tax rates and notches | C1 | `core/blocks/emtr_and_notches.py` (`spending_change`, `transfer_change`) | Calculation + test | 2, 3b |
+| Delivery costs (admin, review, delay) | M7 | `core/blocks/compliance_cost.py` (`spending_change`, `compliance_burden`, `tax_change`, `transfer_change`) | Calculation + test | 2, 3b |
+| Discounting (flat 3/7/10% & OIA declining >30y) | — | `core/blocks/discount.py` (shared across all recipes; independent check in `policy_validator.py`) | Calculation + test | 3b |
+| Evidence grades | — | Uncertainty table (`core/blocks/monte_carlo.py` + `core/templates/base.py`) | Flag | 2 |
+| Long-run line (early intervention, human capital) | — | `core/blocks/discount.py` OIA declining schedule (side output beside headline) | Reporting | 2, 3b |
 | Comparative institutions | M1 | Reviewer checklist | Judgement | 2 |
 | Gaming (cream-skimming, upcoding, hold-up) | M5 | Reviewer checklist | Judgement | 2 |
 | Firm responses, thin markets | — | Checklist (Run 2); `entry_barrier` flag (Run 4) | Judgement, then flag | 2, 4 |
-| Additionality | M9 | `tax_change` | Calculation + test | 3 |
+| Additionality | M9 | `core/blocks/additionality.py` (`tax_change`) | Calculation + test | 3c |
 | Per-unit vs proportional charges | M9 | `population_labour` | Calculation + test | 3 |
-| Touchpoints | D3 | `compliance_burden` | Calculation + test | 3 |
-| Losers and compensation modules | M6 | Per-clause table and module ledger | Calculation | 2, 4 |
+| Touchpoints | D3 | `core/blocks/compliance_cost.py` (`compliance_burden`) | Calculation + test | 3b, 3c |
+| Losers and compensation modules | M6 | `core/blocks/per_clause.py` (per-clause LOO table) and module ledger | Calculation | 2, 3b, 4 |
 | Non-market outcomes | C2 | Reported beside headline | Reporting | Done |
 | Supply capacity | C3 | Template input and checklist | Calculation + judgement | 2–3 |
 | Capture, discretion creep | D1, D2 | Bill-text extraction plus checklist | Judgement | 5 |

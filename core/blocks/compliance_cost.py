@@ -24,7 +24,8 @@ Theory reference:
 from __future__ import annotations
 
 from core.band import Band
-from core.templates.base import InputSpec
+from core.blocks import check_non_negative, check_share_unit, extract_central
+from core.blocks import InputSpec
 
 BLOCK_ID = "compliance_cost"
 
@@ -64,4 +65,30 @@ def compute_compliance_cost(
     touchpoints_after: float | Band = 0.0,
 ) -> dict[str, float]:
     """Compute direct compliance/delivery cost, delay leakage, MEB-inclusive social cost, and D3 touchpoint delta."""
-    raise NotImplementedError("Run 3a interface only — implemented in Run 3b")
+    vol = check_non_negative(extract_central(volume_or_affected), "volume_or_affected")
+    uc = check_non_negative(extract_central(unit_cost_or_hours), "unit_cost_or_hours")
+    freq = check_non_negative(extract_central(frequency_per_year), "frequency_per_year")
+    delay = check_share_unit(extract_central(delay_failure_share), "delay_failure_share", allow_one=True)
+    gross = check_non_negative(extract_central(gross_saving_aud), "gross_saving_aud")
+    meb = check_non_negative(extract_central(meb_rate), "meb_rate")
+    tp_b = check_non_negative(extract_central(touchpoints_before), "touchpoints_before")
+    tp_a = check_non_negative(extract_central(touchpoints_after), "touchpoints_after")
+
+    if hourly_wage_aud is not None:
+        wage = check_non_negative(extract_central(hourly_wage_aud), "hourly_wage_aud")
+        direct = vol * freq * uc * wage
+    else:
+        direct = vol * freq * uc
+
+    leakage = gross * delay
+    total = direct + leakage
+    social_with_meb = total * (1.0 + meb)
+    return {
+        "direct_cost_aud": direct,
+        "leakage_aud": leakage,
+        "total_cost_aud": total,
+        "social_cost_with_meb_aud": social_with_meb,
+        "touchpoints_before": tp_b,
+        "touchpoints_after": tp_a,
+        "touchpoints_delta": tp_a - tp_b,
+    }

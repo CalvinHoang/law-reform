@@ -16,7 +16,8 @@ Theory reference:
 
 from __future__ import annotations
 
-from core.templates.base import InputSpec
+from core.blocks import check_non_negative, check_share_unit
+from core.blocks import InputSpec
 
 BLOCK_ID = "emtr_and_notches"
 
@@ -41,4 +42,58 @@ MUTATION_TEST_MAP: dict[str, list[str]] = {
 
 def compute_emtr_and_notches(means_test_schedule: dict) -> dict:
     """Compute EMTRs and discrete notches for any income-taper or co-payment-on-spending schedule."""
-    raise NotImplementedError("Run 3a interface only — implemented in Run 3b")
+    base_mtr = check_share_unit(float(means_test_schedule["base_income_tax_mtr"]), "base_income_tax_mtr")
+    taper_rate = check_share_unit(float(means_test_schedule["taper_rate"]), "taper_rate")
+    taper_start = check_non_negative(float(means_test_schedule["taper_start_aud"]), "taper_start_aud")
+    taper_end = check_non_negative(float(means_test_schedule.get("taper_end_aud", taper_start + 1.0)), "taper_end_aud")
+    notches = means_test_schedule.get("cliff_notches", [])
+    has_spending = "support_spending_aud" in means_test_schedule and means_test_schedule["support_spending_aud"] is not None
+
+    if has_spending:
+        spending = check_non_negative(float(means_test_schedule["support_spending_aud"]), "support_spending_aud")
+        band_width = taper_end - taper_start
+        taper_cap = means_test_schedule.get("taper_band_cap_aud")
+        end_copay = taper_rate * spending
+        if taper_cap is not None and end_copay > float(taper_cap):
+            end_copay = float(taper_cap)
+        extra_mtr = (end_copay / band_width) if band_width > 0.0 else 0.0
+        max_emtr = base_mtr + extra_mtr
+
+        notch_incomes: list[float] = []
+        notch_drops: list[float] = []
+        for n in notches:
+            if "prev_rate" in n and "new_rate" in n:
+                prev_c = check_share_unit(float(n["prev_rate"]), "prev_rate") * spending
+                if n.get("prev_cap_aud") is not None and prev_c > float(n["prev_cap_aud"]):
+                    prev_c = float(n["prev_cap_aud"])
+                new_c = check_share_unit(float(n["new_rate"]), "new_rate") * spending
+                if n.get("new_cap_aud") is not None and new_c > float(n["new_cap_aud"]):
+                    new_c = float(n["new_cap_aud"])
+                drop = new_c - prev_c
+            else:
+                drop = float(n.get("benefit_drop_aud", 0.0))
+            if drop > 0.0:
+                notch_incomes.append(float(n["income_aud"]))
+                notch_drops.append(round(drop, 2))
+        max_drop = max(notch_drops, default=0.0)
+        return {
+            "base_income_tax_mtr": base_mtr,
+            "support_spending_aud": round(spending, 2),
+            "taper_band_aud": [taper_start, taper_end],
+            "extra_emtr_from_taper": round(extra_mtr, 6),
+            "max_continuous_emtr": round(max_emtr, 6),
+            "notch_incomes_aud": notch_incomes,
+            "notch_drops_aud": notch_drops,
+            "max_notch_drop_aud": max_drop,
+        }
+
+    max_emtr = base_mtr + taper_rate if taper_end > taper_start else base_mtr
+    notch_incomes = [float(n["income_aud"]) for n in notches if float(n.get("benefit_drop_aud", 0.0)) > 0.0]
+    max_drop = max((float(n.get("benefit_drop_aud", 0.0)) for n in notches), default=0.0)
+    return {
+        "base_income_tax_mtr": base_mtr,
+        "taper_band_aud": [taper_start, taper_end],
+        "max_continuous_emtr": max_emtr,
+        "notch_incomes_aud": notch_incomes,
+        "max_notch_drop_aud": max_drop,
+    }

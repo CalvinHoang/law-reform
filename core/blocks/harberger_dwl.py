@@ -17,7 +17,8 @@ Unit checks:
 from __future__ import annotations
 
 from core.band import Band
-from core.templates.base import InputSpec
+from core.blocks import check_non_negative, check_share_unit, extract_central
+from core.blocks import InputSpec
 
 BLOCK_ID = "harberger_dwl"
 
@@ -46,4 +47,17 @@ def compute_harberger_dwl(
     market_value: float | Band,
 ) -> float:
     """Compute Harberger triangle DWL = 0.5 * elasticity * wedge**2 * market_value."""
-    raise NotImplementedError("Run 3a interface only — implemented in Run 3b")
+    e = check_non_negative(extract_central(elasticity), "elasticity")
+    w = check_share_unit(extract_central(wedge), "wedge", allow_one=True)
+    m = check_non_negative(extract_central(market_value), "market_value")
+    return 0.5 * e * (w ** 2) * m
+
+
+def compute_quantity_change_pct(
+    elasticity: float | Band,
+    wedge: float | Band,
+) -> float:
+    """Compute proportional quantity response delta_Q / Q = elasticity * wedge."""
+    e = check_non_negative(extract_central(elasticity), "elasticity")
+    w = check_share_unit(extract_central(wedge), "wedge", allow_one=True)
+    return e * w

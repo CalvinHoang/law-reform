@@ -25,18 +25,18 @@ import random
 from pathlib import Path
 
 from core import (
+    Band,
     assumption,
     band_from_bounds,
-    build_reemployment_path,
     convention,
     derive,
     get,
-    run_gni_bridge,
 )
 from core.clause_map import parse_bill_clauses, verify_clause_map
 
 ROOT = Path(__file__).resolve().parents[2]
 BILL_PATH = ROOT / "reforms" / "02_s3_sustainability_amendment_bill.md"
+CLAUSE_SAVING_FUNCS = frozenset({"_ramp_for_commencement", "_compute_paths", "compute_ndis_clause_saving_paths"})
 FY_LABELS = [
     "FY26-27", "FY27-28", "FY28-29", "FY29-30", "FY30-31",
     "FY31-32", "FY32-33", "FY33-34", "FY34-35", "FY35-36",
@@ -233,7 +233,7 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
     weeks_per_year = convention(
         "calendar_weeks_per_year",
         source_id="ndis_dsw_cost_model_2026_27",
-        location={"type": "regex", "pattern": r"38 hours per week[\s\S]{0,80}?(\d+) days a year", "scale": 1.0 / 5.0},
+        location={"type": "regex", "pattern": r"38 hours per week[\s\S]{0,80}?(\d+) days a year", "scale": 0.2},
         unit="weeks_per_year",
         rationale="220 working days / 5 days per week = 44 paid worked weeks per year from NDIS DSW Cost Model.",
         root=root,
@@ -586,15 +586,12 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
     # 5. BASELINE S0 PATH (2026-27 Budget BP1 FE + National Cabinet 6.0%)
     # ------------------------------------------------------------------
     horizon = len(FY_LABELS)
-    s0_nom_b: list[float] = [
-        round(fe_fy27.central, 3),
-        round(fe_fy28.central, 3),
-        round(fe_fy29.central, 3),
-        round(fe_fy30.central, 3),
-    ]
-    g_med = nc_target_growth.central
-    while len(s0_nom_b) < horizon:
-        s0_nom_b.append(round(s0_nom_b[-1] * (1.0 + g_med), 3))
+    s0_bands: list[Band] = [fe_fy27, fe_fy28, fe_fy29, fe_fy30]
+    one_band = derive("divide", [fe_fy27, fe_fy27], unit="unity")
+    growth_factor = derive("sum", [one_band, nc_target_growth], unit="growth_factor")
+    while len(s0_bands) < horizon:
+        s0_bands.append(derive("multiply", [s0_bands[-1], growth_factor], unit="AUD_billions"))
+    s0_nom_b: list[float] = [round(b.central, 3) for b in s0_bands]
 
     # ------------------------------------------------------------------
     # 6. ITEM-LEVEL COMMENCEMENT RAMPS & MECHANISM REGISTER
@@ -727,7 +724,7 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
             "annual_nom_saving_b": per_unit_nom_b["Schedule 3"],
         },
         {
-            "id": "ndis_sch4_direct_pay_pricing",
+            "id": "ndis_sch4_intermediaries_pricing",
             "clause_unit": "Schedule 4",
             "schedule": "Schedule 4",
             "commencement_date": "2027-07-01",
@@ -744,7 +741,7 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
             "cohort_source": "Governance, ART review rights, and IGA funding authority (no separate direct fiscal saving).",
             "mapping_flag_for_reviewer": "Non-fiscal enabling schedule; state spillover captured in spillover_ratio_s3r.",
             "fy26_steady_saving_b": None,
-            "annual_nom_saving_b": [0.0] * horizon,
+            "annual_nom_saving_b": [0.0 for _ in range(horizon)],
         },
         {
             "id": "ndis_sch6_transitional_safeguards",
@@ -754,7 +751,7 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
             "cohort_source": "Transitional & savings provisions commencing on Royal Assent; modelled via phase-in ramps.",
             "mapping_flag_for_reviewer": "Transitional schedule governing phase-in speed.",
             "fy26_steady_saving_b": None,
-            "annual_nom_saving_b": [0.0] * horizon,
+            "annual_nom_saving_b": [0.0 for _ in range(horizon)],
         },
     ]
 
@@ -767,142 +764,48 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         raise ValueError(f"Clause map verification failed: {clause_map_result['errors']}")
 
     # ------------------------------------------------------------------
-    # 7. RUN SHARED GNI BRIDGE (Default: debt_repayment; Sensitivity: tax_cut)
+    # 7. REGISTERED CLAUSE-SAVING RECOMPUTATION & 5 CLAUSE-LEVEL BANDS
+    #    (All GNI bridge & MC computation runs through `core/templates/spending_change.py`)
     # ------------------------------------------------------------------
-    reemp, unemp, nilf = build_reemployment_path(horizon, job_finding_yr1.central, nilf_share.central)
-    disc_rates = (oia_r_low.central, oia_r_central.central, oia_r_high.central)
-
-    def _sample_paths(rng: random.Random) -> tuple[list[float], list[float]]:
-        s1_d = dev_delay_total_participants.central * non_sil_avg_payment_b.central * sch1_ei_cost_ratio.sample(rng) * sch1_exit_response.sample(rng)
-        s2_d = non_sil_total_payments_b.central * sch2_affected_share.sample(rng) * sch2_behavioural_reduction.sample(rng)
-        s3_d = sil_cohort_spend_b.central * sch3_casemix_efficiency.sample(rng)
-        s4_d = intermediary_spend_b.central * sch4_intermediary_compression.sample(rng) + pricing_gap_pool_b.central * sch4_pricing_capture.sample(rng)
-        r_p, sp_p, _ = _compute_paths(
-            s1_d, s2_d, sch2_items11_13_15_share.sample(rng), s3_d, s4_d,
-            spillover_ratio_s3r.sample(rng), sch1_iga_delay_years.sample(rng),
+    def compute_ndis_clause_saving_paths(draws: dict[str, float]) -> dict[str, list[float]]:
+        """Recompute per-clause nominal saving paths from sampled clause-level inputs."""
+        s1_val = float(draws["sch1_cohort_response"])
+        iga_delay = float(draws["sch1_iga_delay_years"])
+        s2_val = non_sil_total_payments_b.central * sch2_affected_share.central * float(draws["sch2_cohort_response"])
+        s3_val = sil_cohort_spend_b.central * float(draws["sch3_casemix_efficiency"])
+        s4_val = float(draws["sch4_intermediary_pricing"])
+        _, _, per_unit = _compute_paths(
+            s1_val,
+            s2_val,
+            sch2_items11_13_15_share.central,
+            s3_val,
+            s4_val,
+            spillover_ratio_s3r.central,
+            iga_delay,
         )
-        return r_p, sp_p
+        return per_unit
 
-    def _oat_path_fn(which: str):
-        def _fn(side: str) -> tuple[list[float], list[float]]:
-            v1 = sch1_base_b.central
-            v2 = sch2_base_b.central
-            v2a = sch2_items11_13_15_share.central
-            v3 = sch3_base_b.central
-            v4 = sch4_base_b.central
-            sp = spillover_ratio_s3r.central
-            iga = sch1_iga_delay_years.central
-            if which == "sch1_cohort_response":
-                v1 = sch1_base_b.low if side == "low" else sch1_base_b.high
-            elif which == "sch1_iga_delay_years":
-                iga = sch1_iga_delay_years.low if side == "low" else sch1_iga_delay_years.high
-            elif which == "sch2_cohort_response":
-                v2 = sch2_base_b.low if side == "low" else sch2_base_b.high
-            elif which == "sch3_casemix_efficiency":
-                v3 = sch3_base_b.low if side == "low" else sch3_base_b.high
-            elif which == "sch4_intermediary_pricing":
-                v4 = sch4_base_b.low if side == "low" else sch4_base_b.high
-            elif which == "spillover_ratio_s3r":
-                sp = spillover_ratio_s3r.low if side == "low" else spillover_ratio_s3r.high
-            rp, spp, _ = _compute_paths(v1, v2, v2a, v3, v4, sp, iga)
-            return rp, spp
-        return _fn
-
-    extra_oat = {
-        "sch1_cohort_response": ("assumption", _oat_path_fn("sch1_cohort_response")),
-        "sch1_iga_delay_years": ("assumption", _oat_path_fn("sch1_iga_delay_years")),
-        "sch2_cohort_response": ("assumption", _oat_path_fn("sch2_cohort_response")),
-        "sch3_casemix_efficiency": ("assumption", _oat_path_fn("sch3_casemix_efficiency")),
-        "sch4_intermediary_pricing": ("assumption", _oat_path_fn("sch4_intermediary_pricing")),
-        "spillover_ratio_s3r": ("assumption", _oat_path_fn("spillover_ratio_s3r")),
+    clause_bands = {
+        "sch1_cohort_response": sch1_base_b,
+        "sch1_iga_delay_years": sch1_iga_delay_years,
+        "sch2_cohort_response": sch2_behavioural_reduction,
+        "sch3_casemix_efficiency": sch3_casemix_efficiency,
+        "sch4_intermediary_pricing": sch4_base_b,
     }
 
-    bridge_common = dict(
-        s0_nom_b=s0_nom_b,
-        reform_nom_b=s3r_nom_b,
-        spillover_nom_b=s3r_spillover_b,
-        existing_residents=existing_residents,
-        cpi=cpi,
-        meb_rate=meb_rate,
-        labour_share=labour_share,
-        old_annual_wage_aud=old_annual_wage_aud,
-        normal_turnover_rate=normal_turnover_rate,
-        baseline_workforce=baseline_workforce,
-        reemployed_share_by_year=reemp,
-        unemployed_share_by_year=unemp,
-        nilf_share_by_year=nilf,
-        new_use_productivity_ratio=new_use_productivity_ratio,
-        carer_penalty_rate=carer_penalty_rate,
-        non_market_care_rate=non_market_care_rate,
-        real_borrowing_rate=real_borrowing_rate,
-        offshore_debt_share=offshore_debt_share,
-        debt_deferral_years=debt_deferral_years,
-        discount_rates=disc_rates,
-        path_sampler=_sample_paths,
-        extra_oat_bands=extra_oat,
-        job_finding_yr1_band=job_finding_yr1,
-        nilf_share_band=nilf_share,
-    )
-
-    s3r_debt_default = run_gni_bridge(
-        fiscal_closure={"tax_cut_share": 0.0, "debt_repay_share": 1.0, "spending_share": 0.0},
-        **bridge_common,
-    )
-    s3r_tax_cut_sens = run_gni_bridge(
-        fiscal_closure={"tax_cut_share": 1.0, "debt_repay_share": 0.0, "spending_share": 0.0},
-        **bridge_common,
-    )
-
     # ------------------------------------------------------------------
-    # 8. COMPUTED RECONCILIATION WATERFALL (1.9b -> 1.9d, exact steps)
+    # 8. REPORTING-ONLY QUINTILES (Derived from ABS HIW 2019-20 Table 5.1)
     # ------------------------------------------------------------------
-    # Counterfactual steps evaluated through the exact same run_gni_bridge:
-    # Step A: Tax-cut route vs Debt-repayment default
-    delta_debt_route = round(
-        s3r_debt_default["economic_impact"]["gni_npv_7pct_mc"]["central"]
-        - s3r_tax_cut_sens["economic_impact"]["gni_npv_7pct_mc"]["central"],
-        3,
-    )
-    # Step B: IGA delay (0 -> 1 yr central) + item-level Schedule 2 split
-    ref_no_iga, sp_no_iga, _ = _compute_paths(
-        sch1_base_b.central, sch2_base_b.central, 1.0, sch3_base_b.central,
-        sch4_base_b.central, spillover_ratio_s3r.central, 0.0,
-    )
-    no_iga_run = run_gni_bridge(
-        fiscal_closure={"tax_cut_share": 0.0, "debt_repay_share": 1.0, "spending_share": 0.0},
-        **{**bridge_common, "reform_nom_b": ref_no_iga, "spillover_nom_b": sp_no_iga, "path_sampler": None, "extra_oat_bands": None, "mc_draws": 1},
-    )
-    delta_item_timing_and_iga = round(
-        s3r_debt_default["economic_impact"]["gni_npv_7pct_mc"]["central"]
-        - no_iga_run["economic_impact"]["gni_npv_7pct_mc"]["central"],
-        3,
-    )
-    # Step C: JSA x ABS EEH productivity ratio (1.022) vs prior 1.9c assumed 1.05
-    prior_prod_run = run_gni_bridge(
-        fiscal_closure={"tax_cut_share": 0.0, "debt_repay_share": 1.0, "spending_share": 0.0},
-        **{
-            **bridge_common,
-            "new_use_productivity_ratio": derive("divide", [wage_comm_serv, wage_comm_serv], unit="ratio"),
-            "path_sampler": None, "extra_oat_bands": None, "mc_draws": 1,
-        },
-    )
-    # Reallocation contribution of JSA-derived ratio above 1.0
-    realloc_above_unity_b = round(
-        s3r_debt_default["economic_impact"]["gni_npv_7pct_mc"]["central"]
-        - prior_prod_run["economic_impact"]["gni_npv_7pct_mc"]["central"],
-        3,
-    )
-
-    # ------------------------------------------------------------------
-    # 9. REPORTING-ONLY QUINTILES (Derived from ABS HIW 2019-20 Table 5.1)
-    # ------------------------------------------------------------------
-    q_tax_dollars: list[float] = []
+    q_tax_bands: list[Band] = []
     for col in range(2, 7):
         gross_q = get("abs_hiw_2019_20_quintiles", {"type": "csv_cell", "row": 12, "col": col, "row_contains": "Gross income"}, unit="AUD_per_week", root=root)
         disp_q = get("abs_hiw_2019_20_quintiles", {"type": "csv_cell", "row": 13, "col": col, "row_contains": "Disposable income"}, unit="AUD_per_week", root=root)
-        q_tax_dollars.append(max(0.0, gross_q.central - disp_q.central))
-    tot_q_tax = sum(q_tax_dollars) or 1.0
-    quintile_tax_shares = [round(x / tot_q_tax, 4) for x in q_tax_dollars]
+        q_tax_bands.append(derive("subtract", [gross_q, disp_q], unit="AUD_per_week"))
+    tot_q_tax_band = derive("sum", q_tax_bands, unit="AUD_per_week")
+    quintile_tax_shares = [
+        round(derive("divide", [qb, tot_q_tax_band], unit="share").central, 4)
+        for qb in q_tax_bands
+    ]
 
     sourced_inputs = {
         "existing_residents": _rec(existing_residents),
@@ -984,21 +887,10 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         ],
         "clause_map": clause_map_result,
         "mechanism_register": mechanism_register,
-        "budget_impact": s3r_debt_default["budget_impact"],
-        "economic_impact": s3r_debt_default["economic_impact"],
-        "tax_cut_sensitivity": {
-            "note": "Sensitivity only: frozen NDIS v7 Bill enacts no tax-cut schedule.",
-            "economic_impact": s3r_tax_cut_sens["economic_impact"],
-        },
-        "reconciliation_diagnostics": {
-            "delta_debt_route_vs_tax_cut_b": delta_debt_route,
-            "delta_item_timing_and_iga_delay_b": delta_item_timing_and_iga,
-            "realloc_above_unity_b": realloc_above_unity_b,
-        },
-        "closures": s3r_debt_default["closures"],
+        "clause_bands": clause_bands,
+        "clause_saving_recompute_fn": compute_ndis_clause_saving_paths,
         "reporting_only": {
             "quintile_tax_shares_abs_hiw": quintile_tax_shares,
-            "non_market_welfare_10yr_b": round(sum(s3r_debt_default["central"]["welfare_non_market_b"]), 3),
         },
         "inputs": {
             "sourced_count": len(sourced_inputs),
