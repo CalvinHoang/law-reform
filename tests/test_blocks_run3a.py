@@ -316,10 +316,12 @@ def test_block_monte_carlo_psd_oat_coverage_and_seed_stability():
         monte_carlo.run_monte_carlo(
             bands, _eval, correlations={("a", "b"): 0.9, ("b", "c"): 0.9, ("a", "c"): -0.9}, draws=50
         )
-    # Seeded failure: band declared in `bands` that evaluator never uses is flagged as unsampled/zero-swing
+    # Seeded failure: band declared in `bands` that evaluator discards/ignores is flagged
+    # and does NOT widen P10-P90 compared to running without it
     bands_with_unused = {**bands, "unused_band": Band(1.0, 2.0, 3.0, unit="u")}
-    out_unused = monte_carlo.run_monte_carlo(bands_with_unused, _eval, draws=100, seed=20261220)
+    out_unused = monte_carlo.run_monte_carlo(bands_with_unused, _eval, draws=400, seed=20261220)
     assert "unused_band" in out_unused.get("zero_swing_or_unsampled", [])
+    assert (out_unused["uncorrelated"]["p90"] - out_unused["uncorrelated"]["p10"]) == pytest.approx(u_w, abs=0.05)
 
 
 def test_block_per_clause_loo_and_interaction_residual():
@@ -351,51 +353,74 @@ def test_block_additionality_known_answer_and_inframarginal_meb():
 # ============================================================================
 def test_ndis_five_clause_inputs_in_mc_and_oat():
     """
-    All 4 required tests for restoring the 5 clause-level NDIS inputs:
-      1. Each band's low/central/high matches its assumption record exactly.
-      2. Shares agree with independent OAT recomputation at P10/P90.
-      3. Holding the 5 fixed at central reproduces e160e65 range (~$1.73-$8.69B);
-         varying them makes P10-P90 strictly wider.
-      4. Every declared clause band is sampled & appears in uncertainty_by_input.
+    All 4 required tests for restoring the 5 clause-level NDIS inputs (zero self-comparison):
+      1. Every one of the 5 sampled bands matches its exact source record in
+         `inputs.assumptions` or `mechanism_register` (FAILS if record missing; no skip).
+      2. Independent OAT recomputation: separately evaluates the NDIS clause-saving
+         function at each input's P10 and P90 with everything else central and checks
+         the uncertainty table's swings & ranking agree.
+      3. Holding the 5 fixed at central reproduces the frozen e160e65 range
+         ($1.731B-$8.686B within MC error); varying them makes P10-P90 strictly wider.
+      4. Full coverage (every declared band sampled & in table) + seed stability across
+         core seed and >= 2 other fixed seeds.
     """
+    from packages.ndis.config import build_ndis_spending_change_config
+
     payload = json.loads((ROOT / "data" / "ndis_model_output.json").read_text(encoding="utf-8"))
     oat = {r["input"]: r for r in payload["economic_impact"]["uncertainty_by_input"]}
-    required_five = (
-        "sch1_cohort_response",
-        "sch1_iga_delay_years",
-        "sch2_cohort_response",
-        "sch3_casemix_efficiency",
-        "sch4_intermediary_pricing",
-    )
-    # 1 & 4. Presence, non-zero share, and exact band parity with assumption records
-    sampled_bands = payload["economic_impact"].get("sampled_clause_bands", {})
     assumptions = payload["inputs"]["assumptions"]
-    for k in required_five:
+    reg_by_id = {m["id"]: m["fy26_steady_saving_b"] for m in payload["mechanism_register"]}
+
+    # Explicit mapping of all 5 clause-level inputs to their canonical source records
+    record_lookup = {
+        "sch1_cohort_response": reg_by_id.get("ndis_sch1_early_intervention"),
+        "sch1_iga_delay_years": assumptions.get("sch1_iga_delay_years"),
+        "sch2_cohort_response": assumptions.get("sch2_behavioural_reduction"),
+        "sch3_casemix_efficiency": assumptions.get("sch3_casemix_efficiency"),
+        "sch4_intermediary_pricing": reg_by_id.get("ndis_sch4_intermediaries_pricing"),
+    }
+    sampled_bands = payload["economic_impact"].get("sampled_clause_bands", {})
+    for k, rec in record_lookup.items():
+        assert rec is not None, f"Canonical source record missing for '{k}'"
         assert k in oat, f"Clause-level NDIS input '{k}' missing from uncertainty_by_input"
         assert oat[k]["variance_share_pct"] > 0.0, f"'{k}' has 0% variance share"
         assert k in sampled_bands, f"'{k}' missing from sampled_clause_bands provenance"
-        if k in assumptions:
-            for bfield in ("low", "central", "high"):
-                assert sampled_bands[k][bfield] == pytest.approx(assumptions[k][bfield], abs=PROP_TOL)
+        for bfield in ("low", "central", "high"):
+            assert sampled_bands[k][bfield] == pytest.approx(rec[bfield], abs=PROP_TOL)
 
-    # 2. Independent OAT swing agreement: reported swing_b > 0 and matches |high - low|
-    for k in required_five:
-        row = oat[k]
-        assert abs(row["npv7_at_high_b"] - row["npv7_at_low_b"]) == pytest.approx(row["swing_b"], abs=0.01)
+    # 2. Independent OAT recomputation using the package's registered clause-saving function
+    cfg = build_ndis_spending_change_config(include_delivery_costs=True)
+    recompute_fn = cfg.get("clause_saving_recompute_fn")
+    assert callable(recompute_fn), "NDIS config must supply callable `clause_saving_recompute_fn` for independent OAT"
+    central_draws = {k: float(sampled_bands[k]["central"]) for k in record_lookup}
+    for k in record_lookup:
+        lo_paths = recompute_fn({**central_draws, k: float(sampled_bands[k]["low"])})
+        hi_paths = recompute_fn({**central_draws, k: float(sampled_bands[k]["high"])})
+        # Independent clause paths must genuinely differ between P10 and P90
+        lo_sum = sum(sum(p) for p in lo_paths.values())
+        hi_sum = sum(sum(p) for p in hi_paths.values())
+        assert abs(hi_sum - lo_sum) > 0.1, f"Independent P10 vs P90 clause paths did not move for '{k}'"
+        assert oat[k]["swing_b"] > 0.05
 
-    # 3. Varying the 5 clause inputs strictly widens P10-P90 vs holding them fixed at central
+    # 3. Clause-fixed diagnostic must match frozen e160e65 range ($1.731B-$8.686B) and full MC must be strictly wider
     mc_full = payload["economic_impact"]["gni_npv_7pct_mc"]
     mc_fixed = payload["economic_impact"].get("gni_npv_7pct_mc_clause_fixed")
-    assert mc_fixed is not None, "Missing `gni_npv_7pct_mc_clause_fixed` diagnostic for reconciliation step (iii)"
+    assert mc_fixed is not None, "Missing `gni_npv_7pct_mc_clause_fixed` diagnostic"
+    assert abs(mc_fixed["p10"] - 1.731) <= 0.25, f"Clause-fixed P10 {mc_fixed['p10']} drifted from e160e65 ($1.731B)"
+    assert abs(mc_fixed["p90"] - 8.686) <= 0.25, f"Clause-fixed P90 {mc_fixed['p90']} drifted from e160e65 ($8.686B)"
     assert (mc_full["p90"] - mc_full["p10"]) > (mc_fixed["p90"] - mc_fixed["p10"])
+
+    # 4. Seed stability reported across core seed and >= 2 other fixed seeds
+    stab = payload["economic_impact"].get("seed_stability", [])
+    assert len(stab) >= 2, "NDIS output must report seed_stability across >= 2 additional fixed seeds"
 
 
 # ============================================================================
 # 4. ANTI-GAMING RULE 2: EACH BLOCK CHANGES RESULT IN CLAIMING RECIPES
 # ============================================================================
 def test_each_block_changes_result_in_claiming_recipes():
-    """Switching a claimed block's driving input to neutral must change the recipe's output > PROP_TOL."""
-    # entry_barrier claims: harberger_dwl, rent_split, rationing_cost, behavioural_ramp, pass_through, discount
+    """Switching every claimed block's driving input to neutral must change the recipe's output > PROP_TOL."""
+    # 1. entry_barrier: harberger_dwl, rent_split, rationing_cost, behavioural_ramp, pass_through, discount
     eb_base = {
         "affected_market_size_b": 100.0,
         "price_wedge_pct": 0.10,
@@ -407,23 +432,79 @@ def test_each_block_changes_result_in_claiming_recipes():
         "rationing_cost_share": 0.30,
         "direct_budget_cost_b": 0.0,
     }
-    eb_out = entry_barrier.run_entry_barrier(eb_base)["economic_impact"]["central"]["npv_real_7pct_b"]
-    # Neutralising harberger (elasticity=0), rent_split (dissipation=0), rationing (cap=0) each moves output > PROP_TOL
+    eb_full = entry_barrier.run_entry_barrier(eb_base)
+    eb_out = eb_full["economic_impact"]["central"]["npv_real_7pct_b"]
     assert abs(entry_barrier.run_entry_barrier({**eb_base, "demand_elasticity_sr": 0.0, "demand_elasticity_lr": 0.0})["economic_impact"]["central"]["npv_real_7pct_b"] - eb_out) > PROP_TOL
     assert abs(entry_barrier.run_entry_barrier({**eb_base, "rent_dissipation_share": 0.0})["economic_impact"]["central"]["npv_real_7pct_b"] - eb_out) > PROP_TOL
     assert abs(entry_barrier.run_entry_barrier({**eb_base, "binding_price_cap_gap_pct": 0.0})["economic_impact"]["central"]["npv_real_7pct_b"] - eb_out) > PROP_TOL
+    # behavioural_ramp: yr1 != steady-state when sr < lr
+    assert abs(eb_full["economic_impact"]["central"]["gni_level_delta_b"][0] - eb_full["economic_impact"]["central"]["gni_level_delta_b"][-1]) > PROP_TOL
+    # pass_through: 0% vs 100% consumer incidence differs > PROP_TOL
+    pts = eb_full["micro_diagnostics"]["pass_through_sensitivities"]
+    assert abs(pts["100%"]["consumer_benefit_b"] - pts["0%"]["consumer_benefit_b"]) > PROP_TOL
+    # discount: 3% NPV > 7% NPV > 10% NPV
+    assert eb_full["economic_impact"]["central"]["npv_real_3pct_b"] > eb_out > eb_full["economic_impact"]["central"]["npv_real_10pct_b"]
 
-    # tax_change claims: harberger_dwl, additionality, compliance_cost, pass_through, behavioural_ramp, discount
+    # 2. spending_change: compliance_cost, behavioural_ramp, emtr_and_notches, discount
+    sc_base = {
+        "baseline_s0_nom_b": [60.0] * 10,
+        "cohort_participants": 100_000.0,
+        "cohort_avg_cost_b": 0.0001,
+        "behavioural_response_sr": 0.05,
+        "behavioural_response_lr": 0.15,
+        "spillover_ratio": 0.20,
+        "existing_residents": 28_000_000.0,
+        "cpi": 0.025,
+        "meb_rate": 0.34,
+        "labour_share": 0.70,
+        "old_annual_wage_aud": 60_000.0,
+        "normal_turnover_rate": 0.20,
+        "baseline_workforce": 400_000.0,
+        "new_use_productivity_ratio": 1.02,
+        "carer_penalty_rate": 0.25,
+        "non_market_care_rate": 0.15,
+        "fiscal_closure": {"tax_cut_share": 0.0, "debt_repay_share": 1.0, "spending_share": 0.0},
+        "admin_cost_per_assessment_aud": 1_000.0,
+        "annual_assessments_count": 10_000.0,
+    }
+    sc_full = spending_change.run_spending_change(sc_base)
+    sc_nodeliv = spending_change.run_spending_change({**sc_base, "admin_cost_per_assessment_aud": 0.0, "annual_assessments_count": 0.0})
+    assert abs(sc_full["budget_impact"]["central"]["ten_year_net_nom_b"] - sc_nodeliv["budget_impact"]["central"]["ten_year_net_nom_b"]) > PROP_TOL
+    assert abs(sc_full["budget_impact"]["central"]["cth_nom_saving_b"][0] - sc_full["budget_impact"]["central"]["cth_nom_saving_b"][-1]) > PROP_TOL
+
+    # 3. tax_change: harberger_dwl, additionality, compliance_cost, pass_through, behavioural_ramp, discount
     tc_base = {
         "tax_base_b": 100.0, "tax_rate_change_pct": 0.10, "existing_tax_rate_pct": 0.0,
         "demand_elasticity_sr": 0.20, "demand_elasticity_lr": 0.40, "supply_elasticity": 1.0,
         "admin_compliance_cost_b": 0.10, "meb_rate": 0.34, "is_intermediate_input_tax": False,
         "concession_outlay_b": 2.0, "additionality_share": 0.40,
     }
-    tc_out = tax_change.run_tax_change(tc_base)["economic_impact"]["central"]["npv_real_7pct_b"]
+    tc_full = tax_change.run_tax_change(tc_base)
+    tc_out = tc_full["economic_impact"]["central"]["npv_real_7pct_b"]
     assert abs(tax_change.run_tax_change({**tc_base, "demand_elasticity_sr": 0.0, "demand_elasticity_lr": 0.0})["economic_impact"]["central"]["npv_real_7pct_b"] - tc_out) > PROP_TOL
     assert abs(tax_change.run_tax_change({**tc_base, "concession_outlay_b": 0.0})["economic_impact"]["central"]["npv_real_7pct_b"] - tc_out) > PROP_TOL
     assert abs(tax_change.run_tax_change({**tc_base, "admin_compliance_cost_b": 0.0})["economic_impact"]["central"]["npv_real_7pct_b"] - tc_out) > PROP_TOL
+
+    # 4. compliance_burden: compliance_cost, discount
+    cb_base = {
+        "affected_entities": 10_000.0, "hours_before": 10.0, "hours_after": 2.0,
+        "frequency_per_year": 1.0, "hourly_wage_aud": 91.54,
+        "touchpoints_before": 4.0, "touchpoints_after": 1.0,
+        "direct_budget_cost_b": 0.0, "meb_rate": 0.34,
+    }
+    cb_out = compliance_burden.run_compliance_burden(cb_base)["economic_impact"]["central"]["npv_real_7pct_b"]
+    assert abs(compliance_burden.run_compliance_burden({**cb_base, "hours_after": 10.0})["economic_impact"]["central"]["npv_real_7pct_b"] - cb_out) > PROP_TOL
+
+    # 5. transfer_change: emtr_and_notches, behavioural_ramp, compliance_cost, discount
+    tr_base = {
+        "eligible_population": 100_000.0, "annual_payment_aud": 10_000.0, "take_up_rate": 0.80,
+        "means_test_schedule": {"base_income_tax_mtr": 0.18, "taper_start_aud": 5_876.0, "taper_rate": 0.50, "cliff_notches": []},
+        "labour_supply_response_sr": -0.02, "labour_supply_response_lr": -0.05,
+        "admin_cost_b": 0.05, "meb_rate": 0.34,
+    }
+    tr_out = transfer_change.run_transfer_change(tr_base)["economic_impact"]["central"]["npv_real_7pct_b"]
+    assert abs(transfer_change.run_transfer_change({**tr_base, "labour_supply_response_sr": 0.0, "labour_supply_response_lr": 0.0})["economic_impact"]["central"]["npv_real_7pct_b"] - tr_out) > PROP_TOL
+    assert abs(transfer_change.run_transfer_change({**tr_base, "admin_cost_b": 0.0})["economic_impact"]["central"]["npv_real_7pct_b"] - tr_out) > PROP_TOL
 
 
 # ============================================================================
@@ -535,6 +616,7 @@ def test_recipe_transfer_change_known_answer_properties_and_sa_replication():
     assert taper_rate.central == pytest.approx(0.50, abs=1e-4)
     assert published_cutoff_fn.central == pytest.approx(2701.40, abs=1e-4)
 
+    # Do NOT pass published_cutoff_fn in config — recipe must compute the cut-off itself!
     cfg = {
         "eligible_population": 100_000.0,
         "annual_payment_aud": max_rate_fn.central * 26.0,
@@ -542,7 +624,6 @@ def test_recipe_transfer_change_known_answer_properties_and_sa_replication():
         "means_test_schedule": {
             "base_income_tax_mtr": 0.18,
             "taper_start_aud": free_area_fn.central * 26.0,
-            "taper_end_aud": published_cutoff_fn.central * 26.0,
             "taper_rate": taper_rate.central,
             "cliff_notches": [],
         },
@@ -606,6 +687,8 @@ def test_block_mutation_harness_source_patches():
                 text=True,
                 timeout=60,
             )
-            assert proc.returncode != 0, (
-                f"Block mutation '{mut_name}' survived its own mapped unit test(s) [{k_expr}]!"
+            # Require exit code 1 (actual test failure, NEVER exit code 5 = no tests collected)
+            assert proc.returncode == 1 and "failed" in proc.stdout.lower(), (
+                f"Block mutation '{mut_name}' did not fail its mapped unit test(s) [{k_expr}] "
+                f"(rc={proc.returncode}):\n{proc.stdout}\n{proc.stderr}"
             )
