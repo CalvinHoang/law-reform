@@ -69,6 +69,8 @@ Starting point `2c5a816`: 101 passed, 2 failed (`pytest`), and the CI currency s
 
 ## Open items (not done, reported rather than worked around)
 
+*Follow-up: items 1, 4 and 7 are closed and item 3 is explained in [`run4_followup.md`](./run4_followup.md).*
+
 1. `flows_to_gni` still has numeric defaults in its signature (`cpi=0.025`, `meb_rate=0.34`, `real_borrowing_rate=0.02`, `offshore_debt_share=0.35`, `debt_deferral_years=10.0`). Migration now passes all of them, but any package that omits one gets a silent figure. Removing them touches the frozen `tests/test_flows_to_gni.py` calls, so it needs a test-only commit.
 2. The four newly declared assumptions (`lmt_rounds_per_nomination`, `real_borrowing_rate`, `offshore_debt_share`, `debt_deferral_years`) are used at central only, not sampled in the Monte Carlo, and are not yet tied to hashed sources (e.g. AOFM yields and non-resident holdings).
 3. `tier1_lmt_exempt_share` is an assumption, not derived from the Bill's AWOTE threshold, so the Bill and the model can still disagree about who is exempt.
