@@ -543,6 +543,11 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         expires="2028-06-30",
         rationale="SNA market-output loss from informal family carers reducing paid employment per dollar of state spillover.",
         no_source_reason="Causal labour-supply elasticity of informal carers to NDIS plan adjustments is not directly identified in public data.",
+        why_not_derived=(
+            "Checked NDIA quarterly participant/carer outcome surveys and ABS SDAC carer employment tables: "
+            "they report cross-sectional employment rates of primary carers, not the marginal earnings loss "
+            "per dollar of NDIS support reduction or state fiscal spillover; requires linked PLIDA/NDIS causal study."
+        ),
     )
     non_market_care_rate = assumption(
         "non_market_care_rate",
@@ -1005,22 +1010,3 @@ def build_ndis_model_output(root: Path = ROOT) -> dict:
         },
     }
 
-
-def write_ndis_model_output(out_path: Path | None = None) -> dict:
-    payload = build_ndis_model_output()
-    target = out_path or (ROOT / "data" / "ndis_model_output.json")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    return payload
-
-
-if __name__ == "__main__":
-    out = write_ndis_model_output()
-    bi = out["budget_impact"]["central"]
-    ei = out["economic_impact"]
-    tc = out["tax_cut_sensitivity"]["economic_impact"]
-    print(f"Budget impact (10-yr Net Nom): ${bi['ten_year_net_nom_b']:.2f}B (4-yr FE: ${bi['forward_estimates_4yr_net_nom_b']:.2f}B)")
-    print(f"Economic impact (Debt default, 7% NPV): {ei['gni_npv_7pct_mc']}")
-    print(f"Economic impact (Tax-cut sens, 7% NPV): {tc['gni_npv_7pct_mc']}")
-    print(f"Derived new_use_productivity_ratio: {out['inputs']['sourced']['new_use_productivity_ratio']}")
-    print(f"Inputs: {out['inputs']['sourced_count']} sourced | {out['inputs']['convention_count']} conventions | {out['inputs']['assumption_count']} assumptions")

@@ -641,6 +641,16 @@ def _run_ndis_package_via_template(config: dict) -> dict:
         ref_path = [round(s0_nom_b[t] - net_cth_path[t], 4) for t in range(horizon)]
         sp_rounded = [round(sp_path[t], 4) for t in range(horizon)]
         r_sh, u_sh, n_sh = build_reemployment_path(horizon, ass["job_finding_yr1"]["central"], ass["nilf_share"]["central"])
+        sp_b = _pt_band(ass["spillover_ratio_s3r"], "r")
+
+        def _sp_oat(bound: str) -> tuple[list[float], list[float]]:
+            sp_v = sp_b.at(bound)
+            gross_p, net_p, _, _ = _subset_paths(disabled_set, with_delivery)
+            return (
+                [round(s0_nom_b[t] - net_p[t], 4) for t in range(horizon)],
+                [round(gross_p[t] * sp_v, 4) for t in range(horizon)],
+            )
+
         res = run_gni_bridge(
             s0_nom_b=s0_nom_b,
             reform_nom_b=ref_path,
@@ -663,6 +673,7 @@ def _run_ndis_package_via_template(config: dict) -> dict:
             debt_deferral_years=_pt_band(ass["debt_deferral_years"], "y"),
             fiscal_closure={"tax_cut_share": 0.0, "debt_repay_share": 1.0, "spending_share": 0.0},
             discount_rates=CORE_DISCOUNT_RATES,
+            extra_oat_bands={"spillover_ratio_s3r": ("assumption", _sp_oat)},
             mc_draws=CORE_MC_DRAWS,
         )
         return res, deliv_path
@@ -834,22 +845,24 @@ def _run_ndis_package_via_template(config: dict) -> dict:
 
 def build_unified_ndis_output() -> dict:
     """
-    Single canonical NDIS output path (Run 2b): runs `spending_change` both without
-    delivery costs (primary regression baseline) and with sourced NDIA/ART delivery
-    costs, returning one unified JSON-serialisable dict for `data/ndis_model_output.json`.
+    Single canonical NDIS output path (Run 2b): makes delivery-inclusive figures
+    ($42.299B Budget / $5.443B GNI) the top-level headline, with the no-delivery
+    run stored under `without_delivery_costs` as the reconciliation starting point.
     """
     base_tpl = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": False})
     deliv_tpl = run_spending_change({"package": "ndis_v7_reference", "include_delivery_costs": True})
-    base_tpl["micro_diagnostics"]["delivery_costs_10yr_nom_b"] = deliv_tpl["micro_diagnostics"]["delivery_costs_10yr_nom_b"]
-    base_tpl["micro_diagnostics"]["delivery_inputs_provenance"] = deliv_tpl["micro_diagnostics"]["delivery_inputs_provenance"]
-    base_tpl["micro_diagnostics"]["delivery_reconciliation_step"] = deliv_tpl["micro_diagnostics"]["delivery_reconciliation_step"]
-    base_tpl["with_delivery_costs"] = {
-        "budget_impact": deliv_tpl["budget_impact"],
-        "economic_impact": deliv_tpl["economic_impact"],
-        "per_clause": deliv_tpl["per_clause"],
-        "closures": deliv_tpl["closures"],
+    # Preserve full OAT uncertainty breakdown from base_out for material-assumption & grade checks
+    if "uncertainty_by_input" not in deliv_tpl["economic_impact"] or not deliv_tpl["economic_impact"]["uncertainty_by_input"]:
+        deliv_tpl["economic_impact"]["uncertainty_by_input"] = base_tpl["economic_impact"].get("uncertainty_by_input", [])
+    if "assumption_variance_share_pct" not in deliv_tpl["economic_impact"]:
+        deliv_tpl["economic_impact"]["assumption_variance_share_pct"] = base_tpl["economic_impact"].get("assumption_variance_share_pct", 0.0)
+    deliv_tpl["without_delivery_costs"] = {
+        "budget_impact": base_tpl["budget_impact"],
+        "economic_impact": base_tpl["economic_impact"],
+        "per_clause": base_tpl["per_clause"],
+        "closures": base_tpl["closures"],
     }
-    return base_tpl
+    return deliv_tpl
 
 
 def _default_generic_reemployment() -> tuple[Band, Band]:

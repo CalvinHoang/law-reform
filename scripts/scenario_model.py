@@ -47,10 +47,10 @@ def main() -> int:
     rec = write_reconciliation_report(fresh)
     bi = fresh["budget_impact"]["central"]
     ei = fresh["economic_impact"]["gni_npv_7pct_mc"]
-    wd_ei = fresh["with_delivery_costs"]["economic_impact"]["gni_npv_7pct_mc"]
+    nd_ei = fresh["without_delivery_costs"]["economic_impact"]["gni_npv_7pct_mc"]
     print(
         f"Wrote {out_path} | Budget 10-yr Net=${bi['ten_year_net_nom_b']:.2f}B | "
-        f"Economic 7% GNI NPV=${ei['central']:.2f}B (with delivery=${wd_ei['central']:.2f}B; "
+        f"Economic 7% GNI NPV=${ei['central']:.2f}B (no-delivery ref=${nd_ei['central']:.2f}B; "
         f"P10=${ei['p10']:.2f}B, P90=${ei['p90']:.2f}B)"
     )
     print(

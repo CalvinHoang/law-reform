@@ -47,7 +47,13 @@ def test_ndis_model_output_validates_both_headlines():
     assert "long_run_side_line_schedule_1" in md
     assert "delivery_inputs_provenance" in md
     assert "delivery_reconciliation_step" in md
-    assert "with_delivery_costs" in payload
+    assert "without_delivery_costs" in payload
+    # Top-level headline includes delivery costs (strictly lower than no-delivery starting point)
+    assert payload["budget_impact"]["central"]["ten_year_net_nom_b"] < payload["without_delivery_costs"]["budget_impact"]["central"]["ten_year_net_nom_b"]
+    assert payload["economic_impact"]["gni_npv_7pct_mc"]["central"] < payload["without_delivery_costs"]["economic_impact"]["gni_npv_7pct_mc"]["central"]
+    # Single writer invariant: legacy ndis_bridge_model.py has no __main__ writer entrypoint
+    legacy_src = (ROOT / "scripts" / "ndis_bridge_model.py").read_text(encoding="utf-8")
+    assert 'if __name__ == "__main__"' not in legacy_src
 
 
 def test_convention_verified_from_oia_pdfs():
