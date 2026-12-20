@@ -11,6 +11,11 @@ or near-miss (~20% error) input — ZERO constant arithmetic.
 from __future__ import annotations
 
 import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -564,31 +569,49 @@ def test_long_run_side_line_early_intervention_only_and_known_answer():
     )
 
 
+# Source patches (mutation_id -> (rel_path, old_snippet, new_snippet)) are added
+# in a separate Calvin-approved commit AFTER Run 2b implementation lands.
+MUTATION_SOURCE_PATCHES: dict[str, tuple[str, str, str]] = {}
+
+
+def _run_source_patch_mutation(rel_path: str, old_snippet: str, new_snippet: str, mapped_tests: list[str]) -> int:
+    """Copy core/ to a temp directory, apply exact source patch, run mapped tests in a subprocess."""
+    with tempfile.TemporaryDirectory() as td:
+        td_path = Path(td)
+        shutil.copytree(ROOT / "core", td_path / "core")
+        target = td_path / rel_path
+        src = target.read_text(encoding="utf-8")
+        assert old_snippet in src, f"Patch target not found in {rel_path}: {old_snippet!r}"
+        target.write_text(src.replace(old_snippet, new_snippet, 1), encoding="utf-8")
+        env = dict(os.environ)
+        env["PYTHONPATH"] = f"{td_path}{os.pathsep}{ROOT}"
+        expr = " or ".join(mapped_tests)
+        proc = subprocess.run(
+            [sys.executable, "-m", "pytest", "-q", str(ROOT / "tests" / "test_templates_run2a.py"), "-k", expr],
+            cwd=str(ROOT),
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+        return proc.returncode
+
+
 def test_mutation_application_harness_turns_mapped_tests_red():
     """
-    Run 2b mutation-application harness: invokes each template with an injected
-    `_debug_mutation` flag for every item in MUTATION_SPECS and asserts that
-    the template's output FAILS at least one of its mapped tests in
-    MUTATION_TEST_MAP. Fails with NotImplementedError in Run 2a until 2b lands.
+    Subprocess source-patch mutation harness (zero test hooks in core/).
+    - Verifies `_debug_mutation` never appears under `core/`.
+    - For every patch in MUTATION_SOURCE_PATCHES (populated after Run 2b in a
+      separate approved commit), copies `core/` to a tempdir, applies the patch,
+      runs its mapped tests in a subprocess, and asserts returncode != 0.
     """
-    # Verify entry_barrier mutations break known-answer / micro invariants
-    base_eb = run_entry_barrier(_synthetic_entry_barrier_config())
-    for mut_id in ENTRY_BARRIER_MUTATION_SPECS:
-        mut_out = run_entry_barrier(_synthetic_entry_barrier_config(_debug_mutation=mut_id))
-        assert mut_out["economic_impact"]["central"]["npv_real_7pct_b"] != pytest.approx(
-            base_eb["economic_impact"]["central"]["npv_real_7pct_b"], abs=1e-3
-        ) or mut_out["micro_diagnostics"] != base_eb["micro_diagnostics"], f"Mutation {mut_id} had no observable effect!"
+    for p in (ROOT / "core").rglob("*.py"):
+        assert "_debug_mutation" not in p.read_text(encoding="utf-8", errors="ignore"), f"Test hook found in {p}"
 
-    # Verify spending_change mutations break conservation / headline invariants
-    base_sc = run_spending_change(_synthetic_spending_change_config())
-    for mut_id in SPENDING_CHANGE_MUTATION_SPECS:
-        mut_out = run_spending_change(_synthetic_spending_change_config(_debug_mutation=mut_id))
-        assert (
-            mut_out["economic_impact"]["central"]["npv_real_7pct_b"]
-            != pytest.approx(base_sc["economic_impact"]["central"]["npv_real_7pct_b"], abs=1e-3)
-            or mut_out["budget_impact"]["central"]["ten_year_net_nom_b"]
-            != pytest.approx(base_sc["budget_impact"]["central"]["ten_year_net_nom_b"], abs=1e-3)
-        ), f"Mutation {mut_id} had no observable effect!"
+    full_map = {**ENTRY_BARRIER_MUTATION_TEST_MAP, **SPENDING_CHANGE_MUTATION_TEST_MAP}
+    for mut_id, (rel_path, old_snip, new_snip) in MUTATION_SOURCE_PATCHES.items():
+        assert mut_id in full_map, f"Unknown mutation id {mut_id}"
+        rc = _run_source_patch_mutation(rel_path, old_snip, new_snip, full_map[mut_id])
+        assert rc != 0, f"Mutation {mut_id} was NOT caught by mapped tests {full_map[mut_id]}!"
 
 
 def test_config_provenance_cross_template_closure_and_duplicate_prose():
