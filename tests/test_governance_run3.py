@@ -103,6 +103,15 @@ BLOCK_INVENTORY: dict[str, tuple[str, tuple[str, ...]]] = {
     "compute_capacity_cap": ("core/blocks/capacity_cap.py", ("test_capacity_cap_known_answer_threshold_and_share",)),
     # NDIS package (test-first): output and labour reallocation when public service purchases change
     "compute_service_reallocation": ("core/blocks/service_reallocation.py", ("test_service_reallocation_known_answer_and_flow_rule",)),
+    # Test-first: commencement-aware timeline and nominal growth
+    "compute_in_force_path": ("core/blocks/timeline.py", ("test_timeline_in_force_path_from_commencement",)),
+    "compute_commencement_ramp": ("core/blocks/timeline.py", ("test_timeline_commencement_ramp_growth_and_scale",)),
+    "compute_growth_index": ("core/blocks/timeline.py", ("test_timeline_commencement_ramp_growth_and_scale",)),
+    "scale_series": ("core/blocks/timeline.py", ("test_timeline_commencement_ramp_growth_and_scale",)),
+    # Big structural levers (test-first): growth cap, scheme boundary, price setting
+    "compute_growth_cap": ("core/blocks/structural_levers.py", ("test_structural_growth_cap_known_answer",)),
+    "compute_boundary_shift": ("core/blocks/structural_levers.py", ("test_structural_boundary_shift_known_answer",)),
+    "compute_price_setting": ("core/blocks/structural_levers.py", ("test_structural_price_setting_known_answer",)),
 }
 
 
