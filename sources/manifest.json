@@ -808,6 +808,62 @@
       "effective_date": "2026-01-01",
       "update_mode": "semi",
       "ingested_at": "2026-12-22T23:26:43.948922+00:00"
+    },
+    {
+      "id": "itaa_1997_vol02",
+      "title": "Income Tax Assessment Act 1997 (Cth) Vol 2 (Div 40 Capital Allowances, C2026C00558)",
+      "register_id": "C2026C00558",
+      "jurisdiction": "Cth",
+      "source_url": "local://C2026C00558_ITAA1997_Vol02.docx",
+      "local_path": "sources/raw/C2026C00558_ITAA1997_Vol02.docx",
+      "extracted_path": "sources/extracted/itaa_1997_vol02.txt",
+      "sha256": "3e1d9b18fe4ee84c9b3861c45fd667890d311818ff5db97f86a20d58e598d361",
+      "size_bytes": 803421,
+      "effective_date": "2026-07-01",
+      "update_mode": "auto",
+      "ingested_at": "2026-12-22T23:31:55.828922+00:00"
+    },
+    {
+      "id": "itra_1986_comp66",
+      "title": "Income Tax Rates Act 1986 (Cth) (Comp 66, C2026C00300)",
+      "register_id": "C2026C00300",
+      "jurisdiction": "Cth",
+      "source_url": "local://C2026C00300_ITRA1986_Comp66.docx",
+      "local_path": "sources/raw/C2026C00300_ITRA1986_Comp66.docx",
+      "extracted_path": "sources/extracted/itra_1986_comp66.txt",
+      "sha256": "016a9943c6d8cffd926d663407f469e95c08edb47b6fbb1f2e53ddb483963c75",
+      "size_bytes": 210599,
+      "effective_date": "2026-07-01",
+      "update_mode": "auto",
+      "ingested_at": "2026-12-22T23:31:56.381407+00:00"
+    },
+    {
+      "id": "tla_tax_reform3_2026",
+      "title": "Treasury Laws Amendment (Tax Reform No. 3) Act 2026 (Cth) (C2026A00112)",
+      "register_id": "C2026A00112",
+      "jurisdiction": "Cth",
+      "source_url": "local://C2026A00112_TLA_TaxReform3_2026.docx",
+      "local_path": "sources/raw/C2026A00112_TLA_TaxReform3_2026.docx",
+      "extracted_path": "sources/extracted/tla_tax_reform3_2026.txt",
+      "sha256": "b406a7b8753907cbb3b9530af200c9a8a892091c3e4e84a0a8c7393726dab2a7",
+      "size_bytes": 1953675,
+      "effective_date": "2026-07-01",
+      "update_mode": "auto",
+      "ingested_at": "2026-12-22T23:31:56.840343+00:00"
+    },
+    {
+      "id": "budget_2026_27_bp1_s5_t1",
+      "title": "2026-27 Budget BP1 Statement 5 Table 1 (Australian Government Receipts)",
+      "register_id": null,
+      "jurisdiction": "Cth",
+      "source_url": "local://Budget_2026_27_BP1_s5_t1.csv",
+      "local_path": "sources/raw/Budget_2026_27_BP1_s5_t1.csv",
+      "extracted_path": "sources/extracted/budget_2026_27_bp1_s5_t1.txt",
+      "sha256": "b905c5a1c7c4b13338fd37e390fe0d0c1fef4bc85fd85293a655ea2b41e20cd4",
+      "size_bytes": 4951,
+      "effective_date": "2026-05-12",
+      "update_mode": "semi",
+      "ingested_at": "2026-12-22T23:31:57.054230+00:00"
     }
   ],
   "extractor_versions": {

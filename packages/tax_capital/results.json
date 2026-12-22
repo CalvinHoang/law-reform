@@ -1,0 +1,306 @@
+{
+  "schema_version": "run4_federal_package_v1",
+  "package_id": "tax_capital",
+  "statute": "Income Tax Assessment Act 1997 (Cth) & Income Tax Rates Act 1986 (Cth)",
+  "layer_1_summary": {
+    "primary_step": "delete",
+    "frontier_thesis": "Deleting the anti-scaling two-tier company tax cliff (s 23AA) and Division 40 depreciation wedges while shifting revenue from mobile corporate capital (30% -> 20%) onto broad final consumption restores capital magnetism and Diamond-Mirrlees production efficiency.",
+    "layer_2_role": "Conservative 10-year static lower-bound floor only; compounding capital-deepening excluded from NPV."
+  },
+  "budget_impact": {
+    "central": {
+      "net_fiscal_nom_saving_b": [
+        -6.6388332955,
+        -6.6388332955,
+        -6.6388332955,
+        -6.6388332955,
+        -6.6388332955,
+        -6.6388332955,
+        -6.6388332955,
+        -6.6388332955,
+        -6.6388332955,
+        -6.6388332955
+      ],
+      "ten_year_net_nom_b": -66.388332955
+    }
+  },
+  "economic_impact": {
+    "central": {
+      "gni_level_delta_b": [
+        4.781019723201783,
+        11.259547390778875,
+        17.73882270913662,
+        17.709646093306365,
+        17.68118110225246,
+        17.65341037927304,
+        17.626316991000433,
+        17.59988441707594,
+        17.57409654007644,
+        17.548937635686677
+      ],
+      "gni_per_existing_resident_aud": [
+        170.80646050895837,
+        402.2580010324397,
+        633.7362520885968,
+        632.6938898378387,
+        631.6769510566113,
+        630.684815660292,
+        629.7168786882729,
+        628.7725499350839,
+        627.8512535905091,
+        626.9524278884849
+      ],
+      "npv_real_3pct_b": 132.012151618473,
+      "npv_real_7pct_b": 106.36339696142186,
+      "npv_real_10pct_b": 91.49324281522586
+    },
+    "layer_2_label": "Conservative 10-year static lower-bound floor (excludes compounding capital-deepening & frontier-investment upside)",
+    "gni_npv_7pct_mc": {
+      "p10": 68.245,
+      "p50": 106.421,
+      "central": 106.363,
+      "p90": 164.423
+    },
+    "gni_npv_7pct_mc_uncorrelated": {
+      "p10": 66.4,
+      "p50": 106.375,
+      "central": 106.363,
+      "p90": 166.479
+    },
+    "uncertainty_by_input": [
+      {
+        "input": "tax_corp_capital_elast_lr",
+        "kind": "assumption",
+        "npv7_at_low_b": 66.471,
+        "npv7_at_high_b": 162.212,
+        "swing_b": 95.741,
+        "variance_share_pct": 96.9
+      },
+      {
+        "input": "tax_cons_elast_lr",
+        "kind": "assumption",
+        "npv7_at_low_b": 111.105,
+        "npv7_at_high_b": 100.892,
+        "swing_b": 10.213,
+        "variance_share_pct": 1.1
+      },
+      {
+        "input": "tax_corp_capital_elast_sr",
+        "kind": "assumption",
+        "npv7_at_low_b": 102.492,
+        "npv7_at_high_b": 111.202,
+        "swing_b": 8.71,
+        "variance_share_pct": 0.8
+      },
+      {
+        "input": "meb_rate",
+        "kind": "derived",
+        "npv7_at_low_b": 111.093,
+        "npv7_at_high_b": 102.685,
+        "swing_b": 8.408,
+        "variance_share_pct": 0.7
+      },
+      {
+        "input": "tax_expensing_existing_emtr_pct",
+        "kind": "assumption",
+        "npv7_at_low_b": 105.093,
+        "npv7_at_high_b": 107.634,
+        "swing_b": 2.54,
+        "variance_share_pct": 0.1
+      },
+      {
+        "input": "tax_div40_compliance_saving_b",
+        "kind": "assumption",
+        "npv7_at_low_b": 104.959,
+        "npv7_at_high_b": 108.119,
+        "swing_b": 3.161,
+        "variance_share_pct": 0.1
+      },
+      {
+        "input": "tax_consumption_rate_hike_pct",
+        "kind": "assumption",
+        "npv7_at_low_b": 104.982,
+        "npv7_at_high_b": 107.742,
+        "swing_b": 2.76,
+        "variance_share_pct": 0.1
+      },
+      {
+        "input": "tax_real_borrowing_rate",
+        "kind": "assumption",
+        "npv7_at_low_b": 107.331,
+        "npv7_at_high_b": 104.37,
+        "swing_b": 2.961,
+        "variance_share_pct": 0.1
+      },
+      {
+        "input": "tax_corp_rate_change_pct",
+        "kind": "assumption",
+        "npv7_at_low_b": 106.363,
+        "npv7_at_high_b": 106.278,
+        "swing_b": 0.086,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "tax_corp_supply_elast",
+        "kind": "assumption",
+        "npv7_at_low_b": 106.363,
+        "npv7_at_high_b": 106.363,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "tax_expensing_eligible_base_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 106.325,
+        "npv7_at_high_b": 106.402,
+        "swing_b": 0.076,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "tax_expensing_emtr_reduction_pct",
+        "kind": "assumption",
+        "npv7_at_low_b": 105.735,
+        "npv7_at_high_b": 106.516,
+        "swing_b": 0.781,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "tax_gst_existing_rate_pct",
+        "kind": "assumption",
+        "npv7_at_low_b": 106.478,
+        "npv7_at_high_b": 106.249,
+        "swing_b": 0.23,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "tax_cons_elast_sr",
+        "kind": "assumption",
+        "npv7_at_low_b": 107.071,
+        "npv7_at_high_b": 105.478,
+        "swing_b": 1.593,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "tax_cons_supply_elast",
+        "kind": "assumption",
+        "npv7_at_low_b": 106.363,
+        "npv7_at_high_b": 106.363,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "tax_offshore_debt_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 107.01,
+        "npv7_at_high_b": 105.716,
+        "swing_b": 1.294,
+        "variance_share_pct": 0.0
+      }
+    ],
+    "seed_stability": [
+      {
+        "seed": 20261221,
+        "p10": 71.281,
+        "p50": 110.969,
+        "central": 106.363,
+        "p90": 160.413
+      },
+      {
+        "seed": 20261320,
+        "p10": 64.055,
+        "p50": 107.151,
+        "central": 106.363,
+        "p90": 162.933
+      }
+    ]
+  },
+  "per_clause": [
+    {
+      "clause_unit": "Schedule 1 (ITRA ss 23, 23AA Flat 20% Company Rate)",
+      "budget_10yr_net_nom_b": -513.333,
+      "gni_npv_7pct_central_b": 31.852,
+      "losers": [
+        {
+          "group": "Corporate tax-structuring intermediaries",
+          "class": "rent"
+        }
+      ],
+      "gni_npv_7pct_mc": {
+        "p10": -19.157,
+        "p50": 33.656,
+        "central": 31.852,
+        "p90": 91.52
+      },
+      "sections": [
+        "23",
+        "23AA"
+      ]
+    },
+    {
+      "clause_unit": "Schedule 2 (ITAA ss 40-25, 40-80 Permanent Full Expensing)",
+      "budget_10yr_net_nom_b": -69.3,
+      "gni_npv_7pct_central_b": 2.63,
+      "losers": [
+        {
+          "group": "Depreciation-schedule compliance intermediaries",
+          "class": "rent"
+        }
+      ],
+      "gni_npv_7pct_mc": {
+        "p10": -4.426,
+        "p50": 2.989,
+        "central": 2.63,
+        "p90": 9.848
+      },
+      "sections": [
+        "40-25",
+        "40-80"
+      ]
+    },
+    {
+      "clause_unit": "Schedule 3 (ITRA s 12 Broad Consumption Tax Switch)",
+      "budget_10yr_net_nom_b": 516.245,
+      "gni_npv_7pct_central_b": 71.881,
+      "losers": [
+        {
+          "group": "Uncompensated final consumers (Module A addresses low-income)",
+          "class": "can_adjust"
+        }
+      ],
+      "gni_npv_7pct_mc": {
+        "p10": 36.161,
+        "p50": 75.164,
+        "central": 71.881,
+        "p90": 111.25
+      },
+      "sections": [
+        "12"
+      ]
+    }
+  ],
+  "per_clause_interaction_residual_gni_b": 0.000397,
+  "optional_module_ledger": [
+    {
+      "module_id": "Module A",
+      "title": "Automatic Low-Income Household Consumption Compensation Top-Up",
+      "default_state": "off",
+      "ten_year_fiscal_nom_b": -60.0,
+      "gni_npv_7pct_b": -10.02315840833072,
+      "risk_addressed": "Distributional protection for low-income households under Schedule 3 consumption switch."
+    },
+    {
+      "module_id": "Module B",
+      "title": "3-Year Phased Corporate Rate Transition Schedule",
+      "default_state": "off",
+      "ten_year_fiscal_nom_b": -12.0,
+      "gni_npv_7pct_b": -2.0046316816661442,
+      "risk_addressed": "Smoothed cash-flow adjustment for Commonwealth Budget forward estimates."
+    }
+  ],
+  "hand_coded_report": [
+    "scale_base: scales corporate tax base by expensing-eligible share.",
+    "sum_three_paths: element-wise sum of 3 clause annual flow series.",
+    "extract_dwl_plus_compliance: maps tax_change DWL delta + compliance saving into private real efficiency flow.",
+    "build_module_cost_paths: constant annual fiscal outflow helper for Optional Module Ledger."
+  ]
+}

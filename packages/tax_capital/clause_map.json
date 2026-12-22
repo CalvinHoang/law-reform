@@ -1,0 +1,59 @@
+{
+  "package": "tax_capital",
+  "statute": "Income Tax Assessment Act 1997 (Cth) (C2026C00558) & Income Tax Rates Act 1986 (Cth) (C2026C00300)",
+  "sources": [
+    "itaa_1997_vol02",
+    "itra_1986_comp66",
+    "tla_tax_reform3_2026",
+    "budget_2026_27_bp1_s5_t1",
+    "budget_2026_27_bp1_bs2",
+    "abs_erp_australia_q",
+    "oia_cost_benefit_analysis_2023",
+    "twp2015_01_cao_et_al_2015",
+    "tran_wende_2017_wp652",
+    "murphy_2025_ttpi_wp10"
+  ],
+  "uncommenced_collision_audit": {
+    "amending_act": "tla_tax_reform3_2026 (C2026A00112)",
+    "audit_file": "packages/tax_capital/collision_audit.json",
+    "has_collisions": false,
+    "collisions": []
+  },
+  "provisions": [
+    {
+      "section": "23",
+      "heading": "Rates of tax payable by companies (ITRA 1986)",
+      "what_it_does": "Sets the 30% headline corporate income tax rate (25% for base rate entities).",
+      "who_it_affects": "All Australian corporate taxpayers, foreign and domestic capital investors, and workers via capital-labour complementarity.",
+      "reform_role": "Reduces the uniform company tax rate from 30% to 20% to restore capital magnetism and cut high-MEB capital taxation."
+    },
+    {
+      "section": "23AA",
+      "heading": "Meaning of base rate entity (ITRA 1986)",
+      "what_it_does": "Creates a $50M turnover cliff separating 25% small-company and 30% standard-company rates.",
+      "who_it_affects": "Scaling mid-market firms approaching $50M turnover.",
+      "reform_role": "Repealed outright (Delete step), removing the anti-scaling size threshold and compliance distortion."
+    },
+    {
+      "section": "40-25",
+      "heading": "Deducting amounts for depreciating assets (ITAA 1997)",
+      "what_it_does": "Requires businesses to depreciate productive capital outlays over statutory effective-life schedules.",
+      "who_it_affects": "Capital-intensive businesses across energy, manufacturing, compute, and construction.",
+      "reform_role": "Amended to allow permanent 100% immediate expensing of eligible depreciating assets."
+    },
+    {
+      "section": "40-80",
+      "heading": "When you can deduct the asset's cost immediately (ITAA 1997)",
+      "what_it_does": "Restricts immediate capital write-offs to narrow exploration and temporary small-business thresholds.",
+      "who_it_affects": "All capital-investing enterprises.",
+      "reform_role": "Broadened to universal permanent full expensing, deleting multi-year depreciation timing wedges."
+    },
+    {
+      "section": "12",
+      "heading": "Rates of tax and notional rates (ITRA 1986 / Broad Consumption Switch)",
+      "what_it_does": "Anchors statutory tax rate schedules alongside broad indirect consumption revenue.",
+      "who_it_affects": "Australian final consumers and Commonwealth consolidated revenue.",
+      "reform_role": "Paired with a broad, low-MEB final-consumption tax switch (Diamond-Mirrlees production efficiency) to finance capital-tax deletion without debt expansion."
+    }
+  ]
+}
