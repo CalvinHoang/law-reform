@@ -114,7 +114,12 @@ def fetch_and_hash_source(
                 raise ValueError(f"Unsupported jurisdiction '{jurisdiction}'. Registered: {sorted(REGISTER_ADAPTERS)}")
             source_url = REGISTER_ADAPTERS[jurisdiction](register_id)
         url = source_url
-        fname = f"{register_id or source_id}_{source_id}.docx"
+        from urllib.parse import urlparse
+
+        url_suffix = Path(urlparse(url).path).suffix.lower()
+        if url_suffix not in {".docx", ".pdf", ".csv", ".xlsx", ".xls", ".txt", ".md", ".xml", ".json", ".zip"}:
+            url_suffix = ".docx"
+        fname = f"{register_id or source_id}_{source_id}{url_suffix}"
         raw_out = raw_dir / fname
         req = urllib.request.Request(url, headers=HEADERS)
         with urllib.request.urlopen(req, timeout=60) as resp:
