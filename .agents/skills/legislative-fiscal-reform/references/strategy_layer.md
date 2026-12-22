@@ -1,9 +1,11 @@
 # Layer 1 — Strategy & Selection (`Question → Delete` + Frontier Production)
 
-> **Role in the Two-Layer Architecture:**
-> - **Layer 1 (this document, Stage -1 EXPLORE & Stage 0 TRIAGE)** decides **which laws to target** and **what structural change to attempt** (delete, replace with dynamic markets, or unblock frontier production).
-> - **Layer 2 (`core/blocks/`, `core/templates/`, `scripts/law_tools.py`, `scripts/check_package.py`)** computes the **conservative 10-year static lower-bound floor** (strictly sourced, zero fabricated growth-rate hockey sticks) and compiles collision-audited Bills + Optional Module Ledgers.
-> - **Core rule:** Never let a static 10-year Harberger-triangle calculator decide *what* to reform—and never invent point estimates for second-order cultural or compounding growth effects inside Layer 2's NPV.
+> **Project Vision — Australia’s Legislative Operating System:**
+> - **Goal:** Build a clean-sheet, enactable legislative operating system to make Australia one of the few places on Earth that genuinely produces at the global frontier—not a polite policy shop that shaves 5% off broken Acts.
+> - **Culture–Policy Link (Cowen–Baumol):** Laws are not just fiscal line items; they shape norms. Uncapped state bureaucracies, gatekeeping permits, and price controls normalise gaming the state, rent-seeking, and dependency—which are fundamentally incongruent with the scarce cultural intangibles (ambition, risk-taking, dynamic markets, rewarding builders) required for frontier production.
+> - **Why Two Layers Exist:**
+>   - **Layer 1 (this document, Stage -1 EXPLORE & Stage 0 TRIAGE)** decides **which laws to target** and **what to delete or replace with dynamic markets** (never letting a static 10-year triangle justify optimising a broken institution).
+>   - **Layer 2 (`core/blocks/`, `core/templates/`, `scripts/law_tools.py`, `scripts/check_package.py`)** ensures radical, Delete-first Bills cannot be dismissed as hand-wavy op-eds—delivering exact statutory sections, collision-audited Bill text, SHA-256 primary sources, and a conservative 10-year static lower-bound floor (zero fabricated growth-rate hockey sticks).
 
 ---
 
