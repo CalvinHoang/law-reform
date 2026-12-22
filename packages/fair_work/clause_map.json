@@ -1,0 +1,61 @@
+{
+  "package": "fair_work",
+  "statute": "Fair Work Act 2009 (Cth) (Compilation No. 73, C2026C00355)",
+  "sources": [
+    "fair_work_act_2009_vol1",
+    "fair_work_act_2009_vol2",
+    "fwa_amend_2026",
+    "abs_5204_table5_gva_by_industry",
+    "abs_erp_australia_q",
+    "abs_lf_employed_m",
+    "budget_2026_27_bp1_bs2",
+    "oia_cost_benefit_analysis_2023",
+    "oia_rbm_framework_2026",
+    "twp2015_01_cao_et_al_2015",
+    "tran_wende_2017_wp652",
+    "murphy_2025_ttpi_wp10"
+  ],
+  "uncommenced_collision_audit": {
+    "amending_act": "fwa_amend_2026 (C2026A00062)",
+    "audit_file": "packages/fair_work/collision_audit.json",
+    "has_collisions": false,
+    "collisions": []
+  },
+  "provisions": [
+    {
+      "section": "134",
+      "heading": "The modern awards objective",
+      "what_it_does": "Establishes the statutory framework empowering the Fair Work Commission to set 120+ industry and occupation Modern Awards.",
+      "who_it_affects": "Employers and workers across retail ($119.3B GVA), hospitality ($72.8B GVA), health/care ($265.2B GVA), and broader services.",
+      "reform_role": "Repeals prescriptive Modern Award price/roster/classification schedules in favour of a single transparent National Minimum Wage + NES floor."
+    },
+    {
+      "section": "138",
+      "heading": "Achieving the modern awards objective",
+      "what_it_does": "Authorises detailed award terms governing penalty rates, spans of hours, allowances, and job classifications.",
+      "who_it_affects": "All award-covered businesses, payroll software vendors, and shift workers.",
+      "reform_role": "Repealed alongside s 134 to delete administrative micro-pricing of labour schedules."
+    },
+    {
+      "section": "186",
+      "heading": "When the FWC must approve an enterprise agreement—general requirements",
+      "what_it_does": "Requires Fair Work Commission pre-approval of voluntary enterprise agreements.",
+      "who_it_affects": "Employing enterprises and workers negotiating workplace-level productivity agreements.",
+      "reform_role": "Converted to notify-over-permit automatic registration for voluntary agreements meeting the statutory floor."
+    },
+    {
+      "section": "193",
+      "heading": "Passing the better off overall test",
+      "what_it_does": "Mandates hypothetical line-by-line comparison of every enterprise agreement term against underlying Modern Awards.",
+      "who_it_affects": "Employers, unions, IR lawyers, and employees seeking flexible pay/roster trade-offs.",
+      "reform_role": "Repealed outright (Delete step), removing the primary legal bottleneck to enterprise-level productivity bargaining."
+    },
+    {
+      "section": "385",
+      "heading": "What is an unfair dismissal",
+      "what_it_does": "Creates discretionary 'harsh, unjust or unreasonable' merits litigation over employment terminations.",
+      "who_it_affects": "Hiring firms (especially high-growth SMEs) and Fair Work Commission caseloads.",
+      "reform_role": "Replaced with a predictable, formulaic statutory notice/severance schedule while retaining unlawful-discrimination protections."
+    }
+  ]
+}

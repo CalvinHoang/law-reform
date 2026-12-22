@@ -864,6 +864,48 @@
       "effective_date": "2026-05-12",
       "update_mode": "semi",
       "ingested_at": "2026-12-22T23:31:57.054230+00:00"
+    },
+    {
+      "id": "fair_work_act_2009_vol1",
+      "title": "Fair Work Act 2009 (Cth) Vol 1 (Comp 73, C2026C00355)",
+      "register_id": "C2026C00355_V1",
+      "jurisdiction": "Cth",
+      "source_url": "local://C2026C00355_fair_work_act_2009_comp73_vol1.docx",
+      "local_path": "sources/raw/C2026C00355_fair_work_act_2009_comp73_vol1.docx",
+      "extracted_path": "sources/extracted/fair_work_act_2009_vol1.txt",
+      "sha256": "41048fbef805b35450343f2c5304c79a96a49ef745f36377a6a38e20dca2d39d",
+      "size_bytes": 443977,
+      "effective_date": "2026-07-01",
+      "update_mode": "auto",
+      "ingested_at": "2026-12-22T23:35:09.080507+00:00"
+    },
+    {
+      "id": "fair_work_act_2009_vol2",
+      "title": "Fair Work Act 2009 (Cth) Vol 2 (Comp 73, C2026C00355)",
+      "register_id": "C2026C00355_V2",
+      "jurisdiction": "Cth",
+      "source_url": "local://C2026C00355_fair_work_act_2009_comp73_vol2.docx",
+      "local_path": "sources/raw/C2026C00355_fair_work_act_2009_comp73_vol2.docx",
+      "extracted_path": "sources/extracted/fair_work_act_2009_vol2.txt",
+      "sha256": "1763df27a6756ebb1089843135fafdffc2a12e6ad9e99693029a6696fc191e5f",
+      "size_bytes": 392210,
+      "effective_date": "2026-07-01",
+      "update_mode": "auto",
+      "ingested_at": "2026-12-22T23:35:09.544109+00:00"
+    },
+    {
+      "id": "fwa_amend_2026",
+      "title": "Fair Work Amendment (Building Cooperative Workplaces) Act 2026 (Cth) (C2026A00062)",
+      "register_id": "C2026A00062",
+      "jurisdiction": "Cth",
+      "source_url": "local://C2026A00062_building_coop_workplaces_2026.docx",
+      "local_path": "sources/raw/C2026A00062_building_coop_workplaces_2026.docx",
+      "extracted_path": "sources/extracted/fwa_amend_2026.txt",
+      "sha256": "f8ceb97cc5985c804784f08be55494e9c78c5f4c82f31f78e8c9494f65df8e1b",
+      "size_bytes": 121647,
+      "effective_date": "2026-07-01",
+      "update_mode": "auto",
+      "ingested_at": "2026-12-22T23:35:09.813207+00:00"
     }
   ],
   "extractor_versions": {

@@ -1,0 +1,11 @@
+{
+  "idea_id": "delete_modern_awards_simple_statutory_floor",
+  "provision": "Fair Work Act 2009 ss 134, 138",
+  "step": "delete",
+  "mechanism": "Repeal the 120+ prescriptive Modern Awards and replace them with a single transparent National Minimum Wage + NES statutory floor, letting dynamic labour markets set classifications, rosters, and allowances.",
+  "second_order_channel": "Unlocks flexible scheduling, lowers unit costs in care/retail/hospitality, and redirects HR/legal/payroll compliance talent into productive enterprise growth.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 12.0,
+  "gni_high_b": 55.0,
+  "biggest_uncertainty": "Elasticity of service-sector output and labour-market reallocation after award simplification."
+}
