@@ -1,0 +1,337 @@
+{
+  "schema_version": "run4_federal_package_v1",
+  "package_id": "epbc_energy",
+  "statute": "Environment Protection and Biodiversity Conservation Act 1999 (Cth)",
+  "layer_1_summary": {
+    "primary_step": "delete",
+    "frontier_thesis": "Deleting s 140A civil nuclear prohibition and federal project vetoes removes binding barriers to firm zero-emissions energy and physical building, unlocking capital magnetism and redirecting engineering talent from EIS compliance to frontier construction.",
+    "layer_2_role": "Conservative 10-year static lower-bound floor only; compounding dynamism excluded from NPV."
+  },
+  "budget_impact": {
+    "central": {
+      "net_fiscal_nom_saving_b": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "ten_year_net_nom_b": 1.2
+    }
+  },
+  "economic_impact": {
+    "central": {
+      "gni_level_delta_b": [
+        4.365120135981237,
+        4.389090535917671,
+        4.413047421718459,
+        4.413574802621667,
+        4.414089320576016,
+        4.414591289311968,
+        4.415081014908017,
+        4.415558795977334,
+        4.416024923849838,
+        4.416479682749842
+      ],
+      "gni_per_existing_resident_aud": [
+        155.9480536139739,
+        156.80441886807589,
+        157.66030131687484,
+        157.67914249943257,
+        157.6975241409523,
+        157.71545744975208,
+        157.73295336077624,
+        157.75002254226322,
+        157.76667540225048,
+        157.78292209492108
+      ],
+      "npv_real_3pct_b": 37.58620884604706,
+      "npv_real_7pct_b": 30.93794803642407,
+      "npv_real_10pct_b": 27.05957646920036
+    },
+    "layer_2_label": "Conservative 10-year static lower-bound floor (excludes compounding frontier-growth & Baumol talent-allocation upside)",
+    "gni_npv_7pct_mc": {
+      "p10": 15.472,
+      "p50": 33.602,
+      "central": 30.938,
+      "p90": 58.188
+    },
+    "gni_npv_7pct_mc_uncorrelated": {
+      "p10": 16.737,
+      "p50": 33.299,
+      "central": 30.938,
+      "p90": 55.812
+    },
+    "uncertainty_by_input": [
+      {
+        "input": "epbc_approval_delay_wedge_pct",
+        "kind": "assumption",
+        "npv7_at_low_b": 22.389,
+        "npv7_at_high_b": 45.473,
+        "swing_b": 23.084,
+        "variance_share_pct": 43.8
+      },
+      {
+        "input": "epbc_s140a_nuclear_price_wedge_pct",
+        "kind": "assumption",
+        "npv7_at_low_b": 23.185,
+        "npv7_at_high_b": 42.77,
+        "swing_b": 19.585,
+        "variance_share_pct": 31.5
+      },
+      {
+        "input": "epbc_major_project_exposed_gva_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 24.15,
+        "npv7_at_high_b": 39.423,
+        "swing_b": 15.273,
+        "variance_share_pct": 19.2
+      },
+      {
+        "input": "epbc_rent_share_of_wedge",
+        "kind": "assumption",
+        "npv7_at_low_b": 34.119,
+        "npv7_at_high_b": 26.697,
+        "swing_b": 7.423,
+        "variance_share_pct": 4.5
+      },
+      {
+        "input": "epbc_rent_dissipation_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 29.171,
+        "npv7_at_high_b": 32.705,
+        "swing_b": 3.535,
+        "variance_share_pct": 1.0
+      },
+      {
+        "input": "meb_rate",
+        "kind": "derived",
+        "npv7_at_low_b": 30.852,
+        "npv7_at_high_b": 31.004,
+        "swing_b": 0.152,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "epbc_nuclear_elast_sr",
+        "kind": "assumption",
+        "npv7_at_low_b": 30.933,
+        "npv7_at_high_b": 30.946,
+        "swing_b": 0.013,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "epbc_nuclear_elast_lr",
+        "kind": "assumption",
+        "npv7_at_low_b": 30.872,
+        "npv7_at_high_b": 31.026,
+        "swing_b": 0.155,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "epbc_project_elast_sr",
+        "kind": "assumption",
+        "npv7_at_low_b": 30.929,
+        "npv7_at_high_b": 30.949,
+        "swing_b": 0.02,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "epbc_project_elast_lr",
+        "kind": "assumption",
+        "npv7_at_low_b": 30.843,
+        "npv7_at_high_b": 31.057,
+        "swing_b": 0.214,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "epbc_pass_through_rate",
+        "kind": "assumption",
+        "npv7_at_low_b": 30.938,
+        "npv7_at_high_b": 30.938,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "epbc_annual_active_referrals",
+        "kind": "assumption",
+        "npv7_at_low_b": 30.878,
+        "npv7_at_high_b": 31.006,
+        "swing_b": 0.128,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "epbc_compliance_hours_before",
+        "kind": "assumption",
+        "npv7_at_low_b": 30.806,
+        "npv7_at_high_b": 31.11,
+        "swing_b": 0.304,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "epbc_compliance_hours_after",
+        "kind": "assumption",
+        "npv7_at_low_b": 30.947,
+        "npv7_at_high_b": 30.925,
+        "swing_b": 0.022,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "epbc_touchpoints_before",
+        "kind": "assumption",
+        "npv7_at_low_b": 30.938,
+        "npv7_at_high_b": 30.938,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "epbc_touchpoints_after",
+        "kind": "assumption",
+        "npv7_at_low_b": 30.938,
+        "npv7_at_high_b": 30.938,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "epbc_fed_admin_saving_b",
+        "kind": "assumption",
+        "npv7_at_low_b": 30.838,
+        "npv7_at_high_b": 31.072,
+        "swing_b": 0.234,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "epbc_real_borrowing_rate",
+        "kind": "assumption",
+        "npv7_at_low_b": 30.92,
+        "npv7_at_high_b": 30.974,
+        "swing_b": 0.054,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "epbc_offshore_debt_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 30.926,
+        "npv7_at_high_b": 30.95,
+        "swing_b": 0.023,
+        "variance_share_pct": 0.0
+      }
+    ],
+    "seed_stability": [
+      {
+        "seed": 20261221,
+        "p10": 16.816,
+        "p50": 31.522,
+        "central": 30.938,
+        "p90": 52.814
+      },
+      {
+        "seed": 20261320,
+        "p10": 15.049,
+        "p50": 32.402,
+        "central": 30.938,
+        "p90": 60.928
+      }
+    ]
+  },
+  "per_clause": [
+    {
+      "clause_unit": "Schedule 1 (s 140A Delete Nuclear Ban)",
+      "budget_10yr_net_nom_b": 0.0,
+      "gni_npv_7pct_central_b": 13.497,
+      "losers": [
+        {
+          "group": "High-cost incumbent peak generators",
+          "class": "rent"
+        }
+      ],
+      "gni_npv_7pct_mc": {
+        "p10": 6.093,
+        "p50": 13.209,
+        "central": 13.497,
+        "p90": 25.154
+      },
+      "sections": [
+        "140A"
+      ]
+    },
+    {
+      "clause_unit": "Schedule 2 (ss 67, 75, 130, 134 Notify-Over-Permit & 90d Clock)",
+      "budget_10yr_net_nom_b": 0.0,
+      "gni_npv_7pct_central_b": 16.97,
+      "losers": [
+        {
+          "group": "Incumbent protected project operators",
+          "class": "rent"
+        },
+        {
+          "group": "Federal EIS approval consultancies",
+          "class": "rent"
+        }
+      ],
+      "gni_npv_7pct_mc": {
+        "p10": 6.717,
+        "p50": 17.611,
+        "central": 16.97,
+        "p90": 39.27
+      },
+      "sections": [
+        "67",
+        "75",
+        "130",
+        "134"
+      ]
+    },
+    {
+      "clause_unit": "Schedule 3 (s 146 Automatic Single-Touch State Accreditation)",
+      "budget_10yr_net_nom_b": 1.2,
+      "gni_npv_7pct_central_b": 0.472,
+      "losers": [
+        {
+          "group": "Duplicative federal assessment intermediaries",
+          "class": "rent"
+        }
+      ],
+      "gni_npv_7pct_mc": {
+        "p10": 0.29,
+        "p50": 0.487,
+        "central": 0.472,
+        "p90": 0.75
+      },
+      "sections": [
+        "146"
+      ]
+    }
+  ],
+  "per_clause_interaction_residual_gni_b": -0.001052,
+  "optional_module_ledger": [
+    {
+      "module_id": "Module A",
+      "title": "Voluntary High-Conservation Landholder Biodiversity Offset Fund",
+      "default_state": "off",
+      "ten_year_fiscal_nom_b": -2.5,
+      "gni_npv_7pct_b": -0.41763160034711333,
+      "risk_addressed": "Targeted ecological compensation for high-conservation-value landholders."
+    },
+    {
+      "module_id": "Module B",
+      "title": "Expanded ARPANSA Civil Nuclear Safety & Waste Licensing Capacity",
+      "default_state": "off",
+      "ten_year_fiscal_nom_b": -1.0,
+      "gni_npv_7pct_b": -0.16705264013884535,
+      "risk_addressed": "Institutional safety-licensing readiness following s 140A repeal."
+    }
+  ],
+  "micro_diagnostics": {
+    "touchpoints_delta_per_referral": -7.0
+  },
+  "hand_coded_report": [
+    "scale_exposed_gva: trivial GVA x exposed_share scaling (registered CLAUSE_SAVING_FUNCS).",
+    "sum_annual_paths: element-wise sum of 3 clause annual flow lists.",
+    "build_module_cost_paths: constant annual fiscal outflow helper for Optional Module Ledger."
+  ]
+}

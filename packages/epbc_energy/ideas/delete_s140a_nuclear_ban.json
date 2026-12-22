@@ -1,0 +1,11 @@
+{
+  "idea_id": "delete_s140a_nuclear_ban",
+  "provision": "EPBC Act 1999 s 140A",
+  "step": "delete",
+  "mechanism": "Repeal s 140A absolute statutory prohibition on nuclear power plants and fuel-cycle facilities, subjecting civil nuclear to standard radiation/safety licensing.",
+  "second_order_channel": "Unlocks firm zero-emissions baseload energy at scale, restoring industrial, AI-compute, and advanced-manufacturing capital magnetism.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 4.0,
+  "gni_high_b": 35.0,
+  "biggest_uncertainty": "Long-run nuclear LCOE and private financing speed after statutory ban removal."
+}

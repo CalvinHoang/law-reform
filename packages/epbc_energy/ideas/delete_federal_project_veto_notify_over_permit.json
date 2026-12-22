@@ -1,0 +1,11 @@
+{
+  "idea_id": "delete_federal_project_veto_notify_over_permit",
+  "provision": "EPBC Act 1999 ss 67, 75, 130, 134",
+  "step": "delete",
+  "mechanism": "Replace open-ended federal controlled-action pre-approval veto with objective notify-over-permit thresholds and binding 90-day deemed-approval clocks.",
+  "second_order_channel": "Redirects engineering and management talent from multi-year EIS compliance into physical energy, mining, and infrastructure construction.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 6.0,
+  "gni_high_b": 45.0,
+  "biggest_uncertainty": "Capital-delay cost elasticity of major Australian energy and resource projects."
+}
