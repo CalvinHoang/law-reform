@@ -1,5 +1,14 @@
 # Diagnosis — Migration Act 1958 & Migration Regulations 1994
 
+## Layer 1 Strategy Thesis (`Question → Delete` + Cowen–Baumol Frontier Lens)
+
+- **Question & Delete first:** Discretionary occupation lists (`s 140GB`) and prescriptive Labour Market Testing (`s 140GBA`) treat high-skill global talent matching as a bureaucratic permit queue instead of using the market wage itself as the scarcity signal. Layer 1 deletes LMT and occupation-list gatekeeping for high-wage Tier-1 nominations (`>= 1.25x AWOTE`) and replaces ad-hoc annual caps with an automatic housing-capacity formula (`s 85A`).
+- **Second-order frontier effects (Cowen–Baumol):**
+  - *Frontier talent magnetism:* Attracting globally mobile engineers, founders, and researchers—while cutting low-wage volume-driven urban housing congestion—compounds long-run innovation and capital deepening far beyond static 10-year fiscal balances.
+  - *Conservative Floor Note:* Layer 2 (`packages/migration/results.json`: **+\$9.85B** 10-year real GNI NPV7, **+\$14.80B** 10-year fiscal) reports only the **conservative 10-year static lower-bound floor**, explicitly excluding compounding frontier-innovation spillover upside.
+
+---
+
 ## Price theory
 
 - **Occupation-list and Labour Market Testing barriers (ss 140GB, 140GBA) — `M1`, `M2`, `M7`:** Mandatory Labour Market Testing (LMT) and discretionary occupation lists act as administrative entry barriers on high-productivity skilled labour matching. For high-wage nominations (>= 1.25x AWOTE), the market wage itself is a stronger scarcity signal than bureaucratic advertising rules; LMT imposes deadweight compliance costs (`M7`) and hiring delays without correcting a genuine market failure (`M1`).
