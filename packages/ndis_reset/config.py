@@ -119,6 +119,7 @@ def load_ndis_reset_inputs(root: Path = ROOT) -> dict[str, dict[str, Band]]:
         root=root,
     )
     intermediary_spend_b = derive("sum", [plan_mgmt_b, support_coord_b], unit="AUD_billions_per_year")
+    non_sil_ex_intermediary_b = derive("subtract", [non_sil_payments_b, intermediary_spend_b], unit="AUD_billions_per_year")
     art_ndis_lodgements = get(
         "art_annual_report_2025_26",
         {"type": "regex", "pattern": r"jurisdictional area\s+([\d,]+)\s+lodgements\s+8,082\s+finalisations"},
@@ -237,6 +238,7 @@ def load_ndis_reset_inputs(root: Path = ROOT) -> dict[str, dict[str, Band]]:
             "total_payments_b": total_payments_b,
             "sil_payments_b": sil_payments_b,
             "non_sil_payments_b": non_sil_payments_b,
+            "non_sil_ex_intermediary_b": non_sil_ex_intermediary_b,
             "intermediary_spend_b": intermediary_spend_b,
             "art_ndis_lodgements": art_ndis_lodgements,
             "pc_2011_pre_ndis_total_b": pc_2011_pre_ndis_total_b,

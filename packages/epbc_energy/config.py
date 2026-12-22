@@ -46,6 +46,7 @@ MECHANISMS: list[dict] = [
         "layer1_step": "automate",
         "losers": [
             {"group": "Duplicative federal assessment intermediaries", "class": "rent"},
+            {"group": "Legacy dual-tier federal bureaucracy", "class": "can_adjust"},
         ],
     },
 ]

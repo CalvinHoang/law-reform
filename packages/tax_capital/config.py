@@ -23,6 +23,7 @@ MECHANISMS: list[dict] = [
         "layer1_step": "delete",
         "losers": [
             {"group": "Corporate tax-structuring intermediaries", "class": "rent"},
+            {"group": "Foreign treasury revenue collectors", "class": "can_adjust"},
         ],
     },
     {

@@ -45,14 +45,14 @@ def build_sch1_paths(
 
 
 def build_sch2_intermediary_and_market(
-    non_sil_b: float,
+    non_sil_ex_interm_b: float,
     reset_share: float,
     intermediary_b: float,
     intermediary_del_share: float,
     ramp_path: list[float],
 ) -> tuple[float, list[float]]:
-    """Registered clause-saving helper: remaining non-SIL voucher market size + zero-spillover intermediary saving."""
-    rem_non_sil_b = max(0.0, non_sil_b * (1.0 - reset_share) - intermediary_b)
+    """Registered clause-saving helper: remaining non-SIL voucher market size (ex-intermediaries) + zero-spillover intermediary saving."""
+    rem_non_sil_b = max(0.0, non_sil_ex_interm_b * (1.0 - reset_share))
     interm_fisc = intermediary_b * intermediary_del_share
     return rem_non_sil_b, [interm_fisc * w for w in ramp_path]
 
@@ -104,10 +104,10 @@ def evaluate_ndis_reset_point(
     c2_unit = MECHANISMS[1]["clause_unit"]
     c3_unit = MECHANISMS[2]["clause_unit"]
 
-    # Schedule 1: Hard catastrophic-only cap
+    # Schedule 1: Hard catastrophic-only cap (strictly ex-intermediaries to prevent Sch 2 double-counting)
     if c1_unit not in disabled:
         c1_fisc, c1_carer = build_sch1_paths(
-            src["non_sil_payments_b"].central,
+            src["non_sil_ex_intermediary_b"].central,
             draw["ndis_r_sch1_non_sil_reset_share"],
             draw["ndis_r_sch1_state_spillover_share"],
             draw["ndis_r_sch1_carer_exit_loss_share"],
@@ -122,7 +122,7 @@ def evaluate_ndis_reset_point(
     # Schedule 2: Delete s 45C price guide + s 43 intermediaries + deregulated cash vouchers
     if c2_unit not in disabled:
         rem_non_sil_b, c2_fisc = build_sch2_intermediary_and_market(
-            src["non_sil_payments_b"].central,
+            src["non_sil_ex_intermediary_b"].central,
             eff_reset_share,
             src["intermediary_spend_b"].central,
             draw["ndis_r_sch2_intermediary_delete_share"],
@@ -320,11 +320,11 @@ def run_ndis_reset_package(root: Path = ROOT) -> dict:
         "optional_module_ledger": [
             {
                 "module_id": "Module A",
-                "title": "Low-Income (<$165k) & DSP Co-Payment Exemption",
+                "title": "Low-Income (<$165k) & DSP Hard-Cap Voucher Top-Up Shield",
                 "default_state": "off",
                 "ten_year_fiscal_nom_b": mod_a["budget_impact"]["central"]["ten_year_net_nom_b"],
                 "gni_npv_7pct_b": mod_a["economic_impact"]["central"]["npv_real_7pct_b"],
-                "risk_addressed": "Distributional co-payment shield for lower-income households.",
+                "risk_addressed": "Distributional voucher top-up shield for lower-income and DSP households under the Schedule 1 hard cap.",
             },
             {
                 "module_id": "Module B",

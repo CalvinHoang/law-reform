@@ -9,21 +9,23 @@
 
 | Metric (`packages/ndis_reset/results.json`) | `ndis_reset` (Delete + Market) | Legacy `packages/ndis` (`S3`) |
 | :--- | :---: | :---: |
-| **Ledger A — 10-Year Net Fiscal Saving (Nominal)** | **+\$169.41B** | +\$42.30B |
-| **Ledger B — 10-Year Real GNI NPV (7% central)** | **+\$26.26B** | +\$5.44B |
-| **Ledger B — Monte Carlo Correlated P10 – P90** | **+\$11.26B to +\$41.11B** | +\$0.14B to +\$9.43B |
-| **Year-10 Real GNI Gain per Existing Resident** | **+\$157.95 / person / yr** | +\$47.39 / person / yr |
+| **Ledger A — 10-Year Net Fiscal Saving (Nominal)** | **+\$162.78B** | +\$42.30B |
+| **Ledger B — 10-Year Real GNI NPV (7% central)** | **+\$25.98B** | +\$5.44B |
+| **Ledger B — Monte Carlo Correlated P10 – P90** | **+\$11.68B to +\$40.28B** | +\$0.14B to +\$9.43B |
+| **Year-10 Real GNI Gain per Existing Resident** | **+\$155.70 / person / yr** | +\$47.39 / person / yr |
 
 ## 2. Per-Clause Attribution & Losers
 | Clause Unit | 10-Yr Net Fiscal (Nom) | 10-Yr Real GNI NPV7 | Explicit Losers |
 | :--- | :---: | :---: | :--- |
-| **Schedule 1 (`ss 24, 25, 29, 34AA` Hard Catastrophic Cap)** | +\$124.58B | **+\$5.11B** | Non-catastrophic / developmental-delay households (`can_adjust`), volume-billed therapy practices (`rent`) |
-| **Schedule 2 (`ss 32E, 43, 45C, 73E` Cash Vouchers & Delete Intermediaries)** | +\$15.25B | **+\$9.69B** | Plan managers & support coordinators (`rent`), cap-anchored non-SIL providers (`rent`) |
+| **Schedule 1 (`ss 24, 25, 29, 34AA` Hard Catastrophic Cap)** | +\$117.95B | **+\$4.84B** | Non-catastrophic / developmental-delay households (`can_adjust`), volume-billed therapy practices (`rent`) |
+| **Schedule 2 (`ss 32E, 43, 45C, 73E` Cash Vouchers & Delete Intermediaries)** | +\$15.25B | **+\$10.04B** | Plan managers & support coordinators (`rent`), cap-anchored non-SIL providers (`rent`) |
 | **Schedule 3 (`ss 32HA, 99, 103, 209` Competitive SIL Block Tenders)** | +\$29.58B | **+\$4.86B** | High-margin integrated SIL/SDA conglomerates (`rent`), complex SIL participants (`cannot_adjust`, Module C) |
+
+> **Per-Clause LOO Interaction Note:** Standalone leave-one-out clause NPV7 values sum to **+\$19.74B** vs. the combined **+\$25.98B** headline (`per_clause_interaction_residual_gni_b = +$6.24B`) because turning off Schedule 1 expands the non-SIL base on which Schedule 2's voucher price-discovery wedge operates (and vice versa).
 
 ## 3. Severable Optional Module Ledger (Off by Default)
 | Module | 10-Yr Fiscal Impact (Nominal) | 10-Yr Real GNI NPV7 | Risk Addressed |
 | :--- | :---: | :---: | :--- |
-| **Module A** (<\$165k & DSP Co-Payment Exemption) | -\$32.00B | -\$5.35B | Distributional co-payment shield for lower-income households |
+| **Module A** (<\$165k & DSP Hard-Cap Voucher Top-Up Shield) | -\$32.00B | -\$5.35B | Distributional voucher top-up shield for lower-income and DSP households |
 | **Module B** (18-Mo Transition & State Block Grant) | -\$40.00B | -\$6.68B | Phased handover to state universal school/early-childhood supports |
 | **Module C** (Legacy ART & Prescriptive SIL Safety Floor) | -\$20.00B | -\$3.34B | Safeguard protection for complex 24/7 SIL participants |

@@ -15,237 +15,237 @@
   "budget_impact": {
     "central": {
       "net_fiscal_nom_saving_b": [
-        7.502556,
-        13.054473,
-        18.60639,
-        18.60639,
-        18.60639,
-        18.60639,
-        18.60639,
-        18.60639,
-        18.60639,
-        18.60639
+        7.211244,
+        12.544677,
+        17.87811,
+        17.87811,
+        17.87811,
+        17.87811,
+        17.87811,
+        17.87811,
+        17.87811,
+        17.87811
       ],
-      "ten_year_net_nom_b": 169.408149
+      "ten_year_net_nom_b": 162.780801
     }
   },
   "economic_impact": {
     "central": {
       "gni_level_delta_b": [
-        2.1814342242662894,
-        3.0377011092592525,
-        3.8889776019716864,
-        3.970749725002075,
-        4.0505274060073315,
-        4.128359289914898,
-        4.204292835190573,
-        4.278374342776597,
-        4.350648984323939,
-        4.421160829735978
+        2.1935027455430394,
+        3.0225635492927285,
+        3.8468299039556246,
+        3.9254013522844406,
+        4.002056423824749,
+        4.076841859473831,
+        4.149803260107081,
+        4.2209851143834225,
+        4.290430825872537,
+        4.358182739520453
       ],
       "gni_per_existing_resident_aud": [
-        77.9338049729908,
-        108.52475091009181,
-        138.93741035365423,
-        141.85879694307624,
-        144.7089302010489,
-        147.4895480137051,
-        150.2023458797112,
-        152.84897794410733,
-        155.43105800693294,
-        157.9501605072505
+        78.36496433275146,
+        107.98394723465904,
+        137.43164389931658,
+        140.23868335179557,
+        142.97725842738484,
+        145.64903898893533,
+        148.25565417093583,
+        150.79869337288753,
+        153.27970722845018,
+        155.70020855095032
       ],
-      "npv_real_3pct_b": 32.43963557181544,
-      "npv_real_7pct_b": 26.25690351217223,
-      "npv_real_10pct_b": 22.675959726471728
+      "npv_real_3pct_b": 32.09064247687333,
+      "npv_real_7pct_b": 25.984968282372474,
+      "npv_real_10pct_b": 22.448050654361698
     },
     "layer_2_label": "Conservative 10-year static lower-bound floor (excludes Baumol talent-reallocation & cultural-norm upside)",
     "gni_npv_7pct_mc": {
-      "p10": 11.255,
-      "p50": 25.974,
-      "central": 26.257,
-      "p90": 41.106
+      "p10": 11.675,
+      "p50": 25.899,
+      "central": 25.985,
+      "p90": 40.279
     },
     "gni_npv_7pct_mc_uncorrelated": {
-      "p10": 12.38,
-      "p50": 26.654,
-      "central": 26.257,
-      "p90": 40.664
+      "p10": 12.898,
+      "p50": 26.576,
+      "central": 25.985,
+      "p90": 39.993
     },
     "uncertainty_by_input": [
       {
         "input": "meb_rate",
         "kind": "derived",
-        "npv7_at_low_b": 14.686,
-        "npv7_at_high_b": 35.256,
-        "swing_b": 20.57,
-        "variance_share_pct": 56.1
+        "npv7_at_low_b": 14.867,
+        "npv7_at_high_b": 34.632,
+        "swing_b": 19.765,
+        "variance_share_pct": 54.9
       },
       {
         "input": "ndis_r_sch1_carer_exit_loss_share",
         "kind": "assumption",
-        "npv7_at_low_b": 30.252,
-        "npv7_at_high_b": 19.266,
-        "swing_b": 10.986,
-        "variance_share_pct": 16.0
+        "npv7_at_low_b": 29.767,
+        "npv7_at_high_b": 19.366,
+        "swing_b": 10.401,
+        "variance_share_pct": 15.2
       },
       {
         "input": "ndis_r_sch2_voucher_price_wedge_pct",
         "kind": "assumption",
-        "npv7_at_low_b": 22.547,
-        "npv7_at_high_b": 32.089,
-        "swing_b": 9.542,
-        "variance_share_pct": 12.1
+        "npv7_at_low_b": 22.096,
+        "npv7_at_high_b": 32.098,
+        "swing_b": 10.002,
+        "variance_share_pct": 14.1
       },
       {
         "input": "ndis_r_real_borrowing_rate",
         "kind": "assumption",
-        "npv7_at_low_b": 23.975,
-        "npv7_at_high_b": 30.964,
-        "swing_b": 6.988,
-        "variance_share_pct": 6.5
+        "npv7_at_low_b": 23.793,
+        "npv7_at_high_b": 30.508,
+        "swing_b": 6.715,
+        "variance_share_pct": 6.3
       },
       {
         "input": "ndis_r_sch1_state_spillover_share",
         "kind": "assumption",
-        "npv7_at_low_b": 27.879,
-        "npv7_at_high_b": 23.94,
-        "swing_b": 3.939,
-        "variance_share_pct": 2.1
+        "npv7_at_low_b": 27.521,
+        "npv7_at_high_b": 23.791,
+        "swing_b": 3.729,
+        "variance_share_pct": 2.0
       },
       {
         "input": "ndis_r_sch3_sil_tender_saving_share",
         "kind": "assumption",
-        "npv7_at_low_b": 24.45,
-        "npv7_at_high_b": 28.064,
+        "npv7_at_low_b": 24.178,
+        "npv7_at_high_b": 27.792,
         "swing_b": 3.615,
-        "variance_share_pct": 1.7
+        "variance_share_pct": 1.8
       },
       {
         "input": "ndis_r_sch1_non_sil_reset_share",
         "kind": "assumption",
-        "npv7_at_low_b": 24.553,
-        "npv7_at_high_b": 27.961,
-        "swing_b": 3.408,
+        "npv7_at_low_b": 24.372,
+        "npv7_at_high_b": 27.598,
+        "swing_b": 3.227,
         "variance_share_pct": 1.5
       },
       {
         "input": "ndis_r_offshore_debt_share",
         "kind": "assumption",
-        "npv7_at_low_b": 24.777,
-        "npv7_at_high_b": 27.737,
-        "swing_b": 2.961,
-        "variance_share_pct": 1.2
+        "npv7_at_low_b": 24.563,
+        "npv7_at_high_b": 27.407,
+        "swing_b": 2.845,
+        "variance_share_pct": 1.1
       },
       {
         "input": "ndis_r_sch2_rent_share",
         "kind": "assumption",
-        "npv7_at_low_b": 27.456,
-        "npv7_at_high_b": 25.058,
-        "swing_b": 2.398,
-        "variance_share_pct": 0.8
+        "npv7_at_low_b": 27.242,
+        "npv7_at_high_b": 24.728,
+        "swing_b": 2.513,
+        "variance_share_pct": 0.9
       },
       {
         "input": "ndis_r_ramp_lr",
         "kind": "assumption",
-        "npv7_at_low_b": 23.785,
-        "npv7_at_high_b": 26.257,
-        "swing_b": 2.472,
+        "npv7_at_low_b": 23.595,
+        "npv7_at_high_b": 25.985,
+        "swing_b": 2.39,
         "variance_share_pct": 0.8
       },
       {
         "input": "ndis_r_sch2_rent_dissip",
         "kind": "assumption",
-        "npv7_at_low_b": 25.258,
-        "npv7_at_high_b": 27.256,
-        "swing_b": 1.998,
-        "variance_share_pct": 0.5
+        "npv7_at_low_b": 24.938,
+        "npv7_at_high_b": 27.032,
+        "swing_b": 2.094,
+        "variance_share_pct": 0.6
       },
       {
         "input": "ndis_r_sch3_sil_spillover_share",
         "kind": "assumption",
-        "npv7_at_low_b": 26.859,
-        "npv7_at_high_b": 25.353,
+        "npv7_at_low_b": 26.587,
+        "npv7_at_high_b": 25.081,
         "swing_b": 1.506,
         "variance_share_pct": 0.3
       },
       {
         "input": "ndis_r_ramp_sr",
         "kind": "assumption",
-        "npv7_at_low_b": 25.449,
-        "npv7_at_high_b": 27.065,
-        "swing_b": 1.616,
+        "npv7_at_low_b": 25.205,
+        "npv7_at_high_b": 26.765,
+        "swing_b": 1.56,
         "variance_share_pct": 0.3
       },
       {
         "input": "ndis_r_sch2_intermediary_delete_share",
         "kind": "assumption",
-        "npv7_at_low_b": 25.901,
-        "npv7_at_high_b": 26.531,
+        "npv7_at_low_b": 25.629,
+        "npv7_at_high_b": 26.259,
         "swing_b": 0.63,
         "variance_share_pct": 0.1
       },
       {
         "input": "ndis_r_sch2_elast_sr",
         "kind": "assumption",
-        "npv7_at_low_b": 26.245,
-        "npv7_at_high_b": 26.273,
-        "swing_b": 0.027,
+        "npv7_at_low_b": 25.973,
+        "npv7_at_high_b": 26.001,
+        "swing_b": 0.029,
         "variance_share_pct": 0.0
       },
       {
         "input": "ndis_r_sch2_elast_lr",
         "kind": "assumption",
-        "npv7_at_low_b": 26.16,
-        "npv7_at_high_b": 26.386,
-        "swing_b": 0.225,
+        "npv7_at_low_b": 25.884,
+        "npv7_at_high_b": 26.12,
+        "swing_b": 0.236,
         "variance_share_pct": 0.0
       },
       {
         "input": "ndis_r_sch2_pass_through",
         "kind": "assumption",
-        "npv7_at_low_b": 26.257,
-        "npv7_at_high_b": 26.257,
+        "npv7_at_low_b": 25.985,
+        "npv7_at_high_b": 25.985,
         "swing_b": 0.0,
         "variance_share_pct": 0.0
       },
       {
         "input": "ndis_r_art_hours_before",
         "kind": "assumption",
-        "npv7_at_low_b": 26.171,
-        "npv7_at_high_b": 26.36,
+        "npv7_at_low_b": 25.899,
+        "npv7_at_high_b": 26.088,
         "swing_b": 0.189,
         "variance_share_pct": 0.0
       },
       {
         "input": "ndis_r_art_hours_after",
         "kind": "assumption",
-        "npv7_at_low_b": 26.271,
-        "npv7_at_high_b": 26.236,
+        "npv7_at_low_b": 25.999,
+        "npv7_at_high_b": 25.964,
         "swing_b": 0.034,
         "variance_share_pct": 0.0
       },
       {
         "input": "ndis_r_art_tp_before",
         "kind": "assumption",
-        "npv7_at_low_b": 26.257,
-        "npv7_at_high_b": 26.257,
+        "npv7_at_low_b": 25.985,
+        "npv7_at_high_b": 25.985,
         "swing_b": 0.0,
         "variance_share_pct": 0.0
       },
       {
         "input": "ndis_r_art_tp_after",
         "kind": "assumption",
-        "npv7_at_low_b": 26.257,
-        "npv7_at_high_b": 26.257,
+        "npv7_at_low_b": 25.985,
+        "npv7_at_high_b": 25.985,
         "swing_b": 0.0,
         "variance_share_pct": 0.0
       },
       {
         "input": "ndis_r_art_admin_saving_b",
         "kind": "assumption",
-        "npv7_at_low_b": 26.173,
-        "npv7_at_high_b": 26.391,
+        "npv7_at_low_b": 25.901,
+        "npv7_at_high_b": 26.119,
         "swing_b": 0.217,
         "variance_share_pct": 0.0
       }
@@ -253,25 +253,25 @@
     "seed_stability": [
       {
         "seed": 20261221,
-        "p10": 10.77,
-        "p50": 24.876,
-        "central": 26.257,
-        "p90": 40.025
+        "p10": 11.008,
+        "p50": 24.714,
+        "central": 25.985,
+        "p90": 39.301
       },
       {
         "seed": 20261320,
-        "p10": 11.474,
-        "p50": 25.374,
-        "central": 26.257,
-        "p90": 38.683
+        "p10": 11.715,
+        "p50": 25.197,
+        "central": 25.985,
+        "p90": 37.954
       }
     ]
   },
   "per_clause": [
     {
       "clause_unit": "Schedule 1 (ss 24, 25, 29, 34AA Hard Catastrophic Cap)",
-      "budget_10yr_net_nom_b": 124.58,
-      "gni_npv_7pct_central_b": 5.112,
+      "budget_10yr_net_nom_b": 117.952,
+      "gni_npv_7pct_central_b": 4.84,
       "losers": [
         {
           "group": "Non-catastrophic / developmental-delay households",
@@ -283,10 +283,10 @@
         }
       ],
       "gni_npv_7pct_mc": {
-        "p10": -7.608,
-        "p50": 3.599,
-        "central": 5.112,
-        "p90": 16.056
+        "p10": -7.203,
+        "p50": 3.408,
+        "central": 4.84,
+        "p90": 15.202
       },
       "sections": [
         "24",
@@ -298,7 +298,7 @@
     {
       "clause_unit": "Schedule 2 (ss 32E, 43, 45C, 73E Cash Vouchers & Delete Intermediaries)",
       "budget_10yr_net_nom_b": 15.247,
-      "gni_npv_7pct_central_b": 9.689,
+      "gni_npv_7pct_central_b": 10.039,
       "losers": [
         {
           "group": "Plan managers & support coordinators ($1.90B/yr)",
@@ -310,10 +310,10 @@
         }
       ],
       "gni_npv_7pct_mc": {
-        "p10": 5.655,
-        "p50": 9.626,
-        "central": 9.689,
-        "p90": 16.084
+        "p10": 5.993,
+        "p50": 9.968,
+        "central": 10.039,
+        "p90": 16.686
       },
       "sections": [
         "32E",
@@ -350,15 +350,15 @@
       ]
     }
   ],
-  "per_clause_interaction_residual_gni_b": 6.591904,
+  "per_clause_interaction_residual_gni_b": 6.241968,
   "optional_module_ledger": [
     {
       "module_id": "Module A",
-      "title": "Low-Income (<$165k) & DSP Co-Payment Exemption",
+      "title": "Low-Income (<$165k) & DSP Hard-Cap Voucher Top-Up Shield",
       "default_state": "off",
       "ten_year_fiscal_nom_b": -32.0,
       "gni_npv_7pct_b": -5.345684484443051,
-      "risk_addressed": "Distributional co-payment shield for lower-income households."
+      "risk_addressed": "Distributional voucher top-up shield for lower-income and DSP households under the Schedule 1 hard cap."
     },
     {
       "module_id": "Module B",

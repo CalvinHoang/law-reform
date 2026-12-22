@@ -19,7 +19,7 @@
 | :--- | :---: | :--- |
 | **Schedule 1 (`s 140A` Delete Nuclear Ban)** | **+\$13.50B** | High-cost incumbent peak generators (`rent`) |
 | **Schedule 2 (`ss 67, 75, 130, 134` Notify-Over-Permit & 90d Clock)** | **+\$16.97B** | Incumbent protected project operators (`rent`), Federal EIS approval consultancies (`rent`) |
-| **Schedule 3 (`s 146` Automatic Single-Touch State Accreditation)** | **+\$0.47B** | Duplicative federal assessment intermediaries (`rent`) |
+| **Schedule 3 (`s 146` Automatic Single-Touch State Accreditation)** | **+\$0.47B** | Duplicative federal assessment intermediaries (`rent`), legacy dual-tier federal bureaucracy (`can_adjust`) |
 
 ## 3. Severable Optional Module Ledger (Off by Default)
 | Module | 10-Yr Fiscal Impact (Nominal) | 10-Yr Real GNI NPV7 | Risk Addressed |

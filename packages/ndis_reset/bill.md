@@ -79,6 +79,6 @@ section 209 Category C.
 ---
 
 ## Optional Severable Modules (Off by Default)
-- **Optional Module A:** Low-Income (<$165k) & DSP Co-Payment Exemption (`-$32.00B` 10-yr fiscal / `-$5.35B` GNI NPV7).
+- **Optional Module A:** Low-Income (<$165k) & DSP Hard-Cap Voucher Top-Up Shield (`-$32.00B` 10-yr fiscal / `-$5.35B` GNI NPV7).
 - **Optional Module B:** 18-Month Transition & Hard-Capped State Foundational Block Grant (`-$40.00B` 10-yr fiscal / `-$6.68B` GNI NPV7).
 - **Optional Module C:** Legacy ART Merits Review & Prescriptive SIL Safety-Floor Preservation (`-$20.00B` 10-yr fiscal / `-$3.34B` GNI NPV7).

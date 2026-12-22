@@ -45,12 +45,14 @@ for use, deleting multi-year statutory depreciation schedules for new investment
 ```
 
 ## Schedule 3—Diamond–Mirrlees Broad Final Consumption Base Switch
-*Income Tax Rates Act 1986 (s 12) & Companion Indirect Tax Schedule*
+*Income Tax Rates Act 1986 (s 12) & Companion GST Imposition Act 1999 / FFRA 2009 IGA Schedule*
 ```text
-1  Section 12
-Coordinate statutory rate schedules with a +5 percentage point broad final
-consumption tax switch (10% -> 15%) to finance corporate/capital tax deletion
-without structural debt expansion.
+1  Section 12 (ITRA 1986) & Companion GST Imposition Amendment
+Coordinate statutory rate schedules with a companion amendment to A New Tax System
+(Goods and Services Tax Imposition—General) Act 1999 (subject to unanimous
+State/Territory consent under the Federal Financial Relations Act 2009 IGA)
+enacting a +5 percentage point broad final consumption tax switch (10% -> 15%)
+to finance corporate/capital tax deletion without structural debt expansion.
 ```
 
 ---

@@ -17,7 +17,7 @@
 ## 2. Per-Clause Attribution & Losers
 | Clause Unit | 10-Yr Net Fiscal (Nom) | 10-Yr Real GNI NPV7 | Explicit Losers |
 | :--- | :---: | :---: | :--- |
-| **Schedule 1 (`ss 134, 138` Delete Modern Awards)** | \$0.00B | **+\$41.30B** | IR compliance & award-litigation intermediaries (`rent`), incumbent inflexible penalty-rate beneficiaries (`can_adjust`) |
+| **Schedule 1 (`ss 134, 138` Delete Modern Awards)** | \$0.00B | **+\$41.30B** | IR compliance & award-litigation intermediaries (`rent`), incumbent protected large employers (`rent`), incumbent inflexible penalty-rate beneficiaries (`can_adjust`) |
 | **Schedule 2 (`ss 186, 193` Delete BOOT)** | +\$0.80B | **+\$6.75B** | Enterprise-bargaining legal gatekeepers (`rent`) |
 | **Schedule 3 (`s 385` Formula Severance)** | +\$0.40B | **+\$0.45B** | Unfair-dismissal tribunal advocacy intermediaries (`rent`) |
 

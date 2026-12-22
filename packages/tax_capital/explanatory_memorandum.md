@@ -16,9 +16,9 @@
 ## 2. Per-Clause Attribution & Losers
 | Clause Unit | 10-Yr Net Fiscal (Nom) | 10-Yr Real GNI NPV7 | Explicit Losers |
 | :--- | :---: | :---: | :--- |
-| **Schedule 1 (`ss 23, 23AA` Flat 20% Company Rate)** | -\$513.33B | **+\$31.85B** | Corporate tax-structuring intermediaries (`rent`) |
+| **Schedule 1 (`ss 23, 23AA` Flat 20% Company Rate)** | -\$513.33B | **+\$31.85B** | Corporate tax-structuring intermediaries (`rent`), foreign treasury revenue collectors (`can_adjust`) |
 | **Schedule 2 (`ss 40-25, 40-80` Permanent Full Expensing)** | -\$69.30B | **+\$2.63B** | Depreciation-schedule compliance intermediaries (`rent`) |
-| **Schedule 3 (`s 12` Broad Consumption Tax Switch)** | +\$516.25B | **+\$71.88B** | Uncompensated final consumers (`can_adjust`) |
+| **Schedule 3 (`s 12` + Companion GST Imposition / FFRA 2009 IGA Switch)** | +\$516.25B | **+\$71.88B** | Uncompensated final consumers (`can_adjust`) |
 
 ## 3. Severable Optional Module Ledger (Off by Default)
 | Module | 10-Yr Fiscal Impact (Nominal) | 10-Yr Real GNI NPV7 | Risk Addressed |

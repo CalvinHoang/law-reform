@@ -23,6 +23,7 @@ MECHANISMS: list[dict] = [
         "layer1_step": "delete",
         "losers": [
             {"group": "IR compliance & award-litigation intermediaries", "class": "rent"},
+            {"group": "Incumbent protected large employers", "class": "rent"},
             {"group": "Incumbent inflexible penalty-rate beneficiaries", "class": "can_adjust"},
         ],
     },

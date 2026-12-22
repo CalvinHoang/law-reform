@@ -294,6 +294,10 @@
         {
           "group": "Duplicative federal assessment intermediaries",
           "class": "rent"
+        },
+        {
+          "group": "Legacy dual-tier federal bureaucracy",
+          "class": "can_adjust"
         }
       ],
       "gni_npv_7pct_mc": {
