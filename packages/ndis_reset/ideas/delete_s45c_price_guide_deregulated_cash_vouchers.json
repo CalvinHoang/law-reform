@@ -1,0 +1,11 @@
+{
+  "idea_id": "delete_s45c_price_guide_deregulated_cash_vouchers",
+  "provision": "NDIS Act 2013 ss 32E, 43, 45C, 73E",
+  "step": "replace_with_market",
+  "mechanism": "Repeal s 45C administrative price caps for non-SIL supports, abolish publicly funded plan managers (s 43) and low-risk registration (s 73E), and issue capped consumer-directed cash vouchers with 100% consumer retention of unspent savings.",
+  "second_order_channel": "Replaces price-cap-as-floor provider inflation with genuine dynamic market price discovery and eliminates $1.9B/yr of pure intermediary rents.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 8.0,
+  "gni_high_b": 30.0,
+  "biggest_uncertainty": "Consumer price-discovery compression once administrative price caps are removed."
+}

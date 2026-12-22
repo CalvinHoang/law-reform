@@ -906,6 +906,20 @@
       "effective_date": "2026-07-01",
       "update_mode": "auto",
       "ingested_at": "2026-12-22T23:35:09.813207+00:00"
+    },
+    {
+      "id": "pc_disability_care_support_2011_overview",
+      "title": "Productivity Commission (2011): Disability Care and Support Inquiry Report No. 54 \u2014 Overview",
+      "register_id": null,
+      "jurisdiction": "Cth",
+      "source_url": "https://assets.pc.gov.au/inquiries/completed/disability-support/report/disability-support-overview-booklet.pdf",
+      "local_path": "sources/raw/pc_disability_care_support_2011_overview_pc_disability_care_support_2011_overview.pdf",
+      "extracted_path": "sources/extracted/pc_disability_care_support_2011_overview.txt",
+      "sha256": "67a699c7994305cbb3b65fcc45f48d1f9932d1ef5af1a3bac739aaabd11063db",
+      "size_bytes": 1099090,
+      "effective_date": "2011-07-31",
+      "update_mode": "semi",
+      "ingested_at": "2026-12-22T23:37:37.202756+00:00"
     }
   ],
   "extractor_versions": {

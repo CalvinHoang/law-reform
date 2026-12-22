@@ -1,0 +1,11 @@
+{
+  "idea_id": "competitive_block_commissioning_catastrophic_sil",
+  "provision": "NDIS Act 2013 ss 32H, 99, 103, 209",
+  "step": "replace_with_market",
+  "mechanism": "Replace open-ended hourly SIL fee-for-service with competitive regional outcome-based block commissioning, mandatory SDA/SIL structural separation, and formula-bound ART review.",
+  "second_order_channel": "Rewards shared living and assistive-technology capital substitution instead of 1-to-1 hourly billing escalation.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 5.0,
+  "gni_high_b": 25.0,
+  "biggest_uncertainty": "Unit-cost compression achievable via competitive SIL block tenders without hospital bed-block spillover."
+}

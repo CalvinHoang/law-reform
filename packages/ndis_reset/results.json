@@ -1,0 +1,389 @@
+{
+  "schema_version": "run4_federal_package_v1",
+  "package_id": "ndis_reset",
+  "statute": "National Disability Insurance Scheme Act 2013 (Cth) (Compilation No. 30, C2026C00517)",
+  "historical_counterfactual": {
+    "pre_ndis_2011_combined_spend_b": 7.0,
+    "current_fy26_payments_b": 52.542,
+    "source_id": "pc_disability_care_support_2011_overview"
+  },
+  "layer_1_summary": {
+    "primary_step": "delete",
+    "frontier_thesis": "Deleting the uncapped federal entitlement, administrative price guide (s 45C), and $1.90B/yr intermediary layer halts Baumol talent drain into billing arbitrage and replaces a $56B->$80B/yr bureaucracy with a hard-capped catastrophic floor + dynamic voucher market.",
+    "layer_2_role": "Conservative 10-year static lower-bound floor only; Baumol talent reallocation excluded from NPV."
+  },
+  "budget_impact": {
+    "central": {
+      "net_fiscal_nom_saving_b": [
+        7.502556,
+        13.054473,
+        18.60639,
+        18.60639,
+        18.60639,
+        18.60639,
+        18.60639,
+        18.60639,
+        18.60639,
+        18.60639
+      ],
+      "ten_year_net_nom_b": 169.408149
+    }
+  },
+  "economic_impact": {
+    "central": {
+      "gni_level_delta_b": [
+        2.1814342242662894,
+        3.0377011092592525,
+        3.8889776019716864,
+        3.970749725002075,
+        4.0505274060073315,
+        4.128359289914898,
+        4.204292835190573,
+        4.278374342776597,
+        4.350648984323939,
+        4.421160829735978
+      ],
+      "gni_per_existing_resident_aud": [
+        77.9338049729908,
+        108.52475091009181,
+        138.93741035365423,
+        141.85879694307624,
+        144.7089302010489,
+        147.4895480137051,
+        150.2023458797112,
+        152.84897794410733,
+        155.43105800693294,
+        157.9501605072505
+      ],
+      "npv_real_3pct_b": 32.43963557181544,
+      "npv_real_7pct_b": 26.25690351217223,
+      "npv_real_10pct_b": 22.675959726471728
+    },
+    "layer_2_label": "Conservative 10-year static lower-bound floor (excludes Baumol talent-reallocation & cultural-norm upside)",
+    "gni_npv_7pct_mc": {
+      "p10": 11.255,
+      "p50": 25.974,
+      "central": 26.257,
+      "p90": 41.106
+    },
+    "gni_npv_7pct_mc_uncorrelated": {
+      "p10": 12.38,
+      "p50": 26.654,
+      "central": 26.257,
+      "p90": 40.664
+    },
+    "uncertainty_by_input": [
+      {
+        "input": "meb_rate",
+        "kind": "derived",
+        "npv7_at_low_b": 14.686,
+        "npv7_at_high_b": 35.256,
+        "swing_b": 20.57,
+        "variance_share_pct": 56.1
+      },
+      {
+        "input": "ndis_r_sch1_carer_exit_loss_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 30.252,
+        "npv7_at_high_b": 19.266,
+        "swing_b": 10.986,
+        "variance_share_pct": 16.0
+      },
+      {
+        "input": "ndis_r_sch2_voucher_price_wedge_pct",
+        "kind": "assumption",
+        "npv7_at_low_b": 22.547,
+        "npv7_at_high_b": 32.089,
+        "swing_b": 9.542,
+        "variance_share_pct": 12.1
+      },
+      {
+        "input": "ndis_r_real_borrowing_rate",
+        "kind": "assumption",
+        "npv7_at_low_b": 23.975,
+        "npv7_at_high_b": 30.964,
+        "swing_b": 6.988,
+        "variance_share_pct": 6.5
+      },
+      {
+        "input": "ndis_r_sch1_state_spillover_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 27.879,
+        "npv7_at_high_b": 23.94,
+        "swing_b": 3.939,
+        "variance_share_pct": 2.1
+      },
+      {
+        "input": "ndis_r_sch3_sil_tender_saving_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 24.45,
+        "npv7_at_high_b": 28.064,
+        "swing_b": 3.615,
+        "variance_share_pct": 1.7
+      },
+      {
+        "input": "ndis_r_sch1_non_sil_reset_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 24.553,
+        "npv7_at_high_b": 27.961,
+        "swing_b": 3.408,
+        "variance_share_pct": 1.5
+      },
+      {
+        "input": "ndis_r_offshore_debt_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 24.777,
+        "npv7_at_high_b": 27.737,
+        "swing_b": 2.961,
+        "variance_share_pct": 1.2
+      },
+      {
+        "input": "ndis_r_sch2_rent_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 27.456,
+        "npv7_at_high_b": 25.058,
+        "swing_b": 2.398,
+        "variance_share_pct": 0.8
+      },
+      {
+        "input": "ndis_r_ramp_lr",
+        "kind": "assumption",
+        "npv7_at_low_b": 23.785,
+        "npv7_at_high_b": 26.257,
+        "swing_b": 2.472,
+        "variance_share_pct": 0.8
+      },
+      {
+        "input": "ndis_r_sch2_rent_dissip",
+        "kind": "assumption",
+        "npv7_at_low_b": 25.258,
+        "npv7_at_high_b": 27.256,
+        "swing_b": 1.998,
+        "variance_share_pct": 0.5
+      },
+      {
+        "input": "ndis_r_sch3_sil_spillover_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 26.859,
+        "npv7_at_high_b": 25.353,
+        "swing_b": 1.506,
+        "variance_share_pct": 0.3
+      },
+      {
+        "input": "ndis_r_ramp_sr",
+        "kind": "assumption",
+        "npv7_at_low_b": 25.449,
+        "npv7_at_high_b": 27.065,
+        "swing_b": 1.616,
+        "variance_share_pct": 0.3
+      },
+      {
+        "input": "ndis_r_sch2_intermediary_delete_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 25.901,
+        "npv7_at_high_b": 26.531,
+        "swing_b": 0.63,
+        "variance_share_pct": 0.1
+      },
+      {
+        "input": "ndis_r_sch2_elast_sr",
+        "kind": "assumption",
+        "npv7_at_low_b": 26.245,
+        "npv7_at_high_b": 26.273,
+        "swing_b": 0.027,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "ndis_r_sch2_elast_lr",
+        "kind": "assumption",
+        "npv7_at_low_b": 26.16,
+        "npv7_at_high_b": 26.386,
+        "swing_b": 0.225,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "ndis_r_sch2_pass_through",
+        "kind": "assumption",
+        "npv7_at_low_b": 26.257,
+        "npv7_at_high_b": 26.257,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "ndis_r_art_hours_before",
+        "kind": "assumption",
+        "npv7_at_low_b": 26.171,
+        "npv7_at_high_b": 26.36,
+        "swing_b": 0.189,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "ndis_r_art_hours_after",
+        "kind": "assumption",
+        "npv7_at_low_b": 26.271,
+        "npv7_at_high_b": 26.236,
+        "swing_b": 0.034,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "ndis_r_art_tp_before",
+        "kind": "assumption",
+        "npv7_at_low_b": 26.257,
+        "npv7_at_high_b": 26.257,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "ndis_r_art_tp_after",
+        "kind": "assumption",
+        "npv7_at_low_b": 26.257,
+        "npv7_at_high_b": 26.257,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "ndis_r_art_admin_saving_b",
+        "kind": "assumption",
+        "npv7_at_low_b": 26.173,
+        "npv7_at_high_b": 26.391,
+        "swing_b": 0.217,
+        "variance_share_pct": 0.0
+      }
+    ],
+    "seed_stability": [
+      {
+        "seed": 20261221,
+        "p10": 10.77,
+        "p50": 24.876,
+        "central": 26.257,
+        "p90": 40.025
+      },
+      {
+        "seed": 20261320,
+        "p10": 11.474,
+        "p50": 25.374,
+        "central": 26.257,
+        "p90": 38.683
+      }
+    ]
+  },
+  "per_clause": [
+    {
+      "clause_unit": "Schedule 1 (ss 24, 25, 29, 34AA Hard Catastrophic Cap)",
+      "budget_10yr_net_nom_b": 124.58,
+      "gni_npv_7pct_central_b": 5.112,
+      "losers": [
+        {
+          "group": "Non-catastrophic / developmental-delay households",
+          "class": "can_adjust"
+        },
+        {
+          "group": "Volume-billed allied-health therapy practices",
+          "class": "rent"
+        }
+      ],
+      "gni_npv_7pct_mc": {
+        "p10": -7.608,
+        "p50": 3.599,
+        "central": 5.112,
+        "p90": 16.056
+      },
+      "sections": [
+        "24",
+        "25",
+        "29",
+        "34A"
+      ]
+    },
+    {
+      "clause_unit": "Schedule 2 (ss 32E, 43, 45C, 73E Cash Vouchers & Delete Intermediaries)",
+      "budget_10yr_net_nom_b": 15.247,
+      "gni_npv_7pct_central_b": 9.689,
+      "losers": [
+        {
+          "group": "Plan managers & support coordinators ($1.90B/yr)",
+          "class": "rent"
+        },
+        {
+          "group": "Above-market cap-anchored non-SIL providers",
+          "class": "rent"
+        }
+      ],
+      "gni_npv_7pct_mc": {
+        "p10": 5.655,
+        "p50": 9.626,
+        "central": 9.689,
+        "p90": 16.084
+      },
+      "sections": [
+        "32E",
+        "43",
+        "45C",
+        "73E"
+      ]
+    },
+    {
+      "clause_unit": "Schedule 3 (ss 32HA, 99, 103, 209 Competitive SIL Block Tenders)",
+      "budget_10yr_net_nom_b": 29.581,
+      "gni_npv_7pct_central_b": 4.864,
+      "losers": [
+        {
+          "group": "High-margin integrated SIL/SDA conglomerates",
+          "class": "rent"
+        },
+        {
+          "group": "Complex SIL participants (safety floor in Module C)",
+          "class": "cannot_adjust"
+        }
+      ],
+      "gni_npv_7pct_mc": {
+        "p10": 2.322,
+        "p50": 4.497,
+        "central": 4.864,
+        "p90": 7.393
+      },
+      "sections": [
+        "32H",
+        "99",
+        "103",
+        "209"
+      ]
+    }
+  ],
+  "per_clause_interaction_residual_gni_b": 6.591904,
+  "optional_module_ledger": [
+    {
+      "module_id": "Module A",
+      "title": "Low-Income (<$165k) & DSP Co-Payment Exemption",
+      "default_state": "off",
+      "ten_year_fiscal_nom_b": -32.0,
+      "gni_npv_7pct_b": -5.345684484443051,
+      "risk_addressed": "Distributional co-payment shield for lower-income households."
+    },
+    {
+      "module_id": "Module B",
+      "title": "18-Month Transition & Hard-Capped State Foundational Block Grant",
+      "default_state": "off",
+      "ten_year_fiscal_nom_b": -40.0,
+      "gni_npv_7pct_b": -6.682105605553813,
+      "risk_addressed": "Phased handover to state universal school/early-childhood supports."
+    },
+    {
+      "module_id": "Module C",
+      "title": "Legacy ART Merits Review & Prescriptive SIL Safety-Floor Preservation",
+      "default_state": "off",
+      "ten_year_fiscal_nom_b": -20.0,
+      "gni_npv_7pct_b": -3.3410528027769066,
+      "risk_addressed": "Safeguard protection for complex 24/7 SIL participants."
+    }
+  ],
+  "micro_diagnostics": {
+    "art_touchpoints_delta_per_case": -6.0
+  },
+  "hand_coded_report": [
+    "build_sch1_paths: non-SIL hard-cap fiscal saving + informal-carer GNI offset.",
+    "build_sch2_intermediary_and_market: remaining voucher market sizing + zero-spillover intermediary saving.",
+    "build_sch3_sil_paths: competitive SIL block-tender net saving + ART admin saving.",
+    "sum_three_paths & build_module_cost_paths: annual flow aggregation helpers."
+  ]
+}

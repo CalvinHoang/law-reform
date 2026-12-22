@@ -1,0 +1,2746 @@
+{
+  "act_audit": {
+    "section_count": 375,
+    "sections": {
+      "1": {
+        "heading": "Short title",
+        "start_line": 503,
+        "end_line": 504
+      },
+      "2": {
+        "heading": "Commencement",
+        "start_line": 505,
+        "end_line": 511
+      },
+      "3": {
+        "heading": "Chapters\u00a02 and 3 | A day or days to be fixed by Proclamation. However, if any of the provision(s) do not commence within the period of 6 months beginning on the day this Act receives the Royal Assent, they commence on the day after the end of that period. | 1\u00a0July 2013 (see F2013L00994)",
+        "start_line": 512,
+        "end_line": 512
+      },
+      "4": {
+        "heading": "Chapter\u00a04, Part\u00a01, Division\u00a01 | A day or days to be fixed by Proclamation. However, if any of the provision(s) do not commence within the period of 6 months beginning on the day this Act receives the Royal Assent, they commence on the day after the end of that period. | 1\u00a0July 2013 (see F2013L00994)",
+        "start_line": 513,
+        "end_line": 513
+      },
+      "5": {
+        "heading": "Chapter\u00a04, Part\u00a01, Divisions\u00a02 and 3 | The day after this Act receives the Royal Assent. | 29\u00a0March 2013",
+        "start_line": 514,
+        "end_line": 514
+      },
+      "6": {
+        "heading": "Chapter\u00a04, Parts\u00a02 and 3 | The day after this Act receives the Royal Assent. | 29\u00a0March 2013",
+        "start_line": 515,
+        "end_line": 515
+      },
+      "7": {
+        "heading": "Chapter\u00a04, Parts\u00a04, 5 and 6 | A day or days to be fixed by Proclamation. However, if any of the provision(s) do not commence within the period of 6 months beginning on the day this Act receives the Royal Assent, they commence on the day after the end of that period. | 1\u00a0July 2013 (see F2013L00994)",
+        "start_line": 516,
+        "end_line": 516
+      },
+      "8": {
+        "heading": "Chapter\u00a05 | A day or days to be fixed by Proclamation. However, if any of the provision(s) do not commence within the period of 6 months beginning on the day this Act receives the Royal Assent, they commence on the day after the end of that period. | 1\u00a0July 2013 (see F2013L00994)",
+        "start_line": 517,
+        "end_line": 517
+      },
+      "9": {
+        "heading": "Chapters\u00a06 and 7 | The day after this Act receives the Royal Assent. | 29\u00a0March 2013",
+        "start_line": 518,
+        "end_line": 832
+      },
+      "9A": {
+        "heading": "Approved forms",
+        "start_line": 833,
+        "end_line": 836
+      },
+      "9B": {
+        "heading": "Definition of functional capacity",
+        "start_line": 837,
+        "end_line": 849
+      },
+      "10": {
+        "heading": "Definition of NDIS support",
+        "start_line": 850,
+        "end_line": 892
+      },
+      "10B": {
+        "heading": "Definition of NDIS worker screening law",
+        "start_line": 893,
+        "end_line": 897
+      },
+      "10C": {
+        "heading": "Definition of NDIS provider",
+        "start_line": 898,
+        "end_line": 908
+      },
+      "11": {
+        "heading": "Definitions relating to compensation",
+        "start_line": 909,
+        "end_line": 922
+      },
+      "11A": {
+        "heading": "Definition of key personnel",
+        "start_line": 923,
+        "end_line": 929
+      },
+      "11B": {
+        "heading": "Definition of serious contravention",
+        "start_line": 930,
+        "end_line": 944
+      },
+      "12": {
+        "heading": "Ministerial Council functions etc.",
+        "start_line": 945,
+        "end_line": 952
+      },
+      "13": {
+        "heading": "Agency may provide coordination, strategic and referral services etc. to people with disability",
+        "start_line": 953,
+        "end_line": 960
+      },
+      "14": {
+        "heading": "Agency may provide funding to persons or entities",
+        "start_line": 961,
+        "end_line": 971
+      },
+      "15": {
+        "heading": "Agency may provide information",
+        "start_line": 972,
+        "end_line": 976
+      },
+      "16": {
+        "heading": "Agency may assist in relation to doing things under Chapter",
+        "start_line": 977,
+        "end_line": 978
+      },
+      "17": {
+        "heading": "National Disability Insurance Scheme rules",
+        "start_line": 979,
+        "end_line": 982
+      },
+      "17A": {
+        "heading": "Principles relating to the participation of people with disability",
+        "start_line": 983,
+        "end_line": 992
+      },
+      "18": {
+        "heading": "Person may make a request to become a participant",
+        "start_line": 993,
+        "end_line": 995
+      },
+      "19": {
+        "heading": "Matters relating to access requests",
+        "start_line": 996,
+        "end_line": 1009
+      },
+      "20": {
+        "heading": "CEO must consider and decide access requests",
+        "start_line": 1010,
+        "end_line": 1016
+      },
+      "21": {
+        "heading": "When a person meets the access criteria",
+        "start_line": 1017,
+        "end_line": 1030
+      },
+      "22": {
+        "heading": "Age requirements",
+        "start_line": 1031,
+        "end_line": 1032
+      },
+      "23": {
+        "heading": "Residence requirements",
+        "start_line": 1033,
+        "end_line": 1046
+      },
+      "24": {
+        "heading": "Disability requirements",
+        "start_line": 1047,
+        "end_line": 1065
+      },
+      "25": {
+        "heading": "Early intervention requirements",
+        "start_line": 1066,
+        "end_line": 1084
+      },
+      "26": {
+        "heading": "Requests that the CEO may make",
+        "start_line": 1085,
+        "end_line": 1100
+      },
+      "27": {
+        "heading": "National Disability Insurance Scheme rules relating to disability requirements and early intervention requirements",
+        "start_line": 1101,
+        "end_line": 1105
+      },
+      "28": {
+        "heading": "When a person becomes a participant",
+        "start_line": 1106,
+        "end_line": 1113
+      },
+      "29": {
+        "heading": "When a person ceases to be a participant",
+        "start_line": 1114,
+        "end_line": 1121
+      },
+      "29A": {
+        "heading": "Withdrawing as a participant",
+        "start_line": 1122,
+        "end_line": 1132
+      },
+      "30": {
+        "heading": "Revocation of participant status",
+        "start_line": 1133,
+        "end_line": 1186
+      },
+      "30A": {
+        "heading": "Requirement to consider status of certain participants",
+        "start_line": 1187,
+        "end_line": 1232
+      },
+      "31": {
+        "heading": "Principles relating to plans",
+        "start_line": 1233,
+        "end_line": 1249
+      },
+      "32": {
+        "heading": "CEO must facilitate preparation of participant\u2019s plan",
+        "start_line": 1250,
+        "end_line": 1261
+      },
+      "32A": {
+        "heading": "Kinds of plans",
+        "start_line": 1262,
+        "end_line": 1264
+      },
+      "32B": {
+        "heading": "Participants that are to have new framework plans",
+        "start_line": 1265,
+        "end_line": 1277
+      },
+      "32BA": {
+        "heading": "Notice of impairments",
+        "start_line": 1278,
+        "end_line": 1306
+      },
+      "32C": {
+        "heading": "Application of this Subdivision",
+        "start_line": 1307,
+        "end_line": 1314
+      },
+      "32D": {
+        "heading": "Matters that must be included in a participant\u2019s plan",
+        "start_line": 1315,
+        "end_line": 1361
+      },
+      "32E": {
+        "heading": "Reasonable and necessary budget\u2014entitlement to flexible funding or stated supports",
+        "start_line": 1362,
+        "end_line": 1387
+      },
+      "32F": {
+        "heading": "Reasonable and necessary budget\u2014flexible funding",
+        "start_line": 1388,
+        "end_line": 1411
+      },
+      "32G": {
+        "heading": "Reasonable and necessary budget\u2014stated supports",
+        "start_line": 1412,
+        "end_line": 1434
+      },
+      "32H": {
+        "heading": "Reasonable and necessary budget\u2014requirements relating to acquisition or provision of supports",
+        "start_line": 1435,
+        "end_line": 1443
+      },
+      "32J": {
+        "heading": "Reasonable and necessary budget\u2014National Disability Insurance Scheme rules",
+        "start_line": 1444,
+        "end_line": 1449
+      },
+      "32K": {
+        "heading": "Reasonable and necessary budget\u2014working out total funding amounts",
+        "start_line": 1450,
+        "end_line": 1477
+      },
+      "32KA": {
+        "heading": "Increasing funding for stated supports under new framework plans to reflect changes in maximum amounts under section\u00a045C",
+        "start_line": 1478,
+        "end_line": 1488
+      },
+      "32KB": {
+        "heading": "Increasing funding for flexibly funded supports under new framework plans to reflect changes in maximum amounts under section\u00a045C",
+        "start_line": 1489,
+        "end_line": 1501
+      },
+      "32L": {
+        "heading": "Assessment of participant\u2019s need for supports",
+        "start_line": 1502,
+        "end_line": 1541
+      },
+      "32M": {
+        "heading": "Application of this Subdivision",
+        "start_line": 1542,
+        "end_line": 1544
+      },
+      "33": {
+        "heading": "Matters that must be included in a participant\u2019s plan",
+        "start_line": 1545,
+        "end_line": 1630
+      },
+      "34": {
+        "heading": "Reasonable and necessary supports",
+        "start_line": 1631,
+        "end_line": 1641
+      },
+      "34A": {
+        "heading": "Determination reducing funding for groups of supports",
+        "start_line": 1642,
+        "end_line": 1678
+      },
+      "34B": {
+        "heading": "Increasing funding under old framework plans to reflect changes in maximum amounts under section\u00a045C",
+        "start_line": 1679,
+        "end_line": 1690
+      },
+      "35": {
+        "heading": "National Disability Insurance Scheme rules for statement of participant supports",
+        "start_line": 1691,
+        "end_line": 1703
+      },
+      "36": {
+        "heading": "Requesting information and reports",
+        "start_line": 1704,
+        "end_line": 1738
+      },
+      "37": {
+        "heading": "When plan is in effect",
+        "start_line": 1739,
+        "end_line": 1749
+      },
+      "38": {
+        "heading": "Copy of plan to be provided",
+        "start_line": 1750,
+        "end_line": 1751
+      },
+      "39": {
+        "heading": "Agency must comply with the statement of participant supports",
+        "start_line": 1752,
+        "end_line": 1753
+      },
+      "40": {
+        "heading": "Effect of temporary absence on plans",
+        "start_line": 1754,
+        "end_line": 1760
+      },
+      "40A": {
+        "heading": "Participants who are not contactable",
+        "start_line": 1761,
+        "end_line": 1790
+      },
+      "41": {
+        "heading": "Suspension of plans",
+        "start_line": 1791,
+        "end_line": 1802
+      },
+      "42": {
+        "heading": "Meaning of managing the funding for supports under a participant\u2019s plan",
+        "start_line": 1803,
+        "end_line": 1813
+      },
+      "43": {
+        "heading": "Choice for the participant in relation to plan management",
+        "start_line": 1814,
+        "end_line": 1882
+      },
+      "44": {
+        "heading": "Circumstances in which persons must not manage funding",
+        "start_line": 1883,
+        "end_line": 1915
+      },
+      "45": {
+        "heading": "Payment of amounts payable under the National Disability Insurance Scheme\u2014general",
+        "start_line": 1916,
+        "end_line": 1954
+      },
+      "45A": {
+        "heading": "Payment of amounts payable under the National Disability Insurance Scheme\u2014need for a claim",
+        "start_line": 1955,
+        "end_line": 1973
+      },
+      "45B": {
+        "heading": "Keeping and retaining records relating to claims etc.",
+        "start_line": 1974,
+        "end_line": 2009
+      },
+      "45C": {
+        "heading": "Maximum amounts payable under the National Disability Insurance Scheme\u2014funding not managed by participants",
+        "start_line": 2010,
+        "end_line": 2054
+      },
+      "46": {
+        "heading": "Acquittal of NDIS amounts",
+        "start_line": 2055,
+        "end_line": 2084
+      },
+      "46A": {
+        "heading": "Protection of NDIS amounts",
+        "start_line": 2085,
+        "end_line": 2087
+      },
+      "46B": {
+        "heading": "Garnishee orders",
+        "start_line": 2088,
+        "end_line": 2097
+      },
+      "47": {
+        "heading": "Variation of participant\u2019s plan\u2014change of participant\u2019s statement of goals and aspirations",
+        "start_line": 2098,
+        "end_line": 2103
+      },
+      "47A": {
+        "heading": "Variation of participant\u2019s plan on request of participant or CEO\u2019s own initiative",
+        "start_line": 2104,
+        "end_line": 2218
+      },
+      "47B": {
+        "heading": "Variation of participant\u2019s plan when determination under section\u00a034A takes effect",
+        "start_line": 2219,
+        "end_line": 2264
+      },
+      "48": {
+        "heading": "Reassessment of participant\u2019s plan on request of participant or CEO\u2019s own initiative",
+        "start_line": 2265,
+        "end_line": 2307
+      },
+      "48A": {
+        "heading": "Conditions for conducting reassessment of participant\u2019s plan on request",
+        "start_line": 2308,
+        "end_line": 2327
+      },
+      "49": {
+        "heading": "Reassessment of participant\u2019s plan before plan\u2019s reassessment date",
+        "start_line": 2328,
+        "end_line": 2335
+      },
+      "49A": {
+        "heading": "Reassessment of participant\u2019s plan in circumstances specified in plan",
+        "start_line": 2336,
+        "end_line": 2338
+      },
+      "49B": {
+        "heading": "No reassessment of old framework plan if participant to have new framework plans",
+        "start_line": 2339,
+        "end_line": 2340
+      },
+      "50": {
+        "heading": "Information and reports for the purposes of varying or reassessing a participant\u2019s plan",
+        "start_line": 2341,
+        "end_line": 2352
+      },
+      "50J": {
+        "heading": "CEO to comply with requirements in relation to prospective participants or participants",
+        "start_line": 2353,
+        "end_line": 2357
+      },
+      "51": {
+        "heading": "Requirement to notify change of circumstances",
+        "start_line": 2358,
+        "end_line": 2364
+      },
+      "52": {
+        "heading": "Requirements relating to notices",
+        "start_line": 2365,
+        "end_line": 2367
+      },
+      "53": {
+        "heading": "Power to obtain information from participants and prospective participants to ensure the integrity of the National Disability Insurance Scheme",
+        "start_line": 2368,
+        "end_line": 2384
+      },
+      "54": {
+        "heading": "Written notice of requirement",
+        "start_line": 2385,
+        "end_line": 2401
+      },
+      "55": {
+        "heading": "Power of CEO to obtain information from other persons to ensure the integrity of the National Disability Insurance Scheme",
+        "start_line": 2402,
+        "end_line": 2415
+      },
+      "55A": {
+        "heading": "Power of Commissioner to obtain information from other persons to ensure the integrity of the National Disability Insurance Scheme etc.",
+        "start_line": 2416,
+        "end_line": 2424
+      },
+      "56": {
+        "heading": "Written notice of requirement",
+        "start_line": 2425,
+        "end_line": 2452
+      },
+      "57": {
+        "heading": "Refusal or failure to comply with requirement",
+        "start_line": 2453,
+        "end_line": 2461
+      },
+      "58": {
+        "heading": "Obligations not affected by State or Territory laws",
+        "start_line": 2462,
+        "end_line": 2470
+      },
+      "59": {
+        "heading": "Interaction with Commonwealth laws",
+        "start_line": 2471,
+        "end_line": 2473
+      },
+      "59A": {
+        "heading": "False or misleading statements, information or documents to the Commission",
+        "start_line": 2474,
+        "end_line": 2502
+      },
+      "59AB": {
+        "heading": "False or misleading statements, information or documents to the Agency",
+        "start_line": 2503,
+        "end_line": 2534
+      },
+      "59AC": {
+        "heading": "Obtaining etc. payment that is not payable",
+        "start_line": 2535,
+        "end_line": 2547
+      },
+      "59AD": {
+        "heading": "Obtaining etc. payment through fraud",
+        "start_line": 2548,
+        "end_line": 2568
+      },
+      "59AE": {
+        "heading": "Concealing, disposing etc. records required to be kept",
+        "start_line": 2569,
+        "end_line": 2578
+      },
+      "59AF": {
+        "heading": "Serious contraventions of offences",
+        "start_line": 2579,
+        "end_line": 2591
+      },
+      "59B": {
+        "heading": "Automation of administrative action",
+        "start_line": 2592,
+        "end_line": 2626
+      },
+      "59C": {
+        "heading": "Designated provisions",
+        "start_line": 2627,
+        "end_line": 2639
+      },
+      "59D": {
+        "heading": "CEO must make standard operating procedure instrument",
+        "start_line": 2640,
+        "end_line": 2660
+      },
+      "59E": {
+        "heading": "Oversight and safeguards for automation of administrative action",
+        "start_line": 2661,
+        "end_line": 2685
+      },
+      "60": {
+        "heading": "Protection of information held by the Agency etc.",
+        "start_line": 2686,
+        "end_line": 2702
+      },
+      "62": {
+        "heading": "Offence\u2014unauthorised use or disclosure of protected Agency information",
+        "start_line": 2703,
+        "end_line": 2711
+      },
+      "63": {
+        "heading": "Offence\u2014soliciting disclosure of protected Agency information",
+        "start_line": 2712,
+        "end_line": 2717
+      },
+      "64": {
+        "heading": "Offence\u2014offering to supply protected Agency information",
+        "start_line": 2718,
+        "end_line": 2728
+      },
+      "66": {
+        "heading": "Disclosure of information by CEO",
+        "start_line": 2729,
+        "end_line": 2745
+      },
+      "67": {
+        "heading": "National Disability Insurance Scheme rules for exercise of CEO\u2019s disclosure powers",
+        "start_line": 2746,
+        "end_line": 2748
+      },
+      "67A": {
+        "heading": "Protection of information held by the Commission etc.",
+        "start_line": 2749,
+        "end_line": 2770
+      },
+      "67B": {
+        "heading": "Unauthorised use or disclosure of protected Commission information",
+        "start_line": 2771,
+        "end_line": 2789
+      },
+      "67C": {
+        "heading": "Soliciting disclosure of protected Commission information",
+        "start_line": 2790,
+        "end_line": 2802
+      },
+      "67D": {
+        "heading": "Offering to supply protected Commission information etc.",
+        "start_line": 2803,
+        "end_line": 2826
+      },
+      "67E": {
+        "heading": "Disclosure of information by Commissioner",
+        "start_line": 2827,
+        "end_line": 2842
+      },
+      "67F": {
+        "heading": "National Disability Insurance Scheme rules for exercise of Commissioner\u2019s disclosure powers",
+        "start_line": 2843,
+        "end_line": 2845
+      },
+      "67G": {
+        "heading": "Production of documents or information to courts etc.",
+        "start_line": 2846,
+        "end_line": 2875
+      },
+      "67H": {
+        "heading": "Part does not affect the operation of the Freedom of Information Act 1982",
+        "start_line": 2876,
+        "end_line": 2879
+      },
+      "73B": {
+        "heading": "Requirement to be a registered NDIS provider",
+        "start_line": 2880,
+        "end_line": 2905
+      },
+      "73C": {
+        "heading": "Application to be a registered NDIS provider",
+        "start_line": 2906,
+        "end_line": 2923
+      },
+      "73D": {
+        "heading": "False or misleading information or documents in application",
+        "start_line": 2924,
+        "end_line": 2931
+      },
+      "73E": {
+        "heading": "Registration as a registered NDIS provider",
+        "start_line": 2932,
+        "end_line": 2964
+      },
+      "73F": {
+        "heading": "Registration is subject to conditions",
+        "start_line": 2965,
+        "end_line": 2983
+      },
+      "73G": {
+        "heading": "Conditions specified in certificate of registration",
+        "start_line": 2984,
+        "end_line": 2991
+      },
+      "73H": {
+        "heading": "Conditions determined by NDIS rules",
+        "start_line": 2992,
+        "end_line": 2993
+      },
+      "73J": {
+        "heading": "Registered NDIS providers must comply with conditions of registration",
+        "start_line": 2994,
+        "end_line": 3000
+      },
+      "73K": {
+        "heading": "Extension of period for which registration is in force",
+        "start_line": 3001,
+        "end_line": 3005
+      },
+      "73L": {
+        "heading": "Variation of registration",
+        "start_line": 3006,
+        "end_line": 3017
+      },
+      "73M": {
+        "heading": "Application for variation of registration",
+        "start_line": 3018,
+        "end_line": 3027
+      },
+      "73N": {
+        "heading": "Suspension of registration",
+        "start_line": 3028,
+        "end_line": 3049
+      },
+      "73P": {
+        "heading": "Revocation of registration",
+        "start_line": 3050,
+        "end_line": 3071
+      },
+      "73Q": {
+        "heading": "Record keeping by registered NDIS providers",
+        "start_line": 3072,
+        "end_line": 3074
+      },
+      "73R": {
+        "heading": "Record keeping by former registered NDIS providers",
+        "start_line": 3075,
+        "end_line": 3081
+      },
+      "73S": {
+        "heading": "Grants of financial assistance in relation to registration",
+        "start_line": 3082,
+        "end_line": 3086
+      },
+      "73T": {
+        "heading": "NDIS Practice Standards",
+        "start_line": 3087,
+        "end_line": 3095
+      },
+      "73U": {
+        "heading": "Approved quality auditors",
+        "start_line": 3096,
+        "end_line": 3126
+      },
+      "73V": {
+        "heading": "NDIS Code of Conduct",
+        "start_line": 3127,
+        "end_line": 3138
+      },
+      "73VA": {
+        "heading": "Inducement to provide supports etc. prohibited",
+        "start_line": 3139,
+        "end_line": 3186
+      },
+      "73W": {
+        "heading": "Complaints management and resolution system\u2014registered NDIS providers",
+        "start_line": 3187,
+        "end_line": 3193
+      },
+      "73X": {
+        "heading": "Arrangements relating to the management and resolution of complaints",
+        "start_line": 3194,
+        "end_line": 3205
+      },
+      "73Y": {
+        "heading": "Incident management system",
+        "start_line": 3206,
+        "end_line": 3210
+      },
+      "73Z": {
+        "heading": "Reportable incidents",
+        "start_line": 3211,
+        "end_line": 3232
+      },
+      "73ZA": {
+        "heading": "Disclosures qualifying for protection",
+        "start_line": 3233,
+        "end_line": 3247
+      },
+      "73ZB": {
+        "heading": "Disclosure that qualifies for protection not actionable etc.",
+        "start_line": 3248,
+        "end_line": 3261
+      },
+      "73ZBA": {
+        "heading": "Confidentiality of identity of disclosers",
+        "start_line": 3262,
+        "end_line": 3294
+      },
+      "73ZC": {
+        "heading": "Victimisation prohibited",
+        "start_line": 3295,
+        "end_line": 3321
+      },
+      "73ZD": {
+        "heading": "Right to compensation",
+        "start_line": 3322,
+        "end_line": 3327
+      },
+      "73ZDA": {
+        "heading": "NDIS Provider Register",
+        "start_line": 3328,
+        "end_line": 3380
+      },
+      "73ZE": {
+        "heading": "Monitoring powers",
+        "start_line": 3381,
+        "end_line": 3404
+      },
+      "73ZF": {
+        "heading": "Investigation powers",
+        "start_line": 3405,
+        "end_line": 3430
+      },
+      "73ZG": {
+        "heading": "Use of equipment to examine or process things",
+        "start_line": 3431,
+        "end_line": 3456
+      },
+      "73ZH": {
+        "heading": "Use of electronic equipment at other place",
+        "start_line": 3457,
+        "end_line": 3469
+      },
+      "73ZI": {
+        "heading": "Person with knowledge of a computer or a computer system to assist access etc.",
+        "start_line": 3470,
+        "end_line": 3504
+      },
+      "73ZJ": {
+        "heading": "Compensation for damage to electronic equipment",
+        "start_line": 3505,
+        "end_line": 3521
+      },
+      "73ZK": {
+        "heading": "Civil penalty provisions",
+        "start_line": 3522,
+        "end_line": 3552
+      },
+      "73ZKA": {
+        "heading": "Serious contraventions of civil penalty provisions",
+        "start_line": 3553,
+        "end_line": 3558
+      },
+      "73ZL": {
+        "heading": "Infringement notices",
+        "start_line": 3559,
+        "end_line": 3575
+      },
+      "73ZM": {
+        "heading": "Compliance notices",
+        "start_line": 3576,
+        "end_line": 3594
+      },
+      "73ZN": {
+        "heading": "Banning orders",
+        "start_line": 3595,
+        "end_line": 3658
+      },
+      "73ZNA": {
+        "heading": "Complying with banning orders",
+        "start_line": 3659,
+        "end_line": 3674
+      },
+      "73ZO": {
+        "heading": "Variation or revocation of banning orders",
+        "start_line": 3675,
+        "end_line": 3693
+      },
+      "73ZOA": {
+        "heading": "Antipromotion orders",
+        "start_line": 3694,
+        "end_line": 3717
+      },
+      "73ZOB": {
+        "heading": "Complying with antipromotion orders",
+        "start_line": 3718,
+        "end_line": 3723
+      },
+      "73ZOC": {
+        "heading": "Variation or revocation of antipromotion orders",
+        "start_line": 3724,
+        "end_line": 3746
+      },
+      "73ZP": {
+        "heading": "Enforceable undertakings",
+        "start_line": 3747,
+        "end_line": 3767
+      },
+      "73ZQ": {
+        "heading": "Injunctions",
+        "start_line": 3768,
+        "end_line": 3783
+      },
+      "73ZR": {
+        "heading": "Appointment of inspectors and investigators",
+        "start_line": 3784,
+        "end_line": 3794
+      },
+      "73ZSA": {
+        "heading": "Monitoring powers",
+        "start_line": 3795,
+        "end_line": 3826
+      },
+      "73ZSB": {
+        "heading": "Investigation powers",
+        "start_line": 3827,
+        "end_line": 3858
+      },
+      "73ZSC": {
+        "heading": "Use of equipment to examine or process things",
+        "start_line": 3859,
+        "end_line": 3884
+      },
+      "73ZSD": {
+        "heading": "Use of electronic equipment at other place",
+        "start_line": 3885,
+        "end_line": 3897
+      },
+      "73ZSE": {
+        "heading": "Person with knowledge of a computer or a computer system to assist access etc.",
+        "start_line": 3898,
+        "end_line": 3934
+      },
+      "73ZSF": {
+        "heading": "Compensation for damage to electronic equipment",
+        "start_line": 3935,
+        "end_line": 3950
+      },
+      "73ZSG": {
+        "heading": "Civil penalty provisions",
+        "start_line": 3951,
+        "end_line": 3973
+      },
+      "73ZSGA": {
+        "heading": "Serious contraventions of civil penalty provisions",
+        "start_line": 3974,
+        "end_line": 3979
+      },
+      "73ZSH": {
+        "heading": "Infringement notices",
+        "start_line": 3980,
+        "end_line": 3994
+      },
+      "73ZSI": {
+        "heading": "Compliance notices",
+        "start_line": 3995,
+        "end_line": 4016
+      },
+      "73ZSJ": {
+        "heading": "Enforceable undertakings",
+        "start_line": 4017,
+        "end_line": 4044
+      },
+      "73ZSK": {
+        "heading": "Appointment of NDIA inspectors and NDIA investigators",
+        "start_line": 4045,
+        "end_line": 4054
+      },
+      "73ZSL": {
+        "heading": "Determination relating to exercise of regulatory powers",
+        "start_line": 4055,
+        "end_line": 4064
+      },
+      "73ZSM": {
+        "heading": "Determination relating to when powers must not be exercised",
+        "start_line": 4065,
+        "end_line": 4067
+      },
+      "74": {
+        "heading": "Children",
+        "start_line": 4068,
+        "end_line": 4116
+      },
+      "75": {
+        "heading": "Definition of parental responsibility",
+        "start_line": 4117,
+        "end_line": 4132
+      },
+      "76": {
+        "heading": "Duty to children",
+        "start_line": 4133,
+        "end_line": 4143
+      },
+      "77": {
+        "heading": "Revocation of determinations under section\u00a074",
+        "start_line": 4144,
+        "end_line": 4150
+      },
+      "78": {
+        "heading": "Actions of plan nominee on behalf of participant",
+        "start_line": 4151,
+        "end_line": 4166
+      },
+      "79": {
+        "heading": "Actions of correspondence nominee on behalf of participant",
+        "start_line": 4167,
+        "end_line": 4176
+      },
+      "80": {
+        "heading": "Duties of nominees to participant etc.",
+        "start_line": 4177,
+        "end_line": 4195
+      },
+      "81": {
+        "heading": "Giving of notices to correspondence nominee",
+        "start_line": 4196,
+        "end_line": 4206
+      },
+      "82": {
+        "heading": "Compliance by correspondence nominee",
+        "start_line": 4207,
+        "end_line": 4223
+      },
+      "83": {
+        "heading": "Nominee to inform Agency of matters affecting ability to act as nominee",
+        "start_line": 4224,
+        "end_line": 4267
+      },
+      "84": {
+        "heading": "Statement by plan nominee regarding disposal of money",
+        "start_line": 4268,
+        "end_line": 4297
+      },
+      "85": {
+        "heading": "Right of nominee to attend with participant",
+        "start_line": 4298,
+        "end_line": 4306
+      },
+      "86": {
+        "heading": "Appointment of plan nominee",
+        "start_line": 4307,
+        "end_line": 4316
+      },
+      "87": {
+        "heading": "Appointment of correspondence nominee",
+        "start_line": 4317,
+        "end_line": 4324
+      },
+      "88": {
+        "heading": "Provisions relating to appointments",
+        "start_line": 4325,
+        "end_line": 4339
+      },
+      "89": {
+        "heading": "Circumstances in which the CEO must cancel appointment of nominees",
+        "start_line": 4340,
+        "end_line": 4357
+      },
+      "90": {
+        "heading": "General circumstances in which CEO may cancel or suspend appointment of nominees",
+        "start_line": 4358,
+        "end_line": 4392
+      },
+      "91": {
+        "heading": "Suspension etc. of appointment of nominees in cases of physical, mental or financial harm",
+        "start_line": 4393,
+        "end_line": 4407
+      },
+      "92": {
+        "heading": "Other matters relating to cancellation or suspension of appointment",
+        "start_line": 4408,
+        "end_line": 4416
+      },
+      "93": {
+        "heading": "National Disability Insurance Scheme rules may prescribe requirements etc.",
+        "start_line": 4417,
+        "end_line": 4420
+      },
+      "94": {
+        "heading": "CEO\u2019s powers of revocation",
+        "start_line": 4421,
+        "end_line": 4423
+      },
+      "95": {
+        "heading": "CEO\u2019s powers to give notices to participant",
+        "start_line": 4424,
+        "end_line": 4425
+      },
+      "96": {
+        "heading": "Notification of nominee where notice is given to participant",
+        "start_line": 4426,
+        "end_line": 4431
+      },
+      "97": {
+        "heading": "Protection of participant against liability for actions of nominee",
+        "start_line": 4432,
+        "end_line": 4433
+      },
+      "98": {
+        "heading": "Protection of nominee against criminal liability",
+        "start_line": 4434,
+        "end_line": 4438
+      },
+      "98A": {
+        "heading": "Offence for abuse of position as nominee",
+        "start_line": 4439,
+        "end_line": 4466
+      },
+      "99": {
+        "heading": "Reviewable decisions and decisionmakers",
+        "start_line": 4467,
+        "end_line": 4524
+      },
+      "100": {
+        "heading": "Review of reviewable decisions",
+        "start_line": 4525,
+        "end_line": 4555
+      },
+      "101": {
+        "heading": "Effect of later decisions before review completed",
+        "start_line": 4556,
+        "end_line": 4570
+      },
+      "102": {
+        "heading": "Withdrawal of request for review",
+        "start_line": 4571,
+        "end_line": 4575
+      },
+      "103": {
+        "heading": "Applications to the Administrative Review Tribunal",
+        "start_line": 4576,
+        "end_line": 4590
+      },
+      "104": {
+        "heading": "CEO may require person to take action to obtain compensation",
+        "start_line": 4591,
+        "end_line": 4608
+      },
+      "105": {
+        "heading": "Consequences of failure to comply with a requirement to take action to obtain compensation",
+        "start_line": 4609,
+        "end_line": 4627
+      },
+      "105A": {
+        "heading": "Matters relating to claims etc. by CEO",
+        "start_line": 4628,
+        "end_line": 4640
+      },
+      "105B": {
+        "heading": "Recovery of amounts relating to claims etc. by CEO",
+        "start_line": 4641,
+        "end_line": 4646
+      },
+      "106": {
+        "heading": "Recovering past NDIS amounts from certain judgements",
+        "start_line": 4647,
+        "end_line": 4667
+      },
+      "107": {
+        "heading": "Recovering past NDIS amounts from consent judgements and settlements",
+        "start_line": 4668,
+        "end_line": 4686
+      },
+      "108": {
+        "heading": "Debts resulting from section\u00a0106 or 107",
+        "start_line": 4687,
+        "end_line": 4689
+      },
+      "109": {
+        "heading": "CEO may send preliminary notice to potential compensation payer or insurer",
+        "start_line": 4690,
+        "end_line": 4702
+      },
+      "110": {
+        "heading": "Potential compensation payer or insurer",
+        "start_line": 4703,
+        "end_line": 4727
+      },
+      "111": {
+        "heading": "CEO may send recovery notice to compensation payer or insurer",
+        "start_line": 4728,
+        "end_line": 4745
+      },
+      "112": {
+        "heading": "Preliminary notice or recovery notice suspends liability to pay compensation",
+        "start_line": 4746,
+        "end_line": 4751
+      },
+      "113": {
+        "heading": "Compensation payer\u2019s or insurer\u2019s payment to Agency discharges liability to participant",
+        "start_line": 4752,
+        "end_line": 4759
+      },
+      "114": {
+        "heading": "Making compensation payment after receiving preliminary notice or recovery notice",
+        "start_line": 4760,
+        "end_line": 4800
+      },
+      "115": {
+        "heading": "Liability to pay the Agency if there is a contravention of section\u00a0114",
+        "start_line": 4801,
+        "end_line": 4808
+      },
+      "116": {
+        "heading": "CEO may disregard certain payments",
+        "start_line": 4809,
+        "end_line": 4812
+      },
+      "117": {
+        "heading": "National Disability Insurance Agency",
+        "start_line": 4813,
+        "end_line": 4822
+      },
+      "118": {
+        "heading": "Functions of the Agency",
+        "start_line": 4823,
+        "end_line": 4850
+      },
+      "119": {
+        "heading": "Powers of the Agency",
+        "start_line": 4851,
+        "end_line": 4855
+      },
+      "120": {
+        "heading": "Charging of fees",
+        "start_line": 4856,
+        "end_line": 4878
+      },
+      "121": {
+        "heading": "Minister may give directions to the Agency",
+        "start_line": 4879,
+        "end_line": 4901
+      },
+      "122": {
+        "heading": "Agency does not have privileges and immunities of the Crown",
+        "start_line": 4902,
+        "end_line": 4905
+      },
+      "123": {
+        "heading": "Board of the National Disability Insurance Agency",
+        "start_line": 4906,
+        "end_line": 4908
+      },
+      "124": {
+        "heading": "Functions of the Board",
+        "start_line": 4909,
+        "end_line": 4917
+      },
+      "125": {
+        "heading": "Minister may give the Board a statement setting out strategic guidance for the Agency",
+        "start_line": 4918,
+        "end_line": 4941
+      },
+      "125A": {
+        "heading": "Matters to be considered in performing functions",
+        "start_line": 4942,
+        "end_line": 4946
+      },
+      "125B": {
+        "heading": "Rules about management of risk and performance of Board\u2019s functions",
+        "start_line": 4947,
+        "end_line": 4952
+      },
+      "126": {
+        "heading": "Membership",
+        "start_line": 4953,
+        "end_line": 4954
+      },
+      "127": {
+        "heading": "Appointment of Board members",
+        "start_line": 4955,
+        "end_line": 4991
+      },
+      "128": {
+        "heading": "Term of appointment",
+        "start_line": 4992,
+        "end_line": 4994
+      },
+      "129": {
+        "heading": "Acting appointments",
+        "start_line": 4995,
+        "end_line": 5014
+      },
+      "130": {
+        "heading": "Remuneration and allowances",
+        "start_line": 5015,
+        "end_line": 5018
+      },
+      "131": {
+        "heading": "Leave of absence",
+        "start_line": 5019,
+        "end_line": 5025
+      },
+      "132": {
+        "heading": "Outside employment",
+        "start_line": 5026,
+        "end_line": 5027
+      },
+      "133": {
+        "heading": "Resignation of Board members",
+        "start_line": 5028,
+        "end_line": 5031
+      },
+      "134": {
+        "heading": "Termination of appointment of Board members",
+        "start_line": 5032,
+        "end_line": 5063
+      },
+      "135": {
+        "heading": "Other terms and conditions of Board members",
+        "start_line": 5064,
+        "end_line": 5078
+      },
+      "136": {
+        "heading": "Convening meetings",
+        "start_line": 5079,
+        "end_line": 5086
+      },
+      "137": {
+        "heading": "Presiding at meetings",
+        "start_line": 5087,
+        "end_line": 5091
+      },
+      "138": {
+        "heading": "Quorum",
+        "start_line": 5092,
+        "end_line": 5097
+      },
+      "139": {
+        "heading": "Voting at meetings",
+        "start_line": 5098,
+        "end_line": 5100
+      },
+      "140": {
+        "heading": "Conduct of meetings",
+        "start_line": 5101,
+        "end_line": 5102
+      },
+      "141": {
+        "heading": "Minutes",
+        "start_line": 5103,
+        "end_line": 5104
+      },
+      "142": {
+        "heading": "Decisions without meetings",
+        "start_line": 5105,
+        "end_line": 5116
+      },
+      "143": {
+        "heading": "Establishment",
+        "start_line": 5117,
+        "end_line": 5118
+      },
+      "144": {
+        "heading": "Function of the Advisory Council",
+        "start_line": 5119,
+        "end_line": 5134
+      },
+      "145": {
+        "heading": "Advice of the Advisory Council",
+        "start_line": 5135,
+        "end_line": 5139
+      },
+      "146": {
+        "heading": "Membership",
+        "start_line": 5140,
+        "end_line": 5143
+      },
+      "147": {
+        "heading": "Appointment of members of the Advisory Council",
+        "start_line": 5144,
+        "end_line": 5164
+      },
+      "148": {
+        "heading": "Term of appointment",
+        "start_line": 5165,
+        "end_line": 5167
+      },
+      "149": {
+        "heading": "Acting appointments",
+        "start_line": 5168,
+        "end_line": 5178
+      },
+      "150": {
+        "heading": "Remuneration and allowances",
+        "start_line": 5179,
+        "end_line": 5182
+      },
+      "151": {
+        "heading": "Leave of absence",
+        "start_line": 5183,
+        "end_line": 5189
+      },
+      "152": {
+        "heading": "Disclosure of interests to the Minister",
+        "start_line": 5190,
+        "end_line": 5191
+      },
+      "153": {
+        "heading": "Disclosure of interests to the Advisory Council",
+        "start_line": 5192,
+        "end_line": 5202
+      },
+      "154": {
+        "heading": "Resignation of members of the Advisory Council",
+        "start_line": 5203,
+        "end_line": 5206
+      },
+      "155": {
+        "heading": "Termination of appointment of members of the Advisory Council",
+        "start_line": 5207,
+        "end_line": 5222
+      },
+      "156": {
+        "heading": "Other terms and conditions of members of the Advisory Council",
+        "start_line": 5223,
+        "end_line": 5227
+      },
+      "157": {
+        "heading": "Procedures of the Advisory Council",
+        "start_line": 5228,
+        "end_line": 5231
+      },
+      "158": {
+        "heading": "Establishment",
+        "start_line": 5232,
+        "end_line": 5233
+      },
+      "159": {
+        "heading": "Functions of the CEO",
+        "start_line": 5234,
+        "end_line": 5241
+      },
+      "160": {
+        "heading": "Appointment of the CEO",
+        "start_line": 5242,
+        "end_line": 5248
+      },
+      "161": {
+        "heading": "Acting appointments",
+        "start_line": 5249,
+        "end_line": 5255
+      },
+      "162": {
+        "heading": "Remuneration and allowances",
+        "start_line": 5256,
+        "end_line": 5259
+      },
+      "163": {
+        "heading": "Leave of absence",
+        "start_line": 5260,
+        "end_line": 5262
+      },
+      "164": {
+        "heading": "Outside employment",
+        "start_line": 5263,
+        "end_line": 5264
+      },
+      "165": {
+        "heading": "Disclosure of interests",
+        "start_line": 5265,
+        "end_line": 5268
+      },
+      "166": {
+        "heading": "Resignation of the CEO",
+        "start_line": 5269,
+        "end_line": 5272
+      },
+      "167": {
+        "heading": "Termination of appointment of the CEO",
+        "start_line": 5273,
+        "end_line": 5287
+      },
+      "168": {
+        "heading": "Other terms and conditions of the CEO",
+        "start_line": 5288,
+        "end_line": 5290
+      },
+      "169": {
+        "heading": "Staff",
+        "start_line": 5291,
+        "end_line": 5295
+      },
+      "170": {
+        "heading": "Services of other persons to be made available to the Agency",
+        "start_line": 5296,
+        "end_line": 5303
+      },
+      "171": {
+        "heading": "Consultants",
+        "start_line": 5304,
+        "end_line": 5308
+      },
+      "172": {
+        "heading": "Annual report",
+        "start_line": 5309,
+        "end_line": 5333
+      },
+      "173": {
+        "heading": "Giving certain information to the Ministerial Council",
+        "start_line": 5334,
+        "end_line": 5344
+      },
+      "174": {
+        "heading": "Quarterly report to the Ministerial Council",
+        "start_line": 5345,
+        "end_line": 5354
+      },
+      "175": {
+        "heading": "Giving information requested by Commonwealth, State or Territory Ministers",
+        "start_line": 5355,
+        "end_line": 5362
+      },
+      "175A": {
+        "heading": "Monthly summary of statistics",
+        "start_line": 5363,
+        "end_line": 5378
+      },
+      "176": {
+        "heading": "Giving certain information to the Ministerial Council",
+        "start_line": 5379,
+        "end_line": 5391
+      },
+      "177": {
+        "heading": "Corporate plan",
+        "start_line": 5392,
+        "end_line": 5400
+      },
+      "178": {
+        "heading": "Payments to the Agency by the Commonwealth",
+        "start_line": 5401,
+        "end_line": 5404
+      },
+      "179": {
+        "heading": "Payments to the Agency by the host jurisdictions",
+        "start_line": 5405,
+        "end_line": 5406
+      },
+      "180": {
+        "heading": "Application of money by the Agency",
+        "start_line": 5407,
+        "end_line": 5418
+      },
+      "180A": {
+        "heading": "Nomination of scheme actuary",
+        "start_line": 5419,
+        "end_line": 5425
+      },
+      "180B": {
+        "heading": "Duties of scheme actuary",
+        "start_line": 5426,
+        "end_line": 5443
+      },
+      "180C": {
+        "heading": "Rules for performance of scheme actuary\u2019s duties",
+        "start_line": 5444,
+        "end_line": 5447
+      },
+      "180D": {
+        "heading": "Nomination of reviewing actuary",
+        "start_line": 5448,
+        "end_line": 5460
+      },
+      "180E": {
+        "heading": "Duties of reviewing actuary",
+        "start_line": 5461,
+        "end_line": 5466
+      },
+      "180F": {
+        "heading": "Agency to assist scheme actuary and reviewing actuary",
+        "start_line": 5467,
+        "end_line": 5471
+      },
+      "181": {
+        "heading": "Taxation",
+        "start_line": 5472,
+        "end_line": 5476
+      },
+      "181A": {
+        "heading": "Establishment of the Commission",
+        "start_line": 5477,
+        "end_line": 5493
+      },
+      "181B": {
+        "heading": "Commission\u2019s functions",
+        "start_line": 5494,
+        "end_line": 5496
+      },
+      "181C": {
+        "heading": "Commissioner",
+        "start_line": 5497,
+        "end_line": 5498
+      },
+      "181D": {
+        "heading": "Commissioner\u2019s functions and powers",
+        "start_line": 5499,
+        "end_line": 5519
+      },
+      "181E": {
+        "heading": "Commissioner\u2019s core functions",
+        "start_line": 5520,
+        "end_line": 5532
+      },
+      "181F": {
+        "heading": "Commissioner\u2019s registration and reportable incident functions",
+        "start_line": 5533,
+        "end_line": 5541
+      },
+      "181G": {
+        "heading": "Commissioner\u2019s complaints functions",
+        "start_line": 5542,
+        "end_line": 5550
+      },
+      "181H": {
+        "heading": "Commissioner\u2019s behaviour support function",
+        "start_line": 5551,
+        "end_line": 5565
+      },
+      "181J": {
+        "heading": "Charging of fees by Commissioner",
+        "start_line": 5566,
+        "end_line": 5572
+      },
+      "181K": {
+        "heading": "Minister may give directions to the Commissioner",
+        "start_line": 5573,
+        "end_line": 5582
+      },
+      "181L": {
+        "heading": "Appointment of the Commissioner",
+        "start_line": 5583,
+        "end_line": 5586
+      },
+      "181M": {
+        "heading": "Acting appointments",
+        "start_line": 5587,
+        "end_line": 5593
+      },
+      "181N": {
+        "heading": "Remuneration and allowances",
+        "start_line": 5594,
+        "end_line": 5601
+      },
+      "181P": {
+        "heading": "Leave of absence",
+        "start_line": 5602,
+        "end_line": 5604
+      },
+      "181Q": {
+        "heading": "Outside employment",
+        "start_line": 5605,
+        "end_line": 5606
+      },
+      "181R": {
+        "heading": "Other terms and conditions",
+        "start_line": 5607,
+        "end_line": 5608
+      },
+      "181S": {
+        "heading": "Resignation",
+        "start_line": 5609,
+        "end_line": 5611
+      },
+      "181T": {
+        "heading": "Termination of appointment",
+        "start_line": 5612,
+        "end_line": 5625
+      },
+      "181U": {
+        "heading": "Staff of the Commission",
+        "start_line": 5626,
+        "end_line": 5630
+      },
+      "181V": {
+        "heading": "Consultants",
+        "start_line": 5631,
+        "end_line": 5633
+      },
+      "181W": {
+        "heading": "Persons assisting the Commissioner",
+        "start_line": 5634,
+        "end_line": 5640
+      },
+      "181X": {
+        "heading": "Simplified outline of this Chapter",
+        "start_line": 5641,
+        "end_line": 5644
+      },
+      "181Y": {
+        "heading": "NDIS worker screening database",
+        "start_line": 5645,
+        "end_line": 5694
+      },
+      "181Z": {
+        "heading": "Aged care clearance decision taken to be NDIS clearance decision",
+        "start_line": 5695,
+        "end_line": 5697
+      },
+      "181ZA": {
+        "heading": "Aged care exclusion decision taken to be NDIS exclusion decision",
+        "start_line": 5698,
+        "end_line": 5703
+      },
+      "182": {
+        "heading": "Debts due to the Agency",
+        "start_line": 5704,
+        "end_line": 5722
+      },
+      "183": {
+        "heading": "Legal proceedings",
+        "start_line": 5723,
+        "end_line": 5731
+      },
+      "184": {
+        "heading": "Arrangement for payment of debt",
+        "start_line": 5732,
+        "end_line": 5739
+      },
+      "185": {
+        "heading": "Recovery of amounts from financial institutions",
+        "start_line": 5740,
+        "end_line": 5769
+      },
+      "186": {
+        "heading": "Power to obtain information from a person who owes a debt to the Agency",
+        "start_line": 5770,
+        "end_line": 5774
+      },
+      "187": {
+        "heading": "Power to obtain information about a person who owes a debt to the Agency",
+        "start_line": 5775,
+        "end_line": 5779
+      },
+      "188": {
+        "heading": "Written notice of requirement",
+        "start_line": 5780,
+        "end_line": 5790
+      },
+      "189": {
+        "heading": "Refusal or failure to comply with requirement",
+        "start_line": 5791,
+        "end_line": 5805
+      },
+      "190": {
+        "heading": "CEO may write off debt",
+        "start_line": 5806,
+        "end_line": 5821
+      },
+      "191": {
+        "heading": "Power to waive Agency\u2019s right to recover debt",
+        "start_line": 5822,
+        "end_line": 5827
+      },
+      "192": {
+        "heading": "Waiver of debt arising from error",
+        "start_line": 5828,
+        "end_line": 5833
+      },
+      "193": {
+        "heading": "Waiver of small debt",
+        "start_line": 5834,
+        "end_line": 5837
+      },
+      "194": {
+        "heading": "Waiver in relation to settlements",
+        "start_line": 5838,
+        "end_line": 5848
+      },
+      "195": {
+        "heading": "Waiver in special circumstances",
+        "start_line": 5849,
+        "end_line": 5856
+      },
+      "196": {
+        "heading": "Method of notification by CEO",
+        "start_line": 5857,
+        "end_line": 5861
+      },
+      "197": {
+        "heading": "CEO not required to make a decision",
+        "start_line": 5862,
+        "end_line": 5864
+      },
+      "197A": {
+        "heading": "Method of notification by Commissioner",
+        "start_line": 5865,
+        "end_line": 5869
+      },
+      "197B": {
+        "heading": "Commissioner not required to make a decision",
+        "start_line": 5870,
+        "end_line": 5872
+      },
+      "198": {
+        "heading": "Protection of participant against liability for actions of persons",
+        "start_line": 5873,
+        "end_line": 5874
+      },
+      "199": {
+        "heading": "Protection against criminal liability",
+        "start_line": 5875,
+        "end_line": 5878
+      },
+      "199A": {
+        "heading": "Physical elements of offences",
+        "start_line": 5879,
+        "end_line": 5882
+      },
+      "199B": {
+        "heading": "Contravening offence and civil penalty provisions",
+        "start_line": 5883,
+        "end_line": 5886
+      },
+      "199C": {
+        "heading": "Evidentiary certificates\u2014proceedings generally",
+        "start_line": 5887,
+        "end_line": 5901
+      },
+      "200": {
+        "heading": "Evidentiary certificates\u2014reparation orders",
+        "start_line": 5902,
+        "end_line": 5908
+      },
+      "200A": {
+        "heading": "Legal assistance for review not funded",
+        "start_line": 5909,
+        "end_line": 5910
+      },
+      "201": {
+        "heading": "Delegation by the Minister to the CEO",
+        "start_line": 5911,
+        "end_line": 5928
+      },
+      "201A": {
+        "heading": "Delegation by the Minister to the Commissioner",
+        "start_line": 5929,
+        "end_line": 5954
+      },
+      "202": {
+        "heading": "Delegation by the CEO",
+        "start_line": 5955,
+        "end_line": 5959
+      },
+      "202AA": {
+        "heading": "Delegation of compliance and enforcement powers by the CEO",
+        "start_line": 5960,
+        "end_line": 5972
+      },
+      "202A": {
+        "heading": "Delegation by the Commissioner",
+        "start_line": 5973,
+        "end_line": 5977
+      },
+      "202B": {
+        "heading": "Delegation of compliance and enforcement powers by the Commissioner",
+        "start_line": 5978,
+        "end_line": 5991
+      },
+      "203": {
+        "heading": "Application of Act to unincorporated bodies",
+        "start_line": 5992,
+        "end_line": 6017
+      },
+      "204": {
+        "heading": "Time frames for decision making by persons other than the CEO",
+        "start_line": 6018,
+        "end_line": 6019
+      },
+      "204A": {
+        "heading": "Report by Commonwealth Ombudsman",
+        "start_line": 6020,
+        "end_line": 6027
+      },
+      "205": {
+        "heading": "Act binds Crown",
+        "start_line": 6028,
+        "end_line": 6032
+      },
+      "206": {
+        "heading": "Alternative constitutional basis",
+        "start_line": 6033,
+        "end_line": 6042
+      },
+      "207": {
+        "heading": "Concurrent operation of State laws",
+        "start_line": 6043,
+        "end_line": 6046
+      },
+      "207A": {
+        "heading": "State or Territory agreement required in relation to certain delegations under this Act",
+        "start_line": 6047,
+        "end_line": 6050
+      },
+      "209": {
+        "heading": "The National Disability Insurance Scheme rules",
+        "start_line": 6051,
+        "end_line": 6101
+      },
+      "209A": {
+        "heading": "Process for seeking agreement to Category A rules\u2014normal process",
+        "start_line": 6102,
+        "end_line": 6122
+      },
+      "209B": {
+        "heading": "Process for seeking agreement to certain Category A rules where no substantial financial or policy implications",
+        "start_line": 6123,
+        "end_line": 6146
+      },
+      "209C": {
+        "heading": "Dispute resolution process for Category A rules",
+        "start_line": 6147,
+        "end_line": 6169
+      },
+      "209D": {
+        "heading": "Process for seeking agreement to Category B rules and Category C rules",
+        "start_line": 6170,
+        "end_line": 6180
+      },
+      "210": {
+        "heading": "Regulations",
+        "start_line": 6181,
+        "end_line": 6198
+      },
+      "211": {
+        "heading": "Information about consultation to be included in explanatory statements",
+        "start_line": 6199,
+        "end_line": 6817
+      }
+    },
+    "section_start_lines": {
+      "24": 1047,
+      "25": 1066,
+      "29": 1114,
+      "32E": 1362,
+      "32H": 1435,
+      "32K": 1450,
+      "32L": 1502,
+      "34": 1631,
+      "34A": 1642,
+      "43": 1814,
+      "45C": 2010,
+      "73E": 2932,
+      "99": 4467,
+      "103": 4576,
+      "209": 6051
+    },
+    "missing_target_sections": [],
+    "cross_references_summary": {
+      "24": {
+        "referenced_in_sections": [
+          "21",
+          "27",
+          "30",
+          "34",
+          "47B",
+          "48A",
+          "9"
+        ],
+        "sample_count": 7
+      },
+      "25": {
+        "referenced_in_sections": [
+          "209",
+          "21",
+          "30",
+          "32BA",
+          "34",
+          "47B",
+          "48A",
+          "9"
+        ],
+        "sample_count": 9
+      },
+      "29": {
+        "referenced_in_sections": [
+          "138",
+          "165",
+          "167",
+          "209"
+        ],
+        "sample_count": 5
+      },
+      "32E": {
+        "referenced_in_sections": [
+          "209",
+          "32D",
+          "32K",
+          "45",
+          "9"
+        ],
+        "sample_count": 7
+      },
+      "32H": {
+        "referenced_in_sections": [
+          "32E",
+          "32G",
+          "47A"
+        ],
+        "sample_count": 4
+      },
+      "32K": {
+        "referenced_in_sections": [
+          "209",
+          "209B",
+          "32E",
+          "32G"
+        ],
+        "sample_count": 4
+      },
+      "32L": {
+        "referenced_in_sections": [
+          "209",
+          "32",
+          "32D",
+          "32K",
+          "36",
+          "41",
+          "9"
+        ],
+        "sample_count": 10
+      },
+      "34": {
+        "referenced_in_sections": [
+          "33",
+          "47A"
+        ],
+        "sample_count": 2
+      },
+      "34A": {
+        "referenced_in_sections": [
+          "47B",
+          "FrontMatter"
+        ],
+        "sample_count": 5
+      },
+      "43": {
+        "referenced_in_sections": [
+          "209",
+          "44",
+          "46",
+          "47A",
+          "9"
+        ],
+        "sample_count": 8
+      },
+      "45C": {
+        "referenced_in_sections": [
+          "32KA",
+          "32KB",
+          "34B",
+          "59C",
+          "FrontMatter"
+        ],
+        "sample_count": 13
+      },
+      "73E": {
+        "referenced_in_sections": [
+          "199C",
+          "55A",
+          "73B",
+          "73K",
+          "73ZN",
+          "9",
+          "99"
+        ],
+        "sample_count": 9
+      },
+      "99": {
+        "referenced_in_sections": [
+          "201A",
+          "209",
+          "40A",
+          "9"
+        ],
+        "sample_count": 5
+      },
+      "103": {
+        "referenced_in_sections": [
+          "100",
+          "19"
+        ],
+        "sample_count": 2
+      },
+      "209": {
+        "referenced_in_sections": [
+          "201",
+          "201A",
+          "209A",
+          "209D",
+          "211",
+          "32K",
+          "32L",
+          "9"
+        ],
+        "sample_count": 13
+      }
+    },
+    "dangling_references": [
+      {
+        "in_section": "45A",
+        "referenced_section": "25C",
+        "line": 1964,
+        "snippet": "Note:\tStrict compliance with any approved form is not required\u2014see section\u00a025C of the Acts Interpretation Act 1901."
+      },
+      {
+        "in_section": "59B",
+        "referenced_section": "50A",
+        "line": 2598,
+        "snippet": "Note:\tThis subsection is not intended to imply that the making of an arrangement is the only means by which a computer p"
+      },
+      {
+        "in_section": "103",
+        "referenced_section": "266",
+        "line": 4579,
+        "snippet": "(1B)\tSections\u00a0266 (decisionmaker to give notice of decision and review rights) and 268 (requesting reasons for reviewabl"
+      },
+      {
+        "in_section": "110",
+        "referenced_section": "4B",
+        "line": 4710,
+        "snippet": "Note:\tIf a body corporate is convicted of an offence against this section, subsection\u00a04B(3) of the Crimes Act 1914 allow"
+      },
+      {
+        "in_section": "110",
+        "referenced_section": "4B",
+        "line": 4716,
+        "snippet": "Note:\tIf a body corporate is convicted of an offence against this section, subsection\u00a04B(3) of the Crimes Act 1914 allow"
+      },
+      {
+        "in_section": "114",
+        "referenced_section": "4B",
+        "line": 4766,
+        "snippet": "Note:\tIf a body corporate is convicted of an offence against this section, subsection\u00a04B(3) of the Crimes Act 1914 allow"
+      },
+      {
+        "in_section": "114",
+        "referenced_section": "4B",
+        "line": 4776,
+        "snippet": "Note:\tIf a body corporate is convicted of an offence against this section, subsection\u00a04B(3) of the Crimes Act 1914 allow"
+      },
+      {
+        "in_section": "117",
+        "referenced_section": "25B",
+        "line": 4815,
+        "snippet": "Note:\tSubsection\u00a025B(1) of the Acts Interpretation Act 1901 provides that a body whose name is altered by an Act continu"
+      },
+      {
+        "in_section": "123",
+        "referenced_section": "25B",
+        "line": 4908,
+        "snippet": "Note:\tSubsection\u00a025B(1) of the Acts Interpretation Act 1901 provides that a body whose name is altered by an Act continu"
+      },
+      {
+        "in_section": "128",
+        "referenced_section": "33AA",
+        "line": 4994,
+        "snippet": "Note:\tFor reappointment, see section\u00a033AA of the Acts Interpretation Act 1901."
+      },
+      {
+        "in_section": "129",
+        "referenced_section": "33AB",
+        "line": 5014,
+        "snippet": "Note:\tFor rules that apply to acting appointments, see sections\u00a033AB and 33A of the Acts Interpretation Act 1901."
+      },
+      {
+        "in_section": "136",
+        "referenced_section": "33B",
+        "line": 5082,
+        "snippet": "Note:\tSection\u00a033B of the Acts Interpretation Act 1901 contains further information about the ways in which Board members"
+      },
+      {
+        "in_section": "148",
+        "referenced_section": "33AA",
+        "line": 5167,
+        "snippet": "Note:\tFor reappointment, see section\u00a033AA of the Acts Interpretation Act 1901."
+      },
+      {
+        "in_section": "149",
+        "referenced_section": "33AB",
+        "line": 5178,
+        "snippet": "Note 2:\tFor rules that apply to acting appointments, see sections\u00a033AB and 33A of the Acts Interpretation Act 1901."
+      },
+      {
+        "in_section": "160",
+        "referenced_section": "33AA",
+        "line": 5247,
+        "snippet": "Note:\tFor reappointment, see section\u00a033AA of the Acts Interpretation Act 1901."
+      },
+      {
+        "in_section": "161",
+        "referenced_section": "33AB",
+        "line": 5255,
+        "snippet": "Note:\tFor rules that apply to acting appointments, see sections\u00a033AB and 33A of the Acts Interpretation Act 1901."
+      },
+      {
+        "in_section": "181",
+        "referenced_section": "1775",
+        "line": 5474,
+        "snippet": "Note:\tHowever, the Agency may be subject to taxation under certain laws (see, for example, section\u00a01775 of the A New Tax"
+      },
+      {
+        "in_section": "181L",
+        "referenced_section": "33AA",
+        "line": 5586,
+        "snippet": "Note:\tThe Commissioner may be reappointed (see section\u00a033AA of the Acts Interpretation Act 1901)."
+      },
+      {
+        "in_section": "181M",
+        "referenced_section": "33AB",
+        "line": 5593,
+        "snippet": "Note:\tFor rules that apply to acting appointments, see sections\u00a033AB and 33A of the Acts Interpretation Act 1901."
+      },
+      {
+        "in_section": "189",
+        "referenced_section": "4B",
+        "line": 5795,
+        "snippet": "Note:\tIf a body corporate is convicted of an offence against this subsection, subsection\u00a04B(3) of the Crimes Act 1914 al"
+      },
+      {
+        "in_section": "200",
+        "referenced_section": "21B",
+        "line": 5903,
+        "snippet": "(1)\tFor the purposes of paragraph\u00a021B(1)(c) of the Crimes Act 1914, as it applies in relation to an offence against Divi"
+      },
+      {
+        "in_section": "202AA",
+        "referenced_section": "2B",
+        "line": 5967,
+        "snippet": "Note 1:\tThe expressions SES employee, acting SES employee and APS employee are defined in section\u00a02B of the Acts Interpr"
+      },
+      {
+        "in_section": "202AA",
+        "referenced_section": "34AA",
+        "line": 5968,
+        "snippet": "Note 2:\tSee also sections\u00a034AA and 34AB of the Acts Interpretation Act 1901."
+      },
+      {
+        "in_section": "202A",
+        "referenced_section": "34AA",
+        "line": 5975,
+        "snippet": "Note:\tSee also sections\u00a034AA and 34AB of the Acts Interpretation Act 1901."
+      },
+      {
+        "in_section": "202B",
+        "referenced_section": "2B",
+        "line": 5986,
+        "snippet": "Note 1:\tThe expressions SES employee, acting SES employee and APS employee are defined in section\u00a02B of the Acts Interpr"
+      },
+      {
+        "in_section": "202B",
+        "referenced_section": "34AA",
+        "line": 5987,
+        "snippet": "Note 2:\tSee also sections\u00a034AA and 34AB of the Acts Interpretation Act 1901."
+      },
+      {
+        "in_section": "211",
+        "referenced_section": "15J",
+        "line": 6200,
+        "snippet": "(1)\tA description of the nature of consultation undertaken in relation to a legislative instrument made under this Act t"
+      },
+      {
+        "in_section": "211",
+        "referenced_section": "15V",
+        "line": 6224,
+        "snippet": "A misdescribed amendment is an amendment that does not accurately describe how an amendment is to be made. If, despite t"
+      }
+    ]
+  },
+  "collisions": [
+    {
+      "schedule": "Schedule 1",
+      "part": "Part 1",
+      "title": "Defining functional capacity",
+      "commencement": "uncommenced",
+      "line_range": [
+        111,
+        152
+      ],
+      "touched_sections": [
+        {
+          "section": "24",
+          "lines": [
+            138
+          ],
+          "hit_count": 1
+        },
+        {
+          "section": "25",
+          "lines": [
+            143,
+            145
+          ],
+          "hit_count": 2
+        },
+        {
+          "section": "209",
+          "lines": [
+            148
+          ],
+          "hit_count": 1
+        }
+      ]
+    },
+    {
+      "schedule": "Schedule 1",
+      "part": "Part 2",
+      "title": "Limit unscheduled plan reassessments",
+      "commencement": "uncommenced",
+      "line_range": [
+        153,
+        217
+      ],
+      "touched_sections": [
+        {
+          "section": "24",
+          "lines": [
+            196
+          ],
+          "hit_count": 1
+        }
+      ]
+    },
+    {
+      "schedule": "Schedule 1",
+      "part": "Part 3",
+      "title": "Strengthen link between an impairment and need for support",
+      "commencement": "uncommenced",
+      "line_range": [
+        218,
+        234
+      ],
+      "touched_sections": [
+        {
+          "section": "32K",
+          "lines": [
+            220
+          ],
+          "hit_count": 1
+        },
+        {
+          "section": "32L",
+          "lines": [
+            222,
+            224
+          ],
+          "hit_count": 2
+        },
+        {
+          "section": "34",
+          "lines": [
+            228,
+            232
+          ],
+          "hit_count": 2
+        }
+      ]
+    },
+    {
+      "schedule": "Schedule 1",
+      "part": "Part 4",
+      "title": "Support determinations",
+      "commencement": "uncommenced",
+      "line_range": [
+        235,
+        337
+      ],
+      "touched_sections": [
+        {
+          "section": "24",
+          "lines": [
+            322
+          ],
+          "hit_count": 1
+        },
+        {
+          "section": "25",
+          "lines": [
+            322
+          ],
+          "hit_count": 1
+        },
+        {
+          "section": "34",
+          "lines": [
+            237
+          ],
+          "hit_count": 1
+        },
+        {
+          "section": "34A",
+          "lines": [
+            277,
+            280,
+            281,
+            286
+          ],
+          "hit_count": 4
+        },
+        {
+          "section": "99",
+          "lines": [
+            323
+          ],
+          "hit_count": 1
+        }
+      ]
+    },
+    {
+      "schedule": "Schedule 1",
+      "part": "Part 5",
+      "title": "Plan renewal",
+      "commencement": "uncommenced",
+      "line_range": [
+        338,
+        474
+      ],
+      "touched_sections": [
+        {
+          "section": "34A",
+          "lines": [
+            379,
+            399
+          ],
+          "hit_count": 2
+        },
+        {
+          "section": "103",
+          "lines": [
+            434
+          ],
+          "hit_count": 1
+        }
+      ]
+    },
+    {
+      "schedule": "Schedule 1",
+      "part": "Part 6",
+      "title": "Reasonable and necessary supports",
+      "commencement": "uncommenced",
+      "line_range": [
+        475,
+        579
+      ],
+      "touched_sections": [
+        {
+          "section": "24",
+          "lines": [
+            547
+          ],
+          "hit_count": 1
+        },
+        {
+          "section": "32K",
+          "lines": [
+            505
+          ],
+          "hit_count": 1
+        },
+        {
+          "section": "34",
+          "lines": [
+            517,
+            520,
+            525,
+            527,
+            530
+          ],
+          "hit_count": 5
+        },
+        {
+          "section": "209",
+          "lines": [
+            507
+          ],
+          "hit_count": 1
+        }
+      ]
+    },
+    {
+      "schedule": "Schedule 1",
+      "part": "Part 7",
+      "title": "Plan suspension etc.",
+      "commencement": "uncommenced",
+      "line_range": [
+        580,
+        655
+      ],
+      "touched_sections": [
+        {
+          "section": "32L",
+          "lines": [
+            609
+          ],
+          "hit_count": 1
+        },
+        {
+          "section": "99",
+          "lines": [
+            617,
+            646,
+            648
+          ],
+          "hit_count": 3
+        }
+      ]
+    },
+    {
+      "schedule": "Schedule 1",
+      "part": "Part 8",
+      "title": "Tightening meaning of permanence to reduce access where an impairment can be treated",
+      "commencement": "uncommenced",
+      "line_range": [
+        656,
+        703
+      ],
+      "touched_sections": [
+        {
+          "section": "24",
+          "lines": [
+            661
+          ],
+          "hit_count": 1
+        },
+        {
+          "section": "25",
+          "lines": [
+            671,
+            679
+          ],
+          "hit_count": 2
+        },
+        {
+          "section": "209",
+          "lines": [
+            696,
+            699
+          ],
+          "hit_count": 2
+        }
+      ]
+    },
+    {
+      "schedule": "Schedule 1",
+      "part": "Part 9",
+      "title": "Eligibility based on access to other services",
+      "commencement": "uncommenced",
+      "line_range": [
+        704,
+        755
+      ],
+      "touched_sections": [
+        {
+          "section": "209",
+          "lines": [
+            748
+          ],
+          "hit_count": 1
+        }
+      ]
+    },
+    {
+      "schedule": "Schedule 2",
+      "part": "Part 1",
+      "title": "Registration of NDIS providers",
+      "commencement": "uncommenced",
+      "line_range": [
+        756,
+        789
+      ],
+      "touched_sections": [
+        {
+          "section": "209",
+          "lines": [
+            782
+          ],
+          "hit_count": 1
+        }
+      ]
+    },
+    {
+      "schedule": "Schedule 2",
+      "part": "Part 3C",
+      "title": "Compliance and enforcement in relation to Agency functions",
+      "commencement": "uncommenced",
+      "line_range": [
+        901,
+        1380
+      ],
+      "touched_sections": [
+        {
+          "section": "99",
+          "lines": [
+            1241
+          ],
+          "hit_count": 1
+        },
+        {
+          "section": "209",
+          "lines": [
+            1364
+          ],
+          "hit_count": 1
+        }
+      ]
+    },
+    {
+      "schedule": "Schedule 2",
+      "part": "Part 4",
+      "title": "Retention of records",
+      "commencement": "uncommenced",
+      "line_range": [
+        1409,
+        1464
+      ],
+      "touched_sections": [
+        {
+          "section": "209",
+          "lines": [
+            1461
+          ],
+          "hit_count": 1
+        }
+      ]
+    },
+    {
+      "schedule": "Schedule 2",
+      "part": "Part 6",
+      "title": "Registered plan management providers",
+      "commencement": "uncommenced",
+      "line_range": [
+        1469,
+        1536
+      ],
+      "touched_sections": [
+        {
+          "section": "73E",
+          "lines": [
+            1472,
+            1480,
+            1483,
+            1493,
+            1495
+          ],
+          "hit_count": 5
+        },
+        {
+          "section": "209",
+          "lines": [
+            1522
+          ],
+          "hit_count": 1
+        }
+      ]
+    },
+    {
+      "schedule": "Schedule 2",
+      "part": "Part 8",
+      "title": "Prohibition on inducements",
+      "commencement": "uncommenced",
+      "line_range": [
+        1571,
+        1631
+      ],
+      "touched_sections": [
+        {
+          "section": "209",
+          "lines": [
+            1629
+          ],
+          "hit_count": 1
+        }
+      ]
+    },
+    {
+      "schedule": "Schedule 3",
+      "part": "Part 1",
+      "title": "Decisionmaking on pricing",
+      "commencement": "uncommenced",
+      "line_range": [
+        1825,
+        1938
+      ],
+      "touched_sections": [
+        {
+          "section": "32K",
+          "lines": [
+            1826
+          ],
+          "hit_count": 1
+        },
+        {
+          "section": "45C",
+          "lines": [
+            1828,
+            1829,
+            1835,
+            1839,
+            1840
+          ],
+          "hit_count": 10
+        },
+        {
+          "section": "209",
+          "lines": [
+            1928,
+            1930
+          ],
+          "hit_count": 2
+        }
+      ]
+    },
+    {
+      "schedule": "Schedule 3",
+      "part": "Part 2",
+      "title": "Automation of administrative action",
+      "commencement": "uncommenced",
+      "line_range": [
+        1939,
+        2049
+      ],
+      "touched_sections": [
+        {
+          "section": "45C",
+          "lines": [
+            1994
+          ],
+          "hit_count": 1
+        }
+      ]
+    },
+    {
+      "schedule": "Schedule 3",
+      "part": "Part 5",
+      "title": "Debt recovery",
+      "commencement": "uncommenced",
+      "line_range": [
+        2161,
+        2336
+      ],
+      "touched_sections": [
+        {
+          "section": "32E",
+          "lines": [
+            2226
+          ],
+          "hit_count": 1
+        },
+        {
+          "section": "32H",
+          "lines": [
+            2220,
+            2275
+          ],
+          "hit_count": 2
+        },
+        {
+          "section": "32K",
+          "lines": [
+            2223,
+            2232,
+            2242,
+            2295,
+            2296
+          ],
+          "hit_count": 6
+        },
+        {
+          "section": "32L",
+          "lines": [
+            2228,
+            2249,
+            2252,
+            2254,
+            2257
+          ],
+          "hit_count": 9
+        },
+        {
+          "section": "209",
+          "lines": [
+            2204,
+            2229,
+            2230,
+            2256,
+            2274
+          ],
+          "hit_count": 7
+        }
+      ]
+    }
+  ],
+  "has_missing_sections": false,
+  "has_dangling_references": true,
+  "has_collisions": true
+}
