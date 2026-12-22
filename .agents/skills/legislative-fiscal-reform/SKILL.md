@@ -10,9 +10,12 @@ description: >-
 
 # Deterministic Legislative & Productivity Reform Workflow
 
-## Purpose
+## Purpose & Two-Layer Architecture
 
-This repo is a general engine for reforming any Australian law (Commonwealth, State, or Territory). Given a law (by legislation register ID) and a reform idea, it produces a Bill-ready package that maximises GNI per existing resident, reasoned through four lenses: **price theory, public finance, public choice, and law and economics** (see [`references/theory_reference.md`](./references/theory_reference.md)).
+This repo is a general engine for reforming any Australian law (Commonwealth, State, or Territory). It separates **Strategy & Selection (Layer 1)** from **Conservative Static Floor & Bill Compilation (Layer 2)** so strict Treasury-grade accounting never traps the engine into median-economist incrementalism:
+
+- **Layer 1 — Strategy & Selection ([`references/strategy_layer.md`](./references/strategy_layer.md), EXPLORE & TRIAGE):** Applies the five-step engineering order (**Question requirements → Delete → Optimise → Accelerate → Automate**) and the **Cowen–Baumol second-order frontier lens** (talent allocation, compounding growth, capital magnetism, institutional norms) to decide *which laws to target* and *what to delete or replace with dynamic markets*. Never uses the 10-year static calculator to pick targets or justify optimising a broken institution.
+- **Layer 2 — Conservative Static Floor & Bill Compiler (`core/`, `core/blocks/`, `core/templates/`, `scripts/law_tools.py`, `scripts/check_package.py`):** Evaluates selected reforms through four lenses (**price theory, public finance, public choice, and law and economics**; see [`references/theory_reference.md`](./references/theory_reference.md)), computes a strictly sourced **10-year static real GNI per existing resident lower-bound floor** (zero fabricated growth-rate hockey sticks), and compiles collision-audited Bills + Optional Module Ledgers.
 
 Each package contains:
 - sourced, hashed inputs (no typed-in numbers);
@@ -149,8 +152,10 @@ Depart from 2–5 only when the comparative-institutions test (M1) shows the mar
 - Gate failures during VERIFY are logged to `packages/<pkg>/gate_log.jsonl` (`idea_id`, `gate`, `failed`, `resolution` ∈ `{redesigned, dropped, module}`), and creativity metrics are computed deterministically by `scripts/creativity_metrics.py` (never self-reported).
 - Stage 0 accepts **only** cards selected by the light screen.
 
-### Stage 0 — Reform Leverage Triage *(Why This Law?)*
-Score candidate reforms on the 4-factor leverage matrix with an evidence reference for every factor:
+### Stage 0 — Layer 1 Strategy Triage *(Question → Delete + Frontier Leverage)*
+- **Read first:** [Layer 1 — Strategy & Selection](./references/strategy_layer.md).
+- Apply **Question requirements → Delete** before any optimisation: explicitly test whether the statutory regime should be repealed, sunset, devolved, or replaced by dynamic markets.
+- Score candidate reforms on the 4-factor leverage matrix with an evidence reference for every factor, and document the **Cowen–Baumol second-order frontier effects** (talent allocation, compounding growth, institutional norms) qualitatively before handing off to Layer 2's conservative static floor:
 $$\text{Leverage Score} = \text{Reach} \times \text{Exposure} \times \text{Restrictiveness} \times \text{Technology Flywheel}$$
 
 ### Stage 1 — Two-Ledger Separation & Single Source of Truth

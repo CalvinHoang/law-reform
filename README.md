@@ -1,8 +1,11 @@
 # Law Reform — General Australian Legislative & Fiscal Reform Engine
 
-## Purpose
+## Purpose & Two-Layer Architecture
 
-This repo is a general engine for reforming any Australian law (Commonwealth, State, or Territory). Given a law (by legislation register ID) and a reform idea, it produces a Bill-ready package that maximises **GNI per existing resident**, reasoned through four lenses: **price theory, public finance, public choice, and law and economics** (see [`.agents/skills/legislative-fiscal-reform/references/theory_reference.md`](.agents/skills/legislative-fiscal-reform/references/theory_reference.md)).
+This repo is a general engine for reforming any Australian law (Commonwealth, State, or Territory), split cleanly into two layers:
+
+1. **Layer 1 — Strategy & Selection ([`strategy_layer.md`](.agents/skills/legislative-fiscal-reform/references/strategy_layer.md), `explorer.md`):** Decides *what* to reform using the five-step order (**Question requirements → Delete → Optimise → Accelerate → Automate**) and the **Cowen–Baumol second-order frontier lens** (talent allocation, compounding growth, capital magnetism, institutional norms). Never lets a static 10-year triangle pick targets or justify optimising a broken institution.
+2. **Layer 2 — Conservative Static Floor & Bill Compiler (`core/`, `core/blocks/`, `core/templates/`, `scripts/check_package.py`):** Evaluates selected reforms through four lenses (**price theory, public finance, public choice, and law and economics**; see [`theory_reference.md`](.agents/skills/legislative-fiscal-reform/references/theory_reference.md)), emits a strictly sourced **10-year static real GNI per existing resident lower-bound floor** (zero fabricated growth-rate hockey sticks), and compiles a collision-audited Bill + Optional Module Ledger.
 
 Each package contains:
 - **sourced, hashed inputs** (`get()`, `convention()`, `derive()`, or banded `assumption()` — no typed-in numbers);
