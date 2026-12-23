@@ -62,6 +62,7 @@ from core.blocks.recipe_rule import check_recipe_rule  # noqa: E402
 from core.data_entry import check_no_unwrapped_literals  # noqa: E402
 from scripts.bill_parts import check_bill_parts  # noqa: E402
 from scripts.ambition import check_ambition  # noqa: E402
+from scripts.bill_checks import check_bill_integrity  # noqa: E402
 from scripts.engine_gates import (  # noqa: E402
     check_additionality,
     check_clause_funcs,
@@ -294,8 +295,10 @@ def check_package(
         print(f"[WARN] {w}")
 
     # Gate 10 (required Bill parts: notes on clauses, human rights statement, scrutiny,
-    # delivery path / IGA, financial impact statement)
+    # delivery path / IGA, financial impact statement) and Gate 21 (verbatim omits,
+    # leftover references across all volumes, instrument disclosure)
     errors.extend(check_bill_parts(pkg_name, root=root))
+    errors.extend(check_bill_integrity(pkg_dir, root=root))
 
     # Gate 6 (hashed sources in sources/manifest.json + cited sections in clause_map.json)
     cmap_path = pkg_dir / "clause_map.json"

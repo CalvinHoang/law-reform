@@ -149,6 +149,16 @@
         "\\bdetention\\b",
         "\\barrest\\b"
       ]
+    },
+    {
+      "id": "standing_appropriation",
+      "title": "Standing appropriation and parliamentary financial initiative",
+      "principle": "Sections 53, 56 and 83 of the Constitution (House origination, Governor-General's message, and parliamentary control of Consolidated Revenue Fund appropriations)",
+      "triggers": [
+        "\\bConsolidated Revenue Fund\\b",
+        "\\bappropriated\\b",
+        "\\bstanding appropriation\\b"
+      ]
     }
   ]
 }
