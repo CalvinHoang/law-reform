@@ -133,6 +133,7 @@ Depart from 2–5 only when the comparative-institutions test (M1) shows the mar
 
 ### Stage 0 — Layer 1 Strategy Triage *(Question → Delete + Frontier Leverage)*
 - **Read first:** [Layer 1 — Strategy & Selection](./references/strategy_layer.md).
+- **Record launch prompt (optional):** When starting a package from a user or `/goal` prompt, record the verbatim prompt in `packages/<x>/prompt.md` (directly or via `python scripts/law_tools.py skeleton <x> --prompt "..."`).
 - Apply **Question requirements → Delete** before any optimisation: explicitly test whether the statutory regime should be repealed, sunset, devolved, or replaced by dynamic markets.
 - Score candidate reforms on the 4-factor leverage matrix with an evidence reference for every factor, and document the **Cowen–Baumol second-order frontier effects** (talent allocation, compounding growth, institutional norms) qualitatively before handing off to Layer 2's conservative static floor:
 $$\text{Leverage Score} = \text{Reach} \times \text{Exposure} \times \text{Restrictiveness} \times \text{Technology Flywheel}$$
