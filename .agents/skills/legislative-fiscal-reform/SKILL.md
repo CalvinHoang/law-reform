@@ -14,7 +14,7 @@ description: >-
 
 This repo is a general engine for reforming any Australian law (Commonwealth, State, or Territory). It separates **Strategy & Selection (Layer 1)** from **Conservative Static Floor & Bill Compilation (Layer 2)** so strict Treasury-grade accounting never traps the engine into median-economist incrementalism:
 
-- **Layer 1 — Strategy & Selection ([`references/strategy_layer.md`](./references/strategy_layer.md), EXPLORE & TRIAGE):** Applies the five-step engineering order (**Question requirements → Delete → Optimise → Accelerate → Automate**) and the **Cowen–Baumol second-order frontier lens** (talent allocation, compounding growth, capital magnetism, institutional norms) to decide *which laws to target* and *what to delete or replace with dynamic markets*. Never uses the 10-year static calculator to pick targets or justify optimising a broken institution.
+- **Layer 1 — Strategy & Selection ([`references/strategy_layer.md`](./references/strategy_layer.md), EXPLORE & TRIAGE):** Evaluates `keep`, `narrow`, and `repeal` symmetrically for each major part plus one `whole_scheme_redesign`, using the **Cowen–Baumol second-order frontier lens** (talent allocation, compounding growth, capital magnetism, institutional norms) and two-way durability. Never chooses on the static floor alone or drops an idea solely for thin evidence.
 - **Layer 2 — Conservative Static Floor & Bill Compiler (`core/`, `core/blocks/`, `core/templates/`, `scripts/law_tools.py`, `scripts/check_package.py`):** Evaluates selected reforms through four lenses (**price theory, public finance, public choice, and law and economics**; see [`references/theory_reference.md`](./references/theory_reference.md)), computes a strictly sourced **10-year static real GNI per existing resident lower-bound floor** (zero fabricated growth-rate hockey sticks), and compiles collision-audited Bills + Optional Module Ledgers.
 
 Each package contains:
@@ -137,9 +137,9 @@ Depart from 2–5 only when the comparative-institutions test (M1) shows the mar
 - Gate failures during VERIFY are logged to `packages/<pkg>/gate_log.jsonl` (`idea_id`, `gate`, `failed`, `resolution` ∈ `{redesigned, dropped, module}`), and creativity metrics are computed deterministically by `scripts/creativity_metrics.py` (never self-reported).
 - Stage 0 accepts **only** cards selected by the light screen. Write the sized shortlist (`scripts/ambition.py shortlist`) before drafting.
 
-### Stage 0 — Layer 1 Strategy Triage *(Question → Delete + Frontier Leverage)*
+### Stage 0 — Layer 1 Strategy Triage *(Competing Options + Frontier Leverage)*
 - **Read first:** [Layer 1 — Strategy & Selection](./references/strategy_layer.md).
-- Apply **Question requirements → Delete** before any optimisation: explicitly test whether the statutory regime should be repealed, sunset, devolved, or replaced by dynamic markets.
+- Compare `keep`, `narrow`, `repeal`, and one `whole_scheme_redesign` symmetrically before drafting; never presuppose repeal or keep.
 - Score candidate reforms on the 4-factor leverage matrix with an evidence reference for every factor, and document the **Cowen–Baumol second-order frontier effects** (talent allocation, compounding growth, institutional norms) qualitatively before handing off to Layer 2's conservative static floor:
 $$\text{Leverage Score} = \text{Reach} \times \text{Exposure} \times \text{Restrictiveness} \times \text{Technology Flywheel}$$
 
@@ -151,8 +151,8 @@ $$\text{Leverage Score} = \text{Reach} \times \text{Exposure} \times \text{Restr
 
 ### Stage 2 — Competing Options, Two-Tier Measurement & Pre-Drafting Blind Critic (`options.json`, `critic_log.json`, `diagnosis.md`)
 - **Read first:** [Theory Reference — Price Theory, Public Finance, Public Choice, Law & Economics](./references/theory_reference.md#price-theory) and [Pre-Drafting Blind Critic](./references/blind_critic.md).
-- Build `packages/<x>/options.json` (`schemas/options.schema.json`): map `regime_scope` (annual spend or exposed base + booked measures), compare **`keep`**, **`narrow`**, and **`repeal`** for each major part plus one **`whole_scheme_redesign`** on `what_it_costs`, `what_it_protects`, `dynamic_effects`, two-way `durability`, `identified_floor_npv_7pct_b` (0% unsourced), and `scenario_or_breakeven` (`core/blocks/breakeven.py`). Choose on expected GNI per existing resident including uncertain upside and durability (never on the floor alone, and never drop an idea solely for thin evidence); explain GDP and productivity effects in words.
-- Run one fresh **pre-drafting blind critic** session (`references/blind_critic.md`) given only the law, primary evidence, `options.json`, and two-tier numbers. Record objections, author responses, and critic-assigned `resolved`/`unresolved` verdicts in `packages/<x>/critic_log.json`. Publish every `unresolved` objection in the Explanatory Memorandum.
+- **Build `config.py` / `model.py` (`evaluate_options`) BEFORE finalising `options.json`:** Calculate each option's `identified_floor_npv_7pct_b` (0% unsourced), `inputs_used`, and `scenario_or_breakeven` (`core/blocks/breakeven.py`) mechanically via `python scripts/evaluate_options.py <x>` -> `options_computed.json` (never type option figures by hand). Choose on expected GNI per existing resident including uncertain upside and two-way durability (never on the floor alone, and never drop an idea solely for thin evidence); explain GDP and productivity effects in words.
+- Generate the blind critic packet via `python scripts/critic_packet.py <x>` (stripping `selection_reason` and author prose, recording `packet_sha256`), then run one fresh **pre-drafting blind critic** session (`references/blind_critic.md`) writing `critic_objections.json` and `critic_verdicts.json` (with author responses in `author_responses.json`). Render and publish every `unresolved` objection in full in the Explanatory Memorandum (`critic_packet.render_unresolved_section`).
 - Write `packages/<x>/diagnosis.md` across all four lenses (**Price theory**, **Public finance**, **Public choice**, **Law & economics**) tied to canonical theory codes (`M1–M9`, `C1–C4`, `D1–D5`).
 
 ### Stage 3 — Recipes, Sourced Data & Single-Writer Model (`config.py`, `model.py`, `results.json`)

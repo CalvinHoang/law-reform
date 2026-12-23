@@ -1,11 +1,11 @@
-# Layer 1 — Strategy & Selection (`Question → Delete` + Frontier Production)
+# Layer 1 — Strategy & Selection (Competing Options + Frontier Production)
 
 > **Project Vision — Australia’s Legislative Operating System:**
 > - **Goal:** Build a clean-sheet, enactable legislative operating system to make Australia one of the few places on Earth that genuinely produces at the global frontier—not a polite policy shop that shaves 5% off broken Acts.
 > - **Culture–Policy Link (Cowen–Baumol):** Laws are not just fiscal line items; they shape norms. Uncapped state bureaucracies, gatekeeping permits, and price controls normalise gaming the state, rent-seeking, and dependency—which are fundamentally incongruent with the scarce cultural intangibles (ambition, risk-taking, dynamic markets, rewarding builders) required for frontier production.
 > - **Why Two Layers Exist:**
->   - **Layer 1 (this document, Stage -1 EXPLORE & Stage 0 TRIAGE)** decides **which laws to target** and **what to delete or replace with dynamic markets** (never letting a static 10-year triangle justify optimising a broken institution).
->   - **Layer 2 (`core/blocks/`, `core/templates/`, `scripts/law_tools.py`, `scripts/check_package.py`)** ensures radical, Delete-first Bills cannot be dismissed as hand-wavy op-eds—delivering exact statutory sections, collision-audited Bill text, SHA-256 primary sources, and a conservative 10-year static lower-bound floor (zero fabricated growth-rate hockey sticks).
+>   - **Layer 1 (this document, Stage -1 EXPLORE & Stage 0 TRIAGE)** decides **which laws to target** and **compares `keep`, `narrow`, `repeal`, and one `whole_scheme_redesign` symmetrically** on expected growth, productivity, and two-way durability (never letting a static floor alone justify optimising a broken institution or vetoing uncertain upside).
+>   - **Layer 2 (`core/blocks/`, `core/templates/`, `scripts/law_tools.py`, `scripts/check_package.py`)** ensures ambitious Bills cannot be dismissed as hand-wavy op-eds—delivering exact multi-volume statutory sections, collision-audited Bill text, SHA-256 primary sources, and honest two-tier measurement (`identified_floor` with 0% unsourced inputs + `scenario_or_breakeven`).
 
 ---
 
@@ -42,7 +42,7 @@ Only a few places in the world sustain the intangible institutional mix—high a
 
 ## 3. Core Design Lessons & Anti-Patterns to Avoid
 
-1. **Never optimise a thing that should not exist:** Always run **Question → Delete** before tuning statutory clauses, caps, or tiers.
+1. **Never optimise a thing that should not exist — and never delete what protects more growth than it costs:** Always compare `keep`, `narrow`, `repeal`, and one `whole_scheme_redesign` symmetrically before drafting.
 2. **Never let Layer 2 pick the target:** A static 10-year NPV calculator systematically produces the "median Treasury economist" view (5–10% incremental shaves). Use Layer 1 (frontier production, talent allocation, compounding dynamism) to pick targets, and Layer 2 strictly as the conservative lower-bound floor and Bill compiler.
 3. **Compare against the pre-enactment counterfactual:** Treating today’s inflated outlays or regulatory scope as the baseline of genuine need hides post-enactment excess growth, crowd-out, and rent-seeking.
 4. **Never overfit `core/` to one law:** Do not add a new `core/blocks/` module or `check_package.py` gate for a pattern that only appears in one law type (e.g., spending-cut spillover breakevens). Only promote a pattern to `core/` after it recurs across distinct laws.
