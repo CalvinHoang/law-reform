@@ -28,6 +28,10 @@ Called by `scripts/check_package.py` for every non-legacy package.
            `narrow`, and `repeal` for each major part plus one `whole_scheme_redesign`, with
            two-way `durability` on every option, `regime_scope` mapping spend or exposed base,
            evidence symmetry (never drop solely for thin evidence), and package coherence check.
+  Gate 20  Pre-drafting blind critic (`critic_log.json`): verifies a blind critic attacked
+           `leading_option`, `status_quo`, `source_fit`, and `missed_bigger_reform`, that the
+           critic itself stamped each objection `resolved` or `unresolved`, and that every
+           `unresolved` objection is published alongside the Bill.
 """
 
 from __future__ import annotations
@@ -475,5 +479,88 @@ def check_options_matrix(
                         f"{g} mechanism '{m.get('id')}' drafts changes for part '{mpid}', "
                         "but options.json selected 'keep'"
                     )
+
+    return errs
+
+
+# ---------------------------------------------------------------------------
+# Gate 20 — Symmetric Pre-Drafting Blind Critic (critic_log.json)
+# ---------------------------------------------------------------------------
+REQUIRED_CRITIC_CATEGORIES = {"leading_option", "status_quo", "source_fit", "missed_bigger_reform"}
+VALID_AUTHOR_ACTIONS = {"changed_input", "changed_option", "rebutted_with_evidence", "deferred"}
+VALID_CRITIC_VERDICTS = {"resolved", "unresolved"}
+
+
+def check_critic_log(pkg_dir: Path, *, require: bool = False) -> list[str]:
+    """
+    Validate `packages/<x>/critic_log.json`:
+      - Required when `require=True` (e.g., when `options.json` is present) or if the file exists.
+      - Confirms the critic was blind to the author's argument.
+      - Confirms objections cover all 4 mandatory categories (`leading_option`, `status_quo`,
+        `source_fit`, `missed_bigger_reform`).
+      - Confirms every objection carries a valid `author_action`, `author_response`, and
+        critic-assigned `critic_verdict` (`resolved` or `unresolved`).
+      - Confirms every `unresolved` objection is listed in `published_unresolved_ids` and
+        mentioned in `explanatory_memorandum.md` when an EM exists.
+    """
+    log_path = pkg_dir / "critic_log.json"
+    g = "[Gate 20: blind critic]"
+    if not log_path.exists():
+        return [f"{g} Missing critic_log.json (required alongside options.json)"] if require else []
+
+    data = json.loads(log_path.read_text(encoding="utf-8"))
+    errs: list[str] = []
+
+    if data.get("critic_blind_to_author_argument") is not True:
+        errs.append(f"{g} critic_blind_to_author_argument must be true")
+
+    objs = data.get("objections")
+    if not isinstance(objs, list) or not objs:
+        return errs + [f"{g} objections must be a non-empty list"]
+
+    seen_cats: set[str] = set()
+    unresolved_ids: set[str] = set()
+    seen_ids: set[str] = set()
+    for i, obj in enumerate(objs):
+        oid = str(obj.get("id") or f"#{i}")
+        if oid in seen_ids:
+            errs.append(f"{g} duplicate objection id '{oid}'")
+        seen_ids.add(oid)
+        cat = obj.get("category")
+        if cat not in REQUIRED_CRITIC_CATEGORIES:
+            errs.append(f"{g} objection '{oid}' has invalid category {cat!r}")
+        else:
+            seen_cats.add(cat)
+        if not isinstance(obj.get("objection"), str) or len(obj["objection"].strip()) < 15:
+            errs.append(f"{g} objection '{oid}' text is missing or too short")
+        if obj.get("author_action") not in VALID_AUTHOR_ACTIONS:
+            errs.append(f"{g} objection '{oid}' has invalid author_action {obj.get('author_action')!r}")
+        if not isinstance(obj.get("author_response"), str) or len(obj["author_response"].strip()) < 15:
+            errs.append(f"{g} objection '{oid}' author_response is missing or too short")
+        verdict = obj.get("critic_verdict")
+        if verdict not in VALID_CRITIC_VERDICTS:
+            errs.append(f"{g} objection '{oid}' must carry critic_verdict ('resolved' or 'unresolved')")
+        elif verdict == "unresolved":
+            unresolved_ids.add(oid)
+        if not isinstance(obj.get("critic_verdict_reason"), str) or len(obj["critic_verdict_reason"].strip()) < 10:
+            errs.append(f"{g} objection '{oid}' critic_verdict_reason is missing or too short")
+
+    missing_cats = sorted(REQUIRED_CRITIC_CATEGORIES - seen_cats)
+    if missing_cats:
+        errs.append(f"{g} critic_log.json is missing mandatory categories: {missing_cats}")
+
+    pub = set(data.get("published_unresolved_ids") or [])
+    missing_pub = sorted(unresolved_ids - pub)
+    if missing_pub:
+        errs.append(f"{g} unresolved objection(s) missing from published_unresolved_ids: {missing_pub}")
+
+    em_path = pkg_dir / "explanatory_memorandum.md"
+    if unresolved_ids and em_path.exists():
+        em_text = em_path.read_text(encoding="utf-8")
+        for uid in sorted(unresolved_ids):
+            if uid not in em_text:
+                errs.append(
+                    f"{g} unresolved critic objection '{uid}' is not published in explanatory_memorandum.md"
+                )
 
     return errs

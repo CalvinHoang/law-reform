@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/critic_log.schema.json",
+  "title": "Symmetric Pre-Drafting Blind Critic Log (critic_log.json)",
+  "type": "object",
+  "required": [
+    "package",
+    "critic_blind_to_author_argument",
+    "objections",
+    "published_unresolved_ids"
+  ],
+  "properties": {
+    "package": { "type": "string", "minLength": 1 },
+    "critic_blind_to_author_argument": { "type": "boolean", "const": true },
+    "objections": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "target",
+          "objection",
+          "author_action",
+          "author_response",
+          "critic_verdict",
+          "critic_verdict_reason"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "category": {
+            "type": "string",
+            "enum": ["leading_option", "status_quo", "source_fit", "missed_bigger_reform"]
+          },
+          "target": { "type": "string", "minLength": 1 },
+          "objection": { "type": "string", "minLength": 15 },
+          "author_action": {
+            "type": "string",
+            "enum": ["changed_input", "changed_option", "rebutted_with_evidence", "deferred"]
+          },
+          "author_response": { "type": "string", "minLength": 15 },
+          "critic_verdict": {
+            "type": "string",
+            "enum": ["resolved", "unresolved"]
+          },
+          "critic_verdict_reason": { "type": "string", "minLength": 10 }
+        }
+      }
+    },
+    "published_unresolved_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

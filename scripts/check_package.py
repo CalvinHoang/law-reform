@@ -65,6 +65,7 @@ from scripts.ambition import check_ambition  # noqa: E402
 from scripts.engine_gates import (  # noqa: E402
     check_additionality,
     check_clause_funcs,
+    check_critic_log,
     check_idea_attrition,
     check_options_matrix,
     check_timeline,
@@ -279,6 +280,7 @@ def check_package(
         errors.extend(check_two_tier_results(results_data, require=has_options))
     if has_options:
         errors.extend(check_options_matrix(pkg_dir, mechanisms, root))
+    errors.extend(check_critic_log(pkg_dir, require=has_options))
     attr_errs, attr_warn = check_idea_attrition(pkg_dir, mechanisms)
     errors.extend(attr_errs)
     for w in attr_warn:
