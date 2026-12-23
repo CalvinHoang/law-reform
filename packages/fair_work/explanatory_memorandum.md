@@ -9,15 +9,15 @@
 | Metric (`packages/fair_work/results.json`) | Value |
 | :--- | :---: |
 | **Ledger A — 10-Year Net Fiscal Saving (Nominal)** | **+\$1.20B** |
-| **Ledger B — 10-Year Real GNI NPV (7% central)** | **+\$48.50B** |
-| **Ledger B — Monte Carlo Correlated P10 – P90** | **+\$26.00B to +\$81.44B** |
-| **Year-10 Real GNI Gain per Existing Resident** | **+\$247.03 / person / yr** |
+| **Ledger B — 10-Year Real GNI NPV (7% central, ex-NDIS & State hospitals)** | **+\$35.11B** |
+| **Ledger B — Monte Carlo Correlated P10 – P90** | **+\$19.23B to +\$57.39B** |
+| **Year-10 Real GNI Gain per Existing Resident** | **+\$178.85 / person / yr** |
 | **Regulatory Touchpoints Delta (`ss 186, 193`)** | **-4.0 touchpoints / firm / yr** |
 
 ## 2. Per-Clause Attribution & Losers
 | Clause Unit | 10-Yr Net Fiscal (Nom) | 10-Yr Real GNI NPV7 | Explicit Losers |
 | :--- | :---: | :---: | :--- |
-| **Schedule 1 (`ss 134, 138` Delete Modern Awards)** | \$0.00B | **+\$41.30B** | IR compliance & award-litigation intermediaries (`rent`), incumbent protected large employers (`rent`), incumbent inflexible penalty-rate beneficiaries (`can_adjust`) |
+| **Schedule 1 (`ss 134, 138` Delete Modern Awards, ex-NDIS & State hospitals)** | \$0.00B | **+\$27.91B** | IR compliance & award-litigation intermediaries (`rent`), incumbent protected large employers (`rent`), incumbent inflexible penalty-rate beneficiaries (`can_adjust`) |
 | **Schedule 2 (`ss 186, 193` Delete BOOT)** | +\$0.80B | **+\$6.75B** | Enterprise-bargaining legal gatekeepers (`rent`) |
 | **Schedule 3 (`s 385` Formula Severance)** | +\$0.40B | **+\$0.45B** | Unfair-dismissal tribunal advocacy intermediaries (`rent`) |
 

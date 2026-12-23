@@ -134,8 +134,16 @@ def load_epbc_inputs(root: Path = ROOT) -> dict[str, dict[str, Band]]:
         low=0.015, central=0.035, high=0.065,
         unit="share_of_price",
         expires="2028-06-30",
-        rationale="Long-run electricity cost wedge removed by repealing s 140A civil nuclear ban (conservative static floor; excludes AI-compute/industrial dynamism).",
+        rationale="Long-run electricity cost wedge removed by repealing s 140A civil nuclear ban (applied after construction lead time; excludes AI-compute/industrial dynamism).",
         no_source_reason="Australia has zero domestic civil nuclear operational outturn due to the s 140A prohibition.",
+    )
+    nuclear_lead_years = assumption(
+        "epbc_nuclear_construction_lead_years",
+        low=6.0, central=7.0, high=9.0,
+        unit="years",
+        expires="2028-06-30",
+        rationale="Minimum civil nuclear licensing and construction lead time before first grid generation ramps in Years 8-10.",
+        no_source_reason="Australia has no domestic commercial nuclear buildout history; OECD SMR/large-reactor lead times span 6-12+ years.",
     )
     nuclear_elast_sr = assumption(
         "epbc_nuclear_elast_sr",
@@ -331,6 +339,7 @@ def load_epbc_inputs(root: Path = ROOT) -> dict[str, dict[str, Band]]:
         },
         "assumptions": {
             "epbc_s140a_nuclear_price_wedge_pct": nuclear_wedge_pct,
+            "epbc_nuclear_construction_lead_years": nuclear_lead_years,
             "epbc_nuclear_elast_sr": nuclear_elast_sr,
             "epbc_nuclear_elast_lr": nuclear_elast_lr,
             "epbc_major_project_exposed_gva_share": epbc_exposed_share,

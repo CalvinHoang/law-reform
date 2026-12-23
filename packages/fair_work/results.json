@@ -27,212 +27,220 @@
   "economic_impact": {
     "central": {
       "gni_level_delta_b": [
-        6.873093149181237,
-        6.89216933674267,
-        6.911232010168459,
-        6.911759391071667,
-        6.912273909026016,
-        6.912775877761968,
-        6.913265603358017,
-        6.913743384427334,
-        6.914209512299838,
-        6.914664271199842
+        4.976680132401237,
+        4.98975205726267,
+        5.002810467988459,
+        5.003337848891666,
+        5.003852366846016,
+        5.004354335581968,
+        5.004844061178017,
+        5.005321842247334,
+        5.005787970119838,
+        5.006242729019842
       ],
       "gni_per_existing_resident_aud": [
-        245.54776627732184,
-        246.22928115615846,
-        246.9103132296921,
-        246.9291544122498,
-        246.94753605376957,
-        246.96546936256934,
-        246.9829652735935,
-        247.00003445508048,
-        247.01668731506777,
-        247.03293400773833
+        177.79661405191683,
+        178.2636209556502,
+        178.73014505408045,
+        178.7489862366382,
+        178.76736787815793,
+        178.78530118695772,
+        178.80279709798185,
+        178.81986627946884,
+        178.83651913945616,
+        178.8527658321267
       ],
-      "npv_real_3pct_b": 58.910346698796005,
-      "npv_real_7pct_b": 48.49757405285053,
-      "npv_real_10pct_b": 42.42278268693886
+      "npv_real_3pct_b": 42.648442201910726,
+      "npv_real_7pct_b": 35.110087013388444,
+      "npv_real_10pct_b": 30.712237496892676
     },
     "layer_2_label": "Conservative 10-year static lower-bound floor (excludes compounding dynamic labour-matching & startup-hiring upside)",
     "gni_npv_7pct_mc": {
-      "p10": 26.003,
-      "p50": 49.572,
-      "central": 48.498,
-      "p90": 81.439
+      "p10": 19.233,
+      "p50": 36.063,
+      "central": 35.11,
+      "p90": 57.391
     },
     "gni_npv_7pct_mc_uncorrelated": {
-      "p10": 24.965,
-      "p50": 50.681,
-      "central": 48.498,
-      "p90": 85.994
+      "p10": 18.357,
+      "p50": 36.126,
+      "central": 35.11,
+      "p90": 60.302
     },
     "uncertainty_by_input": [
       {
         "input": "fw_award_rigidity_wedge_pct",
         "kind": "assumption",
-        "npv7_at_low_b": 25.458,
-        "npv7_at_high_b": 81.16,
-        "swing_b": 55.702,
-        "variance_share_pct": 88.4
+        "npv7_at_low_b": 19.539,
+        "npv7_at_high_b": 57.184,
+        "swing_b": 37.645,
+        "variance_share_pct": 85.4
       },
       {
         "input": "fw_rent_share_of_wedge",
         "kind": "assumption",
-        "npv7_at_low_b": 56.014,
-        "npv7_at_high_b": 40.981,
-        "swing_b": 15.033,
-        "variance_share_pct": 6.4
-      },
-      {
-        "input": "fw_rent_dissipation_share",
-        "kind": "assumption",
-        "npv7_at_low_b": 43.294,
-        "npv7_at_high_b": 53.701,
-        "swing_b": 10.407,
-        "variance_share_pct": 3.1
+        "npv7_at_low_b": 40.19,
+        "npv7_at_high_b": 30.03,
+        "swing_b": 10.16,
+        "variance_share_pct": 6.2
       },
       {
         "input": "fw_compliance_hours_before",
         "kind": "assumption",
-        "npv7_at_low_b": 45.191,
-        "npv7_at_high_b": 52.723,
+        "npv7_at_low_b": 31.803,
+        "npv7_at_high_b": 39.335,
         "swing_b": 7.532,
-        "variance_share_pct": 1.6
+        "variance_share_pct": 3.4
+      },
+      {
+        "input": "fw_rent_dissipation_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 31.593,
+        "npv7_at_high_b": 38.627,
+        "swing_b": 7.034,
+        "variance_share_pct": 3.0
+      },
+      {
+        "input": "fw_public_health_state_ea_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 37.031,
+        "npv7_at_high_b": 33.189,
+        "swing_b": 3.841,
+        "variance_share_pct": 0.9
       },
       {
         "input": "fw_award_exposed_employing_firms",
         "kind": "assumption",
-        "npv7_at_low_b": 46.514,
-        "npv7_at_high_b": 50.482,
+        "npv7_at_low_b": 33.126,
+        "npv7_at_high_b": 37.094,
         "swing_b": 3.968,
-        "variance_share_pct": 0.4
+        "variance_share_pct": 0.9
+      },
+      {
+        "input": "fw_compliance_hours_after",
+        "kind": "assumption",
+        "npv7_at_low_b": 35.661,
+        "npv7_at_high_b": 34.375,
+        "swing_b": 1.286,
+        "variance_share_pct": 0.1
       },
       {
         "input": "meb_rate",
         "kind": "derived",
-        "npv7_at_low_b": 48.412,
-        "npv7_at_high_b": 48.564,
+        "npv7_at_low_b": 35.025,
+        "npv7_at_high_b": 35.177,
         "swing_b": 0.152,
         "variance_share_pct": 0.0
       },
       {
         "input": "fw_service_elast_sr",
         "kind": "assumption",
-        "npv7_at_low_b": 48.482,
-        "npv7_at_high_b": 48.518,
-        "swing_b": 0.036,
+        "npv7_at_low_b": 35.1,
+        "npv7_at_high_b": 35.124,
+        "swing_b": 0.024,
         "variance_share_pct": 0.0
       },
       {
         "input": "fw_service_elast_lr",
         "kind": "assumption",
-        "npv7_at_low_b": 48.372,
-        "npv7_at_high_b": 48.665,
-        "swing_b": 0.293,
+        "npv7_at_low_b": 35.025,
+        "npv7_at_high_b": 35.223,
+        "swing_b": 0.198,
         "variance_share_pct": 0.0
       },
       {
         "input": "fw_pass_through_rate",
         "kind": "assumption",
-        "npv7_at_low_b": 48.498,
-        "npv7_at_high_b": 48.498,
+        "npv7_at_low_b": 35.11,
+        "npv7_at_high_b": 35.11,
         "swing_b": 0.0,
-        "variance_share_pct": 0.0
-      },
-      {
-        "input": "fw_compliance_hours_after",
-        "kind": "assumption",
-        "npv7_at_low_b": 49.049,
-        "npv7_at_high_b": 47.763,
-        "swing_b": 1.286,
         "variance_share_pct": 0.0
       },
       {
         "input": "fw_boot_touchpoints_before",
         "kind": "assumption",
-        "npv7_at_low_b": 48.498,
-        "npv7_at_high_b": 48.498,
+        "npv7_at_low_b": 35.11,
+        "npv7_at_high_b": 35.11,
         "swing_b": 0.0,
         "variance_share_pct": 0.0
       },
       {
         "input": "fw_boot_touchpoints_after",
         "kind": "assumption",
-        "npv7_at_low_b": 48.498,
-        "npv7_at_high_b": 48.498,
+        "npv7_at_low_b": 35.11,
+        "npv7_at_high_b": 35.11,
         "swing_b": 0.0,
         "variance_share_pct": 0.0
       },
       {
         "input": "fw_fwc_admin_saving_b",
         "kind": "assumption",
-        "npv7_at_low_b": 48.431,
-        "npv7_at_high_b": 48.598,
+        "npv7_at_low_b": 35.043,
+        "npv7_at_high_b": 35.21,
         "swing_b": 0.167,
         "variance_share_pct": 0.0
       },
       {
         "input": "fw_s385_annual_disputes",
         "kind": "assumption",
-        "npv7_at_low_b": 48.395,
-        "npv7_at_high_b": 48.626,
+        "npv7_at_low_b": 35.007,
+        "npv7_at_high_b": 35.239,
         "swing_b": 0.231,
         "variance_share_pct": 0.0
       },
       {
         "input": "fw_s385_hours_before",
         "kind": "assumption",
-        "npv7_at_low_b": 48.332,
-        "npv7_at_high_b": 48.718,
+        "npv7_at_low_b": 34.945,
+        "npv7_at_high_b": 35.331,
         "swing_b": 0.386,
         "variance_share_pct": 0.0
       },
       {
         "input": "fw_s385_hours_after",
         "kind": "assumption",
-        "npv7_at_low_b": 48.509,
-        "npv7_at_high_b": 48.481,
+        "npv7_at_low_b": 35.121,
+        "npv7_at_high_b": 35.094,
         "swing_b": 0.028,
         "variance_share_pct": 0.0
       },
       {
         "input": "fw_s385_touchpoints_before",
         "kind": "assumption",
-        "npv7_at_low_b": 48.498,
-        "npv7_at_high_b": 48.498,
+        "npv7_at_low_b": 35.11,
+        "npv7_at_high_b": 35.11,
         "swing_b": 0.0,
         "variance_share_pct": 0.0
       },
       {
         "input": "fw_s385_touchpoints_after",
         "kind": "assumption",
-        "npv7_at_low_b": 48.498,
-        "npv7_at_high_b": 48.498,
+        "npv7_at_low_b": 35.11,
+        "npv7_at_high_b": 35.11,
         "swing_b": 0.0,
         "variance_share_pct": 0.0
       },
       {
         "input": "fw_s385_tribunal_saving_b",
         "kind": "assumption",
-        "npv7_at_low_b": 48.464,
-        "npv7_at_high_b": 48.548,
+        "npv7_at_low_b": 35.077,
+        "npv7_at_high_b": 35.16,
         "swing_b": 0.084,
         "variance_share_pct": 0.0
       },
       {
         "input": "fw_real_borrowing_rate",
         "kind": "assumption",
-        "npv7_at_low_b": 48.48,
-        "npv7_at_high_b": 48.534,
+        "npv7_at_low_b": 35.093,
+        "npv7_at_high_b": 35.146,
         "swing_b": 0.054,
         "variance_share_pct": 0.0
       },
       {
         "input": "fw_offshore_debt_share",
         "kind": "assumption",
-        "npv7_at_low_b": 48.486,
-        "npv7_at_high_b": 48.509,
+        "npv7_at_low_b": 35.098,
+        "npv7_at_high_b": 35.122,
         "swing_b": 0.023,
         "variance_share_pct": 0.0
       }
@@ -240,17 +248,17 @@
     "seed_stability": [
       {
         "seed": 20261221,
-        "p10": 26.645,
-        "p50": 49.659,
-        "central": 48.498,
-        "p90": 79.805
+        "p10": 20.342,
+        "p50": 35.527,
+        "central": 35.11,
+        "p90": 56.067
       },
       {
         "seed": 20261320,
-        "p10": 26.256,
-        "p50": 50.624,
-        "central": 48.498,
-        "p90": 78.399
+        "p10": 19.711,
+        "p50": 36.068,
+        "central": 35.11,
+        "p90": 56.085
       }
     ]
   },
@@ -258,7 +266,7 @@
     {
       "clause_unit": "Schedule 1 (ss 134, 138 Delete Modern Awards; Simple Floor)",
       "budget_10yr_net_nom_b": 0.0,
-      "gni_npv_7pct_central_b": 41.298,
+      "gni_npv_7pct_central_b": 27.911,
       "losers": [
         {
           "group": "IR compliance & award-litigation intermediaries",
@@ -274,10 +282,10 @@
         }
       ],
       "gni_npv_7pct_mc": {
-        "p10": 18.045,
-        "p50": 42.651,
-        "central": 41.298,
-        "p90": 73.424
+        "p10": 12.207,
+        "p50": 28.813,
+        "central": 27.911,
+        "p90": 48.836
       },
       "sections": [
         "134",
@@ -326,7 +334,7 @@
       ]
     }
   ],
-  "per_clause_interaction_residual_gni_b": -0.000426,
+  "per_clause_interaction_residual_gni_b": -0.000913,
   "optional_module_ledger": [
     {
       "module_id": "Module A",

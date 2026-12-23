@@ -24,7 +24,13 @@ from core.templates.base import CORE_HORIZON_YEARS, CORE_MC_DRAWS, CORE_MC_SEED 
 from core.templates.tax_change import run_tax_change  # noqa: E402
 from packages.tax_capital.config import MECHANISMS, load_tax_capital_inputs  # noqa: E402
 
-CLAUSE_SAVING_FUNCS = ("scale_base", "sum_three_paths", "build_module_cost_paths", "extract_dwl_plus_compliance")
+CLAUSE_SAVING_FUNCS = ("scale_base", "sum_three_paths", "build_module_cost_paths", "extract_dwl_plus_compliance", "apply_imputation_clawback")
+
+
+def apply_imputation_clawback(gross_fisc_series: list[float], clawback_share: float) -> list[float]:
+    """Registered clause-saving helper: reduce gross company-tax revenue loss by domestic dividend-imputation top-up tax."""
+    factor = 1.0 - clawback_share
+    return [v * factor for v in gross_fisc_series]
 
 
 def scale_base(base_b: float, share: float) -> float:
@@ -86,7 +92,10 @@ def evaluate_tax_capital_point(
                 "is_intermediate_input_tax": True,
             }
         )
-        c1_fisc = t1["budget_impact"]["central"]["net_fiscal_nom_saving_b"]
+        c1_fisc = apply_imputation_clawback(
+            t1["budget_impact"]["central"]["net_fiscal_nom_saving_b"],
+            draw["tax_domestic_franking_clawback_share"],
+        )
         c1_eff = extract_dwl_plus_compliance(t1, 0.0)
     else:
         c1_fisc = zeros

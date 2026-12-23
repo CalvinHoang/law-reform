@@ -8,15 +8,15 @@
 
 | Metric (`packages/tax_capital/results.json`) | Value |
 | :--- | :---: |
-| **Ledger A — 10-Year Net Fiscal Impact (Nominal)** | **-\$66.39B** |
-| **Ledger B — 10-Year Real GNI NPV (7% central)** | **+\$106.36B** |
-| **Ledger B — Monte Carlo Correlated P10 – P90** | **+\$68.25B to +\$164.42B** |
-| **Year-10 Real GNI Gain per Existing Resident** | **+\$626.95 / person / yr** |
+| **Ledger A — 10-Year Net Fiscal Impact (Nominal, net of 35% franking clawback)** | **+\$113.28B** |
+| **Ledger B — 10-Year Real GNI NPV (7% central)** | **+\$136.38B** |
+| **Ledger B — Monte Carlo Correlated P10 – P90** | **+\$98.69B to +\$195.25B** |
+| **Year-10 Real GNI Gain per Existing Resident** | **+\$792.82 / person / yr** |
 
 ## 2. Per-Clause Attribution & Losers
 | Clause Unit | 10-Yr Net Fiscal (Nom) | 10-Yr Real GNI NPV7 | Explicit Losers |
 | :--- | :---: | :---: | :--- |
-| **Schedule 1 (`ss 23, 23AA` Flat 20% Company Rate)** | -\$513.33B | **+\$31.85B** | Corporate tax-structuring intermediaries (`rent`), foreign treasury revenue collectors (`can_adjust`) |
+| **Schedule 1 (`ss 23, 23AA` Flat 20% Company Rate, net of imputation)** | -\$333.67B | **+\$61.87B** | Corporate tax-structuring intermediaries (`rent`), foreign treasury revenue collectors (`can_adjust`) |
 | **Schedule 2 (`ss 40-25, 40-80` Permanent Full Expensing)** | -\$69.30B | **+\$2.63B** | Depreciation-schedule compliance intermediaries (`rent`) |
 | **Schedule 3 (`s 12` + Companion GST Imposition / FFRA 2009 IGA Switch)** | +\$516.25B | **+\$71.88B** | Uncompensated final consumers (`can_adjust`) |
 

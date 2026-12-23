@@ -26,7 +26,26 @@ from core.templates.compliance_burden import run_compliance_burden  # noqa: E402
 from core.templates.entry_barrier import run_entry_barrier  # noqa: E402
 from packages.epbc_energy.config import MECHANISMS, load_epbc_inputs  # noqa: E402
 
-CLAUSE_SAVING_FUNCS = ("scale_exposed_gva", "sum_annual_paths", "build_module_cost_paths")
+CLAUSE_SAVING_FUNCS = ("scale_exposed_gva", "sum_annual_paths", "build_module_cost_paths", "build_nuclear_lead_ramp", "apply_lead_ramp")
+
+
+def apply_lead_ramp(series: list[float], weights: list[float]) -> list[float]:
+    """Registered clause-saving helper: scale annual series by physical construction lead-time weights."""
+    return [v * w for v, w in zip(series, weights)]
+
+
+def build_nuclear_lead_ramp(lead_years: float, horizon: int) -> list[float]:
+    """Registered clause-saving helper: zero output during nuclear licensing/construction lead years, then linear ramp."""
+    lead = max(0.0, lead_years)
+    rem = max(1.0, float(horizon) - lead)
+    weights: list[float] = []
+    for t in range(horizon):
+        yr = float(t) + 1.0
+        if yr <= lead:
+            weights.append(0.0)
+        else:
+            weights.append(min(1.0, (yr - lead) / rem))
+    return weights
 
 
 def scale_exposed_gva(base_gva_b: float, share: float) -> float:
@@ -65,9 +84,10 @@ def evaluate_epbc_point(
     c2_unit = MECHANISMS[1]["clause_unit"]
     c3_unit = MECHANISMS[2]["clause_unit"]
 
-    # Schedule 1: Delete s 140A Nuclear Ban (entry_barrier)
+    # Schedule 1: Delete s 140A Nuclear Ban (entry_barrier with realistic construction lead-time ramp_weights)
     if c1_unit not in disabled:
         e1_sr = min(draw["epbc_nuclear_elast_sr"], draw["epbc_nuclear_elast_lr"])
+        nuc_ramp = build_nuclear_lead_ramp(draw["epbc_nuclear_construction_lead_years"], horizon)
         eb1 = run_entry_barrier(
             {
                 "clause_id": MECHANISMS[0]["id"],
@@ -83,9 +103,10 @@ def evaluate_epbc_point(
                 "rationing_cost_share": 0.0,
                 "direct_budget_cost_b": 0.0,
                 "meb_rate": draw["meb_rate"],
+                "ramp_weights": nuc_ramp,
             }
         )
-        c1_gni = eb1["economic_impact"]["central"]["gni_level_delta_b"]
+        c1_gni = apply_lead_ramp(eb1["economic_impact"]["central"]["gni_level_delta_b"], nuc_ramp)
         c1_fisc = eb1["budget_impact"]["central"]["net_fiscal_nom_saving_b"]
     else:
         c1_gni = [0.0 for _ in range(horizon)]

@@ -94,8 +94,24 @@ def load_fair_work_inputs(root: Path = ROOT) -> dict[str, dict[str, Band]]:
     retail_gva_b = get("abs_5204_table5_gva_by_industry", {"type": "csv_cell", "row": 77, "col": 117, "scale": 0.001}, unit="AUD_billions_per_year", root=root)
     accom_gva_b = get("abs_5204_table5_gva_by_industry", {"type": "csv_cell", "row": 77, "col": 118, "scale": 0.001}, unit="AUD_billions_per_year", root=root)
     health_gva_b = get("abs_5204_table5_gva_by_industry", {"type": "csv_cell", "row": 77, "col": 127, "scale": 0.001}, unit="AUD_billions_per_year", root=root)
+    # Deduct NDIS outlays (modelled separately in packages/ndis_reset/) to prevent cross-package double-counting
+    ndis_payments_b = get(
+        "ndia_quarterly_report_q1_2026_27",
+        {"type": "regex", "pattern": r"Total \(\$m\) 16,188 13,099 11,265 4,791 4,442 1,236 748 760 ([\d,]+)", "scale": 0.001},
+        unit="AUD_billions_per_year",
+        root=root,
+    )
+    health_ex_ndis_b = derive("subtract", [health_gva_b, ndis_payments_b], unit="AUD_billions_per_year")
     retail_accom_b = derive("sum", [retail_gva_b, accom_gva_b], unit="AUD_billions_per_year")
-    award_core_gva_b = derive("sum", [retail_accom_b, health_gva_b], unit="AUD_billions_per_year")
+    # Public hospital / state-EA share of non-NDIS health GVA excluded from federal Modern Award base
+    public_health_ea_share = assumption(
+        "fw_public_health_state_ea_share",
+        low=0.35, central=0.45, high=0.55,
+        unit="share_of_health_gva",
+        expires="2028-06-30",
+        rationale="Share of non-NDIS Health/Care GVA covered by State public-hospital EAs rather than federal Modern Awards.",
+        no_source_reason="ABS 5204 industry GVA does not disaggregate federal-award vs state-EA hospital output.",
+    )
 
     # Schedule 1: Award rigidity wedge on award-heavy service GVA
     award_wedge_pct = assumption(
@@ -299,9 +315,11 @@ def load_fair_work_inputs(root: Path = ROOT) -> dict[str, dict[str, Band]]:
             "oia_hourly_wage": oia_hourly_wage,
             "cpi": cpi,
             "meb_rate": meb_rate,
-            "award_core_gva_b": award_core_gva_b,
+            "retail_accom_b": retail_accom_b,
+            "health_ex_ndis_b": health_ex_ndis_b,
         },
         "assumptions": {
+            "fw_public_health_state_ea_share": public_health_ea_share,
             "fw_award_rigidity_wedge_pct": award_wedge_pct,
             "fw_service_elast_sr": fw_elast_sr,
             "fw_service_elast_lr": fw_elast_lr,

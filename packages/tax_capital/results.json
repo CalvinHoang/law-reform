@@ -10,215 +10,223 @@
   "budget_impact": {
     "central": {
       "net_fiscal_nom_saving_b": [
-        -6.6388332955,
-        -6.6388332955,
-        -6.6388332955,
-        -6.6388332955,
-        -6.6388332955,
-        -6.6388332955,
-        -6.6388332955,
-        -6.6388332955,
-        -6.6388332955,
-        -6.6388332955
+        11.327833359500005,
+        11.327833359500005,
+        11.327833359500005,
+        11.327833359500005,
+        11.327833359500005,
+        11.327833359500005,
+        11.327833359500005,
+        11.327833359500005,
+        11.327833359500005,
+        11.327833359500005
       ],
-      "ten_year_net_nom_b": -66.388332955
+      "ten_year_net_nom_b": 113.27833359500005
     }
   },
   "economic_impact": {
     "central": {
       "gni_level_delta_b": [
-        4.781019723201783,
-        11.259547390778875,
-        17.73882270913662,
-        17.709646093306365,
-        17.68118110225246,
-        17.65341037927304,
-        17.626316991000433,
-        17.59988441707594,
-        17.57409654007644,
-        17.548937635686677
+        8.746074101706668,
+        15.307559792455594,
+        21.86776976756634,
+        21.91755379247073,
+        21.966123572865257,
+        22.01350872446967,
+        22.0597381406691,
+        22.10484001013196,
+        22.148841833998162,
+        22.191770442648117
       ],
       "gni_per_existing_resident_aud": [
-        170.80646050895837,
-        402.2580010324397,
-        633.7362520885968,
-        632.6938898378387,
-        631.6769510566113,
-        630.684815660292,
-        629.7168786882729,
-        628.7725499350839,
-        627.8512535905091,
-        626.9524278884849
+        312.4617858010318,
+        546.8770803203472,
+        781.246798689513,
+        783.0253801587636,
+        784.7605815921789,
+        786.4534610394132,
+        788.1050507440323,
+        789.7163577729286,
+        791.2883646303886,
+        792.822029857179
       ],
-      "npv_real_3pct_b": 132.012151618473,
-      "npv_real_7pct_b": 106.36339696142186,
-      "npv_real_10pct_b": 91.49324281522586
+      "npv_real_3pct_b": 168.66424022293197,
+      "npv_real_7pct_b": 136.37718795354493,
+      "npv_real_10pct_b": 117.64806581321622
     },
     "layer_2_label": "Conservative 10-year static lower-bound floor (excludes compounding capital-deepening & frontier-investment upside)",
     "gni_npv_7pct_mc": {
-      "p10": 68.245,
-      "p50": 106.421,
-      "central": 106.363,
-      "p90": 164.423
+      "p10": 98.686,
+      "p50": 140.667,
+      "central": 136.377,
+      "p90": 195.246
     },
     "gni_npv_7pct_mc_uncorrelated": {
-      "p10": 66.4,
-      "p50": 106.375,
-      "central": 106.363,
-      "p90": 166.479
+      "p10": 97.572,
+      "p50": 140.523,
+      "central": 136.377,
+      "p90": 197.538
     },
     "uncertainty_by_input": [
       {
         "input": "tax_corp_capital_elast_lr",
         "kind": "assumption",
-        "npv7_at_low_b": 66.471,
-        "npv7_at_high_b": 162.212,
+        "npv7_at_low_b": 96.485,
+        "npv7_at_high_b": 192.226,
         "swing_b": 95.741,
-        "variance_share_pct": 96.9
+        "variance_share_pct": 92.5
+      },
+      {
+        "input": "tax_domestic_franking_clawback_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 127.802,
+        "npv7_at_high_b": 144.953,
+        "swing_b": 17.151,
+        "variance_share_pct": 3.0
+      },
+      {
+        "input": "meb_rate",
+        "kind": "derived",
+        "npv7_at_low_b": 128.307,
+        "npv7_at_high_b": 142.654,
+        "swing_b": 14.347,
+        "variance_share_pct": 2.1
       },
       {
         "input": "tax_cons_elast_lr",
         "kind": "assumption",
-        "npv7_at_low_b": 111.105,
-        "npv7_at_high_b": 100.892,
+        "npv7_at_low_b": 141.119,
+        "npv7_at_high_b": 130.906,
         "swing_b": 10.213,
         "variance_share_pct": 1.1
       },
       {
         "input": "tax_corp_capital_elast_sr",
         "kind": "assumption",
-        "npv7_at_low_b": 102.492,
-        "npv7_at_high_b": 111.202,
+        "npv7_at_low_b": 132.506,
+        "npv7_at_high_b": 141.216,
         "swing_b": 8.71,
         "variance_share_pct": 0.8
       },
       {
-        "input": "meb_rate",
-        "kind": "derived",
-        "npv7_at_low_b": 111.093,
-        "npv7_at_high_b": 102.685,
-        "swing_b": 8.408,
-        "variance_share_pct": 0.7
+        "input": "tax_real_borrowing_rate",
+        "kind": "assumption",
+        "npv7_at_low_b": 134.726,
+        "npv7_at_high_b": 139.779,
+        "swing_b": 5.053,
+        "variance_share_pct": 0.3
       },
       {
         "input": "tax_expensing_existing_emtr_pct",
         "kind": "assumption",
-        "npv7_at_low_b": 105.093,
-        "npv7_at_high_b": 107.634,
+        "npv7_at_low_b": 135.107,
+        "npv7_at_high_b": 137.647,
         "swing_b": 2.54,
         "variance_share_pct": 0.1
       },
       {
         "input": "tax_div40_compliance_saving_b",
         "kind": "assumption",
-        "npv7_at_low_b": 104.959,
-        "npv7_at_high_b": 108.119,
+        "npv7_at_low_b": 134.972,
+        "npv7_at_high_b": 138.133,
         "swing_b": 3.161,
         "variance_share_pct": 0.1
       },
       {
         "input": "tax_consumption_rate_hike_pct",
         "kind": "assumption",
-        "npv7_at_low_b": 104.982,
-        "npv7_at_high_b": 107.742,
+        "npv7_at_low_b": 134.996,
+        "npv7_at_high_b": 137.756,
         "swing_b": 2.76,
-        "variance_share_pct": 0.1
-      },
-      {
-        "input": "tax_real_borrowing_rate",
-        "kind": "assumption",
-        "npv7_at_low_b": 107.331,
-        "npv7_at_high_b": 104.37,
-        "swing_b": 2.961,
         "variance_share_pct": 0.1
       },
       {
         "input": "tax_corp_rate_change_pct",
         "kind": "assumption",
-        "npv7_at_low_b": 106.363,
-        "npv7_at_high_b": 106.278,
-        "swing_b": 0.086,
+        "npv7_at_low_b": 136.377,
+        "npv7_at_high_b": 135.991,
+        "swing_b": 0.386,
         "variance_share_pct": 0.0
       },
       {
         "input": "tax_corp_supply_elast",
         "kind": "assumption",
-        "npv7_at_low_b": 106.363,
-        "npv7_at_high_b": 106.363,
+        "npv7_at_low_b": 136.377,
+        "npv7_at_high_b": 136.377,
         "swing_b": 0.0,
         "variance_share_pct": 0.0
       },
       {
         "input": "tax_expensing_eligible_base_share",
         "kind": "assumption",
-        "npv7_at_low_b": 106.325,
-        "npv7_at_high_b": 106.402,
+        "npv7_at_low_b": 136.339,
+        "npv7_at_high_b": 136.415,
         "swing_b": 0.076,
         "variance_share_pct": 0.0
       },
       {
         "input": "tax_expensing_emtr_reduction_pct",
         "kind": "assumption",
-        "npv7_at_low_b": 105.735,
-        "npv7_at_high_b": 106.516,
+        "npv7_at_low_b": 135.749,
+        "npv7_at_high_b": 136.529,
         "swing_b": 0.781,
         "variance_share_pct": 0.0
       },
       {
         "input": "tax_gst_existing_rate_pct",
         "kind": "assumption",
-        "npv7_at_low_b": 106.478,
-        "npv7_at_high_b": 106.249,
+        "npv7_at_low_b": 136.492,
+        "npv7_at_high_b": 136.262,
         "swing_b": 0.23,
         "variance_share_pct": 0.0
       },
       {
         "input": "tax_cons_elast_sr",
         "kind": "assumption",
-        "npv7_at_low_b": 107.071,
-        "npv7_at_high_b": 105.478,
+        "npv7_at_low_b": 137.085,
+        "npv7_at_high_b": 135.492,
         "swing_b": 1.593,
         "variance_share_pct": 0.0
       },
       {
         "input": "tax_cons_supply_elast",
         "kind": "assumption",
-        "npv7_at_low_b": 106.363,
-        "npv7_at_high_b": 106.363,
+        "npv7_at_low_b": 136.377,
+        "npv7_at_high_b": 136.377,
         "swing_b": 0.0,
         "variance_share_pct": 0.0
       },
       {
         "input": "tax_offshore_debt_share",
         "kind": "assumption",
-        "npv7_at_low_b": 107.01,
-        "npv7_at_high_b": 105.716,
-        "swing_b": 1.294,
+        "npv7_at_low_b": 135.273,
+        "npv7_at_high_b": 137.481,
+        "swing_b": 2.208,
         "variance_share_pct": 0.0
       }
     ],
     "seed_stability": [
       {
         "seed": 20261221,
-        "p10": 71.281,
-        "p50": 110.969,
-        "central": 106.363,
-        "p90": 160.413
+        "p10": 98.2,
+        "p50": 138.636,
+        "central": 136.377,
+        "p90": 189.843
       },
       {
         "seed": 20261320,
-        "p10": 64.055,
-        "p50": 107.151,
-        "central": 106.363,
-        "p90": 162.933
+        "p10": 92.811,
+        "p50": 138.367,
+        "central": 136.377,
+        "p90": 192.229
       }
     ]
   },
   "per_clause": [
     {
       "clause_unit": "Schedule 1 (ITRA ss 23, 23AA Flat 20% Company Rate)",
-      "budget_10yr_net_nom_b": -513.333,
-      "gni_npv_7pct_central_b": 31.852,
+      "budget_10yr_net_nom_b": -333.667,
+      "gni_npv_7pct_central_b": 61.866,
       "losers": [
         {
           "group": "Corporate tax-structuring intermediaries",
@@ -230,10 +238,10 @@
         }
       ],
       "gni_npv_7pct_mc": {
-        "p10": -19.157,
-        "p50": 33.656,
-        "central": 31.852,
-        "p90": 91.52
+        "p10": 22.396,
+        "p50": 65.286,
+        "central": 61.866,
+        "p90": 118.253
       },
       "sections": [
         "23",
@@ -282,7 +290,7 @@
       ]
     }
   ],
-  "per_clause_interaction_residual_gni_b": 0.000397,
+  "per_clause_interaction_residual_gni_b": 0.000188,
   "optional_module_ledger": [
     {
       "module_id": "Module A",

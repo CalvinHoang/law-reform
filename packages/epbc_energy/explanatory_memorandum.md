@@ -9,15 +9,15 @@
 | Metric (`packages/epbc_energy/results.json`) | Value |
 | :--- | :---: |
 | **Ledger A — 10-Year Net Fiscal Saving (Nominal)** | **+\$1.20B** |
-| **Ledger B — 10-Year Real GNI NPV (7% central)** | **+\$30.94B** |
-| **Ledger B — Monte Carlo Correlated P10 – P90** | **+\$15.47B to +\$58.19B** |
+| **Ledger B — 10-Year Real GNI NPV (7% central)** | **+\$19.49B** |
+| **Ledger B — Monte Carlo Correlated P10 – P90** | **+\$8.90B to +\$42.23B** |
 | **Year-10 Real GNI Gain per Existing Resident** | **+\$157.78 / person / yr** |
 | **Regulatory Touchpoints Delta (`s 146`)** | **-7.0 touchpoints / referral** |
 
 ## 2. Per-Clause Attribution & Losers
 | Clause Unit | 10-Yr Real GNI NPV7 (Central) | Explicit Losers |
 | :--- | :---: | :--- |
-| **Schedule 1 (`s 140A` Delete Nuclear Ban)** | **+\$13.50B** | High-cost incumbent peak generators (`rent`) |
+| **Schedule 1 (`s 140A` Delete Nuclear Ban — 7-yr buildout lead ramp)** | **+\$2.05B** | High-cost incumbent peak generators (`rent`) |
 | **Schedule 2 (`ss 67, 75, 130, 134` Notify-Over-Permit & 90d Clock)** | **+\$16.97B** | Incumbent protected project operators (`rent`), Federal EIS approval consultancies (`rent`) |
 | **Schedule 3 (`s 146` Automatic Single-Touch State Accreditation)** | **+\$0.47B** | Duplicative federal assessment intermediaries (`rent`), legacy dual-tier federal bureaucracy (`can_adjust`) |
 

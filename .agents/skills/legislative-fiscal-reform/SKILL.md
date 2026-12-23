@@ -193,5 +193,12 @@ Spawn a **fresh, zero-history reviewer** given **ONLY the final files on disk** 
 3. Parameter drift, dimensional/stock–flow hygiene, and narrative honesty.
 4. Four-persona stress test (affected citizen, gaming firm, tribunal, scrutiny counsel).
 
+**Mandatory `MUST-FIX` Blocker Rubric (hard stop — never downgrade to `SHOULD-NOTE`):**
+- **Impossible physical or construction lead times** (e.g., booking Year-1 output from multi-year infrastructure/nuclear buildout without a lead-time ramp).
+- **Omitted first-order statutory or tax-system interactions** (e.g., ignoring Australian dividend imputation / franking-credit clawback on corporate rate cuts).
+- **Cross-package base double-counting** (e.g., applying a sector wedge to an industry GVA base that overlaps another active package's outlays without deducting the overlap).
+- **Arithmetic, sign, or Bill/EM-vs-`results.json` mismatches.**
+Every `MUST-FIX` item must be resolved in code/docs and re-verified before the run is marked complete.
+
 ### Stage 7 — Honest Institutional Handoff Ledger
 Distinguish what is complete and locally checked from external institutional sign-offs required before a live floor vote (PBO/Scheme Actuary microsimulation, combined PC/Treasury CGE, AGS constitutional clearance, intergovernmental signatures).

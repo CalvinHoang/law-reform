@@ -26,7 +26,12 @@ from core.templates.compliance_burden import run_compliance_burden  # noqa: E402
 from core.templates.entry_barrier import run_entry_barrier  # noqa: E402
 from packages.fair_work.config import MECHANISMS, load_fair_work_inputs  # noqa: E402
 
-CLAUSE_SAVING_FUNCS = ("sum_three_paths", "build_module_cost_paths")
+CLAUSE_SAVING_FUNCS = ("sum_three_paths", "build_module_cost_paths", "compute_award_base_ex_overlap")
+
+
+def compute_award_base_ex_overlap(retail_accom_b: float, health_ex_ndis_b: float, state_ea_share: float) -> float:
+    """Registered clause-saving helper: federal-award service GVA excluding NDIS and State public-hospital EAs."""
+    return retail_accom_b + health_ex_ndis_b * (1.0 - state_ea_share)
 
 
 def sum_three_paths(a: list[float], b: list[float], c: list[float]) -> list[float]:
@@ -61,13 +66,18 @@ def evaluate_fair_work_point(
     c2_unit = MECHANISMS[1]["clause_unit"]
     c3_unit = MECHANISMS[2]["clause_unit"]
 
-    # Schedule 1: Delete 120+ Modern Awards (entry_barrier)
+    # Schedule 1: Delete 120+ Modern Awards (entry_barrier; strictly excluding NDIS & State public-hospital EAs)
     if c1_unit not in disabled:
         e1_sr = min(draw["fw_service_elast_sr"], draw["fw_service_elast_lr"])
+        award_base_b = compute_award_base_ex_overlap(
+            src["retail_accom_b"].central,
+            src["health_ex_ndis_b"].central,
+            draw["fw_public_health_state_ea_share"],
+        )
         eb1 = run_entry_barrier(
             {
                 "clause_id": MECHANISMS[0]["id"],
-                "affected_market_size_b": src["award_core_gva_b"].central,
+                "affected_market_size_b": award_base_b,
                 "price_wedge_pct": draw["fw_award_rigidity_wedge_pct"],
                 "demand_elasticity_sr": e1_sr,
                 "demand_elasticity_lr": draw["fw_service_elast_lr"],

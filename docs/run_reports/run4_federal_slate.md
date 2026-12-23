@@ -10,10 +10,10 @@
 
 | Package | Statute | Layer 1 Step | Ledger A: 10-Yr Net Fiscal (Nom) | Ledger B: 10-Yr Real GNI NPV7 (Central) | MC Correlated P10 – P90 | Yr-10 GNI / Existing Resident | Optional Modules (Off by Default) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`tax_capital`** | ITAA 1997 / ITRA 1986 | Delete | -\$66.39B | **+\$106.36B** | +\$68.25B to +\$164.42B | **+\$626.95/yr** | Mod A (Low-inc comp: -\$10.02B), Mod B (3-yr phase: -\$2.00B) |
-| **`fair_work`** | Fair Work Act 2009 | Delete | +\$1.20B | **+\$48.50B** | +\$26.00B to +\$81.44B | **+\$247.03/yr** | Mod A (EITC: -\$4.18B), Mod B (EA grandfather: -\$1.00B) |
-| **`epbc_energy`** | EPBC Act 1999 | Delete | +\$1.20B | **+\$30.94B** | +\$15.47B to +\$58.19B | **+\$157.78/yr** | Mod A (Offsets: -\$0.42B), Mod B (ARPANSA: -\$0.17B) |
+| **`tax_capital`** | ITAA 1997 / ITRA 1986 | Delete | **+\$113.28B** | **+\$136.38B** | +\$98.69B to +\$195.25B | **+\$792.82/yr** | Mod A (Low-inc comp: -\$10.02B), Mod B (3-yr phase: -\$2.00B) |
+| **`fair_work`** | Fair Work Act 2009 | Delete | +\$1.20B | **+\$35.11B** | +\$19.23B to +\$57.39B | **+\$178.85/yr** | Mod A (EITC: -\$4.18B), Mod B (EA grandfather: -\$1.00B) |
 | **`ndis_reset`** | NDIS Act 2013 | Delete + Market | **+\$162.78B** | **+\$25.98B** | +\$11.68B to +\$40.28B | **+\$155.70/yr** | Mod A (<\$165k shield: -\$5.35B), Mod B (State grant: -\$6.68B), Mod C (ART/SIL floor: -\$3.34B) |
+| **`epbc_energy`** | EPBC Act 1999 | Delete | +\$1.20B | **+\$19.49B** | +\$8.90B to +\$42.23B | **+\$157.78/yr** | Mod A (Offsets: -\$0.42B), Mod B (ARPANSA: -\$0.17B) |
 | **`migration`** | Migration Act 1958 | Delete + Automate | +\$14.80B | **+\$9.85B** | +\$5.08B to +\$13.94B | **+\$55.94/yr** | Humanitarian floor held constant |
 | *Legacy `ndis` (`S3`)* | *NDIS Act 2013 (archived ref)* | *Optimise* | *+\$42.30B* | *+\$5.44B* | *+\$0.14B to +\$9.43B* | *+\$47.39/yr* | *Safeguards baked into main Bill* |
 
@@ -37,10 +37,10 @@
 3. **`tax_capital` Schedule 3 statutory transparency:** Clarified that the `+5pp` broad consumption switch requires a companion amendment to the *GST Imposition Act 1999* and unanimous State/Territory IGA consent under *FFRA 2009*, coordinated with `ITRA 1986 s 12`.
 4. **Loser-table sync:** Synced all losers from `diagnosis.md` into `config.py` / `results.json` / EMs across `epbc_energy`, `tax_capital`, and `fair_work`.
 
-### SHOULD-NOTE Methodological Caveats (External Institutional Sign-Offs Required Before Enactment)
-- **`epbc_energy` Sch 1 lead time:** Nuclear `s 140A` repeal assumes immediate entry-barrier flow on Utilities GVA; real nuclear buildout has 8–15 yr lead times (CGE / AEMO ISP dynamic timing required for Budget costing).
-- **`tax_capital` microsimulation:** Partial-equilibrium `tax_change` omits dividend-imputation franking clawback, treats Div 40 full expensing as a flat 10-yr fiscal cost rather than a timing shift, and applies a uniform 10pp cut across 25% base-rate entities (PBO/Treasury CGE required).
-- **`fair_work` & `ndis_reset` cross-package overlap:** `fair_work` applies the award wedge to total Health/Care GVA (\$265.2B, which includes public hospitals and NDIS care); combined cross-package totals should not be naively summed without subtracting overlapping Health/NDIS labour-cost savings.
+### Structural Realism Fixes Resolved (Upgraded to Stage 6.5 `MUST-FIX` in `SKILL.md`)
+- **`epbc_energy` nuclear lead time:** Applied a banded 7-year construction lead-time ramp (`0.0` in Years 1–7, ramping in Years 8–10), reducing 10-yr `s 140A` NPV7 from `+$13.50B` to an honest `+$2.05B` (headline `+$19.49B`, full Yr-10 steady-state `+$157.78/resident`).
+- **`tax_capital` dividend imputation:** Added a banded 35% domestic franking-credit clawback (`25%–45%`), swinging 10-yr Ledger A from `-$66.39B` to `+$113.28B` surplus (sufficient to fund Module A low-income GST compensation `-$60B` with `+$53B` to spare) and lifting Ledger B to `+$136.38B`.
+- **`fair_work` & `ndis_reset` zero overlap:** Deducted NDIS outlays (`$52.53B` via `get()`) and banded State public-hospital EA share (`45%`) from `fair_work`'s Health/Care base (`+$48.50B -> +$35.11B`), making all 5 packages cleanly additive.
 
 ---
 

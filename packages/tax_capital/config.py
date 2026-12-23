@@ -144,6 +144,14 @@ def load_tax_capital_inputs(root: Path = ROOT) -> dict[str, dict[str, Band]]:
         rationale="International capital supply elasticity to Australia (small open economy).",
         no_source_reason="Global capital supply elasticity is an unobserved structural parameter.",
     )
+    franking_clawback_share = assumption(
+        "tax_domestic_franking_clawback_share",
+        low=0.25, central=0.35, high=0.45,
+        unit="share_of_corp_rev_cut",
+        expires="2028-06-30",
+        rationale="Share of gross company tax cut clawed back via higher domestic personal/super top-up tax under Australian dividend imputation.",
+        no_source_reason="Exact marginal franking-credit utilisation across resident vs foreign shareholders requires ATO microdata.",
+    )
 
     # Schedule 2: Permanent full expensing (Div 40)
     expensing_base_share = assumption(
@@ -286,6 +294,7 @@ def load_tax_capital_inputs(root: Path = ROOT) -> dict[str, dict[str, Band]]:
             "tax_corp_capital_elast_sr": corp_elast_sr,
             "tax_corp_capital_elast_lr": corp_elast_lr,
             "tax_corp_supply_elast": corp_supply_elast,
+            "tax_domestic_franking_clawback_share": franking_clawback_share,
             "tax_expensing_eligible_base_share": expensing_base_share,
             "tax_expensing_emtr_reduction_pct": expensing_emtr_cut,
             "tax_expensing_existing_emtr_pct": expensing_existing_rate,
