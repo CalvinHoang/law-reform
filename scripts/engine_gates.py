@@ -592,33 +592,58 @@ VALID_CRITIC_VERDICTS = {"resolved", "unresolved"}
 
 def check_critic_log(pkg_dir: Path, *, require: bool = False) -> list[str]:
     """
-    Validate `packages/<x>/critic_log.json`:
-      - Required when `require=True` (e.g., when `options.json` is present) or if the file exists.
-      - Confirms the critic was blind to the author's argument.
-      - Confirms objections cover all 4 mandatory categories (`leading_option`, `status_quo`,
-        `source_fit`, `missed_bigger_reform`).
-      - Confirms every objection carries a valid `author_action`, `author_response`, and
-        critic-assigned `critic_verdict` (`resolved` or `unresolved`).
-      - Confirms every `unresolved` objection is listed in `published_unresolved_ids` and
-        mentioned in `explanatory_memorandum.md` when an EM exists.
+    Validate pre-drafting blind critic records (Items 12, 13, 14):
+      - Supports separate critic-owned files (`critic_objections.json`, `critic_verdicts.json`)
+        plus `author_responses.json`, or legacy `critic_log.json`.
+      - Verifies `packet_sha256` against the live regenerated blind critic packet (which strips
+        `selection_reason`), so any post-review edit to options or numbers requires fresh sign-off.
+      - Verifies all 4 mandatory categories (`leading_option`, `status_quo`, `source_fit`,
+        `missed_bigger_reform`).
+      - Verifies every `unresolved` objection is published in FULL (exact ID header, objection
+        text, author response, and critic verdict — never satisfied by a substring like CRIT-10
+        matching CRIT-1) in `explanatory_memorandum.md`.
     """
-    log_path = pkg_dir / "critic_log.json"
+    from scripts.critic_packet import build_critic_packet, load_critic_records
+
     g = "[Gate 20: blind critic]"
-    if not log_path.exists():
-        return [f"{g} Missing critic_log.json (required alongside options.json)"] if require else []
+    meta, objs = load_critic_records(pkg_dir)
+    if meta is None:
+        return [
+            f"{g} Missing blind critic files (critic_objections.json + author_responses.json + "
+            "critic_verdicts.json, or critic_log.json)"
+        ] if require else []
 
-    data = json.loads(log_path.read_text(encoding="utf-8"))
     errs: list[str] = []
+    if meta.get("mode") == "split" and not meta.get("has_split_files"):
+        errs.append(
+            f"{g} Split critic mode requires all three files: critic_objections.json, "
+            "author_responses.json, and critic_verdicts.json"
+        )
 
-    if data.get("critic_blind_to_author_argument") is not True:
+    if meta.get("critic_blind_to_author_argument") is not True:
         errs.append(f"{g} critic_blind_to_author_argument must be true")
 
-    objs = data.get("objections")
+    # Item 13: Verify packet_sha256 matches live blind packet whenever options.json exists
+    if (pkg_dir / "options.json").exists():
+        _, live_sha = build_critic_packet(pkg_dir)
+        obj_sha = meta.get("objections_packet_sha256")
+        verd_sha = meta.get("verdicts_packet_sha256")
+        if not obj_sha or not verd_sha:
+            errs.append(
+                f"{g} Missing packet_sha256 in critic sign-off (expected {live_sha}); "
+                "run `python scripts/critic_packet.py <pkg>` and record packet_sha256"
+            )
+        elif obj_sha != live_sha or verd_sha != live_sha:
+            errs.append(
+                f"{g} Stale critic sign-off: options or numbers changed after review "
+                f"(critic reviewed {verd_sha}, current packet is {live_sha}); fresh critic sign-off required"
+            )
+
     if not isinstance(objs, list) or not objs:
         return errs + [f"{g} objections must be a non-empty list"]
 
     seen_cats: set[str] = set()
-    unresolved_ids: set[str] = set()
+    unresolved_objs: list[dict] = []
     seen_ids: set[str] = set()
     for i, obj in enumerate(objs):
         oid = str(obj.get("id") or f"#{i}")
@@ -640,26 +665,39 @@ def check_critic_log(pkg_dir: Path, *, require: bool = False) -> list[str]:
         if verdict not in VALID_CRITIC_VERDICTS:
             errs.append(f"{g} objection '{oid}' must carry critic_verdict ('resolved' or 'unresolved')")
         elif verdict == "unresolved":
-            unresolved_ids.add(oid)
+            unresolved_objs.append(obj)
         if not isinstance(obj.get("critic_verdict_reason"), str) or len(obj["critic_verdict_reason"].strip()) < 10:
             errs.append(f"{g} objection '{oid}' critic_verdict_reason is missing or too short")
 
     missing_cats = sorted(REQUIRED_CRITIC_CATEGORIES - seen_cats)
     if missing_cats:
-        errs.append(f"{g} critic_log.json is missing mandatory categories: {missing_cats}")
+        errs.append(f"{g} critic records missing mandatory categories: {missing_cats}")
 
-    pub = set(data.get("published_unresolved_ids") or [])
+    unresolved_ids = {str(o["id"]) for o in unresolved_objs}
+    pub = set(meta.get("published_unresolved_ids") or [])
     missing_pub = sorted(unresolved_ids - pub)
     if missing_pub:
         errs.append(f"{g} unresolved objection(s) missing from published_unresolved_ids: {missing_pub}")
 
+    # Item 14: Exact token + full objection/response/verdict publication in EM (no CRIT-10 matching CRIT-1!)
     em_path = pkg_dir / "explanatory_memorandum.md"
-    if unresolved_ids and em_path.exists():
+    if unresolved_objs and em_path.exists():
         em_text = em_path.read_text(encoding="utf-8")
-        for uid in sorted(unresolved_ids):
-            if uid not in em_text:
+        for uobj in unresolved_objs:
+            uid = str(uobj["id"])
+            id_pat = re.compile(rf"(?<![A-Za-z0-9_-]){re.escape(uid)}(?![A-Za-z0-9_-])")
+            if not id_pat.search(em_text):
                 errs.append(
-                    f"{g} unresolved critic objection '{uid}' is not published in explanatory_memorandum.md"
+                    f"{g} unresolved critic objection '{uid}' is not published as an exact ID in explanatory_memorandum.md"
+                )
+            elif (
+                str(uobj["objection"]).strip() not in em_text
+                or str(uobj["author_response"]).strip() not in em_text
+                or str(uobj["critic_verdict_reason"]).strip() not in em_text
+            ):
+                errs.append(
+                    f"{g} unresolved critic objection '{uid}' must publish full objection, author response, "
+                    "and critic verdict in explanatory_memorandum.md (use critic_packet.render_unresolved_section)"
                 )
 
     return errs
