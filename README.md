@@ -27,10 +27,21 @@ Each package contains:
 
 ## When Asked to "Reform Law X"
 
-1. Create `packages/<x>/` with its source manifest, hashed primary documents, and package config.
-2. Choose general mechanism templates from `core/templates/` (currently `spending_change` and `entry_barrier`; or propose a new general template).
-3. Follow the workflow stages in [`.agents/skills/legislative-fiscal-reform/SKILL.md`](.agents/skills/legislative-fiscal-reform/SKILL.md) (Explore → Cost → Check → Draft → Blind Review).
+1. Create `packages/<x>/` with `python scripts/law_tools.py skeleton <x>`.
+2. Follow the unified pipeline in [`.agents/skills/legislative-fiscal-reform/SKILL.md`](.agents/skills/legislative-fiscal-reform/SKILL.md) and [`strategy_layer.md`](.agents/skills/legislative-fiscal-reform/references/strategy_layer.md) (Stage -1 EXPLORE → Stage 0 Layer 1 Triage → Stage 1–5 → Dual Blind Review).
+3. Optionally record the exact launch prompt in `packages/<x>/prompt.md` for reproducibility.
 4. **Never special-case a package inside `core/` or `core/templates/`.**
+5. Require `python scripts/check_package.py --strict <x>` (Gates 1–8) to pass before reporting.
+
+### Reusable One-Shot `/goal` Prompt Template
+
+```text
+/goal Follow .agents/skills/legislative-fiscal-reform/SKILL.md and references/strategy_layer.md end-to-end (Stage -1 through Stage 7) to build one production-ready, Delete-first Federal reform package from scratch for `packages/<pkg>/` (<Act Name> — <core bottleneck>). Optionally save this prompt in `packages/<pkg>/prompt.md`.
+
+Hard rules:
+- Zero changes to `core/` or `core/templates/`; never edit frozen tests; never fabricate sources.
+- Must pass `python scripts/check_package.py --strict <pkg>` (Gates 1–8), Stage 6.5 Dual Blind Zero-History Review (Pass A Economic/Structural Auditor + Pass B Four-Persona Legal/Market Stress Tester with zero unresolved `MUST-FIX` items), `python scripts/ingest_sources.py --verify`, and `python -m pytest -q`.
+```
 
 ---
 

@@ -33,7 +33,7 @@ Each package contains:
 - The earlier proof-of-concept packages (`projects/*`) are archived references, not templates to copy.
 
 ### When asked to "reform law X"
-Create `packages/<x>/` using `python scripts/law_tools.py skeleton <x>`, then follow the single unified **Operational Pipeline** below (Stage -1 through Stage 7). Never special-case a package inside `core/` or `core/templates/`. Before reporting, run `python scripts/check_package.py --strict <x>` and require it to pass alongside Dual Blind Review (Stage 6.5).
+Create `packages/<x>/` using `python scripts/law_tools.py skeleton <x>`, then follow the single unified **Operational Pipeline** below (Stage -1 through Stage 7). Never special-case a package inside `core/` or `core/templates/`. You may optionally save the exact prompt used to launch the run in `packages/<x>/prompt.md` for reproducibility. Before reporting, run `python scripts/check_package.py --strict <x>` and require it to pass alongside Dual Blind Review (Stage 6.5).
 
 ---
 
@@ -167,7 +167,8 @@ Spawn **two fresh, zero-history reviewers** (or two explicit, separate passes) g
   1. **Impossible physical or construction lead times** (e.g., booking Year-1 output from multi-year infrastructure/nuclear buildout without a lead-time ramp).
   2. **Omitted first-order statutory or tax-system interactions** (e.g., ignoring Australian dividend imputation / franking-credit clawback on corporate rate cuts).
   3. **Cross-package base double-counting** (e.g., applying a sector wedge to an industry GVA base that overlaps another active package without deducting the overlap).
-  4. **Arithmetic, sign, MEB double-counting, or Bill/EM-vs-`results.json` mismatches.**
+  4. **Unpriced Type II market-failure downside:** When deleting a gate that addresses a non-zero market failure (e.g., mergers, natural-monopoly bottlenecks, environmental harm), verify Type II residual risk is either handled by an intact ex post remedy or bounded in `flows_to_gni` (not hidden in a prose footnote).
+  5. **Arithmetic, sign, MEB double-counting, or Bill/EM-vs-`results.json` mismatches.**
 - **Pass B — Four-Persona Legal & Market Stress Tester (`MUST-FIX` hard stop on `bill.md`):**
   Test the actual statutory text of `bill.md` as: (1) an **affected citizen**, (2) a **gaming firm / litigant**, (3) a **Federal Court / tribunal**, and (4) **Senate scrutiny counsel**. Flag every Day-1 operational loophole (e.g., unrepealed lawfare standing, trapped startup tax losses, contract-transition litigation, missing cap-clearing/fiduciary rules, visa employer lock-in, or outline-only prose masquerading as OPC text) as **`MUST-FIX`**.
 - **Rule:** Never downgrade a structural or Day-1 legal loophole to `SHOULD-NOTE`. Every `MUST-FIX` item must be fixed in code/Bill/EM and re-verified (`check_package.py --strict` + `model.py --check`) before the run is marked complete.

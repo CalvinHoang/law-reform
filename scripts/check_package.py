@@ -291,6 +291,39 @@ def check_package(
             for s in sorted(cited_sections):
                 if not re.search(rf"\b{re.escape(s)}\b", bill_txt):
                     errors.append(f"[Gate 7: OPC bill] bill.md does not cite mechanism section '{s}'")
+
+            # Bill-patch compiler check: verify Omit "..." targets exist in extracted Act text(s),
+            # catch duplicate-word artifacts (e.g. "Part Part"), and flag multi-schedule collisions on the same subsection.
+            act_texts: list[str] = []
+            for sid in sorted(manifest_by_id):
+                if sid in cited_sources:
+                    ext_rel = manifest_by_id[sid].get("extracted_path")
+                    if ext_rel and str(ext_rel).endswith(".txt"):
+                        ext_file = root / ext_rel
+                        if ext_file.exists():
+                            act_texts.append(ext_file.read_text(encoding="utf-8", errors="replace"))
+            combined_act_txt = re.sub(r"\s+", " ", "\n".join(act_texts))
+            if combined_act_txt:
+                for m_omit in re.finditer(r'Omit\s+"([^"]+)"(?:\s*,\s*substitute\s+"([^"]*)")?', bill_txt):
+                    target_str, repl_str = m_omit.group(1), m_omit.group(2)
+                    norm_target = re.sub(r"\s+", " ", target_str).strip()
+                    if norm_target and norm_target not in combined_act_txt:
+                        errors.append(f'[Gate 7: OPC bill-patch] Omit target "{target_str}" not found verbatim in extracted Act text')
+                    elif norm_target and repl_str and repl_str.strip():
+                        first_tok = repl_str.strip().split()[-1]
+                        # Detect adjacent duplicate-word bug (e.g., Omit "Part IIIA or ", substitute "Part " before "Part IV")
+                        if re.search(re.escape(norm_target) + r"\s*" + re.escape(first_tok) + r"\b", combined_act_txt):
+                            errors.append(
+                                f'[Gate 7: OPC bill-patch] Substitute "{repl_str}" for "{target_str}" creates duplicate token "{first_tok} {first_tok}" in Act text'
+                            )
+            # Flag same item heading (e.g. "Paragraph 29(1A)(a)") edited multiple times across Schedules
+            seen_targets: dict[str, int] = {}
+            for m_item in re.finditer(r"(?m)^\s*\d+\s+((?:Paragraph|Subsection|Section|Subparagraph)\s+[^\n]+)$", bill_txt):
+                hdr = re.sub(r"\s+", " ", m_item.group(1).strip())
+                seen_targets[hdr] = seen_targets.get(hdr, 0) + 1
+            for hdr, cnt in sorted(seen_targets.items()):
+                if cnt > 1:
+                    errors.append(f"[Gate 7: OPC bill-patch] Target '{hdr}' is amended {cnt} times across Schedules (coordinate into one item)")
         if not em_path.exists():
             errors.append("[Gate 7: OPC bill] Missing explanatory_memorandum.md")
 

@@ -104,5 +104,36 @@ class TestCheckPackageStrictGates(unittest.TestCase):
             self.assertTrue(any("Gate 8" in e and "bad.json" in e for e in errs), errs)
 
 
+    def test_gate7_bill_patch_compiler_catches_missing_omit_duplicate_word_and_multi_schedule_collision(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tmp_root = Path(td)
+            pkg_dir = _make_valid_strict_package(tmp_root)
+            ext_dir = tmp_root / "sources" / "extracted"
+            ext_dir.mkdir(parents=True, exist_ok=True)
+            ext_file = ext_dir / "demo_act.txt"
+            ext_file.write_text("10 Sample section\nPart IIIA or Part IV applies.\n", encoding="utf-8")
+            mpath = tmp_root / "sources" / "manifest.json"
+            mdata = json.loads(mpath.read_text(encoding="utf-8"))
+            mdata["sources"][0]["extracted_path"] = "sources/extracted/demo_act.txt"
+            mpath.write_text(json.dumps(mdata), encoding="utf-8")
+
+            (pkg_dir / "bill.md").write_text(
+                "# Bill\n\n```text\nA Bill for an Act to amend the Demo Act\n\nThe Parliament of Australia enacts:\n\n"
+                "1  Short title\nThis Act is the Demo Amendment Act 2027.\n\n"
+                "2  Commencement\nSchedule 1 commences on 1 July 2027.\n\n"
+                "Schedule 1—Main\n"
+                "1  Paragraph 10(1)(a)\nOmit \"Part IIIA or \", substitute \"Part \".\n"
+                "2  Section 10\nOmit \"nonexistent statutory phrase\", substitute \"x\".\n\n"
+                "Schedule 2—Second\n"
+                "1  Paragraph 10(1)(a)\nRepeal the paragraph.\n\n"
+                "Schedule 3—Transitional and savings provisions\n1  Preserved.\n```\n",
+                encoding="utf-8",
+            )
+            errs = check_package("demo_strict", root=tmp_root, strict=True)
+            self.assertTrue(any('duplicate token "Part Part"' in e for e in errs), errs)
+            self.assertTrue(any('not found verbatim' in e for e in errs), errs)
+            self.assertTrue(any("amended 2 times across Schedules" in e for e in errs), errs)
+
+
 if __name__ == "__main__":
     unittest.main()
