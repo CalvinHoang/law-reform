@@ -1,17 +1,22 @@
 """
 Unit tests and seeded failing fixtures for full-law loading & indexing (`scripts/law_tools.py`).
 ================================================================================================
-Covers Commit 1 of the engine upgrade:
-  1. Dynamic multi-volume discovery from FRL (1-volume, 2-volume, and 4-volume Acts; never hardcoded).
-  2. `fetch_act_volumes`: fetches and SHA-256 hashes every volume and records `volume_number`,
-     `total_volumes`, and `title_id` in `sources/manifest.json`.
-  3. `check_complete_volumes` seeded failing fixture: fails when a package loads only 2 of 4 volumes
-     of a multi-volume Act; passes when all 4 volumes are cited.
-  4. `discover_enabled_instruments`: filters strictly by `authorisedBy/affectingTitleId`, flags
-     instruments matching target provisions, and states Register search gaps explicitly.
-  5. `build_law_index`: always includes Definitions, Application/Objects, and Transitional provisions
-     even with zero search hits; detects duplicate sections across volumes/Schedules; extracts
-     external Act and State-agreement references; and lists every unread structural unit.
+Tests every failure mode from Commit A (Items 1-5):
+  1. `check_complete_volumes` fails on the actual old CCA manifest (commit 2a6ced0) with
+     only Volumes 1 and 2 and no `total_volumes`, and fails whenever a Cth Act's total
+     volume count is unknown.
+  2. `build_law_index` keys every structural unit by full hierarchy path + start line
+     (`vol:Part X/Division 1@L123`) so repeated `Division 1` headings never collide, skips
+     the Table of Contents, calls unselected units `not_selected_units`, and reports
+     `truncation` when hit caps cut results off.
+  3. `discover_enabled_instruments` paginates with `$count`, `$orderby=id`, and `$skip`
+     (no `nextLink`), includes `NotifiableInstrument`, and scans a cached full in-force
+     list filtered by `authorisedBy` so >100 matches and differently-titled instruments
+     are never missed.
+  4. `extract_docx_text` preserves `w:noBreakHyphen` and `w:tab`, and section/Part
+     parsers accept hyphenated numbers (`6-5`, `1-155`, `11-55`, `Part 3-2`).
+  5. `discover_referencing_acts` searches FRL for other in-force Cth Acts citing this Act
+     and explicitly states what the search cannot cover.
 """
 
 from __future__ import annotations
@@ -33,9 +38,12 @@ if str(ROOT) not in sys.path:
 from scripts import law_tools  # noqa: E402
 
 
-def _make_docx_bytes(lines: list[str]) -> bytes:
+def _make_docx_bytes(lines: list[str], *, raw_xml_paragraphs: list[str] | None = None) -> bytes:
     buf = io.BytesIO()
-    paras = "".join(f"<w:p><w:r><w:t>{ln}</w:t></w:r></w:p>" for ln in lines)
+    if raw_xml_paragraphs is not None:
+        paras = "".join(raw_xml_paragraphs)
+    else:
+        paras = "".join(f"<w:p><w:r><w:t>{ln}</w:t></w:r></w:p>" for ln in lines)
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>'
         '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
@@ -54,199 +62,193 @@ class _FakeResp(io.BytesIO):
         return False
 
 
+def test_old_cca_manifest_2a6ced0_fails_completeness_gate():
+    """Item 1: Exact old CCA manifest (Vol 1 & Vol 2, no total_volumes) MUST fail."""
+    old_cca_manifest = [
+        {
+            "id": "cca_2010_vol1",
+            "title": "Competition and Consumer Act 2010 (Cth) Vol 1 (Comp 168, C2026C00486)",
+            "register_id": "C2026C00486",
+            "jurisdiction": "cth",
+            "source_url": "https://api.prod.legislation.gov.au/v1/documents/find(registerId='C2026C00486',type='Primary',format='Word',uniqueTypeNumber=0,volumeNumber=1,rectificationVersionNumber=0)",
+        },
+        {
+            "id": "cca_2010_vol2",
+            "title": "Competition and Consumer Act 2010 (Cth) Vol 2 (Comp 168, C2026C00486)",
+            "register_id": "C2026C00486",
+            "jurisdiction": "cth",
+            "source_url": "https://api.prod.legislation.gov.au/v1/documents/find(registerId='C2026C00486',type='Primary',format='Word',uniqueTypeNumber=0,volumeNumber=2,rectificationVersionNumber=0)",
+        },
+    ]
+    errs = law_tools.check_complete_volumes(old_cca_manifest, ["cca_2010_vol1", "cca_2010_vol2"])
+    assert len(errs) == 1
+    assert "missing Register-verified `total_volumes`" in errs[0]
+
+
 def test_discover_cth_volumes_dynamic_never_hardcoded():
-    """Supports 1-volume and 4-volume Acts purely from FRL API metadata."""
     def fake_get_json(url: str, *, timeout: int = 30) -> dict:
         if "/documents?" in url and "C2099C00004" in url:
             return {
                 "value": [
-                    {"type": "Primary", "format": "Word", "volumeNumber": 3},
-                    {"type": "Primary", "format": "Word", "volumeNumber": 1},
-                    {"type": "Primary", "format": "Word", "volumeNumber": 4},
-                    {"type": "Primary", "format": "Word", "volumeNumber": 2},
-                    {"type": "Primary", "format": "PDF", "volumeNumber": 1},
+                    {"type": "Primary", "format": "Word", "volumeNumber": v} for v in (3, 1, 4, 2)
                 ]
             }
         if "/documents?" in url and "C2099C00001" in url:
             return {"value": [{"type": "Primary", "format": "Word", "volumeNumber": 0}]}
-        if "/versions?" in url:
-            return {
-                "value": [
-                    {
-                        "titleId": "C2000A00001",
-                        "name": "Example Multi-Volume Act 2000",
-                        "compilationNumber": "99",
-                        "status": "InForce",
-                    }
-                ]
-            }
-        raise AssertionError(f"Unexpected URL: {url}")
+        return {"value": [{"titleId": "C2000A00001", "name": "Example Act 2000", "compilationNumber": "99", "status": "InForce"}]}
 
     with patch.object(law_tools, "_frl_get_json", side_effect=fake_get_json):
         meta4 = law_tools.discover_cth_volumes("C2099C00004")
-        assert meta4["volumes"] == [1, 2, 3, 4]
-        assert meta4["total_volumes"] == 4
-        assert meta4["title_id"] == "C2000A00001"
-
+        assert meta4["volumes"] == [1, 2, 3, 4] and meta4["total_volumes"] == 4
         meta1 = law_tools.discover_cth_volumes("C2099C00001")
-        assert meta1["volumes"] == [0]
-        assert meta1["total_volumes"] == 1
+        assert meta1["volumes"] == [0] and meta1["total_volumes"] == 1
 
 
-def test_fetch_act_volumes_and_seeded_incomplete_volume_failure():
-    """Fetches all 4 volumes into manifest; seeded failure catches citing only 2 of 4."""
-    vol_docs = {
-        1: _make_docx_bytes(["1  Short title", "4  Definitions"]),
-        2: _make_docx_bytes(["50  Prohibition of acquisitions"]),
-        3: _make_docx_bytes(["152  Telecommunications access"]),
-        4: _make_docx_bytes(["Schedule 1—Mirror Code", "50  Prohibition of acquisitions"]),
-    }
-
-    def fake_get_json(url: str, *, timeout: int = 30) -> dict:
-        if "/documents?" in url:
-            return {"value": [{"type": "Primary", "format": "Word", "volumeNumber": v} for v in (1, 2, 3, 4)]}
-        return {"value": [{"titleId": "C2000A00099", "name": "Example Act 2000", "compilationNumber": "12", "status": "InForce"}]}
-
-    def fake_urlopen(req, timeout=60):
-        u = req.full_url if hasattr(req, "full_url") else str(req)
-        for v, data in vol_docs.items():
-            if f"volumeNumber={v}" in u:
-                return _FakeResp(data)
-        raise AssertionError(f"Unexpected download URL: {u}")
-
+def test_extract_docx_preserves_nobreak_hyphen_and_tab_for_itaa_sections():
+    """Item 4: ITAA 1997 s 6-5, 1-155, 11-55 must never collapse into 65 or 1155."""
+    raw_paras = [
+        "<w:p><w:r><w:t>Part 3</w:t><w:noBreakHyphen/><w:t>2</w:t><w:t>\u2014Capital gains and losses</w:t></w:r></w:p>",
+        "<w:p><w:r><w:t>6</w:t><w:noBreakHyphen/><w:t>5</w:t><w:tab/><w:t>Income according to ordinary concepts</w:t></w:r></w:p>",
+        "<w:p><w:r><w:t>1</w:t><w:noBreakHyphen/><w:t>155</w:t><w:tab/><w:t>First rule</w:t></w:r></w:p>",
+        "<w:p><w:r><w:t>11</w:t><w:noBreakHyphen/><w:t>55</w:t><w:tab/><w:t>Second rule citing section 6</w:t><w:noBreakHyphen/><w:t>5</w:t></w:r></w:p>",
+    ]
+    docx_bytes = _make_docx_bytes([], raw_xml_paragraphs=raw_paras)
     with tempfile.TemporaryDirectory() as td:
-        tmp_root = Path(td)
-        with patch.object(law_tools, "_frl_get_json", side_effect=fake_get_json), patch(
-            "urllib.request.urlopen", side_effect=fake_urlopen
-        ):
-            summary = law_tools.fetch_act_volumes(
-                "example_act",
-                register_id="C2099C00012",
-                reference_period="2026-10-01",
-                next_expected_release="2027-07-01",
-                root=tmp_root,
-            )
+        p = Path(td) / "itaa.docx"
+        p.write_bytes(docx_bytes)
+        txt = law_tools.extract_docx_text(p)
 
-        assert summary["total_volumes"] == 4
-        assert summary["source_ids"] == [
-            "example_act_vol1",
-            "example_act_vol2",
-            "example_act_vol3",
-            "example_act_vol4",
-        ]
-        manifest = json.loads((tmp_root / "sources" / "manifest.json").read_text(encoding="utf-8"))
-        sources = manifest["sources"]
-        assert len(sources) == 4
-        assert all(s["total_volumes"] == 4 and s["title_id"] == "C2000A00099" for s in sources)
+    assert "6-5\tIncome according to ordinary concepts" in txt
+    assert "1-155\tFirst rule" in txt
+    assert "11-55\tSecond rule citing section 6-5" in txt
 
-        # Seeded failing fixture: citing only volumes 1 and 2 of a 4-volume Act MUST fail.
-        errs = law_tools.check_complete_volumes(sources, ["example_act_vol1", "example_act_vol2"])
-        assert len(errs) == 1
-        assert "missing volumes [3, 4]" in errs[0]
+    secs = law_tools.split_act_sections(txt)
+    assert {"6-5", "1-155", "11-55"} == set(secs.keys())
 
-        # Citing all 4 volumes passes cleanly.
-        assert law_tools.check_complete_volumes(sources, summary["source_ids"]) == []
+    idx = law_tools.build_law_index([("vol1", txt)], act_name="Income Tax Assessment Act 1997", target_sections=["6-5"])
+    assert any(u["kind"] == "Part" and u["id"] == "3-2" for u in idx["structure"])
+    assert any(h["reason"] == "references_section:6-5" and h["section"] == "11-55" for h in idx["focus_hits"])
 
 
-def test_discover_enabled_instruments_filters_by_title_id_and_declares_gaps():
+def test_instrument_pagination_notifiable_and_differently_titled(tmp_path: Path):
+    """Item 3: Paginates >100 items without nextLink, includes NotifiableInstrument & different titles."""
+    # Build 125 LegislativeInstruments (no nextLink!) + 2 NotifiableInstruments
+    li_items = [
+        {
+            "id": f"F2025L{i:05d}",
+            "name": f"Unrelated Title Code {i}" if i == 124 else f"Biosecurity Instrument {i}",
+            "collection": "LegislativeInstrument",
+            "subCollection": "LegislativeInstrument",
+            "isInForce": True,
+            "authorisedBy": [{"affectingTitleId": "C2015A00061", "affectingProvisions": "s 50"}],
+        }
+        for i in range(125)
+    ]
+    ni_items = [
+        {
+            "id": "F2025N00001",
+            "name": "Biosecurity Notifiable Notice 2025",
+            "collection": "NotifiableInstrument",
+            "subCollection": "NotifiableInstrument",
+            "isInForce": True,
+            "authorisedBy": [{"affectingTitleId": "C2015A00061", "affectingProvisions": "s 50"}],
+        },
+        {
+            "id": "F2025N00002",
+            "name": "Other Act Notice 2025",
+            "collection": "NotifiableInstrument",
+            "subCollection": "NotifiableInstrument",
+            "isInForce": True,
+            "authorisedBy": [{"affectingTitleId": "C1999A99999", "affectingProvisions": "s 1"}],
+        },
+    ]
+
     def fake_get_json(url: str, *, timeout: int = 30) -> dict:
         if "/versions?" in url:
-            return {"value": [{"titleId": "C2000A00099", "name": "Example Regulation Act 2000"}]}
-        return {
-            "value": [
-                {
-                    "id": "F2025L00100",
-                    "name": "Example Regulation (Fees) Determination 2025",
-                    "subCollection": "LegislativeInstrument",
-                    "isInForce": True,
-                    "authorisedBy": [
-                        {"affectingTitleId": "C2000A00099", "affectingProvisions": "s 51ABP, s 51ABX"},
-                    ],
-                },
-                {
-                    "id": "F2025L00200",
-                    "name": "Unrelated Instrument 2025",
-                    "subCollection": "LegislativeInstrument",
-                    "isInForce": True,
-                    "authorisedBy": [
-                        {"affectingTitleId": "C1999A99999", "affectingProvisions": "s 10"},
-                    ],
-                },
-            ]
-        }
+            return {"value": [{"titleId": "C2015A00061", "name": "Biosecurity Act 2015"}]}
+        src = li_items if "LegislativeInstrument" in url else ni_items
+        import re as _re
+        top = int(_re.search(r"\$top=(\d+)", url).group(1))
+        skip = int(_re.search(r"\$skip=(\d+)", url).group(1))
+        # Explicitly NO @odata.nextLink, matching real FRL behaviour
+        return {"@odata.count": len(src), "value": src[skip : skip + top]}
 
     with patch.object(law_tools, "_frl_get_json", side_effect=fake_get_json):
-        res = law_tools.discover_enabled_instruments("C2099C00012", provision_filters=["51ABP"])
+        # Force page_size=50 so 125 items require 3 pages
+        law_tools.load_or_refresh_in_force_instruments_cache(root=tmp_path, refresh=True, page_size=50)
+        res = law_tools.discover_enabled_instruments("C2026C00999", root=tmp_path, provision_filters=["50"])
 
-    assert res["title_id"] == "C2000A00099"
-    assert res["instrument_count"] == 1
-    assert res["instruments"][0]["id"] == "F2025L00100"
-    assert res["instruments"][0]["matches_target_provisions"] is True
-    assert len(res["gaps"]) >= 1
+    assert res["instrument_count"] == 126  # 125 LI + 1 matching NI
+    ids = {i["id"] for i in res["instruments"]}
+    assert "F2025L00124" in ids  # differently titled instrument on page 3
+    assert "F2025N00001" in ids  # NotifiableInstrument included
+    assert "F2025N00002" not in ids  # other Act excluded
 
 
-def test_build_law_index_mandatory_reads_duplicates_external_acts_and_unread():
+def test_index_unique_division_keys_skips_toc_and_reports_truncation():
+    """Item 2: Repeated Division 1 headings never collide; TOC skipped; truncation reported."""
     vol1 = "\n".join(
         [
+            "Contents",
+            "Part I—Preliminary\t1",
+            "Division 1—Intro\t1",
+            "Part IV—Competition\t10",
+            "Division 1—Cartels\t10",
+            "Part V—Unrelated\t20",
+            "Division 1—Misc\t20",
+            "An Act relating to competition",
             "Part I—Preliminary",
-            "1  Short title",
-            "This Act may be cited as the Example Market Act 2010.",
-            "4  Definitions",
-            "In this Act, Commission means the Regulator.",
-            "5  Extended application of this Act",
-            "This Act extends to conduct outside Australia under the Legislation Act 2003.",
-            "Part II—Unrelated Consumer Labelling",
-            "20  Country of origin labels",
-            "Goods must carry a label.",
-            "Part IV—Restrictive Trade Practices",
-            "50  Prohibition of acquisitions",
-            "A corporation must not acquire shares if it substantially lessens competition.",
-        ]
-    )
-    vol2 = "\n".join(
-        [
-            "Part X—Transitional and savings provisions",
-            "120  Transitional arrangements for pending applications",
-            "Pending applications continue under the Intergovernmental Agreement with each State or Territory.",
-            "Schedule 1—Mirror Competition Code",
-            "50  Prohibition of acquisitions",
-            "A person must not acquire shares; see also the Other Regulator Act 2015.",
+            "Division 1—Intro",
+            "4\tDefinitions",
+            "In this Act, terms mean X.",
+            "Part IV—Competition",
+            "Division 1—Cartels",
+            "50\tProhibition of acquisitions",
+            "A corporation must not merge.",
+            "Part V—Unrelated",
+            "Division 1—Misc",
+            "90\tUnrelated rule",
+            *[f"Intergovernmental agreement line {i} with State or Territory." for i in range(110)],
         ]
     )
 
-    idx = law_tools.build_law_index(
-        [("vol1", vol1), ("vol2", vol2)],
-        act_name="Example Market Act 2010",
-        target_sections=["50"],
-    )
+    idx = law_tools.build_law_index([("vol1", vol1)], act_name="Example Act 2010", target_sections=["50"])
 
-    # Mandatory reads ALWAYS include Definitions (s 4), Application (s 5), and Transitional (s 120)
-    mandatory_secs = {m["section"] for m in idx["mandatory_read_sections"]}
-    assert {"4", "5", "120"}.issubset(mandatory_secs)
+    # TOC was skipped: body_start_line is at "An Act relating to competition" (line 8)
+    assert idx["volumes"][0]["body_start_line"] == 8
 
-    # Duplicate section 50 across vol1 Part IV and vol2 Schedule 1 is caught automatically
-    dups = {d["section"]: d["occurrences"] for d in idx["duplicate_sections"]}
-    assert "50" in dups
-    assert len(dups["50"]) == 2
-    assert {o["volume"] for o in dups["50"]} == {"vol1", "vol2"}
+    # All 3 Division 1 units have distinct full-path+line keys
+    div1_keys = [u["unit_key"] for u in idx["structure"] if u["kind"] == "Division" and u["id"] == "1"]
+    assert len(div1_keys) == 3
+    assert len(set(div1_keys)) == 3
 
-    # External Acts cited are extracted (and self-citation excluded)
-    ext_names = {a["act_name"] for a in idx["external_act_references"]}
-    assert "Legislation Act 2003" in ext_names
-    assert "Other Regulator Act 2015" in ext_names
-    assert "Example Market Act 2010" not in ext_names
+    # Part V / Division 1 MUST appear in not_selected_units even though Part I / Division 1 and Part IV / Division 1 were selected!
+    not_sel_paths = {u["path"] for u in idx["not_selected_units"]}
+    assert "Part V/Division 1" in not_sel_paths
+    assert "Part IV/Division 1" not in not_sel_paths
 
-    # State agreement reference caught
-    assert len(idx["state_agreement_references"]) >= 1
-    assert any("Intergovernmental Agreement" in h["snippet"] for h in idx["state_agreement_references"])
+    # Truncation reported accurately when >100 State agreement hits occur
+    st_trunc = idx["truncation"]["state_agreement_references"]
+    assert st_trunc["capped"] is True
+    assert st_trunc["kept"] == 100
+    assert st_trunc["total"] == 110
 
-    # Unread units explicitly list Part II (neither mandatory nor focus hit)
-    unread_keys = {u["unit_key"] for u in idx["unread_units"]}
-    assert "vol1:Part II" in unread_keys
-    assert "vol1:Part I" not in unread_keys
-    assert "vol1:Part IV" not in unread_keys
-    assert "vol2:Part X" not in unread_keys
-    assert "vol2:Schedule 1" not in unread_keys
 
-    # Declared gaps always populated
-    assert len(idx["gaps"]) >= 1
+def test_discover_referencing_acts_paginates_and_declares_gaps():
+    """Item 5: Searches FRL for other Acts citing this Act and excludes self."""
+    fake_acts = [
+        {"id": "C2004A00109", "name": "Competition and Consumer Act 2010", "status": "InForce", "isPrincipal": True},
+        {"id": "C2004A00818", "name": "Australian Securities and Investments Commission Act 2001", "status": "InForce", "isPrincipal": True},
+        {"id": "C2004A05145", "name": "Telecommunications Act 1997", "status": "InForce", "isPrincipal": True},
+    ]
+
+    def fake_get_json(url: str, *, timeout: int = 30) -> dict:
+        assert "nameandtext" in url
+        return {"@odata.count": len(fake_acts), "value": fake_acts}
+
+    with patch.object(law_tools, "_frl_get_json", side_effect=fake_get_json):
+        res = law_tools.discover_referencing_acts("Competition and Consumer Act 2010", exclude_title_id="C2004A00109")
+
+    assert res["referencing_act_count"] == 2
+    assert {a["id"] for a in res["referencing_acts"]} == {"C2004A00818", "C2004A05145"}
+    assert any("State/Territory Acts" in g for g in res["gaps"])

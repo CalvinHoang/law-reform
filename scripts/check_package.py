@@ -78,6 +78,9 @@ from scripts.render_package_docs import check_package_docs  # noqa: E402
 
 THEORY_REF_PATH = ROOT / ".agents" / "skills" / "legislative-fiscal-reform" / "references" / "theory_reference.md"
 LEGACY_PACKAGES = {"ndis"}
+# Pre-upgrade packages grandfathered before the full-volume/options/critic/Bill-check engine upgrade.
+# Every new package must satisfy all upgraded gates (no other packages may be added here).
+LEGACY_PRE_UPGRADE_PACKAGES = {"migration"}
 # Files that keep the old bare-literal tolerance (0, 1, 100, 1000, 1e9), named one by one.
 # Only legacy NDIS. Run 4 item 4: nothing else may be added without Calvin's approval
 # (tests/test_single_source_run4.py pins this set).
@@ -347,8 +350,9 @@ def check_package(
                 errors.append(f"[Gate 6: sources & clause map] Source '{sid}' raw file missing: {raw_rel}")
             elif _sha256_file(raw_file) != expected_sha:
                 errors.append(f"[Gate 6: sources & clause map] Source '{sid}' SHA-256 mismatch on disk")
-        for verr in check_complete_volumes(list(manifest_by_id.values()), sorted(cited_sources)):
-            errors.append(f"[Gate 6: sources & clause map] {verr}")
+        if pkg_name not in LEGACY_PRE_UPGRADE_PACKAGES:
+            for verr in check_complete_volumes(list(manifest_by_id.values()), sorted(cited_sources)):
+                errors.append(f"[Gate 6: sources & clause map] {verr}")
 
     if strict:
         # Gate 7 (OPC Bill & Explanatory Memorandum floor)

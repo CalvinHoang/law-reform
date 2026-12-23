@@ -115,19 +115,111 @@ def _act_stem(act_name: str) -> str:
     return s.strip()
 
 
+def _frl_paginate(
+    base_url: str,
+    *,
+    page_size: int = 500,
+    max_pages: int = 200,
+    timeout: int = 30,
+) -> tuple[list[dict], int | None]:
+    """
+    Paginate an FRL OData endpoint using `$count=true`, `$orderby=id`, `$top`, and `$skip`.
+    FRL does not emit `@odata.nextLink`, so offset pagination is required whenever matches > 100.
+    """
+    sep = "&" if "?" in base_url else "?"
+    items: list[dict] = []
+    total_count: int | None = None
+    skip = 0
+    for _ in range(max_pages):
+        url = f"{base_url}{sep}$count=true&$orderby=id&$top={page_size}&$skip={skip}"
+        payload = _frl_get_json(url, timeout=timeout)
+        if total_count is None and isinstance(payload.get("@odata.count"), int):
+            total_count = int(payload["@odata.count"])
+        batch = payload.get("value", [])
+        if not batch:
+            break
+        items.extend(batch)
+        skip += len(batch)
+        if len(batch) < page_size:
+            break
+        if total_count is not None and skip >= total_count:
+            break
+    return items, total_count
+
+
+def load_or_refresh_in_force_instruments_cache(
+    *,
+    root: Path = ROOT,
+    refresh: bool = False,
+    page_size: int = 500,
+) -> dict:
+    """
+    Scan ALL in-force Commonwealth LegislativeInstrument and NotifiableInstrument titles
+    on FRL (paginated with `$count`, `$orderby=id`, `$top`, `$skip` and `$expand=authorisedBy`),
+    cache the compact result in `sources/cache/frl_in_force_instruments.json`, and return it.
+    """
+    cache_path = root / "sources" / "cache" / "frl_in_force_instruments.json"
+    if cache_path.exists() and not refresh:
+        return json.loads(cache_path.read_text(encoding="utf-8"))
+
+    records: list[dict] = []
+    counts: dict[str, int] = {}
+    for coll in ("LegislativeInstrument", "NotifiableInstrument"):
+        base_url = (
+            f"{FRL_API_BASE}/titles?$filter=isInForce%20eq%20true%20and%20"
+            f"collection%20eq%20'{coll}'"
+            "&$select=id,name,collection,subCollection,isInForce&$expand=authorisedBy"
+        )
+        batch, total = _frl_paginate(base_url, page_size=page_size)
+        counts[coll] = total if total is not None else len(batch)
+        for item in batch:
+            iid = item.get("id")
+            if not iid:
+                continue
+            auth = [
+                {
+                    "affecting_title_id": a.get("affectingTitleId"),
+                    "affecting_provisions": a.get("affectingProvisions"),
+                }
+                for a in (item.get("authorisedBy") or [])
+                if a.get("affectingTitleId")
+            ]
+            records.append(
+                {
+                    "id": iid,
+                    "name": item.get("name"),
+                    "collection": item.get("collection") or coll,
+                    "sub_collection": item.get("subCollection"),
+                    "is_in_force": bool(item.get("isInForce", True)),
+                    "authorised_by": auth,
+                }
+            )
+
+    payload = {
+        "cached_at": datetime.now(timezone.utc).isoformat(),
+        "counts": counts,
+        "total_instruments": len(records),
+        "instruments": records,
+    }
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    cache_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    return payload
+
+
 def discover_enabled_instruments(
     register_id: str,
     *,
     title_id: str | None = None,
     act_name: str | None = None,
     provision_filters: list[str] | None = None,
-    max_pages: int = 10,
+    root: Path = ROOT,
+    refresh_cache: bool = False,
 ) -> dict:
     """
-    Discover in-force Commonwealth legislative instruments authorised by an Act on FRL.
-    Combines FRL name-stem OData queries and full-text title search with `$expand=authorisedBy`,
-    strictly filtering to instruments whose `authorisedBy` references `title_id`.
-    Always states known Register search gaps explicitly.
+    Discover ALL in-force Commonwealth LegislativeInstrument and NotifiableInstrument titles
+    authorised by an Act on FRL by filtering the cached full in-force Register scan on
+    `authorisedBy/affectingTitleId == title_id` (not by name matching, so differently-titled
+    instruments and >100-instrument Acts like Biosecurity and ITAA 1997 are captured completely).
     """
     if not title_id or not act_name:
         ver_url = f"{FRL_API_BASE}/versions?$filter=registerId%20eq%20'{urllib.parse.quote(register_id)}'&$top=5"
@@ -138,47 +230,25 @@ def discover_enabled_instruments(
     if not title_id:
         raise ValueError(f"Could not resolve parent titleId on FRL for registerId={register_id!r}")
 
-    stem = _act_stem(act_name)
-    by_id: dict[str, dict] = {}
-    queries: list[str] = []
-    if stem:
-        enc_stem = urllib.parse.quote(stem.replace("'", "''"), safe="")
-        queries.append(
-            f"{FRL_API_BASE}/titles?$filter=isInForce%20eq%20true%20and%20"
-            f"collection%20eq%20'LegislativeInstrument'%20and%20contains(name,'{enc_stem}')"
-            "&$expand=authorisedBy&$top=100"
+    cache = load_or_refresh_in_force_instruments_cache(root=root, refresh=refresh_cache)
+    instruments: list[dict] = []
+    for item in cache.get("instruments", []):
+        auth = [a for a in (item.get("authorised_by") or []) if a.get("affecting_title_id") == title_id]
+        if not auth:
+            continue
+        provs = [a["affecting_provisions"] for a in auth if a.get("affecting_provisions")]
+        instruments.append(
+            {
+                "id": item["id"],
+                "name": item.get("name"),
+                "collection": item.get("collection"),
+                "sub_collection": item.get("sub_collection"),
+                "is_in_force": bool(item.get("is_in_force", True)),
+                "affecting_provisions": provs,
+            }
         )
-    crit = f'and(status(InForce),collection(LegislativeInstrument),text("{act_name}"))'
-    enc_crit = urllib.parse.quote(crit, safe="(),'")
-    queries.append(f"{FRL_API_BASE}/titles/search(criteria='{enc_crit}')?$expand=authorisedBy&$top=100")
 
-    for start_url in queries:
-        next_url: str | None = start_url
-        pages = 0
-        while next_url and pages < max_pages:
-            payload = _frl_get_json(next_url)
-            for item in payload.get("value", []):
-                iid = item.get("id")
-                if not iid:
-                    continue
-                auth = [
-                    a for a in (item.get("authorisedBy") or [])
-                    if a.get("affectingTitleId") == title_id
-                ]
-                if not auth:
-                    continue
-                provs = [a.get("affectingProvisions") for a in auth if a.get("affectingProvisions")]
-                by_id[iid] = {
-                    "id": iid,
-                    "name": item.get("name"),
-                    "sub_collection": item.get("subCollection"),
-                    "is_in_force": bool(item.get("isInForce", True)),
-                    "affecting_provisions": provs,
-                }
-            next_url = payload.get("@odata.nextLink")
-            pages += 1
-
-    instruments = sorted(by_id.values(), key=lambda x: (x["id"] or ""))
+    instruments.sort(key=lambda x: (x["id"] or ""))
     if provision_filters:
         pats = [re.compile(rf"\b{re.escape(p)}\b", re.I) for p in provision_filters]
         for inst in instruments:
@@ -189,13 +259,67 @@ def discover_enabled_instruments(
         "register_id": register_id,
         "title_id": title_id,
         "act_name": act_name,
+        "cache_timestamp": cache.get("cached_at"),
+        "collections_scanned": ["LegislativeInstrument", "NotifiableInstrument"],
         "instrument_count": len(instruments),
         "instruments": instruments,
         "gaps": [
             (
-                "FRL OData does not support a direct server-side filter on `authorisedBy/affectingTitleId`; "
-                f"discovery used name-stem ('{stem}') and Register text search. Instruments titled under "
-                "a former Act name or unrelated short title may require manual verification on legislation.gov.au."
+                "Scanned all in-force Commonwealth LegislativeInstrument and NotifiableInstrument "
+                "records via authorisedBy. State/Territory subordinate instruments, non-legislative "
+                "administrative directions not registered on FRL, and instruments with missing "
+                "authorisedBy metadata on FRL are outside this scan."
+            )
+        ],
+    }
+
+
+def discover_referencing_acts(
+    act_name: str,
+    *,
+    exclude_title_id: str | None = None,
+    page_size: int = 100,
+    max_pages: int = 50,
+) -> dict:
+    """
+    Search the Federal Register of Legislation for in-force Commonwealth Acts whose name or
+    body text cites `act_name` (using FRL's `text("...",nameandtext)` criteria, paginated
+    with `$count`, `$orderby=id`, `$top`, `$skip`). Explicitly states what the search cannot cover.
+    """
+    escaped = act_name.replace('"', "").strip()
+    crit = f'and(status(InForce),collection(Act),text("{escaped}",nameandtext))'
+    enc_crit = urllib.parse.quote(crit, safe="(),'")
+    base_url = f"{FRL_API_BASE}/titles/search(criteria='{enc_crit}')"
+    raw_items, total_count = _frl_paginate(base_url, page_size=page_size, max_pages=max_pages)
+
+    acts: list[dict] = []
+    for item in raw_items:
+        tid = item.get("id")
+        if not tid or (exclude_title_id and tid == exclude_title_id):
+            continue
+        if (item.get("name") or "").strip().lower() == act_name.strip().lower():
+            continue
+        acts.append(
+            {
+                "id": tid,
+                "name": item.get("name"),
+                "status": item.get("status"),
+                "is_principal": item.get("isPrincipal"),
+            }
+        )
+
+    acts.sort(key=lambda x: (x["name"] or "", x["id"] or ""))
+    return {
+        "act_name": act_name,
+        "exclude_title_id": exclude_title_id,
+        "total_matches_reported": total_count,
+        "referencing_act_count": len(acts),
+        "referencing_acts": acts,
+        "gaps": [
+            (
+                "FRL `nameandtext` search covers in-force Commonwealth Acts citing the exact "
+                f"title '{act_name}'. It cannot cover State/Territory Acts, Commonwealth Acts "
+                "citing an earlier/former title or abbreviation, or uncommenced Bills not yet registered."
             )
         ],
     }
@@ -215,16 +339,36 @@ def sha256_file(path: Path) -> str:
 
 
 def extract_docx_text(docx_path: Path) -> str:
-    """Extract paragraph plain text from a .docx file deterministically."""
+    """
+    Extract paragraph plain text from a .docx file deterministically.
+    Preserves Word non-breaking hyphens (`w:noBreakHyphen` -> '-'), tabs (`w:tab` -> '\\t'),
+    and line breaks (`w:br` -> '\\n') so hyphenated section numbers (e.g. ITAA 1997 s 6-5,
+    1-155, 11-55) and TOC tab-separated page numbers are never corrupted.
+    """
     with zipfile.ZipFile(docx_path) as zf:
         xml_bytes = zf.read("word/document.xml")
     root = ET.fromstring(xml_bytes)
-    ns = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+    w_ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    tag_p = f"{w_ns}p"
+    tag_t = f"{w_ns}t"
+    tag_nbh = f"{w_ns}noBreakHyphen"
+    tag_tab = f"{w_ns}tab"
+    tag_br = f"{w_ns}br"
+
     lines: list[str] = []
-    for p in root.findall(".//w:p", ns):
-        texts = [t.text for t in p.findall(".//w:t", ns) if t.text]
-        if texts:
-            lines.append("".join(texts))
+    for p in root.iter(tag_p):
+        parts: list[str] = []
+        for elem in p.iter():
+            if elem.tag == tag_t and elem.text:
+                parts.append(elem.text)
+            elif elem.tag == tag_nbh:
+                parts.append("-")
+            elif elem.tag == tag_tab:
+                parts.append("\t")
+            elif elem.tag == tag_br:
+                parts.append("\n")
+        if parts:
+            lines.append("".join(parts))
     return "\n".join(lines) + "\n"
 
 
@@ -426,10 +570,12 @@ def check_complete_volumes(
     expected_volumes_by_register_id: dict[str, int] | None = None,
 ) -> list[str]:
     """
-    Verify that for every multi-volume Act cited by a package, ALL volumes (`1..total_volumes`)
-    are present in `manifest_sources` and included in `cited_source_ids`.
-    Never hardcodes a volume count: uses `total_volumes` recorded from the Register (or
-    `expected_volumes_by_register_id` when supplied by a live check/test).
+    Verify that for every Commonwealth Act cited by a package:
+      1. Its Register-verified `total_volumes` is known (fail if unknown so partial
+         legacy manifests such as 2-of-4 CCA volumes can never slip through).
+      2. If `total_volumes > 1`, ALL volumes (`1..total_volumes`) are present in
+         `manifest_sources` and included in `cited_source_ids`.
+    Never hardcodes a volume count.
     """
     by_id = {s["id"]: s for s in manifest_sources if "id" in s}
     cited_set = set(cited_source_ids)
@@ -441,31 +587,30 @@ def check_complete_volumes(
 
     errors: list[str] = []
     for rid, recs in sorted(by_reg.items()):
-        # Determine total expected volumes from metadata or Register lookup map
-        recorded_totals = [int(r["total_volumes"]) for r in recs if r.get("total_volumes") is not None]
-        # Also inspect any other manifest entries with the same register_id
+        is_cth_act = rid.upper().startswith("C") and any(
+            (r.get("jurisdiction") or "cth") == "cth" for r in recs
+        )
         all_reg_recs = [s for s in manifest_sources if s.get("register_id") == rid]
-        for r in all_reg_recs:
-            if r.get("total_volumes") is not None:
-                recorded_totals.append(int(r["total_volumes"]))
+        recorded_totals = [
+            int(r["total_volumes"])
+            for r in all_reg_recs
+            if r.get("total_volumes") is not None
+        ]
 
         expected = (expected_volumes_by_register_id or {}).get(rid)
         if expected is None and recorded_totals:
             expected = max(recorded_totals)
-        if expected is None:
-            # Infer from explicit volumeNumber=N in source_url if multiple volumes exist in manifest
-            inferred_vols: set[int] = set()
-            for r in all_reg_recs:
-                if r.get("volume_number") is not None:
-                    inferred_vols.add(int(r["volume_number"]))
-                else:
-                    m = re.search(r"volumeNumber=(\d+)", str(r.get("source_url") or ""))
-                    if m and int(m.group(1)) > 0:
-                        inferred_vols.add(int(m.group(1)))
-            if len(inferred_vols) > 1:
-                expected = max(inferred_vols)
 
-        if not expected or expected <= 1:
+        if expected is None:
+            if is_cth_act:
+                errors.append(
+                    f"Commonwealth Act {rid} is missing Register-verified `total_volumes` metadata "
+                    f"(cited sources: {sorted(r['id'] for r in recs)}); re-fetch with `law_tools.py fetch-act` "
+                    "so missing volumes cannot go undetected."
+                )
+            continue
+
+        if expected <= 1:
             continue
 
         loaded_vols: set[int] = set()
@@ -492,14 +637,16 @@ def check_complete_volumes(
 # ============================================================================
 # 2. SECTION SPLITTING & CROSS-REFERENCE MAP
 # ============================================================================
+SECTION_NUM_TOKEN = r"\d+(?:-\d+)?[A-Z]{0,4}"
+
 SECTION_HEADING_PATTERNS = (
-    re.compile(r"^(\d+[A-Z]{0,4})  ([A-Z].*)$"),
-    re.compile(r"^Section\s+(\d+[A-Z]{0,4})[\s:\u2014\-]+([A-Z].*)$"),
-    re.compile(r"^(\d+[A-Z]{0,4})\.\s+([A-Z].*)$"),
+    re.compile(rf"^({SECTION_NUM_TOKEN})(?:\t|  +)([A-Z].*)$"),
+    re.compile(rf"^Section\s+({SECTION_NUM_TOKEN})[\s:\u2014\-]+([A-Z].*)$"),
+    re.compile(rf"^({SECTION_NUM_TOKEN})\.\s+([A-Z].*)$"),
 )
 
 XREF_PATTERN = re.compile(
-    r"\b(?:section|subsection|paragraph|subparagraph|sections)\s+(\d+[A-Z]{0,4})(?:\b|\()",
+    rf"\b(?:section|subsection|paragraph|subparagraph|sections)\s+({SECTION_NUM_TOKEN})(?:\b|\()",
     re.I,
 )
 
@@ -614,8 +761,118 @@ def build_xref_map(
 # 2B. FULL-LAW MULTI-VOLUME INDEXER
 # ============================================================================
 STRUCTURAL_HEADING_RE = re.compile(
-    r"^(Chapter|Part|Division|Schedule)\s+([0-9A-Z]+(?:\.[0-9A-Z]+)?)\s*[\u2014\u2013\-:]\s*(.+)$"
+    r"^(Chapter|Part|Division|Subdivision|Schedule)\s+([0-9A-Z]+(?:[.\-][0-9A-Z]+)*)\s*[\u2014\u2013\-:]\s*(.+)$"
 )
+TOC_START_RE = re.compile(r"^(?:Contents|Table of [Pp]rovisions)\s*$")
+TOC_PAGE_SUFFIX_RE = re.compile(r"(?:\t\d+\s*$|[a-z\)”\"']\d+\s*$)")
+BODY_START_RE = re.compile(r"^(?:An Act\b|The Parliament of Australia enacts\b)", re.I)
+
+HIERARCHY_RANK = {
+    "Schedule": 0,
+    "Chapter": 1,
+    "Part": 2,
+    "Division": 3,
+    "Subdivision": 4,
+}
+
+
+def _find_body_start_line(lines: list[str]) -> int:
+    """
+    Return the 1-based line number where the statutory body begins, skipping any
+    Table of Contents (`Contents` / `Table of provisions`) at the front of a volume.
+    """
+    toc_start: int | None = None
+    for idx, raw in enumerate(lines, 1):
+        norm = raw.replace("\u00a0", " ").strip()
+        if toc_start is None:
+            if TOC_START_RE.match(norm):
+                toc_start = idx
+            elif idx > 150:
+                break
+            continue
+        if BODY_START_RE.match(norm):
+            return idx
+        # First real structural heading or section heading without a TOC page-number suffix
+        if not TOC_PAGE_SUFFIX_RE.search(raw.replace("\u00a0", " ")):
+            if STRUCTURAL_HEADING_RE.match(norm) or _match_section_heading(raw.replace("\u00a0", " ")):
+                return idx
+    return 1
+
+
+def _build_hierarchy_unit_key(volume_id: str, stack: list[tuple[int, str]], start_line: int) -> str:
+    path = "/".join(label for _, label in stack)
+    return f"{volume_id}:{path}@L{start_line}"
+
+
+def _extract_structural_units(volume_id: str, text: str) -> tuple[list[dict], int]:
+    lines = text.splitlines()
+    body_start = _find_body_start_line(lines)
+    units: list[dict] = []
+    stack: list[tuple[int, str]] = []
+    for idx in range(body_start, len(lines) + 1):
+        raw = lines[idx - 1].replace("\u00a0", " ")
+        norm = raw.strip()
+        if TOC_PAGE_SUFFIX_RE.search(raw):
+            continue
+        m = STRUCTURAL_HEADING_RE.match(norm)
+        if m:
+            kind, uid, title = m.group(1), m.group(2), m.group(3).strip()
+            rank = HIERARCHY_RANK[kind]
+            stack = [(r, lbl) for r, lbl in stack if r < rank]
+            stack.append((rank, f"{kind} {uid}"))
+            unit_key = _build_hierarchy_unit_key(volume_id, stack, idx)
+            units.append(
+                {
+                    "volume": volume_id,
+                    "kind": kind,
+                    "id": uid,
+                    "title": title,
+                    "path": "/".join(lbl for _, lbl in stack),
+                    "unit_key": unit_key,
+                    "start_line": idx,
+                    "end_line": len(lines),
+                }
+            )
+    for i in range(len(units) - 1):
+        units[i]["end_line"] = units[i + 1]["start_line"] - 1
+    return units, body_start
+
+
+def _extract_all_section_occurrences(volume_id: str, text: str, body_start: int = 1) -> list[dict]:
+    """Extract ALL body section occurrences (skipping TOC; preserving Schedule duplicates)."""
+    lines = text.splitlines()
+    occurrences: list[dict] = []
+    stack: list[tuple[int, str]] = []
+    cur_unit = f"{volume_id}:Body@L{body_start}"
+    for idx in range(body_start, len(lines) + 1):
+        raw = lines[idx - 1].replace("\u00a0", " ")
+        norm = raw.strip()
+        if TOC_PAGE_SUFFIX_RE.search(raw):
+            continue
+        sm = STRUCTURAL_HEADING_RE.match(norm)
+        if sm:
+            kind, uid = sm.group(1), sm.group(2)
+            rank = HIERARCHY_RANK[kind]
+            stack = [(r, lbl) for r, lbl in stack if r < rank]
+            stack.append((rank, f"{kind} {uid}"))
+            cur_unit = _build_hierarchy_unit_key(volume_id, stack, idx)
+            continue
+        hm = _match_section_heading(raw)
+        if hm:
+            occurrences.append(
+                {
+                    "volume": volume_id,
+                    "unit_key": cur_unit,
+                    "section": hm[0],
+                    "heading": hm[1],
+                    "start_line": idx,
+                    "end_line": len(lines),
+                }
+            )
+    for i in range(len(occurrences) - 1):
+        occurrences[i]["end_line"] = occurrences[i + 1]["start_line"] - 1
+    return occurrences
+
 
 MANDATORY_SECTION_RULES: list[tuple[str, re.Pattern[str]]] = [
     ("definitions", re.compile(r"\b(?:definitions?|interpretation|dictionary|meaning of)\b", re.I)),
@@ -645,56 +902,8 @@ STATE_AGREEMENT_RE = re.compile(
     re.I,
 )
 
-
-def _extract_structural_units(volume_id: str, text: str) -> list[dict]:
-    lines = text.splitlines()
-    units: list[dict] = []
-    for idx, raw in enumerate(lines, 1):
-        norm = raw.replace("\u00a0", " ").strip()
-        m = STRUCTURAL_HEADING_RE.match(norm)
-        if m:
-            units.append(
-                {
-                    "volume": volume_id,
-                    "kind": m.group(1),
-                    "id": m.group(2),
-                    "title": m.group(3).strip(),
-                    "unit_key": f"{volume_id}:{m.group(1)} {m.group(2)}",
-                    "start_line": idx,
-                    "end_line": len(lines),
-                }
-            )
-    for i in range(len(units) - 1):
-        units[i]["end_line"] = units[i + 1]["start_line"] - 1
-    return units
-
-
-def _extract_all_section_occurrences(volume_id: str, text: str) -> list[dict]:
-    """Extract ALL section occurrences (including duplicates in Schedules within the same volume)."""
-    lines = text.splitlines()
-    occurrences: list[dict] = []
-    cur_unit = f"{volume_id}:Body"
-    for idx, raw in enumerate(lines, 1):
-        norm = raw.replace("\u00a0", " ").strip()
-        sm = STRUCTURAL_HEADING_RE.match(norm)
-        if sm:
-            cur_unit = f"{volume_id}:{sm.group(1)} {sm.group(2)}"
-            continue
-        hm = _match_section_heading(raw)
-        if hm:
-            occurrences.append(
-                {
-                    "volume": volume_id,
-                    "unit_key": cur_unit,
-                    "section": hm[0],
-                    "heading": hm[1],
-                    "start_line": idx,
-                    "end_line": len(lines),
-                }
-            )
-    for i in range(len(occurrences) - 1):
-        occurrences[i]["end_line"] = occurrences[i + 1]["start_line"] - 1
-    return occurrences
+STATE_HIT_CAP = 100
+FOCUS_HIT_CAP = 200
 
 
 def build_law_index(
@@ -704,18 +913,23 @@ def build_law_index(
     focus_terms: list[str] | None = None,
     target_sections: list[str] | None = None,
     instruments: dict | None = None,
+    referencing_acts: dict | None = None,
     declared_gaps: list[str] | None = None,
 ) -> dict:
     """
-    Build a complete multi-volume index of an Act so nothing in scope goes unread:
-      - `structure`: all Chapter/Part/Division/Schedule units across every volume;
+    Build a complete multi-volume index of an Act (skipping Tables of Contents):
+      - `structure`: all Chapter/Part/Division/Subdivision/Schedule units keyed by full
+        hierarchical path + start line (`vol:Path@L123`) so repeated Division/Subdivision
+        names never collide;
       - `mandatory_read_sections`: Definitions, Application/Objects, and Transitional
-        provisions ALWAYS included even with zero search hits;
+        provisions ALWAYS selected even with zero search hits;
       - `duplicate_sections`: section numbers appearing in more than one volume or Schedule;
-      - `external_act_references`: other Acts cited across all volumes;
+      - `external_act_references`: other Acts cited inside this Act;
+      - `referencing_acts`: other Commonwealth Acts citing this Act on FRL (when supplied);
       - `state_agreement_references`: intergovernmental / State-consent / application-law hits;
       - `focus_hits`: sections and units matching `focus_terms` or referencing `target_sections`;
-      - `unread_units`: explicit list of structural units NOT in mandatory reads or focus hits;
+      - `truncation`: explicit capped/kept/total counts whenever hit caps cut results off;
+      - `not_selected_units`: every structural unit NOT selected by mandatory reads or focus hits;
       - `gaps`: explicit list of declared scope/register gaps.
     """
     if not volume_texts:
@@ -727,10 +941,12 @@ def build_law_index(
     sec_by_num: dict[str, list[dict]] = {}
     ext_acts: dict[str, dict] = {}
     state_hits: list[dict] = []
+    total_state_hits = 0
     mandatory_sections: list[dict] = []
     mandatory_unit_keys: set[str] = set()
     focus_unit_keys: set[str] = set()
     focus_hits: list[dict] = []
+    total_focus_hits = 0
 
     norm_self = (act_name or "").strip().lower()
     term_pats = [(t, re.compile(re.escape(t), re.I)) for t in (focus_terms or []) if t.strip()]
@@ -742,14 +958,15 @@ def build_law_index(
 
     for vol_id, text in volume_texts:
         lines = text.splitlines()
-        units = _extract_structural_units(vol_id, text)
-        occs = _extract_all_section_occurrences(vol_id, text)
+        units, body_start = _extract_structural_units(vol_id, text)
+        occs = _extract_all_section_occurrences(vol_id, text, body_start=body_start)
         all_units.extend(units)
         all_occs.extend(occs)
         vol_summaries.append(
             {
                 "volume": vol_id,
                 "line_count": len(lines),
+                "body_start_line": body_start,
                 "section_count": len(occs),
                 "structural_unit_count": len(units),
             }
@@ -757,7 +974,7 @@ def build_law_index(
 
         # Mark structural units whose own heading is mandatory (e.g. Transitional / Interpretation Schedule)
         for u in units:
-            for category, pat in MANDATORY_SECTION_RULES:
+            for _, pat in MANDATORY_SECTION_RULES:
                 if pat.search(u["title"]):
                     mandatory_unit_keys.add(u["unit_key"])
 
@@ -778,25 +995,35 @@ def build_law_index(
                 )
             if occ["section"] in target_set:
                 focus_unit_keys.add(occ["unit_key"])
-                focus_hits.append(
-                    {
-                        "volume": vol_id,
-                        "unit_key": occ["unit_key"],
-                        "section": occ["section"],
-                        "heading": occ["heading"],
-                        "line": occ["start_line"],
-                        "reason": "target_section",
-                    }
-                )
+                total_focus_hits += 1
+                if len(focus_hits) < FOCUS_HIT_CAP:
+                    focus_hits.append(
+                        {
+                            "volume": vol_id,
+                            "unit_key": occ["unit_key"],
+                            "section": occ["section"],
+                            "heading": occ["heading"],
+                            "line": occ["start_line"],
+                            "reason": "target_section",
+                        }
+                    )
 
-        # Line-level scan across the entire volume for external Acts, State agreements, focus terms & target refs
-        cur_unit = f"{vol_id}:Body"
+        # Body line-level scan (skipping TOC) with exact full-path unit keys
+        stack: list[tuple[int, str]] = []
+        cur_unit = f"{vol_id}:Body@L{body_start}"
         cur_sec = "FrontMatter"
-        for idx, raw in enumerate(lines, 1):
-            norm = raw.replace("\u00a0", " ").strip()
+        for idx in range(body_start, len(lines) + 1):
+            raw = lines[idx - 1].replace("\u00a0", " ")
+            norm = raw.strip()
+            if TOC_PAGE_SUFFIX_RE.search(raw):
+                continue
             sm = STRUCTURAL_HEADING_RE.match(norm)
             if sm:
-                cur_unit = f"{vol_id}:{sm.group(1)} {sm.group(2)}"
+                kind, uid = sm.group(1), sm.group(2)
+                rank = HIERARCHY_RANK[kind]
+                stack = [(r, lbl) for r, lbl in stack if r < rank]
+                stack.append((rank, f"{kind} {uid}"))
+                cur_unit = _build_hierarchy_unit_key(vol_id, stack, idx)
             hm = _match_section_heading(raw)
             if hm:
                 cur_sec = hm[0]
@@ -814,16 +1041,19 @@ def build_law_index(
                 if len(rec["sample_lines"]) < 5:
                     rec["sample_lines"].append({"volume": vol_id, "section": cur_sec, "line": idx})
 
-            if STATE_AGREEMENT_RE.search(norm) and len(state_hits) < 100:
-                state_hits.append(
-                    {"volume": vol_id, "unit_key": cur_unit, "section": cur_sec, "line": idx, "snippet": norm[:140]}
-                )
+            if STATE_AGREEMENT_RE.search(norm):
+                total_state_hits += 1
+                if len(state_hits) < STATE_HIT_CAP:
+                    state_hits.append(
+                        {"volume": vol_id, "unit_key": cur_unit, "section": cur_sec, "line": idx, "snippet": norm[:140]}
+                    )
 
             if term_pats or target_ref_pats:
                 for term, pat in term_pats:
                     if pat.search(norm):
                         focus_unit_keys.add(cur_unit)
-                        if len(focus_hits) < 200:
+                        total_focus_hits += 1
+                        if len(focus_hits) < FOCUS_HIT_CAP:
                             focus_hits.append(
                                 {
                                     "volume": vol_id,
@@ -838,7 +1068,8 @@ def build_law_index(
                 for tsec, pat in target_ref_pats:
                     if cur_sec != tsec and pat.search(norm):
                         focus_unit_keys.add(cur_unit)
-                        if len(focus_hits) < 200:
+                        total_focus_hits += 1
+                        if len(focus_hits) < FOCUS_HIT_CAP:
                             focus_hits.append(
                                 {
                                     "volume": vol_id,
@@ -878,30 +1109,48 @@ def build_law_index(
         for rec in sorted(ext_acts.values(), key=lambda r: (-r["hit_count"], r["act_name"]))
     ]
 
-    read_unit_keys = mandatory_unit_keys | focus_unit_keys
-    unread_units = [
+    selected_unit_keys = mandatory_unit_keys | focus_unit_keys
+    not_selected_units = [
         {
             "volume": u["volume"],
             "kind": u["kind"],
             "id": u["id"],
             "title": u["title"],
+            "path": u["path"],
             "unit_key": u["unit_key"],
             "start_line": u["start_line"],
             "end_line": u["end_line"],
         }
         for u in all_units
-        if u["unit_key"] not in read_unit_keys
+        if u["unit_key"] not in selected_unit_keys
     ]
+
+    truncation = {
+        "state_agreement_references": {
+            "capped": total_state_hits > STATE_HIT_CAP,
+            "kept": len(state_hits),
+            "total": total_state_hits,
+            "cap": STATE_HIT_CAP,
+        },
+        "focus_hits": {
+            "capped": total_focus_hits > FOCUS_HIT_CAP,
+            "kept": len(focus_hits),
+            "total": total_focus_hits,
+            "cap": FOCUS_HIT_CAP,
+        },
+    }
 
     gaps = list(declared_gaps or [])
     if instruments is None:
         gaps.append("Subordinate legislative instruments were not attached to this index; run `law_tools.py instruments`.")
     elif instruments.get("gaps"):
         gaps.extend(instruments["gaps"])
-    gaps.append(
-        "External Acts referencing this Act are only discoverable where cited inside this Act; "
-        "outbound references from other Commonwealth or State Acts require separate Register search."
-    )
+    if referencing_acts is None:
+        gaps.append(
+            "Other Commonwealth Acts citing this Act were not searched; run `law_tools.py referencing-acts`."
+        )
+    elif referencing_acts.get("gaps"):
+        gaps.extend(referencing_acts["gaps"])
 
     return {
         "act_name": act_name,
@@ -911,10 +1160,12 @@ def build_law_index(
         "mandatory_read_sections": mandatory_sections,
         "duplicate_sections": duplicate_sections,
         "external_act_references": external_act_list,
+        "referencing_acts": referencing_acts,
         "state_agreement_references": state_hits,
         "focus_hits": focus_hits,
+        "truncation": truncation,
         "instruments": instruments,
-        "unread_units": unread_units,
+        "not_selected_units": not_selected_units,
         "gaps": gaps,
     }
 
@@ -1127,19 +1378,26 @@ def main() -> int:
     p_fetch_act.add_argument("--next-expected-release", required=True)
     p_fetch_act.add_argument("--max-age-months", default=24.0, type=float)
 
-    p_inst = sub.add_parser("instruments", help="Discover in-force legislative instruments authorised by a Cth Act")
+    p_inst = sub.add_parser("instruments", help="Discover in-force legislative & notifiable instruments authorised by a Cth Act")
     p_inst.add_argument("--register-id", required=True)
     p_inst.add_argument("--title-id", default=None)
     p_inst.add_argument("--act-name", default=None)
     p_inst.add_argument("--provisions", nargs="*", default=None, help="Optional section/part tokens to flag")
+    p_inst.add_argument("--refresh-cache", action="store_true")
     p_inst.add_argument("--out", type=Path, default=None)
 
-    p_idx = sub.add_parser("index", help="Build a full multi-volume law index (mandatory reads, duplicates, unread units)")
+    p_ref = sub.add_parser("referencing-acts", help="Search FRL for other in-force Cth Acts citing this Act")
+    p_ref.add_argument("--act-name", required=True)
+    p_ref.add_argument("--exclude-title-id", default=None)
+    p_ref.add_argument("--out", type=Path, default=None)
+
+    p_idx = sub.add_parser("index", help="Build a full multi-volume law index (mandatory reads, duplicates, not-selected units)")
     p_idx.add_argument("vol_paths", nargs="+", type=Path, help="Extracted text files for every volume of the Act")
     p_idx.add_argument("--act-name", default=None)
     p_idx.add_argument("--terms", nargs="*", default=None)
     p_idx.add_argument("--targets", nargs="*", default=None)
     p_idx.add_argument("--instruments", type=Path, default=None, help="Optional JSON from `law_tools.py instruments`")
+    p_idx.add_argument("--referencing-acts", type=Path, default=None, help="Optional JSON from `law_tools.py referencing-acts`")
     p_idx.add_argument("--out", type=Path, default=None)
 
     p_split = sub.add_parser("split", help="Split an extracted Act text into sections")
@@ -1200,7 +1458,16 @@ def main() -> int:
             title_id=args.title_id,
             act_name=args.act_name,
             provision_filters=args.provisions,
+            refresh_cache=args.refresh_cache,
         )
+        out = json.dumps(res, indent=2)
+        if args.out:
+            args.out.write_text(out + "\n", encoding="utf-8")
+        else:
+            print(out)
+        return 0
+    if args.cmd == "referencing-acts":
+        res = discover_referencing_acts(args.act_name, exclude_title_id=args.exclude_title_id)
         out = json.dumps(res, indent=2)
         if args.out:
             args.out.write_text(out + "\n", encoding="utf-8")
@@ -1210,12 +1477,14 @@ def main() -> int:
     if args.cmd == "index":
         vols = [(p.stem, p.read_text(encoding="utf-8")) for p in args.vol_paths]
         inst_data = json.loads(args.instruments.read_text(encoding="utf-8")) if args.instruments else None
+        ref_data = json.loads(args.referencing_acts.read_text(encoding="utf-8")) if args.referencing_acts else None
         res = build_law_index(
             vols,
             act_name=args.act_name,
             focus_terms=args.terms,
             target_sections=args.targets,
             instruments=inst_data,
+            referencing_acts=ref_data,
         )
         out = json.dumps(res, indent=2)
         if args.out:
