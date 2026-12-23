@@ -400,7 +400,13 @@ def audit_collisions(
 # ============================================================================
 # 4. PACKAGE SKELETON GENERATOR
 # ============================================================================
-def create_package_skeleton(pkg_name: str, *, root: Path = ROOT, force: bool = False) -> Path:
+def create_package_skeleton(
+    pkg_name: str,
+    *,
+    root: Path = ROOT,
+    force: bool = False,
+    prompt: str | None = None,
+) -> Path:
     """Create an empty `packages/<pkg_name>/` skeleton ready for the 6-stage workflow."""
     if not re.match(r"^[a-z][a-z0-9_]*$", pkg_name):
         raise ValueError(f"Invalid package name '{pkg_name}' (use lowercase snake_case)")
@@ -431,6 +437,11 @@ def create_package_skeleton(pkg_name: str, *, root: Path = ROOT, force: bool = F
     (pkg_dir / "model.py").write_text(
         f'"""Runner for `packages/{pkg_name}` composing `core/templates/` and `core/blocks/`."""\n\n'
         "from __future__ import annotations\n",
+        encoding="utf-8",
+    )
+    prompt_body = prompt.strip() if prompt else "<!-- Optional: record the verbatim user / /goal prompt that launched this package. -->"
+    (pkg_dir / "prompt.md").write_text(
+        f"# Launch Prompt — {pkg_name}\n\n{prompt_body}\n",
         encoding="utf-8",
     )
     return pkg_dir
@@ -470,6 +481,7 @@ def main() -> int:
     p_skel = sub.add_parser("skeleton", help="Create an empty packages/<x>/ skeleton")
     p_skel.add_argument("pkg_name")
     p_skel.add_argument("--force", action="store_true")
+    p_skel.add_argument("--prompt", default=None, help="Optional verbatim launch prompt to record in packages/<x>/prompt.md")
 
     args = ap.parse_args()
     if args.cmd == "fetch":
@@ -510,7 +522,7 @@ def main() -> int:
             print(out)
         return 0
     if args.cmd == "skeleton":
-        p = create_package_skeleton(args.pkg_name, force=args.force)
+        p = create_package_skeleton(args.pkg_name, force=args.force, prompt=args.prompt)
         print(f"Created package skeleton at {p}")
         return 0
     return 1
