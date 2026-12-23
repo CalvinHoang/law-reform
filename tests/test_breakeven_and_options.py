@@ -167,6 +167,18 @@ def test_two_tier_results_seeded_failures():
     errs3 = check_two_tier_results(bad, require=True)
     assert any("explicit harm or breakeven accounting" in e for e in errs3)
 
+    # Seeded failure 4 (Item 8): scenario_or_breakeven left out completely
+    bad4 = _sample_two_tier_results()
+    del bad4["economic_impact"]["scenario_or_breakeven"]
+    errs4 = check_two_tier_results(bad4, require=True)
+    assert any("scenario_or_breakeven is required" in e for e in errs4)
+
+    # Seeded failure 5 (Item 8): identified_floor described as "worst case"
+    bad5 = _sample_two_tier_results()
+    bad5["economic_impact"]["identified_floor"]["label"] = "Worst-case floor for the reform"
+    errs5 = check_two_tier_results(bad5, require=True)
+    assert any("worst case" in e for e in errs5)
+
 
 # ============================================================================
 # 3. Gate 19 — Symmetric options matrix (spending & regulatory laws)
@@ -268,3 +280,55 @@ def test_options_matrix_seeded_failures(tmp_path: Path):
     (p4 / "options.json").write_text(json.dumps(_build_options_payload("regulatory", "keep")), encoding="utf-8")
     errs4 = check_options_matrix(p4, mechanisms=[{"id": "m_rogue", "part_id": "core_regime"}])
     assert any("selected 'keep'" in e for e in errs4)
+
+    # 5. Item 9: Mechanism missing part_id fails
+    errs5 = check_options_matrix(p4, mechanisms=[{"id": "m_no_part_id"}])
+    assert any("missing required `part_id`" in e for e in errs5)
+
+    # 6. Item 9: whole_scheme_redesign.selected=true while all parts select keep
+    p6 = tmp_path / "contradict_wsr"
+    p6.mkdir()
+    bad6 = _build_options_payload("regulatory", "keep")
+    bad6["whole_scheme_redesign"]["selected"] = True
+    (p6 / "options.json").write_text(json.dumps(bad6), encoding="utf-8")
+    assert any("contradiction" in e for e in check_options_matrix(p6))
+
+    # 7. Item 7: Typed $999B floor fails against calculated options_computed.json
+    p7 = tmp_path / "typed_999b"
+    p7.mkdir()
+    bad7 = _build_options_payload("regulatory", "repeal")
+    bad7["parts"][0]["options"]["repeal"]["identified_floor_npv_7pct_b"] = 999.0
+    (p7 / "options.json").write_text(json.dumps(bad7), encoding="utf-8")
+    computed7 = {
+        "parts": {
+            "core_regime": {
+                "keep": {"identified_floor_npv_7pct_b": 0.0, "inputs_used": ["oia_r_central"]},
+                "narrow": {"identified_floor_npv_7pct_b": 0.12, "inputs_used": ["oia_r_central"]},
+                "repeal": {"identified_floor_npv_7pct_b": 0.20, "inputs_used": ["oia_r_central"]},
+            }
+        },
+        "whole_scheme_redesign": {"identified_floor_npv_7pct_b": 0.25, "inputs_used": ["oia_r_central"]},
+    }
+    (p7 / "options_computed.json").write_text(json.dumps(computed7), encoding="utf-8")
+    assert any("999.0" in e and "calculated value" in e for e in check_options_matrix(p7))
+
+    # 8. Item 7: Winning option at -$500B with no breakeven/upside justification fails
+    p8 = tmp_path / "neg_500b"
+    p8.mkdir()
+    bad8 = _build_options_payload("regulatory", "repeal")
+    bad8["parts"][0]["options"]["repeal"]["identified_floor_npv_7pct_b"] = -500.0
+    bad8["parts"][0]["options"]["repeal"]["scenario_or_breakeven"] = {"note": "no breakeven"}
+    (p8 / "options.json").write_text(json.dumps(bad8), encoding="utf-8")
+    assert any("-500.0" in e and "upside_justification" in e for e in check_options_matrix(p8))
+
+    # 9. Item 10: Part in law_index.json neither compared nor listed in uncompared_parts fails
+    p9 = tmp_path / "missing_part_coverage"
+    p9.mkdir()
+    (p9 / "options.json").write_text(json.dumps(_build_options_payload("regulatory", "repeal")), encoding="utf-8")
+    (p9 / "law_index.json").write_text(
+        json.dumps({"structure": [{"kind": "Part", "id": "IV"}, {"kind": "Part", "id": "V"}]}),
+        encoding="utf-8",
+    )
+    errs9 = check_options_matrix(p9)
+    assert any("'Part IV'" in e and "uncompared_parts" in e for e in errs9)
+    assert any("'Part V'" in e and "uncompared_parts" in e for e in errs9)

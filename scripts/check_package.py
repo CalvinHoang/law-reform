@@ -275,16 +275,18 @@ def check_package(
     # Gate 9 (Bill / EM rendered from templates; no typed figures; fresh)
     errors.extend(check_package_docs(pkg_name, root=root))
 
-    # Gates 11-13 & 18-19 (timeline from commencement; additionality against booked measures;
-    # idea attrition; two-tier results 0%-unsourced floor; symmetric options matrix)
-    has_options = (pkg_dir / "options.json").exists()
+    # Gates 11-13 & 18-20 (timeline from commencement; additionality against booked measures;
+    # two-tier results 0%-unsourced floor; symmetric options matrix; pre-drafting blind critic).
+    # Item 6: Required for every non-legacy package outside LEGACY_PRE_UPGRADE_PACKAGES.
+    require_upgraded = pkg_name not in LEGACY_PRE_UPGRADE_PACKAGES
+    if require_upgraded and not (pkg_dir / "law_index.json").exists():
+        errors.append("[Gate 6: full-law index] Missing law_index.json (required for every new package)")
     if results_data is not None:
         errors.extend(check_timeline(results_data))
         errors.extend(check_additionality(mechanisms, results_data, root))
-        errors.extend(check_two_tier_results(results_data, require=has_options))
-    if has_options:
-        errors.extend(check_options_matrix(pkg_dir, mechanisms, root))
-    errors.extend(check_critic_log(pkg_dir, require=has_options))
+        errors.extend(check_two_tier_results(results_data, require=require_upgraded))
+    errors.extend(check_options_matrix(pkg_dir, mechanisms, root, require=require_upgraded))
+    errors.extend(check_critic_log(pkg_dir, require=require_upgraded))
     attr_errs, attr_warn = check_idea_attrition(pkg_dir, mechanisms)
     errors.extend(attr_errs)
     for w in attr_warn:

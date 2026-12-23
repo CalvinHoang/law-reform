@@ -288,14 +288,17 @@ THIN_EVIDENCE_DROP_RE = re.compile(
 )
 
 
+WORST_CASE_LABEL_RE = re.compile(r"\b(?:worst[- ]case|lower bound on all harms)\b", re.I)
+
+
 def check_two_tier_results(results: dict, *, require: bool = False) -> list[str]:
     """
-    Enforce two-tier reporting in `results.json`:
+    Enforce two-tier reporting in `results.json` (Items 6, 8):
       - `economic_impact.identified_floor`: strictly 0% unsourced inputs (every input in
         `inputs_used` must come from sourced/conventions/structural/policy — NEVER an
-        `assumption()` carrying `no_source_reason`).
-      - `economic_impact.scenario_or_breakeven`: holds any unsourced productivity/wedge
-        or breakeven channel alongside explicit harm/breakeven accounting.
+        `assumption()` carrying `no_source_reason`), and must NOT be described as a "worst case".
+      - `economic_impact.scenario_or_breakeven`: REQUIRED alongside `identified_floor` (never
+        omitted) with explicit harm or breakeven accounting.
     """
     g = "[Gate 18: two-tier results]"
     econ = results.get("economic_impact") or {}
@@ -310,6 +313,14 @@ def check_two_tier_results(results: dict, *, require: bool = False) -> list[str]
 
     if not isinstance(floor.get("npv_real_7pct_b"), (int, float)):
         errs.append(f"{g} identified_floor.npv_real_7pct_b must be numeric")
+
+    for lbl_key in ("label", "description", "note"):
+        val = floor.get(lbl_key)
+        if isinstance(val, str) and WORST_CASE_LABEL_RE.search(val):
+            errs.append(
+                f"{g} identified_floor.{lbl_key} describes the floor as a worst case; "
+                "it covers sourced effects only, not all harms"
+            )
 
     unsourced_pct = floor.get("unsourced_share_pct", 0.0)
     if not isinstance(unsourced_pct, (int, float)) or float(unsourced_pct) > TOL:
@@ -339,24 +350,27 @@ def check_two_tier_results(results: dict, *, require: bool = False) -> list[str]
             elif name not in allowed_names:
                 errs.append(f"{g} identified_floor.inputs_used references unknown input '{name}'")
 
+    # Item 8: scenario_or_breakeven is REQUIRED alongside identified_floor (cannot be left out)
     scen = econ.get("scenario_or_breakeven")
-    if scen is not None:
-        if not isinstance(scen, (list, dict)) or not scen:
-            errs.append(f"{g} economic_impact.scenario_or_breakeven must be a non-empty list or dict when present")
-        else:
-            items = scen if isinstance(scen, list) else list(scen.values())
-            for idx, item in enumerate(items):
-                if not isinstance(item, dict):
-                    errs.append(f"{g} scenario_or_breakeven[{idx}] must be an object")
-                    continue
-                has_harm = any(
-                    k in item for k in ("harm_b", "harm_range_b", "breakeven_wedge_pct", "central_harm", "high_harm")
+    if not isinstance(scen, (list, dict)) or not scen:
+        errs.append(
+            f"{g} economic_impact.scenario_or_breakeven is required alongside identified_floor "
+            "(a repeal cannot show a sourced gain without explicit harm/breakeven accounting)"
+        )
+    else:
+        items = scen if isinstance(scen, list) else list(scen.values())
+        for idx, item in enumerate(items):
+            if not isinstance(item, dict):
+                errs.append(f"{g} scenario_or_breakeven[{idx}] must be an object")
+                continue
+            has_harm = any(
+                k in item for k in ("harm_b", "harm_range_b", "breakeven_wedge_pct", "central_harm", "high_harm")
+            )
+            if not has_harm:
+                errs.append(
+                    f"{g} scenario_or_breakeven[{idx}] must include explicit harm or breakeven accounting "
+                    "(e.g. harm_b, harm_range_b, or breakeven_wedge_pct)"
                 )
-                if not has_harm:
-                    errs.append(
-                        f"{g} scenario_or_breakeven[{idx}] must include explicit harm or breakeven accounting "
-                        "(e.g. harm_b, harm_range_b, or breakeven_wedge_pct)"
-                    )
     return errs
 
 
@@ -399,21 +413,26 @@ def check_options_matrix(
     pkg_dir: Path,
     mechanisms: list[dict] | None = None,
     root: Path | None = None,
+    *,
+    require: bool = False,
 ) -> list[str]:
     """
-    Validate `packages/<x>/options.json` when present:
-      - `regime_scope` maps annual spend or exposed base from a hashed source + booked measures;
-      - Every major part compares `keep`, `narrow`, and `repeal` symmetrically (including two-way
-        `durability` on every option, never dropping an option solely for thin evidence);
-      - One `whole_scheme_redesign` is evaluated on the same criteria;
-      - `package_coherence` confirms overlaps and conflicts were checked;
-      - If `mechanisms` declare `part_id`, every drafted mechanism must correspond to a non-`keep` winner.
+    Validate `packages/<x>/options.json` (Items 6, 7, 8, 9, 10):
+      - Required when `require=True` (every non-legacy package).
+      - `regime_scope.primary_base` is checked against its hashed source line via `check_sourced_figure`.
+      - Every part compares `keep`, `narrow`, and `repeal` symmetrically + one `whole_scheme_redesign`.
+      - Calculated figures: reconciles `options.json` against `options_computed.json` (when present or
+        required) and flags negative-floor winners that lack a breakeven/upside justification.
+      - Selection consistency: `whole_scheme_redesign.selected` must agree with part selections, and
+        every mechanism must declare `part_id` matching a non-`keep` winner.
+      - Part coverage: when `law_index.json` exists, every `Part` in `structure` must be either
+        compared in `options.json::parts` or listed in `uncompared_parts` with a reason.
     """
     opt_path = pkg_dir / "options.json"
-    if not opt_path.exists():
-        return []
-
     g = "[Gate 19: options]"
+    if not opt_path.exists():
+        return [f"{g} Missing options.json (required for every new package)"] if require else []
+
     data = json.loads(opt_path.read_text(encoding="utf-8"))
     errs: list[str] = []
 
@@ -428,13 +447,19 @@ def check_options_matrix(
             errs.append(f"{g} regime_scope.primary_base must specify label, numeric value_b, and source_id")
         elif root is not None:
             man = _manifest(root)
-            if man and pbase["source_id"] not in man:
-                errs.append(f"{g} regime_scope.primary_base.source_id '{pbase['source_id']}' not in sources/manifest.json")
+            if man:
+                if "quoted_figure" in pbase and "scale" in pbase and "line" in pbase:
+                    from scripts.ambition import check_sourced_figure
+
+                    errs.extend(check_sourced_figure(pbase, "regime_scope.primary_base", root))
+                elif pbase["source_id"] not in man:
+                    errs.append(f"{g} regime_scope.primary_base.source_id '{pbase['source_id']}' not in sources/manifest.json")
         if not isinstance(scope.get("booked_measures"), list):
             errs.append(f"{g} regime_scope.booked_measures must be a list")
 
     parts = data.get("parts")
     winners_by_part: dict[str, str] = {}
+    compared_index_parts: set[str] = set()
     if not isinstance(parts, list) or not parts:
         errs.append(f"{g} parts must be a non-empty list")
     else:
@@ -451,16 +476,81 @@ def check_options_matrix(
                 errs.append(f"{g} part '{pid}' has invalid selected_option {sel!r}")
             else:
                 winners_by_part[pid] = sel
+                # Item 7: negative-floor winner must explicitly justify positive expected growth via breakeven/upside
+                if sel in opts:
+                    sel_floor = opts[sel].get("identified_floor_npv_7pct_b")
+                    sel_scen = opts[sel].get("scenario_or_breakeven") or {}
+                    if isinstance(sel_floor, (int, float)) and sel_floor < 0:
+                        if not (
+                            sel_scen.get("within_benchmark") is True
+                            or isinstance(sel_scen.get("breakeven_wedge_pct"), (int, float))
+                            or isinstance(sel_scen.get("upside_justification"), str)
+                        ):
+                            errs.append(
+                                f"{g} part '{pid}' selected '{sel}' with negative identified_floor ({sel_floor}B) "
+                                "without a breakeven or explicit upside_justification in scenario_or_breakeven"
+                            )
             if not isinstance(p.get("selection_reason"), str) or len(p["selection_reason"].strip()) < 20:
                 errs.append(f"{g} part '{pid}' needs a selection_reason (>= 20 chars)")
+            for ip in (p.get("index_parts") or []):
+                compared_index_parts.add(str(ip))
+            compared_index_parts.add(str(pid))
 
     wsr = data.get("whole_scheme_redesign")
+    wsr_selected = False
     if not isinstance(wsr, dict):
         errs.append(f"{g} missing whole_scheme_redesign")
     else:
         errs.extend(_check_option_eval(wsr, "whole_scheme_redesign"))
         if not isinstance(wsr.get("selected"), bool):
             errs.append(f"{g} whole_scheme_redesign.selected must be a boolean")
+        else:
+            wsr_selected = wsr["selected"]
+
+    # Item 9: Selection consistency between whole_scheme_redesign.selected and parts
+    any_part_wsr = any(v == "whole_scheme_redesign" for v in winners_by_part.values())
+    if wsr_selected and not any_part_wsr:
+        errs.append(
+            f"{g} contradiction: whole_scheme_redesign.selected is true, but no part selected 'whole_scheme_redesign'"
+        )
+    if any_part_wsr and not wsr_selected:
+        errs.append(
+            f"{g} contradiction: at least one part selected 'whole_scheme_redesign', but whole_scheme_redesign.selected is false"
+        )
+
+    # Item 7: Reconcile typed figures against calculated options_computed.json
+    comp_path = pkg_dir / "options_computed.json"
+    if comp_path.exists():
+        from scripts.evaluate_options import reconcile_options_against_computed
+
+        errs.extend(reconcile_options_against_computed(data, json.loads(comp_path.read_text(encoding="utf-8"))))
+    elif require:
+        errs.append(
+            f"{g} Missing options_computed.json; run `python scripts/evaluate_options.py {pkg_dir.name}` "
+            "so option figures are calculated from config.py/model.py rather than typed"
+        )
+
+    # Item 10: Every Part in law_index.json must be compared or listed in uncompared_parts with a reason
+    idx_path = pkg_dir / "law_index.json"
+    if idx_path.exists():
+        idx_data = json.loads(idx_path.read_text(encoding="utf-8"))
+        uncomp_map: dict[str, str] = {}
+        for u in data.get("uncompared_parts") or []:
+            if isinstance(u, dict) and u.get("part"):
+                reason = str(u.get("reason") or "").strip()
+                if len(reason) < 10:
+                    errs.append(f"{g} uncompared_parts entry for '{u['part']}' needs a reason (>= 10 chars)")
+                else:
+                    uncomp_map[str(u["part"])] = reason
+        index_part_labels = sorted(
+            {f"Part {u['id']}" for u in (idx_data.get("structure") or []) if u.get("kind") == "Part" and u.get("id")}
+        )
+        for plabel in index_part_labels:
+            if plabel not in compared_index_parts and plabel not in uncomp_map:
+                errs.append(
+                    f"{g} '{plabel}' from law_index.json is neither compared in options.json::parts "
+                    "nor listed in options.json::uncompared_parts with a reason"
+                )
 
     coh = data.get("package_coherence")
     if not isinstance(coh, dict) or not coh.get("overlaps_checked") or not coh.get("conflicts_checked"):
@@ -468,17 +558,26 @@ def check_options_matrix(
     elif not isinstance(coh.get("summary"), str) or len(coh["summary"].strip()) < 20:
         errs.append(f"{g} package_coherence.summary is missing or too short")
 
+    # Item 9: Every mechanism must declare part_id matching a non-keep winner
     if mechanisms:
         for m in mechanisms:
             mpid = m.get("part_id")
-            if mpid is not None:
-                if mpid not in winners_by_part:
-                    errs.append(f"{g} mechanism '{m.get('id')}' references unknown part_id '{mpid}'")
-                elif winners_by_part[mpid] == "keep":
+            if not mpid:
+                errs.append(
+                    f"{g} mechanism '{m.get('id')}' is missing required `part_id` linking it to a non-keep winner in options.json"
+                )
+            elif mpid == "whole_scheme_redesign":
+                if not wsr_selected:
                     errs.append(
-                        f"{g} mechanism '{m.get('id')}' drafts changes for part '{mpid}', "
-                        "but options.json selected 'keep'"
+                        f"{g} mechanism '{m.get('id')}' targets whole_scheme_redesign, which is not selected"
                     )
+            elif mpid not in winners_by_part:
+                errs.append(f"{g} mechanism '{m.get('id')}' references unknown part_id '{mpid}'")
+            elif winners_by_part[mpid] == "keep":
+                errs.append(
+                    f"{g} mechanism '{m.get('id')}' drafts changes for part '{mpid}', "
+                    "but options.json selected 'keep'"
+                )
 
     return errs
 
