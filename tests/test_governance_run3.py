@@ -44,6 +44,7 @@ FROZEN_TEST_PATHS = (
     ROOT / "tests" / "test_governance_run3.py",
     ROOT / "tests" / "test_flows_to_gni.py",
     ROOT / "tests" / "test_blocks_run4.py",
+    ROOT / "tests" / "test_breakeven_and_options.py",
 )
 
 # Infrastructure exemption approved by Calvin (Run 3 revised, Step 1).
@@ -112,6 +113,9 @@ BLOCK_INVENTORY: dict[str, tuple[str, tuple[str, ...]]] = {
     "compute_growth_cap": ("core/blocks/structural_levers.py", ("test_structural_growth_cap_known_answer",)),
     "compute_boundary_shift": ("core/blocks/structural_levers.py", ("test_structural_boundary_shift_known_answer",)),
     "compute_price_setting": ("core/blocks/structural_levers.py", ("test_structural_price_setting_known_answer",)),
+    # Two-tier breakeven block (Commit 2)
+    "compute_breakeven": ("core/blocks/breakeven.py", ("test_breakeven_known_answer_and_properties",)),
+    "compute_breakeven_band": ("core/blocks/breakeven.py", ("test_breakeven_known_answer_and_properties",)),
 }
 
 
