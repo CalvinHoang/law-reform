@@ -29,8 +29,7 @@ Each package contains:
   - `core/blocks/` holds small, single-purpose economic building blocks (e.g. `harberger_dwl`, `rent_split`, `rationing_cost`, `pass_through`, `behavioural_ramp`, `compliance_cost`, `emtr_and_notches`, `discount`, `monte_carlo`, `per_clause`, `additionality`), each tested independently on synthetic inputs.
   - `core/templates/` holds short, pure **recipes** that compose `core/blocks/` and `core/gni_bridge.py` with zero inline multiplication/division/exponentiation (enforced mechanically by `core/blocks/recipe_rule.py`).
 - Everything specific to one law lives in `packages/<name>/` (sourced inputs via `get`/`convention`/`assumption`/`derive`, plus explicitly registered `CLAUSE_SAVING_FUNCS` with no discounting, sampling, DWL, or `run_gni_bridge` calls).
-- NDIS (`packages/ndis/`), `core/templates/spending_change.py`, and `core/gni_bridge.py` are legacy: they predate the block design and are kept as the working reference and regression check. `packages/ndis/` and `core/templates/spending_change.py` are moved onto blocks when the NDIS means-test redraft uses `transfer_change`; `core/gni_bridge.py` stays legacy until Step 4's `flows_to_gni` replaces it. No new code may copy them.
-- The earlier proof-of-concept packages (`projects/*`) are archived references, not templates to copy.
+- NDIS (`packages/ndis/`), `core/templates/spending_change.py`, and `core/gni_bridge.py` are legacy: they predate the block design and are retained strictly as the engine regression baseline. All new packages must use `core/blocks/` (including `flows_to_gni`) and block-based recipes in `core/templates/`. No new code may copy legacy modules.
 
 ### When asked to "reform law X"
 Create `packages/<x>/` using `python scripts/law_tools.py skeleton <x>`, then follow the single unified **Operational Pipeline** below (Stage -1 through Stage 7). Never special-case a package inside `core/` or `core/templates/`. Before reporting, run `python scripts/check_package.py --strict <x>` and require it to pass alongside Dual Blind Review (Stage 6.5).
@@ -108,16 +107,14 @@ Depart from 2–5 only when the comparative-institutions test (M1) shows the mar
 - **Wiring test requirement:** fail if any explorer prompt file contains a gate ID (`M1`–`M9`, `C1`–`C4`, `D1`–`D5`) or the gate checklist path (`references/gates_and_checklists.md`).
 
 ### Execution guardrails (against self-grading and silent shortcuts)
-1. **One phase per run.** Complete one phase, post the report, and stop. Do not begin the next phase in the same run.
-2. **Fixtures before gates.** In each phase, commit the seeded failing fixtures first (they must fail CI), then implement the gates that catch them. Never edit a seeded fixture in the same commit as the gate it tests.
-3. **No weakening tests.** Never delete, skip, loosen a tolerance on, or mark expected-failure any existing test or fixture. If a test seems wrong, stop and report it.
-4. **Frozen policy text.** Record SHA-256 hashes of every package's Bill, Rules, IGA and EM before Phase 1; a test fails if any changes before Phase 4.
-5. **No fabricated sources.** If a data source, API or file cannot be fetched, stop and report. Never substitute remembered figures, placeholder data or synthetic files for a real source.
-6. **Judgement fields need evidence.** Free-text answers to M1, M5, D1, D2 and the market/state-failure test must cite evidence by SHA-256 or line reference; boilerplate repeated across provisions fails.
-7. **Human-only settings.** Branch protection and required CI checks are set by the repository owner; report the exact settings needed instead of attempting them.
-8. **Frozen tests are a floor, not the spec.** Before committing any implementation, walk every requirement of the run prompt against the actual code — specifically checking items the frozen tests do not pin down (distribution calibration, all declared correlation pairs, per-clause MC, outputs wired into the real package path rather than test-only helpers).
-9. **Mandatory pre-commit diff audit.** Before `git commit`, inspect the staged diff and block the commit if it introduces: (a) bare numeric literals in `scripts/*model*.py` or `core/templates/*.py`, (b) hardcoded `True`/`False`/`0.0` in closure or reconciliation-residual dicts, (c) undeclared `max(0, ...)` clamps that hide negative flows or costs, or (d) helper functions called only by unit tests and absent from real package outputs.
-10. **Guardrail 4 is a pre-commit blocker, not a post-push footnote.** Any shortcut or unsourced input identified during self-audit must be fixed — or paused to ask the user for missing primary documents — *before* committing and pushing.
+1. **Fixtures before gates.** Whenever adding a new engine gate, commit its seeded failing fixture first, then implement the gate that catches it.
+2. **No weakening tests.** Never delete, skip, loosen a tolerance on, or mark expected-failure any existing frozen test or fixture. If a test seems wrong, stop and report it.
+3. **No fabricated sources.** If a data source, API or file cannot be fetched, stop and report. Never substitute remembered figures, placeholder data or synthetic files for a real source.
+4. **Judgement fields need evidence.** Free-text answers to M1, M5, D1, D2 and the market/state-failure test must cite evidence by SHA-256 or line reference; boilerplate repeated across provisions fails.
+5. **Human-only settings.** Branch protection and required CI checks are set by the repository owner; report the exact settings needed instead of attempting them.
+6. **Frozen tests are a floor, not the spec.** Before committing any implementation, walk every requirement of the run prompt against the actual code — specifically checking items the frozen tests do not pin down (distribution calibration, all declared correlation pairs, per-clause MC, outputs wired into the real package path rather than test-only helpers).
+7. **Mandatory pre-commit diff audit.** Before `git commit`, inspect the staged diff and block the commit if it introduces: (a) bare numeric literals in `scripts/*model*.py` or `core/templates/*.py`, (b) hardcoded `True`/`False`/`0.0` in closure or reconciliation-residual dicts, (c) undeclared `max(0, ...)` clamps that hide negative flows or costs, or (d) helper functions called only by unit tests and absent from real package outputs.
+8. **No post-push footnotes for shortcuts.** Any shortcut or unsourced input identified during self-audit must be fixed — or paused to ask the user for missing primary documents — *before* committing and pushing.
 
 ---
 
@@ -158,8 +155,8 @@ $$\text{Leverage Score} = \text{Reach} \times \text{Exposure} \times \text{Restr
 - Draft `packages/<x>/bill.md` to **Australian Commonwealth OPC standards**: Long Title, Enacting Formula, Clause 1 (Short Title), Clause 2 (3-column Commencement Table), Clause 3 (Schedules), Clause 4 (Review/Monitoring), verbatim OPC amendatory text (`Repeal`, `Omit "...", substitute "..."`, `Insert`) anchored to `sources/extracted/`, consequential cross-reference clean-up, a **Transitional & Savings Schedule**, and severable Optional Modules (off by default). Never emit summary-only outline prose.
 - Draft `packages/<x>/explanatory_memorandum.md` citing ONLY figures verbatim from `results.json` and sections verified in `clause_map.json`.
 
-### Stage 5 — Executable Mechanical Gates (`check_package.py --strict` & `pytest`)
-- Run `python scripts/check_package.py --strict <x>` (enforcing Gates 1–8: literals, theory codes, four lenses, recipe rule, results file, SHA-256 sources & clause map, OPC Bill & EM floor, and `model.py --check` freshness + `ideas/*.json` schema validation), `python scripts/ingest_sources.py --verify`, and `python -m pytest -q`.
+### Stage 5 — Executable Mechanical Gates & Citizen Site (`check_package.py --strict`, `build_site.py`, `pytest`)
+- Run `python scripts/check_package.py --strict <x>` (enforcing Gates 1–8: literals, theory codes, four lenses, recipe rule, results file, SHA-256 sources & clause map, OPC Bill & EM floor, and `model.py --check` freshness + `ideas/*.json` schema validation), `python scripts/ingest_sources.py --verify`, `python scripts/build_site.py`, and `python -m pytest -q`.
 
 ### Stage 6.5 — Mandatory Dual Blind Zero-History Adversarial Review *(Hard Stop)*
 Spawn **two fresh, zero-history reviewers** (or two explicit, separate passes) given **ONLY the final files on disk**:

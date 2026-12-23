@@ -1,36 +1,50 @@
-# Law Reform — General Australian Legislative & Fiscal Reform Engine
+# Law Reform — Australian Legislative & Fiscal Reform Engine
 
-## Purpose & Two-Layer Architecture
+A deterministic engine for drafting **Delete-first, OPC-grade Australian Exposure Draft Bills** and auditing their economic and fiscal impacts against one transparent objective: **real Gross National Income (GNI) per existing resident**.
 
-This repo is a general engine for reforming any Australian law (Commonwealth, State, or Territory), split cleanly into two layers:
-
-1. **Layer 1 — Strategy & Selection ([`strategy_layer.md`](.agents/skills/legislative-fiscal-reform/references/strategy_layer.md), `explorer.md`):** Decides *what* to reform using the five-step order (**Question requirements → Delete → Optimise → Accelerate → Automate**) and the **Cowen–Baumol second-order frontier lens** (talent allocation, compounding growth, capital magnetism, institutional norms). Never lets a static 10-year triangle pick targets or justify optimising a broken institution.
-2. **Layer 2 — Conservative Static Floor & Bill Compiler (`core/`, `core/blocks/`, `core/templates/`, `scripts/check_package.py`):** Evaluates selected reforms through four lenses (**price theory, public finance, public choice, and law and economics**; see [`theory_reference.md`](.agents/skills/legislative-fiscal-reform/references/theory_reference.md)), emits a strictly sourced **10-year static real GNI per existing resident lower-bound floor** (zero fabricated growth-rate hockey sticks), and compiles a collision-audited Bill + Optional Module Ledger.
-
-Each package contains:
-- **sourced, hashed inputs** (`get()`, `convention()`, `derive()`, or banded `assumption()` — no typed-in numbers);
-- **a model run through `core/` and `core/templates/`** (emitting two separated outputs: Charter of Budget Honesty fiscal impact and real GNI per existing resident);
-- **checks that can fail** (property tests, closure invariants, AST hygiene bans, mutation tests, and blind zero-history review);
-- **a draft Bill, Rules, and Explanatory Memorandum** (one maximal Bill plus severable optional modules);
-- **one canonical results file**, which also feeds a plain-English citizen web page.
+Every reform package is compiled into a plain-English static citizen web site ([`docs/index.html`](docs/index.html)) directly from canonical `packages/*/results.json` files—with interactive Optional Module toggles, explicit losers tables, uncertainty bands, and SHA-256 primary-source verification.
 
 ---
 
-## Layout Rules
+## Two-Layer Architecture
 
-- **`core/` and `core/templates/` are general.** Nothing in them may name a specific law or package (enforced in CI).
-- **Everything specific to one law lives in `packages/<name>/`.**
-- **NDIS (`packages/ndis/`) is the reference package.** It is an example and a regression test for the general engine, not the product.
-- **Earlier proof-of-concept packages (`projects/*`) are archived references**, not templates to copy.
+1. **Layer 1 — Strategy & Selection ([`strategy_layer.md`](.agents/skills/legislative-fiscal-reform/references/strategy_layer.md), [`explorer.md`](.agents/skills/legislative-fiscal-reform/references/explorer.md)):** Decides *what* to reform using the five-step engineering order (**Question requirements → Delete → Optimise → Accelerate → Automate**) and the **Cowen–Baumol second-order frontier lens** (talent allocation, compounding growth, capital magnetism, institutional norms). Never lets a static 10-year calculator pick targets or justify optimising a broken institution.
+2. **Layer 2 — Conservative Static Floor & Bill Compiler (`core/blocks/`, `core/templates/`, `scripts/law_tools.py`, `scripts/check_package.py`):** Evaluates selected reforms through four lenses (**price theory, public finance, public choice, and law and economics**; see [`theory_reference.md`](.agents/skills/legislative-fiscal-reform/references/theory_reference.md)), emits a strictly sourced **10-year static real GNI per existing resident lower-bound floor** (zero fabricated growth-rate hockey sticks), and compiles a collision-audited OPC Bill + severable Optional Module Ledger.
 
 ---
 
-## When Asked to "Reform Law X"
+## What Every Reform Package Contains
 
-1. Create `packages/<x>/` with `python scripts/law_tools.py skeleton <x>`.
-2. Follow the unified pipeline in [`.agents/skills/legislative-fiscal-reform/SKILL.md`](.agents/skills/legislative-fiscal-reform/SKILL.md) and [`strategy_layer.md`](.agents/skills/legislative-fiscal-reform/references/strategy_layer.md) (Stage -1 EXPLORE → Stage 0 Layer 1 Triage → Stage 1–5 → Dual Blind Review).
+- **Sourced, hashed inputs:** Zero bare numeric literals in package code (enforced via AST). Every input enters via `get()` (SHA-256 primary source), `convention()`, `derive()`, or an explicitly banded `assumption()`.
+- **Two separated ledgers:** Charter of Budget Honesty nominal fiscal impact (Ledger A) and real GNI per existing resident (Ledger B) with correlated Monte Carlo `p10`/`p50`/`p90` and one-at-a-time sensitivity drivers.
+- **Executable strict gates (`--strict`, Gates 1–8):** Provenance, theory codes, four-lens diagnosis, recipe rule, results schema, SHA-256 source & clause-map audit, OPC Bill/EM structural floor, and `model.py --check` freshness.
+- **OPC-grade Exposure Draft Bill & Explanatory Memorandum:** One maximal Bill plus severable Optional Modules (compensation, transition, safety floors — off by default).
+- **Plain-English citizen web page:** Rendered deterministically into `docs/` via `python scripts/build_site.py`.
+
+---
+
+## Quick Start
+
+```powershell
+pip install -e ".[dev]"
+
+# Run the full verification suite
+python -m pytest -q
+python scripts/check_package.py --all --strict
+python scripts/ingest_sources.py --verify
+python scripts/build_site.py
+```
+
+Open [`docs/index.html`](docs/index.html) in any browser to inspect the generated citizen web site (GitHub Pages ready from `main` → `/docs`).
+
+---
+
+## Building a New Reform Package ("Reform Law X")
+
+1. Scaffold `packages/<x>/` with `python scripts/law_tools.py skeleton <x>`.
+2. Follow the unified pipeline in [`.agents/skills/legislative-fiscal-reform/SKILL.md`](.agents/skills/legislative-fiscal-reform/SKILL.md) (Stage -1 EXPLORE → Stage 0 Layer 1 Triage → Stages 1–5 → Stage 6.5 Dual Blind Review → Stage 7 Handoff).
 3. **Never special-case a package inside `core/` or `core/templates/`.**
-4. Require `python scripts/check_package.py --strict <x>` (Gates 1–8) to pass before reporting.
+4. Require `python scripts/check_package.py --strict <x>` (Gates 1–8) to pass, then rebuild the site with `python scripts/build_site.py`.
 
 ### Reusable One-Shot `/goal` Prompt Template
 
@@ -39,7 +53,7 @@ Each package contains:
 
 Hard rules:
 - Zero changes to `core/` or `core/templates/`; never edit frozen tests; never fabricate sources.
-- Must pass `python scripts/check_package.py --strict <pkg>` (Gates 1–8), Stage 6.5 Dual Blind Zero-History Review (Pass A Economic/Structural Auditor + Pass B Four-Persona Legal/Market Stress Tester with zero unresolved `MUST-FIX` items), `python scripts/ingest_sources.py --verify`, and `python -m pytest -q`.
+- Must pass `python scripts/check_package.py --strict <pkg>` (Gates 1–8), Stage 6.5 Dual Blind Zero-History Review (Pass A Economic/Structural Auditor + Pass B Four-Persona Legal/Market Stress Tester with zero unresolved `MUST-FIX` items), `python scripts/ingest_sources.py --verify`, `python scripts/build_site.py`, and `python -m pytest -q`.
 ```
 
 ---
@@ -48,20 +62,13 @@ Hard rules:
 
 | Path | Role |
 | --- | --- |
-| `core/` | General shared modelling engine (`band.py`, `data_entry.py`, `gni_bridge.py`, `clause_map.py`) — law-agnostic |
-| `core/templates/` | General mechanism templates (`spending_change.py`, `entry_barrier.py`, `base.py`) — law-agnostic |
-| `packages/ndis/` | Reference package configuration and source loaders (NDIS Act 2013) |
-| `.agents/skills/legislative-fiscal-reform/` | Reusable workflow skill (`SKILL.md`), canonical `references/theory_reference.md`, isolated `references/explorer.md`, and OPC checklists |
-| `tests/` | Frozen acceptance tests, property tests, AST hygiene guards, explorer isolation, and governance checks |
-| `projects/` | Archived earlier proof-of-concept packages (`epbc-energy`, `migration`, `tax-capital`, `regulation-awards`) — references only |
-
----
-
-## Running the Verification Suite (Reference Package)
-
-```powershell
-python -m pytest -q
-python scripts/scenario_model.py --check
-python scripts/policy_validator.py
-python scripts/ingest_sources.py --verify
-```
+| `core/` | General law-agnostic modelling primitives (`band.py`, `data_entry.py`, `clause_map.py`) |
+| `core/blocks/` | Independently tested economic building blocks (`harberger_dwl`, `rent_split`, `flows_to_gni`, `monte_carlo`, `per_clause`, `recipe_rule`, etc.) |
+| `core/templates/` | Pure law-agnostic mechanism recipes (`tax_change`, `entry_barrier`, `compliance_burden`, `transfer_change`, legacy `spending_change`) |
+| `scripts/law_tools.py` | Mechanical FRL Act fetcher, SHA-256 hasher, section splitter, cross-reference & collision auditor, and package scaffolder |
+| `scripts/check_package.py` | Executable Gates 1–8 verifier (`--strict` enforced in CI) |
+| `scripts/build_site.py` | Zero-dependency static HTML citizen web site generator (`docs/index.html` + `docs/packages/*.html`) |
+| `.agents/skills/legislative-fiscal-reform/` | Reusable operational skill (`SKILL.md`), `strategy_layer.md`, canonical `theory_reference.md`, isolated `explorer.md`, and OPC checklists |
+| `packages/` | Law-specific reform packages (`packages/ndis/` is retained as the legacy engine regression baseline) |
+| `docs/` | Generated GitHub Pages static web site (`docs/index.html`) and historical verification run reports (`docs/run_reports/`) |
+| `tests/` | Frozen block/recipe acceptance tests, mutation tests, AST hygiene guards, explorer isolation, and site generator tests |

@@ -68,5 +68,8 @@ jobs:
       - name: Verify Run 3 step reports and anti-bypass analysis
         run: python scripts/check_run_reports.py
 
-      - name: Run package gate on every non-legacy package
-        run: python scripts/check_package.py --all
+      - name: Run strict package gate (Gates 1-8) on every non-legacy package
+        run: python scripts/check_package.py --all --strict
+
+      - name: Build static citizen web site from canonical results.json
+        run: python scripts/build_site.py
