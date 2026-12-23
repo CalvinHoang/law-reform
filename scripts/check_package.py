@@ -69,6 +69,7 @@ from scripts.engine_gates import (  # noqa: E402
     check_timeline,
     find_self_cancelling_derives,
 )
+from scripts.law_tools import check_complete_volumes  # noqa: E402
 from scripts.render_package_docs import check_package_docs  # noqa: E402
 
 THEORY_REF_PATH = ROOT / ".agents" / "skills" / "legislative-fiscal-reform" / "references" / "theory_reference.md"
@@ -334,6 +335,8 @@ def check_package(
                 errors.append(f"[Gate 6: sources & clause map] Source '{sid}' raw file missing: {raw_rel}")
             elif _sha256_file(raw_file) != expected_sha:
                 errors.append(f"[Gate 6: sources & clause map] Source '{sid}' SHA-256 mismatch on disk")
+        for verr in check_complete_volumes(list(manifest_by_id.values()), sorted(cited_sources)):
+            errors.append(f"[Gate 6: sources & clause map] {verr}")
 
     if strict:
         # Gate 7 (OPC Bill & Explanatory Memorandum floor)
