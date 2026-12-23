@@ -303,7 +303,7 @@ def check_package(
     # delivery path / IGA, financial impact statement) and Gate 21 (verbatim omits,
     # leftover references across all volumes, instrument disclosure)
     errors.extend(check_bill_parts(pkg_name, root=root))
-    errors.extend(check_bill_integrity(pkg_dir, root=root))
+    errors.extend(check_bill_integrity(pkg_dir, root=root, require=require_upgraded))
 
     # Gate 6 (hashed sources in sources/manifest.json + cited sections in clause_map.json)
     cmap_path = pkg_dir / "clause_map.json"
