@@ -33,28 +33,7 @@ Each package contains:
 - The earlier proof-of-concept packages (`projects/*`) are archived references, not templates to copy.
 
 ### When asked to "reform law X"
-Create `packages/<x>/` using `python scripts/law_tools.py skeleton <x>`, then follow the numbered six-stage workflow below. Never special-case a package inside `core/` or `core/templates/`. Before reporting, run `python scripts/check_package.py <x>` and require it to pass.
-
-#### Numbered "Reform law X" workflow
-1. **Read the law → `packages/<x>/clause_map.json`**
-   - *Read first:* [`references/theory_reference.md` — Constitutional and administrative law, federalism and competition policy](./references/theory_reference.md#constitutional-and-administrative-law-federalism-and-competition-policy).
-   - *Mechanical tools:* Fetch and hash the Act/instrument into `sources/` via `scripts/law_tools.py fetch`, split into sections via `scripts/law_tools.py split`, and build the cross-reference and uncommenced-amendment map via `scripts/law_tools.py xref` / `audit`.
-   - *Artefact:* `packages/<x>/clause_map.json` recording every provision touched (section number, heading, what it does, who it affects, cross-references, and uncommenced amendment collision status).
-2. **Diagnose → `packages/<x>/diagnosis.md`**
-   - *Read first:* [`references/theory_reference.md` — Price theory, Public finance, Public choice and rents, Law and economics and regulatory design, Map: concept to where it is used](./references/theory_reference.md#price-theory).
-   - *Artefact:* `packages/<x>/diagnosis.md`. Tie every problem to canonical theory codes (`M1–M9`, `C1–C4`, `D1–D5`) and examine it through **all four lenses**: **Price theory**, **Public finance**, **Public choice**, and **Law & economics**. If a lens has nothing to say for a provision, state that explicitly rather than skipping it.
-3. **Choose reforms and recipes → `packages/<x>/config.py` (or `config.json`)**
-   - *Read first:* [`references/theory_reference.md` — Objective and accounting foundations, Industrial organisation, Labour economics, Spatial economics, Actuarial and human-capital economics](./references/theory_reference.md#objective-and-accounting-foundations).
-   - *Artefact:* `packages/<x>/config.py` (and/or `config.json`). Every mechanism must name its `core/templates/` recipe or `core/blocks/` block **and** cite at least one valid theory code from `references/theory_reference.md`. If no existing block fits, propose a new general block (test-first, with generality rationale) — never hand-code economic formulas into the package.
-4. **Enter data → `packages/<x>/config.py` (`get` / `convention` / `assumption` only)**
-   - *Read first:* [`references/theory_reference.md` — Evidence quality](./references/theory_reference.md#evidence-quality).
-   - *Artefact:* Every numeric input enters exclusively via `get(...)`, `convention(...)`, `assumption(...)`, or `derive(...)` with SHA-256 primary source or explicit rationale/expiry. Zero bare numeric literals or copied figures.
-5. **Run → `packages/<x>/results.json`**
-   - *Read first:* [`references/theory_reference.md` — Objective and accounting foundations, Public finance](./references/theory_reference.md#objective-and-accounting-foundations).
-   - *Artefact:* One single results file (`packages/<x>/results.json`) containing both outputs (`budget_impact` and `economic_impact`), the per-clause table with `losers`, and uncertainty ranges (`p10`/`p50`/`p90` with declared correlations). Results that contradict the rationale are reported, not removed.
-6. **Draft Bill clauses and Explanatory Memorandum → `packages/<x>/bill.md` and `packages/<x>/explanatory_memorandum.md`**
-   - *Read first:* [`references/theory_reference.md` — Institutional economics, Constitutional and administrative law](./references/theory_reference.md#institutional-economics) and [`references/gates_and_checklists.md`](./references/gates_and_checklists.md).
-   - *Artefact:* Draft Bill clauses and Explanatory Memorandum text citing only figures from `packages/<x>/results.json` and sections verified in `packages/<x>/clause_map.json`. Run `python scripts/check_package.py <x>` before reporting.
+Create `packages/<x>/` using `python scripts/law_tools.py skeleton <x>`, then follow the single unified **Operational Pipeline** below (Stage -1 through Stage 7). Never special-case a package inside `core/` or `core/templates/`. Before reporting, run `python scripts/check_package.py --strict <x>` and require it to pass alongside Dual Blind Review (Stage 6.5).
 
 ---
 
@@ -158,47 +137,40 @@ Depart from 2–5 only when the comparative-institutions test (M1) shows the mar
 - Score candidate reforms on the 4-factor leverage matrix with an evidence reference for every factor, and document the **Cowen–Baumol second-order frontier effects** (talent allocation, compounding growth, institutional norms) qualitatively before handing off to Layer 2's conservative static floor:
 $$\text{Leverage Score} = \text{Reach} \times \text{Exposure} \times \text{Restrictiveness} \times \text{Technology Flywheel}$$
 
-### Stage 1 — Two-Ledger Separation & Single Source of Truth
-- **Read first:** [Theory Reference — Objective & Accounting Foundations, Public Finance](./references/theory_reference.md#objective-and-accounting-foundations).
-- **Ledger A (Fiscal):** Cash and accrual balances, Commonwealth and State separate, vs. latest Budget Forward Estimates, excluding second-round macro feedback.
-- **Ledger B (Economic):** Real NPV of GNI per existing resident at 7% (3% and 10% sensitivities), plus OIA declining schedule for horizons > 30 years (`7.0%` yrs 1–30, `5.4%` yrs 31–75, `4.8%` yrs 76–125, `4.3%` yrs 126–200, `4.0%` yrs 201–300, `3.7%` yrs 301+), plus long-run debt term.
-- Models (`scripts/scenario_model.py`) write **raw inputs only** to `data/<pkg>_model_output.json`. `scripts/policy_validator.py` recomputes every derived value.
+### Stage 1 — Read the Law & Mechanical Collision Audit (`packages/<x>/clause_map.json`)
+- **Read first:** [Theory Reference — Constitutional & Administrative Law](./references/theory_reference.md#constitutional-and-administrative-law-federalism-and-competition-policy).
+- Fetch and SHA-256-hash primary Acts and official datasets into `sources/manifest.json` via `scripts/law_tools.py fetch` (preserving `.pdf`/`.csv`/`.xlsx`/`.docx` suffixes).
+- Run `scripts/law_tools.py audit` against uncommenced Amending Acts (`packages/<x>/collision_audit.json`) and record every touched section (verbatim heading, what it does, who it affects, collision coordination) in `packages/<x>/clause_map.json`.
 
-### Stage 2 — Canonical Source Ingestion & Live Register Verification
-- Fetch primary sources and record SHA-256 hashes in `sources/manifest.json` via `scripts/ingest_sources.py` (offline hash verification via `--verify`).
-- **Live Register Currency Rule:** Verify `isCurrent=True` directly via the Federal Register of Legislation API. Never infer staleness from a compilation date alone.
+### Stage 2 — Four-Lens Diagnosis (`packages/<x>/diagnosis.md`)
+- **Read first:** [Theory Reference — Price Theory, Public Finance, Public Choice, Law & Economics](./references/theory_reference.md#price-theory).
+- Open with the **Layer 1 Strategy Thesis** (`Question → Delete` + Cowen–Baumol second-order frontier effects, plus pre-enactment historical counterfactual where applicable).
+- Diagnose every problem across **all four lenses** (**Price theory**, **Public finance**, **Public choice**, **Law & economics**) tied to canonical theory codes (`M1–M9`, `C1–C4`, `D1–D5`).
 
-### Stage 3 — Modelling Hygiene, Parameter Lock & Benchmarks
-- **Read first:** [Theory Reference — Price Theory, Labour Economics, Actuarial & Human-Capital, Evidence Quality](./references/theory_reference.md#price-theory).
-- Lock parameters `{name, value, low, high, unit, source_sha256}` before running scenarios; enforce anti-p-hacking via `scripts/check_param_diff.py`.
-- Rebase `S0` to Budget Forward Estimates with `S0` incremental columns strictly `0.0` and zero double-counting of already-booked savings.
-- Enforce dimensional, Harberger, SNA-boundary, stock–flow, and no-double-counting rules in `scripts/policy_validator.py`.
-- Every external benchmark must cite a file in `sources/` by SHA-256 whose text contains `quoted_figure`.
+### Stage 3 — Recipes, Sourced Data & Single-Writer Model (`config.py`, `model.py`, `results.json`)
+- **Read first:** [Theory Reference — Objective & Accounting Foundations, Evidence Quality](./references/theory_reference.md#objective-and-accounting-foundations).
+- Every mechanism in `config.py::MECHANISMS` must name a `core/templates/` recipe or `core/blocks/` block, cite valid theory codes, and list explicit `losers`.
+- Every numeric input enters exclusively via `get()`, `convention()`, `assumption()`, or `derive()` (zero unwrapped literals; zero fabricated sources).
+- `packages/<x>/model.py` is the **sole writer** of `packages/<x>/results.json` (with `--check` freshness mode), emitting Ledger A (`budget_impact`), Ledger B (`economic_impact`, explicitly labelled as the conservative 10-year static lower-bound floor, with correlated MC `p10`/`p50`/`p90` & OAT), per-clause LOO with `losers`, `optional_module_ledger`, and `hand_coded_report`.
 
-### Stage 4 — Full-Act Cross-Reference & Future-Law Collision Audit
-- Run `scripts/audit_bill_collisions.py` (and `--check` in CI) before drafting any statutory clause.
+### Stage 4 — OPC-Grade Exposure Draft Bill & Explanatory Memorandum (`bill.md`, `explanatory_memorandum.md`)
+- **Read first:** [Verification Gates & OPC Checklists](./references/gates_and_checklists.md).
+- Draft `packages/<x>/bill.md` to **Australian Commonwealth OPC standards**: Long Title, Enacting Formula, Clause 1 (Short Title), Clause 2 (3-column Commencement Table), Clause 3 (Schedules), Clause 4 (Review/Monitoring), verbatim OPC amendatory text (`Repeal`, `Omit "...", substitute "..."`, `Insert`) anchored to `sources/extracted/`, consequential cross-reference clean-up, a **Transitional & Savings Schedule**, and severable Optional Modules (off by default). Never emit summary-only outline prose.
+- Draft `packages/<x>/explanatory_memorandum.md` citing ONLY figures verbatim from `results.json` and sections verified in `clause_map.json`.
 
-### Stage 5 — Exposure Draft Package
-- **Read first:** [Theory Reference — Public Choice & Rents, Law & Economics, Institutional Economics, Constitutional & Administrative Law](./references/theory_reference.md#public-choice-and-rents).
-- Draft one maximal Primary Amendment Bill plus severable optional-module schedules, companion Rules, IGA (where federal/state), and Explanatory Memorandum. See [Verification Gates & OPC Checklists](./references/gates_and_checklists.md).
+### Stage 5 — Executable Mechanical Gates (`check_package.py --strict` & `pytest`)
+- Run `python scripts/check_package.py --strict <x>` (enforcing Gates 1–8: literals, theory codes, four lenses, recipe rule, results file, SHA-256 sources & clause map, OPC Bill & EM floor, and `model.py --check` freshness + `ideas/*.json` schema validation), `python scripts/ingest_sources.py --verify`, and `python -m pytest -q`.
 
-### Stage 6 — Executable Pytest Gate & Wiring Verification
-- Run `pytest -q`, which executes `scripts/policy_validator.py`, seeded-error regressions, frozen-policy hash checks, and `tests/test_wiring.py`.
-
-### Stage 6.5 — Blind Zero-History Adversarial Reviewer Gate *(Fresh Context / Ideally Different Model)*
-- **Read first:** [Theory Reference — Map: Concept to Where It Is Used](./references/theory_reference.md#map-concept-to-where-it-is-used). Every package's reviewer checklist must include a **Concept Disposition Table** stating where each concept was applied or why it is N/A.
-Spawn a **fresh, zero-history reviewer** given **ONLY the final files on disk** to audit:
-1. Primary-source verification before asserting staleness or factual errors.
-2. Quality of qualitative economic judgements (M1, M5, D1, D2).
-3. Parameter drift, dimensional/stock–flow hygiene, and narrative honesty.
-4. Four-persona stress test (affected citizen, gaming firm, tribunal, scrutiny counsel).
-
-**Mandatory `MUST-FIX` Blocker Rubric (hard stop — never downgrade to `SHOULD-NOTE`):**
-- **Impossible physical or construction lead times** (e.g., booking Year-1 output from multi-year infrastructure/nuclear buildout without a lead-time ramp).
-- **Omitted first-order statutory or tax-system interactions** (e.g., ignoring Australian dividend imputation / franking-credit clawback on corporate rate cuts).
-- **Cross-package base double-counting** (e.g., applying a sector wedge to an industry GVA base that overlaps another active package's outlays without deducting the overlap).
-- **Arithmetic, sign, or Bill/EM-vs-`results.json` mismatches.**
-Every `MUST-FIX` item must be resolved in code/docs and re-verified before the run is marked complete.
+### Stage 6.5 — Mandatory Dual Blind Zero-History Adversarial Review *(Hard Stop)*
+Spawn **two fresh, zero-history reviewers** (or two explicit, separate passes) given **ONLY the final files on disk**:
+- **Pass A — Economic & Structural Auditor (`MUST-FIX` hard stop):**
+  1. **Impossible physical or construction lead times** (e.g., booking Year-1 output from multi-year infrastructure/nuclear buildout without a lead-time ramp).
+  2. **Omitted first-order statutory or tax-system interactions** (e.g., ignoring Australian dividend imputation / franking-credit clawback on corporate rate cuts).
+  3. **Cross-package base double-counting** (e.g., applying a sector wedge to an industry GVA base that overlaps another active package without deducting the overlap).
+  4. **Arithmetic, sign, MEB double-counting, or Bill/EM-vs-`results.json` mismatches.**
+- **Pass B — Four-Persona Legal & Market Stress Tester (`MUST-FIX` hard stop on `bill.md`):**
+  Test the actual statutory text of `bill.md` as: (1) an **affected citizen**, (2) a **gaming firm / litigant**, (3) a **Federal Court / tribunal**, and (4) **Senate scrutiny counsel**. Flag every Day-1 operational loophole (e.g., unrepealed lawfare standing, trapped startup tax losses, contract-transition litigation, missing cap-clearing/fiduciary rules, visa employer lock-in, or outline-only prose masquerading as OPC text) as **`MUST-FIX`**.
+- **Rule:** Never downgrade a structural or Day-1 legal loophole to `SHOULD-NOTE`. Every `MUST-FIX` item must be fixed in code/Bill/EM and re-verified (`check_package.py --strict` + `model.py --check`) before the run is marked complete.
 
 ### Stage 7 — Honest Institutional Handoff Ledger
-Distinguish what is complete and locally checked from external institutional sign-offs required before a live floor vote (PBO/Scheme Actuary microsimulation, combined PC/Treasury CGE, AGS constitutional clearance, intergovernmental signatures).
+Distinguish what is complete and locally checked from external institutional sign-offs required before a live floor vote (PBO/Scheme Actuary microsimulation, dynamic CGE, AGS constitutional clearance, intergovernmental State/Territory consent).

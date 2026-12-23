@@ -29,6 +29,7 @@ import hashlib
 import importlib.util
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -117,8 +118,9 @@ def check_package(
     *,
     root: Path = ROOT,
     theory_ref_path: Path = THEORY_REF_PATH,
+    strict: bool = False,
 ) -> list[str]:
-    """Run all 6 package gate checks on `packages/<pkg_name>/`. Returns list of errors."""
+    """Run Gates 1-6 (and Gates 7-8 when `strict=True`) on `packages/<pkg_name>/`. Returns list of errors."""
     errors: list[str] = []
     pkg_dir = root / "packages" / pkg_name
     if not pkg_dir.exists():
@@ -259,6 +261,67 @@ def check_package(
             elif _sha256_file(raw_file) != expected_sha:
                 errors.append(f"[Gate 6: sources & clause map] Source '{sid}' SHA-256 mismatch on disk")
 
+    if strict:
+        # Gate 7 (OPC Bill & Explanatory Memorandum floor)
+        bill_path = pkg_dir / "bill.md"
+        em_path = pkg_dir / "explanatory_memorandum.md"
+        if not bill_path.exists():
+            errors.append("[Gate 7: OPC bill] Missing bill.md")
+        else:
+            bill_txt = bill_path.read_text(encoding="utf-8")
+            required_bill_markers = [
+                ("Long Title", r"A Bill for an Act to"),
+                ("Enacting Formula", r"The Parliament of Australia enacts:"),
+                ("Short title", r"\b1\s+Short title\b"),
+                ("Commencement", r"\b2\s+Commencement\b"),
+                ("Transitional & Savings schedule", r"Transitional|Savings"),
+                ("OPC amendatory operators (Omit/Substitute/Repeal/Insert)", r"(?m)^\s*(?:Omit\b|Repeal\b|Insert\b|Substitute\b|Add:)"),
+            ]
+            for label, pat in required_bill_markers:
+                if not re.search(pat, bill_txt, re.I):
+                    errors.append(f"[Gate 7: OPC bill] bill.md missing required OPC element: {label}")
+            # Require at least one verbatim Omit/Substitute or quoted Insert clause (prevents summary-only outlines)
+            has_verbatim_op = bool(
+                re.search(r'Omit\s+"[^"]+"', bill_txt)
+                or re.search(r'Insert:\s*\n\s+"', bill_txt)
+                or re.search(r"Repeal\s+(?:section|the section|subsection|subparagraph|paragraph)", bill_txt, re.I)
+            )
+            if not has_verbatim_op:
+                errors.append("[Gate 7: OPC bill] bill.md lacks verbatim OPC amendatory text (Omit \"...\", quoted Insert:, or Repeal clause)")
+            for s in sorted(cited_sections):
+                if not re.search(rf"\b{re.escape(s)}\b", bill_txt):
+                    errors.append(f"[Gate 7: OPC bill] bill.md does not cite mechanism section '{s}'")
+        if not em_path.exists():
+            errors.append("[Gate 7: OPC bill] Missing explanatory_memorandum.md")
+
+        # Gate 8 (single-writer model.py --check freshness & ideas/*.json schema validation)
+        model_path = pkg_dir / "model.py"
+        if model_path.exists():
+            proc = subprocess.run(
+                [sys.executable, str(model_path), "--check"],
+                cwd=str(root),
+                capture_output=True,
+                text=True,
+            )
+            if proc.returncode != 0:
+                msg = (proc.stderr or proc.stdout or "").strip().splitlines()
+                detail = msg[-1] if msg else f"exit code {proc.returncode}"
+                errors.append(f"[Gate 8: freshness & ideas] model.py --check failed: {detail}")
+
+        ideas_dir = pkg_dir / "ideas"
+        if ideas_dir.exists():
+            sys.path.insert(0, str(root / "scripts"))
+            import creativity_metrics  # noqa: PLC0415
+
+            for idea_file in sorted(ideas_dir.glob("*.json")):
+                try:
+                    card = json.loads(idea_file.read_text(encoding="utf-8"))
+                except Exception as exc:  # noqa: BLE001
+                    errors.append(f"[Gate 8: freshness & ideas] {idea_file.name}: invalid JSON ({exc})")
+                    continue
+                for v in creativity_metrics.validate_idea_card(card):
+                    errors.append(f"[Gate 8: freshness & ideas] {idea_file.name}: {v}")
+
     return errors
 
 
@@ -277,6 +340,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Package gate for non-legacy packages under packages/<x>/.")
     ap.add_argument("package", nargs="?", help="Package name under packages/<x>/")
     ap.add_argument("--all", action="store_true", help="Check every non-legacy package under packages/")
+    ap.add_argument("--strict", action="store_true", help="Also enforce Gate 7 (OPC Bill & EM floor) and Gate 8 (model.py --check freshness & ideas/*.json)")
     args = ap.parse_args()
 
     if args.all:
@@ -292,7 +356,7 @@ def main() -> int:
 
     all_errs: list[str] = []
     for pkg in pkgs:
-        errs = check_package(pkg, root=ROOT)
+        errs = check_package(pkg, root=ROOT, strict=args.strict)
         if errs:
             print(f"[FAIL] packages/{pkg}:")
             for e in errs:

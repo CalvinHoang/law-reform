@@ -1,7 +1,7 @@
 # Verification Gates & Jurisdiction Checklists
 
 Reference checklist for `legislative-fiscal-reform` (Australian Commonwealth Adapter `au-cth`).
-Every economic, fiscal, distributional, and evaluation gate below is **enforced in code** by `scripts/policy_validator.py` and `pytest tests/test_policy_gates.py`.
+Every mechanical gate below is **enforced in code** by `scripts/check_package.py --strict`, `packages/<x>/model.py --check`, and `pytest -q`.
 
 ---
 
@@ -9,7 +9,7 @@ Every economic, fiscal, distributional, and evaluation gate below is **enforced 
 - [ ] **Leverage Score (`stage_0_leverage_score`):** `Reach × Exposure × Restrictiveness × Technology Flywheel` scored in `(0, 10]` before starting the package.
 - [ ] **Live Register Currency:** `isCurrent=True` verified directly via `api.prod.legislation.gov.au` (never infer staleness from a date alone).
 - [ ] **Original Statutory Purpose Audit (`stage_2_5_purpose_audit`):** Original Explanatory Memorandum / Second Reading Speech checked for each target provision; explicit `KEEP`, `REPLACE`, or `REMOVE` recorded.
-- [ ] **Sequential Gate:** Previous package passed `pytest tests/test_policy_gates.py` (`exit 0`) before starting a new package.
+- [ ] **Sequential Gate:** Previous package passed `python scripts/check_package.py --strict <prev>` (`exit 0`) before starting a new package.
 
 ---
 
@@ -45,7 +45,7 @@ Every economic, fiscal, distributional, and evaluation gate below is **enforced 
 
 ---
 
-## 4. Executable Gates & Blind Review (Stages 6 & 6.5)
-- [ ] `pytest tests/test_policy_gates.py` passes (`exit 0`) across all 8 gates + zero banned overclaiming phrases.
-- [ ] Bi-directional EM ↔ Bill ↔ Rules sync verified; zero hand-typed numbers diverging from JSON outputs.
-- [ ] Blind zero-history reviewer (ideally a different model family + fresh context) audited locked parameters, dimensional/stock–flow code, 4 adversarial personas, and primary-source currency.
+## 4. Executable Gates & Dual Blind Review (Stages 5 & 6.5)
+- [ ] `python scripts/check_package.py --strict <pkg>` passes (`exit 0`) across Gates 1–8 (including OPC Bill floor and `model.py --check` freshness) + `pytest -q` green.
+- [ ] Bi-directional EM ↔ Bill ↔ `results.json` sync verified; zero hand-typed numbers diverging from `results.json`.
+- [ ] Dual Blind Zero-History Review completed with all `MUST-FIX` blockers resolved: Pass A (Economic & Structural Auditor) + Pass B (Four-Persona Legal/Market Stress Tester on `bill.md`).
