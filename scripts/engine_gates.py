@@ -20,6 +20,14 @@ Called by `scripts/check_package.py` for every non-legacy package.
            `idea_ids`) or has a resolution in `gate_log.jsonl`; a drop needs an earlier redesign
            attempt for the same idea. A package with no `ideas/` must say why in
            `exploration_status.json` (status `pending_migration`), which is reported, not hidden.
+  Gate 18  Two-tier results (`identified_floor` vs `scenario_or_breakeven`): `identified_floor`
+           must have strictly 0% unsourced inputs (no `assumption()` carrying `no_source_reason`
+           may enter `identified_floor`); unsourced effects belong only in `scenario_or_breakeven`
+           alongside explicit harm / breakeven accounting.
+  Gate 19  Options comparison (`options.json`): symmetric pre-drafting comparison of `keep`,
+           `narrow`, and `repeal` for each major part plus one `whole_scheme_redesign`, with
+           two-way `durability` on every option, `regime_scope` mapping spend or exposed base,
+           evidence symmetry (never drop solely for thin evidence), and package coherence check.
 """
 
 from __future__ import annotations
@@ -263,3 +271,209 @@ def check_idea_attrition(pkg_dir: Path, mechanisms: list[dict]) -> tuple[list[st
         if res and res[-1] in ("selected", "redesigned") and iid not in carried:
             errs.append(f"{g} idea '{iid}' is logged as {res[-1]} but no mechanism's idea_ids carries it")
     return errs, []
+
+
+# ---------------------------------------------------------------------------
+# Gate 18 — Two-tier results (0% unsourced share in identified_floor)
+# ---------------------------------------------------------------------------
+SOURCED_INPUT_BUCKETS = ("sourced", "conventions", "structural", "policy")
+THIN_EVIDENCE_DROP_RE = re.compile(
+    r"\b(?:no (?:sourced|published|primary)?\s*(?:source|evidence|data|estimate)|"
+    r"unsourced|not quantified|lack of (?:a )?(?:source|evidence|data)|thin evidence)\b",
+    re.I,
+)
+
+
+def check_two_tier_results(results: dict, *, require: bool = False) -> list[str]:
+    """
+    Enforce two-tier reporting in `results.json`:
+      - `economic_impact.identified_floor`: strictly 0% unsourced inputs (every input in
+        `inputs_used` must come from sourced/conventions/structural/policy — NEVER an
+        `assumption()` carrying `no_source_reason`).
+      - `economic_impact.scenario_or_breakeven`: holds any unsourced productivity/wedge
+        or breakeven channel alongside explicit harm/breakeven accounting.
+    """
+    g = "[Gate 18: two-tier results]"
+    econ = results.get("economic_impact") or {}
+    has_two_tier = "identified_floor" in econ or "scenario_or_breakeven" in econ
+    if not has_two_tier and not require:
+        return []
+
+    errs: list[str] = []
+    floor = econ.get("identified_floor")
+    if not isinstance(floor, dict):
+        return [f"{g} economic_impact.identified_floor is required when two-tier reporting is active"]
+
+    if not isinstance(floor.get("npv_real_7pct_b"), (int, float)):
+        errs.append(f"{g} identified_floor.npv_real_7pct_b must be numeric")
+
+    unsourced_pct = floor.get("unsourced_share_pct", 0.0)
+    if not isinstance(unsourced_pct, (int, float)) or float(unsourced_pct) > TOL:
+        errs.append(
+            f"{g} identified_floor.unsourced_share_pct is {unsourced_pct}; must be strictly 0.0 "
+            "(unsourced effects belong only in scenario_or_breakeven)"
+        )
+
+    inputs_used = floor.get("inputs_used")
+    if not isinstance(inputs_used, list) or not inputs_used:
+        errs.append(f"{g} identified_floor.inputs_used must list the sourced/policy/convention inputs used")
+    else:
+        all_inputs = results.get("inputs") or {}
+        allowed_names: set[str] = set()
+        for bucket in SOURCED_INPUT_BUCKETS:
+            allowed_names.update((all_inputs.get(bucket) or {}).keys())
+        assumptions = all_inputs.get("assumptions") or {}
+        for name in inputs_used:
+            if name in assumptions:
+                prov = (assumptions[name] or {}).get("provenance") or {}
+                reason = prov.get("no_source_reason")
+                errs.append(
+                    f"{g} identified_floor uses unsourced assumption '{name}'"
+                    + (f" (no_source_reason: {reason[:80]})" if reason else "")
+                    + "; move to scenario_or_breakeven so identified_floor stays 0% unsourced"
+                )
+            elif name not in allowed_names:
+                errs.append(f"{g} identified_floor.inputs_used references unknown input '{name}'")
+
+    scen = econ.get("scenario_or_breakeven")
+    if scen is not None:
+        if not isinstance(scen, (list, dict)) or not scen:
+            errs.append(f"{g} economic_impact.scenario_or_breakeven must be a non-empty list or dict when present")
+        else:
+            items = scen if isinstance(scen, list) else list(scen.values())
+            for idx, item in enumerate(items):
+                if not isinstance(item, dict):
+                    errs.append(f"{g} scenario_or_breakeven[{idx}] must be an object")
+                    continue
+                has_harm = any(
+                    k in item for k in ("harm_b", "harm_range_b", "breakeven_wedge_pct", "central_harm", "high_harm")
+                )
+                if not has_harm:
+                    errs.append(
+                        f"{g} scenario_or_breakeven[{idx}] must include explicit harm or breakeven accounting "
+                        "(e.g. harm_b, harm_range_b, or breakeven_wedge_pct)"
+                    )
+    return errs
+
+
+# ---------------------------------------------------------------------------
+# Gate 19 — Symmetric Pre-Drafting Options Comparison (options.json)
+# ---------------------------------------------------------------------------
+REQUIRED_PART_OPTIONS = ("keep", "narrow", "repeal")
+VALID_SELECTED_OPTIONS = {"keep", "narrow", "repeal", "whole_scheme_redesign"}
+REQUIRED_OPTION_TEXT_FIELDS = ("what_it_costs", "what_it_protects", "dynamic_effects", "expected_growth_assessment")
+
+
+def _check_option_eval(opt: dict, label: str) -> list[str]:
+    g = "[Gate 19: options]"
+    errs: list[str] = []
+    if not isinstance(opt, dict):
+        return [f"{g} {label} must be an object"]
+    for field in REQUIRED_OPTION_TEXT_FIELDS:
+        if not isinstance(opt.get(field), str) or len(opt[field].strip()) < 10:
+            errs.append(f"{g} {label}.{field} is missing or too short")
+    dur = opt.get("durability")
+    if not isinstance(dur, dict):
+        errs.append(f"{g} {label}.durability is required (likelihood_to_last and reversal_cost)")
+    else:
+        for df in ("likelihood_to_last", "reversal_cost"):
+            if not isinstance(dur.get(df), str) or len(dur[df].strip()) < 5:
+                errs.append(f"{g} {label}.durability.{df} is missing or too short")
+    if not isinstance(opt.get("identified_floor_npv_7pct_b"), (int, float)):
+        errs.append(f"{g} {label}.identified_floor_npv_7pct_b must be numeric")
+    if not isinstance(opt.get("scenario_or_breakeven"), dict) or not opt["scenario_or_breakeven"]:
+        errs.append(f"{g} {label}.scenario_or_breakeven must be a non-empty object")
+    dropped = opt.get("dropped_reason")
+    if isinstance(dropped, str) and THIN_EVIDENCE_DROP_RE.search(dropped):
+        errs.append(
+            f"{g} {label} cannot be dropped solely for thin evidence or lack of a source: {dropped[:100]!r}"
+        )
+    return errs
+
+
+def check_options_matrix(
+    pkg_dir: Path,
+    mechanisms: list[dict] | None = None,
+    root: Path | None = None,
+) -> list[str]:
+    """
+    Validate `packages/<x>/options.json` when present:
+      - `regime_scope` maps annual spend or exposed base from a hashed source + booked measures;
+      - Every major part compares `keep`, `narrow`, and `repeal` symmetrically (including two-way
+        `durability` on every option, never dropping an option solely for thin evidence);
+      - One `whole_scheme_redesign` is evaluated on the same criteria;
+      - `package_coherence` confirms overlaps and conflicts were checked;
+      - If `mechanisms` declare `part_id`, every drafted mechanism must correspond to a non-`keep` winner.
+    """
+    opt_path = pkg_dir / "options.json"
+    if not opt_path.exists():
+        return []
+
+    g = "[Gate 19: options]"
+    data = json.loads(opt_path.read_text(encoding="utf-8"))
+    errs: list[str] = []
+
+    scope = data.get("regime_scope")
+    if not isinstance(scope, dict):
+        errs.append(f"{g} missing regime_scope")
+    else:
+        if scope.get("law_kind") not in {"spending", "tax", "regulatory", "mixed"}:
+            errs.append(f"{g} regime_scope.law_kind must be one of spending/tax/regulatory/mixed")
+        pbase = scope.get("primary_base")
+        if not isinstance(pbase, dict) or not pbase.get("source_id") or not isinstance(pbase.get("value_b"), (int, float)):
+            errs.append(f"{g} regime_scope.primary_base must specify label, numeric value_b, and source_id")
+        elif root is not None:
+            man = _manifest(root)
+            if man and pbase["source_id"] not in man:
+                errs.append(f"{g} regime_scope.primary_base.source_id '{pbase['source_id']}' not in sources/manifest.json")
+        if not isinstance(scope.get("booked_measures"), list):
+            errs.append(f"{g} regime_scope.booked_measures must be a list")
+
+    parts = data.get("parts")
+    winners_by_part: dict[str, str] = {}
+    if not isinstance(parts, list) or not parts:
+        errs.append(f"{g} parts must be a non-empty list")
+    else:
+        for p in parts:
+            pid = p.get("part_id", "<unnamed>")
+            opts = p.get("options") or {}
+            for req_opt in REQUIRED_PART_OPTIONS:
+                if req_opt not in opts:
+                    errs.append(f"{g} part '{pid}' is missing required option '{req_opt}'")
+                else:
+                    errs.extend(_check_option_eval(opts[req_opt], f"part[{pid}].{req_opt}"))
+            sel = p.get("selected_option")
+            if sel not in VALID_SELECTED_OPTIONS:
+                errs.append(f"{g} part '{pid}' has invalid selected_option {sel!r}")
+            else:
+                winners_by_part[pid] = sel
+            if not isinstance(p.get("selection_reason"), str) or len(p["selection_reason"].strip()) < 20:
+                errs.append(f"{g} part '{pid}' needs a selection_reason (>= 20 chars)")
+
+    wsr = data.get("whole_scheme_redesign")
+    if not isinstance(wsr, dict):
+        errs.append(f"{g} missing whole_scheme_redesign")
+    else:
+        errs.extend(_check_option_eval(wsr, "whole_scheme_redesign"))
+        if not isinstance(wsr.get("selected"), bool):
+            errs.append(f"{g} whole_scheme_redesign.selected must be a boolean")
+
+    coh = data.get("package_coherence")
+    if not isinstance(coh, dict) or not coh.get("overlaps_checked") or not coh.get("conflicts_checked"):
+        errs.append(f"{g} package_coherence must confirm overlaps_checked=true and conflicts_checked=true")
+    elif not isinstance(coh.get("summary"), str) or len(coh["summary"].strip()) < 20:
+        errs.append(f"{g} package_coherence.summary is missing or too short")
+
+    if mechanisms:
+        for m in mechanisms:
+            mpid = m.get("part_id")
+            if mpid is not None:
+                if mpid not in winners_by_part:
+                    errs.append(f"{g} mechanism '{m.get('id')}' references unknown part_id '{mpid}'")
+                elif winners_by_part[mpid] == "keep":
+                    errs.append(
+                        f"{g} mechanism '{m.get('id')}' drafts changes for part '{mpid}', "
+                        "but options.json selected 'keep'"
+                    )
+
+    return errs

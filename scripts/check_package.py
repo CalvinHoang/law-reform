@@ -66,7 +66,9 @@ from scripts.engine_gates import (  # noqa: E402
     check_additionality,
     check_clause_funcs,
     check_idea_attrition,
+    check_options_matrix,
     check_timeline,
+    check_two_tier_results,
     find_self_cancelling_derives,
 )
 from scripts.law_tools import check_complete_volumes  # noqa: E402
@@ -268,10 +270,15 @@ def check_package(
     # Gate 9 (Bill / EM rendered from templates; no typed figures; fresh)
     errors.extend(check_package_docs(pkg_name, root=root))
 
-    # Gates 11-13 (timeline from commencement; additionality against booked measures; idea attrition)
+    # Gates 11-13 & 18-19 (timeline from commencement; additionality against booked measures;
+    # idea attrition; two-tier results 0%-unsourced floor; symmetric options matrix)
+    has_options = (pkg_dir / "options.json").exists()
     if results_data is not None:
         errors.extend(check_timeline(results_data))
         errors.extend(check_additionality(mechanisms, results_data, root))
+        errors.extend(check_two_tier_results(results_data, require=has_options))
+    if has_options:
+        errors.extend(check_options_matrix(pkg_dir, mechanisms, root))
     attr_errs, attr_warn = check_idea_attrition(pkg_dir, mechanisms)
     errors.extend(attr_errs)
     for w in attr_warn:

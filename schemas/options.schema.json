@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/options.schema.json",
+  "title": "Pre-Drafting Options Comparison Matrix (options.json)",
+  "description": "Symmetric pre-drafting comparison of keep, narrow, and repeal for each major part of a law, plus one whole-scheme from-scratch redesign. Replaces spending-only ambition forms with a general framework covering spending, tax, and regulatory Acts.",
+  "type": "object",
+  "required": [
+    "package",
+    "regime_scope",
+    "parts",
+    "whole_scheme_redesign",
+    "package_coherence"
+  ],
+  "properties": {
+    "package": { "type": "string", "minLength": 1 },
+    "regime_scope": {
+      "type": "object",
+      "required": ["law_kind", "primary_base", "booked_measures"],
+      "properties": {
+        "law_kind": { "type": "string", "enum": ["spending", "tax", "regulatory", "mixed"] },
+        "primary_base": {
+          "type": "object",
+          "required": ["label", "value_b", "source_id"],
+          "properties": {
+            "label": { "type": "string", "minLength": 1 },
+            "value_b": { "type": "number", "minimum": 0 },
+            "source_id": { "type": "string", "minLength": 1 },
+            "line": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "booked_measures": {
+          "type": "array",
+          "items": { "type": "object" }
+        }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["part_id", "title", "sections", "options", "selected_option", "selection_reason"],
+        "properties": {
+          "part_id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "sections": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "options": {
+            "type": "object",
+            "required": ["keep", "narrow", "repeal"],
+            "properties": {
+              "keep": { "$ref": "#/$defs/option_eval" },
+              "narrow": { "$ref": "#/$defs/option_eval" },
+              "repeal": { "$ref": "#/$defs/option_eval" }
+            }
+          },
+          "selected_option": {
+            "type": "string",
+            "enum": ["keep", "narrow", "repeal", "whole_scheme_redesign"]
+          },
+          "selection_reason": { "type": "string", "minLength": 20 }
+        }
+      }
+    },
+    "whole_scheme_redesign": {
+      "allOf": [
+        { "$ref": "#/$defs/option_eval" },
+        {
+          "type": "object",
+          "required": ["title", "selected"],
+          "properties": {
+            "title": { "type": "string", "minLength": 5 },
+            "selected": { "type": "boolean" }
+          }
+        }
+      ]
+    },
+    "package_coherence": {
+      "type": "object",
+      "required": ["overlaps_checked", "conflicts_checked", "summary"],
+      "properties": {
+        "overlaps_checked": { "type": "boolean" },
+        "conflicts_checked": { "type": "boolean" },
+        "summary": { "type": "string", "minLength": 20 }
+      }
+    }
+  },
+  "$defs": {
+    "option_eval": {
+      "type": "object",
+      "required": [
+        "what_it_costs",
+        "what_it_protects",
+        "dynamic_effects",
+        "durability",
+        "identified_floor_npv_7pct_b",
+        "scenario_or_breakeven",
+        "expected_growth_assessment"
+      ],
+      "properties": {
+        "what_it_costs": { "type": "string", "minLength": 10 },
+        "what_it_protects": { "type": "string", "minLength": 10 },
+        "dynamic_effects": { "type": "string", "minLength": 10 },
+        "durability": {
+          "type": "object",
+          "required": ["likelihood_to_last", "reversal_cost"],
+          "properties": {
+            "likelihood_to_last": { "type": "string", "minLength": 5 },
+            "reversal_cost": { "type": "string", "minLength": 5 }
+          }
+        },
+        "identified_floor_npv_7pct_b": { "type": "number" },
+        "scenario_or_breakeven": { "type": "object" },
+        "expected_growth_assessment": { "type": "string", "minLength": 15 },
+        "dropped_reason": { "type": "string" }
+      }
+    }
+  }
+}
