@@ -53,13 +53,13 @@ def compute_flows_to_gni(
     population_delta: list[float],
     existing_residents: float | Band,
     newcomer_own_income_b: list[float] | None = None,
-    cpi: float | Band = 0.025,
-    meb_rate: float | Band = 0.34,
-    real_borrowing_rate: float | Band = 0.02,
-    offshore_debt_share: float | Band = 0.35,
-    debt_deferral_years: float | Band = 10.0,
-    fiscal_closure: dict[str, float] | None = None,
-    discount_rates: tuple[float, float, float] = (0.03, 0.07, 0.10),
+    cpi: float | Band,
+    meb_rate: float | Band,
+    real_borrowing_rate: float | Band,
+    offshore_debt_share: float | Band,
+    debt_deferral_years: float | Band,
+    fiscal_closure: dict[str, float],
+    discount_rates: tuple[float, float, float],
 ) -> dict:
     """
     Convert any reform's annual flows into two strictly separate outputs:
@@ -89,10 +89,13 @@ def compute_flows_to_gni(
     offshore = check_share_unit(extract_central(offshore_debt_share), "offshore_debt_share", allow_one=True)
     defer_yrs = check_non_negative(extract_central(debt_deferral_years), "debt_deferral_years")
 
-    closure = fiscal_closure or {"tax_cut_share": 0.0, "debt_repay_share": 1.0, "spending_share": 0.0}
-    tax_cut_sh = check_share_unit(float(closure.get("tax_cut_share", 0.0)), "tax_cut_share", allow_one=True)
-    debt_repay_sh = check_share_unit(float(closure.get("debt_repay_share", 0.0)), "debt_repay_share", allow_one=True)
-    spend_sh = check_share_unit(float(closure.get("spending_share", 0.0)), "spending_share", allow_one=True)
+    # No defaults: every economic input is passed by the caller, so none is a silent figure.
+    missing_shares = sorted({"tax_cut_share", "debt_repay_share", "spending_share"} - set(fiscal_closure))
+    if missing_shares:
+        raise ValueError(f"fiscal_closure must give every share explicitly; missing {missing_shares}")
+    tax_cut_sh = check_share_unit(float(fiscal_closure["tax_cut_share"]), "tax_cut_share", allow_one=True)
+    debt_repay_sh = check_share_unit(float(fiscal_closure["debt_repay_share"]), "debt_repay_share", allow_one=True)
+    spend_sh = check_share_unit(float(fiscal_closure["spending_share"]), "spending_share", allow_one=True)
     if abs((tax_cut_sh + debt_repay_sh + spend_sh) - 1.0) > 1e-6:
         raise ValueError("fiscal_closure shares must sum to 1.0")
 

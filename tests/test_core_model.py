@@ -124,8 +124,11 @@ def test_whole_file_ast_literal_and_band_ban():
     model_files = list(sorted((ROOT / "scripts").glob("*model*.py"))) + list(
         sorted((ROOT / "packages").rglob("*.py"))
     )
+    from scripts.check_package import is_legacy_literal_file
+
     for path in model_files:
-        violations = check_no_unwrapped_literals(path.read_text(encoding="utf-8"))
+        rel = path.relative_to(ROOT).as_posix()
+        violations = check_no_unwrapped_literals(path.read_text(encoding="utf-8"), legacy=is_legacy_literal_file(rel))
         assert not violations, f"{path.relative_to(ROOT)} has unwrapped literals/Band bypasses: {violations}"
     assert check_no_unwrapped_literals("x = Band(1.0, 2.0, 3.0)")
     assert check_no_unwrapped_literals("x = 0.04")

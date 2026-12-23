@@ -1,0 +1,287 @@
+This tab contains data on socio-economic quintiles.  It ranges from cell A1 to K287,,,,,,,,,,
+" Table 3d: Socio-economic indicator(a) by arrival group, visa stream and state and territory, 2021",,,,,,,,,,
+"Migrant settlement outcomes, 2026",,,,,,,,,,
+,,,Arrived within 5 years,5-10 years since arrival ,More than 10 years since arrival,Total (c),Arrived within 5 years,5-10 years since arrival ,More than 10 years since arrival,Total (c)
+,,,2017 to 2021 (b),2012 to 2016,Before 2012,,2017 to 2021 (b),2012 to 2016,Before 2012,
+Population,State/Territory,Quintile (d),Persons (no.),,,,Proportion (%),,,
+Permanent Skilled migrants (e),New South Wales,Quintile 1,5110,8740,19730,36180,7.8,6.6,6.3,6.7
+Permanent Skilled migrants (e),New South Wales,Quintile 2,6370,13370,32650,55780,9.7,10.1,10.4,10.4
+Permanent Skilled migrants (e),New South Wales,Quintile 3,8140,16320,39640,67530,12.4,12.3,12.6,12.6
+Permanent Skilled migrants (e),New South Wales,Quintile 4,13880,27030,63690,109500,21.1,20.4,20.3,20.4
+Permanent Skilled migrants (e),New South Wales,Quintile 5,32130,67180,157180,267220,48.9,50.6,50.1,49.8
+Permanent Skilled migrants (e),New South Wales,Total (f),65770,132810,313470,537120,100,100,100,100
+Permanent Skilled migrants (e),Victoria,Quintile 1,4360,8930,20660,36500,7.5,7.2,7.1,7.3
+Permanent Skilled migrants (e),Victoria,Quintile 2,6790,15710,39580,65950,11.7,12.7,13.6,13.3
+Permanent Skilled migrants (e),Victoria,Quintile 3,12280,28940,70540,118120,21.2,23.3,24.2,23.8
+Permanent Skilled migrants (e),Victoria,Quintile 4,18440,38690,89490,153280,31.9,31.2,30.7,30.8
+Permanent Skilled migrants (e),Victoria,Quintile 5,15830,31750,70450,122660,27.4,25.6,24.2,24.7
+Permanent Skilled migrants (e),Victoria,Total (f),57820,124120,291120,497160,100,100,100,100
+Permanent Skilled migrants (e),Queensland,Quintile 1,2610,6190,15750,26300,10.2,10,8.9,9.4
+Permanent Skilled migrants (e),Queensland,Quintile 2,3650,9890,27310,43320,14.2,15.9,15.4,15.5
+Permanent Skilled migrants (e),Queensland,Quintile 3,5910,14790,43520,67600,23,23.8,24.5,24.2
+Permanent Skilled migrants (e),Queensland,Quintile 4,7660,18430,52440,82410,29.8,29.7,29.6,29.5
+Permanent Skilled migrants (e),Queensland,Quintile 5,5760,12580,37610,58600,22.4,20.3,21.2,21
+Permanent Skilled migrants (e),Queensland,Total (f),25670,62100,177280,279210,100,100,100,100
+Permanent Skilled migrants (e),South Australia,Quintile 1,1970,3690,8700,15250,11.5,13.8,14.6,14.1
+Permanent Skilled migrants (e),South Australia,Quintile 2,3720,6890,14810,26710,21.8,25.8,24.9,24.7
+Permanent Skilled migrants (e),South Australia,Quintile 3,4830,7780,16130,30060,28.3,29.1,27.1,27.8
+Permanent Skilled migrants (e),South Australia,Quintile 4,4610,5900,13580,25010,27,22.1,22.8,23.1
+Permanent Skilled migrants (e),South Australia,Quintile 5,1900,2440,6110,10850,11.1,9.1,10.3,10
+Permanent Skilled migrants (e),South Australia,Total (f),17070,26740,59460,108140,100,100,100,100
+Permanent Skilled migrants (e),Western Australia,Quintile 1,1150,5140,12320,19570,7.1,7.5,7.2,7.3
+Permanent Skilled migrants (e),Western Australia,Quintile 2,2530,12630,31060,48340,15.7,18.5,18,18.1
+Permanent Skilled migrants (e),Western Australia,Quintile 3,3500,17630,42240,66070,21.7,25.8,24.5,24.7
+Permanent Skilled migrants (e),Western Australia,Quintile 4,5370,21990,54110,84560,33.4,32.2,31.4,31.6
+Permanent Skilled migrants (e),Western Australia,Quintile 5,3490,10750,31760,47750,21.7,15.7,18.4,17.9
+Permanent Skilled migrants (e),Western Australia,Total (f),16100,68330,172190,267300,100,100,100,100
+Permanent Skilled migrants (e),Tasmania,Quintile 1,730,1550,1290,3960,22.5,25.4,18.7,22.6
+Permanent Skilled migrants (e),Tasmania,Quintile 2,730,1360,1740,4150,22.5,22.3,25.2,23.7
+Permanent Skilled migrants (e),Tasmania,Quintile 3,720,1340,1640,3950,22.2,22,23.7,22.6
+Permanent Skilled migrants (e),Tasmania,Quintile 4,850,1410,1690,4140,26.2,23.1,24.5,23.7
+Permanent Skilled migrants (e),Tasmania,Quintile 5,210,430,510,1220,6.5,7,7.4,7
+Permanent Skilled migrants (e),Tasmania,Total (f),3250,6100,6910,17490,100,100,100,100
+Permanent Skilled migrants (e),Northern Territory,Quintile 1,130,240,430,860,5.1,4.6,5.8,5.3
+Permanent Skilled migrants (e),Northern Territory,Quintile 2,430,850,1200,2640,16.9,16.3,16.1,16.3
+Permanent Skilled migrants (e),Northern Territory,Quintile 3,610,1090,1560,3500,24,20.8,20.9,21.6
+Permanent Skilled migrants (e),Northern Territory,Quintile 4,840,1880,2500,5500,33.1,35.9,33.5,34
+Permanent Skilled migrants (e),Northern Territory,Quintile 5,500,1140,1680,3510,19.7,21.8,22.5,21.7
+Permanent Skilled migrants (e),Northern Territory,Total (f),2540,5230,7460,16170,100,100,100,100
+Permanent Skilled migrants (e),Australian Capital Territory,Quintile 1,10,10,10,40,0.3,0.1,0,0.1
+Permanent Skilled migrants (e),Australian Capital Territory,Quintile 2,110,280,370,800,2.8,2.5,1.7,2.1
+Permanent Skilled migrants (e),Australian Capital Territory,Quintile 3,390,1210,2000,3840,10.1,10.6,9.4,10
+Permanent Skilled migrants (e),Australian Capital Territory,Quintile 4,1380,3770,5800,11560,35.8,33.1,27.3,30.1
+Permanent Skilled migrants (e),Australian Capital Territory,Quintile 5,1920,6030,12640,21530,49.7,52.9,59.4,56.1
+Permanent Skilled migrants (e),Australian Capital Territory,Total (f),3860,11400,21270,38400,100,100,100,100
+Permanent Skilled migrants (e),Australia (g),Quintile 1,16070,34500,78910,138670,8.4,7.9,7.5,7.9
+Permanent Skilled migrants (e),Australia (g),Quintile 2,24340,60980,148740,247710,12.7,14,14.2,14.1
+Permanent Skilled migrants (e),Australia (g),Quintile 3,36360,89110,217270,360690,18.9,20.4,20.7,20.5
+Permanent Skilled migrants (e),Australia (g),Quintile 4,53030,119080,283290,475970,27.6,27.3,27,27
+Permanent Skilled migrants (e),Australia (g),Quintile 5,61760,132310,317940,533340,32.2,30.3,30.3,30.3
+Permanent Skilled migrants (e),Australia (g),Total (f),192080,436850,1049180,1761040,100,100,100,100
+Permanent Family migrants (e),New South Wales,Quintile 1,9370,16050,34320,62190,18.4,17.5,17,17.5
+Permanent Family migrants (e),New South Wales,Quintile 2,7890,14790,32470,57030,15.5,16.1,16.1,16.1
+Permanent Family migrants (e),New South Wales,Quintile 3,7140,13010,29290,50770,14,14.2,14.5,14.3
+Permanent Family migrants (e),New South Wales,Quintile 4,9160,17080,37530,65450,18,18.6,18.6,18.5
+Permanent Family migrants (e),New South Wales,Quintile 5,17250,30720,68370,118800,33.9,33.5,33.8,33.5
+Permanent Family migrants (e),New South Wales,Total (f),50910,91770,202260,354730,100,100,100,100
+Permanent Family migrants (e),Victoria,Quintile 1,8750,13660,24490,48800,19.5,17.8,17,17.9
+Permanent Family migrants (e),Victoria,Quintile 2,8330,13140,24800,47680,18.6,17.2,17.3,17.5
+Permanent Family migrants (e),Victoria,Quintile 3,9220,17340,30800,58850,20.6,22.6,21.4,21.6
+Permanent Family migrants (e),Victoria,Quintile 4,10050,18680,34790,64890,22.4,24.4,24.2,23.8
+Permanent Family migrants (e),Victoria,Quintile 5,8360,13700,28620,51630,18.7,17.9,19.9,19
+Permanent Family migrants (e),Victoria,Total (f),44790,76610,143720,272260,100,100,100,100
+Permanent Family migrants (e),Queensland,Quintile 1,4490,7570,13960,27080,19.7,18.4,17,18
+Permanent Family migrants (e),Queensland,Quintile 2,4370,8450,15560,29320,19.2,20.5,18.9,19.5
+Permanent Family migrants (e),Queensland,Quintile 3,5250,9610,19390,35160,23.1,23.3,23.6,23.4
+Permanent Family migrants (e),Queensland,Quintile 4,5380,9820,19800,35730,23.7,23.8,24.1,23.8
+Permanent Family migrants (e),Queensland,Quintile 5,3190,5610,13170,22410,14,13.6,16,14.9
+Permanent Family migrants (e),Queensland,Total (f),22740,41180,82130,150160,100,100,100,100
+Permanent Family migrants (e),South Australia,Quintile 1,2980,4340,6170,14010,35.5,32.3,26.8,30.3
+Permanent Family migrants (e),South Australia,Quintile 2,2060,3370,5510,11220,24.6,25.1,23.9,24.3
+Permanent Family migrants (e),South Australia,Quintile 3,1580,2800,5010,9650,18.8,20.8,21.7,20.9
+Permanent Family migrants (e),South Australia,Quintile 4,1260,2160,4290,7860,15,16.1,18.6,17
+Permanent Family migrants (e),South Australia,Quintile 5,490,750,2020,3330,5.8,5.6,8.8,7.2
+Permanent Family migrants (e),South Australia,Total (f),8390,13440,23060,46190,100,100,100,100
+Permanent Family migrants (e),Western Australia,Quintile 1,2670,4630,7470,15290,16.3,14.9,13.2,14.3
+Permanent Family migrants (e),Western Australia,Quintile 2,3750,7210,11970,23600,22.9,23.2,21.1,22.1
+Permanent Family migrants (e),Western Australia,Quintile 3,3910,7830,13560,25950,23.9,25.2,23.9,24.3
+Permanent Family migrants (e),Western Australia,Quintile 4,3830,7770,14770,26950,23.4,25,26.1,25.2
+Permanent Family migrants (e),Western Australia,Quintile 5,2140,3580,8630,14620,13.1,11.5,15.2,13.7
+Permanent Family migrants (e),Western Australia,Total (f),16340,31110,56620,106800,100,100,100,100
+Permanent Family migrants (e),Tasmania,Quintile 1,330,600,1100,2120,29.2,29.6,24.6,26.9
+Permanent Family migrants (e),Tasmania,Quintile 2,270,560,1170,2050,23.9,27.6,26.1,26
+Permanent Family migrants (e),Tasmania,Quintile 3,260,450,990,1730,23,22.2,22.1,22
+Permanent Family migrants (e),Tasmania,Quintile 4,210,320,950,1520,18.6,15.8,21.2,19.3
+Permanent Family migrants (e),Tasmania,Quintile 5,60,100,270,440,5.3,4.9,6,5.6
+Permanent Family migrants (e),Tasmania,Total (f),1130,2030,4480,7880,100,100,100,100
+Permanent Family migrants (e),Northern Territory,Quintile 1,100,180,300,620,8.1,7.6,8.5,8.4
+Permanent Family migrants (e),Northern Territory,Quintile 2,240,530,700,1540,19.4,22.5,19.9,20.9
+Permanent Family migrants (e),Northern Territory,Quintile 3,270,580,870,1770,21.8,24.6,24.7,24
+Permanent Family migrants (e),Northern Territory,Quintile 4,430,680,1060,2230,34.7,28.8,30.1,30.3
+Permanent Family migrants (e),Northern Territory,Quintile 5,190,400,550,1170,15.3,16.9,15.6,15.9
+Permanent Family migrants (e),Northern Territory,Total (f),1240,2360,3520,7370,100,100,100,100
+Permanent Family migrants (e),Australian Capital Territory,Quintile 1,10,10,20,50,0.4,0.2,0.2,0.3
+Permanent Family migrants (e),Australian Capital Territory,Quintile 2,70,130,270,490,2.7,2.9,2.9,2.9
+Permanent Family migrants (e),Australian Capital Territory,Quintile 3,310,590,1100,2050,12.2,13.1,11.8,12.2
+Permanent Family migrants (e),Australian Capital Territory,Quintile 4,860,1550,2750,5260,33.7,34.4,29.4,31.4
+Permanent Family migrants (e),Australian Capital Territory,Quintile 5,1280,2190,5140,8770,50.2,48.7,55,52.4
+Permanent Family migrants (e),Australian Capital Territory,Total (f),2550,4500,9350,16740,100,100,100,100
+Permanent Family migrants (e),Australia (g),Quintile 1,28690,47060,87840,170180,19.4,17.9,16.7,17.7
+Permanent Family migrants (e),Australia (g),Quintile 2,26990,48210,92530,173080,18.2,18.3,17.6,18
+Permanent Family migrants (e),Australia (g),Quintile 3,27940,52220,101060,185980,18.9,19.8,19.2,19.3
+Permanent Family migrants (e),Australia (g),Quintile 4,31190,58070,115940,209890,21.1,22.1,22.1,21.8
+Permanent Family migrants (e),Australia (g),Quintile 5,32970,57050,126770,221170,22.3,21.7,24.1,23
+Permanent Family migrants (e),Australia (g),Total (f),148110,263080,525250,962350,100,100,100,100
+Permanent Humanitarian migrants (e),New South Wales,Quintile 1,11240,14180,17600,44710,59,52.9,38.2,46.7
+Permanent Humanitarian migrants (e),New South Wales,Quintile 2,4660,6070,10490,22050,24.5,22.7,22.8,23
+Permanent Humanitarian migrants (e),New South Wales,Quintile 3,1570,2810,6660,11570,8.2,10.5,14.5,12.1
+Permanent Humanitarian migrants (e),New South Wales,Quintile 4,970,2190,5990,9600,5.1,8.2,13,10
+Permanent Humanitarian migrants (e),New South Wales,Quintile 5,570,1510,5250,7750,3,5.6,11.4,8.1
+Permanent Humanitarian migrants (e),New South Wales,Total (f),19040,26780,46030,95800,100,100,100,100
+Permanent Humanitarian migrants (e),Victoria,Quintile 1,6960,10890,17190,36510,43.9,42,35.3,38.7
+Permanent Humanitarian migrants (e),Victoria,Quintile 2,4840,7070,12870,25750,30.5,27.3,26.4,27.3
+Permanent Humanitarian migrants (e),Victoria,Quintile 3,2910,5090,10830,19650,18.3,19.7,22.3,20.8
+Permanent Humanitarian migrants (e),Victoria,Quintile 4,890,2270,5850,9470,5.6,8.8,12,10
+Permanent Humanitarian migrants (e),Victoria,Quintile 5,230,560,1860,2840,1.5,2.2,3.8,3
+Permanent Humanitarian migrants (e),Victoria,Total (f),15860,25900,48670,94340,100,100,100,100
+Permanent Humanitarian migrants (e),Queensland,Quintile 1,5180,5000,7240,18250,62.3,55.4,42.7,50.8
+Permanent Humanitarian migrants (e),Queensland,Quintile 2,1560,1620,3680,7180,18.8,18,21.7,20
+Permanent Humanitarian migrants (e),Queensland,Quintile 3,940,1230,3080,5500,11.3,13.6,18.2,15.3
+Permanent Humanitarian migrants (e),Queensland,Quintile 4,490,920,2180,3810,5.9,10.2,12.9,10.6
+Permanent Humanitarian migrants (e),Queensland,Quintile 5,120,220,720,1120,1.4,2.4,4.2,3.1
+Permanent Humanitarian migrants (e),Queensland,Total (f),8310,9020,16960,35960,100,100,100,100
+Permanent Humanitarian migrants (e),South Australia,Quintile 1,2430,4440,7790,15220,73.4,70.8,56.7,62.7
+Permanent Humanitarian migrants (e),South Australia,Quintile 2,530,1060,3280,5080,16,16.9,23.9,20.9
+Permanent Humanitarian migrants (e),South Australia,Quintile 3,240,560,1740,2630,7.3,8.9,12.7,10.8
+Permanent Humanitarian migrants (e),South Australia,Quintile 4,100,160,760,1070,3,2.6,5.5,4.4
+Permanent Humanitarian migrants (e),South Australia,Quintile 5,20,40,130,210,0.6,0.6,0.9,0.9
+Permanent Humanitarian migrants (e),South Australia,Total (f),3310,6270,13740,24260,100,100,100,100
+Permanent Humanitarian migrants (e),Western Australia,Quintile 1,1050,1900,5400,8740,46.7,41.6,32.8,35.6
+Permanent Humanitarian migrants (e),Western Australia,Quintile 2,630,1500,4880,7400,28,32.8,29.7,30.2
+Permanent Humanitarian migrants (e),Western Australia,Quintile 3,330,710,3440,4750,14.7,15.5,20.9,19.4
+Permanent Humanitarian migrants (e),Western Australia,Quintile 4,160,370,2190,2880,7.1,8.1,13.3,11.7
+Permanent Humanitarian migrants (e),Western Australia,Quintile 5,60,80,460,630,2.7,1.8,2.8,2.6
+Permanent Humanitarian migrants (e),Western Australia,Total (f),2250,4570,16450,24520,100,100,100,100
+Permanent Humanitarian migrants (e),Tasmania,Quintile 1,530,910,730,2240,63.1,62.3,52.1,58.3
+Permanent Humanitarian migrants (e),Tasmania,Quintile 2,180,330,330,880,21.4,22.6,23.6,22.9
+Permanent Humanitarian migrants (e),Tasmania,Quintile 3,80,120,210,440,9.5,8.2,15,11.5
+Permanent Humanitarian migrants (e),Tasmania,Quintile 4,40,90,110,240,4.8,6.2,7.9,6.3
+Permanent Humanitarian migrants (e),Tasmania,Quintile 5,10,20,20,40,1.2,1.4,1.4,1
+Permanent Humanitarian migrants (e),Tasmania,Total (f),840,1460,1400,3840,100,100,100,100
+Permanent Humanitarian migrants (e),Northern Territory,Quintile 1,40,30,70,160,21.1,15.8,8.6,12.6
+Permanent Humanitarian migrants (e),Northern Territory,Quintile 2,60,60,210,350,31.6,31.6,25.9,27.6
+Permanent Humanitarian migrants (e),Northern Territory,Quintile 3,70,50,250,400,36.8,26.3,30.9,31.5
+Permanent Humanitarian migrants (e),Northern Territory,Quintile 4,20,30,190,240,10.5,15.8,23.5,18.9
+Permanent Humanitarian migrants (e),Northern Territory,Quintile 5,10,10,80,110,5.3,5.3,9.9,8.7
+Permanent Humanitarian migrants (e),Northern Territory,Total (f),190,190,810,1270,100,100,100,100
+Permanent Humanitarian migrants (e),Australian Capital Territory,Quintile 1,20,10,10,40,3.8,1.5,0.5,1.1
+Permanent Humanitarian migrants (e),Australian Capital Territory,Quintile 2,50,70,130,250,9.4,10.3,5.9,7
+Permanent Humanitarian migrants (e),Australian Capital Territory,Quintile 3,100,150,410,680,18.9,22.1,18.6,19.2
+Permanent Humanitarian migrants (e),Australian Capital Territory,Quintile 4,210,250,780,1300,39.6,36.8,35.5,36.6
+Permanent Humanitarian migrants (e),Australian Capital Territory,Quintile 5,150,200,860,1260,28.3,29.4,39.1,35.5
+Permanent Humanitarian migrants (e),Australian Capital Territory,Total (f),530,680,2200,3550,100,100,100,100
+Permanent Humanitarian migrants (e),Australia (g),Quintile 1,27450,37340,56040,125860,54.5,49.9,38.3,44.4
+Permanent Humanitarian migrants (e),Australia (g),Quintile 2,12510,17780,35880,68930,24.9,23.7,24.5,24.3
+Permanent Humanitarian migrants (e),Australia (g),Quintile 3,6240,10720,26620,45620,12.4,14.3,18.2,16.1
+Permanent Humanitarian migrants (e),Australia (g),Quintile 4,2870,6280,18050,28610,5.7,8.4,12.3,10.1
+Permanent Humanitarian migrants (e),Australia (g),Quintile 5,1170,2640,9380,13960,2.3,3.5,6.4,4.9
+Permanent Humanitarian migrants (e),Australia (g),Total (f),50330,74870,146270,283550,100,100,100,100
+Total permanent migrants (e)(f),New South Wales,Quintile 1,25720,38970,71700,143120,19,15.5,12.8,14.5
+Total permanent migrants (e)(f),New South Wales,Quintile 2,18930,34240,75670,134930,13.9,13.6,13.5,13.7
+Total permanent migrants (e)(f),New South Wales,Quintile 3,16850,32150,75650,129930,12.4,12.8,13.5,13.1
+Total permanent migrants (e)(f),New South Wales,Quintile 4,24010,46310,107310,184660,17.7,18.4,19.1,18.7
+Total permanent migrants (e)(f),New South Wales,Quintile 5,49960,99410,230940,393930,36.8,39.5,41.1,39.9
+Total permanent migrants (e)(f),New South Wales,Total (f),135720,251370,562170,988100,100,100,100,100
+Total permanent migrants (e)(f),Victoria,Quintile 1,20080,33490,62400,121880,16.9,14.8,12.9,14.1
+Total permanent migrants (e)(f),Victoria,Quintile 2,19960,35930,77310,139470,16.8,15.9,16,16.1
+Total permanent migrants (e)(f),Victoria,Quintile 3,24410,51360,112240,196680,20.6,22.7,23.2,22.8
+Total permanent migrants (e)(f),Victoria,Quintile 4,29380,59640,130180,227690,24.8,26.3,26.9,26.4
+Total permanent migrants (e)(f),Victoria,Quintile 5,24430,46000,100980,177190,20.6,20.3,20.9,20.5
+Total permanent migrants (e)(f),Victoria,Total (f),118470,226640,483770,864070,100,100,100,100
+Total permanent migrants (e)(f),Queensland,Quintile 1,12270,18750,36970,71650,21.6,16.7,13.4,15.4
+Total permanent migrants (e)(f),Queensland,Quintile 2,9580,19970,46610,79870,16.9,17.8,16.9,17.2
+Total permanent migrants (e)(f),Queensland,Quintile 3,12090,25630,66040,108300,21.3,22.8,23.9,23.3
+Total permanent migrants (e)(f),Queensland,Quintile 4,13530,29170,74460,122000,23.9,26,26.9,26.2
+Total permanent migrants (e)(f),Queensland,Quintile 5,9070,18420,51530,82140,16,16.4,18.6,17.6
+Total permanent migrants (e)(f),Queensland,Total (f),56720,112300,276530,465510,100,100,100,100
+Total permanent migrants (e)(f),South Australia,Quintile 1,7370,12470,22680,44500,25.6,26.8,23.5,24.9
+Total permanent migrants (e)(f),South Australia,Quintile 2,6310,11300,23640,43040,21.9,24.3,24.5,24.1
+Total permanent migrants (e)(f),South Australia,Quintile 3,6650,11150,22890,42360,23.1,24,23.8,23.7
+Total permanent migrants (e)(f),South Australia,Quintile 4,5980,8220,18640,33950,20.8,17.7,19.4,19
+Total permanent migrants (e)(f),South Australia,Quintile 5,2410,3240,8260,14410,8.4,7,8.6,8.1
+Total permanent migrants (e)(f),South Australia,Total (f),28780,46470,96320,178660,100,100,100,100
+Total permanent migrants (e)(f),Western Australia,Quintile 1,4870,11670,25190,43630,14,11.2,10.3,10.9
+Total permanent migrants (e)(f),Western Australia,Quintile 2,6900,21330,47950,79370,19.9,20.5,19.5,19.9
+Total permanent migrants (e)(f),Western Australia,Quintile 3,7740,26180,59310,96830,22.3,25.2,24.2,24.3
+Total permanent migrants (e)(f),Western Australia,Quintile 4,9350,30130,71130,114450,26.9,29,29,28.7
+Total permanent migrants (e)(f),Western Australia,Quintile 5,5680,14410,40890,63040,16.4,13.9,16.7,15.8
+Total permanent migrants (e)(f),Western Australia,Total (f),34700,104020,245440,398810,100,100,100,100
+Total permanent migrants (e)(f),Tasmania,Quintile 1,1590,3060,3120,8330,30.5,31.9,24.4,28.5
+Total permanent migrants (e)(f),Tasmania,Quintile 2,1180,2240,3240,7080,22.6,23.3,25.3,24.2
+Total permanent migrants (e)(f),Tasmania,Quintile 3,1060,1900,2840,6120,20.3,19.8,22.2,20.9
+Total permanent migrants (e)(f),Tasmania,Quintile 4,1100,1820,2750,5910,21.1,19,21.5,20.2
+Total permanent migrants (e)(f),Tasmania,Quintile 5,290,550,790,1700,5.6,5.7,6.2,5.8
+Total permanent migrants (e)(f),Tasmania,Total (f),5220,9600,12810,29230,100,100,100,100
+Total permanent migrants (e)(f),Northern Territory,Quintile 1,270,450,800,1630,6.8,5.8,6.8,6.6
+Total permanent migrants (e)(f),Northern Territory,Quintile 2,730,1440,2110,4530,18.4,18.5,17.9,18.3
+Total permanent migrants (e)(f),Northern Territory,Quintile 3,940,1730,2690,5670,23.7,22.2,22.8,22.9
+Total permanent migrants (e)(f),Northern Territory,Quintile 4,1280,2570,3750,7980,32.2,33,31.8,32.2
+Total permanent migrants (e)(f),Northern Territory,Quintile 5,710,1540,2310,4780,17.9,19.8,19.6,19.3
+Total permanent migrants (e)(f),Northern Territory,Total (f),3970,7780,11790,24810,100,100,100,100
+Total permanent migrants (e)(f),Australian Capital Territory,Quintile 1,30,40,40,120,0.4,0.2,0.1,0.2
+Total permanent migrants (e)(f),Australian Capital Territory,Quintile 2,220,480,760,1530,3.2,2.9,2.3,2.6
+Total permanent migrants (e)(f),Australian Capital Territory,Quintile 3,810,1950,3500,6570,11.7,11.8,10.7,11.2
+Total permanent migrants (e)(f),Australian Capital Territory,Quintile 4,2450,5560,9330,18120,35.4,33.5,28.4,30.9
+Total permanent migrants (e)(f),Australian Capital Territory,Quintile 5,3360,8420,18650,31560,48.5,50.8,56.8,53.8
+Total permanent migrants (e)(f),Australian Capital Territory,Total (f),6930,16580,32820,58700,100,100,100,100
+Total permanent migrants (e)(f),Australia (g),Quintile 1,72210,118920,222910,434860,18.5,15.3,12.9,14.5
+Total permanent migrants (e)(f),Australia (g),Quintile 2,63840,126990,277400,489990,16.3,16.4,16.1,16.3
+Total permanent migrants (e)(f),Australia (g),Quintile 3,70550,152060,345200,592520,18.1,19.6,20,19.7
+Total permanent migrants (e)(f),Australia (g),Quintile 4,87090,183430,417560,714770,22.3,23.7,24.3,23.8
+Total permanent migrants (e)(f),Australia (g),Quintile 5,95900,192000,454350,768750,24.6,24.8,26.4,25.6
+Total permanent migrants (e)(f),Australia (g),Total (f),390530,774840,1721830,3008180,100,100,100,100
+Total population,New South Wales,Quintile 1,53320,53460,247510,1462260,15.1,15.3,15.4,18.1
+Total population,New South Wales,Quintile 2,50520,48770,254250,1473700,14.4,14,15.8,18.3
+Total population,New South Wales,Quintile 3,49950,46510,235430,1321140,14.2,13.4,14.7,16.4
+Total population,New South Wales,Quintile 4,66280,65480,297480,1455560,18.8,18.8,18.5,18
+Total population,New South Wales,Quintile 5,129250,133400,569160,2317250,36.7,38.3,35.4,28.7
+Total population,New South Wales,Total (f),352000,348340,1606750,8072160,100,100,100,100
+Total population,Victoria,Quintile 1,46530,48870,194470,966590,15.3,15.5,15.1,14.9
+Total population,Victoria,Quintile 2,46390,49910,221100,1187720,15.2,15.8,17.2,18.3
+Total population,Victoria,Quintile 3,62520,69470,269990,1432570,20.5,22,21,22
+Total population,Victoria,Quintile 4,80000,81600,318410,1524860,26.3,25.9,24.7,23.4
+Total population,Victoria,Quintile 5,67560,64830,280870,1364340,22.2,20.6,21.8,21
+Total population,Victoria,Total (f),304720,315190,1287330,6503490,100,100,100,100
+Total population,Queensland,Quintile 1,29210,30880,150150,1189040,18.2,18.2,18.5,23.1
+Total population,Queensland,Quintile 2,29320,32040,158290,1113750,18.3,18.8,19.6,21.6
+Total population,Queensland,Quintile 3,34150,39010,186090,1132380,21.3,22.9,23,22
+Total population,Queensland,Quintile 4,40320,41760,187450,1019760,25.1,24.6,23.2,19.8
+Total population,Queensland,Quintile 5,25200,25560,124030,656870,15.7,15,15.3,12.7
+Total population,Queensland,Total (f),160410,170000,809530,5156140,100,100,100,100
+Total population,South Australia,Quintile 1,13910,15480,72790,462700,21.5,25.5,24.9,26
+Total population,South Australia,Quintile 2,15240,14820,72110,448560,23.6,24.4,24.6,25.2
+Total population,South Australia,Quintile 3,15660,14560,67170,401510,24.3,24,23,22.5
+Total population,South Australia,Quintile 4,13950,11360,54380,318110,21.6,18.7,18.6,17.9
+Total population,South Australia,Quintile 5,5020,4350,25350,141180,7.8,7.2,8.7,7.9
+Total population,South Australia,Total (f),64560,60770,292660,1781520,100,100,100,100
+Total population,Western Australia,Quintile 1,11060,15800,79890,408550,12.2,11.7,13,15.4
+Total population,Western Australia,Quintile 2,19750,29260,123650,566030,21.8,21.7,20.2,21.3
+Total population,Western Australia,Quintile 3,21240,34340,142210,616790,23.4,25.5,23.2,23.2
+Total population,Western Australia,Quintile 4,23080,36590,157650,621790,25.5,27.2,25.7,23.4
+Total population,Western Australia,Quintile 5,14290,18040,106460,418480,15.8,13.4,17.4,15.7
+Total population,Western Australia,Total (f),90590,134570,613000,2660030,100,100,100,100
+Total population,Tasmania,Quintile 1,4670,5310,13860,192740,30.8,31.3,27.1,34.6
+Total population,Tasmania,Quintile 2,3250,3810,13430,154970,21.5,22.4,26.3,27.8
+Total population,Tasmania,Quintile 3,2860,3300,11000,108400,18.9,19.4,21.5,19.4
+Total population,Tasmania,Quintile 4,3250,3500,9680,78070,21.5,20.6,18.9,14
+Total population,Tasmania,Quintile 5,910,990,2990,20230,6,5.8,5.8,3.6
+Total population,Tasmania,Total (f),15140,16990,51160,557570,100,100,100,100
+Total population,Northern Territory,Quintile 1,760,660,2320,54470,7.1,5.7,8.5,23.4
+Total population,Northern Territory,Quintile 2,1780,2110,5430,39000,16.7,18.4,20,16.8
+Total population,Northern Territory,Quintile 3,2370,2620,6510,46290,22.3,22.8,23.9,19.9
+Total population,Northern Territory,Quintile 4,3340,3860,7870,55620,31.4,33.6,28.9,23.9
+Total population,Northern Territory,Quintile 5,2120,2160,4660,28800,19.9,18.8,17.1,12.4
+Total population,Northern Territory,Total (f),10630,11490,27200,232610,100,100,100,100
+Total population,Australian Capital Territory,Quintile 1,90,60,160,1180,0.4,0.3,0.2,0.3
+Total population,Australian Capital Territory,Quintile 2,560,690,2200,13380,2.6,2.9,2.7,2.9
+Total population,Australian Capital Territory,Quintile 3,2150,2670,9570,58640,9.8,11.2,11.6,12.9
+Total population,Australian Capital Territory,Quintile 4,7110,8110,23590,134980,32.5,33.9,28.6,29.7
+Total population,Australian Capital Territory,Quintile 5,10930,12030,45800,237100,50,50.3,55.6,52.2
+Total population,Australian Capital Territory,Total (f),21880,23920,82370,454500,100,100,100,100
+Total population,Australia (g),Quintile 1,159540,170510,761160,4738140,15.6,15.8,16,18.6
+Total population,Australia (g),Quintile 2,166880,181500,850940,4999460,16.4,16.8,17.8,19.7
+Total population,Australia (g),Quintile 3,190910,212510,928210,5118900,18.7,19.7,19.5,20.1
+Total population,Australia (g),Quintile 4,237330,252240,1056520,5209010,23.3,23.3,22.1,20.5
+Total population,Australia (g),Quintile 5,255280,261350,1159300,5184250,25,24.2,24.3,20.4
+Total population,Australia (g),Total (f),1020010,1081410,4770840,25422790,100,100,100,100
+Footnotes,,,,,,,,,,
+"- nil or rounded to zero, including null cells",,,,,,,,,,
+(a) The data in this table relates to quintiles of the Index of Relative Socio-economic Advantage and Disadvantage (IRSAD) at Statistical Area Level 1 (SA1) from the Socio-Economic Indexes for Areas (SEIFA).,,,,,,,,,,
+(b) Arrived 1 January 2017 to 10 August 2021 (Census Night).,,,,,,,,,,
+(c) Includes year of arrival not stated and not applicable.,,,,,,,,,,
+"(d) Quintiles are constructed from neighbouring deciles. For example, Quintile 1 is constructed from Decile 1 and Decile 2. Lower quintile SA1s have greater levels of disadvantage and a lack of advantage compared with higher quintile SA1s.",,,,,,,,,,
+"(e) Includes persons whose Settlement Data date of arrival was 1st January 2000 or later, but may have reported a Census year of arrival in Australia prior to 2000.",,,,,,,,,,
+(f) Includes not applicable or not determined category.,,,,,,,,,,
+(g) Includes Other Territories.,,,,,,,,,,
+(h) Includes other permanent migrants.,,,,,,,,,,
+© Commonwealth of Australia,,,,,,,,,,

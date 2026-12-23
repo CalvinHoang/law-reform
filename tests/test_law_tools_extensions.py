@@ -36,6 +36,10 @@ class TestLawToolsUrlExtensions(unittest.TestCase):
                     "sample_abs_table",
                     title="Sample ABS CSV",
                     source_url="https://example.gov.au/data/table_1.csv?download=1",
+                    release_cadence="annual",
+                    reference_period="2026-07-01",
+                    next_expected_release="2027-07-01",
+                    max_age_months=18,
                     root=tmp_root,
                 )
             self.assertTrue(entry["local_path"].endswith(".csv"), entry["local_path"])
@@ -48,6 +52,10 @@ class TestLawToolsUrlExtensions(unittest.TestCase):
                     "sample_xlsx_table",
                     title="Sample XLSX",
                     source_url="https://example.gov.au/data/workbook.xlsx",
+                    release_cadence="annual",
+                    reference_period="2026-07-01",
+                    next_expected_release="2027-07-01",
+                    max_age_months=18,
                     root=tmp_root,
                 )
             self.assertTrue(entry_x["local_path"].endswith(".xlsx"), entry_x["local_path"])
@@ -75,6 +83,10 @@ class TestLawToolsUrlExtensions(unittest.TestCase):
                     "sample_act",
                     title="Sample Act",
                     register_id="C2026C00001",
+                    release_cadence="ad_hoc_amendment",
+                    reference_period="2026-07-01",
+                    next_expected_release="2027-07-01",
+                    max_age_months=24,
                     root=tmp_root,
                 )
             self.assertTrue(entry["local_path"].endswith(".docx"), entry["local_path"])

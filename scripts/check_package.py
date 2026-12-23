@@ -16,6 +16,27 @@ Fails when ANY of the 6 Step 3(c) gate conditions is violated:
   5. Results file: `results.json` lacks either output (`budget_impact` or
      `economic_impact`), the per-clause table with `losers`, or uncertainty ranges
      (`p10`/`p90`).
+  8. Freshness (CLI, every package checked): `packages/<x>/model.py` must expose
+     `build_results(*, root)`; its fresh payload must equal the committed `results.json`.
+  9. Bill/EM from data: `bill.md` / `explanatory_memorandum.md` must be rendered from
+     `*.template.md` by `scripts/render_package_docs.py`; a template may hold no bare
+     number outside `{{...}}` placeholders except section/provision references, Act
+     titles with their year, and register identifiers; rendered files must be fresh.
+  10. Bill parts (`scripts/bill_parts.py`): the EM template carries the five generated parts
+     ({{part:financial_impact}}, notes_on_clauses, human_rights, scrutiny, delivery_path);
+     `bill_parts.json` answers every Bill item, every right and scrutiny matter the text engages,
+     and every consent provision the Bill relies on, with no boilerplate or typed figures; a
+     schedule needing State agreement is contingent in results.json and has a draft IGA.
+  1b, 4b, 11, 12, 13 (`scripts/engine_gates.py`): no self-cancelling derives; registered clause
+     functions hold at most one operation; results carry a commencement-aware timeline with
+     nothing booked before commencement; every mechanism declares additionality against booked
+     Budget measures; no idea card disappears without a logged resolution (redesign before drop).
+  14-17 (`scripts/ambition.py`): a sourced cost-driver map before ideation and every structural
+     lever covered or ruled out with a reason; no drop for lack of a source and a fidelity note
+     when a mechanism falls below its card; a stated reason when the Budget effect is under 5% of
+     ten years of program spend; a fresh sized shortlist (`shortlist.md`).
+  7. Single writer (run with --all): any module other than `packages/<x>/model.py`
+     that names `results.json` and writes files.
   6. Sources & clause map: a cited source is not hashed in `sources/manifest.json`
      (or its SHA-256 fails verification), or a cited statutory section is missing
      from `clause_map.json`.
@@ -39,9 +60,35 @@ if str(ROOT) not in sys.path:
 
 from core.blocks.recipe_rule import check_recipe_rule  # noqa: E402
 from core.data_entry import check_no_unwrapped_literals  # noqa: E402
+from scripts.bill_parts import check_bill_parts  # noqa: E402
+from scripts.ambition import check_ambition  # noqa: E402
+from scripts.engine_gates import (  # noqa: E402
+    check_additionality,
+    check_clause_funcs,
+    check_idea_attrition,
+    check_timeline,
+    find_self_cancelling_derives,
+)
+from scripts.render_package_docs import check_package_docs  # noqa: E402
 
 THEORY_REF_PATH = ROOT / ".agents" / "skills" / "legislative-fiscal-reform" / "references" / "theory_reference.md"
 LEGACY_PACKAGES = {"ndis"}
+# Files that keep the old bare-literal tolerance (0, 1, 100, 1000, 1e9), named one by one.
+# Only legacy NDIS. Run 4 item 4: nothing else may be added without Calvin's approval
+# (tests/test_single_source_run4.py pins this set).
+LEGACY_LITERAL_FILES: dict[str, str] = {
+    "packages/ndis/**": (
+        "Legacy NDIS package predating the block design; kept as the working reference and "
+        "regression check until the NDIS means-test redraft moves it onto blocks."
+    ),
+}
+
+
+def is_legacy_literal_file(rel_posix: str) -> bool:
+    """True only for files named in LEGACY_LITERAL_FILES."""
+    import fnmatch
+
+    return any(fnmatch.fnmatch(rel_posix, pat) for pat in LEGACY_LITERAL_FILES)
 
 FOUR_LENSES: list[tuple[str, re.Pattern[str]]] = [
     ("price_theory", re.compile(r"^#{1,3}\s+.*price\s+theory", re.I | re.M)),
@@ -141,6 +188,10 @@ def check_package(
         rec_viols = check_recipe_rule(src, kind="package", clause_saving_funcs=registered)
         for v in rec_viols:
             errors.append(f"[Gate 4: recipe rule] {rel}: {v}")
+        for v in check_clause_funcs(src, registered):
+            errors.append(f"[Gate 4b: clause functions] {rel}: {v}")
+        for v in find_self_cancelling_derives(src):
+            errors.append(f"[Gate 1b: self-cancelling derive] {rel}: {v}")
 
     # Gate 2 (theory codes on every mechanism)
     valid_codes = load_valid_theory_codes(theory_ref_path)
@@ -212,6 +263,29 @@ def check_package(
                     )
                 for s in c.get("sections", []):
                     cited_sections.add(str(s))
+
+    # Gate 9 (Bill / EM rendered from templates; no typed figures; fresh)
+    errors.extend(check_package_docs(pkg_name, root=root))
+
+    # Gates 11-13 (timeline from commencement; additionality against booked measures; idea attrition)
+    if results_data is not None:
+        errors.extend(check_timeline(results_data))
+        errors.extend(check_additionality(mechanisms, results_data, root))
+    attr_errs, attr_warn = check_idea_attrition(pkg_dir, mechanisms)
+    errors.extend(attr_errs)
+    for w in attr_warn:
+        print(f"[WARN] {w}")
+
+    # Gates 14-17 (cost-driver map and lever coverage; evidence symmetry and fidelity;
+    # ambition flag against program spend; fresh sized shortlist)
+    amb_errs, amb_warn = check_ambition(pkg_dir, mechanisms, results_data or {}, root)
+    errors.extend(amb_errs)
+    for w in amb_warn:
+        print(f"[WARN] {w}")
+
+    # Gate 10 (required Bill parts: notes on clauses, human rights statement, scrutiny,
+    # delivery path / IGA, financial impact statement)
+    errors.extend(check_bill_parts(pkg_name, root=root))
 
     # Gate 6 (hashed sources in sources/manifest.json + cited sections in clause_map.json)
     cmap_path = pkg_dir / "clause_map.json"
@@ -358,6 +432,134 @@ def check_package(
     return errors
 
 
+RESULTS_FILE_NAME = "results.json"
+
+
+def check_results_freshness(pkg_name: str, *, root: Path = ROOT) -> list[str]:
+    """Gate 8 (freshness): regenerate `packages/<x>/results.json` and fail if it differs.
+
+    Every non-legacy package's `model.py` must expose `build_results(*, root) -> dict`,
+    the same function its own `main()` writes from. The fresh payload is compared with
+    the committed file after a JSON round-trip, so formatting is ignored but every
+    value must match.
+    """
+    pkg_dir = root / "packages" / pkg_name
+    model_path = pkg_dir / "model.py"
+    res_path = pkg_dir / RESULTS_FILE_NAME
+    if not model_path.exists():
+        return [f"[Gate 8: freshness] Missing {model_path.relative_to(root).as_posix()}"]
+    if not res_path.exists():
+        return [f"[Gate 8: freshness] Missing {res_path.relative_to(root).as_posix()}"]
+    root_str = str(root)
+    added = root_str not in sys.path
+    if added:
+        sys.path.insert(0, root_str)
+    try:
+        spec = importlib.util.spec_from_file_location(f"_pkg_model_{pkg_name}_{abs(hash(root_str))}", model_path)
+        if spec is None or spec.loader is None:
+            return [f"[Gate 8: freshness] Could not import {model_path}"]
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        build = getattr(mod, "build_results", None)
+        if not callable(build):
+            return [f"[Gate 8: freshness] packages/{pkg_name}/model.py has no build_results(*, root) function"]
+        fresh = json.loads(json.dumps(build(root=root)))
+    finally:
+        if added:
+            sys.path.remove(root_str)
+    committed = json.loads(res_path.read_text(encoding="utf-8"))
+    if fresh != committed:
+        diff_keys = sorted(k for k in set(fresh) | set(committed) if fresh.get(k) != committed.get(k))
+        return [
+            f"[Gate 8: freshness] packages/{pkg_name}/results.json is stale (differs from a fresh run in: "
+            f"{', '.join(diff_keys)}); re-run python packages/{pkg_name}/model.py"
+        ]
+    return []
+
+
+def _writes_results_file(tree: ast.AST) -> bool:
+    """True if the module writes to a path built from `results.json`.
+
+    Tracks names bound to a *path* that mentions `results.json` (not data read from it),
+    then flags
+    `<target>.write_text/write_bytes(...)`, `open(<target>, "w"...)` and
+    `json.dump(obj, <target>)` where the target mentions `results.json` or such a name.
+    """
+    tainted: set[str] = set()
+
+    def _has_results_path(expr: ast.AST) -> bool:
+        return any(
+            isinstance(n, ast.Constant) and isinstance(n.value, str) and n.value.endswith(RESULTS_FILE_NAME)
+            for n in ast.walk(expr)
+        )
+
+    changed = True
+    while changed:
+        changed = False
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.Assign, ast.AnnAssign)) and node.value is not None:
+                src = ast.unparse(node.value)
+                reads_data = any(tok in src for tok in (".read_text(", ".read_bytes(", "json.load", "json.loads"))
+                hit = not reads_data and (
+                    _has_results_path(node.value) or any(re.search(rf"\b{re.escape(n)}\b", src) for n in tainted)
+                )
+                targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+                for t in targets:
+                    for n in ast.walk(t):
+                        if hit and isinstance(n, ast.Name) and n.id not in tainted:
+                            tainted.add(n.id)
+                            changed = True
+            elif isinstance(node, ast.withitem) and node.optional_vars is not None:
+                src = ast.unparse(node.context_expr)
+                if _has_results_path(node.context_expr) or any(re.search(rf"\b{re.escape(n)}\b", src) for n in tainted):
+                    for n in ast.walk(node.optional_vars):
+                        if isinstance(n, ast.Name) and n.id not in tainted:
+                            tainted.add(n.id)
+                            changed = True
+
+    def _mentions(expr: ast.AST) -> bool:
+        src = ast.unparse(expr)
+        return _has_results_path(expr) or any(re.search(rf"\b{re.escape(n)}\b", src) for n in tainted)
+
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        f = node.func
+        if isinstance(f, ast.Attribute) and f.attr in {"write_text", "write_bytes"} and _mentions(f.value):
+            return True
+        if isinstance(f, ast.Attribute) and f.attr == "dump" and len(node.args) >= 2 and _mentions(node.args[1]):
+            return True
+        if isinstance(f, ast.Name) and f.id == "open" and node.args and _mentions(node.args[0]):
+            modes = list(node.args[1:2]) + [k.value for k in node.keywords if k.arg == "mode"]
+            if any(isinstance(m, ast.Constant) and isinstance(m.value, str) and any(c in m.value for c in "wax+") for m in modes):
+                return True
+    return False
+
+
+def find_results_file_writers(root: Path = ROOT) -> list[str]:
+    """Single-writer rule: only `packages/<x>/model.py` may write a package's results file.
+
+    Flags any other module under `scripts/`, `packages/` or `core/` that writes to a path
+    built from `results.json`. Returns the offending paths.
+    """
+    offenders: list[str] = []
+    for sub in ("scripts", "packages", "core"):
+        base = root / sub
+        if not base.exists():
+            continue
+        for p in sorted(base.rglob("*.py")):
+            rel = p.relative_to(root).as_posix()
+            parts = rel.split("/")
+            if len(parts) == 3 and parts[0] == "packages" and parts[2] == "model.py":
+                continue
+            src = p.read_text(encoding="utf-8")
+            if RESULTS_FILE_NAME not in src:
+                continue
+            if _writes_results_file(ast.parse(src)):
+                offenders.append(rel)
+    return offenders
+
+
 def discover_non_legacy_packages(root: Path = ROOT) -> list[str]:
     pkg_root = root / "packages"
     if not pkg_root.exists():
@@ -388,8 +590,12 @@ def main() -> int:
         return 2
 
     all_errs: list[str] = []
+    for rel in find_results_file_writers(ROOT):
+        msg = f"[Gate 7: single writer] {rel} writes a results file; only packages/<x>/model.py may"
+        print(f"[FAIL] {msg}")
+        all_errs.append(msg)
     for pkg in pkgs:
-        errs = check_package(pkg, root=ROOT, strict=args.strict)
+        errs = check_package(pkg, root=ROOT, strict=args.strict) + check_results_freshness(pkg, root=ROOT)
         if errs:
             print(f"[FAIL] packages/{pkg}:")
             for e in errs:

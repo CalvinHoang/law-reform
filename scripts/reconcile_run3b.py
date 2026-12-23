@@ -141,7 +141,19 @@ def build_run3b_reconciliation() -> dict:
 
 
 def main() -> int:
+    import argparse
+
+    ap = argparse.ArgumentParser(description="Regenerate (or --check) data/ndis_reconciliation_run3b.json.")
+    ap.add_argument("--check", action="store_true", help="Fail if the committed file differs from a fresh run.")
+    args = ap.parse_args()
     rec = build_run3b_reconciliation()
+    if args.check:
+        committed = json.loads(OUT_PATH.read_text(encoding="utf-8")) if OUT_PATH.exists() else None
+        if committed != json.loads(json.dumps(rec)):
+            print(f"[FAIL] {OUT_PATH.relative_to(ROOT)} is missing or differs from a fresh run; re-run scripts/reconcile_run3b.py")
+            return 1
+        print(f"FRESH: {OUT_PATH.relative_to(ROOT)}")
+        return 0
     OUT_PATH.write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
     s1, s2, s3 = rec["steps"]
     print(f"Wrote {OUT_PATH}")

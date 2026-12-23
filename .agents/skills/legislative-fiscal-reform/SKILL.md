@@ -32,7 +32,12 @@ Each package contains:
 - NDIS (`packages/ndis/`), `core/templates/spending_change.py`, and `core/gni_bridge.py` are legacy: they predate the block design and are retained strictly as the engine regression baseline. All new packages must use `core/blocks/` (including `flows_to_gni`) and block-based recipes in `core/templates/`. No new code may copy legacy modules.
 
 ### When asked to "reform law X"
-Create `packages/<x>/` using `python scripts/law_tools.py skeleton <x>`, then follow the single unified **Operational Pipeline** below (Stage -1 through Stage 7). Never special-case a package inside `core/` or `core/templates/`. Before reporting, run `python scripts/check_package.py --strict <x>` and require it to pass alongside Dual Blind Review (Stage 6.5).
+Create `packages/<x>/` using `python scripts/law_tools.py skeleton <x>`, then follow the unified **Operational Pipeline** below alongside the Run 5 mechanical requirements (cost-driver map, `policy()`, `timeline`, `render_package_docs.py`, `bill_parts.json`, Gates 1–17). Never special-case a package inside `core/` or `core/templates/`. Before reporting, run `python scripts/check_package.py --strict <x>` and require it to pass alongside Dual Blind Review (Stage 6.5).
+
+#### Key Run 5 Engine Requirements (Gates 1b, 4b, 10–17)
+- **Cost-driver map & structural levers (`cost_driver_map.json`, `scripts/ambition.py`, Gates 14–17):** Map annual spend and ≥3 cost drivers from hashed sources + booked Budget measures; cover all 5 structural levers (`core/blocks/structural_levers.py`); run `python scripts/ambition.py shortlist <x>` before drafting.
+- **Data entry & timeline (`policy()`, `structural()`, `core/blocks/timeline.py`, Gates 1b, 4b, 11–13):** Use `policy()` for Bill-enacted parameters, `structural()` for exact 0/1, `policy_date()` + `compute_in_force_path` / `compute_commencement_ramp` / `compute_growth_index` (no savings booked before commencement), explicit `additionality` against booked Budget measures, and `idea_ids` / `gate_log.jsonl` attrition tracking.
+- **Rendered Bill & EM parts (`bill.template.md`, `explanatory_memorandum.template.md`, `bill_parts.json`, `scripts/render_package_docs.py`, Gate 10):** Render all figures via `{{r:...}}` / `{{p:...}}` placeholders and generate `{{part:financial_impact}}`, `{{part:notes_on_clauses}}`, `{{part:human_rights}}`, `{{part:scrutiny}}`, and `{{part:delivery_path}}` via `scripts/bill_parts.py`.
 
 ---
 
@@ -51,7 +56,7 @@ Any check that serves none of the three is removed.
 
 Compensation, safety floors and fiscal limits are **not** built into the Bill by default. They are optional modules the user can switch on (see below).
 
-- **Long-run debt cost:** each dollar of net debt added is charged its future GNI cost (servicing via future taxes at their marginal excess burden). This is how fiscal sustainability enters the objective; fiscal cuts are not a separate goal.
+- **Long-run debt cost:** each dollar of net debt added is charged its future GNI cost (servicing via future taxes at their marginal excess burden). This is how fiscal sustainability enters the objective. Budget savings are not a second objective, but every package reports its ten-year Budget effect beside GNI, and a package that is small against program spend must say why (Gate 16).
 - **Dynamism:** bounded frontier-convergence upside, reported separately from the level headline, never as a permanent growth-rate increase.
 - **Welfare and distribution** (including non-market outcomes) are reported, not maximised.
 - Report results that contradict the rationale. Never tune parameters to rescue a narrative.
@@ -102,6 +107,7 @@ Depart from 2–5 only when the comparative-institutions test (M1) shows the mar
   - **VERIFY:** gates run only on ideas selected for drafting.
 - **Idea cards:** each idea gets a card (`provision`, `mechanism`, `rough GNI sign and size`, `biggest uncertainty`). No sourcing is required at this stage.
 - **Light screen:** rank cards by rough leverage; at least ~20% of the ideas taken forward must be high-variance (large upside, uncertain).
+- **Big levers first:** ideation starts from the cost-driver map and covers every structural lever (eligibility and scheme boundary, pricing and tendering, growth caps, delivery model) as well as red tape. Uncertain ideas go forward with wide bands; lack of a source is never a reason to drop one.
 - **Graveyard:** rejected ideas are kept with a one-line reason, and reviewed again when a later package touches the same law.
 - **Creativity metrics (reported per package):** number of idea cards, share that are high-variance, and share of gate failures fixed by redesigning the provision rather than dropping it.
 - **Wiring test requirement:** fail if any explorer prompt file contains a gate ID (`M1`–`M9`, `C1`–`C4`, `D1`–`D5`) or the gate checklist path (`references/gates_and_checklists.md`).
@@ -122,11 +128,12 @@ Depart from 2–5 only when the comparative-institutions test (M1) shows the mar
 
 ### Stage -1 — EXPLORE *(Unconstrained Idea Generation)*
 - The orchestrator spawns explorer subagents with **`references/explorer.md` only** (never pass `SKILL.md`, gate lists, or `references/gates_and_checklists.md` to explorer subagents).
+- Before spawning explorers, build `packages/<pkg>/cost_driver_map.json` (step 2a) and give it to them with `references/explorer.md`.
 - Explorers emit one idea card per file in `packages/<pkg>/ideas/*.json` (validated against `schemas/idea_card.schema.json`).
 - Light screen ranks cards by rough leverage and advances a slate where **at least ~20%** are high-variance (computed from `gni_low_b` and `gni_high_b`: `high >= 5x low` or range crosses zero, never self-labelled).
 - Rejected ideas are appended to `graveyard.jsonl` (`idea_id`, `reason`, `law_reference`, `date`) and re-reviewed when a later package touches the same statute.
 - Gate failures during VERIFY are logged to `packages/<pkg>/gate_log.jsonl` (`idea_id`, `gate`, `failed`, `resolution` ∈ `{redesigned, dropped, module}`), and creativity metrics are computed deterministically by `scripts/creativity_metrics.py` (never self-reported).
-- Stage 0 accepts **only** cards selected by the light screen.
+- Stage 0 accepts **only** cards selected by the light screen. Write the sized shortlist (`scripts/ambition.py shortlist`) before drafting.
 
 ### Stage 0 — Layer 1 Strategy Triage *(Question → Delete + Frontier Leverage)*
 - **Read first:** [Layer 1 — Strategy & Selection](./references/strategy_layer.md).

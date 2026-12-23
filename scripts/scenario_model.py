@@ -4,7 +4,7 @@ Thin CLI entrypoint for NDIS model output generation & freshness checks (Run 2b)
   (`build_unified_ndis_output`) and writes the single canonical output file
   `data/ndis_model_output.json` plus `data/ndis_reconciliation.json`.
 - `python scripts/scenario_model.py --check` regenerates in-memory and fails if
-  committed `data/ndis_model_output.json` differs.
+  committed `data/ndis_model_output.json` or `data/ndis_reconciliation.json` differs.
 """
 
 from __future__ import annotations
@@ -19,7 +19,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from packages.ndis.config import build_unified_ndis_output
-from scripts.reconciliation_report import write_reconciliation_report
+from scripts.reconciliation_report import OUT_PATH as RECONCILIATION_PATH
+from scripts.reconciliation_report import build_reconciliation_report, write_reconciliation_report
 
 
 def main() -> int:
@@ -38,6 +39,14 @@ def main() -> int:
         fresh_norm = json.loads(json.dumps(fresh))
         if committed != fresh_norm:
             print("[FAIL] Committed model output differs from fresh run of spending_change template!")
+            return 1
+        # The reconciliation file is written by the same run, so it is checked the same way.
+        if not RECONCILIATION_PATH.exists():
+            print(f"[FAIL] Missing committed reconciliation: {RECONCILIATION_PATH}")
+            return 1
+        rec_committed = json.loads(RECONCILIATION_PATH.read_text(encoding="utf-8"))
+        if rec_committed != json.loads(json.dumps(build_reconciliation_report(fresh_norm))):
+            print(f"[FAIL] Committed {RECONCILIATION_PATH.relative_to(ROOT)} differs from a fresh run; re-run scripts/scenario_model.py")
             return 1
         print(f"MODEL OUTPUT FRESHNESS CHECK PASSED ({out_path.relative_to(ROOT)} matches unified spending_change template).")
         return 0

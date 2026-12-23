@@ -30,14 +30,72 @@
     </div>
 
     
-        <div class="empty-state">
-          <h3>Fresh v2 Federal Slate In Progress</h3>
-          <p class="lead" style="margin:0 auto 12px;">
-            The v2 <code>--strict</code> engine and site generator are ready. New Delete-first Federal reform packages will appear here automatically as each package passes Gates 1–8 and Stage 6.5 Dual Blind Review.
-          </p>
-          <p style="font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-muted);margin:0;">
-            Run: <code>python scripts/build_site.py</code> after adding packages under <code>packages/&lt;name&gt;/</code>
-          </p>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">10-Yr Net Fiscal (Ledger A)</div>
+            <div class="kpi-value pos" id="agg-fiscal">+$10.57B</div>
+            <div class="kpi-sub">Charter of Budget Honesty (nom.)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">10-Yr Real GNI Floor (Ledger B)</div>
+            <div class="kpi-value pos" id="agg-gni">+$2.61B</div>
+            <div class="kpi-sub" id="agg-band">P10–P90: +$1.64B to +$7.33B</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Yr-10 Gain / Existing Resident</div>
+            <div class="kpi-value pos" id="agg-res">+$18/yr</div>
+            <div class="kpi-sub">Real annual GNI level lift</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Strict Gate Status</div>
+            <div class="kpi-value">0 / 1</div>
+            <div class="kpi-sub">OPC Bill + SHA-256 + AST gates</div>
+          </div>
+        </div>
+
+        <h2>Federal Reform Slate</h2>
+        <p style="color:var(--ink-muted);font-size:0.92rem;margin-top:-6px;">
+          Toggle packages on or off to recalculate the combined conservative floor. Click any Act to inspect its OPC Exposure Draft Bill, Optional Module toggles, losers table, and SHA-256 source ledger.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:36px;">On</th>
+                <th>Statute &amp; Delete-First Thesis</th>
+                <th>Step</th>
+                <th class="num">10-Yr Fiscal</th>
+                <th class="num">10-Yr GNI NPV7 (P10–P90)</th>
+                <th class="num">Yr-10 / Resident</th>
+                <th>Verification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                  <td>
+                    <input type="checkbox" class="pkg-toggle" checked
+                      data-fiscal="10.566774"
+                      data-gni="2.611719"
+                      data-p10="1.640000"
+                      data-p90="7.325000"
+                      data-res="18.399290"
+                      aria-label="Include migration">
+                  </td>
+                  <td>
+                    <a href="packages/migration.html"><strong>Migration Act 1958 (Cth) (C2026C00522) &amp; Migration Regulations 1994 (Cth) (F2026C01333)</strong></a>
+                    <div style="font-size:0.84rem;color:var(--ink-muted);margin-top:4px;"></div>
+                  </td>
+                  <td><span class="badge badge-rent">DELETE</span></td>
+                  <td class="num">+$10.57B</td>
+                  <td class="num">
+                    <strong>+$2.61B</strong>
+                    <div style="font-size:0.76rem;color:var(--ink-muted);">+$1.64B to +$7.33B</div>
+                  </td>
+                  <td class="num">+$18/yr</td>
+                  <td><span class="badge badge-warn">Draft / Pending Strict</span></td>
+                </tr>
+            </tbody>
+          </table>
         </div>
         
 

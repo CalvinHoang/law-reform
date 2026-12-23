@@ -1,0 +1,2832 @@
+{
+  "window": "FY2027-28 to FY2036-37 (10 financial years)",
+  "provenance_note": "Empirical baseline anchors are SHA-256-verified ABS data; all 10-year projections are illustrative parametric scenario estimates.",
+  "verified_empirical_anchors": {
+    "nom_2025_26_total": 301480.0,
+    "nom_2025_26_skilled_combined": 70800.0,
+    "nom_2025_26_perm_skilled": 35080.0,
+    "nom_2025_26_temp_skilled": 35720.0,
+    "nom_2025_26_family": 19670.0,
+    "nom_2025_26_humanitarian": 14760.0,
+    "nom_2025_26_student": 106230.0,
+    "nom_2025_26_whm_visitors": 92250.0,
+    "median_income_2023_24_skilled": 83256.0,
+    "median_income_2023_24_family": 58572.0,
+    "median_income_2023_24_humanitarian": 46729.0,
+    "median_income_2023_24_total_pop": 66793.0,
+    "nsw_vic_nom_share_2025_26": 0.5280283932599178
+  },
+  "indexation_formula_dimension_check": {
+    "formula": "T_t = round_100(T_{t-1} * (AWOTE_t / AWOTE_{t-1}))",
+    "dimensions": "AUD * (AUD/wk / AUD/wk) = AUD (single nominal wage index; zero CPI+AWOTE double-counting)",
+    "test_awote_prev": 1975.8,
+    "test_awote_curr": 2054.83,
+    "test_t_prev": 130000.0,
+    "test_t_next": 135200.0,
+    "status": "PASS"
+  },
+  "scenarios": {
+    "S0_BASELINE": {
+      "name": "S0: Baseline (Status Quo + 2026 Regs)",
+      "description": "Post-2026 student-reform plateau (~265k NOM/yr); Skilled share 27%; rigid LMT/CSOL; no housing trigger; no parent fiscal bond.",
+      "theoretical_ceiling": {
+        "low_spillover": {
+          "steady_state": {
+            "total_nom": 265000,
+            "skilled_share_pct": 27.2,
+            "weighted_mean_earnings_aud": 57434.0,
+            "direct_tax_rev_m": 3100.6,
+            "direct_service_cost_m": 3503.1,
+            "net_fiscal_direct_m": -402.5,
+            "housing_congestion_cost_m": 919.9,
+            "welfare_ndis_tail_m": 96.7,
+            "regional_gdp_relief_m": 0.0,
+            "net_fiscal_after_spillovers_m": -1419.1,
+            "net_fiscal_per_migrant_aud": -5355.0,
+            "gdp_per_capita_delta_bps_yr": -4.73
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 0.0,
+          "cum_10yr_housing_congestion_relief_b": 0.0,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 0.0,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 0.0,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1419.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1419.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1419.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1419.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1419.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1419.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1419.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1419.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1419.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1419.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            }
+          ]
+        },
+        "central_spillover": {
+          "steady_state": {
+            "total_nom": 265000,
+            "skilled_share_pct": 27.2,
+            "weighted_mean_earnings_aud": 57434.0,
+            "direct_tax_rev_m": 3100.6,
+            "direct_service_cost_m": 3503.1,
+            "net_fiscal_direct_m": -402.5,
+            "housing_congestion_cost_m": 1314.1,
+            "welfare_ndis_tail_m": 138.2,
+            "regional_gdp_relief_m": 0.0,
+            "net_fiscal_after_spillovers_m": -1854.8,
+            "net_fiscal_per_migrant_aud": -6999.0,
+            "gdp_per_capita_delta_bps_yr": -5.56
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 0.0,
+          "cum_10yr_housing_congestion_relief_b": 0.0,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 0.0,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 0.0,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1854.8,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1854.8,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1854.8,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1854.8,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1854.8,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1854.8,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1854.8,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1854.8,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1854.8,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1854.8,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            }
+          ]
+        },
+        "high_spillover": {
+          "steady_state": {
+            "total_nom": 265000,
+            "skilled_share_pct": 27.2,
+            "weighted_mean_earnings_aud": 57434.0,
+            "direct_tax_rev_m": 3100.6,
+            "direct_service_cost_m": 3503.1,
+            "net_fiscal_direct_m": -402.5,
+            "housing_congestion_cost_m": 1774.1,
+            "welfare_ndis_tail_m": 186.6,
+            "regional_gdp_relief_m": 0.0,
+            "net_fiscal_after_spillovers_m": -2363.1,
+            "net_fiscal_per_migrant_aud": -8917.0,
+            "gdp_per_capita_delta_bps_yr": -6.54
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 0.0,
+          "cum_10yr_housing_congestion_relief_b": 0.0,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 0.0,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 0.0,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -2363.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -2363.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -2363.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -2363.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -2363.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -2363.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -2363.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -2363.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -2363.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -2363.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            }
+          ]
+        }
+      },
+      "friction_adjusted_realistic": {
+        "low_spillover": {
+          "steady_state": {
+            "total_nom": 265000,
+            "skilled_share_pct": 27.2,
+            "weighted_mean_earnings_aud": 57434.0,
+            "direct_tax_rev_m": 3100.6,
+            "direct_service_cost_m": 3503.1,
+            "net_fiscal_direct_m": -402.5,
+            "housing_congestion_cost_m": 919.9,
+            "welfare_ndis_tail_m": 96.7,
+            "regional_gdp_relief_m": 0.0,
+            "net_fiscal_after_spillovers_m": -1419.1,
+            "net_fiscal_per_migrant_aud": -5355.0,
+            "gdp_per_capita_delta_bps_yr": -4.73
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 0.0,
+          "cum_10yr_housing_congestion_relief_b": 0.0,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 0.0,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 0.0,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1419.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1419.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1419.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1419.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1419.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1419.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1419.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1419.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1419.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1419.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            }
+          ]
+        },
+        "central_spillover": {
+          "steady_state": {
+            "total_nom": 265000,
+            "skilled_share_pct": 27.2,
+            "weighted_mean_earnings_aud": 57434.0,
+            "direct_tax_rev_m": 3100.6,
+            "direct_service_cost_m": 3503.1,
+            "net_fiscal_direct_m": -402.5,
+            "housing_congestion_cost_m": 1314.1,
+            "welfare_ndis_tail_m": 138.2,
+            "regional_gdp_relief_m": 0.0,
+            "net_fiscal_after_spillovers_m": -1854.8,
+            "net_fiscal_per_migrant_aud": -6999.0,
+            "gdp_per_capita_delta_bps_yr": -5.56
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 0.0,
+          "cum_10yr_housing_congestion_relief_b": 0.0,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 0.0,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 0.0,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1854.8,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1854.8,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1854.8,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1854.8,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1854.8,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1854.8,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1854.8,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1854.8,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1854.8,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -1854.8,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            }
+          ]
+        },
+        "high_spillover": {
+          "steady_state": {
+            "total_nom": 265000,
+            "skilled_share_pct": 27.2,
+            "weighted_mean_earnings_aud": 57434.0,
+            "direct_tax_rev_m": 3100.6,
+            "direct_service_cost_m": 3503.1,
+            "net_fiscal_direct_m": -402.5,
+            "housing_congestion_cost_m": 1774.1,
+            "welfare_ndis_tail_m": 186.6,
+            "regional_gdp_relief_m": 0.0,
+            "net_fiscal_after_spillovers_m": -2363.1,
+            "net_fiscal_per_migrant_aud": -8917.0,
+            "gdp_per_capita_delta_bps_yr": -6.54
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 0.0,
+          "cum_10yr_housing_congestion_relief_b": 0.0,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 0.0,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 0.0,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -2363.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -2363.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -2363.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -2363.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -2363.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -2363.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -2363.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -2363.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -2363.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 0.0,
+              "net_fiscal_after_spillovers_m": -2363.1,
+              "fiscal_gain_vs_baseline_m": 0.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.0
+            }
+          ]
+        }
+      }
+    },
+    "S1_ADMIN_TWEAKS": {
+      "name": "S1: Incremental Processing & Admin Tweaks (1.2x)",
+      "description": "Faster visa processing only; no statutory LMT/wage-tier reform, no housing capacity trigger, no actuarial fiscal bond.",
+      "theoretical_ceiling": {
+        "low_spillover": {
+          "steady_state": {
+            "total_nom": 267000,
+            "skilled_share_pct": 30.7,
+            "weighted_mean_earnings_aud": 61124.0,
+            "direct_tax_rev_m": 3455.9,
+            "direct_service_cost_m": 3561.5,
+            "net_fiscal_direct_m": -105.6,
+            "housing_congestion_cost_m": 942.1,
+            "welfare_ndis_tail_m": 96.7,
+            "regional_gdp_relief_m": 180.0,
+            "net_fiscal_after_spillovers_m": -1099.5,
+            "net_fiscal_per_migrant_aud": -4118.0,
+            "gdp_per_capita_delta_bps_yr": 1.83
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 2.99,
+          "cum_10yr_housing_congestion_relief_b": -0.21,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 0.61,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 6.13,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.5,
+              "net_fiscal_after_spillovers_m": -1259.3,
+              "fiscal_gain_vs_baseline_m": 159.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 3.28
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1147.4,
+              "fiscal_gain_vs_baseline_m": 271.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.58
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -1099.5,
+              "fiscal_gain_vs_baseline_m": 319.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.56
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -1099.5,
+              "fiscal_gain_vs_baseline_m": 319.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.56
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -1099.5,
+              "fiscal_gain_vs_baseline_m": 319.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.56
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -1099.5,
+              "fiscal_gain_vs_baseline_m": 319.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.56
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -1099.5,
+              "fiscal_gain_vs_baseline_m": 319.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.56
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -1099.5,
+              "fiscal_gain_vs_baseline_m": 319.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.56
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -1099.5,
+              "fiscal_gain_vs_baseline_m": 319.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.56
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -1099.5,
+              "fiscal_gain_vs_baseline_m": 319.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.56
+            }
+          ]
+        },
+        "central_spillover": {
+          "steady_state": {
+            "total_nom": 267000,
+            "skilled_share_pct": 30.7,
+            "weighted_mean_earnings_aud": 61124.0,
+            "direct_tax_rev_m": 3455.9,
+            "direct_service_cost_m": 3561.5,
+            "net_fiscal_direct_m": -105.6,
+            "housing_congestion_cost_m": 1345.9,
+            "welfare_ndis_tail_m": 138.2,
+            "regional_gdp_relief_m": 180.0,
+            "net_fiscal_after_spillovers_m": -1544.7,
+            "net_fiscal_per_migrant_aud": -5785.0,
+            "gdp_per_capita_delta_bps_yr": 0.97
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 2.9,
+          "cum_10yr_housing_congestion_relief_b": -0.3,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 0.61,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 6.11,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.5,
+              "net_fiscal_after_spillovers_m": -1699.8,
+              "fiscal_gain_vs_baseline_m": 155.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 3.26
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1591.2,
+              "fiscal_gain_vs_baseline_m": 263.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.55
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -1544.7,
+              "fiscal_gain_vs_baseline_m": 310.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.53
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -1544.7,
+              "fiscal_gain_vs_baseline_m": 310.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.53
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -1544.7,
+              "fiscal_gain_vs_baseline_m": 310.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.53
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -1544.7,
+              "fiscal_gain_vs_baseline_m": 310.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.53
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -1544.7,
+              "fiscal_gain_vs_baseline_m": 310.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.53
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -1544.7,
+              "fiscal_gain_vs_baseline_m": 310.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.53
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -1544.7,
+              "fiscal_gain_vs_baseline_m": 310.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.53
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -1544.7,
+              "fiscal_gain_vs_baseline_m": 310.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.53
+            }
+          ]
+        },
+        "high_spillover": {
+          "steady_state": {
+            "total_nom": 267000,
+            "skilled_share_pct": 30.7,
+            "weighted_mean_earnings_aud": 61124.0,
+            "direct_tax_rev_m": 3455.9,
+            "direct_service_cost_m": 3561.5,
+            "net_fiscal_direct_m": -105.6,
+            "housing_congestion_cost_m": 1816.9,
+            "welfare_ndis_tail_m": 186.6,
+            "regional_gdp_relief_m": 180.0,
+            "net_fiscal_after_spillovers_m": -2064.1,
+            "net_fiscal_per_migrant_aud": -7731.0,
+            "gdp_per_capita_delta_bps_yr": -0.02
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 2.8,
+          "cum_10yr_housing_congestion_relief_b": -0.4,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 0.61,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 6.1,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.5,
+              "net_fiscal_after_spillovers_m": -2213.6,
+              "fiscal_gain_vs_baseline_m": 149.5,
+              "gdp_per_cap_delta_bps_vs_baseline": 3.26
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -2108.9,
+              "fiscal_gain_vs_baseline_m": 254.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.54
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -2064.1,
+              "fiscal_gain_vs_baseline_m": 299.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.52
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -2064.1,
+              "fiscal_gain_vs_baseline_m": 299.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.52
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -2064.1,
+              "fiscal_gain_vs_baseline_m": 299.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.52
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -2064.1,
+              "fiscal_gain_vs_baseline_m": 299.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.52
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -2064.1,
+              "fiscal_gain_vs_baseline_m": 299.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.52
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -2064.1,
+              "fiscal_gain_vs_baseline_m": 299.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.52
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -2064.1,
+              "fiscal_gain_vs_baseline_m": 299.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.52
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -2064.1,
+              "fiscal_gain_vs_baseline_m": 299.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.52
+            }
+          ]
+        }
+      },
+      "friction_adjusted_realistic": {
+        "low_spillover": {
+          "steady_state": {
+            "total_nom": 267000,
+            "skilled_share_pct": 30.7,
+            "weighted_mean_earnings_aud": 61124.0,
+            "direct_tax_rev_m": 3455.9,
+            "direct_service_cost_m": 3561.5,
+            "net_fiscal_direct_m": -105.6,
+            "housing_congestion_cost_m": 942.1,
+            "welfare_ndis_tail_m": 96.7,
+            "regional_gdp_relief_m": 180.0,
+            "net_fiscal_after_spillovers_m": -1099.5,
+            "net_fiscal_per_migrant_aud": -4118.0,
+            "gdp_per_capita_delta_bps_yr": 1.83
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 2.44,
+          "cum_10yr_housing_congestion_relief_b": -0.17,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 0.5,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 5.02,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.3,
+              "net_fiscal_after_spillovers_m": -1323.2,
+              "fiscal_gain_vs_baseline_m": 95.9,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.97
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.6,
+              "net_fiscal_after_spillovers_m": -1227.3,
+              "fiscal_gain_vs_baseline_m": 191.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 3.94
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 0.8,
+              "net_fiscal_after_spillovers_m": -1163.4,
+              "fiscal_gain_vs_baseline_m": 255.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.25
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1147.4,
+              "fiscal_gain_vs_baseline_m": 271.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.58
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1147.4,
+              "fiscal_gain_vs_baseline_m": 271.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.58
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1147.4,
+              "fiscal_gain_vs_baseline_m": 271.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.58
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1147.4,
+              "fiscal_gain_vs_baseline_m": 271.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.58
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1147.4,
+              "fiscal_gain_vs_baseline_m": 271.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.58
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1147.4,
+              "fiscal_gain_vs_baseline_m": 271.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.58
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1147.4,
+              "fiscal_gain_vs_baseline_m": 271.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.58
+            }
+          ]
+        },
+        "central_spillover": {
+          "steady_state": {
+            "total_nom": 267000,
+            "skilled_share_pct": 30.7,
+            "weighted_mean_earnings_aud": 61124.0,
+            "direct_tax_rev_m": 3455.9,
+            "direct_service_cost_m": 3561.5,
+            "net_fiscal_direct_m": -105.6,
+            "housing_congestion_cost_m": 1345.9,
+            "welfare_ndis_tail_m": 138.2,
+            "regional_gdp_relief_m": 180.0,
+            "net_fiscal_after_spillovers_m": -1544.7,
+            "net_fiscal_per_migrant_aud": -5785.0,
+            "gdp_per_capita_delta_bps_yr": 0.97
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 2.37,
+          "cum_10yr_housing_congestion_relief_b": -0.24,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 0.5,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 5.0,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.3,
+              "net_fiscal_after_spillovers_m": -1761.8,
+              "fiscal_gain_vs_baseline_m": 93.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.96
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.6,
+              "net_fiscal_after_spillovers_m": -1668.7,
+              "fiscal_gain_vs_baseline_m": 186.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 3.92
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 0.8,
+              "net_fiscal_after_spillovers_m": -1606.7,
+              "fiscal_gain_vs_baseline_m": 248.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.22
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1591.2,
+              "fiscal_gain_vs_baseline_m": 263.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.55
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1591.2,
+              "fiscal_gain_vs_baseline_m": 263.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.55
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1591.2,
+              "fiscal_gain_vs_baseline_m": 263.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.55
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1591.2,
+              "fiscal_gain_vs_baseline_m": 263.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.55
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1591.2,
+              "fiscal_gain_vs_baseline_m": 263.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.55
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1591.2,
+              "fiscal_gain_vs_baseline_m": 263.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.55
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1591.2,
+              "fiscal_gain_vs_baseline_m": 263.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.55
+            }
+          ]
+        },
+        "high_spillover": {
+          "steady_state": {
+            "total_nom": 267000,
+            "skilled_share_pct": 30.7,
+            "weighted_mean_earnings_aud": 61124.0,
+            "direct_tax_rev_m": 3455.9,
+            "direct_service_cost_m": 3561.5,
+            "net_fiscal_direct_m": -105.6,
+            "housing_congestion_cost_m": 1816.9,
+            "welfare_ndis_tail_m": 186.6,
+            "regional_gdp_relief_m": 180.0,
+            "net_fiscal_after_spillovers_m": -2064.1,
+            "net_fiscal_per_migrant_aud": -7731.0,
+            "gdp_per_capita_delta_bps_yr": -0.02
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 2.29,
+          "cum_10yr_housing_congestion_relief_b": -0.33,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 0.5,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 4.99,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.3,
+              "net_fiscal_after_spillovers_m": -2273.4,
+              "fiscal_gain_vs_baseline_m": 89.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.96
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.6,
+              "net_fiscal_after_spillovers_m": -2183.7,
+              "fiscal_gain_vs_baseline_m": 179.4,
+              "gdp_per_cap_delta_bps_vs_baseline": 3.91
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 0.8,
+              "net_fiscal_after_spillovers_m": -2123.9,
+              "fiscal_gain_vs_baseline_m": 239.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.22
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -2108.9,
+              "fiscal_gain_vs_baseline_m": 254.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.54
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -2108.9,
+              "fiscal_gain_vs_baseline_m": 254.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.54
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -2108.9,
+              "fiscal_gain_vs_baseline_m": 254.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.54
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -2108.9,
+              "fiscal_gain_vs_baseline_m": 254.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.54
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -2108.9,
+              "fiscal_gain_vs_baseline_m": 254.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.54
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -2108.9,
+              "fiscal_gain_vs_baseline_m": 254.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.54
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -2108.9,
+              "fiscal_gain_vs_baseline_m": 254.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.54
+            }
+          ]
+        }
+      }
+    },
+    "S2_WAGE_TIER_FRONTIER": {
+      "name": "S2: Wage-Tier Productivity Rebalance & Housing Trigger (Recommended Frontier)",
+      "description": "Tier-1 LMT-exempt fast-track (>=1.25x AWOTE), Core floor 1.0x AWOTE (10% regional discount), s 85A Housing Trigger, Actuarial Parent Fiscal Bond, Regional STP verification.",
+      "theoretical_ceiling": {
+        "low_spillover": {
+          "steady_state": {
+            "total_nom": 220000,
+            "skilled_share_pct": 50.0,
+            "weighted_mean_earnings_aud": 90941.0,
+            "direct_tax_rev_m": 5268.0,
+            "direct_service_cost_m": 3174.4,
+            "net_fiscal_direct_m": 2093.6,
+            "housing_congestion_cost_m": 0.0,
+            "welfare_ndis_tail_m": 76.0,
+            "regional_gdp_relief_m": 950.0,
+            "net_fiscal_after_spillovers_m": 2255.1,
+            "net_fiscal_per_migrant_aud": 10251.0,
+            "gdp_per_capita_delta_bps_yr": 45.86
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 34.35,
+          "cum_10yr_housing_congestion_relief_b": 8.6,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 4.73,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 47.3,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.5,
+              "net_fiscal_after_spillovers_m": 418.0,
+              "fiscal_gain_vs_baseline_m": 1837.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 25.3
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1704.0,
+              "fiscal_gain_vs_baseline_m": 3123.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 43.0
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2255.1,
+              "fiscal_gain_vs_baseline_m": 3674.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 50.59
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2255.1,
+              "fiscal_gain_vs_baseline_m": 3674.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 50.59
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2255.1,
+              "fiscal_gain_vs_baseline_m": 3674.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 50.59
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2255.1,
+              "fiscal_gain_vs_baseline_m": 3674.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 50.59
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2255.1,
+              "fiscal_gain_vs_baseline_m": 3674.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 50.59
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2255.1,
+              "fiscal_gain_vs_baseline_m": 3674.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 50.59
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2255.1,
+              "fiscal_gain_vs_baseline_m": 3674.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 50.59
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2255.1,
+              "fiscal_gain_vs_baseline_m": 3674.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 50.59
+            }
+          ]
+        },
+        "central_spillover": {
+          "steady_state": {
+            "total_nom": 220000,
+            "skilled_share_pct": 50.0,
+            "weighted_mean_earnings_aud": 90941.0,
+            "direct_tax_rev_m": 5268.0,
+            "direct_service_cost_m": 3174.4,
+            "net_fiscal_direct_m": 2093.6,
+            "housing_congestion_cost_m": 0.0,
+            "welfare_ndis_tail_m": 108.6,
+            "regional_gdp_relief_m": 950.0,
+            "net_fiscal_after_spillovers_m": 2222.5,
+            "net_fiscal_per_migrant_aud": 10102.0,
+            "gdp_per_capita_delta_bps_yr": 45.86
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 38.12,
+          "cum_10yr_housing_congestion_relief_b": 12.29,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 4.81,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 48.08,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.5,
+              "net_fiscal_after_spillovers_m": 183.9,
+              "fiscal_gain_vs_baseline_m": 2038.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 25.71
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1610.9,
+              "fiscal_gain_vs_baseline_m": 3465.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 43.71
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2222.5,
+              "fiscal_gain_vs_baseline_m": 4077.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 51.42
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2222.5,
+              "fiscal_gain_vs_baseline_m": 4077.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 51.42
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2222.5,
+              "fiscal_gain_vs_baseline_m": 4077.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 51.42
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2222.5,
+              "fiscal_gain_vs_baseline_m": 4077.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 51.42
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2222.5,
+              "fiscal_gain_vs_baseline_m": 4077.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 51.42
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2222.5,
+              "fiscal_gain_vs_baseline_m": 4077.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 51.42
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2222.5,
+              "fiscal_gain_vs_baseline_m": 4077.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 51.42
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2222.5,
+              "fiscal_gain_vs_baseline_m": 4077.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 51.42
+            }
+          ]
+        },
+        "high_spillover": {
+          "steady_state": {
+            "total_nom": 220000,
+            "skilled_share_pct": 50.0,
+            "weighted_mean_earnings_aud": 90941.0,
+            "direct_tax_rev_m": 5268.0,
+            "direct_service_cost_m": 3174.4,
+            "net_fiscal_direct_m": 2093.6,
+            "housing_congestion_cost_m": 0.0,
+            "welfare_ndis_tail_m": 146.6,
+            "regional_gdp_relief_m": 950.0,
+            "net_fiscal_after_spillovers_m": 2184.5,
+            "net_fiscal_per_migrant_aud": 9930.0,
+            "gdp_per_capita_delta_bps_yr": 45.86
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 42.52,
+          "cum_10yr_housing_congestion_relief_b": 16.59,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 4.9,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 48.99,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.5,
+              "net_fiscal_after_spillovers_m": -89.3,
+              "fiscal_gain_vs_baseline_m": 2273.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 26.2
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1502.4,
+              "fiscal_gain_vs_baseline_m": 3865.5,
+              "gdp_per_cap_delta_bps_vs_baseline": 44.54
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2184.5,
+              "fiscal_gain_vs_baseline_m": 4547.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 52.4
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2184.5,
+              "fiscal_gain_vs_baseline_m": 4547.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 52.4
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2184.5,
+              "fiscal_gain_vs_baseline_m": 4547.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 52.4
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2184.5,
+              "fiscal_gain_vs_baseline_m": 4547.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 52.4
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2184.5,
+              "fiscal_gain_vs_baseline_m": 4547.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 52.4
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2184.5,
+              "fiscal_gain_vs_baseline_m": 4547.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 52.4
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2184.5,
+              "fiscal_gain_vs_baseline_m": 4547.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 52.4
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": 2184.5,
+              "fiscal_gain_vs_baseline_m": 4547.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 52.4
+            }
+          ]
+        }
+      },
+      "friction_adjusted_realistic": {
+        "low_spillover": {
+          "steady_state": {
+            "total_nom": 220000,
+            "skilled_share_pct": 50.0,
+            "weighted_mean_earnings_aud": 90941.0,
+            "direct_tax_rev_m": 5268.0,
+            "direct_service_cost_m": 3174.4,
+            "net_fiscal_direct_m": 2093.6,
+            "housing_congestion_cost_m": 0.0,
+            "welfare_ndis_tail_m": 76.0,
+            "regional_gdp_relief_m": 950.0,
+            "net_fiscal_after_spillovers_m": 2255.1,
+            "net_fiscal_per_migrant_aud": 10251.0,
+            "gdp_per_capita_delta_bps_yr": 45.86
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 28.11,
+          "cum_10yr_housing_congestion_relief_b": 7.04,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 3.87,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 38.7,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.3,
+              "net_fiscal_after_spillovers_m": -316.8,
+              "fiscal_gain_vs_baseline_m": 1102.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 15.18
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.6,
+              "net_fiscal_after_spillovers_m": 785.4,
+              "fiscal_gain_vs_baseline_m": 2204.5,
+              "gdp_per_cap_delta_bps_vs_baseline": 30.35
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 0.8,
+              "net_fiscal_after_spillovers_m": 1520.3,
+              "fiscal_gain_vs_baseline_m": 2939.4,
+              "gdp_per_cap_delta_bps_vs_baseline": 40.47
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1704.0,
+              "fiscal_gain_vs_baseline_m": 3123.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 43.0
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1704.0,
+              "fiscal_gain_vs_baseline_m": 3123.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 43.0
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1704.0,
+              "fiscal_gain_vs_baseline_m": 3123.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 43.0
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1704.0,
+              "fiscal_gain_vs_baseline_m": 3123.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 43.0
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1704.0,
+              "fiscal_gain_vs_baseline_m": 3123.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 43.0
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1704.0,
+              "fiscal_gain_vs_baseline_m": 3123.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 43.0
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1704.0,
+              "fiscal_gain_vs_baseline_m": 3123.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 43.0
+            }
+          ]
+        },
+        "central_spillover": {
+          "steady_state": {
+            "total_nom": 220000,
+            "skilled_share_pct": 50.0,
+            "weighted_mean_earnings_aud": 90941.0,
+            "direct_tax_rev_m": 5268.0,
+            "direct_service_cost_m": 3174.4,
+            "net_fiscal_direct_m": 2093.6,
+            "housing_congestion_cost_m": 0.0,
+            "welfare_ndis_tail_m": 108.6,
+            "regional_gdp_relief_m": 950.0,
+            "net_fiscal_after_spillovers_m": 2222.5,
+            "net_fiscal_per_migrant_aud": 10102.0,
+            "gdp_per_capita_delta_bps_yr": 45.86
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 31.19,
+          "cum_10yr_housing_congestion_relief_b": 10.05,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 3.93,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 39.34,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.3,
+              "net_fiscal_after_spillovers_m": -631.6,
+              "fiscal_gain_vs_baseline_m": 1223.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 15.43
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.6,
+              "net_fiscal_after_spillovers_m": 591.6,
+              "fiscal_gain_vs_baseline_m": 2446.4,
+              "gdp_per_cap_delta_bps_vs_baseline": 30.85
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 0.8,
+              "net_fiscal_after_spillovers_m": 1407.0,
+              "fiscal_gain_vs_baseline_m": 3261.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 41.14
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1610.9,
+              "fiscal_gain_vs_baseline_m": 3465.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 43.71
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1610.9,
+              "fiscal_gain_vs_baseline_m": 3465.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 43.71
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1610.9,
+              "fiscal_gain_vs_baseline_m": 3465.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 43.71
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1610.9,
+              "fiscal_gain_vs_baseline_m": 3465.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 43.71
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1610.9,
+              "fiscal_gain_vs_baseline_m": 3465.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 43.71
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1610.9,
+              "fiscal_gain_vs_baseline_m": 3465.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 43.71
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1610.9,
+              "fiscal_gain_vs_baseline_m": 3465.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 43.71
+            }
+          ]
+        },
+        "high_spillover": {
+          "steady_state": {
+            "total_nom": 220000,
+            "skilled_share_pct": 50.0,
+            "weighted_mean_earnings_aud": 90941.0,
+            "direct_tax_rev_m": 5268.0,
+            "direct_service_cost_m": 3174.4,
+            "net_fiscal_direct_m": 2093.6,
+            "housing_congestion_cost_m": 0.0,
+            "welfare_ndis_tail_m": 146.6,
+            "regional_gdp_relief_m": 950.0,
+            "net_fiscal_after_spillovers_m": 2184.5,
+            "net_fiscal_per_migrant_aud": 9930.0,
+            "gdp_per_capita_delta_bps_yr": 45.86
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 34.79,
+          "cum_10yr_housing_congestion_relief_b": 13.57,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 4.01,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 40.09,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.3,
+              "net_fiscal_after_spillovers_m": -998.8,
+              "fiscal_gain_vs_baseline_m": 1364.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 15.72
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.6,
+              "net_fiscal_after_spillovers_m": 365.5,
+              "fiscal_gain_vs_baseline_m": 2728.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 31.44
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 0.8,
+              "net_fiscal_after_spillovers_m": 1275.0,
+              "fiscal_gain_vs_baseline_m": 3638.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 41.92
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1502.4,
+              "fiscal_gain_vs_baseline_m": 3865.5,
+              "gdp_per_cap_delta_bps_vs_baseline": 44.54
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1502.4,
+              "fiscal_gain_vs_baseline_m": 3865.5,
+              "gdp_per_cap_delta_bps_vs_baseline": 44.54
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1502.4,
+              "fiscal_gain_vs_baseline_m": 3865.5,
+              "gdp_per_cap_delta_bps_vs_baseline": 44.54
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1502.4,
+              "fiscal_gain_vs_baseline_m": 3865.5,
+              "gdp_per_cap_delta_bps_vs_baseline": 44.54
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1502.4,
+              "fiscal_gain_vs_baseline_m": 3865.5,
+              "gdp_per_cap_delta_bps_vs_baseline": 44.54
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1502.4,
+              "fiscal_gain_vs_baseline_m": 3865.5,
+              "gdp_per_cap_delta_bps_vs_baseline": 44.54
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": 1502.4,
+              "fiscal_gain_vs_baseline_m": 3865.5,
+              "gdp_per_cap_delta_bps_vs_baseline": 44.54
+            }
+          ]
+        }
+      }
+    },
+    "S3_ZERO_NOM_SHOCK": {
+      "name": "S3: Aggressive Volume Cut / Near-Zero NOM Shock (Spillover Inflection Breach)",
+      "description": "Slashes total NOM to 65k/yr across all streams including Skilled. Triggers acute regional labour shortages and tax-base erosion.",
+      "theoretical_ceiling": {
+        "low_spillover": {
+          "steady_state": {
+            "total_nom": 65000,
+            "skilled_share_pct": 38.5,
+            "weighted_mean_earnings_aud": 74908.0,
+            "direct_tax_rev_m": 1214.2,
+            "direct_service_cost_m": 1160.4,
+            "net_fiscal_direct_m": 53.8,
+            "housing_congestion_cost_m": 0.0,
+            "welfare_ndis_tail_m": 60.1,
+            "regional_gdp_relief_m": -1680.0,
+            "net_fiscal_after_spillovers_m": -426.3,
+            "net_fiscal_per_migrant_aud": -6558.0,
+            "gdp_per_capita_delta_bps_yr": 0.3
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 9.28,
+          "cum_10yr_housing_congestion_relief_b": 8.6,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 0.47,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 4.7,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.5,
+              "net_fiscal_after_spillovers_m": -922.7,
+              "fiscal_gain_vs_baseline_m": 496.4,
+              "gdp_per_cap_delta_bps_vs_baseline": 2.52
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -575.2,
+              "fiscal_gain_vs_baseline_m": 843.9,
+              "gdp_per_cap_delta_bps_vs_baseline": 4.28
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -426.3,
+              "fiscal_gain_vs_baseline_m": 992.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.03
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -426.3,
+              "fiscal_gain_vs_baseline_m": 992.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.03
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -426.3,
+              "fiscal_gain_vs_baseline_m": 992.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.03
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -426.3,
+              "fiscal_gain_vs_baseline_m": 992.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.03
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -426.3,
+              "fiscal_gain_vs_baseline_m": 992.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.03
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -426.3,
+              "fiscal_gain_vs_baseline_m": 992.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.03
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -426.3,
+              "fiscal_gain_vs_baseline_m": 992.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.03
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -426.3,
+              "fiscal_gain_vs_baseline_m": 992.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.03
+            }
+          ]
+        },
+        "central_spillover": {
+          "steady_state": {
+            "total_nom": 65000,
+            "skilled_share_pct": 38.5,
+            "weighted_mean_earnings_aud": 74908.0,
+            "direct_tax_rev_m": 1214.2,
+            "direct_service_cost_m": 1160.4,
+            "net_fiscal_direct_m": 53.8,
+            "housing_congestion_cost_m": 0.0,
+            "welfare_ndis_tail_m": 85.8,
+            "regional_gdp_relief_m": -2400.0,
+            "net_fiscal_after_spillovers_m": -632.0,
+            "net_fiscal_per_migrant_aud": -9724.0,
+            "gdp_per_capita_delta_bps_yr": -2.24
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 11.43,
+          "cum_10yr_housing_congestion_relief_b": 12.29,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 0.31,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 3.1,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.5,
+              "net_fiscal_after_spillovers_m": -1243.4,
+              "fiscal_gain_vs_baseline_m": 611.4,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.66
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -815.4,
+              "fiscal_gain_vs_baseline_m": 1039.4,
+              "gdp_per_cap_delta_bps_vs_baseline": 2.82
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -632.0,
+              "fiscal_gain_vs_baseline_m": 1222.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 3.32
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -632.0,
+              "fiscal_gain_vs_baseline_m": 1222.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 3.32
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -632.0,
+              "fiscal_gain_vs_baseline_m": 1222.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 3.32
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -632.0,
+              "fiscal_gain_vs_baseline_m": 1222.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 3.32
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -632.0,
+              "fiscal_gain_vs_baseline_m": 1222.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 3.32
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -632.0,
+              "fiscal_gain_vs_baseline_m": 1222.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 3.32
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -632.0,
+              "fiscal_gain_vs_baseline_m": 1222.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 3.32
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -632.0,
+              "fiscal_gain_vs_baseline_m": 1222.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 3.32
+            }
+          ]
+        },
+        "high_spillover": {
+          "steady_state": {
+            "total_nom": 65000,
+            "skilled_share_pct": 38.5,
+            "weighted_mean_earnings_aud": 74908.0,
+            "direct_tax_rev_m": 1214.2,
+            "direct_service_cost_m": 1160.4,
+            "net_fiscal_direct_m": 53.8,
+            "housing_congestion_cost_m": 0.0,
+            "welfare_ndis_tail_m": 115.8,
+            "regional_gdp_relief_m": -3240.0,
+            "net_fiscal_after_spillovers_m": -872.1,
+            "net_fiscal_per_migrant_aud": -13416.0,
+            "gdp_per_capita_delta_bps_yr": -5.2
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 13.94,
+          "cum_10yr_housing_congestion_relief_b": 16.59,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 0.13,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 1.25,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.5,
+              "net_fiscal_after_spillovers_m": -1617.6,
+              "fiscal_gain_vs_baseline_m": 745.5,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.67
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1095.8,
+              "fiscal_gain_vs_baseline_m": 1267.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.14
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -872.1,
+              "fiscal_gain_vs_baseline_m": 1491.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.34
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -872.1,
+              "fiscal_gain_vs_baseline_m": 1491.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.34
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -872.1,
+              "fiscal_gain_vs_baseline_m": 1491.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.34
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -872.1,
+              "fiscal_gain_vs_baseline_m": 1491.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.34
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -872.1,
+              "fiscal_gain_vs_baseline_m": 1491.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.34
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -872.1,
+              "fiscal_gain_vs_baseline_m": 1491.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.34
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -872.1,
+              "fiscal_gain_vs_baseline_m": 1491.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.34
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -872.1,
+              "fiscal_gain_vs_baseline_m": 1491.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.34
+            }
+          ]
+        }
+      },
+      "friction_adjusted_realistic": {
+        "low_spillover": {
+          "steady_state": {
+            "total_nom": 65000,
+            "skilled_share_pct": 38.5,
+            "weighted_mean_earnings_aud": 74908.0,
+            "direct_tax_rev_m": 1214.2,
+            "direct_service_cost_m": 1160.4,
+            "net_fiscal_direct_m": 53.8,
+            "housing_congestion_cost_m": 0.0,
+            "welfare_ndis_tail_m": 60.1,
+            "regional_gdp_relief_m": -1680.0,
+            "net_fiscal_after_spillovers_m": -426.3,
+            "net_fiscal_per_migrant_aud": -6558.0,
+            "gdp_per_capita_delta_bps_yr": 0.3
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 7.59,
+          "cum_10yr_housing_congestion_relief_b": 7.04,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 0.38,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 3.85,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.3,
+              "net_fiscal_after_spillovers_m": -1121.3,
+              "fiscal_gain_vs_baseline_m": 297.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.51
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.6,
+              "net_fiscal_after_spillovers_m": -823.4,
+              "fiscal_gain_vs_baseline_m": 595.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 3.02
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 0.8,
+              "net_fiscal_after_spillovers_m": -624.9,
+              "fiscal_gain_vs_baseline_m": 794.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 4.02
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -575.2,
+              "fiscal_gain_vs_baseline_m": 843.9,
+              "gdp_per_cap_delta_bps_vs_baseline": 4.28
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -575.2,
+              "fiscal_gain_vs_baseline_m": 843.9,
+              "gdp_per_cap_delta_bps_vs_baseline": 4.28
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -575.2,
+              "fiscal_gain_vs_baseline_m": 843.9,
+              "gdp_per_cap_delta_bps_vs_baseline": 4.28
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -575.2,
+              "fiscal_gain_vs_baseline_m": 843.9,
+              "gdp_per_cap_delta_bps_vs_baseline": 4.28
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -575.2,
+              "fiscal_gain_vs_baseline_m": 843.9,
+              "gdp_per_cap_delta_bps_vs_baseline": 4.28
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -575.2,
+              "fiscal_gain_vs_baseline_m": 843.9,
+              "gdp_per_cap_delta_bps_vs_baseline": 4.28
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -575.2,
+              "fiscal_gain_vs_baseline_m": 843.9,
+              "gdp_per_cap_delta_bps_vs_baseline": 4.28
+            }
+          ]
+        },
+        "central_spillover": {
+          "steady_state": {
+            "total_nom": 65000,
+            "skilled_share_pct": 38.5,
+            "weighted_mean_earnings_aud": 74908.0,
+            "direct_tax_rev_m": 1214.2,
+            "direct_service_cost_m": 1160.4,
+            "net_fiscal_direct_m": 53.8,
+            "housing_congestion_cost_m": 0.0,
+            "welfare_ndis_tail_m": 85.8,
+            "regional_gdp_relief_m": -2400.0,
+            "net_fiscal_after_spillovers_m": -632.0,
+            "net_fiscal_per_migrant_aud": -9724.0,
+            "gdp_per_capita_delta_bps_yr": -2.24
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 9.35,
+          "cum_10yr_housing_congestion_relief_b": 10.05,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 0.25,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 2.54,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.3,
+              "net_fiscal_after_spillovers_m": -1488.0,
+              "fiscal_gain_vs_baseline_m": 366.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.0
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.6,
+              "net_fiscal_after_spillovers_m": -1121.1,
+              "fiscal_gain_vs_baseline_m": 733.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.99
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 0.8,
+              "net_fiscal_after_spillovers_m": -876.6,
+              "fiscal_gain_vs_baseline_m": 978.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 2.66
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -815.4,
+              "fiscal_gain_vs_baseline_m": 1039.4,
+              "gdp_per_cap_delta_bps_vs_baseline": 2.82
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -815.4,
+              "fiscal_gain_vs_baseline_m": 1039.4,
+              "gdp_per_cap_delta_bps_vs_baseline": 2.82
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -815.4,
+              "fiscal_gain_vs_baseline_m": 1039.4,
+              "gdp_per_cap_delta_bps_vs_baseline": 2.82
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -815.4,
+              "fiscal_gain_vs_baseline_m": 1039.4,
+              "gdp_per_cap_delta_bps_vs_baseline": 2.82
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -815.4,
+              "fiscal_gain_vs_baseline_m": 1039.4,
+              "gdp_per_cap_delta_bps_vs_baseline": 2.82
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -815.4,
+              "fiscal_gain_vs_baseline_m": 1039.4,
+              "gdp_per_cap_delta_bps_vs_baseline": 2.82
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -815.4,
+              "fiscal_gain_vs_baseline_m": 1039.4,
+              "gdp_per_cap_delta_bps_vs_baseline": 2.82
+            }
+          ]
+        },
+        "high_spillover": {
+          "steady_state": {
+            "total_nom": 65000,
+            "skilled_share_pct": 38.5,
+            "weighted_mean_earnings_aud": 74908.0,
+            "direct_tax_rev_m": 1214.2,
+            "direct_service_cost_m": 1160.4,
+            "net_fiscal_direct_m": 53.8,
+            "housing_congestion_cost_m": 0.0,
+            "welfare_ndis_tail_m": 115.8,
+            "regional_gdp_relief_m": -3240.0,
+            "net_fiscal_after_spillovers_m": -872.1,
+            "net_fiscal_per_migrant_aud": -13416.0,
+            "gdp_per_capita_delta_bps_yr": -5.2
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": 11.41,
+          "cum_10yr_housing_congestion_relief_b": 13.57,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 0.1,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 1.03,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.3,
+              "net_fiscal_after_spillovers_m": -1915.8,
+              "fiscal_gain_vs_baseline_m": 447.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.4
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.6,
+              "net_fiscal_after_spillovers_m": -1468.5,
+              "fiscal_gain_vs_baseline_m": 894.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 0.8
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 0.8,
+              "net_fiscal_after_spillovers_m": -1170.3,
+              "fiscal_gain_vs_baseline_m": 1192.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.07
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1095.8,
+              "fiscal_gain_vs_baseline_m": 1267.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.14
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1095.8,
+              "fiscal_gain_vs_baseline_m": 1267.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.14
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1095.8,
+              "fiscal_gain_vs_baseline_m": 1267.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.14
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1095.8,
+              "fiscal_gain_vs_baseline_m": 1267.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.14
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1095.8,
+              "fiscal_gain_vs_baseline_m": 1267.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.14
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1095.8,
+              "fiscal_gain_vs_baseline_m": 1267.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.14
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -1095.8,
+              "fiscal_gain_vs_baseline_m": 1267.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 1.14
+            }
+          ]
+        }
+      }
+    },
+    "S4_UNCAPPED_SURGE": {
+      "name": "S4: High-Volume Uncapped Surge (Housing Congestion Breach)",
+      "description": "Expands total NOM to 390k/yr (including higher skilled) without a housing trigger. Breaches dwelling capacity by +165k/yr, causing severe capital shallowing & rent spillovers.",
+      "theoretical_ceiling": {
+        "low_spillover": {
+          "steady_state": {
+            "total_nom": 390000,
+            "skilled_share_pct": 35.9,
+            "weighted_mean_earnings_aud": 69641.0,
+            "direct_tax_rev_m": 6231.2,
+            "direct_service_cost_m": 5093.6,
+            "net_fiscal_direct_m": 1137.6,
+            "housing_congestion_cost_m": 5444.4,
+            "welfare_ndis_tail_m": 109.9,
+            "regional_gdp_relief_m": 300.0,
+            "net_fiscal_after_spillovers_m": -4341.7,
+            "net_fiscal_per_migrant_aud": -11132.0,
+            "gdp_per_capita_delta_bps_yr": 14.39
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": -27.33,
+          "cum_10yr_housing_congestion_relief_b": -42.3,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 1.79,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 17.88,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.5,
+              "net_fiscal_after_spillovers_m": -2880.4,
+              "fiscal_gain_vs_baseline_m": -1461.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 9.56
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -3903.3,
+              "fiscal_gain_vs_baseline_m": -2484.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 16.25
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -4341.7,
+              "fiscal_gain_vs_baseline_m": -2922.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 19.12
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -4341.7,
+              "fiscal_gain_vs_baseline_m": -2922.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 19.12
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -4341.7,
+              "fiscal_gain_vs_baseline_m": -2922.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 19.12
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -4341.7,
+              "fiscal_gain_vs_baseline_m": -2922.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 19.12
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -4341.7,
+              "fiscal_gain_vs_baseline_m": -2922.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 19.12
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -4341.7,
+              "fiscal_gain_vs_baseline_m": -2922.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 19.12
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -4341.7,
+              "fiscal_gain_vs_baseline_m": -2922.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 19.12
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -4341.7,
+              "fiscal_gain_vs_baseline_m": -2922.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 19.12
+            }
+          ]
+        },
+        "central_spillover": {
+          "steady_state": {
+            "total_nom": 390000,
+            "skilled_share_pct": 35.9,
+            "weighted_mean_earnings_aud": 69641.0,
+            "direct_tax_rev_m": 6231.2,
+            "direct_service_cost_m": 5093.6,
+            "net_fiscal_direct_m": 1137.6,
+            "housing_congestion_cost_m": 7777.7,
+            "welfare_ndis_tail_m": 157.0,
+            "regional_gdp_relief_m": 300.0,
+            "net_fiscal_after_spillovers_m": -6722.1,
+            "net_fiscal_per_migrant_aud": -17236.0,
+            "gdp_per_capita_delta_bps_yr": 9.45
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": -45.51,
+          "cum_10yr_housing_congestion_relief_b": -60.43,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 1.4,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 14.03,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.5,
+              "net_fiscal_after_spillovers_m": -4288.4,
+              "fiscal_gain_vs_baseline_m": -2433.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 7.5
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -5992.0,
+              "fiscal_gain_vs_baseline_m": -4137.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 12.76
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -6722.1,
+              "fiscal_gain_vs_baseline_m": -4867.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 15.01
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -6722.1,
+              "fiscal_gain_vs_baseline_m": -4867.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 15.01
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -6722.1,
+              "fiscal_gain_vs_baseline_m": -4867.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 15.01
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -6722.1,
+              "fiscal_gain_vs_baseline_m": -4867.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 15.01
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -6722.1,
+              "fiscal_gain_vs_baseline_m": -4867.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 15.01
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -6722.1,
+              "fiscal_gain_vs_baseline_m": -4867.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 15.01
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -6722.1,
+              "fiscal_gain_vs_baseline_m": -4867.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 15.01
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -6722.1,
+              "fiscal_gain_vs_baseline_m": -4867.3,
+              "gdp_per_cap_delta_bps_vs_baseline": 15.01
+            }
+          ]
+        },
+        "high_spillover": {
+          "steady_state": {
+            "total_nom": 390000,
+            "skilled_share_pct": 35.9,
+            "weighted_mean_earnings_aud": 69641.0,
+            "direct_tax_rev_m": 6231.2,
+            "direct_service_cost_m": 5093.6,
+            "net_fiscal_direct_m": 1137.6,
+            "housing_congestion_cost_m": 10499.9,
+            "welfare_ndis_tail_m": 211.9,
+            "regional_gdp_relief_m": 300.0,
+            "net_fiscal_after_spillovers_m": -9499.2,
+            "net_fiscal_per_migrant_aud": -24357.0,
+            "gdp_per_capita_delta_bps_yr": 3.69
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": -66.72,
+          "cum_10yr_housing_congestion_relief_b": -81.59,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 0.96,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 9.57,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.5,
+              "net_fiscal_after_spillovers_m": -5931.1,
+              "fiscal_gain_vs_baseline_m": -3568.0,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.12
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -8428.8,
+              "fiscal_gain_vs_baseline_m": -6065.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 8.7
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -9499.2,
+              "fiscal_gain_vs_baseline_m": -7136.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 10.23
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -9499.2,
+              "fiscal_gain_vs_baseline_m": -7136.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 10.23
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -9499.2,
+              "fiscal_gain_vs_baseline_m": -7136.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 10.23
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -9499.2,
+              "fiscal_gain_vs_baseline_m": -7136.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 10.23
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -9499.2,
+              "fiscal_gain_vs_baseline_m": -7136.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 10.23
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -9499.2,
+              "fiscal_gain_vs_baseline_m": -7136.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 10.23
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -9499.2,
+              "fiscal_gain_vs_baseline_m": -7136.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 10.23
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 1.0,
+              "net_fiscal_after_spillovers_m": -9499.2,
+              "fiscal_gain_vs_baseline_m": -7136.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 10.23
+            }
+          ]
+        }
+      },
+      "friction_adjusted_realistic": {
+        "low_spillover": {
+          "steady_state": {
+            "total_nom": 390000,
+            "skilled_share_pct": 35.9,
+            "weighted_mean_earnings_aud": 69641.0,
+            "direct_tax_rev_m": 6231.2,
+            "direct_service_cost_m": 5093.6,
+            "net_fiscal_direct_m": 1137.6,
+            "housing_congestion_cost_m": 5444.4,
+            "welfare_ndis_tail_m": 109.9,
+            "regional_gdp_relief_m": 300.0,
+            "net_fiscal_after_spillovers_m": -4341.7,
+            "net_fiscal_per_migrant_aud": -11132.0,
+            "gdp_per_capita_delta_bps_yr": 14.39
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": -22.36,
+          "cum_10yr_housing_congestion_relief_b": -34.61,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 1.46,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 14.63,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.3,
+              "net_fiscal_after_spillovers_m": -2295.9,
+              "fiscal_gain_vs_baseline_m": -876.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 5.74
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.6,
+              "net_fiscal_after_spillovers_m": -3172.7,
+              "fiscal_gain_vs_baseline_m": -1753.6,
+              "gdp_per_cap_delta_bps_vs_baseline": 11.47
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 0.8,
+              "net_fiscal_after_spillovers_m": -3757.2,
+              "fiscal_gain_vs_baseline_m": -2338.1,
+              "gdp_per_cap_delta_bps_vs_baseline": 15.3
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -3903.3,
+              "fiscal_gain_vs_baseline_m": -2484.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 16.25
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -3903.3,
+              "fiscal_gain_vs_baseline_m": -2484.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 16.25
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -3903.3,
+              "fiscal_gain_vs_baseline_m": -2484.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 16.25
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -3903.3,
+              "fiscal_gain_vs_baseline_m": -2484.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 16.25
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -3903.3,
+              "fiscal_gain_vs_baseline_m": -2484.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 16.25
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -3903.3,
+              "fiscal_gain_vs_baseline_m": -2484.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 16.25
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -3903.3,
+              "fiscal_gain_vs_baseline_m": -2484.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 16.25
+            }
+          ]
+        },
+        "central_spillover": {
+          "steady_state": {
+            "total_nom": 390000,
+            "skilled_share_pct": 35.9,
+            "weighted_mean_earnings_aud": 69641.0,
+            "direct_tax_rev_m": 6231.2,
+            "direct_service_cost_m": 5093.6,
+            "net_fiscal_direct_m": 1137.6,
+            "housing_congestion_cost_m": 7777.7,
+            "welfare_ndis_tail_m": 157.0,
+            "regional_gdp_relief_m": 300.0,
+            "net_fiscal_after_spillovers_m": -6722.1,
+            "net_fiscal_per_migrant_aud": -17236.0,
+            "gdp_per_capita_delta_bps_yr": 9.45
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": -37.23,
+          "cum_10yr_housing_congestion_relief_b": -49.45,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 1.15,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 11.48,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.3,
+              "net_fiscal_after_spillovers_m": -3315.0,
+              "fiscal_gain_vs_baseline_m": -1460.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 4.5
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.6,
+              "net_fiscal_after_spillovers_m": -4775.2,
+              "fiscal_gain_vs_baseline_m": -2920.4,
+              "gdp_per_cap_delta_bps_vs_baseline": 9.01
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 0.8,
+              "net_fiscal_after_spillovers_m": -5748.6,
+              "fiscal_gain_vs_baseline_m": -3893.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 12.01
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -5992.0,
+              "fiscal_gain_vs_baseline_m": -4137.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 12.76
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -5992.0,
+              "fiscal_gain_vs_baseline_m": -4137.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 12.76
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -5992.0,
+              "fiscal_gain_vs_baseline_m": -4137.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 12.76
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -5992.0,
+              "fiscal_gain_vs_baseline_m": -4137.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 12.76
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -5992.0,
+              "fiscal_gain_vs_baseline_m": -4137.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 12.76
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -5992.0,
+              "fiscal_gain_vs_baseline_m": -4137.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 12.76
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -5992.0,
+              "fiscal_gain_vs_baseline_m": -4137.2,
+              "gdp_per_cap_delta_bps_vs_baseline": 12.76
+            }
+          ]
+        },
+        "high_spillover": {
+          "steady_state": {
+            "total_nom": 390000,
+            "skilled_share_pct": 35.9,
+            "weighted_mean_earnings_aud": 69641.0,
+            "direct_tax_rev_m": 6231.2,
+            "direct_service_cost_m": 5093.6,
+            "net_fiscal_direct_m": 1137.6,
+            "housing_congestion_cost_m": 10499.9,
+            "welfare_ndis_tail_m": 211.9,
+            "regional_gdp_relief_m": 300.0,
+            "net_fiscal_after_spillovers_m": -9499.2,
+            "net_fiscal_per_migrant_aud": -24357.0,
+            "gdp_per_capita_delta_bps_yr": 3.69
+          },
+          "cum_10yr_fiscal_gain_vs_baseline_b": -54.59,
+          "cum_10yr_housing_congestion_relief_b": -66.75,
+          "cum_10yr_gdp_per_capita_level_pct_vs_baseline": 0.78,
+          "avg_annual_gdp_per_cap_bps_vs_baseline": 7.83,
+          "yearly": [
+            {
+              "fy": "FY2027-28",
+              "ramp": 0.3,
+              "net_fiscal_after_spillovers_m": -4503.9,
+              "fiscal_gain_vs_baseline_m": -2140.8,
+              "gdp_per_cap_delta_bps_vs_baseline": 3.07
+            },
+            {
+              "fy": "FY2028-29",
+              "ramp": 0.6,
+              "net_fiscal_after_spillovers_m": -6644.8,
+              "fiscal_gain_vs_baseline_m": -4281.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 6.14
+            },
+            {
+              "fy": "FY2029-30",
+              "ramp": 0.8,
+              "net_fiscal_after_spillovers_m": -8072.0,
+              "fiscal_gain_vs_baseline_m": -5708.9,
+              "gdp_per_cap_delta_bps_vs_baseline": 8.18
+            },
+            {
+              "fy": "FY2030-31",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -8428.8,
+              "fiscal_gain_vs_baseline_m": -6065.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 8.7
+            },
+            {
+              "fy": "FY2031-32",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -8428.8,
+              "fiscal_gain_vs_baseline_m": -6065.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 8.7
+            },
+            {
+              "fy": "FY2032-33",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -8428.8,
+              "fiscal_gain_vs_baseline_m": -6065.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 8.7
+            },
+            {
+              "fy": "FY2033-34",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -8428.8,
+              "fiscal_gain_vs_baseline_m": -6065.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 8.7
+            },
+            {
+              "fy": "FY2034-35",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -8428.8,
+              "fiscal_gain_vs_baseline_m": -6065.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 8.7
+            },
+            {
+              "fy": "FY2035-36",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -8428.8,
+              "fiscal_gain_vs_baseline_m": -6065.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 8.7
+            },
+            {
+              "fy": "FY2036-37",
+              "ramp": 0.85,
+              "net_fiscal_after_spillovers_m": -8428.8,
+              "fiscal_gain_vs_baseline_m": -6065.7,
+              "gdp_per_cap_delta_bps_vs_baseline": 8.7
+            }
+          ]
+        }
+      }
+    }
+  },
+  "baseline_zero_delta_check": "PASS",
+  "reconciliation_high_skilled_direct_annual_net_aud": 31855.0
+}

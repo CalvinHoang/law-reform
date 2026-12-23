@@ -25,7 +25,7 @@ import re
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Callable
 
@@ -74,6 +74,9 @@ def extract_docx_text(docx_path: Path) -> str:
     return "\n".join(lines) + "\n"
 
 
+VALID_UPDATE_MODES = {"auto", "semi", "manual", "one_off"}
+
+
 def fetch_and_hash_source(
     source_id: str,
     *,
@@ -83,15 +86,42 @@ def fetch_and_hash_source(
     source_url: str | None = None,
     local_raw_path: Path | None = None,
     effective_date: str | None = None,
-    update_mode: str | None = None,
+    update_mode: str = "semi",
     review_by: str | None = None,
+    release_cadence: str | None = None,
+    reference_period: str | None = None,
+    next_expected_release: str | None = None,
+    max_age_months: float | None = None,
     root: Path = ROOT,
 ) -> dict:
     """
     Fetch an Act/instrument from the official register (or copy from `local_raw_path`),
     hash it with SHA-256, extract `.txt` into `sources/extracted/`, and upsert its entry
     in `sources/manifest.json`.
+
+    Every manifest entry carries an `update_mode` (auto / semi / manual / one_off);
+    a `one_off` source must also carry a `review_by` date; and every source carries the
+    currency metadata (`release_cadence`, `reference_period`, `next_expected_release`,
+    `max_age_months`) that `ingest_sources.py --check-currency` requires. All are validated
+    here so an ingested source can never be written without them.
     """
+    if update_mode not in VALID_UPDATE_MODES:
+        raise ValueError(f"update_mode must be one of {sorted(VALID_UPDATE_MODES)}, got {update_mode!r}")
+    if update_mode == "one_off" and not review_by:
+        raise ValueError("update_mode='one_off' requires a review_by date")
+    currency = {
+        "release_cadence": release_cadence,
+        "reference_period": reference_period,
+        "next_expected_release": next_expected_release,
+        "max_age_months": max_age_months,
+    }
+    missing_currency = sorted(k for k, v in currency.items() if v in (None, ""))
+    if missing_currency:
+        raise ValueError(
+            f"Currency metadata required for every source (checked by ingest_sources.py --check-currency): missing {missing_currency}"
+        )
+    for k in ("reference_period", "next_expected_release"):
+        date.fromisoformat(str(currency[k]))
     raw_dir = root / "sources" / "raw"
     ext_dir = root / "sources" / "extracted"
     manifest_path = root / "sources" / "manifest.json"
@@ -139,7 +169,6 @@ def fetch_and_hash_source(
     else:
         ext_out = raw_out
 
-    resolved_mode = update_mode or ("auto" if register_id else "semi")
     digest = sha256_file(raw_out)
     entry = {
         "id": source_id,
@@ -152,11 +181,12 @@ def fetch_and_hash_source(
         "sha256": digest,
         "size_bytes": raw_out.stat().st_size,
         "effective_date": effective_date,
-        "update_mode": resolved_mode,
         "ingested_at": datetime.now(timezone.utc).isoformat(),
+        "update_mode": update_mode,
+        **currency,
     }
-    if resolved_mode == "one_off":
-        entry["review_by"] = review_by or "2027-12-31"
+    if review_by:
+        entry["review_by"] = review_by
 
     if manifest_path.exists():
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -433,6 +463,35 @@ def create_package_skeleton(pkg_name: str, *, root: Path = ROOT, force: bool = F
         "from __future__ import annotations\n",
         encoding="utf-8",
     )
+    # The five generated EM parts (scripts/bill_parts.py) and the empty answers file Gate 10 checks.
+    (pkg_dir / "explanatory_memorandum.template.md").write_text(
+        f"# Explanatory Memorandum — {pkg_name}\n\n## General outline\n\n"
+        "{{part:financial_impact}}\n\n{{part:notes_on_clauses}}\n\n{{part:human_rights}}\n\n"
+        "{{part:scrutiny}}\n\n{{part:delivery_path}}\n",
+        encoding="utf-8",
+    )
+    (pkg_dir / "bill_parts.json").write_text(
+        json.dumps(
+            {
+                "notes_on_clauses": {},
+                "human_rights": {"overview": "", "schedules": {}, "conclusion": "", "conclusion_reasoning": ""},
+                "scrutiny": {"issues": {}, "review_rights": {}},
+                "delivery_path": {"dispositions": {}, "other_intergovernmental_dependencies": [], "none_reason": ""},
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    # Step 2a (scripts/ambition.py): where the money goes, filled before any idea card is written.
+    (pkg_dir / "cost_driver_map.json").write_text(
+        json.dumps(
+            {"annual_spend": {}, "drivers": [], "booked_measures": [], "levers": {}, "ambition_note": ""},
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     return pkg_dir
 
 
@@ -451,6 +510,12 @@ def main() -> int:
     p_fetch.add_argument("--url", default=None)
     p_fetch.add_argument("--local", type=Path, default=None)
     p_fetch.add_argument("--effective-date", default=None)
+    p_fetch.add_argument("--update-mode", default="semi", choices=sorted(VALID_UPDATE_MODES))
+    p_fetch.add_argument("--review-by", default=None, help="Required when --update-mode one_off")
+    p_fetch.add_argument("--release-cadence", required=True, help="e.g. as_amended, annual, quarterly, irregular")
+    p_fetch.add_argument("--reference-period", required=True, help="ISO date the data or compilation refers to")
+    p_fetch.add_argument("--next-expected-release", required=True, help="ISO date")
+    p_fetch.add_argument("--max-age-months", required=True, type=float)
 
     p_split = sub.add_parser("split", help="Split an extracted Act text into sections")
     p_split.add_argument("act_path", type=Path)
@@ -481,6 +546,12 @@ def main() -> int:
             source_url=args.url,
             local_raw_path=args.local,
             effective_date=args.effective_date,
+            update_mode=args.update_mode,
+            review_by=args.review_by,
+            release_cadence=args.release_cadence,
+            reference_period=args.reference_period,
+            next_expected_release=args.next_expected_release,
+            max_age_months=args.max_age_months,
         )
         print(json.dumps(entry, indent=2))
         return 0

@@ -18,6 +18,8 @@ import hashlib
 import json
 from pathlib import Path
 
+import pytest
+
 from scripts.check_package import check_package
 from scripts.law_tools import (
     audit_collisions,
@@ -93,6 +95,14 @@ def test_law_tools_seeded_failures_missing_dangling_and_collision():
     )
 
 
+CURRENCY = {
+    "release_cadence": "as_amended",
+    "reference_period": "2026-11-27",
+    "next_expected_release": "2027-07-01",
+    "max_age_months": 24,
+}
+
+
 def test_law_tools_fetch_local_hash_and_skeleton(tmp_path: Path):
     sample = tmp_path / "demo_act.txt"
     sample.write_text(SYNTHETIC_TWO_SECTION_ACT, encoding="utf-8")
@@ -101,6 +111,7 @@ def test_law_tools_fetch_local_hash_and_skeleton(tmp_path: Path):
         title="Demo Reform Act 2026",
         register_id="C2026A99999",
         local_raw_path=sample,
+        **CURRENCY,
         root=tmp_path,
     )
     assert entry["sha256"] == hashlib.sha256(sample.read_bytes()).hexdigest()
@@ -204,7 +215,17 @@ def _make_valid_synthetic_package(tmp_path: Path, pkg_name: str = "demo_pkg") ->
 def test_check_package_valid_synthetic_package_passes(tmp_path: Path):
     _make_valid_synthetic_package(tmp_path)
     errs = check_package("demo_pkg", root=tmp_path)
-    assert errs == [], f"Valid synthetic package failed check_package: {errs}"
+    # This fixture stops before drafting (Gates 1-6 and 9 pass). Gate 10 (tests/test_bill_parts.py,
+    # which covers a fully drafted package) must report that the Bill and EM are missing: an
+    # undrafted package is not complete.
+    # Gates 11-13 (tests/test_engine_fixes.py) likewise report what an undrafted, uncosted package
+    # lacks: a commencement timeline, additionality declarations and an explorer record.
+    later = ("Gate 10", "Gate 11", "Gate 12", "Gate 13", "Gate 14")
+    assert [e for e in errs if not any(g in e for g in later)] == [], f"Valid synthetic package failed check_package: {errs}"
+    assert any("Gate 10" in e and "bill.template.md" in e for e in errs), errs
+    assert any("Gate 11" in e for e in errs) and any("Gate 12" in e for e in errs) and any("Gate 13" in e for e in errs), errs
+    # Gates 14-17 (tests/test_big_ideas.py): no cost-driver map yet, so Gate 14 reports it.
+    assert any("Gate 14" in e and "cost_driver_map.json" in e for e in errs), errs
 
 
 def test_check_package_seeded_failure_1_unwrapped_literal(tmp_path: Path):
@@ -291,3 +312,24 @@ def test_check_package_seeded_failure_6_unhashed_source_and_uncited_section(tmp_
     errs = check_package("demo_pkg", root=tmp_path)
     assert any("Gate 6" in e and "unhashed_secret_source" in e for e in errs)
     assert any("Gate 6" in e and "999" in e for e in errs)
+
+
+def test_law_tools_fetch_requires_update_mode_review_by_and_currency(tmp_path: Path):
+    """Seeded failures: an ingested source cannot reach the manifest without a valid
+    update_mode, a one_off source without a review_by date, or any source without the
+    currency metadata that ingest_sources.py --check-currency requires."""
+    sample = tmp_path / "demo_act.txt"
+    sample.write_text(SYNTHETIC_TWO_SECTION_ACT, encoding="utf-8")
+    with pytest.raises(ValueError):
+        fetch_and_hash_source("demo_bad_mode", title="Demo", local_raw_path=sample, update_mode="sometimes", **CURRENCY, root=tmp_path)
+    with pytest.raises(ValueError):
+        fetch_and_hash_source("demo_one_off", title="Demo", local_raw_path=sample, update_mode="one_off", **CURRENCY, root=tmp_path)
+    for missing in CURRENCY:
+        partial = {k: v for k, v in CURRENCY.items() if k != missing}
+        with pytest.raises(ValueError, match=missing):
+            fetch_and_hash_source("demo_no_currency", title="Demo", local_raw_path=sample, **partial, root=tmp_path)
+    entry = fetch_and_hash_source(
+        "demo_one_off", title="Demo", local_raw_path=sample, update_mode="one_off", review_by="2028-01-01", **CURRENCY, root=tmp_path
+    )
+    assert entry["update_mode"] == "one_off" and entry["review_by"] == "2028-01-01"
+    assert entry["max_age_months"] == 24 and entry["reference_period"] == "2026-11-27"

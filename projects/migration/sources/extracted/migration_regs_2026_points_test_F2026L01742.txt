@@ -1,0 +1,273 @@
+Migration Amendment (Points Test Reform) Regulations 2026
+I, the Honourable Sam Mostyn AC, GovernorGeneral of the Commonwealth of Australia, acting with the advice of the Federal Executive Council, make the following regulations.
+Dated 	10 December 2026
+Sam Mostyn AC
+GovernorGeneral
+By Her Excellency’s Command
+Tony Burke
+Minister for Immigration and Citizenship
+Contents
+1	Name	1
+2	Commencement	1
+3	Authority	1
+4	Schedules	1
+Schedule 1—Amendments	2
+Part 1—Amendments commencing day after registration	2
+Migration Regulations 1994	2
+Part 2—Amendments commencing 1 July 2027	7
+Migration Regulations 1994	7
+Part 3—Application provisions	13
+Migration Regulations 1994	13
+1  Name
+This instrument is the Migration Amendment (Points Test Reform) Regulations 2026.
+2  Commencement
+(1)	Each provision of this instrument specified in column 1 of the table commences, or is taken to have commenced, in accordance with column 2 of the table. Any other statement in column 2 has effect according to its terms.
+Commencement information
+Column 1 | Column 2 | Column 3
+Provisions | Commencement | Date/Details
+1.  Sections 1 to 4 and anything in this instrument not elsewhere covered by this table | The day after this instrument is registered. | 16 December 2026
+2.  Schedule 1, Part 1 | The day after this instrument is registered. | 16 December 2026
+3.  Schedule 1, Part 2 | 1 July 2027. | 1 July 2027
+4.  Schedule 1, Part 3 | The day after this instrument is registered. | 16 December 2026
+Note:	This table relates only to the provisions of this instrument as originally made. It will not be amended to deal with any later amendments of this instrument.
+(2)	Any information in column 3 of the table is not part of this instrument. Information may be inserted in this column, or information in it may be edited, in any published version of this instrument.
+3  Authority
+This instrument is made under the Migration Act 1958.
+4  Schedules
+Each instrument that is specified in a Schedule to this instrument is amended or repealed as set out in the applicable items in the Schedule concerned, and any other item in a Schedule to this instrument has effect according to its terms.
+Schedule 1—Amendments
+Part 1—Amendments commencing day after registration
+Migration Regulations 1994
+1  Regulation 1.03
+Insert:
+time of invitation, in relation to an application for a visa belonging to a class of visa to which Division 2.6 of Part 2 applies: see regulation 2.31.
+2  Before regulation 2.26AC
+Insert:
+2.26  Operation of Division
+This Division applies in relation to the application of the “points” system in respect of an application for a visa of a class to which section 92 of the Act applies.
+Example:	Skilled—Independent (Permanent) (Class SI) visas, Skilled—Nominated (Permanent) (Class SN) visas and Skilled Work Regional (Provisional) (Class PS) visas.
+3  Subregulation 2.26AC(1)
+Repeal the subregulation.
+4  Subregulation 2.26AC(2)
+Omit “Each”, substitute “For the purposes of subsection 93(1) of the Act, each”.
+5  Subregulation 2.26AC(6) (definition of degree)
+Repeal the definition, substitute:
+degree means a formal educational qualification, under the Australian Qualifications Framework, awarded by an Australian educational institution as a degree or a postgraduate diploma for which the entry level to the course leading to the qualification is:
+(a)	in the case of a bachelor’s degree—satisfactory completion of year 12 in the Australian school system or of equivalent schooling; and
+(b)	in the case of a master’s degree—satisfactory completion of a bachelor’s degree awarded at an Australian tertiary educational institution or of an equivalent award; and
+(c)	in the case of a doctoral degree—satisfactory completion of a bachelor’s degree awarded with honours, or a master’s degree, at an Australian tertiary educational institution or of an equivalent award; and
+(d)	in the case of a postgraduate diploma—satisfactory completion of a bachelor’s degree or diploma awarded at an Australian tertiary educational institution or of an equivalent award.
+6  At the end of Division 2.6 of Part 2
+Add:
+2.31  Meaning of time of invitation
+The time of invitation, for a person to apply for a visa belonging to a class of visa to which this Division applies, is the end of the day on which the Minister made the invitation.
+7  Subitem 1137(4B) of Schedule 1 (table item 5)
+Repeal the table item.
+8  Subitems 1137(4D) to (4G) of Schedule 1
+Repeal the subitems.
+9  Paragraph 1137(4L)(d) of Schedule 1
+Omit “or the New Zealand stream”.
+10  Division 189.2 of Schedule 2 (note to the heading)
+Omit “For a Subclass 189 visa in the New Zealand stream, the criteria in Subdivisions 189.21 and 189.23 are the primary criteria.”.
+11  Paragraphs 189.222(1)(c) and (d) of Schedule 2
+Repeal the paragraphs, substitute:
+(c)	if:
+(i)	the applicant’s nominated skilled occupation was an occupation specified in an instrument under subclause (1A); and
+(ii)	that instrument specified for the occupation a period for which the assessment was valid;
+the specified period had not ended; and
+(d)	if:
+(i)	paragraph (c) did not apply; and
+(ii)	the assessment specified a period during which the assessment was valid; and
+(iii)	the specified period did not end more than 3 years after the date of the assessment;
+the specified period had not ended; and
+(e)	if:
+(i)	neither paragraph (c) nor (d) applied; and
+(ii)	the applicant’s nominated skilled occupation was not specified in an instrument under subclause (1A);
+not more than 3 years had passed since the date of the assessment.
+12  After subclause 189.222(1) of Schedule 2
+Insert:
+(1A)	The Minister may, by legislative instrument, specify the following for the purposes of subclause (1):
+(a)	occupations;
+(b)	periods within which assessments for particular specified occupations remain valid;
+(c)	specified occupations for which there is no such period.
+13  Subclause 189.224(1) of Schedule 2
+Repeal the subclause, substitute:
+(1)	The applicant’s score, when assessed in relation to the visa under Subdivision B of Division 3 of Part 2 of the Act, is not less than the score (the invitation score) stated in the invitation to apply for the visa, other than if subclause (1A) applies.
+(1A)	This subclause applies if:
+(a)	the invitation score included points for meeting a partner qualification in an item of Part 6D.11 of Schedule 6D; and
+(b)	the Minister is satisfied that that qualification is no longer applicable because of a change in the relationship status of the applicant.
+(1B)	The Minister is not required to consider whether subclause (1A) applies.
+14  Subdivision 189.23 of Schedule 2
+Repeal the Subdivision.
+15  Subclause 189.313(3) of Schedule 2
+Repeal the subclause.
+16  Paragraphs 190.212(1)(c) and (d) of Schedule 2
+Repeal the paragraph, substitute:
+(c)	if:
+(i)	the applicant’s nominated skilled occupation was an occupation specified in an instrument under subclause (1A); and
+(ii)	that instrument specified for the occupation a period for which the assessment was valid;
+the specified period had not ended; and
+(d)	if:
+(i)	paragraph (c) did not apply; and
+(ii)	the assessment specified a period during which the assessment was valid; and
+(iii)	the specified period did not end more than 3 years after the date of the assessment;
+the specified period had not ended; and
+(e)	if:
+(i)	neither paragraph (c) nor (d) applied; and
+(ii)	the applicant’s nominated skilled occupation was not specified in an instrument under subclause (1A);
+not more than 3 years had passed since the date of the assessment.
+17  After subclause 190.212(1) of Schedule 2
+Insert:
+(1A)	The Minister may, by legislative instrument, specify the following for the purposes of subclause (1):
+(a)	occupations;
+(b)	periods within which assessments for particular specified occupations remain valid;
+(c)	specified occupations for which there is no such period.
+18  Subclause 190.214(1) of Schedule 2
+Repeal the subclause, substitute:
+(1)	The applicant’s score, when assessed in relation to the visa under Subdivision B of Division 3 of Part 2 of the Act, is not less than the score (the invitation score) stated in the invitation to apply for the visa, other than if subclause (1A) applies.
+(1A)	This subclause applies if:
+(a)	the invitation score included points for meeting a partner qualification in an item of Part 6D.11 of Schedule 6D; and
+(b)	the Minister is satisfied that that qualification is no longer applicable because of a change in the relationship status of the applicant.
+(1B)	The Minister is not required to consider whether subclause (1A) applies.
+19  Paragraphs 491.214(1)(c) and (d) of Schedule 2
+Repeal the paragraphs, substitute:
+(c)	if:
+(i)	the applicant’s nominated skilled occupation was an occupation specified in an instrument under subclause (1A); and
+(ii)	that instrument specified for the occupation a period for which the assessment was valid;
+the specified period had not ended; and
+(d)	if:
+(i)	paragraph (c) did not apply; and
+(ii)	the assessment specified a period during which the assessment was valid; and
+(iii)	the specified period did not end more than 3 years after the date of the assessment;
+the specified period had not ended; and
+(e)	if:
+(i)	neither paragraph (c) nor (d) applied; and
+(ii)	the applicant’s nominated skilled occupation was not specified in an instrument under subclause (1A);
+not more than 3 years had passed since the date of the assessment.
+20  After subclause 491.214(1) of Schedule 2
+Insert:
+(1A)	The Minister may, by legislative instrument, specify the following for the purposes of subclause (1):
+(a)	occupations;
+(b)	periods within which assessments for particular specified occupations remain valid;
+(c)	specified occupations for which there is no such period.
+21  Subclause 491.216(1) of Schedule 2
+Repeal the subclause, substitute:
+(1)	The applicant’s score, when assessed in relation to the visa under Subdivision B of Division 3 of Part 2 of the Act, is not less than the score (the invitation score) stated in the invitation to apply for the visa, other than if subclause (1A) applies.
+(1A)	This subclause applies if:
+(a)	the invitation score included points for meeting a partner qualification in an item of Part 6D.11 of Schedule 6D; and
+(b)	the Minister is satisfied that that qualification is no longer applicable because of a change in the relationship status of the applicant.
+(1B)	The Minister is not required to consider whether subclause (1A) applies.
+Part 2—Amendments commencing 1 July 2027
+Migration Regulations 1994
+22  Regulation 1.03
+Insert:
+priority skills requirement: see regulation 2.29.
+23  Paragraph 2.26AC(2)(c)
+Repeal the paragraph.
+24  Subregulation 2.26AC(4) (note)
+Repeal the note.
+25  Subregulation 2.26AC(5)
+Omit “items 6D71 and 6D72 of Part 6D.7”, substitute “items 6D42 and 6D43 of Part 6D.4”.
+26  Subregulations 2.26AC(5A) and (5B)
+Repeal the subregulations.
+27  Subregulation 2.26AC(6) (definition of professional year)
+Repeal the definition.
+28  After regulation 2.28
+Insert:
+2.29  Points test—priority skills qualification
+(1)	A person meets the priority skills requirement for the purposes of item 6D41 of Part 6D.4 of Schedule 6D if the person meets the priority skills requirements determined by the Minister for a specified occupation.
+(2)	For the purposes of subregulation (1), the Minister may, by legislative instrument, determine priority skills requirements for specified occupations.
+(3)	The Minister may determine different priority skills requirements for:
+(a)	different classes of applicant; and
+(b)	different classes of a specified occupation.
+(4)	Without limiting subregulation (2), the Minister may determine the following priority skills requirements for a specified occupation:
+(a)	the period of time a person has worked in the occupation;
+(b)	that a State or Territory government agency has nominated the person for employment in the occupation.
+2.30  Points test—State and Territory sponsorships and nominations
+For the purposes of Parts 6D.9 and 6D.10 of Schedule 6D, the Minister may, by legislative instrument, determine whether a State or Territory is in Group 1, 2, 3, 4 or 5.
+29  Paragraphs 189.224(1)(a), 190.214(1)(a) and 491.216(1)(a) of Schedule 2
+Omit “Part 6D.11”, substitute “Part 6D.8”.
+30  Schedule 6D
+Repeal the Schedule, substitute:
+Schedule 6D—Points test for Subclass 189, 190 and 491 visas
+Note:	See regulations 2.26AC, 2.29 and 2.30.
+Part 6D.1—Age qualification
+Age qualification
+Item | At the time of invitation to apply for the visa, the applicant: | Points
+6D11 | was 18, 19 or 20 years old | 35
+6D12 | was 21, 22, 23, 24, 25, 26, 27, 28 or 29 years old | 40
+6D13 | was 30, 31, 32 or 33 years old | 32
+6D14 | was 34, 35 or 36 years old | 24
+6D15 | was 37, 38 or 39 years old | 16
+6D16 | was 40 or 41 years old | 8
+6D17 | was 42 or 43 years old | 4
+Part 6D.2—English language qualification
+English language qualification
+Item | At the time of invitation to apply for the visa, the applicant: | Points
+6D21 | had superior English | 40
+6D22 | had proficient English | 20
+Part 6D.3—Work experience qualification
+Work experience qualification
+Item | At the time of invitation to apply for the visa, the applicant: | Points
+6D31 | had been employed in either or both of the following: / (a) the applicant’s nominated skilled occupation with Skill Level 1 under ANZSCO; / (b) a closely related skilled occupation with Skill Level 1 under ANZSCO; / for a period totalling at least 24 months in the 10 years immediately before that time | 20
+6D32 | had been employed in either or both of the following: / (a) the applicant’s nominated skilled occupation with Skill Level 2 under ANZSCO; / (b) a closely related skilled occupation with Skill Level 2 under ANZSCO; / for a period totalling at least 24 months in the 10 years immediately before that time | 10
+Part 6D.4—Education and priority skills qualification
+Education and priority skills qualification
+Item | At the time of invitation to apply for the visa, the applicant: | Points
+6D41 | met the priority skills requirement | 50
+6D42 | met the requirements for the award of a doctorate by: / (a) an Australian educational institution; or / (b) another educational institution that is of a recognised standard | 50
+6D43 | met the requirements for the award of: / (a) at least a bachelor degree by an Australian educational institution; or / (b) at least a bachelor qualification, by another educational institution, that is of a recognised standard | 20
+6D44 | met the requirements for the award of a diploma by an Australian educational institution | 10
+6D45 | met the requirements for the award of a trade qualification by an Australian educational institution | 10
+6D46 | had attained a qualification or award recognised by the relevant assessing authority for the applicant’s nominated skilled occupation as being suitable for the occupation | 10
+Part 6D.5—Australian study qualification
+Australian study qualification
+Item | At the time of invitation to apply for the visa: | Points
+6D51 | the applicant met the Australian study requirement | 5
+Part 6D.6—Credentialled community language qualification
+Credentialled community language qualification
+Item | At the time of invitation to apply for the visa, the applicant: | Points
+6D61 | had a qualification in a particular language: / (a) awarded or accredited by a body specified by the Minister in a legislative instrument in writing for this item; and / (b) at a standard for the language specified in the instrument | 5
+Part 6D.7—Study in designated regional area qualification
+Study in designated regional area qualification—Subclass 190 and 491 visa applicants
+Item | At the time of invitation to apply for a Subclass 190 (Skilled—Nominated) visa or a Subclass 491 (Skilled Work Regional (Provisional)) visa: | Points
+6D71 | each of the following applied: / (a) the applicant met the Australian study requirement; / (b) the location of the campus or campuses at which that study was undertaken is in a designated regional area; / (c) while the applicant undertook the course of study the applicant lived in a designated regional area | 5
+Part 6D.8—Partner qualification
+Partner qualifications
+Item | At the time of invitation to apply for the visa: | Points
+6D81 | either: / (a) the applicant did not have a spouse or de facto partner; or / (b) the applicant had a spouse or de facto partner who is an Australian permanent resident or an Australian citizen | 20
+6D82 | the spouse or de facto partner of the applicant (the primary applicant): / (a) was an applicant for the same subclass of visa as the primary applicant; and / (b) was not an Australian permanent resident or an Australian citizen; and / (c) was under 45 years of age at the time the invitation to apply for the visa was issued to the primary applicant; and / (d) met the requirements for the award of a doctorate by: / (i) an Australian educational institution; or / (ii) another educational institution that is of a recognised standard | 10
+6D83 | the spouse or de facto partner of the applicant: / (a) satisfied the qualification in item 6D82; and / (b) had superior English | 20
+6D84 | the spouse or de facto partner of the applicant: / (a) satisfied the qualification in item 6D82; and / (b) had proficient English | 15
+6D85 | the spouse or de facto partner of the applicant (the primary applicant): / (a) was an applicant for the same subclass of visa as the primary applicant; and / (b) was not an Australian permanent resident or an Australian citizen; and / (c) was under 45 years of age at the time the invitation to apply for the visa was issued to the primary applicant; and / (d) met the requirements for the award of: / (i) at least a bachelor degree by an Australian educational institution; or / (ii) at least a bachelor qualification, by another educational institution, that is of a recognised standard | 5
+6D86 | the spouse or de facto partner of the applicant: / (a) satisfied the qualification in item 6D85; and / (b) had superior English | 15
+6D87 | the spouse or de facto partner of the applicant: / (a) satisfied the qualification in item 6D85; and / (b) had proficient English | 10
+6D88 | the spouse or de facto partner of the applicant (the primary applicant): / (a) was an applicant for the same subclass of visa as the primary applicant; and / (b) was not an Australian permanent resident or an Australian citizen; and / (c) was under 45 years of age at the time the invitation to apply for the visa was issued to the primary applicant; and / (d) had superior English | 10
+6D89 | the spouse or de facto partner of the applicant (the primary applicant): / (a) was an applicant for the same subclass of visa as the primary applicant; and / (b) was not an Australian permanent resident or an Australian citizen; and / (c) was under 45 years of age at the time the invitation to apply for the visa was issued to the primary applicant; and / (d) had proficient English | 5
+Part 6D.9—State or Territory nominations for Subclass 190 visa applicant
+State or Territory nomination qualifications—Subclass 190 visa applicants
+Item | At the time of invitation to apply for a Subclass 190 (Skilled—Nominated) visa, the applicant was nominated as follows: | Points
+6D91 | nominated by a State or Territory government agency of a State or Territory in Group 1 | 5
+6D92 | nominated by a State or Territory government agency of a State or Territory in Group 2 | 10
+6D93 | nominated by a State or Territory government agency of a State or Territory in Group 3 | 15
+6D94 | nominated by a State or Territory government agency of a State or Territory in Group 4 | 20
+6D95 | nominated by a State or Territory government agency of a State or Territory in Group 5 | 25
+Part 6D.10—State or Territory sponsorship or nomination for Subclass 491 visa applicant
+State or Territory nomination qualifications—Subclass 491 visa applicants
+Item | At the time of invitation to apply for a Subclass 491 (Skilled Work Regional (Provisional)) visa, the applicant was sponsored or nominated as follows: | Points
+6D101 | sponsored by a person who resides in, or nominated by a State or Territory government agency of, a State or Territory in Group 1 | 5
+6D102 | sponsored by a person who resides in, or nominated by a State or Territory government agency of, a State or Territory in Group 2 | 10
+6D103 | sponsored by a person who resides in, or nominated by a State or Territory government agency of, a State or Territory Group 3 | 15
+6D104 | sponsored by a person who resides in, or nominated by a State or Territory government agency of, a State or Territory in Group 4 | 20
+6D105 | sponsored by a person who resides in, or nominated by a State or Territory government agency of, a State or Territory in Group 5 | 25
+Part 3—Application provisions
+Migration Regulations 1994
+31  In the appropriate position in Schedule 13
+Insert:
+Part 174—Amendments made by the Migration Amendment (Points Test Reform) Regulations 2026
+17401  Operation of amendments
+(1)	The amendments made by items 1 to 4 and 6 of Part 1 of Schedule 1 to the Migration Amendment (Points Test Reform) Regulations 2026 apply in relation to an application for a visa made on or after the commencement of that Part.
+(2)	The amendments made by items 5, 11 to 13 and 16 to 21 of Part 1 of Schedule 1 to the Migration Amendment (Points Test Reform) Regulations 2026, apply in relation to an application for a visa:
+(a)	made, but not finally determined, before the commencement of that Part; or
+(b)	made on or after the commencement of that Part.
+(3)	The amendments made by Part 2 of Schedule 1 to the Migration Amendment (Points Test Reform) Regulations 2026 apply in relation to an application for a visa made on or after 1 July 2027.

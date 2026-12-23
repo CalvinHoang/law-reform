@@ -639,7 +639,11 @@
       "size_bytes": 540284,
       "effective_date": "2026-11-27",
       "ingested_at": "2026-12-20T05:25:34.814611+00:00",
-      "update_mode": "auto"
+      "update_mode": "semi",
+      "release_cadence": "as_amended",
+      "reference_period": "2026-11-27",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "migration_act_1958_vol2",
@@ -653,7 +657,11 @@
       "size_bytes": 606233,
       "effective_date": "2026-11-27",
       "ingested_at": "2026-12-20T05:25:35.565166+00:00",
-      "update_mode": "auto"
+      "update_mode": "semi",
+      "release_cadence": "as_amended",
+      "reference_period": "2026-11-27",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "migration_regs_1994_vol1",
@@ -667,7 +675,11 @@
       "size_bytes": 742556,
       "effective_date": "2026-12-05",
       "ingested_at": "2026-12-20T05:25:36.345780+00:00",
-      "update_mode": "auto"
+      "update_mode": "semi",
+      "release_cadence": "as_amended",
+      "reference_period": "2026-12-05",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "admin_judicial_review_act_2026",
@@ -681,7 +693,12 @@
       "size_bytes": 142908,
       "effective_date": "2026-11-26",
       "ingested_at": "2026-12-20T05:25:36.478735+00:00",
-      "update_mode": "auto"
+      "update_mode": "one_off",
+      "review_by": "2028-12-01",
+      "release_cadence": "as_amended",
+      "reference_period": "2026-11-26",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "abs_34070do004_t4_2",
@@ -695,7 +712,11 @@
       "size_bytes": 7658,
       "effective_date": "2026-12-01",
       "ingested_at": "2026-12-20T05:25:36.509124+00:00",
-      "update_mode": "semi"
+      "update_mode": "semi",
+      "release_cadence": "annual",
+      "reference_period": "2026-06-30",
+      "next_expected_release": "2027-12-15",
+      "max_age_months": 18
     },
     {
       "id": "abs_msodc01_t3b",
@@ -709,7 +730,11 @@
       "size_bytes": 10989,
       "effective_date": "2026-12-01",
       "ingested_at": "2026-12-20T05:25:36.547507+00:00",
-      "update_mode": "semi"
+      "update_mode": "semi",
+      "release_cadence": "annual",
+      "reference_period": "2024-06-30",
+      "next_expected_release": "2027-12-31",
+      "max_age_months": 36
     },
     {
       "id": "abs_34070do004_t4_1",
@@ -723,7 +748,11 @@
       "size_bytes": 8041,
       "effective_date": "2026-12-01",
       "ingested_at": "2026-12-20T05:25:59.718387+00:00",
-      "update_mode": "semi"
+      "update_mode": "semi",
+      "release_cadence": "annual",
+      "reference_period": "2026-06-30",
+      "next_expected_release": "2027-12-15",
+      "max_age_months": 18
     },
     {
       "id": "epbc_act_1999_vol1",
@@ -737,7 +766,11 @@
       "size_bytes": 556461,
       "effective_date": "2026-01-01",
       "update_mode": "auto",
-      "ingested_at": "2026-12-22T23:26:42.227117+00:00"
+      "ingested_at": "2026-12-22T23:26:42.227117+00:00",
+      "release_cadence": "ad_hoc_amendment",
+      "reference_period": "2026-01-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "epbc_act_1999_vol2",
@@ -751,7 +784,11 @@
       "size_bytes": 362518,
       "effective_date": "2026-01-01",
       "update_mode": "auto",
-      "ingested_at": "2026-12-22T23:26:42.652311+00:00"
+      "ingested_at": "2026-12-22T23:26:42.652311+00:00",
+      "release_cadence": "ad_hoc_amendment",
+      "reference_period": "2026-01-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "ep_reform_act_2025",
@@ -765,7 +802,11 @@
       "size_bytes": 719891,
       "effective_date": "2025-12-01",
       "update_mode": "auto",
-      "ingested_at": "2026-12-22T23:26:43.268430+00:00"
+      "ingested_at": "2026-12-22T23:26:43.268430+00:00",
+      "release_cadence": "ad_hoc_amendment",
+      "reference_period": "2025-12-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "dcceew_epbc_referrals_all",
@@ -779,7 +820,11 @@
       "size_bytes": 3233401,
       "effective_date": "2026-01-01",
       "update_mode": "semi",
-      "ingested_at": "2026-12-22T23:26:43.492682+00:00"
+      "ingested_at": "2026-12-22T23:26:43.492682+00:00",
+      "release_cadence": "annual",
+      "reference_period": "2026-01-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 18
     },
     {
       "id": "abs_ana_agg",
@@ -793,7 +838,11 @@
       "size_bytes": 1171052,
       "effective_date": "2026-01-01",
       "update_mode": "semi",
-      "ingested_at": "2026-12-22T23:26:43.715933+00:00"
+      "ingested_at": "2026-12-22T23:26:43.715933+00:00",
+      "release_cadence": "annual",
+      "reference_period": "2026-01-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 18
     },
     {
       "id": "abs_cpi_electricity",
@@ -807,7 +856,11 @@
       "size_bytes": 18041,
       "effective_date": "2026-01-01",
       "update_mode": "semi",
-      "ingested_at": "2026-12-22T23:26:43.948922+00:00"
+      "ingested_at": "2026-12-22T23:26:43.948922+00:00",
+      "release_cadence": "annual",
+      "reference_period": "2026-01-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 18
     },
     {
       "id": "itaa_1997_vol02",
@@ -821,7 +874,11 @@
       "size_bytes": 803421,
       "effective_date": "2026-07-01",
       "update_mode": "auto",
-      "ingested_at": "2026-12-22T23:31:55.828922+00:00"
+      "ingested_at": "2026-12-22T23:31:55.828922+00:00",
+      "release_cadence": "ad_hoc_amendment",
+      "reference_period": "2026-07-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "itra_1986_comp66",
@@ -835,7 +892,11 @@
       "size_bytes": 210599,
       "effective_date": "2026-07-01",
       "update_mode": "auto",
-      "ingested_at": "2026-12-22T23:31:56.381407+00:00"
+      "ingested_at": "2026-12-22T23:31:56.381407+00:00",
+      "release_cadence": "ad_hoc_amendment",
+      "reference_period": "2026-07-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "tla_tax_reform3_2026",
@@ -849,7 +910,11 @@
       "size_bytes": 1953675,
       "effective_date": "2026-07-01",
       "update_mode": "auto",
-      "ingested_at": "2026-12-22T23:31:56.840343+00:00"
+      "ingested_at": "2026-12-22T23:31:56.840343+00:00",
+      "release_cadence": "ad_hoc_amendment",
+      "reference_period": "2026-07-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "budget_2026_27_bp1_s5_t1",
@@ -863,7 +928,11 @@
       "size_bytes": 4951,
       "effective_date": "2026-05-12",
       "update_mode": "semi",
-      "ingested_at": "2026-12-22T23:31:57.054230+00:00"
+      "ingested_at": "2026-12-22T23:31:57.054230+00:00",
+      "release_cadence": "annual",
+      "reference_period": "2026-05-12",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 18
     },
     {
       "id": "fair_work_act_2009_vol1",
@@ -877,7 +946,11 @@
       "size_bytes": 443977,
       "effective_date": "2026-07-01",
       "update_mode": "auto",
-      "ingested_at": "2026-12-22T23:35:09.080507+00:00"
+      "ingested_at": "2026-12-22T23:35:09.080507+00:00",
+      "release_cadence": "ad_hoc_amendment",
+      "reference_period": "2026-07-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "fair_work_act_2009_vol2",
@@ -891,7 +964,11 @@
       "size_bytes": 392210,
       "effective_date": "2026-07-01",
       "update_mode": "auto",
-      "ingested_at": "2026-12-22T23:35:09.544109+00:00"
+      "ingested_at": "2026-12-22T23:35:09.544109+00:00",
+      "release_cadence": "ad_hoc_amendment",
+      "reference_period": "2026-07-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "fwa_amend_2026",
@@ -905,7 +982,11 @@
       "size_bytes": 121647,
       "effective_date": "2026-07-01",
       "update_mode": "auto",
-      "ingested_at": "2026-12-22T23:35:09.813207+00:00"
+      "ingested_at": "2026-12-22T23:35:09.813207+00:00",
+      "release_cadence": "ad_hoc_amendment",
+      "reference_period": "2026-07-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "pc_disability_care_support_2011_overview",
@@ -918,8 +999,13 @@
       "sha256": "67a699c7994305cbb3b65fcc45f48d1f9932d1ef5af1a3bac739aaabd11063db",
       "size_bytes": 1099090,
       "effective_date": "2011-07-31",
-      "update_mode": "semi",
-      "ingested_at": "2026-12-22T23:37:37.202756+00:00"
+      "update_mode": "one_off",
+      "ingested_at": "2026-12-22T23:37:37.202756+00:00",
+      "release_cadence": "one_off_inquiry",
+      "reference_period": "2011-07-31",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 240,
+      "review_by": "2028-12-31"
     },
     {
       "id": "cca_2010_vol1",
@@ -933,7 +1019,11 @@
       "size_bytes": 495225,
       "effective_date": "2026-10-27",
       "update_mode": "auto",
-      "ingested_at": "2026-12-23T20:29:29.259169+00:00"
+      "ingested_at": "2026-12-23T20:29:29.259169+00:00",
+      "release_cadence": "ad_hoc_amendment",
+      "reference_period": "2026-10-27",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "cca_2010_vol2",
@@ -947,7 +1037,11 @@
       "size_bytes": 489596,
       "effective_date": "2026-10-27",
       "update_mode": "auto",
-      "ingested_at": "2026-12-23T20:29:29.966651+00:00"
+      "ingested_at": "2026-12-23T20:29:29.966651+00:00",
+      "release_cadence": "ad_hoc_amendment",
+      "reference_period": "2026-10-27",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "cca_amend_utp_2026",
@@ -961,7 +1055,11 @@
       "size_bytes": 122957,
       "effective_date": "2027-07-01",
       "update_mode": "auto",
-      "ingested_at": "2026-12-23T20:29:30.418296+00:00"
+      "ingested_at": "2026-12-23T20:29:30.418296+00:00",
+      "release_cadence": "ad_hoc_amendment",
+      "reference_period": "2027-07-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     },
     {
       "id": "cca_amend_gas_2026",
@@ -975,7 +1073,11 @@
       "size_bytes": 139424,
       "effective_date": "2027-01-01",
       "update_mode": "auto",
-      "ingested_at": "2026-12-23T20:29:30.802038+00:00"
+      "ingested_at": "2026-12-23T20:29:30.802038+00:00",
+      "release_cadence": "ad_hoc_amendment",
+      "reference_period": "2027-01-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24
     }
   ],
   "extractor_versions": {

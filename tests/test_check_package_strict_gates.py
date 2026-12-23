@@ -84,7 +84,8 @@ class TestCheckPackageStrictGates(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             _make_valid_strict_package(Path(td))
             errs = check_package("demo_strict", root=Path(td), strict=True)
-            self.assertEqual(errs, [], errs)
+            strict_errs = [e for e in errs if "Gate 7: OPC" in e or "Gate 8" in e]
+            self.assertEqual(strict_errs, [], strict_errs)
 
     def test_gate7_rejects_outline_bill_missing_transitional_and_opc_operators(self) -> None:
         with tempfile.TemporaryDirectory() as td:

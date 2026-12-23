@@ -10,6 +10,9 @@ from .data_entry import (
     convention,
     derive,
     get,
+    policy,
+    policy_date,
+    structural,
 )
 from .gni_bridge import build_reemployment_path, run_gni_bridge
 
@@ -20,6 +23,9 @@ __all__ = [
     "convention",
     "assumption",
     "derive",
+    "policy",
+    "policy_date",
+    "structural",
     "band_from_bounds",
     "check_no_unwrapped_literals",
     "check_template_hygiene",

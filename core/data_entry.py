@@ -2,7 +2,8 @@
 Single Data-Entry Gate (`get`, `convention`, `assumption`, `derive`, `band_from_bounds`)
 + Whole-File AST Literal Ban & Refresh Guards (Run 1.9c)
 ========================================================================================
-Numbers may enter a model module ONLY through three enforced categories:
+Numbers may enter a model module ONLY through four enforced categories
+(plus `derive` from them):
   1. `get(source_id, location, unit=...)` — reads a value directly from a SHA-256-verified
      primary source in `sources/manifest.json`. Enforces exact single-match locators and
      classification-standard checks. Cannot accept typed low/high bounds.
@@ -16,6 +17,9 @@ Numbers may enter a model module ONLY through three enforced categories:
        - explicit `no_source_reason` explaining why no primary source exists
        - rejects "pending" / "pending source" placeholders unless naming a specific
          unpublished document.
+
+  4. `policy(name, value=..., unit=..., enacted_by=..., rationale=...)` — a value the
+     reform itself sets (threshold, rate, amount, fiscal rule). No band: the Bill fixes it.
 
 `Band(...)` may ONLY be constructed inside `core/`. `check_no_unwrapped_literals`
 scans every `scripts/*model*.py` and `packages/**/*.py` module and fails on any
@@ -35,9 +39,15 @@ from pathlib import Path
 from .band import Band, divide_bands, midpoint, multiply_bands, relative_drift, scale_raw
 
 ROOT = Path(__file__).resolve().parents[1]
+# Bare literals tolerated ONLY in legacy files, which the package gate names one by one
+# (scripts/check_package.py LEGACY_LITERAL_FILES). Every other model module gets no blanket exemption (Run 4 item 4): 0 and 1 are allowed
+# only in non-economic syntax (indexes, range(), round() digits, json indent, list.insert
+# position, main()'s exit status), and unit scaling must use named constants such as
+# core.blocks.AUD_PER_BILLION.
 ALLOWED_BARE_LITERALS = {0, 1, 0.0, 1.0, 1e9, 1000, 1000.0, 100, 100.0}
 # Band(...) is intentionally EXCLUDED here — Band may only be constructed inside core/!
-DATA_ENTRY_CALLS = {"get", "convention", "assumption", "range"}
+DATA_ENTRY_CALLS = {"get", "convention", "assumption", "policy", "policy_date", "structural", "range"}
+STRUCTURAL_VALUES = (0.0, 1.0)
 PENDING_RE = re.compile(r"\b(pending|to be sourced|tbd|placeholder|unsourced)\b", re.I)
 
 
@@ -261,6 +271,71 @@ def assumption(
     )
 
 
+def policy(
+    name: str,
+    *,
+    value: float,
+    unit: str,
+    enacted_by: str,
+    rationale: str,
+) -> Band:
+    """
+    Declare a policy parameter: a value the reform itself sets (a threshold, rate, amount,
+    date or fiscal rule), not an estimate of the world. It has no uncertainty band, because
+    the Bill fixes it. `enacted_by` names where the package sets it (a Bill item, or the
+    EM's fiscal rule), so the Bill text and the model read the same figure from config.
+    """
+    if not rationale or len(rationale.strip()) < 5:
+        raise ValueError(f"Policy parameter '{name}' requires a non-empty rationale")
+    if not enacted_by or len(enacted_by.strip()) < 5:
+        raise ValueError(f"Policy parameter '{name}' must say where the package enacts it (enacted_by)")
+    v = float(value)
+    return Band(
+        low=v,
+        central=v,
+        high=v,
+        unit=unit,
+        provenance={
+            "kind": "policy",
+            "name": name,
+            "enacted_by": enacted_by.strip(),
+            "rationale": rationale.strip(),
+        },
+    )
+
+
+def policy_date(
+    name: str,
+    *,
+    value: str,
+    enacted_by: str,
+    rationale: str,
+) -> Band:
+    """
+    A date the reform itself sets or the package is costed at (commencement, costing date).
+    `value` is an ISO date string; the Band carries its ordinal so it can sit in `inputs.policy`
+    beside the numeric policy values, and the renderer's `date` format prints it back as a date.
+    """
+    d = date.fromisoformat(value)
+    b = policy(name, value=d.toordinal(), unit="date_ordinal", enacted_by=enacted_by, rationale=rationale)
+    b.provenance["iso_date"] = d.isoformat()
+    return b
+
+
+def structural(name: str, *, value: float, reason: str) -> Band:
+    """
+    An exact structural 0 or 1 (an identity element, an on/off switch, a full share), entered with
+    a stated reason instead of being manufactured as `x - x` or `x / x`. Any other value must come
+    through `get`, `convention`, `assumption` or `policy`.
+    """
+    v = float(value)
+    if v not in STRUCTURAL_VALUES:
+        raise ValueError(f"structural('{name}') accepts only 0 or 1, got {value!r}; enter other values with get/assumption/policy")
+    if not reason or len(reason.strip()) < 20:
+        raise ValueError(f"structural('{name}') needs a reason of at least 20 characters saying why the value is exactly {v:g}")
+    return Band(low=v, central=v, high=v, unit="structural", provenance={"kind": "structural", "name": name, "reason": reason.strip()})
+
+
 def band_from_bounds(
     low_band: Band,
     high_band: Band,
@@ -335,17 +410,21 @@ def derive(formula: str, inputs: list[Band], *, unit: str) -> Band:
     )
 
 
-def check_no_unwrapped_literals(src_text: str) -> list[str]:
+def check_no_unwrapped_literals(src_text: str, *, legacy: bool = False) -> list[str]:
     """
     Whole-file AST literal & Band-bypass ban for model modules:
     1. Rejects any direct `Band(...)` call outside `core/`.
     2. Rejects any numeric literal outside `get(...)`, `convention(...)`,
-       `assumption(...)`, `range(...)`, `round(..., ndigits)`, subscript indices,
-       `{0, 1}`, and unit scaling `{100, 1000, 1e9}`.
+       `assumption(...)` and non-economic syntax: `range(...)`, `round(..., ndigits)`,
+       `json.dumps(indent=...)`, `enumerate(start=...)`, subscript indices,
+       `list.insert(position, ...)`, and a literal exit status returned by `main()`.
+    3. Only when `legacy=True` (legacy files named by the package gate): additionally tolerates
+       bare `{0, 1}` and unit scaling `{100, 1000, 1e9}` anywhere.
     """
     tree = ast.parse(src_text)
     exempt_ids: set[int] = set()
     violations: list[str] = []
+    allowed_bare = ALLOWED_BARE_LITERALS if legacy else set()
 
     for node in ast.walk(tree):
         if isinstance(node, ast.Call):
@@ -367,9 +446,19 @@ def check_no_unwrapped_literals(src_text: str) -> list[str]:
                 for kw in node.keywords:
                     if kw.arg == "indent":
                         exempt_ids.add(id(kw.value))
+            elif fname == "enumerate":
+                for kw in node.keywords:
+                    if kw.arg == "start":
+                        exempt_ids.add(id(kw.value))
+            elif fname == "insert" and isinstance(node.func, ast.Attribute) and node.args:
+                exempt_ids.add(id(node.args[0]))
         elif isinstance(node, ast.Subscript):
             for sub in ast.walk(node.slice):
                 exempt_ids.add(id(sub))
+        elif isinstance(node, ast.FunctionDef) and node.name == "main":
+            for sub in ast.walk(node):
+                if isinstance(sub, ast.Return) and isinstance(sub.value, ast.Constant) and isinstance(sub.value.value, int):
+                    exempt_ids.add(id(sub.value))
 
     for node in ast.walk(tree):
         if (
@@ -379,7 +468,7 @@ def check_no_unwrapped_literals(src_text: str) -> list[str]:
         ):
             if id(node) in exempt_ids:
                 continue
-            if node.value not in ALLOWED_BARE_LITERALS:
+            if node.value not in allowed_bare:
                 violations.append(f"Line {node.lineno}: unwrapped numeric literal {node.value!r}")
     return violations
 

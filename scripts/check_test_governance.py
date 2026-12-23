@@ -21,6 +21,8 @@ FROZEN_TEST_FILES = {
     "tests/test_templates_run2a.py",
     "tests/test_blocks_run3a.py",
     "tests/test_governance_run3.py",
+    "tests/test_blocks_run4.py",
+    "tests/test_flows_to_gni.py",
 }
 IMPL_PREFIXES = ("core/", "scripts/")
 

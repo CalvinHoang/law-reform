@@ -13,14 +13,65 @@
   ],
   "additionalProperties": false,
   "properties": {
-    "idea_id": { "type": "string", "minLength": 2 },
-    "provision": { "type": "string", "minLength": 2 },
-    "step": { "type": "string", "enum": ["delete", "replace_with_market", "optimise", "accelerate", "automate"] },
-    "mechanism": { "type": "string", "minLength": 10 },
-    "second_order_channel": { "type": "string", "minLength": 5 },
-    "rough_gni_sign": { "type": "string", "enum": ["positive", "negative", "uncertain"] },
-    "gni_low_b": { "type": "number" },
-    "gni_high_b": { "type": "number" },
-    "biggest_uncertainty": { "type": "string", "minLength": 5 }
+    "idea_id": {
+      "type": "string",
+      "minLength": 2
+    },
+    "provision": {
+      "type": "string",
+      "minLength": 2
+    },
+    "step": {
+      "type": "string",
+      "enum": [
+        "delete",
+        "replace_with_market",
+        "optimise",
+        "accelerate",
+        "automate"
+      ]
+    },
+    "mechanism": {
+      "type": "string",
+      "minLength": 10
+    },
+    "second_order_channel": {
+      "type": "string",
+      "minLength": 5
+    },
+    "rough_gni_sign": {
+      "type": "string",
+      "enum": [
+        "positive",
+        "negative",
+        "uncertain"
+      ]
+    },
+    "gni_low_b": {
+      "type": "number"
+    },
+    "gni_high_b": {
+      "type": "number"
+    },
+    "biggest_uncertainty": {
+      "type": "string",
+      "minLength": 5
+    },
+    "lever": {
+      "type": "string",
+      "enum": [
+        "eligibility_boundary",
+        "pricing_and_tendering",
+        "growth_cap",
+        "delivery_model",
+        "red_tape"
+      ]
+    },
+    "budget_low_b": {
+      "type": "number"
+    },
+    "budget_high_b": {
+      "type": "number"
+    }
   }
 }

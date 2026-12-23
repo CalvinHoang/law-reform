@@ -1,0 +1,26 @@
+{
+  "description": "Human rights and freedoms recognised in the seven core treaties listed in section 3 of the Human Rights (Parliamentary Scrutiny) Act 2011 (Cth). Each right carries the treaty articles that recognise it and the text patterns that make a Bill schedule likely to engage it. A pattern hit only obliges the package to assess the right (engaged, or not engaged with a reason); it never decides the assessment.",
+  "jurisdiction": "cth",
+  "statement_basis": "Part 3 of the Human Rights (Parliamentary Scrutiny) Act 2011",
+  "rights": [
+    {"id": "social_security", "name": "Right to social security", "articles": "ICESCR art 9; CRPD art 28", "triggers": ["\\bpayments?\\b", "\\bbenefits?\\b", "\\bfunding\\b", "\\bentitle", "\\bpension", "\\ballowance", "\\bsupports?\\b", "\\bplans?\\b"]},
+    {"id": "adequate_standard_of_living", "name": "Right to an adequate standard of living, including housing", "articles": "ICESCR art 11; CRPD art 28", "triggers": ["\\bhousing\\b", "\\bdwellings?\\b", "\\brent", "\\baccommodation\\b", "\\bliving\\b", "\\bhomeless"]},
+    {"id": "health", "name": "Right to health", "articles": "ICESCR art 12; CRPD art 25", "triggers": ["\\bhealth", "\\bmedical\\b", "\\bhospital", "\\baged[- ]care\\b", "\\btherap"]},
+    {"id": "work", "name": "Right to work and to just and favourable conditions of work", "articles": "ICESCR arts 6 and 7", "triggers": ["\\bemploy", "\\bworkers?\\b", "\\blabour\\b", "\\bwages?\\b", "\\boccupation", "\\bnominat", "\\bsponsor", "\\bproviders?\\b"]},
+    {"id": "education", "name": "Right to education", "articles": "ICESCR art 13; CRC art 28; CRPD art 24", "triggers": ["\\bstudents?\\b", "\\beducation", "\\buniversit", "\\bschool"]},
+    {"id": "privacy", "name": "Right to privacy", "articles": "ICCPR art 17; CRPD art 22", "triggers": ["\\binformation\\b", "\\bdata\\b", "\\bdisclos", "\\brecords?\\b", "\\bverif", "\\bpayroll\\b", "\\bregister\\b", "\\bscreening\\b", "\\bassessments?\\b"]},
+    {"id": "fair_hearing", "name": "Right to a fair hearing", "articles": "ICCPR art 14(1)", "triggers": ["\\breview", "\\btribunal", "\\bcourt\\b", "\\bhearing\\b", "\\bappeal"]},
+    {"id": "effective_remedy", "name": "Right to an effective remedy", "articles": "ICCPR art 2(3)", "triggers": ["\\breview", "\\bremed", "\\bappeal", "\\bcomplaint"]},
+    {"id": "equality_non_discrimination", "name": "Rights to equality and non-discrimination", "articles": "ICCPR arts 2 and 26; ICESCR art 2(2); CERD art 5; CEDAW art 2; CRPD art 5", "triggers": ["\\bdisabilit", "\\bnationality\\b", "\\bcitizen", "\\bvisas?\\b", "\\brace\\b", "\\bsex\\b", "\\bage\\b", "\\bindigenous\\b", "\\bclass of persons\\b"]},
+    {"id": "independent_living", "name": "Right of persons with disability to live independently and be included in the community", "articles": "CRPD art 19", "triggers": ["\\bdisabilit", "\\bindependent living\\b", "\\blives? with\\b", "\\bresidents?\\b", "\\bshared\\b"]},
+    {"id": "equal_recognition_and_choice", "name": "Equal recognition before the law and respect for choice and autonomy of persons with disability", "articles": "CRPD arts 3 and 12", "triggers": ["\\bdisabilit", "\\bnominee", "\\bplan manage", "\\belect", "\\bchoice\\b", "\\bdecision-mak"]},
+    {"id": "protection_of_family", "name": "Protection of the family", "articles": "ICCPR arts 17 and 23; ICESCR art 10", "triggers": ["\\bfamily\\b", "\\bfamilies\\b", "\\bparents?\\b", "\\bspouse", "\\bpartner\\b", "\\bcarers?\\b"]},
+    {"id": "rights_of_the_child", "name": "Rights of the child, including the best interests of the child", "articles": "CRC arts 3 and 23", "triggers": ["\\bchild", "\\bminors?\\b", "\\bearly intervention\\b", "\\byoung people\\b"]},
+    {"id": "freedom_of_movement", "name": "Freedom of movement", "articles": "ICCPR art 12", "triggers": ["\\bvisas?\\b", "\\benter Australia\\b", "\\bdepart", "\\btravel\\b", "\\barrivals?\\b"]},
+    {"id": "expulsion_of_aliens", "name": "Procedural guarantees on expulsion of aliens", "articles": "ICCPR art 13", "triggers": ["\\bcancel", "\\bremoval\\b", "\\bdeport", "\\bexpel"]},
+    {"id": "presumption_of_innocence", "name": "Presumption of innocence", "articles": "ICCPR art 14(2)", "triggers": ["\\bstrict liability\\b", "\\babsolute liability\\b", "\\bevidential burden\\b", "\\boffences?\\b", "\\bcivil penalt"]},
+    {"id": "no_retrospective_criminal_law", "name": "Prohibition on retrospective criminal laws", "articles": "ICCPR art 15", "triggers": ["\\bretrospect", "\\boffences?\\b.{0,80}\\bbefore the commencement\\b"]},
+    {"id": "liberty", "name": "Right to liberty and security of person", "articles": "ICCPR art 9; CRPD art 14", "triggers": ["\\bdetain", "\\bdetention\\b", "\\bcustody\\b", "\\brestrictive practice"]},
+    {"id": "freedom_from_exploitation_and_abuse", "name": "Freedom from torture, cruel treatment, exploitation, violence and abuse", "articles": "ICCPR art 7; CAT art 16; CRPD arts 15 and 16", "triggers": ["\\brestrictive practice", "\\babuse\\b", "\\bneglect\\b", "\\bexploitation\\b", "\\bbanning orders?\\b", "\\breportable incidents?\\b", "\\bharm\\b"]}
+  ]
+}

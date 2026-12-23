@@ -1,0 +1,280 @@
+{
+  "notes_on_clauses": {
+    "Section 1": {
+      "explanation": "Gives the Act its short title, so it can be cited as the Migration Amendment Act once enacted."
+    },
+    "Section 2": {
+      "explanation": "The Act commences on {{p:commencement_date|date}}, the start of a financial year, because grant caps, the payroll match and the parent contribution are administered by financial year. A later Royal Assent moves commencement to the start of the next financial year rather than part-way through a year, and no saving is costed before commencement."
+    },
+    "Section 3": {
+      "explanation": "Gives the Schedules effect: each Schedule item amends the Migration Act or Regulations as it states."
+    },
+    "Schedule 1": {
+      "overview": "Schedule 1 removes labour market testing for the highest-paid employer nominations and replaces documentary pre-approval with an after-the-fact wage check against payroll data the employer already reports.",
+      "items": {
+        "Item 1": {
+          "explanation": "Inserts subsection 140GBA(1A). A nomination whose guaranteed annual earnings are at or above the top-tier threshold ({{p:tier1_wage_threshold_awote_multiple|x2}} AWOTE, indexed each year and rounded to {{p:wage_threshold_rounding_aud|aud0}}) is no longer subject to the labour market testing condition in section 140GBA. Nominations below the threshold keep the existing condition.",
+          "reason": "At that wage the employer's willingness to pay is itself the evidence of scarcity that advertising was meant to produce, so testing adds delay and cost without correcting a market failure (M1, M7). A published indexed threshold replaces a judgement call (D3)."
+        },
+        "Item 2": {
+          "explanation": "Changes how sponsor approval under section 140E and nomination approval under section 140GB are evidenced for top-tier nominations: instead of supplying wage documents before approval, the employer is approved on notice and the nominated salary is verified afterwards against Single Touch Payroll records. Employer touchpoints per nomination fall from {{r:inputs.assumptions.lmt_touchpoints_before.central|num}} to {{r:inputs.assumptions.lmt_touchpoints_after.central|num}}.",
+          "reason": "Notify-and-verify keeps enforcement against the actual harm (underpayment) while cutting the routine interactions with the state that every compliant employer now bears (D3, M7)."
+        }
+      }
+    },
+    "Schedule 2": {
+      "overview": "Schedule 2 reweights the permanent program toward higher-earning skilled arrivals and prices the expected public cost of contributory parent visas.",
+      "items": {
+        "Item 1": {
+          "explanation": "Uses the visa-class power in section 31 to create two statutory skilled wage tiers, a top tier at {{p:tier1_wage_threshold_awote_multiple|x2}} AWOTE and a core tier at {{p:core_wage_threshold_awote_multiple|x2}} AWOTE, in place of occupation lists as the main eligibility filter. The humanitarian program is outside the tiers and its size is unchanged.",
+          "reason": "Wages are a better and harder-to-lobby signal of a skilled worker's contribution than occupation lists drawn up by agencies under industry pressure (M2, D1); higher earners also carry a larger net fiscal surplus (M7, C1)."
+        },
+        "Item 2": {
+          "explanation": "Adds to the application requirements under section 45 an upfront contribution of {{p:parent_fiscal_contribution_aud|aud0}} for each contributory parent visa grant, set to the actuarial expected net cost of health and aged care for an entrant of that age.",
+          "reason": "Parent-visa entrants arrive after their tax-paying years, so their expected public health and aged-care cost is borne by existing residents unless it is priced; charging it upfront makes the sponsoring family face the cost (M6, M7)."
+        },
+        "Item 3": {
+          "explanation": "Makes no change to the nomination training contribution charge in section 140ZM. The item records that the package counts that charge only as Commonwealth revenue (Ledger A) and never again as an economic gain, so the per-clause figures for Schedule 2 contain no double count.",
+          "reason": "A transfer from employers to the Commonwealth is a cash receipt, not new output; counting it in both ledgers would overstate the gain (M7)."
+        }
+      }
+    },
+    "Schedule 3": {
+      "overview": "Schedule 3 is the only provision that reduces arrivals: it ties non-skilled temporary grants to the country's published capacity to house new residents.",
+      "items": {
+        "Item 1": {
+          "explanation": "Inserts section 85A. When net overseas migration over the latest {{p:capacity_trigger_window_quarters|int}} quarters exceeds published ABS net dwelling completions, the maximum number of non-skilled temporary visa grants is reduced by formula to remove the excess, and section 86 then stops further grants of those classes in the year. Skilled, family, parent and humanitarian classes are not throttled. In the modelled final year the trigger defers {{r:micro_diagnostics.clause3_throttled_persons_steady|int}} non-skilled temporary arrivals.",
+          "reason": "Arrivals above housing capacity impose unpriced congestion on existing residents while supply cannot respond in the short run (M1, M6, M8); a published formula in place of a discretionary cap under section 85 removes the room for ad hoc adjustment (D1)."
+        },
+        "Item 2": {
+          "explanation": "Places the trigger in a new section 85A rather than amending section 85, because uncommenced amendments in the Administrative and Judicial Review Legislation Amendment Act 2026 touch section 85. The two sets of amendments can then commence in either order without a textual clash.",
+          "reason": "Drafting around a pending amendment avoids a defect that would otherwise need a corrective Bill, which is a cost of legal uncertainty borne by everyone relying on the provision (D4)."
+        }
+      }
+    }
+  },
+  "human_rights": {
+    "overview": "The Bill changes who may come to Australia and on what terms. Most of the rights engaged belong to people outside Australia, to whom Australia's obligations largely do not extend, but several also engage Australian citizens and residents: employers and workers in Schedule 1, sponsoring families in Schedule 2, and residents affected by housing pressure and by fewer students and working holiday makers in Schedule 3.",
+    "schedules": {
+      "Schedule 1": {
+        "engaged": [
+          {
+            "right": "work",
+            "effect": "promotes",
+            "analysis": "Removing labour market testing for top-tier nominations shortens hiring for well-paid skilled roles. Resident workers keep their protection: below the threshold testing continues, and at the threshold the guaranteed wage is far above the market rate for the roles that testing was designed to protect, so the risk of undercutting resident workers is low."
+          },
+          {
+            "right": "privacy",
+            "effect": "limits",
+            "analysis": "Verifying the nominated salary against Single Touch Payroll means the Department uses payroll records about the nominee that were reported to the tax office for a different purpose. That is a new use of personal information about identifiable workers and engages the right to privacy.",
+            "legitimate_objective": "Ensuring that a nomination exempted from labour market testing actually pays the guaranteed wage, which protects both the nominee from exploitation and resident workers from undercutting.",
+            "rational_connection": "Payroll data show the wage actually paid, so matching it against the nominated salary is a direct test of the condition the exemption depends on.",
+            "proportionality": "Only the earnings of the nominated worker for the nominated position are matched, only for exempt nominations, and the data are already held by a Commonwealth agency under existing secrecy rules, so no new collection occurs.",
+            "less_restrictive_alternatives": "Self-declared payslips were considered but would restore the documentary step the reform removes and are easier to falsify than reported payroll."
+          }
+        ],
+        "not_engaged": [
+          {
+            "right": "protection_of_family",
+            "reason": "The schedule changes only employer sponsorship and nomination steps for skilled workers; the reference to family sponsors comes from the heading of section 140E, whose family-sponsor provisions are untouched."
+          }
+        ]
+      },
+      "Schedule 2": {
+        "engaged": [
+          {
+            "right": "protection_of_family",
+            "effect": "limits",
+            "analysis": "The contribution makes it more expensive for Australian residents to bring an aged parent to live with them, and some families will be unable to pay. Protection of the family under ICCPR art 23 is engaged for the resident sponsor, even though the parent abroad is outside Australia's jurisdiction.",
+            "legitimate_objective": "Ensuring that the expected net public cost of health and aged care for parents who arrive after their working lives is met by the sponsoring family rather than by other residents.",
+            "rational_connection": "The contribution is set to the actuarial expected net cost for an entrant of that age, so the charge tracks the cost it is meant to recover rather than acting as a general deterrent.",
+            "proportionality": "Family reunion remains available to any family able to meet the cost; partner and child migration and the humanitarian program are untouched, and the contributory stream already charges a large second instalment, so the change is one of degree.",
+            "less_restrictive_alternatives": "A means-tested contribution or an instalment loan would reduce the burden on lower-income sponsors; either can be added as a severable compensation module, and its fiscal cost would be reported in the module ledger."
+          },
+          {
+            "right": "equality_non_discrimination",
+            "effect": "limits",
+            "analysis": "Selecting skilled entrants by wage tier and charging parents by age treat applicants differently by earnings and age. Distinctions by nationality and visa status in migration law are generally permissible, but differential treatment by age is a ground that must be justified.",
+            "legitimate_objective": "Admitting entrants whose expected tax contributions exceed the public services they use, so that migration raises income per existing resident.",
+            "rational_connection": "Earnings and age are the two strongest predictors of an entrant's lifetime net fiscal contribution, so classing by them serves the fiscal aim directly.",
+            "proportionality": "The criteria are published, objective and applied equally to every applicant regardless of race, sex or country of origin, and no one already in Australia loses a visa or status.",
+            "less_restrictive_alternatives": "Keeping occupation lists would avoid an explicit wage line but would leave selection to agency judgement that the diagnosis shows is captured by industry lobbying, which is less transparent and no less exclusionary."
+          }
+        ],
+        "not_engaged": [
+          {
+            "right": "health",
+            "reason": "Access to health care for anyone in Australia is unchanged; the contribution prices expected public cost at entry but does not limit services once a parent is resident."
+          },
+          {
+            "right": "work",
+            "reason": "Resident workers' conditions are untouched; the tiers set eligibility thresholds for prospective entrants abroad, to whom the right to work in Australia is not owed."
+          },
+          {
+            "right": "education",
+            "reason": "Student visas and education providers are not affected by Schedule 2; the trigger in Schedule 3 is where student arrivals change."
+          },
+          {
+            "right": "freedom_of_movement",
+            "reason": "ICCPR art 12 protects movement within, and leaving, a country; it does not give non-citizens a right to enter Australia, which is all Schedule 2 regulates."
+          }
+        ]
+      },
+      "Schedule 3": {
+        "engaged": [
+          {
+            "right": "adequate_standard_of_living",
+            "effect": "promotes",
+            "analysis": "Holding arrivals to dwelling capacity reduces upward pressure on rents and the crowding that falls hardest on low-income renters already in Australia, which supports the right to adequate housing for residents."
+          },
+          {
+            "right": "education",
+            "effect": "limits",
+            "analysis": "In years when the trigger binds, fewer international student visas are granted. Students abroad are outside Australia's jurisdiction, but resident education providers lose fee income that funds places and services for domestic students, so the right to education of residents is engaged indirectly.",
+            "legitimate_objective": "Preventing population growth from outrunning housing supply, which imposes congestion costs on existing residents that no one prices.",
+            "rational_connection": "Non-skilled temporary arrivals, including students, are the stream that can be adjusted within a year, so throttling it is what brings arrivals back to capacity.",
+            "proportionality": "The throttle removes only the excess over published capacity and lapses as soon as completions catch up; students already in Australia keep their visas.",
+            "less_restrictive_alternatives": "Exempting students and throttling only working holiday makers was considered; it would require a deeper cut to a smaller stream and leave most of the excess, so it is less effective rather than less restrictive."
+          },
+          {
+            "right": "work",
+            "effect": "limits",
+            "analysis": "Employers in hospitality, farming and care that depend on working holiday makers and students face fewer available workers in binding years, which may reduce hours or employment for some resident workers in complementary roles.",
+            "legitimate_objective": "The same housing-capacity aim: limiting congestion costs borne by existing residents when arrivals exceed dwelling completions.",
+            "rational_connection": "Temporary workers occupy housing in the same constrained urban markets, so reducing their arrivals relieves the pressure the trigger targets.",
+            "proportionality": "Skilled and family streams continue, and Schedule 2 adds skilled arrivals, so labour supply shifts toward higher-wage work rather than falling overall.",
+            "less_restrictive_alternatives": "A regional exemption for farm work would protect those employers at some cost to the trigger's effect, and could be drafted as a severable module with its GNI cost reported."
+          }
+        ],
+        "not_engaged": [
+          {
+            "right": "health",
+            "reason": "No health service or entitlement changes; the term appears only in the model's description of fiscal costs of temporary entrants."
+          },
+          {
+            "right": "equality_non_discrimination",
+            "reason": "The trigger applies to visa classes by stream, not to any person's race, sex, religion or national origin, and is the same for applicants from every country."
+          },
+          {
+            "right": "protection_of_family",
+            "reason": "Family and partner visas are expressly excluded from the throttle, and section 87 continues to allow grants to spouses and dependent children of residents."
+          },
+          {
+            "right": "freedom_of_movement",
+            "reason": "Non-citizens abroad have no Covenant right to enter Australia; residents' movement within and out of Australia is unaffected."
+          }
+        ]
+      }
+    },
+    "conclusion": "compatible_with_justified_limits",
+    "conclusion_reasoning": "Each limitation falls mainly on people outside Australia or on resident businesses, pursues an aim tied to the incomes and housing of existing residents, and goes no further than its formula requires: payroll matching only for exempt nominations, a contribution set to expected cost, and a throttle that ends when housing supply catches up."
+  },
+  "scrutiny": {
+    "issues": {
+      "automated_decisions": [
+        {
+          "units": [
+            "Schedule 1"
+          ],
+          "response": "Wage verification is a data match, not a decision: a mismatch starts the existing compliance process under the sponsorship obligations, where an officer decides and the sponsor can respond before any sanction."
+        },
+        {
+          "units": [
+            "Schedule 3"
+          ],
+          "response": "The cap is calculated by formula from two published ABS series, so no officer exercises discretion over its size; the calculation and its inputs must be published so anyone can check it, which is more transparent than a ministerial determination under section 85."
+        }
+      ],
+      "privacy_and_information": [
+        {
+          "units": [
+            "Schedule 1"
+          ],
+          "response": "Payroll data reported to the tax office are matched only for exempt nominations and only for the nominee's earnings in the nominated role; disclosure is authorised by the item and remains subject to existing taxation secrecy provisions."
+        }
+      ],
+      "delegated_legislation": [
+        {
+          "units": [
+            "Schedule 2"
+          ],
+          "response": "The contribution amount is set in the Bill and indexed; the regulations prescribe only how it is paid and refunded, which is administrative detail suited to disallowable regulations."
+        }
+      ],
+      "review_rights": [
+        {
+          "units": [
+            "Schedule 2"
+          ],
+          "response": "A visa refused because the contribution is unpaid is refused under the existing criteria, so the existing review pathway applies unchanged; the Bill adds no new non-reviewable decision."
+        },
+        {
+          "units": [
+            "Schedule 3"
+          ],
+          "response": "When the formula cap is reached, section 86 stops further grants in the year and sections 88 and 89 provide that this is neither a refusal nor a failure to decide. There is therefore no individual decision to review; the applicant's application stays on hand for the next year."
+        }
+      ],
+      "fees_and_charges": [
+        {
+          "units": [
+            "Schedule 2"
+          ],
+          "response": "The parent contribution is a charge set by the Bill itself, not by regulation, and is calculated to recover an expected public cost; it should be imposed by a separate charges Act if drafting counsel advises that it is a tax for section 55 of the Constitution."
+        }
+      ],
+      "parliamentary_oversight": [
+        {
+          "units": [
+            "Schedule 3"
+          ],
+          "response": "The trigger relies on ABS series as published from time to time, an incorporation by reference of material outside Parliament's control. The series are produced by an independent statutory agency under its own Act, and section 85A names them precisely, so the risk of manipulation is low."
+        }
+      ]
+    },
+    "review_rights": {
+      "Bill sections": {
+        "no_decision_reason": "The short title, commencement and Schedules provisions create no power and no decision about any person; commencement is fixed by date, not by Proclamation or ministerial choice."
+      },
+      "Schedule 1": {
+        "decisions": [
+          {
+            "decision": "Approval of a top-tier nomination without labour market testing",
+            "review": "merits_review",
+            "justification": "A refusal to approve a nomination remains a reviewable migration decision under Part 5 to the same extent as now; the item removes an evidentiary step, not a review right."
+          }
+        ]
+      },
+      "Schedule 2": {
+        "decisions": [
+          {
+            "decision": "Refusal of a contributory parent visa for non-payment of the contribution",
+            "review": "merits_review",
+            "justification": "Refusal for failing a criterion is reviewed on the same basis as any other refusal of that visa; non-payment is an objective fact, so review will rarely change the outcome but remains available."
+          }
+        ]
+      },
+      "Schedule 3": {
+        "decisions": [
+          {
+            "decision": "Application of the formula cap to a non-skilled temporary visa application",
+            "review": "no_review",
+            "justification": "There is no individual decision: once the published cap is reached, section 86 bars further grants for the year, and sections 88 and 89 keep the application on hand without refusal. The applicant loses only time, not the application, and the cap itself is computed from published data anyone can check, so merits review would have nothing to correct."
+          }
+        ]
+      }
+    }
+  },
+  "delivery_path": {
+    "dispositions": {},
+    "other_intergovernmental_dependencies": [
+      {
+        "units": [
+          "Schedule 3"
+        ],
+        "dependency": "The trigger's capacity measure is dwelling completions, which depend on State and Territory planning and land release.",
+        "treatment": "No agreement is needed for the Commonwealth to apply the formula, but States that approve more housing raise the cap automatically; the formula therefore gives States a migration dividend for supply without any intergovernmental agreement."
+      }
+    ]
+  }
+}

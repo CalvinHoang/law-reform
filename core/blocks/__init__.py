@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 from core.band import Band
 
-VALID_SOURCE_TYPES = {"sourced", "convention", "assumption", "derived"}
+VALID_SOURCE_TYPES = {"sourced", "convention", "assumption", "derived", "policy"}
 CORE_HORIZON_YEARS = 10
 CORE_DISCOUNT_RATES = (0.03, 0.07, 0.10)  # OIA real 3% / 7% / 10%
 CORE_MC_DRAWS = 2000
