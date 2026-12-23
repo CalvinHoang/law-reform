@@ -1,0 +1,11 @@
+{
+  "idea_id": "repeal_part_ivd_consumer_data_right",
+  "provision": "Competition and Consumer Act 2010 (Cth) Part IVD",
+  "step": "delete",
+  "mechanism": "Repeal Part IVD (Consumer Data Right) in full, terminating statutory mandates forcing banks, energy retailers, and designated sectors to build and maintain bespoke accredited-data-recipient APIs, Data Standards Body schemas, and dual ACCC/OAIC compliance regimes. Allow voluntary open-API ecosystems and market-driven OAuth standards to evolve under general privacy and contract law.",
+  "second_order_channel": "Frees large pools of scarce software engineering, cybersecurity, and compliance talent across banking, energy, and fintech from low-uptake statutory API mandates toward productive product engineering and AI deployment, and removes a legislative template for state-mandated technical standards across additional sectors.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 1.8,
+  "gni_high_b": 7.5,
+  "biggest_uncertainty": "Whether private API and OAuth initiatives would sustain competitive switching pressure in retail banking and energy without a statutory data-portability mandate."
+}

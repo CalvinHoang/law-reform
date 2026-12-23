@@ -1,0 +1,11 @@
+{
+  "idea_id": "repeal_part_viia_prices_surveillance",
+  "provision": "Competition and Consumer Act 2010 (Cth) Part VIIA",
+  "step": "delete",
+  "mechanism": "Repeal Part VIIA (Prices Surveillance), abolishing Ministerial price notifications, statutory price inquiries, and ongoing ACCC price monitoring regimes across airports, fuel, stevedoring, groceries, childcare, and airlines, ending compulsory non-antitrust data-production demands and shadow price controls.",
+  "second_order_channel": "Removes the implicit threat of political price regulation that induces strategic under-investment in capital-intensive logistics and infrastructure sectors, and redirects executive and economist time from perpetual ACCC inquiry submissions toward operational throughput and capacity expansion.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 0.6,
+  "gni_high_b": 3.2,
+  "biggest_uncertainty": "Whether public price-monitoring reports materially deter monopolistic pricing at privatised airports and container terminals in the absence of formal price caps."
+}

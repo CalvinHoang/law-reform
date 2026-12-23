@@ -1,0 +1,11 @@
+{
+  "idea_id": "repeal_resale_price_maintenance_and_exclusive_dealing_per_se",
+  "provision": "Competition and Consumer Act 2010 (Cth) ss 47, 48, 96-100",
+  "step": "delete",
+  "mechanism": "Repeal the per se prohibition on Resale Price Maintenance (s 48 and Part VIII) and the bespoke exclusive dealing and third-line forcing notification regime (s 47), replacing them with a general rule-of-reason presumption of legality for all vertical distribution restraints unless part of an explicit horizontal cartel.",
+  "second_order_channel": "Eliminates an archaic per se ban that penalises brand investment, pre-sale retail service quality, and omnichannel logistics coordination, removes thousands of wasted legal compliance hours and ACCC notifications, and encourages global consumer-brand and tech manufacturers to invest in full-service Australian distribution.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 0.8,
+  "gni_high_b": 4.5,
+  "biggest_uncertainty": "Extent to which vertical resale price maintenance could be used as a facilitating mechanism for covert horizontal price-fixing among retailers in concentrated local markets."
+}

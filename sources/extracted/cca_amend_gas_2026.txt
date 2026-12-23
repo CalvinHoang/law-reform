@@ -1,0 +1,557 @@
+Domestic Gas Reservation (Consequential Amendments) Act 2026
+No. 121, 2026
+An Act to deal with consequential matters arising from the enactment of the Domestic Gas Reservation Act 2026, and for other purposes
+  
+  
+Contents
+1Short title1
+2Commencement2
+3Schedules3
+Schedule 1—Amendment of the Competition and Consumer Act 20104
+Competition and Consumer Act 20104
+Schedule 2—Amendment of the Gas Market Code9
+Part 1—Domestic gas reservation scheme9
+Competition and Consumer (Gas Market Code) Regulations 20239
+Part 2—Other amendments25
+Competition and Consumer (Gas Market Code) Regulations 202325
+Schedule 3—Amendment of the Customs (Prohibited Exports) Regulations 1958 etc.33
+Part 1—Main amendments33
+Customs (Prohibited Exports) Regulations 195833
+Part 2—Consequential amendments34
+Competition and Consumer (Gas Market Code) Regulations 202334
+Domestic Gas Reservation (Consequential Amendments) Act 2026
+No. 121, 2026
+An Act to deal with consequential matters arising from the enactment of the Domestic Gas Reservation Act 2026, and for other purposes
+[Assented to 2 December 2026]
+The Parliament of Australia enacts:
+1  Short title
+This Act is the Domestic Gas Reservation (Consequential Amendments) Act 2026.
+2  Commencement
+(1)Each provision of this Act specified in column 1 of the table commences, or is taken to have commenced, in accordance with column 2 of the table. Any other statement in column 2 has effect according to its terms.
+Commencement information
+Column 1
+Column 2
+Column 3
+Provisions
+Commencement
+Date/Details
+1.  Sections 1 to 3 and anything in this Act not elsewhere covered by this table
+The day this Act receives the Royal Assent.
+2 December 2026
+2.  Schedule 1
+At the same time as sections 3 to 110 of the Domestic Gas Reservation Act 2026 commence.
+However, the provisions do not commence at all if those sections do not commence.
+3.  Schedule 2, Part 1
+At the same time as sections 3 to 110 of the Domestic Gas Reservation Act 2026 commence.
+However, the provisions do not commence at all if those sections do not commence.
+4.  Schedule 2, Part 2
+1 July 2027.
+1 July 2027
+5.  Schedule 3
+1 January 2028.
+1 January 2028
+Note:This table relates only to the provisions of this Act as originally enacted. It will not be amended to deal with any later amendments of this Act.
+(2)Any information in column 3 of the table is not part of this Act. Information may be inserted in this column, or information in it may be edited, in any published version of this Act.
+3  Schedules
+Legislation that is specified in a Schedule to this Act is amended or repealed as set out in the applicable items in the Schedule concerned, and any other item in a Schedule to this Act has effect according to its terms.
+Note:The provisions of a legislative instrument amended or inserted by this Act, and any other provisions of that instrument, may be amended or repealed by a person who is currently authorised under the enabling legislation for the instrument to make instruments of the same kind (see subsection 13(5) of the Legislation Act 2003).
+Schedule 1—Amendment of the Competition and Consumer Act 2010
+  
+Competition and Consumer Act 2010
+1  Subsection 44AH(1) (note)
+Omit “Note”, substitute “Note 1”.
+2  At the end of subsection 44AH(1)
+Add:
+Note 2:The AER has functions under the Domestic Gas Reservation Act 2026: see section 67 of that Act.
+3  At the end of subsection 44AAF(2)
+Add:
+Note:Subsection 79(1) of the Domestic Gas Reservation Act 2026 permits the AER to disclose information to various entities if the AER is satisfied that the information will enable or assist the entity to perform the entity’s functions or exercise the entity’s powers.
+4  Section 53B
+Insert:
+domestic gas market has the same meaning as in the Domestic Gas Reservation Act 2026.
+Energy Minister means the Minister administering the Australian Energy Market Act 2004.
+natural gas has the same meaning as in the Domestic Gas Reservation Act 2026.
+regulated period has the same meaning as in the Domestic Gas Reservation Act 2026.
+5  Subsection 53L(1)
+After “this Act”, insert “, or the Domestic Gas Reservation Act 2026,”.
+6  At the end of Subdivision B of Division 2 of Part IVBB
+Add:
+53WA  Gas production baselines and additional gas
+Gas production baselines
+(1)A gas market code may include rules for and in relation to the Australian Energy Regulator:
+(a)making determinations of gas production baselines for persons carrying on a business of producing natural gas; and
+(b)varying or revoking those determinations.
+(2)Without limiting subsection (1), those rules may make provision for and in relation to one or more of the following:
+(a)the Australian Energy Regulator making a determination, or varying a determination, on the Regulator’s own initiative or on application by a person carrying on a business of producing natural gas;
+(b)the Australian Energy Regulator revoking a determination on application by the person who has the gas production baseline;
+(c)the Australian Energy Regulator specifying in a determination the domestic gas market, and the one or more regulated periods, to which the determination applies;
+(d)the Australian Energy Regulator determining that a gas production baseline, or a varied gas production baseline, for a person is zero.
+Additional gas in excess of gas production baseline
+(3)A gas market code may provide that natural gas, produced by a person in a domestic gas market and in a regulated period in excess of a gas production baseline (including as varied) that the person has for that market and for that period, is additional gas.
+Note:Licence holders under the Domestic Gas Reservation Act 2026 are required to meet a domestic supply obligation. One way of meeting this obligation is for there to be DSO supplies of natural gas in a domestic gas market during a regulated period that is additional gas for that market and that period.
+Additional gas approved by Australian Energy Regulator
+(4)A gas market code may include rules for and in relation to the Australian Energy Regulator approving quantities of natural gas as additional gas for a domestic gas market and for a regulated period.
+Note:Licence holders under the Domestic Gas Reservation Act 2026 are required to meet a domestic supply obligation. One way of meeting this obligation is for there to be DSO supplies of natural gas in a domestic gas market during a regulated period that is additional gas for that market and that period.
+(5)Without limiting subsection (4), those rules may make provision for and in relation to either or both of the following:
+(a)the granting of approvals on application by gas market participants;
+(b)the circumstances or requirements (or both) that must be met for natural gas, produced by a person in a domestic gas market and in a regulated period equal to or below a gas production baseline (including as varied) that the person has for that market and for that period, to be approved as additional gas.
+Other additional gas
+(6)The Energy Minister may, by legislative instrument, determine that quantities of natural gas are additional gas for a domestic gas market and for a regulated period in the circumstances specified in the instrument.
+Note:Licence holders under the Domestic Gas Reservation Act 2026 are required to meet a domestic supply obligation. One way of meeting this obligation is for there to be DSO supplies of natural gas in a domestic gas market during a regulated period that is additional gas for that market and that period.
+(7)The Energy Minister must not make the instrument unless:
+(a)the Minister administering the Domestic Gas Reservation Act 2026 has agreed to the contents of the instrument; and
+(b)the Energy Minister has consulted with the Minister administering the Income Tax Assessment Act 1997, and the Minister administering the Industry Research and Development Act 1986, on the contents of the instrument.
+(8)Subsection (7) does not limit section 17 of the Legislation Act 2003 (rulemakers should consult before making legislative instruments).
+Other rules
+(9)A gas market code may make provision for and in relation to one or more of the following:
+(a)the form of applications covered by this section;
+(b)the obtaining of further information or documents by the Australian Energy Regulator in relation to those applications;
+(c)the Australian Energy Regulator making decisions on those applications, including the criteria for making those decisions;
+(d)for approvals covered by subsection (4):
+(i)making approvals subject to conditions (including conditions imposed by the Australian Energy Regulator); and
+(ii)varying or revoking those conditions; and
+(iii)the varying or revoking of those approvals;
+(e)the giving of notice of decisions by the Australian Energy Regulator;
+(f)the review of decisions of the Australian Energy Regulator;
+(g)the creation of civil penalties in relation to the matters covered by this section.
+Evidencing additional gas
+(10)A gas market code may make provision for and in relation to certificates evidencing quantities of natural gas that are additional gas for a domestic gas market and for a regulated period.
+No limit on other rules
+(11)Subsections (9) and (10) do not limit subsections (1) and (4).
+Instruments that are not legislative instruments
+(12)The following instruments made by the Australian Energy Regulator under a gas market code are not legislative instruments:
+(a)a determination of a person’s gas production baseline;
+(b)an approval of a quantity of natural gas as additional gas for a domestic gas market and for a regulated period.
+53WB  AER’s and Energy Minister’s powers relating to Domestic Gas Reservation Act 2026
+A provision of a gas market code, to the extent the provision is made for the purposes of section 53WA, or of a provision of the Domestic Gas Reservation Act 2026, may make provision in relation to a matter by conferring a power on the Australian Energy Regulator or the Energy Minister to make:
+(a)a legislative instrument; or
+(b)a notifiable instrument; or
+(c)an instrument or decision of administrative character.
+7  At the end of section 172
+Add:
+When agreement of Ministers required
+(4)Before a Minister (the recommending Minister) recommends the making of regulations under this section, if one or more provisions (the relevant provisions) of the proposed regulations are to be made for the purposes of section 53WA, or of a provision of the Domestic Gas Reservation Act 2026, the recommending Minister must be satisfied that:
+(a)if the recommending Minister is not the Minister administering that Act—the Minister administering that Act has agreed to the relevant provisions; and
+(b)if the recommending Minister is not the Energy Minister (within the meaning of Part IVBB)—the Energy Minister has agreed to the relevant provisions.
+(5)A failure to comply with subsection (4) does not affect the validity of the regulations.
+Schedule 2—Amendment of the Gas Market Code
+Part 1—Domestic gas reservation scheme
+Competition and Consumer (Gas Market Code) Regulations 2023
+1  Subsection 4(1)
+Insert:
+additional gas has the same meaning as in the Domestic Gas Reservation Act 2026.
+domestic gas market has the same meaning as in the Domestic Gas Reservation Act 2026.
+facilitated market has the same meaning as in the Domestic Gas Reservation Act 2026.
+gas market participant has the same meaning as in Part IVBB of the Act.
+gas production baseline means a gas production baseline determined under section 57F.
+gas production baseline determination means a determination under subsection 57F(5) (including as varied).
+licence holder has the same meaning as in the Domestic Gas Reservation Act 2026.
+natural gas has the same meaning as in the Domestic Gas Reservation Act 2026.
+own gas has the same meaning as in the Domestic Gas Reservation Act 2026.
+regulated period has the same meaning as in the Domestic Gas Reservation Act 2026.
+Regulator means the Australian Energy Regulator.
+related body corporate has the same meaning as in the Corporations Act 2001.
+2  At the end of subsection 9(1)
+Add:
+Note:The Domestic Gas Reservation Act 2026 deals with the geographical application of Part 7A of this instrument: see sections 6 and 7 of that Act.
+3  At the end of subsection 42(1)
+Add:
+; (f)AEMO;
+(g)the Regulator.
+4  At the end of subsection 42(2)
+Add:
+; (d)the purpose of the performance of functions, or the exercise of powers, under a domestic gas reservation law as defined in the Domestic Gas Reservation Act 2026;
+(e)the purpose of the performance of functions, or the exercise of powers, under the National Gas Law;
+(f)the purpose of the performance of functions, or the exercise of powers, under any Rules or other instruments, as in force from time to time, made or having effect under the National Gas Law.
+5  After Part 7
+Insert:
+Part 7A—Domestic gas reservation scheme
+Division 1—Flexibility requirements
+57A  When a licence holder meets the flexibility requirements
+(1)For the purposes of subsection 20(2) of the Domestic Gas Reservation Act 2026, the circumstances are the circumstances in subsection (2), (3) or (4) of this section.
+Note:Subsection 20(2) of the Domestic Gas Reservation Act 2026 provides that a licence holder meets the flexibility requirements in relation to a quantity of natural gas and a regulated period if the circumstances prescribed by a gas market code for the purposes of that subsection apply in relation to the quantity and the period.
+Best endeavours to sell uncontracted regulated gas
+(2)The circumstances are that:
+(a)the quantity of natural gas is a quantity of the licence holder’s own gas or additional gas; and
+(b)the quantity is uncontracted regulated gas; and
+(c)at or before the time specified in an instrument under this section for the purposes of this paragraph, the licence holder, or another body corporate acting on behalf of the licence holder, published a notice on its website stating that the quantity was available for purchase during the period; and
+(d)at or before the time specified in an instrument under this section for the purposes of this paragraph, the licence holder, or another body corporate acting on behalf of the licence holder:
+(i)issued one or more gas EOIs on domestically competitive terms on its website in relation to the quantity; and
+(ii)if there are one or more facilitated markets in the relevant domestic gas market—advertised the quantity on domestically competitive terms through one or more of those facilitated markets; and
+(e)the following apply:
+(i)the licence holder meets the requirements (if any) specified in an instrument under this section for the purposes of this subparagraph in relation to the issue of those gas EOIs;
+(ii)if there are one or more facilitated markets in the relevant domestic gas market—the licence holder meets the requirements (if any) specified in an instrument under this section for the purposes of this subparagraph in relation to the licence holder’s participation in those facilitated markets; and
+(f)if the licence holder, or another body corporate acting on behalf of the licence holder, negotiated during the period with another person about a proposed supply of the quantity during the period—the licence holder or other body corporate (as applicable) complied with section 30 (good faith—dealing in relation to negotiations) in relation to those negotiations; and
+(g)if the licence holder, or another body corporate acting on behalf of the licence holder, received an offer that was reasonable, and was made in reasonable circumstances, during the period to acquire the quantity—the licence holder or other body corporate (as applicable) did not refuse the offer.
+Note:Subsections (5) and (6) deal with the Regulator making instruments under this section.
+(2A)The fact that the licence holder, or another body corporate acting on behalf of the licence holder, did not receive an offer of a kind referred to in paragraph (2)(g) to acquire the quantity during the period does not imply that:
+(a)for the purposes of subparagraph (2)(d)(i)—a gas EOI issued by the licence holder, or other body corporate, on its website in relation to the quantity was not issued on domestically competitive terms; or
+(b)for the purposes of subparagraph (2)(d)(ii)—the advertising of the quantity by the licence holder, or other body corporate, through a facilitated market was not on domestically competitive terms.
+Call option not exercised during regulated period
+(3)The circumstances are that:
+(a)the quantity of natural gas is a quantity of the licence holder’s own gas or additional gas; and
+(b)at a time during the period, the licence holder, or another body corporate acting on behalf of the licence holder, had an agreement to supply the quantity to another body corporate (the buyer); and
+(c)the buyer is not a related body corporate of the licence holder; and
+(d)the agreement included a call option which, if exercised, would have required the licence holder or other body corporate (as applicable) to supply the quantity to the buyer during the period; and
+(e)as a result of the buyer not exercising the call option in relation to the quantity during the period, the licence holder or other body corporate (as applicable) had not supplied the quantity to the buyer by the time specified in an instrument under this section for the purposes of this paragraph; and
+(f)the requirements (if any) specified in an instrument under this section for the purposes of this paragraph are met.
+Note:Subsections (5) and (6) deal with the Regulator making instruments under this section.
+Nonsupply of contracted gas due to exceptional circumstances
+(4)The circumstances are that:
+(a)the quantity of natural gas is a quantity of the licence holder’s own gas or additional gas; and
+(b)at a time during the period, the licence holder, or another body corporate acting on behalf of the licence holder, had an agreement to supply the quantity to another body corporate (the buyer); and
+(c)the buyer is not a related body corporate of the licence holder; and
+(d)the licence holder or other body corporate (as applicable) was prevented from supplying the quantity to the buyer by the time specified in an instrument under this section for the purposes of this paragraph, due to circumstances that were:
+(i)not reasonably foreseeable; and
+(ii)outside of the control of the licence holder or other body corporate.
+Note:Subsections (5) and (6) deal with the Regulator making instruments under this section.
+Example:A licence holder is prevented from supplying the quantity to the buyer due to a natural disaster, or unexpected maintenance, resulting in the pipeline over which the quantity is to be delivered being disrupted.
+Legislative instruments
+(5)The Regulator must, by legislative instrument, make a determination specifying the following:
+(a)a time for the purposes of paragraph (2)(c);
+(b)a time for the purposes of paragraph (2)(d);
+(c)a time for the purposes of paragraph (3)(e);
+(d)a time for the purposes of paragraph (4)(d).
+(6)The Regulator may, by legislative instrument, make a determination specifying one or more of the following:
+(a)circumstances in which the doing of the following by a licence holder, or a body corporate acting on behalf of a licence holder, in relation to a quantity of natural gas is taken to be on domestically competitive terms for the purposes of paragraph (2)(d):
+(i)issuing one or more gas EOIs;
+(ii)advertising the quantity through a facilitated market;
+(b)requirements for the purposes of subparagraph (2)(e)(i);
+(c)requirements for the purposes of subparagraph (2)(e)(ii);
+(d)circumstances in which an offer is reasonable for the purposes of paragraph (2)(g);
+(e)circumstances in which the making of an offer is reasonable for the purposes of paragraph (2)(g);
+(f)requirements for the purposes of paragraph (3)(f).
+(7)Paragraph (6)(a) does not limit paragraph (2)(d).
+(8)Paragraphs (6)(d) and (e) do not limit paragraph (2)(g).
+(9)The matters covered by subsections (5) and (6) may be included in the same instrument.
+Division 2—Target aggregate supply of natural gas and demand calibration
+57B  Target aggregate supply of natural gas—forecasts
+(1)For the purposes of subsection 24(4) of the Domestic Gas Reservation Act 2026, the method is the method determined under subsection (2) of this section.
+(2)For the purposes of subsection (1), the Regulator must, by legislative instrument, determine a method, which:
+(a)must provide that the Regulator must, in working out the forecasts for a domestic gas market for a regulated period, have regard to whichever of the following the Regulator considers most relevant to the market:
+(i)the latest edition of the Gas Statement of Opportunities published by AEMO;
+(ii)the latest edition of the Western Australian Gas Statement of Opportunities published by AEMO; and
+(b)must include the factors (if any) determined by the Energy Minister under subsection (3) of this section.
+Note:The Gas Statement of Opportunities and the Western Australian Gas Statement of Opportunities are annual reports published by AEMO on its website (https://www.aemo.com.au).
+Energy Minister may make legislative instrument
+(3)The Energy Minister may, by legislative instrument, make a determination specifying factors for the purposes of paragraph (2)(b).
+(4)The Energy Minister must not make the instrument unless:
+(a)the Minister administering the Domestic Gas Reservation Act 2026 has agreed to the contents of the instrument; and
+(b)the Energy Minister has consulted with the Minister administering the Income Tax Assessment Act 1997, and the Minister administering the Industry Research and Development Act 1986, on the contents of the instrument.
+(5)Subsection (4) does not limit section 17 of the Legislation Act 2003 (rulemakers should consult before making legislative instruments).
+No limit on Regulator’s determination
+(6)Nothing in this section limits:
+(a)the factors on which the method referred to in subsection (1) may be based; or
+(b)the kinds of forecasts that the method may allow, or require, the Regulator to have regard to; or
+(c)the matters the Regulator may have regard to in determining the method.
+57C  Demand calibrated quantity—method
+(1)For the purposes of subsection 25(5) of the Domestic Gas Reservation Act 2026, the method is the method determined by the Regulator under subsection (2) of this section.
+(2)For the purposes of subsection (1), the Regulator must, by legislative instrument, determine a method, which must, in addition to including the factors referred to in paragraphs 25(6)(a) and (b) of that Act, include the factors (if any) specified in an instrument under subsection (4) of this section for the purposes of this subsection.
+(3)The Regulator must, in determining the method, have regard to the matters (if any) specified in an instrument under subsection (4) for the purposes of this subsection.
+Energy Minister may make legislative instrument
+(4)The Energy Minister may, by legislative instrument, make a determination specifying:
+(a)one or more factors for the purposes of subsection (2); or
+(b)one or more matters for the purposes of subsection (3).
+(5)The Energy Minister must not make the instrument unless:
+(a)the Minister administering the Domestic Gas Reservation Act 2026 has agreed to the contents of the instrument; and
+(b)the Energy Minister has consulted with the Minister administering the Income Tax Assessment Act 1997, and the Minister administering the Industry Research and Development Act 1986, on the contents of the instrument.
+(6)Subsection (5) does not limit section 17 of the Legislation Act 2003 (rulemakers should consult before making legislative instruments).
+No limit on Regulator’s determination
+(7)Nothing in this section limits:
+(a)the factors on which the method referred to in subsection (1) may be based; or
+(b)the kinds of forecasts that the method may allow, or require, the Regulator to have regard to; or
+(c)the matters the Regulator may have regard to in determining the method.
+57D  Regulator must work out and publish estimates
+(1)For the purposes of subparagraph 25(9)(b)(ii) of the Domestic Gas Reservation Act 2026, the Regulator must, by the 30 June before a regulated period (the first period), work out, in accordance with subsection (3) of this section, written estimates of a quantity of natural gas for a licence holder for a domestic gas market for each of the next 4 regulated periods following the first period.
+Exception
+(2)Subsection (1) does not apply in relation to the first period if:
+(a)subsection 25(1) of the Domestic Gas Reservation Act 2026 does not apply in relation to the domestic gas market for the first period because of subsection 25(2) of that Act; or
+(b)subsection 25(1) of the Domestic Gas Reservation Act 2026 does not apply in relation to the licence holder for the domestic gas market for the first period because of subsection 25(3) of that Act.
+How to work out estimates
+(3)The Regulator must work out the estimates under subsection (1) by applying the method referred to in subsection 57C(1) (demand calibrated quantity—method) in relation to the 4 regulated periods.
+Notifying licence holder of estimates
+(4)The Regulator must notify the licence holder of the estimates.
+Publication of estimates
+(5)For the purposes of subparagraph 25(9)(b)(iii) of the Domestic Gas Reservation Act 2026, the Regulator must publish the estimates on the Regulator’s website within 1 business day after the day the Regulator notifies the licence holder of the estimates.
+Division 3—Gas production baselines
+57E  Scope of Division
+This Division is made for the purposes of section 53WA of the Act.
+57F  Gas production baselines
+Application for gas production baseline
+(1)A person carrying on a business of producing natural gas may apply to the Regulator for a gas production baseline.
+(2)An application must:
+(a)be in a form approved in writing by the Regulator; and
+(b)include the information required by the form; and
+(c)be accompanied by any documents required by the form.
+(3)The Regulator must publish the form on its website.
+Request for further information or documents
+(4)The Regulator may, by notice in writing, request the person to provide the Regulator with further information or documents specified in the notice.
+Regulator’s decision on application
+(5)The Regulator must, in writing and before the end of the period of 60 days beginning on the day the Regulator received the application, make a determination of the person’s gas production baseline.
+(6)A gas production baseline must be specified by reference to a quantity (which may be zero) of natural gas.
+(7)The Regulator must, in a determination under subsection (5), specify the domestic gas market, and the one or more regulated periods, to which the determination applies.
+(8)If the Regulator requests information or documents from the person under subsection (4), a day is not to be counted for the purposes of subsection (5) if it is:
+(a)on or after the day the Regulator requested the information or documents; and
+(b)on or before the day on which the Regulator receives the last of the information or documents requested.
+(9)The Regulator must determine a gas production baseline in accordance with an instrument under subsection (10).
+(10)The Regulator must make a legislative instrument for the purposes of subsection (9), including specifying the circumstances in which the Regulator may determine a gas production baseline of zero.
+Regulator to give copy of determination to person
+(11)The Regulator must give the person a copy of the determination under subsection (5).
+57G  Variation of gas production baseline determinations
+(1)A person who has a gas production baseline may apply to the Regulator for a variation of the gas production baseline determination.
+(2)An application must:
+(a)be in a form approved in writing by the Regulator; and
+(b)include the information required by the form; and
+(c)be accompanied by any documents required by the form.
+(3)The Regulator must publish the form on its website.
+Request for further information or documents
+(4)The Regulator may, by notice in writing, request the person to provide the Regulator with further information or documents specified in the notice.
+Regulator’s decision on application
+(5)The Regulator must, in writing and before the end of the period of 60 days beginning on the day the Regulator received the application:
+(a)vary the gas production baseline determination (which may be a variation that is different from the variation the person applied for); or
+(b)refuse to vary the gas production baseline determination.
+(6)If the Regulator requests information or documents from the person under subsection (4), a day is not to be counted for the purposes of subsection (5) if it is:
+(a)on or after the day the Regulator requested the information or documents; and
+(b)on or before the day on which the Regulator receives the last of the information or documents requested.
+(7)In deciding whether to vary the gas production baseline determination, the Regulator may have regard to one or more of the following:
+(a)the legislative instrument made under subsection 57F(10);
+(b)any changes in circumstances that are impacting, or are likely to impact, the person’s capacity to produce natural gas;
+(c)any other matter the Regulator considers relevant.
+Regulator to give copy of variation to person
+(8)The Regulator must give a copy of a variation under this section to the person.
+Notification of refusal
+(9)If the Regulator refuses to vary the gas production baseline determination, the Regulator must give the person written notice of the refusal and the reasons for the refusal.
+57H  When Regulator is not required to decide application
+Despite section 57F or 57G, the Regulator is not required to decide an application under that section if:
+(a)the application does not comply with subsection 57F(2) or 57G(2); or
+(b)the applicant does not provide the Regulator with the further information or documents (if any) specified in the notice under subsection 57F(4) or 57G(4).
+Division 4—Additional gas
+Subdivision A—Scope of Division
+57J  Scope of Division
+This Division is made for the purposes of section 53WA of the Act.
+Subdivision B—Natural gas in excess of gas production baseline
+57K  Natural gas in excess of gas production baseline
+Natural gas, produced by a person in a domestic gas market and in a regulated period in excess of a gas production baseline (including as varied) that the person has for that market and for that period, is additional gas.
+Subdivision C—Additional gas approved by Australian Energy Regulator
+57L  Additional gas approved by Australian Energy Regulator
+Application for approval of additional gas
+(1)A person who is a gas market participant may apply to the Regulator for approval of a quantity of natural gas as additional gas for a domestic gas market and for a regulated period. An application may cover 2 or more quantities of natural gas.
+(2)An application must:
+(a)be in a form approved in writing by the Regulator; and
+(b)include the information required by the form; and
+(c)be accompanied by any documents required by the form.
+(3)The Regulator must publish the form on its website.
+Request for further information or documents
+(4)The Regulator may, by notice in writing, request the person to provide the Regulator with further information or documents specified in the notice.
+Regulator’s decision on application
+(5)The Regulator must, in writing and before the end of the period of 60 days beginning on the day the Regulator received the application:
+(a)approve a specified quantity of natural gas as additional gas for a specified domestic gas market and for a specified regulated period (which may be an approval that is different from the approval the person applied for); or
+(b)refuse to grant the person an approval under this section.
+Note:An approval may be made subject to conditions: see section 57N.
+(6)Without limiting subsection (5), the Regulator may specify the quantity of natural gas by reference to one or more of the following:
+(a)current or future production of natural gas;
+(b)the location of production of natural gas;
+(c)a contract for natural gas.
+(7)An approval under this section may cover 2 or more quantities of natural gas.
+(8)If the Regulator requests information or documents from the person under subsection (4), a day is not to be counted for the purposes of subsection (5) if it is:
+(a)on or after the day the Regulator requested the information or documents; and
+(b)on or before the day on which the Regulator receives the last of the information or documents requested.
+Regulator to give copy of approval to person
+(9)The Regulator must give a copy of an approval under this section to the person.
+Notification of refusal
+(10)If the Regulator refuses to grant the person an approval under this section, the Regulator must give the person written notice of the refusal and the reasons for the refusal.
+57M  When Regulator is not required to decide application
+Despite section 57L, the Regulator is not required to decide an application under that section if:
+(a)the application does not comply with subsection 57L(2); or
+(b)the applicant does not provide the Regulator with the further information or documents (if any) specified in the notice under subsection 57L(4).
+57N  Conditions of approval
+Conditions
+(1)The Regulator may grant an approval under section 57L subject to conditions specified in the approval.
+Civil penalty
+(2)A person contravenes this subsection if:
+(a)an approval granted to the person under section 57L is in force; and
+(b)the approval is subject to a condition; and
+(c)the person does an act or omits to do an act; and
+(d)the act or omission contravenes the condition.
+Civil penalty:
+(a)for a body corporate—6,000 penalty units; and
+(b)for a person other than a body corporate—1,200 penalty units.
+57P  Guidelines
+(1)The Regulator may, by notifiable instrument, determine guidelines that the Regulator must have regard to in making decisions under section 57L.
+(2)Without limiting subsection (1), the guidelines may deal with the following:
+(a)the matters the Regulator may have regard to in making decisions under section 57L;
+(b)the circumstances in which the Regulator may refuse to grant a person an approval under section 57L.
+Part 2—Other amendments
+Competition and Consumer (Gas Market Code) Regulations 2023
+6  Subsection 4(1) (definition of AEMO)
+Repeal the definition, substitute:
+AEMO has the same meaning as in the National Electricity Law set out in the Schedule to the National Electricity (South Australia) Act 1996 (SA).
+7  Subsection 4(1)
+Repeal the following definitions:
+(a)definition of buyer gas final offer;
+(b)definition of conditional Ministerial exemption;
+(c)definition of counted gas;
+(d)definition of gas EOI open period;
+(e)definition of gas EOI response period;
+(f)definition of gas final offer;
+(g)definition of gas final offer open period;
+(h)definition of gas initial offer;
+(i)definition of gas initial offer open period;
+(j)definition of gas initial offer response period;
+(k)definition of gas penalty provision;
+(l)definition of gas pricing penalty provision;
+(m)definition of gas trading exchange;
+(n)definition of gas trading exchange agreement;
+(o)definition of material change in the supplier’s circumstances;
+(p)definition of price cap Order;
+(q)definition of reasonable price.
+8  Subsection 7(1) (heading)
+Omit “gas initial offers and gas final offers issued,”.
+9  Paragraphs 7(1)(b) and (c)
+Repeal the paragraphs.
+10  Subsections 7(2) and (3)
+Repeal the subsections.
+11  Subsection 7(4)
+Repeal the subsection, substitute:
+(4)Despite subsection (1), this instrument (apart from the provisions covered by subsection (5)) does not apply in relation to an agreement made after the transition period to supply regulated gas if the agreement relates to a gas EOI issued before or during the transition period.
+12  Paragraph 7(5)(a)
+Repeal the paragraph.
+13  Paragraph 7(5)(d)
+Omit “(a),”.
+14  Subsection 7(6)
+Omit “, (2), (3)”.
+15  Subsections 7(7) and (8)
+Repeal the subsections, substitute:
+(7)Despite subsection (6), section 30 (good faith—dealing in relation to negotiations) does not apply in relation to negotiations entered into after the transition period if the negotiations relate to a gas EOI issued before or during the transition period.
+16  Paragraph 8(3)(a)
+Repeal the paragraph.
+17  Paragraph 8(3)(d)
+Omit “(a),”.
+18  Subsection 9(1)
+Omit “, 8”.
+19  Part 3 (heading)
+Repeal the heading, substitute:
+Part 3—Gas EOIs
+20  Division 1 of Part 3 (heading)
+Repeal the heading.
+21  Subsections 10(2) and (3)
+Repeal the subsections, substitute:
+(2)For the purposes of paragraph (1)(c), the matters are as follows:
+(a)a range of quantities of regulated gas intended to be supplied in accordance with the gas EOI;
+(b)a range of periods over which the regulated gas is intended to be supplied in accordance with the gas EOI;
+(c)the intended delivery points of the regulated gas intended to be supplied in accordance with the gas EOI.
+Note:If a person indicates to a covered supplier that the person has an interest in acquiring regulated gas from the covered supplier, this section will not apply if the covered supplier merely responds to that interest and does not issue a gas EOI.
+22  Subparagraph 11(c)(i)
+Omit “at the same time”, substitute “before the end of the period of 2 days beginning on the day”.
+23  Sections 12 to 15
+Repeal the sections, substitute:
+12  Amendment of gas EOI
+A person (the supplier) contravenes this subsection if:
+(a)the supplier is a covered supplier; and
+(b)the supplier issues a gas EOI; and
+(c)the supplier becomes aware that a matter mentioned in subsection 10(2) and specified in the gas EOI is no longer current; and
+(d)either or both of the following apply:
+(i)the supplier does not publish an amended gas EOI on its website, in a legible, prominent and unambiguous way, before the end of the period of 3 days beginning on the day the supplier becomes so aware;
+(ii)the supplier does not give the Commission a copy of the amended gas EOI before the end of that period.
+Civil penalty:
+(a)for a body corporate—6,000 penalty units; and
+(b)for a person other than a body corporate—1,200 penalty units.
+24  Divisions 2 to 4 of Part 3
+Repeal the Divisions.
+25  Division 1 of Part 4 (heading)
+Repeal the heading.
+26  Section 24
+Repeal the section.
+27  Division 2 of Part 4
+Repeal the Division.
+28  After paragraph 32(g)
+Insert:
+(ga)in the case of negotiations where the person is a licence holder or another body corporate acting on behalf of a licence holder, and the other party is not a licence holder or another body corporate acting on behalf of a licence holder:
+(i)whether the person unreasonably refused an offer from the other party to purchase regulated gas from the person; and
+(ii)whether the terms of any proposed supply of regulated gas offered by the person to the other party, including the price and other terms, were fair and reasonable;
+29  Paragraph 33(2)(b)
+Omit “, and regardless of whether it proceeded to a gas initial offer or a gas final offer”.
+30  Paragraphs 33(2)(c) to (h)
+Repeal the paragraphs.
+31  Paragraph 33(2)(i)
+Repeal the paragraph, substitute:
+(i)the following:
+(i)all documents and information exchanged between the supplier and a person with whom the supplier has negotiated in respect of a gas EOI mentioned in paragraph (a) or (b);
+(ii)if the gas EOI did not proceed to an agreement to supply regulated gas—documents and information containing reasons as to why the gas EOI did not proceed to such an agreement;
+(for the period of 6 years starting after the supplier started to hold the document or information);
+32  Paragraph 34(6)(a)
+Repeal the paragraph.
+33  Subparagraph 34(6)(c)(i)
+Omit “, a gas initial offer or a gas final offer”.
+34  Subparagraph 35(6)(b)(i)
+Omit “, gas initial offer or gas final offer”.
+35  Sections 37, 39 and 41
+Repeal the sections.
+36  Section 43
+Repeal the section.
+37  Subsection 45(1)
+Omit “Division 1 of”.
+38  Subsections 45(2) and (3)
+Repeal the subsections.
+39  Subsection 45(4)
+Repeal the subsection, substitute:
+(4)The civil penalty provisions in Part 4 do not apply if the agreement mentioned in the provision relates to a proposed supply of regulated gas for a period of less than 12 months.
+40  Section 46
+Omit “Division 1 of”.
+41  Section 47
+Repeal the section, substitute:
+47  Deemed exemption for export
+The civil penalty provisions in Part 4 and the civil penalty provisions in Parts 5 and 6, to the extent that they relate to an agreement to supply regulated gas, do not apply if, at the time the agreement is entered into, the person to whom the regulated gas is to be supplied under the agreement intends to export the regulated gas from Australia in a liquid state.
+42  Subsection 48(1)
+Omit “Division 1 of”.
+43  Subsections 48(2) and (3)
+Repeal the subsections.
+44  Subsection 48(4)
+Omit “(other than section 41)”.
+45  Subsection 49(1)
+Omit “Division 1 of”.
+46  Subsections 49(2) and (3)
+Repeal the subsections.
+47  Subsection 49(4)
+Omit “Division 1 of”.
+48  Section 50
+Omit “(other than section 28)”.
+49  Section 52
+Repeal the section.
+50  Subsection 54(1)
+Omit “Division 1 of”.
+51  Subsections 54(2) and (3)
+Repeal the subsections.
+52  Subsection 54(4)
+Omit “(other than section 41)”.
+53  Sections 55, 56 and 57
+Repeal the sections.
+54  Part 8
+Repeal the Part.
+55  Section 77
+Repeal the section.
+56  At the end of the instrument
+Add:
+Part 10—Application, saving and transitional provisions
+  
+78  Amendments made by the Domestic Gas Reservation (Consequential Amendments) Act 2026
+(1)The amendments of sections 10 and 11 made by Part 2 of Schedule 2 to the Domestic Gas Reservation (Consequential Amendments) Act 2026 apply in relation to a gas EOI that is issued on or after the commencement of that Part.
+(2)Section 12, as substituted by Part 2 of Schedule 2 to the Domestic Gas Reservation (Consequential Amendments) Act 2026, applies in relation to a gas EOI that is issued on or after the commencement of that Part.
+Schedule 3—Amendment of the Customs (Prohibited Exports) Regulations 1958 etc.
+Part 1—Main amendments
+Customs (Prohibited Exports) Regulations 1958
+1  Division 6 of Part 3
+Repeal the Division.
+2  In the appropriate position in Part 5
+Insert:
+29  Transitional matters—amendments made by the Domestic Gas Reservation (Consequential Amendments) Act 2026
+Division 6 of Part 3, as in force immediately before the commencement of this regulation, continues to apply on and after that commencement in relation to any domestic shortfall quarter ending before that commencement.
+Note:The effect of the repeal of Division 6 of Part 3 and this regulation will be that a permission granted under Division 6 of Part 3 will cease to have effect on the day this regulation commences.
+Part 2—Consequential amendments
+Competition and Consumer (Gas Market Code) Regulations 2023
+3  Paragraph 42(2)(b)
+Repeal the paragraph.
+[Minister’s second reading speech made in—
+House of Representatives on 14 October 2026
+Senate on 16 November 2026]
+(135/26)

@@ -1,0 +1,11 @@
+{
+  "idea_id": "repeal_s46_effects_test",
+  "provision": "Competition and Consumer Act 2010 (Cth) s 46",
+  "step": "delete",
+  "mechanism": "Repeal the 2017 effects test in s 46 prohibiting firms with substantial market power from engaging in conduct with the purpose, effect, or likely effect of substantially lessening competition, and abolish unilateral misuse-of-market-power liability except for objectively verifiable below-average-variable-cost predatory pricing.",
+  "second_order_channel": "Removes the chilling success tax on frontier firms scaling past 20 to 30 percent domestic market share, reallocates executive and legal talent from defensive compliance reviews toward aggressive price-cutting, R&D, and vertical efficiency, and shifts institutional norms from competitor protection to consumer-surplus creation.",
+  "rough_gni_sign": "uncertain",
+  "gni_low_b": -3.0,
+  "gni_high_b": 18.0,
+  "biggest_uncertainty": "Magnitude of dynamic innovation and price-competition gains from unshackled scale leaders versus potential exclusionary foreclosure of nascent entrants in bottleneck-adjacent markets."
+}

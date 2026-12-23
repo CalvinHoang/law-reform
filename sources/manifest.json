@@ -920,6 +920,62 @@
       "effective_date": "2011-07-31",
       "update_mode": "semi",
       "ingested_at": "2026-12-22T23:37:37.202756+00:00"
+    },
+    {
+      "id": "cca_2010_vol1",
+      "title": "Competition and Consumer Act 2010 (Cth) Vol 1 (Comp 168, C2026C00486)",
+      "register_id": "C2026C00486",
+      "jurisdiction": "cth",
+      "source_url": "https://api.prod.legislation.gov.au/v1/documents/find(registerId='C2026C00486',type='Primary',format='Word',uniqueTypeNumber=0,volumeNumber=1,rectificationVersionNumber=0)",
+      "local_path": "sources/raw/C2026C00486_cca_2010_vol1.docx",
+      "extracted_path": "sources/extracted/cca_2010_vol1.txt",
+      "sha256": "67869a65479221a0085791bb32511abe1bf27680d3ff7e05fea8278c85865538",
+      "size_bytes": 495225,
+      "effective_date": "2026-10-27",
+      "update_mode": "auto",
+      "ingested_at": "2026-12-23T20:29:29.259169+00:00"
+    },
+    {
+      "id": "cca_2010_vol2",
+      "title": "Competition and Consumer Act 2010 (Cth) Vol 2 (Comp 168, C2026C00486)",
+      "register_id": "C2026C00486",
+      "jurisdiction": "cth",
+      "source_url": "https://api.prod.legislation.gov.au/v1/documents/find(registerId='C2026C00486',type='Primary',format='Word',uniqueTypeNumber=0,volumeNumber=2,rectificationVersionNumber=0)",
+      "local_path": "sources/raw/C2026C00486_cca_2010_vol2.docx",
+      "extracted_path": "sources/extracted/cca_2010_vol2.txt",
+      "sha256": "236c4c0846c2cd03064ddb36442103b26a4a37738ca3474233118e4462077b17",
+      "size_bytes": 489596,
+      "effective_date": "2026-10-27",
+      "update_mode": "auto",
+      "ingested_at": "2026-12-23T20:29:29.966651+00:00"
+    },
+    {
+      "id": "cca_amend_utp_2026",
+      "title": "Competition and Consumer Amendment (Unfair Trading Practices) Act 2026 (C2026A00064)",
+      "register_id": "C2026A00064",
+      "jurisdiction": "cth",
+      "source_url": "https://api.prod.legislation.gov.au/v1/documents/find(registerId='C2026A00064',type='Primary',format='Word',uniqueTypeNumber=0,volumeNumber=0,rectificationVersionNumber=0)",
+      "local_path": "sources/raw/C2026A00064_cca_amend_utp_2026.docx",
+      "extracted_path": "sources/extracted/cca_amend_utp_2026.txt",
+      "sha256": "f433889bcbed79d524ea282b1dd18089f8f7aa275ac5f78ec37102df356d4d82",
+      "size_bytes": 122957,
+      "effective_date": "2027-07-01",
+      "update_mode": "auto",
+      "ingested_at": "2026-12-23T20:29:30.418296+00:00"
+    },
+    {
+      "id": "cca_amend_gas_2026",
+      "title": "Domestic Gas Reservation (Consequential Amendments) Act 2026 (C2026A00121)",
+      "register_id": "C2026A00121",
+      "jurisdiction": "cth",
+      "source_url": "https://api.prod.legislation.gov.au/v1/documents/find(registerId='C2026A00121',type='Primary',format='Word',uniqueTypeNumber=0,volumeNumber=0,rectificationVersionNumber=0)",
+      "local_path": "sources/raw/C2026A00121_cca_amend_gas_2026.docx",
+      "extracted_path": "sources/extracted/cca_amend_gas_2026.txt",
+      "sha256": "5e3e45fe09e1768620de33abd898ddc23c7651750cee9fd67280f22c51c1ef67",
+      "size_bytes": 139424,
+      "effective_date": "2027-01-01",
+      "update_mode": "auto",
+      "ingested_at": "2026-12-23T20:29:30.802038+00:00"
     }
   ],
   "extractor_versions": {

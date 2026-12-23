@@ -1,0 +1,11 @@
+{
+  "idea_id": "replace_part_vii_authorisation_with_notify_and_safe_harbours",
+  "provision": "Competition and Consumer Act 2010 (Cth) Part VII (ss 88-95AA)",
+  "step": "accelerate",
+  "mechanism": "Abolish discretionary pre-approval authorisations for non-cartel commercial collaborations (joint ventures, R&D consortia, technical standard-setting, grid-sharing, and SME collective bargaining) and replace Part VII with automatic statutory safe harbours (e.g., combined market share below 25 percent or R&D purpose) plus a 30-day notify-and-proceed deemed-clearance clock for larger collaborations.",
+  "second_order_channel": "Eliminates 6-to-12-month ACCC authorisation queues that stall time-sensitive joint R&D, energy-transition infrastructure sharing, and SME buying groups, shifting institutional norms from seeking regulatory permission to building and notifying by default.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 1.2,
+  "gni_high_b": 5.5,
+  "biggest_uncertainty": "Risk that streamlined notification thresholds allow disguised horizontal output restrictions or market-sharing under the banner of technical standards or sustainability collaborations."
+}
