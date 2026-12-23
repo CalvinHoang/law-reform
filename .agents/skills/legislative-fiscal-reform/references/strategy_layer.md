@@ -14,7 +14,7 @@
 Before drafting any statutory amendment, apply the five steps in order:
 
 1. **Question requirements:** Why does this Act, agency, licensing regime, or entitlement exist? What was the pre-enactment counterfactual? Would a clean-sheet builder create this statutory machinery today?
-2. **Delete:** Test **full repeal, sunset, devolution, or replacement by dynamic markets / simple cash transfers** *first*. The most common failure mode of policy engineering is optimising a statutory structure that should not exist.
+2. **Let real options compete symmetrically (`keep`, `narrow`, `repeal`, plus one `whole_scheme_redesign`):** Test full repeal, clean-sheet whole-scheme redesign, narrowing, and keeping the status quo on the exact same criteria—what each costs, what it protects, how it affects investment/entry/competition/innovation, and two-way **durability** (likelihood to last and cost of reversal for *every* option). Never optimise a broken institution, and never delete a rule that protects more productivity than it costs.
 3. **Optimise:** Apply *only* to residual core functions that survive Step 1 and Step 2 (e.g., catastrophic tail-risk insurance, pure public goods, non-substitutable enforcement).
 4. **Accelerate:** Remove approvals, waiting periods, discretionary queues, and administrative friction on surviving functions (notify-over-permit, automatic thresholds).
 5. **Automate:** Replace manual case-by-case discretion and intermediary gatekeepers with published formulas and direct digital execution (e.g., ATO STP / direct-pay).
