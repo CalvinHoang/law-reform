@@ -29,14 +29,13 @@ Each package contains:
 
 1. Create `packages/<x>/` with `python scripts/law_tools.py skeleton <x>`.
 2. Follow the unified pipeline in [`.agents/skills/legislative-fiscal-reform/SKILL.md`](.agents/skills/legislative-fiscal-reform/SKILL.md) and [`strategy_layer.md`](.agents/skills/legislative-fiscal-reform/references/strategy_layer.md) (Stage -1 EXPLORE → Stage 0 Layer 1 Triage → Stage 1–5 → Dual Blind Review).
-3. Optionally record the exact launch prompt in `packages/<x>/prompt.md` for reproducibility.
-4. **Never special-case a package inside `core/` or `core/templates/`.**
-5. Require `python scripts/check_package.py --strict <x>` (Gates 1–8) to pass before reporting.
+3. **Never special-case a package inside `core/` or `core/templates/`.**
+4. Require `python scripts/check_package.py --strict <x>` (Gates 1–8) to pass before reporting.
 
 ### Reusable One-Shot `/goal` Prompt Template
 
 ```text
-/goal Follow .agents/skills/legislative-fiscal-reform/SKILL.md and references/strategy_layer.md end-to-end (Stage -1 through Stage 7) to build one production-ready, Delete-first Federal reform package from scratch for `packages/<pkg>/` (<Act Name> — <core bottleneck>). Optionally save this prompt in `packages/<pkg>/prompt.md`.
+/goal Follow .agents/skills/legislative-fiscal-reform/SKILL.md and references/strategy_layer.md end-to-end (Stage -1 through Stage 7) to build one production-ready, Delete-first Federal reform package from scratch for `packages/<pkg>/` (<Act Name> — <core bottleneck>).
 
 Hard rules:
 - Zero changes to `core/` or `core/templates/`; never edit frozen tests; never fabricate sources.
