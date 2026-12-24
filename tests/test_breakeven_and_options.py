@@ -332,3 +332,25 @@ def test_options_matrix_seeded_failures(tmp_path: Path):
     errs9 = check_options_matrix(p9)
     assert any("'Part IV'" in e and "uncompared_parts" in e for e in errs9)
     assert any("'Part V'" in e and "uncompared_parts" in e for e in errs9)
+
+    # 10. Item 6: Unknown input "guess" in options_computed.json inputs_used fails!
+    p10 = tmp_path / "bad_guess_input"
+    p10.mkdir()
+    (p10 / "options.json").write_text(json.dumps(_build_options_payload("regulatory", "repeal")), encoding="utf-8")
+    (p10 / "results.json").write_text(
+        json.dumps({"inputs": {"sourced": {"real_rate": {"central": 1.0}}, "conventions": {}, "structural": {}, "policy": {}, "assumptions": {}}}),
+        encoding="utf-8",
+    )
+    computed10 = {
+        "parts": {
+            "core_regime": {
+                "keep": {"identified_floor_npv_7pct_b": 0.0, "inputs_used": ["real_rate"]},
+                "narrow": {"identified_floor_npv_7pct_b": 0.12, "inputs_used": ["real_rate"]},
+                "repeal": {"identified_floor_npv_7pct_b": 0.20, "inputs_used": ["guess"]},
+            }
+        },
+        "whole_scheme_redesign": {"identified_floor_npv_7pct_b": 0.25, "inputs_used": ["real_rate"]},
+    }
+    (p10 / "options_computed.json").write_text(json.dumps(computed10), encoding="utf-8")
+    errs10 = check_options_matrix(p10)
+    assert any("unknown input 'guess'" in e for e in errs10)

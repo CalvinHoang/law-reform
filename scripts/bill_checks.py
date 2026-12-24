@@ -1,25 +1,20 @@
 """
-Data-Driven Bill Generator & Integrity Checks (`scripts/bill_checks.py`)
-========================================================================
-Item B (replaces fragile regex Bill-text parsing):
-  1. `render_bill_from_amendments(amendments_data)`: generates OPC-formatted `bill.md`
-     deterministically from structured `packages/<x>/amendments.json`.
-  2. `check_amendments_against_act(amendments_data, vol_structures, ...)`: runs directly
-     on `amendments.json` + Word-style `.docx` structures (`extract_docx_structure`):
-     - Verifies every `target_path` resolves to an exact node in the Act (unique full path
-       including volume, Schedule, Chapter, Part, Division, section — never merges NDIS
-       Part 2 of Chapter 4 with Part 2 of Chapter 3).
-     - Verifies every `omit` / `substitute` `old_text` exists verbatim inside that exact node.
-     - Automatically expands repealed container paths (`Part`, `Division`, `Schedule`) to
-       every section under that `target_path` prefix.
-     - Scans all non-repealed, non-amended sections across all volumes for leftover
-       references; excuses a section ONLY if an amendment's `target_path` targets that exact
-       section (in that volume) or a reasoned `clause_map.json::reference_exceptions` entry
-       covers it.
-  3. `check_instrument_disclosures`: derives affected subordinate instruments directly from
-     the expanded repealed/amended targets in `amendments.json` and flags general-power
-     regulations/codes (e.g. s 172) for explicit review.
-  4. Fails if zero Act volumes load or `amendments.json` is missing when required.
+In-Memory Act Patcher & Single-Source Bill Checks (`scripts/bill_checks.py`)
+============================================================================
+Core principle: apply `amendments.json` directly to the Act's Word-style text in memory,
+then check the resulting post-patch Act (Items 1-4):
+  - Item 1: Single source of truth for `bill.md` — `render_schedules_from_amendments`
+    generates all amendment schedules for `{{part:amendment_schedules}}` in `bill.template.md`;
+    Gate 21 fails if `bill.md` differs from the generated schedules.
+  - Item 2: Sub-section granularity (`sub_target`: subsection, paragraph, subparagraph,
+    definition, table_item, heading) plus `repeal_and_substitute`, so repealing subsection
+    `50A(7A)` removes only `(7A)` rather than treating all of `s 50A` as repealed.
+  - Item 3: Scans the POST-PATCH Act text (including remaining text in amended sections and
+    newly inserted text) for leftover references to repealed Parts, Divisions, or whole
+    sections — editing one unrelated word in `s 4` can NEVER hide 30 leftover references.
+  - Item 4: No free-text `instruction_text` override — instructions are always generated
+    deterministically from `action`, `sub_target`, `old_text`, and `new_text`; commencement
+    and transitional schedules come from `amendments.json` (nothing hardcoded).
 """
 
 from __future__ import annotations
@@ -36,7 +31,8 @@ if str(ROOT) not in sys.path:
 from scripts.law_tools import extract_docx_structure  # noqa: E402
 
 GATE = "[Gate 21: Bill checks]"
-VALID_ACTIONS = {"repeal", "omit", "substitute", "insert", "transitional"}
+VALID_ACTIONS = {"repeal", "omit", "substitute", "repeal_and_substitute", "insert", "transitional"}
+VALID_SUBTARGET_KINDS = {"subsection", "paragraph", "subparagraph", "definition", "table_item", "heading"}
 GENERAL_REG_POWER_RE = re.compile(
     r"^(?:s\s*\d+[A-Z]?(?:\(\d+\))?|the\s+Act|regulation[- ]making\s+power)$", re.I
 )
@@ -46,8 +42,46 @@ def _norm_ws(s: str) -> str:
     return s.replace("\u00a0", " ")
 
 
+def _render_item_instruction(it: dict) -> str:
+    """Item 4: Always generate OPC wording deterministically from structured fields (no override)."""
+    action = it["action"]
+    sub = it.get("sub_target")
+    kind_word = sub["kind"].replace("_", " ") if isinstance(sub, dict) and sub.get("kind") else "provision"
+    if action == "repeal":
+        return f"Repeal the {kind_word}." if sub else f"Repeal {it['target_label']}."
+    if action == "omit":
+        return f'Omit "{it["old_text"]}".'
+    if action == "substitute":
+        return f'Omit "{it["old_text"]}", substitute "{it["new_text"]}".'
+    if action == "repeal_and_substitute":
+        return f'Repeal the {kind_word}, substitute:\n\n{it["new_text"]}'
+    if action == "insert":
+        return f'Insert:\n\n{it["new_text"]}'
+    if action == "transitional":
+        return it.get("new_text") or "Transitional provision."
+    raise ValueError(f"Unsupported action {action!r}")
+
+
+def render_schedules_from_amendments(data: dict) -> str:
+    """Render all amendment & transitional schedules deterministically from `amendments.json`."""
+    lines: list[str] = []
+    for sched in data.get("schedules") or []:
+        lines.append(f"## Schedule {sched['schedule_id']} — {sched['title']}")
+        lines.append("")
+        if not sched.get("is_transitional"):
+            lines.append(f"*{data['principal_act']}*")
+            lines.append("")
+        for it in sched.get("items") or []:
+            lines.append(f"- **Item {it['item_num']} — {it['target_label']}:**")
+            inst = _render_item_instruction(it)
+            for ln in inst.splitlines():
+                lines.append(f"  {ln}" if ln else "")
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
 def render_bill_from_amendments(data: dict) -> str:
-    """Deterministically generate OPC-formatted Markdown Bill text from `amendments.json`."""
+    """Generate a complete OPC-formatted Markdown Bill from `amendments.json` (no hardcoded dates)."""
     lines: list[str] = [
         f"# Exposure Draft — {data['short_title']}",
         "",
@@ -60,34 +94,23 @@ def render_bill_from_amendments(data: dict) -> str:
         f"This Act is the *{data['short_title']}*.",
         "",
         "### Section 2 — Commencement",
-        "Schedules commence on the later of 1 July 2027 and the day after Royal Assent.",
         "",
-        "### Section 3 — Schedules",
-        "Legislation specified in a Schedule is amended or repealed as set out in that Schedule.",
-        "",
+        "| Provisions | Commencement | Date/Details |",
+        "|---|---|---|",
     ]
-    for sched in data.get("schedules") or []:
-        lines.append(f"## Schedule {sched['schedule_id']} — {sched['title']}")
-        lines.append("")
-        lines.append(f"*{data['principal_act']}*")
-        lines.append("")
-        for it in sched.get("items") or []:
-            lines.append(f"{it['item_num']}  {it['target_label']}")
-            action = it["action"]
-            if it.get("instruction_text"):
-                lines.append(it["instruction_text"])
-            elif action == "repeal":
-                lines.append(f"Repeal {it['target_label']}.")
-            elif action == "omit":
-                lines.append(f'Omit "{it["old_text"]}".')
-            elif action == "substitute":
-                lines.append(f'Omit "{it["old_text"]}", substitute "{it["new_text"]}".')
-            elif action == "insert":
-                lines.append(f'Insert "{it["new_text"]}".')
-            elif action == "transitional":
-                lines.append(it.get("new_text") or "Transitional provision.")
-            lines.append("")
-    return "\n".join(lines).rstrip() + "\n"
+    for row in data.get("commencement_rows") or []:
+        lines.append(f"| {row['provisions']} | {row['commencement']} | {row.get('details', '')} |")
+    lines.extend(
+        [
+            "",
+            "### Section 3 — Schedules",
+            "Legislation specified in a Schedule is amended or repealed as set out in that Schedule.",
+            "",
+            render_schedules_from_amendments(data).rstrip(),
+            "",
+        ]
+    )
+    return "\n".join(lines)
 
 
 def _index_act_nodes(vol_structures: list[dict]) -> tuple[dict[str, dict], list[dict]]:
@@ -101,20 +124,108 @@ def _index_act_nodes(vol_structures: list[dict]) -> tuple[dict[str, dict], list[
     return by_path, all_sections
 
 
-def expand_amendments(
+def _locate_sub_target_span(sec_text: str, sub_target: dict) -> tuple[int, int] | None:
+    r"""
+    Locate the character span `(start, end)` of a sub-provision inside a section's body text:
+      - `heading`: line 0 of the section
+      - `subsection`: block starting at `^(id)` (e.g. `(7A)`) until next `^(\d+[A-Z]?)`
+      - `paragraph` / `subparagraph`: line/block starting at `^(id)` (e.g. `(b)`, `(ii)`)
+      - `definition`: paragraph containing `id means` / `id has the meaning` / `id:`
+      - `table_item`: line starting with `id` (table item number)
+    """
+    kind = sub_target["kind"]
+    sid = str(sub_target["id"]).strip()
+    lines = sec_text.splitlines(keepends=True)
+    if not lines:
+        return None
+
+    offsets: list[int] = []
+    pos = 0
+    for ln in lines:
+        offsets.append(pos)
+        pos += len(ln)
+
+    if kind == "heading":
+        return 0, len(lines[0])
+
+    if kind == "subsection":
+        tok = sid if sid.startswith("(") else f"({sid})"
+        start_pat = re.compile(rf"^\s*{re.escape(tok)}(?:\s|$)")
+        next_pat = re.compile(r"^\s*\(\d+[A-Z]*\)(?:\s|$)")
+        for i, ln in enumerate(lines):
+            if start_pat.match(_norm_ws(ln)):
+                j = i + 1
+                while j < len(lines) and not next_pat.match(_norm_ws(lines[j])):
+                    j += 1
+                end = offsets[j] if j < len(lines) else pos
+                return offsets[i], end
+        return None
+
+    if kind in ("paragraph", "subparagraph"):
+        tok = sid if sid.startswith("(") else f"({sid})"
+        start_pat = re.compile(rf"^\s*{re.escape(tok)}(?:\s|$)")
+        next_pat = re.compile(r"^\s*\((?:[a-z]{1,4}|\d+[A-Z]*)\)(?:\s|$)")
+        for i, ln in enumerate(lines):
+            if start_pat.match(_norm_ws(ln)):
+                j = i + 1
+                while j < len(lines) and not next_pat.match(_norm_ws(lines[j])):
+                    j += 1
+                end = offsets[j] if j < len(lines) else pos
+                return offsets[i], end
+        return None
+
+    if kind == "definition":
+        def_pat = re.compile(
+            rf"^\s*{re.escape(sid)}\s*(?:means\b|has\s+the\s+meaning\b|includes\b|:|\u2014)",
+            re.I,
+        )
+        next_def_pat = re.compile(r"^\s*[A-Za-z][A-Za-z0-9 ,\-']{1,60}\s+(?:means|has\s+the\s+meaning|includes)\b", re.I)
+        for i, ln in enumerate(lines):
+            if def_pat.search(_norm_ws(ln)):
+                j = i + 1
+                while j < len(lines) and not next_def_pat.search(_norm_ws(lines[j])) and not re.match(r"^\s*\(\d+[A-Z]*\)", _norm_ws(lines[j])):
+                    j += 1
+                end = offsets[j] if j < len(lines) else pos
+                return offsets[i], end
+        return None
+
+    if kind == "table_item":
+        item_pat = re.compile(rf"^\s*{re.escape(sid)}(?:\t|\s+)")
+        for i, ln in enumerate(lines):
+            if item_pat.match(_norm_ws(ln)):
+                return offsets[i], offsets[i] + len(ln)
+        return None
+
+    return None
+
+
+def apply_amendments_to_act(
     amendments_data: dict,
     vol_structures: list[dict],
-) -> tuple[set[str], set[str], set[str], set[str], list[str]]:
+) -> dict:
     """
-    Resolve every amendment in `amendments.json` against the Word-style Act structures.
-    Returns `(repealed_paths, repealed_section_paths, repealed_part_labels, amended_section_paths, errors)`.
+    Item 2 & Item 3: Apply EVERY amendment in `amendments.json` directly to the Act's
+    in-memory text, returning:
+      - `post_patch_sections`: dict `{full_path: patched_section_dict}` for every surviving section;
+      - `repealed_container_paths`: set of repealed Part/Division/Schedule paths;
+      - `repealed_part_labels`: set of repealed `Part X` / `Division Y` labels;
+      - `repealed_whole_section_nums`: set of section numbers whose ENTIRE section was repealed;
+      - `touched_section_nums`: set of all section numbers repealed or amended (for instrument check);
+      - `applied_count`, `failed_count`, `errors`.
     """
     by_path, all_sections = _index_act_nodes(vol_structures)
-    repealed_paths: set[str] = set()
-    repealed_section_paths: set[str] = set()
+    # Mutable copy of all sections keyed by full_path
+    live_sections: dict[str, dict] = {
+        s["full_path"]: dict(s, text=_norm_ws(s.get("text", ""))) for s in all_sections
+    }
+
+    repealed_container_paths: set[str] = set()
     repealed_part_labels: set[str] = set()
-    amended_section_paths: set[str] = set()
-    errs: list[str] = []
+    repealed_whole_section_nums: set[str] = set()
+    touched_section_nums: set[str] = set()
+    errors: list[str] = []
+    applied_count = 0
+    failed_count = 0
 
     for sched in amendments_data.get("schedules") or []:
         if sched.get("is_transitional"):
@@ -122,48 +233,165 @@ def expand_amendments(
         for it in sched.get("items") or []:
             inum = it.get("item_num", "?")
             action = it.get("action")
+            if "instruction_text" in it:
+                errors.append(
+                    f"{GATE} Item {inum}: free-text `instruction_text` is forbidden (Item 4); "
+                    "instructions are generated from action, sub_target, old_text, and new_text"
+                )
+                failed_count += 1
+                continue
             if action not in VALID_ACTIONS:
-                errs.append(f"{GATE} Item {inum}: invalid action {action!r}")
+                errors.append(f"{GATE} Item {inum}: invalid action {action!r}")
+                failed_count += 1
                 continue
             if action == "transitional":
+                applied_count += 1
                 continue
+
             tpath = str(it.get("target_path") or "")
             node = by_path.get(tpath)
             if node is None:
-                errs.append(
-                    f"{GATE} Item {inum}: target_path {tpath!r} does not exist in the loaded Act Word-style index"
-                )
+                errors.append(f"{GATE} Item {inum}: target_path {tpath!r} does not exist in the Act Word-style index")
+                failed_count += 1
                 continue
 
-            if action == "repeal":
-                repealed_paths.add(tpath)
-                if node.get("section") is not None:
-                    repealed_section_paths.add(tpath)
+            sub = it.get("sub_target")
+            if sub is not None:
+                if not isinstance(sub, dict) or sub.get("kind") not in VALID_SUBTARGET_KINDS or not sub.get("id"):
+                    errors.append(f"{GATE} Item {inum}: invalid sub_target {sub!r}")
+                    failed_count += 1
+                    continue
+
+            # Container repeal (Part / Division / Subdivision / Schedule)
+            if node.get("section") is None:
+                if action != "repeal":
+                    errors.append(f"{GATE} Item {inum}: container path {tpath!r} only supports action='repeal'")
+                    failed_count += 1
+                    continue
+                repealed_container_paths.add(tpath)
+                if node.get("kind") in ("Part", "Division", "Subdivision", "Schedule"):
+                    repealed_part_labels.add(f"{node['kind']} {node['id']}")
+                prefix = tpath + "/"
+                for sp in list(live_sections):
+                    if sp.startswith(prefix):
+                        sec_num = str(live_sections[sp]["section"])
+                        repealed_whole_section_nums.add(sec_num)
+                        touched_section_nums.add(sec_num)
+                        del live_sections[sp]
+                applied_count += 1
+                continue
+
+            # Section-level or sub-target amendment
+            sec_num = str(node["section"])
+            touched_section_nums.add(sec_num)
+            if tpath not in live_sections:
+                errors.append(f"{GATE} Item {inum}: section {tpath!r} was already repealed by an earlier item")
+                failed_count += 1
+                continue
+
+            cur_text = live_sections[tpath]["text"]
+
+            if action == "repeal" and sub is None and not it.get("old_text"):
+                # Whole-section repeal
+                repealed_whole_section_nums.add(sec_num)
+                del live_sections[tpath]
+                applied_count += 1
+                continue
+
+            if action in ("repeal", "repeal_and_substitute") and sub is not None:
+                replacement = it.get("new_text", "") if action == "repeal_and_substitute" else ""
+                if action == "repeal_and_substitute" and not isinstance(it.get("new_text"), str):
+                    errors.append(f"{GATE} Item {inum}: repeal_and_substitute requires new_text")
+                    failed_count += 1
+                    continue
+                old_text = it.get("old_text")
+                if isinstance(old_text, str) and old_text:
+                    ot = _norm_ws(old_text)
+                    if ot not in cur_text:
+                        errors.append(
+                            f"{GATE} Item {inum}: old_text {old_text!r} not found verbatim inside {tpath!r}"
+                        )
+                        failed_count += 1
+                        continue
+                    live_sections[tpath]["text"] = cur_text.replace(ot, replacement, 1)
                 else:
-                    if node.get("kind") in ("Part", "Division", "Subdivision", "Schedule"):
-                        repealed_part_labels.add(f"{node['kind']} {node['id']}")
-                    # Exact prefix expansion: only sections inside THIS unique full path!
-                    prefix = tpath + "/"
-                    for sec in all_sections:
-                        if sec["full_path"].startswith(prefix):
-                            repealed_section_paths.add(sec["full_path"])
-            elif action in ("omit", "substitute"):
+                    span = _locate_sub_target_span(cur_text, sub)
+                    if span is None:
+                        errors.append(
+                            f"{GATE} Item {inum}: sub_target {sub!r} not found inside {tpath!r}"
+                        )
+                        failed_count += 1
+                        continue
+                    live_sections[tpath]["text"] = cur_text[: span[0]] + replacement + cur_text[span[1] :]
+                applied_count += 1
+                continue
+
+            if action in ("omit", "substitute"):
                 old_text = it.get("old_text")
                 if not isinstance(old_text, str) or not old_text:
-                    errs.append(f"{GATE} Item {inum}: action '{action}' requires non-empty old_text")
-                elif _norm_ws(old_text) not in _norm_ws(node.get("text", "")):
-                    errs.append(
-                        f"{GATE} Item {inum}: old_text {old_text!r} not found verbatim inside target_path {tpath!r}"
-                    )
-                if action == "substitute" and (not isinstance(it.get("new_text"), str)):
-                    errs.append(f"{GATE} Item {inum}: action 'substitute' requires new_text")
-                amended_section_paths.add(tpath)
-            elif action == "insert":
-                if not isinstance(it.get("new_text"), str) or not it["new_text"]:
-                    errs.append(f"{GATE} Item {inum}: action 'insert' requires non-empty new_text")
-                amended_section_paths.add(tpath)
+                    errors.append(f"{GATE} Item {inum}: action '{action}' requires non-empty old_text")
+                    failed_count += 1
+                    continue
+                if action == "substitute" and not isinstance(it.get("new_text"), str):
+                    errors.append(f"{GATE} Item {inum}: action 'substitute' requires new_text")
+                    failed_count += 1
+                    continue
+                ot = _norm_ws(old_text)
+                if sub is not None:
+                    span = _locate_sub_target_span(cur_text, sub)
+                    if span is None:
+                        errors.append(f"{GATE} Item {inum}: sub_target {sub!r} not found inside {tpath!r}")
+                        failed_count += 1
+                        continue
+                    sub_slice = cur_text[span[0] : span[1]]
+                    if ot not in sub_slice:
+                        errors.append(
+                            f"{GATE} Item {inum}: old_text {old_text!r} not found verbatim inside {sub!r} of {tpath!r}"
+                        )
+                        failed_count += 1
+                        continue
+                    rep_val = it.get("new_text", "") if action == "substitute" else ""
+                    live_sections[tpath]["text"] = cur_text[: span[0]] + sub_slice.replace(ot, rep_val, 1) + cur_text[span[1] :]
+                else:
+                    if ot not in cur_text:
+                        errors.append(f"{GATE} Item {inum}: old_text {old_text!r} not found verbatim inside {tpath!r}")
+                        failed_count += 1
+                        continue
+                    rep_val = it.get("new_text", "") if action == "substitute" else ""
+                    live_sections[tpath]["text"] = cur_text.replace(ot, rep_val, 1)
+                applied_count += 1
+                continue
 
-    return repealed_paths, repealed_section_paths, repealed_part_labels, amended_section_paths, errs
+            if action == "insert":
+                new_text = it.get("new_text")
+                if not isinstance(new_text, str) or not new_text:
+                    errors.append(f"{GATE} Item {inum}: action 'insert' requires non-empty new_text")
+                    failed_count += 1
+                    continue
+                live_sections[tpath]["text"] = cur_text.rstrip() + "\n" + new_text + "\n"
+                applied_count += 1
+                continue
+
+            if action == "repeal_and_substitute":
+                new_text = it.get("new_text")
+                if not isinstance(new_text, str) or not new_text:
+                    errors.append(f"{GATE} Item {inum}: action 'repeal_and_substitute' requires non-empty new_text")
+                    failed_count += 1
+                    continue
+                live_sections[tpath]["text"] = new_text
+                applied_count += 1
+                continue
+
+    return {
+        "post_patch_sections": live_sections,
+        "repealed_container_paths": repealed_container_paths,
+        "repealed_part_labels": repealed_part_labels,
+        "repealed_whole_section_nums": repealed_whole_section_nums,
+        "touched_section_nums": touched_section_nums,
+        "applied_count": applied_count,
+        "failed_count": failed_count,
+        "errors": errors,
+    }
 
 
 def check_amendments_against_act(
@@ -172,23 +400,19 @@ def check_amendments_against_act(
     *,
     reference_exceptions: list[dict] | None = None,
 ) -> list[str]:
-    """Run target resolution, verbatim omit/substitute checks, and cross-volume leftover-reference checks."""
+    """
+    Apply amendments in memory to the Act text, then scan ALL remaining post-patch text
+    (including remaining text inside amended sections and newly inserted text) for leftover
+    references to repealed Parts/Divisions or repealed whole sections.
+    """
     if not vol_structures:
         return [f"{GATE} No Act Word-style volume structures loaded; refusing to skip checks"]
 
-    rep_paths, rep_sec_paths, rep_part_labels, amended_sec_paths, errs = expand_amendments(
-        amendments_data, vol_structures
-    )
-    by_path, all_sections = _index_act_nodes(vol_structures)
-
-    # Collect repealed section numbers (from repealed_section_paths)
-    rep_sec_nums: set[str] = set()
-    for sp in rep_sec_paths:
-        n = by_path.get(sp)
-        if n and n.get("section"):
-            rep_sec_nums.add(str(n["section"]))
-
-    if not rep_part_labels and not rep_sec_nums:
+    patch = apply_amendments_to_act(amendments_data, vol_structures)
+    errs = list(patch["errors"])
+    rep_parts = patch["repealed_part_labels"]
+    rep_secs = patch["repealed_whole_section_nums"]
+    if not rep_parts and not rep_secs:
         return errs
 
     valid_exceptions: set[tuple[str, str]] = set()
@@ -206,7 +430,7 @@ def check_amendments_against_act(
             or (target, "*") in valid_exceptions
         )
 
-    part_pats = [(p, re.compile(rf"\b{re.escape(p)}\b")) for p in sorted(rep_part_labels)]
+    part_pats = [(p, re.compile(rf"\b{re.escape(p)}\b")) for p in sorted(rep_parts)]
     sec_pats = [
         (
             s,
@@ -215,31 +439,24 @@ def check_amendments_against_act(
                 re.I,
             ),
         )
-        for s in sorted(rep_sec_nums)
+        for s in sorted(rep_secs)
     ]
 
-    for sec in all_sections:
-        spath = sec["full_path"]
-        # Excuse ONLY if this exact section (in this volume/path) is repealed or amended in amendments.json!
-        if spath in rep_sec_paths or spath in amended_sec_paths:
-            continue
-        if any(spath.startswith(rp + "/") for rp in rep_paths):
-            continue
-
-        body = _norm_ws(sec.get("text", ""))
+    # Item 3: Scan EVERY surviving section's POST-PATCH text (amended sections are NOT blindly excused!)
+    for spath, sec in patch["post_patch_sections"].items():
+        body = sec["text"]
         for p, pat in part_pats:
             if pat.search(body) and not _is_exempt(p, sec):
                 errs.append(
-                    f"{GATE} Leftover reference to repealed '{p}' in {spath}; "
-                    "add an amendment targeting that exact path or a reasoned entry in clause_map.json::reference_exceptions"
+                    f"{GATE} Post-patch leftover reference to repealed '{p}' in {spath}; "
+                    "remove it via an amendment or add a reasoned entry in clause_map.json::reference_exceptions"
                 )
         for s, pat in sec_pats:
             if str(sec["section"]) != s and pat.search(body) and not _is_exempt(s, sec):
                 errs.append(
-                    f"{GATE} Leftover reference to repealed section '{s}' in {spath}; "
-                    "add an amendment targeting that exact path or a reasoned entry in clause_map.json::reference_exceptions"
+                    f"{GATE} Post-patch leftover reference to repealed section '{s}' in {spath}; "
+                    "remove it via an amendment or add a reasoned entry in clause_map.json::reference_exceptions"
                 )
-
     return errs
 
 
@@ -263,15 +480,11 @@ def check_instrument_disclosures(
 
     target_tokens: set[str] = set()
     if amendments_data and vol_structures:
-        _, rep_sec_paths, rep_part_labels, amended_sec_paths, _ = expand_amendments(amendments_data, vol_structures)
-        by_path, _ = _index_act_nodes(vol_structures)
-        for p in rep_part_labels:
+        patch = apply_amendments_to_act(amendments_data, vol_structures)
+        for p in patch["repealed_part_labels"]:
             target_tokens.add(p)
             target_tokens.add(p.replace("Part ", "pt "))
-        for sp in rep_sec_paths | amended_sec_paths:
-            n = by_path.get(sp)
-            if n and n.get("section"):
-                target_tokens.add(str(n["section"]))
+        target_tokens.update(patch["touched_section_nums"])
 
     token_pats = [re.compile(rf"\b{re.escape(t)}\b", re.I) for t in sorted(target_tokens) if t]
 
@@ -315,12 +528,32 @@ def check_instrument_disclosures(
 
 
 def check_bill_integrity(pkg_dir: Path, root: Path = ROOT, *, require: bool = False) -> list[str]:
-    """Run data-driven Gate 21 checks using `amendments.json` and `.docx` Word-style structures."""
+    """Run data-driven Gate 21 checks: single-source bill.md sync, in-memory patch, leftover refs & instruments."""
     amend_path = pkg_dir / "amendments.json"
     if not amend_path.exists():
         return [f"{GATE} Missing amendments.json (structured amendment data required for every new package)"] if require else []
 
     amendments_data = json.loads(amend_path.read_text(encoding="utf-8"))
+    errs: list[str] = []
+
+    # Item 1: Single source of truth — if bill.md exists, it MUST contain the exact schedules generated from amendments.json
+    bill_path = pkg_dir / "bill.md"
+    if bill_path.exists():
+        expected_schedules = render_schedules_from_amendments(amendments_data).strip()
+        bill_text = bill_path.read_text(encoding="utf-8")
+        if expected_schedules not in bill_text:
+            errs.append(
+                f"{GATE} bill.md differs from the amendment schedules generated from amendments.json; "
+                "use {{part:amendment_schedules}} in bill.template.md and re-render via scripts/render_package_docs.py"
+            )
+    tpl_path = pkg_dir / "bill.template.md"
+    if tpl_path.exists():
+        tpl_text = tpl_path.read_text(encoding="utf-8")
+        if "{{part:amendment_schedules}}" not in tpl_text:
+            errs.append(
+                f"{GATE} bill.template.md must include {{part:amendment_schedules}} so schedules come solely from amendments.json"
+            )
+
     cmap_path = pkg_dir / "clause_map.json"
     cmap = json.loads(cmap_path.read_text(encoding="utf-8")) if cmap_path.exists() else {}
     manifest_path = root / "sources" / "manifest.json"
@@ -338,15 +571,17 @@ def check_bill_integrity(pkg_dir: Path, root: Path = ROOT, *, require: bool = Fa
             vol_structures.append(extract_docx_structure(root / raw_rel, volume_id=sid))
 
     if not vol_structures:
-        return [
+        return errs + [
             f"{GATE} No .docx Act volumes loaded for {pkg_dir.name} (check clause_map.json::sources "
             "and sources/manifest.json); refusing to skip Bill checks"
         ]
 
-    errs = check_amendments_against_act(
-        amendments_data,
-        vol_structures,
-        reference_exceptions=cmap.get("reference_exceptions"),
+    errs.extend(
+        check_amendments_against_act(
+            amendments_data,
+            vol_structures,
+            reference_exceptions=cmap.get("reference_exceptions"),
+        )
     )
 
     idx_path = pkg_dir / "law_index.json"

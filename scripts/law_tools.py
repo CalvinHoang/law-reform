@@ -681,7 +681,7 @@ def check_complete_volumes(
 # ============================================================================
 ACT_HEAD_STYLE_RE = re.compile(r"^ActHead(\d+)$")
 TOC_STYLE_RE = re.compile(r"^TOC(\d+)$")
-SECTION_NUM_TOKEN = r"\d+(?:-\d+)?[A-Z]*"
+SECTION_NUM_TOKEN = r"\d+[A-Z0-9.\-]*"
 LEADING_SEC_NUM_RE = re.compile(rf"^({SECTION_NUM_TOKEN})(?:\t|\s+)(.+)$")
 UNIT_LABEL_RE = re.compile(
     r"^(Chapter|Part|Division|Subdivision|Schedule)\s+([0-9A-Z]+(?:[.\-][0-9A-Z]+)*)\b",
@@ -755,7 +755,7 @@ def extract_docx_structure(docx_path: Path, volume_id: str | None = None) -> dic
             lvl = int(hm.group(1))
             head_counts[lvl] = head_counts.get(lvl, 0) + 1
 
-    stack: list[tuple[int, str]] = []
+    stack: list[tuple[tuple[int, int], str]] = []
     nodes: list[dict] = []
     sections: list[dict] = []
     structural_units: list[dict] = []
@@ -766,33 +766,40 @@ def extract_docx_structure(docx_path: Path, volume_id: str | None = None) -> dic
             continue
         lvl = int(hm.group(1))
         norm = txt.replace("\u00a0", " ").strip()
-        short_lbl = _short_heading_label(norm)
-        stack = [(l, s) for l, s in stack if l < lvl]
-        stack.append((lvl, short_lbl))
+        um = UNIT_LABEL_RE.match(norm)
+        # Item 5: Treat EVERY ActHead5 heading as a section regardless of number format
+        # (handles 10.01, 83A-1, 51ABZZU, etc.), and nest Subdivisions under their
+        # Division even when both share the same Word heading style.
+        is_section = (lvl == 5) or (not um and bool(LEADING_SEC_NUM_RE.match(norm)))
+        sm = LEADING_SEC_NUM_RE.match(norm) if is_section else None
+        sec_num = sm.group(1) if sm else (norm.split()[0] if lvl == 5 and norm.split() else None)
+        kind = "Section" if is_section else (um.group(1).capitalize() if um else f"Level{lvl}")
+        short_lbl = f"s {sec_num}" if is_section and sec_num else _short_heading_label(norm)
+        eff_rank = (lvl, 1 if kind == "Subdivision" else 0)
+        stack = [(r, s) for r, s in stack if r < eff_rank]
+        stack.append((eff_rank, short_lbl))
         full_path = f"{vol_id}:{'/'.join(s for _, s in stack)}"
 
-        # Identify whether this ActHead is a section or a structural container
-        um = UNIT_LABEL_RE.match(norm)
-        sm = LEADING_SEC_NUM_RE.match(norm) if not um else None
         node = {
             "volume": vol_id,
             "level": lvl,
+            "eff_rank": eff_rank,
             "style": style,
             "label": short_lbl,
             "heading": norm,
             "full_path": full_path,
             "start_para": p_idx,
             "end_para": len(paragraphs),
-            "kind": um.group(1).capitalize() if um else ("Section" if sm else f"Level{lvl}"),
-            "id": um.group(2) if um else (sm.group(1) if sm else short_lbl),
-            "section": sm.group(1) if sm else None,
+            "kind": kind,
+            "id": sec_num if is_section and sec_num else (um.group(2) if um else short_lbl),
+            "section": sec_num if is_section else None,
         }
         nodes.append(node)
 
-    # Close end_para for each node at the next heading of equal or higher level
+    # Close end_para for each node at the next heading of equal or higher effective rank
     for i, node in enumerate(nodes):
         for j in range(i + 1, len(nodes)):
-            if nodes[j]["level"] <= node["level"]:
+            if nodes[j]["eff_rank"] <= node["eff_rank"]:
                 node["end_para"] = nodes[j]["start_para"] - 1
                 break
         node["text"] = "\n".join(paragraphs[k - 1][1] for k in range(node["start_para"], node["end_para"] + 1))

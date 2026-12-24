@@ -515,9 +515,13 @@ def check_options_matrix(
             f"{g} contradiction: at least one part selected 'whole_scheme_redesign', but whole_scheme_redesign.selected is false"
         )
 
-    # Item 7: Live-recompute options from model.py when present (never trust hand-written options_computed.json)
+    # Item 6 & 7: Live-recompute options from model.py and check 0%-unsourced inputs_used on every option
     comp_path = pkg_dir / "options_computed.json"
     model_path = pkg_dir / "model.py"
+    res_path = pkg_dir / "results.json"
+    results_inputs = (
+        json.loads(res_path.read_text(encoding="utf-8")).get("inputs") if res_path.exists() else None
+    )
     from scripts.evaluate_options import reconcile_options_against_computed, run_package_options
 
     if model_path.exists() and root is not None:
@@ -526,7 +530,7 @@ def check_options_matrix(
         except Exception as exc:
             errs.append(f"{g} failed live evaluate_options() from model.py: {exc}")
         else:
-            errs.extend(reconcile_options_against_computed(data, live_comp))
+            errs.extend(reconcile_options_against_computed(data, live_comp, results_inputs=results_inputs))
             if comp_path.exists():
                 committed_comp = json.loads(comp_path.read_text(encoding="utf-8"))
                 if committed_comp != live_comp:
@@ -539,7 +543,11 @@ def check_options_matrix(
                     f"{g} Missing options_computed.json; run `python scripts/evaluate_options.py {pkg_dir.name}`"
                 )
     elif comp_path.exists():
-        errs.extend(reconcile_options_against_computed(data, json.loads(comp_path.read_text(encoding="utf-8"))))
+        errs.extend(
+            reconcile_options_against_computed(
+                data, json.loads(comp_path.read_text(encoding="utf-8")), results_inputs=results_inputs
+            )
+        )
     elif require:
         errs.append(
             f"{g} Missing options_computed.json; run `python scripts/evaluate_options.py {pkg_dir.name}` "

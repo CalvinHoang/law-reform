@@ -145,17 +145,26 @@ def find_bare_numbers(template_text: str) -> list[str]:
 
 
 def render_with_parts(text: str, results: dict, *, pkg_dir: Path) -> str:
-    """Render a template; `{{part:<name>}}` markers are replaced by generated Bill parts (scripts/bill_parts.py)."""
+    """Render a template; `{{part:<name>}}` markers are replaced by generated Bill parts (scripts/bill_parts.py
+    and `amendment_schedules` from `amendments.json` via scripts/bill_checks.py)."""
+    from scripts.bill_checks import render_schedules_from_amendments
     from scripts.bill_parts import PART_MARKER_RE, render_part
 
     out: list[str] = []
     pos = 0
     for m in PART_MARKER_RE.finditer(text):
         out.append(render_template(text[pos:m.start()], results))
+        pname = m.group(1)
         try:
-            out.append(render_part(m.group(1), pkg_dir=pkg_dir, results=results))
+            if pname == "amendment_schedules":
+                amend_path = pkg_dir / "amendments.json"
+                if not amend_path.exists():
+                    raise RenderError("part amendment_schedules requires packages/<x>/amendments.json")
+                out.append(render_schedules_from_amendments(json.loads(amend_path.read_text(encoding="utf-8"))))
+            else:
+                out.append(render_part(pname, pkg_dir=pkg_dir, results=results))
         except (ValueError, KeyError, StopIteration) as exc:
-            raise RenderError(f"part {m.group(1)}: {exc}") from exc
+            raise RenderError(f"part {pname}: {exc}") from exc
         pos = m.end()
     out.append(render_template(text[pos:], results))
     return "".join(out)

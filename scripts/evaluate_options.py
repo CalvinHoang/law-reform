@@ -54,8 +54,46 @@ def _compare_numeric_dicts(typed_d: dict, calc_d: dict, prefix: str) -> list[str
     return errs
 
 
-def reconcile_options_against_computed(options_data: dict, computed: dict) -> list[str]:
-    """Verify every option's identified_floor AND scenario_or_breakeven figures match computed output."""
+SOURCED_INPUT_BUCKETS = ("sourced", "conventions", "structural", "policy")
+
+
+def _check_option_inputs_used(
+    inputs_used: object,
+    label: str,
+    results_inputs: dict | None,
+) -> list[str]:
+    """Item 6: Enforce 0% unsourced rule on `inputs_used` for every option's floor."""
+    g = "[Gate 19: calculated options]"
+    if not isinstance(inputs_used, list) or not inputs_used:
+        return [f"{g} computed {label} must derive non-empty inputs_used"]
+    if not results_inputs:
+        return []
+    allowed: set[str] = set()
+    for b in SOURCED_INPUT_BUCKETS:
+        allowed.update((results_inputs.get(b) or {}).keys())
+    assumptions = results_inputs.get("assumptions") or {}
+    errs: list[str] = []
+    for name in inputs_used:
+        if name in assumptions:
+            errs.append(
+                f"{g} {label}.inputs_used includes unsourced assumption '{name}'; "
+                "option floors must be 0% unsourced"
+            )
+        elif name not in allowed:
+            errs.append(
+                f"{g} {label}.inputs_used references unknown input '{name}' "
+                "(must exist in results.json inputs.sourced/conventions/structural/policy)"
+            )
+    return errs
+
+
+def reconcile_options_against_computed(
+    options_data: dict,
+    computed: dict,
+    *,
+    results_inputs: dict | None = None,
+) -> list[str]:
+    """Verify every option's identified_floor, scenario_or_breakeven, and 0%-unsourced inputs_used."""
     g = "[Gate 19: calculated options]"
     errs: list[str] = []
     comp_parts = computed.get("parts") or {}
@@ -89,8 +127,7 @@ def reconcile_options_against_computed(options_data: dict, computed: dict) -> li
                         f"part[{pid}].{opt_name}.scenario_or_breakeven",
                     )
                 )
-            if not isinstance(copt.get("inputs_used"), list) or not copt["inputs_used"]:
-                errs.append(f"{g} computed part[{pid}].{opt_name} must derive non-empty inputs_used")
+            errs.extend(_check_option_inputs_used(copt.get("inputs_used"), f"part[{pid}].{opt_name}", results_inputs))
 
     c_wsr = computed.get("whole_scheme_redesign")
     wsr = options_data.get("whole_scheme_redesign") or {}
@@ -114,6 +151,7 @@ def reconcile_options_against_computed(options_data: dict, computed: dict) -> li
                     "whole_scheme_redesign.scenario_or_breakeven",
                 )
             )
+        errs.extend(_check_option_inputs_used(c_wsr.get("inputs_used"), "whole_scheme_redesign", results_inputs))
     return errs
 
 
