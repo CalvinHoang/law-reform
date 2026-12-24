@@ -132,15 +132,44 @@ def _make_valid_synthetic_package(tmp_path: Path, pkg_name: str = "demo_pkg") ->
     raw_file.parent.mkdir(parents=True, exist_ok=True)
     raw_file.write_text(SYNTHETIC_TWO_SECTION_ACT, encoding="utf-8")
     digest = hashlib.sha256(raw_file.read_bytes()).hexdigest()
+    import io as _io
+    import zipfile as _zf
+    from scripts.critic_packet import build_critic_packet
+
+    buf = _io.BytesIO()
+    docx_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+        '<w:p><w:pPr><w:pStyle w:val="ActHead2"/></w:pPr><w:r><w:t>Part 1\u2014Core Regime</w:t></w:r></w:p>'
+        '<w:p><w:pPr><w:pStyle w:val="ActHead5"/></w:pPr><w:r><w:t>10  Definitions</w:t></w:r></w:p>'
+        '<w:p><w:r><w:t>Annual base is 10.0 billion dollars.</w:t></w:r></w:p>'
+        '<w:p><w:pPr><w:pStyle w:val="ActHead5"/></w:pPr><w:r><w:t>20  Payment rate</w:t></w:r></w:p>'
+        '<w:p><w:r><w:t>Sets the statutory rate.</w:t></w:r></w:p>'
+        "</w:body></w:document>"
+    )
+    with _zf.ZipFile(buf, "w") as zf:
+        zf.writestr("word/document.xml", docx_xml)
+    raw_docx = tmp_path / "sources" / "raw" / "demo_act.docx"
+    raw_docx.write_bytes(buf.getvalue())
+    docx_digest = hashlib.sha256(raw_docx.read_bytes()).hexdigest()
+    (tmp_path / "sources" / "raw" / "demo_act.txt").write_text(
+        "Part 1\u2014Core Regime\n10  Definitions\nAnnual base is 10.0 billion dollars.\n20  Payment rate\nSets the statutory rate.\n",
+        encoding="utf-8",
+    )
+
     (tmp_path / "sources" / "manifest.json").write_text(
         json.dumps(
             {
                 "sources": [
                     {
                         "id": "demo_act_2026",
-                        "local_path": "sources/raw/demo_act.txt",
+                        "register_id": "C2026C99999",
+                        "jurisdiction": "cth",
+                        "volume_number": 0,
+                        "total_volumes": 1,
+                        "local_path": "sources/raw/demo_act.docx",
                         "extracted_path": "sources/raw/demo_act.txt",
-                        "sha256": digest,
+                        "sha256": docx_digest,
                     }
                 ]
             },
@@ -166,6 +195,21 @@ def _make_valid_synthetic_package(tmp_path: Path, pkg_name: str = "demo_pkg") ->
         ),
         encoding="utf-8",
     )
+    (pkg_dir / "law_index.json").write_text(
+        json.dumps(
+            {
+                "source_mode": "docx_word_styles",
+                "act_name": "Demo Act 2026",
+                "volume_count": 1,
+                "structure": [{"kind": "Part", "id": "1", "path": "demo_act_2026:Part 1"}],
+                "instruments": {"instruments": []},
+                "not_selected_units": [],
+                "gaps": [],
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
     (pkg_dir / "diagnosis.md").write_text(
         "# Diagnosis — demo_pkg\n\n"
         "## Price theory\nM1/M2 wedge analysis.\n\n"
@@ -177,24 +221,126 @@ def _make_valid_synthetic_package(tmp_path: Path, pkg_name: str = "demo_pkg") ->
     (pkg_dir / "config.py").write_text(
         '"""Clean config."""\n'
         "MECHANISMS = [\n"
-        '    {"id": "m1", "recipe": "compliance_burden", "theory_codes": ["M7", "D3"], "sections": ["20"]},\n'
+        '    {"id": "m1", "part_id": "core_part", "recipe": "compliance_burden", "theory_codes": ["M7", "D3"], "sections": ["20"]},\n'
         "]\n",
         encoding="utf-8",
     )
     (pkg_dir / "model.py").write_text(
         '"""Clean model."""\n'
         "from core.templates.compliance_burden import run_compliance_burden\n"
+        "from core.data_entry import policy\n"
         "def run_demo(cfg: dict) -> dict:\n"
-        "    return run_compliance_burden(cfg)\n",
+        "    return run_compliance_burden(cfg)\n"
+        "def evaluate_options(*, root=None) -> dict:\n"
+        '    p_zero = policy("p_zero", value=0.0, unit="b", enacted_by="Schedule 1 Item 1", rationale="Status quo keep baseline zero").central\n'
+        '    p_narrow = policy("p_narrow", value=0.6, unit="b", enacted_by="Schedule 1 Item 1", rationale="Narrowed compliance regime floor").central\n'
+        '    p_repeal = policy("p_repeal", value=1.2, unit="b", enacted_by="Schedule 1 Item 1", rationale="Full repeal compliance floor").central\n'
+        '    p_harm = policy("p_harm", value=0.05, unit="b", enacted_by="Schedule 1 Item 1", rationale="Bounded residual competition harm").central\n'
+        "    return {\n"
+        '        "parts": {\n'
+        '            "core_part": {\n'
+        '                "keep": {"identified_floor_npv_7pct_b": p_zero, "inputs_used": ["demo_rate"], "scenario_or_breakeven": {"harm_b": p_zero}},\n'
+        '                "narrow": {"identified_floor_npv_7pct_b": p_narrow, "inputs_used": ["demo_rate"], "scenario_or_breakeven": {"harm_b": p_harm}},\n'
+        '                "repeal": {"identified_floor_npv_7pct_b": p_repeal, "inputs_used": ["demo_rate"], "scenario_or_breakeven": {"harm_b": p_harm}},\n'
+        "            }\n"
+        "        },\n"
+        '        "whole_scheme_redesign": {"identified_floor_npv_7pct_b": p_repeal, "inputs_used": ["demo_rate"], "scenario_or_breakeven": {"harm_b": p_harm}},\n'
+        "    }\n",
+        encoding="utf-8",
+    )
+
+    def _opt(floor_b: float, harm_b: float) -> dict:
+        return {
+            "what_it_costs": "Direct compliance hours and agency administration outlays.",
+            "what_it_protects": "Core market integrity and baseline consumer protections.",
+            "dynamic_effects": "Improves investment, entry, competition, and innovation incentives.",
+            "durability": {
+                "likelihood_to_last": "High because anchored in primary legislation.",
+                "reversal_cost": "Moderate transition cost if reversed later.",
+            },
+            "identified_floor_npv_7pct_b": floor_b,
+            "scenario_or_breakeven": {"harm_b": harm_b},
+            "expected_growth_assessment": "Positive expected GNI per existing resident; GDP and productivity improve.",
+        }
+
+    (pkg_dir / "options.json").write_text(
+        json.dumps(
+            {
+                "package": pkg_name,
+                "regime_scope": {
+                    "law_kind": "regulatory",
+                    "primary_base": {
+                        "label": "Annual base",
+                        "source_id": "demo_act_2026",
+                        "line": 3,
+                        "quoted_figure": "10.0",
+                        "scale": 1.0,
+                        "value_b": 10.0,
+                    },
+                    "booked_measures": [],
+                },
+                "parts": [
+                    {
+                        "part_id": "core_part",
+                        "index_parts": ["demo_act_2026:Part 1"],
+                        "title": "Core Regime",
+                        "sections": ["20"],
+                        "options": {
+                            "keep": _opt(0.0, 0.0),
+                            "narrow": _opt(0.6, 0.05),
+                            "repeal": _opt(1.2, 0.05),
+                        },
+                        "selected_option": "repeal",
+                        "selection_reason": "Repeal delivers highest expected GNI per existing resident net of bounded harm.",
+                    }
+                ],
+                "whole_scheme_redesign": {"title": "Clean-sheet redesign", "selected": False, **_opt(1.2, 0.05)},
+                "package_coherence": {
+                    "overlaps_checked": True,
+                    "conflicts_checked": True,
+                    "summary": "Checked all selected parts for overlaps and statutory conflicts.",
+                },
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    (pkg_dir / "options_computed.json").write_text(
+        json.dumps(
+            {
+                "parts": {
+                    "core_part": {
+                        "keep": {"identified_floor_npv_7pct_b": 0.0, "inputs_used": ["demo_rate"], "scenario_or_breakeven": {"harm_b": 0.0}},
+                        "narrow": {"identified_floor_npv_7pct_b": 0.6, "inputs_used": ["demo_rate"], "scenario_or_breakeven": {"harm_b": 0.05}},
+                        "repeal": {"identified_floor_npv_7pct_b": 1.2, "inputs_used": ["demo_rate"], "scenario_or_breakeven": {"harm_b": 0.05}},
+                    }
+                },
+                "whole_scheme_redesign": {"identified_floor_npv_7pct_b": 1.2, "inputs_used": ["demo_rate"], "scenario_or_breakeven": {"harm_b": 0.05}},
+            },
+            indent=2,
+        ),
         encoding="utf-8",
     )
     (pkg_dir / "results.json").write_text(
         json.dumps(
             {
+                "inputs": {
+                    "sourced": {"demo_rate": {"central": 1.0, "provenance": {"kind": "sourced", "source_id": "demo_act_2026"}}},
+                    "conventions": {},
+                    "structural": {},
+                    "policy": {},
+                    "assumptions": {},
+                },
                 "budget_impact": {"central": {"ten_year_net_nom_b": 0.0}},
                 "economic_impact": {
                     "central": {"npv_real_7pct_b": 1.2},
                     "gni_npv_7pct_mc": {"p10": 0.8, "p50": 1.2, "central": 1.2, "p90": 1.6},
+                    "identified_floor": {
+                        "npv_real_7pct_b": 1.2,
+                        "unsourced_share_pct": 0.0,
+                        "inputs_used": ["demo_rate"],
+                    },
+                    "scenario_or_breakeven": [{"part_id": "core_part", "harm_b": 0.05, "breakeven_wedge_pct": 0.0}],
                 },
                 "per_clause": [
                     {
@@ -202,6 +348,69 @@ def _make_valid_synthetic_package(tmp_path: Path, pkg_name: str = "demo_pkg") ->
                         "sections": ["20"],
                         "gni_npv_7pct_central_b": 1.2,
                         "losers": [{"group": "Incumbent intermediaries", "class": "rent"}],
+                    }
+                ],
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    _, pkt_sha = build_critic_packet(pkg_dir)
+    c_objs = [
+        {"id": "C-1", "category": "leading_option", "target": "core_part", "objection": "Leading option must account for residual transition harm."},
+        {"id": "C-2", "category": "status_quo", "target": "core_part", "objection": "Status quo lacks empirical evidence of net productivity gain."},
+        {"id": "C-3", "category": "source_fit", "target": "core_part", "objection": "Verify demo_rate source matches the statutory scope."},
+        {"id": "C-4", "category": "missed_bigger_reform", "target": "core_part", "objection": "Confirm whether whole-scheme redesign yields larger dynamic gains."},
+    ]
+    (pkg_dir / "critic_objections.json").write_text(
+        json.dumps({"critic_blind_to_author_argument": True, "packet_sha256": pkt_sha, "objections": c_objs}, indent=2),
+        encoding="utf-8",
+    )
+    (pkg_dir / "author_responses.json").write_text(
+        json.dumps(
+            {
+                "responses": [
+                    {"id": o["id"], "author_action": "rebutted_with_evidence", "author_response": f"Answered {o['id']} with primary statutory and empirical evidence."}
+                    for o in c_objs
+                ]
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    (pkg_dir / "critic_verdicts.json").write_text(
+        json.dumps(
+            {
+                "packet_sha256": pkt_sha,
+                "published_unresolved_ids": [],
+                "verdicts": [
+                    {"id": o["id"], "critic_verdict": "resolved", "critic_verdict_reason": f"Critic verified evidence for {o['id']}."}
+                    for o in c_objs
+                ],
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    (pkg_dir / "amendments.json").write_text(
+        json.dumps(
+            {
+                "short_title": "Demo Amendment Bill 2026",
+                "long_title": "A Bill to amend the Demo Act 2026.",
+                "principal_act": "Demo Act 2026",
+                "schedules": [
+                    {
+                        "schedule_id": "1",
+                        "title": "Repeal of section 20",
+                        "part_id": "core_part",
+                        "items": [
+                            {
+                                "item_num": "1",
+                                "target_path": "demo_act_2026:Part 1/s 20",
+                                "target_label": "Section 20",
+                                "action": "repeal",
+                            }
+                        ],
                     }
                 ],
             },

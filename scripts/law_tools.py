@@ -28,6 +28,7 @@ import argparse
 import hashlib
 import json
 import re
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -121,30 +122,71 @@ def _frl_paginate(
     page_size: int = 500,
     max_pages: int = 200,
     timeout: int = 30,
+    retries: int = 3,
+    min_completeness_ratio: float = 0.99,
 ) -> tuple[list[dict], int | None]:
     """
     Paginate an FRL OData endpoint using `$count=true`, `$orderby=id`, `$top`, and `$skip`.
-    FRL does not emit `@odata.nextLink`, so offset pagination is required whenever matches > 100.
+    Item 2: NEVER stops early when a page returns fewer than `page_size` rows (e.g. FRL
+    returning 499 of 500 at `$skip=5000`). Advances `skip += page_size` until `skip >= total_count`,
+    retries failed pages, deduplicates by `id`, and raises RuntimeError if collected rows are
+    materially below `$count` so incomplete caches are never written.
     """
     sep = "&" if "?" in base_url else "?"
-    items: list[dict] = []
+    by_id: dict[str, dict] = {}
+    ordered: list[dict] = []
     total_count: int | None = None
     skip = 0
+    consecutive_empty = 0
+
     for _ in range(max_pages):
         url = f"{base_url}{sep}$count=true&$orderby=id&$top={page_size}&$skip={skip}"
-        payload = _frl_get_json(url, timeout=timeout)
+        payload: dict | None = None
+        last_exc: Exception | None = None
+        for attempt in range(retries):
+            try:
+                payload = _frl_get_json(url, timeout=timeout)
+                break
+            except Exception as exc:
+                last_exc = exc
+                if attempt + 1 < retries:
+                    time.sleep(0.5 * (attempt + 1))
+        if payload is None:
+            raise RuntimeError(f"FRL pagination failed at $skip={skip} after {retries} retries: {last_exc}")
+
         if total_count is None and isinstance(payload.get("@odata.count"), int):
             total_count = int(payload["@odata.count"])
         batch = payload.get("value", [])
         if not batch:
+            consecutive_empty += 1
+            if total_count is None or skip >= total_count or consecutive_empty >= 2:
+                break
+        else:
+            consecutive_empty = 0
+            for item in batch:
+                iid = item.get("id")
+                if iid is not None:
+                    if iid not in by_id:
+                        by_id[iid] = item
+                        ordered.append(item)
+                else:
+                    ordered.append(item)
+
+        skip += page_size
+        if total_count is not None:
+            if skip >= total_count:
+                break
+        elif len(batch) < page_size:
             break
-        items.extend(batch)
-        skip += len(batch)
-        if len(batch) < page_size:
-            break
-        if total_count is not None and skip >= total_count:
-            break
-    return items, total_count
+
+    if total_count is not None and total_count > 0:
+        min_expected = int(total_count * min_completeness_ratio)
+        if len(ordered) < min_expected:
+            raise RuntimeError(
+                f"FRL pagination incomplete: collected {len(ordered)} of {total_count} reported rows "
+                f"({len(ordered) / total_count:.1%}); refusing to return partial results."
+            )
+    return ordered, total_count
 
 
 def load_or_refresh_in_force_instruments_cache(
@@ -635,10 +677,157 @@ def check_complete_volumes(
 
 
 # ============================================================================
+# 1B. WORD-STYLE (.docx) ACT STRUCTURE PARSER (ActHead1..ActHead9 vs TOC1..TOC9)
+# ============================================================================
+ACT_HEAD_STYLE_RE = re.compile(r"^ActHead(\d+)$")
+TOC_STYLE_RE = re.compile(r"^TOC(\d+)$")
+SECTION_NUM_TOKEN = r"\d+(?:-\d+)?[A-Z]*"
+LEADING_SEC_NUM_RE = re.compile(rf"^({SECTION_NUM_TOKEN})(?:\t|\s+)(.+)$")
+UNIT_LABEL_RE = re.compile(
+    r"^(Chapter|Part|Division|Subdivision|Schedule)\s+([0-9A-Z]+(?:[.\-][0-9A-Z]+)*)\b",
+    re.I,
+)
+
+
+def _para_text(p_elem: ET.Element, w_ns: str) -> str:
+    tag_t = f"{w_ns}t"
+    tag_nbh = f"{w_ns}noBreakHyphen"
+    tag_tab = f"{w_ns}tab"
+    tag_br = f"{w_ns}br"
+    parts: list[str] = []
+    for elem in p_elem.iter():
+        if elem.tag == tag_t and elem.text:
+            parts.append(elem.text)
+        elif elem.tag == tag_nbh:
+            parts.append("-")
+        elif elem.tag == tag_tab:
+            parts.append("\t")
+        elif elem.tag == tag_br:
+            parts.append("\n")
+    return "".join(parts)
+
+
+def _short_heading_label(heading_text: str) -> str:
+    norm = heading_text.replace("\u00a0", " ").strip()
+    m = UNIT_LABEL_RE.match(norm)
+    if m:
+        return f"{m.group(1).capitalize()} {m.group(2)}"
+    ms = LEADING_SEC_NUM_RE.match(norm)
+    if ms:
+        return f"s {ms.group(1)}"
+    return norm[:50]
+
+
+def extract_docx_structure(docx_path: Path, volume_id: str | None = None) -> dict:
+    """
+    Item A: Read an Act's exact structure directly from OPC Word styles (`ActHead1`..`ActHead9`)
+    and reconcile heading counts at each level against the volume's own Table of Contents
+    (`TOC1`..`TOC9`). Produces globally unique full paths for every Chapter, Part, Division,
+    Subdivision, Schedule, and section without regex guessing on plain text.
+    """
+    vol_id = volume_id or docx_path.stem
+    with zipfile.ZipFile(docx_path) as zf:
+        root = ET.fromstring(zf.read("word/document.xml"))
+    w_ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    tag_p = f"{w_ns}p"
+    tag_ppr = f"{w_ns}pPr"
+    tag_pstyle = f"{w_ns}pStyle"
+    attr_val = f"{w_ns}val"
+
+    toc_counts: dict[int, int] = {}
+    head_counts: dict[int, int] = {}
+    paragraphs: list[tuple[str, str]] = []  # (style, text)
+
+    for p in root.iter(tag_p):
+        ppr = p.find(tag_ppr)
+        pstyle = ppr.find(tag_pstyle) if ppr is not None else None
+        style = pstyle.attrib.get(attr_val, "") if pstyle is not None else ""
+        txt = _para_text(p, w_ns)
+        if not txt.strip():
+            continue
+        paragraphs.append((style, txt))
+        tm = TOC_STYLE_RE.match(style)
+        if tm:
+            lvl = int(tm.group(1))
+            toc_counts[lvl] = toc_counts.get(lvl, 0) + 1
+        hm = ACT_HEAD_STYLE_RE.match(style)
+        if hm:
+            lvl = int(hm.group(1))
+            head_counts[lvl] = head_counts.get(lvl, 0) + 1
+
+    stack: list[tuple[int, str]] = []
+    nodes: list[dict] = []
+    sections: list[dict] = []
+    structural_units: list[dict] = []
+
+    for p_idx, (style, txt) in enumerate(paragraphs, 1):
+        hm = ACT_HEAD_STYLE_RE.match(style)
+        if not hm:
+            continue
+        lvl = int(hm.group(1))
+        norm = txt.replace("\u00a0", " ").strip()
+        short_lbl = _short_heading_label(norm)
+        stack = [(l, s) for l, s in stack if l < lvl]
+        stack.append((lvl, short_lbl))
+        full_path = f"{vol_id}:{'/'.join(s for _, s in stack)}"
+
+        # Identify whether this ActHead is a section or a structural container
+        um = UNIT_LABEL_RE.match(norm)
+        sm = LEADING_SEC_NUM_RE.match(norm) if not um else None
+        node = {
+            "volume": vol_id,
+            "level": lvl,
+            "style": style,
+            "label": short_lbl,
+            "heading": norm,
+            "full_path": full_path,
+            "start_para": p_idx,
+            "end_para": len(paragraphs),
+            "kind": um.group(1).capitalize() if um else ("Section" if sm else f"Level{lvl}"),
+            "id": um.group(2) if um else (sm.group(1) if sm else short_lbl),
+            "section": sm.group(1) if sm else None,
+        }
+        nodes.append(node)
+
+    # Close end_para for each node at the next heading of equal or higher level
+    for i, node in enumerate(nodes):
+        for j in range(i + 1, len(nodes)):
+            if nodes[j]["level"] <= node["level"]:
+                node["end_para"] = nodes[j]["start_para"] - 1
+                break
+        node["text"] = "\n".join(paragraphs[k - 1][1] for k in range(node["start_para"], node["end_para"] + 1))
+        if node["section"] is not None:
+            sections.append(node)
+        else:
+            structural_units.append(node)
+
+    all_levels = sorted(set(toc_counts) | set(head_counts))
+    toc_reconciliation = {
+        f"level_{lvl}": {
+            "act_head_count": head_counts.get(lvl, 0),
+            "toc_count": toc_counts.get(lvl, 0),
+            "matches": head_counts.get(lvl, 0) == toc_counts.get(lvl, 0),
+        }
+        for lvl in all_levels
+    }
+
+    return {
+        "volume": vol_id,
+        "docx_path": str(docx_path),
+        "paragraph_count": len(paragraphs),
+        "heading_counts_by_level": {f"ActHead{k}": v for k, v in sorted(head_counts.items())},
+        "toc_counts_by_level": {f"TOC{k}": v for k, v in sorted(toc_counts.items())},
+        "toc_reconciliation": toc_reconciliation,
+        "all_levels_match_toc": all(v["matches"] for v in toc_reconciliation.values()) if toc_reconciliation else True,
+        "structural_units": structural_units,
+        "sections": sections,
+        "nodes": nodes,
+    }
+
+
+# ============================================================================
 # 2. SECTION SPLITTING & CROSS-REFERENCE MAP
 # ============================================================================
-SECTION_NUM_TOKEN = r"\d+(?:-\d+)?[A-Z]{0,4}"
-
 SECTION_HEADING_PATTERNS = (
     re.compile(rf"^({SECTION_NUM_TOKEN})(?:\t|  +)([A-Z].*)$"),
     re.compile(rf"^Section\s+({SECTION_NUM_TOKEN})[\s:\u2014\-]+([A-Z].*)$"),
@@ -904,6 +1093,233 @@ STATE_AGREEMENT_RE = re.compile(
 
 STATE_HIT_CAP = 100
 FOCUS_HIT_CAP = 200
+
+
+def build_law_index_from_docx(
+    docx_volumes: list[tuple[str, Path]],
+    *,
+    act_name: str | None = None,
+    focus_terms: list[str] | None = None,
+    target_sections: list[str] | None = None,
+    instruments: dict | None = None,
+    referencing_acts: dict | None = None,
+    declared_gaps: list[str] | None = None,
+) -> dict:
+    """
+    Item A: Build a full multi-volume law index directly from OPC `.docx` Word styles
+    (`ActHead1`..`ActHead9` vs `TOC1`..`TOC9`) — zero regex guessing on plain text.
+    """
+    if not docx_volumes:
+        raise ValueError("build_law_index_from_docx requires at least one (volume_id, docx_path) pair")
+
+    vol_summaries: list[dict] = []
+    all_units: list[dict] = []
+    sec_by_num: dict[str, list[dict]] = {}
+    ext_acts: dict[str, dict] = {}
+    state_hits: list[dict] = []
+    total_state_hits = 0
+    mandatory_sections: list[dict] = []
+    mandatory_paths: set[str] = set()
+    focus_paths: set[str] = set()
+    focus_hits: list[dict] = []
+    total_focus_hits = 0
+    toc_reports: dict[str, dict] = {}
+
+    norm_self = (act_name or "").strip().lower()
+    term_pats = [(t, re.compile(re.escape(t), re.I)) for t in (focus_terms or []) if t.strip()]
+    target_set = set(target_sections or [])
+    target_ref_pats = [
+        (s, re.compile(rf"\b(?:section|subsection|paragraph|subparagraph|sections)\s+{re.escape(s)}(?:\b|\()", re.I))
+        for s in (target_sections or [])
+    ]
+
+    for vol_id, docx_path in docx_volumes:
+        parsed = extract_docx_structure(docx_path, volume_id=vol_id)
+        toc_reports[vol_id] = {
+            "heading_counts_by_level": parsed["heading_counts_by_level"],
+            "toc_counts_by_level": parsed["toc_counts_by_level"],
+            "all_levels_match_toc": parsed["all_levels_match_toc"],
+            "toc_reconciliation": parsed["toc_reconciliation"],
+        }
+        vol_summaries.append(
+            {
+                "volume": vol_id,
+                "docx_path": str(docx_path),
+                "paragraph_count": parsed["paragraph_count"],
+                "section_count": len(parsed["sections"]),
+                "structural_unit_count": len(parsed["structural_units"]),
+                "all_levels_match_toc": parsed["all_levels_match_toc"],
+            }
+        )
+
+        for u in parsed["structural_units"]:
+            rec = {
+                "volume": vol_id,
+                "level": u["level"],
+                "style": u["style"],
+                "kind": u["kind"],
+                "id": u["id"],
+                "title": u["heading"],
+                "path": u["full_path"],
+                "unit_key": f"{u['full_path']}@P{u['start_para']}",
+                "start_para": u["start_para"],
+                "end_para": u["end_para"],
+            }
+            all_units.append(rec)
+            for _, pat in MANDATORY_SECTION_RULES:
+                if pat.search(u["heading"]):
+                    mandatory_paths.add(u["full_path"])
+
+        for s in parsed["sections"]:
+            sec_num = s["section"]
+            parent_path = s["full_path"].rsplit("/", 1)[0] if "/" in s["full_path"] else s["full_path"]
+            sec_by_num.setdefault(sec_num, []).append(
+                {
+                    "volume": vol_id,
+                    "full_path": s["full_path"],
+                    "heading": s["heading"],
+                    "start_para": s["start_para"],
+                }
+            )
+            matched_cats = [cat for cat, pat in MANDATORY_SECTION_RULES if pat.search(s["heading"])]
+            in_mand_parent = any(s["full_path"].startswith(mp + "/") or parent_path == mp for mp in mandatory_paths)
+            if matched_cats or in_mand_parent:
+                mandatory_paths.add(parent_path)
+                mandatory_sections.append(
+                    {
+                        "volume": vol_id,
+                        "full_path": s["full_path"],
+                        "section": sec_num,
+                        "heading": s["heading"],
+                        "start_para": s["start_para"],
+                        "categories": matched_cats or ["transitional_or_mandatory_unit"],
+                    }
+                )
+            if sec_num in target_set:
+                focus_paths.add(parent_path)
+                total_focus_hits += 1
+                if len(focus_hits) < FOCUS_HIT_CAP:
+                    focus_hits.append(
+                        {
+                            "volume": vol_id,
+                            "full_path": s["full_path"],
+                            "section": sec_num,
+                            "heading": s["heading"],
+                            "reason": "target_section",
+                        }
+                    )
+
+            body_text = s["text"]
+            for am in EXTERNAL_ACT_RE.finditer(body_text):
+                cited = re.sub(r"\s+", " ", am.group(1)).strip()
+                if norm_self and cited.lower() == norm_self:
+                    continue
+                erec = ext_acts.setdefault(
+                    cited,
+                    {"act_name": cited, "hit_count": 0, "volumes": set(), "sample_paths": []},
+                )
+                erec["hit_count"] += 1
+                erec["volumes"].add(vol_id)
+                if len(erec["sample_paths"]) < 5:
+                    erec["sample_paths"].append(s["full_path"])
+
+            if STATE_AGREEMENT_RE.search(body_text):
+                total_state_hits += 1
+                if len(state_hits) < STATE_HIT_CAP:
+                    state_hits.append(
+                        {"volume": vol_id, "full_path": s["full_path"], "section": sec_num, "snippet": body_text[:140]}
+                    )
+
+            for term, pat in term_pats:
+                if pat.search(body_text):
+                    focus_paths.add(parent_path)
+                    total_focus_hits += 1
+                    if len(focus_hits) < FOCUS_HIT_CAP:
+                        focus_hits.append(
+                            {"volume": vol_id, "full_path": s["full_path"], "section": sec_num, "reason": f"term:{term}"}
+                        )
+                    break
+            for tsec, pat in target_ref_pats:
+                if sec_num != tsec and pat.search(body_text):
+                    focus_paths.add(parent_path)
+                    total_focus_hits += 1
+                    if len(focus_hits) < FOCUS_HIT_CAP:
+                        focus_hits.append(
+                            {
+                                "volume": vol_id,
+                                "full_path": s["full_path"],
+                                "section": sec_num,
+                                "reason": f"references_section:{tsec}",
+                            }
+                        )
+                    break
+
+    duplicate_sections = [
+        {"section": sec, "occurrences": occs}
+        for sec, occs in sorted(sec_by_num.items())
+        if len(occs) > 1
+    ]
+    external_act_list = [
+        {
+            "act_name": rec["act_name"],
+            "hit_count": rec["hit_count"],
+            "volumes": sorted(rec["volumes"]),
+            "sample_paths": rec["sample_paths"],
+        }
+        for rec in sorted(ext_acts.values(), key=lambda r: (-r["hit_count"], r["act_name"]))
+    ]
+
+    selected_paths = mandatory_paths | focus_paths
+    not_selected_units = [
+        u
+        for u in all_units
+        if not any(sp == u["path"] or sp.startswith(u["path"] + "/") for sp in selected_paths)
+    ]
+
+    truncation = {
+        "state_agreement_references": {
+            "capped": total_state_hits > STATE_HIT_CAP,
+            "kept": len(state_hits),
+            "total": total_state_hits,
+            "cap": STATE_HIT_CAP,
+        },
+        "focus_hits": {
+            "capped": total_focus_hits > FOCUS_HIT_CAP,
+            "kept": len(focus_hits),
+            "total": total_focus_hits,
+            "cap": FOCUS_HIT_CAP,
+        },
+    }
+
+    gaps = list(declared_gaps or [])
+    if instruments is None:
+        gaps.append("Subordinate legislative instruments were not attached to this index; run `law_tools.py instruments`.")
+    elif instruments.get("gaps"):
+        gaps.extend(instruments["gaps"])
+    if referencing_acts is None:
+        gaps.append("Other Commonwealth Acts citing this Act were not searched; run `law_tools.py referencing-acts`.")
+    elif referencing_acts.get("gaps"):
+        gaps.extend(referencing_acts["gaps"])
+
+    return {
+        "source_mode": "docx_word_styles",
+        "act_name": act_name,
+        "volume_count": len(docx_volumes),
+        "volumes": vol_summaries,
+        "toc_reconciliation": toc_reports,
+        "all_volumes_match_toc": all(v["all_levels_match_toc"] for v in toc_reports.values()),
+        "structure": all_units,
+        "mandatory_read_sections": mandatory_sections,
+        "duplicate_sections": duplicate_sections,
+        "external_act_references": external_act_list,
+        "referencing_acts": referencing_acts,
+        "state_agreement_references": state_hits,
+        "focus_hits": focus_hits,
+        "truncation": truncation,
+        "instruments": instruments,
+        "not_selected_units": not_selected_units,
+        "gaps": gaps,
+    }
 
 
 def build_law_index(
@@ -1475,17 +1891,27 @@ def main() -> int:
             print(out)
         return 0
     if args.cmd == "index":
-        vols = [(p.stem, p.read_text(encoding="utf-8")) for p in args.vol_paths]
         inst_data = json.loads(args.instruments.read_text(encoding="utf-8")) if args.instruments else None
         ref_data = json.loads(args.referencing_acts.read_text(encoding="utf-8")) if args.referencing_acts else None
-        res = build_law_index(
-            vols,
-            act_name=args.act_name,
-            focus_terms=args.terms,
-            target_sections=args.targets,
-            instruments=inst_data,
-            referencing_acts=ref_data,
-        )
+        if all(p.suffix.lower() == ".docx" for p in args.vol_paths):
+            res = build_law_index_from_docx(
+                [(p.stem, p) for p in args.vol_paths],
+                act_name=args.act_name,
+                focus_terms=args.terms,
+                target_sections=args.targets,
+                instruments=inst_data,
+                referencing_acts=ref_data,
+            )
+        else:
+            vols = [(p.stem, p.read_text(encoding="utf-8")) for p in args.vol_paths]
+            res = build_law_index(
+                vols,
+                act_name=args.act_name,
+                focus_terms=args.terms,
+                target_sections=args.targets,
+                instruments=inst_data,
+                referencing_acts=ref_data,
+            )
         out = json.dumps(res, indent=2)
         if args.out:
             args.out.write_text(out + "\n", encoding="utf-8")

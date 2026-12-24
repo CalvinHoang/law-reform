@@ -1,6 +1,6 @@
 # Law Reform — Australian Legislative & Fiscal Reform Engine
 
-A deterministic engine for drafting **evidence-grounded, OPC-grade Australian Exposure Draft Bills** and auditing their economic and fiscal impacts against one transparent objective: **real Gross National Income (GNI) per existing resident** (with GDP and productivity channels explained alongside it).
+A deterministic engine for drafting **Delete-first, OPC-grade Australian Exposure Draft Bills** and auditing their economic and fiscal impacts against one transparent objective: **real Gross National Income (GNI) per existing resident** (with GDP and productivity channels explained alongside it).
 
 Every reform package is compiled into a plain-English static citizen web site ([`docs/index.html`](docs/index.html)) directly from canonical `packages/*/results.json` files—with interactive Optional Module toggles, explicit losers tables, uncertainty bands, and SHA-256 primary-source verification.
 
@@ -8,7 +8,7 @@ Every reform package is compiled into a plain-English static citizen web site ([
 
 ## Two-Layer Architecture
 
-1. **Layer 1 — Strategy & Selection ([`strategy_layer.md`](.agents/skills/legislative-fiscal-reform/references/strategy_layer.md), [`explorer.md`](.agents/skills/legislative-fiscal-reform/references/explorer.md)):** Evaluates `keep`, `narrow`, and `repeal` symmetrically for each major part of an Act plus one `whole_scheme_redesign`, using the **Cowen–Baumol frontier lens** (talent allocation, compounding growth, capital magnetism, institutional norms) and two-way durability. Never lets a static floor alone veto uncertain upside or justify optimising a broken institution.
+1. **Layer 1 — Strategy & Selection ([`strategy_layer.md`](.agents/skills/legislative-fiscal-reform/references/strategy_layer.md), [`explorer.md`](.agents/skills/legislative-fiscal-reform/references/explorer.md)):** Applies the five-step engineering order (**Question requirements → Delete → Optimise → Accelerate → Automate**) and the **Cowen–Baumol second-order frontier lens** (talent allocation, compounding growth, capital magnetism, institutional norms): start with free brainstorming and test full repeal first for every major part, read and diagnose the whole law before selecting or dropping anything, run a second round of ideas after diagnosis, then compare `keep`, `narrow`, `repeal`, and `whole_scheme_redesign` on expected growth with harm counted.
 2. **Layer 2 — Conservative Static Floor & Bill Compiler (`core/blocks/`, `core/templates/`, `scripts/law_tools.py`, `scripts/check_package.py`):** Evaluates selected reforms through four lenses (**price theory, public finance, public choice, and law and economics**; see [`theory_reference.md`](.agents/skills/legislative-fiscal-reform/references/theory_reference.md)), emits a strictly sourced **10-year static real GNI per existing resident lower-bound floor** (zero fabricated growth-rate hockey sticks), and compiles a collision-audited OPC Bill + severable Optional Module Ledger.
 
 ---
@@ -49,7 +49,7 @@ Open [`docs/index.html`](docs/index.html) in any browser to inspect the generate
 ### Reusable One-Shot `/goal` Prompt Template
 
 ```text
-/goal Follow .agents/skills/legislative-fiscal-reform/SKILL.md and references/strategy_layer.md end-to-end to build one production-ready, growth-maximising Federal reform package from scratch for `packages/<pkg>/` (<Act Name> — <core bottleneck>).
+/goal Follow .agents/skills/legislative-fiscal-reform/SKILL.md and references/strategy_layer.md end-to-end to build one production-ready, Delete-first Federal reform package from scratch for `packages/<pkg>/` (<Act Name> — <core bottleneck>).
 
 Hard rules:
 - Zero changes to `core/` or `core/templates/`; never edit frozen tests; never fabricate sources.

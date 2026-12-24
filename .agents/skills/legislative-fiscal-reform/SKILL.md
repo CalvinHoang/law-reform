@@ -14,7 +14,7 @@ description: >-
 
 This repo is a general engine for reforming any Australian law (Commonwealth, State, or Territory). It separates **Strategy & Selection (Layer 1)** from **Conservative Static Floor & Bill Compilation (Layer 2)** so strict Treasury-grade accounting never traps the engine into median-economist incrementalism:
 
-- **Layer 1 — Strategy & Selection ([`references/strategy_layer.md`](./references/strategy_layer.md), EXPLORE & TRIAGE):** Evaluates `keep`, `narrow`, and `repeal` symmetrically for each major part plus one `whole_scheme_redesign`, using the **Cowen–Baumol second-order frontier lens** (talent allocation, compounding growth, capital magnetism, institutional norms) and two-way durability. Never chooses on the static floor alone or drops an idea solely for thin evidence.
+- **Layer 1 — Strategy & Selection ([`references/strategy_layer.md`](./references/strategy_layer.md), EXPLORE & TRIAGE):** Applies the five-step engineering order (**Question requirements → Delete → Optimise → Accelerate → Automate**) and the **Cowen–Baumol second-order frontier lens** (talent allocation, compounding growth, capital magnetism, institutional norms): start with free brainstorming and test full repeal first for every major part; read and diagnose the whole law before finally selecting or dropping anything; run a second round of ideas after diagnosis; then compare `keep`, `narrow`, `repeal`, and `whole_scheme_redesign` on expected growth with harm counted.
 - **Layer 2 — Conservative Static Floor & Bill Compiler (`core/`, `core/blocks/`, `core/templates/`, `scripts/law_tools.py`, `scripts/check_package.py`):** Evaluates selected reforms through four lenses (**price theory, public finance, public choice, and law and economics**; see [`references/theory_reference.md`](./references/theory_reference.md)), computes a strictly sourced **10-year static real GNI per existing resident lower-bound floor** (zero fabricated growth-rate hockey sticks), and compiles collision-audited Bills + Optional Module Ledgers.
 
 Each package contains:
@@ -137,9 +137,13 @@ Depart from 2–5 only when the comparative-institutions test (M1) shows the mar
 - Gate failures during VERIFY are logged to `packages/<pkg>/gate_log.jsonl` (`idea_id`, `gate`, `failed`, `resolution` ∈ `{redesigned, dropped, module}`), and creativity metrics are computed deterministically by `scripts/creativity_metrics.py` (never self-reported).
 - Stage 0 accepts **only** cards selected by the light screen. Write the sized shortlist (`scripts/ambition.py shortlist`) before drafting.
 
-### Stage 0 — Layer 1 Strategy Triage *(Competing Options + Frontier Leverage)*
+### Stage 0 — Layer 1 Strategy Triage *(Question → Delete + Frontier Leverage)*
 - **Read first:** [Layer 1 — Strategy & Selection](./references/strategy_layer.md).
-- Compare `keep`, `narrow`, `repeal`, and one `whole_scheme_redesign` symmetrically before drafting; never presuppose repeal or keep.
+- Follow the exact four-step order:
+  1. Start with free brainstorming (Stage -1 EXPLORE) and **test full repeal first (`Question → Delete`)** for every major part.
+  2. Do **not** finally select or drop any option until the whole law is read (Stage 1), diagnosed with `theory_reference.md`, and checked against key evidence.
+  3. After the diagnosis, run a **second round of ideas**, then calculate and compare `keep`, `narrow`, `repeal`, and `whole_scheme_redesign` (`options.json` + `evaluate_options.py`), run the blind critic (`critic_packet.py`), and draft (`amendments.json` -> `bill.md`).
+  4. Repeal must still beat `keep`, `narrow`, and `whole_scheme_redesign` on expected growth, with the harm from deleting counted.
 - Score candidate reforms on the 4-factor leverage matrix with an evidence reference for every factor, and document the **Cowen–Baumol second-order frontier effects** (talent allocation, compounding growth, institutional norms) qualitatively before handing off to Layer 2's conservative static floor:
 $$\text{Leverage Score} = \text{Reach} \times \text{Exposure} \times \text{Restrictiveness} \times \text{Technology Flywheel}$$
 

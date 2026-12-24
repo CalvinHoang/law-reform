@@ -448,12 +448,9 @@ def check_options_matrix(
         elif root is not None:
             man = _manifest(root)
             if man:
-                if "quoted_figure" in pbase and "scale" in pbase and "line" in pbase:
-                    from scripts.ambition import check_sourced_figure
+                from scripts.ambition import check_sourced_figure
 
-                    errs.extend(check_sourced_figure(pbase, "regime_scope.primary_base", root))
-                elif pbase["source_id"] not in man:
-                    errs.append(f"{g} regime_scope.primary_base.source_id '{pbase['source_id']}' not in sources/manifest.json")
+                errs.extend(check_sourced_figure(pbase, "regime_scope.primary_base", root))
         if not isinstance(scope.get("booked_measures"), list):
             errs.append(f"{g} regime_scope.booked_measures must be a list")
 
@@ -518,11 +515,30 @@ def check_options_matrix(
             f"{g} contradiction: at least one part selected 'whole_scheme_redesign', but whole_scheme_redesign.selected is false"
         )
 
-    # Item 7: Reconcile typed figures against calculated options_computed.json
+    # Item 7: Live-recompute options from model.py when present (never trust hand-written options_computed.json)
     comp_path = pkg_dir / "options_computed.json"
-    if comp_path.exists():
-        from scripts.evaluate_options import reconcile_options_against_computed
+    model_path = pkg_dir / "model.py"
+    from scripts.evaluate_options import reconcile_options_against_computed, run_package_options
 
+    if model_path.exists() and root is not None:
+        try:
+            live_comp = run_package_options(pkg_dir.name, root=root)
+        except Exception as exc:
+            errs.append(f"{g} failed live evaluate_options() from model.py: {exc}")
+        else:
+            errs.extend(reconcile_options_against_computed(data, live_comp))
+            if comp_path.exists():
+                committed_comp = json.loads(comp_path.read_text(encoding="utf-8"))
+                if committed_comp != live_comp:
+                    errs.append(
+                        f"{g} options_computed.json differs from live evaluate_options() output; "
+                        f"re-run `python scripts/evaluate_options.py {pkg_dir.name}`"
+                    )
+            elif require:
+                errs.append(
+                    f"{g} Missing options_computed.json; run `python scripts/evaluate_options.py {pkg_dir.name}`"
+                )
+    elif comp_path.exists():
         errs.extend(reconcile_options_against_computed(data, json.loads(comp_path.read_text(encoding="utf-8"))))
     elif require:
         errs.append(
@@ -530,7 +546,8 @@ def check_options_matrix(
             "so option figures are calculated from config.py/model.py rather than typed"
         )
 
-    # Item 10: Every Part in law_index.json must be compared or listed in uncompared_parts with a reason
+    # Item 5 & 10: Every Part in law_index.json (keyed by full path so Chapter 4/Part 2 != Chapter 3/Part 2)
+    # must be compared in options.json::parts or listed in uncompared_parts with a reason.
     idx_path = pkg_dir / "law_index.json"
     if idx_path.exists():
         idx_data = json.loads(idx_path.read_text(encoding="utf-8"))
@@ -542,15 +559,22 @@ def check_options_matrix(
                     errs.append(f"{g} uncompared_parts entry for '{u['part']}' needs a reason (>= 10 chars)")
                 else:
                     uncomp_map[str(u["part"])] = reason
-        index_part_labels = sorted(
-            {f"Part {u['id']}" for u in (idx_data.get("structure") or []) if u.get("kind") == "Part" and u.get("id")}
-        )
-        for plabel in index_part_labels:
-            if plabel not in compared_index_parts and plabel not in uncomp_map:
-                errs.append(
-                    f"{g} '{plabel}' from law_index.json is neither compared in options.json::parts "
-                    "nor listed in options.json::uncompared_parts with a reason"
+        for u in idx_data.get("structure") or []:
+            if u.get("kind") != "Part" or not u.get("id"):
+                continue
+            full_p = str(u.get("path") or f"Part {u['id']}")
+            short_p = f"Part {u['id']}"
+            if full_p not in compared_index_parts and full_p not in uncomp_map:
+                # Allow short_p match ONLY if Part ID is unique across the whole index
+                same_id_count = sum(
+                    1 for x in (idx_data.get("structure") or [])
+                    if x.get("kind") == "Part" and x.get("id") == u["id"]
                 )
+                if same_id_count > 1 or (short_p not in compared_index_parts and short_p not in uncomp_map):
+                    errs.append(
+                        f"{g} '{full_p}' from law_index.json is neither compared in options.json::parts "
+                        "nor listed in options.json::uncompared_parts with a reason"
+                    )
 
     coh = data.get("package_coherence")
     if not isinstance(coh, dict) or not coh.get("overlaps_checked") or not coh.get("conflicts_checked"):

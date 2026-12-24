@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/amendments.schema.json",
+  "title": "Structured Bill Amendments (amendments.json)",
+  "description": "Item B: Authoritative structured amendment data from which bill.md is generated and against which Gate 21 runs omit, leftover-reference, and instrument checks directly.",
+  "type": "object",
+  "required": ["short_title", "long_title", "principal_act", "schedules"],
+  "properties": {
+    "short_title": { "type": "string", "minLength": 5 },
+    "long_title": { "type": "string", "minLength": 10 },
+    "principal_act": { "type": "string", "minLength": 5 },
+    "schedules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["schedule_id", "title", "items"],
+        "properties": {
+          "schedule_id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 3 },
+          "part_id": { "type": "string" },
+          "is_transitional": { "type": "boolean" },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["item_num", "target_path", "target_label", "action"],
+              "properties": {
+                "item_num": { "type": "string", "minLength": 1 },
+                "target_path": { "type": "string", "minLength": 1 },
+                "target_label": { "type": "string", "minLength": 1 },
+                "action": {
+                  "type": "string",
+                  "enum": ["repeal", "omit", "substitute", "insert", "transitional"]
+                },
+                "old_text": { "type": "string" },
+                "new_text": { "type": "string" },
+                "instruction_text": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

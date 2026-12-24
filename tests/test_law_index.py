@@ -252,3 +252,45 @@ def test_discover_referencing_acts_paginates_and_declares_gaps():
     assert res["referencing_act_count"] == 2
     assert {a["id"] for a in res["referencing_acts"]} == {"C2004A00818", "C2004A05145"}
     assert any("State/Territory Acts" in g for g in res["gaps"])
+
+
+def test_frl_paginate_continues_after_499_of_500_page_and_fails_if_incomplete():
+    """Item 2: Must NOT stop when a page returns 499 of 500; must fail if materially below $count."""
+    all_rows = [{"id": f"F2025L{i:05d}"} for i in range(1200)]
+
+    def fake_with_short_page(url: str, *, timeout: int = 30) -> dict:
+        import re as _re
+        skip = int(_re.search(r"\$skip=(\d+)", url).group(1))
+        top = int(_re.search(r"\$top=(\d+)", url).group(1))
+        batch = all_rows[skip : skip + top]
+        # Simulate FRL returning 499 of 500 on page 2 ($skip=500)
+        if skip == 500 and len(batch) == 500:
+            batch = batch[:499]
+        return {"@odata.count": 1200, "value": batch}
+
+    with patch.object(law_tools, "_frl_get_json", side_effect=fake_with_short_page):
+        rows, total = law_tools._frl_paginate("https://example.test/v1/titles", page_size=500)
+    assert total == 1200
+    assert len(rows) == 1199  # Did NOT stop at 999!
+
+    # Materially incomplete response (<99% of $count) MUST raise RuntimeError
+    def fake_truncated(url: str, *, timeout: int = 30) -> dict:
+        import re as _re
+        skip = int(_re.search(r"\$skip=(\d+)", url).group(1))
+        return {"@odata.count": 2000, "value": all_rows[:100] if skip == 0 else []}
+
+    with patch.object(law_tools, "_frl_get_json", side_effect=fake_truncated):
+        with pytest.raises(RuntimeError, match="FRL pagination incomplete"):
+            law_tools._frl_paginate("https://example.test/v1/titles", page_size=500)
+
+
+def test_real_cca_docx_word_style_structure_matches_toc():
+    """Item A & C: Real CCA Vol 1 .docx Word-style headings match TOC 1-to-1 and include 51ABZZU."""
+    v1 = ROOT / "sources" / "raw" / "C2026C00486_cca_2010_vol1.docx"
+    if not v1.exists():
+        pytest.skip("Real CCA Vol 1 .docx not present locally")
+    parsed = law_tools.extract_docx_structure(v1, volume_id="cca_2010_vol1")
+    assert parsed["all_levels_match_toc"] is True
+    sec_nums = {s["section"] for s in parsed["sections"]}
+    assert "51ABZZU" in sec_nums and "51ABZZA" in sec_nums
+
