@@ -139,7 +139,8 @@ def test_fixture2_verified_zero_fee_vs_unknown_uptake_never_coerced_to_zero():
     summary = summarize_claims_safely(rec["claims"])
     assert summary["proven_zero_ids"] == ["C_fee"]
     assert summary["missing_ids"] == ["C_uptake"]
-    assert summary["quantified_sum_excluding_missing"] == 0.0
+    assert summary["counts_by_status"]["proven_zero"] == 1
+    assert summary["counts_by_status"]["unknown"] == 1
     assert summary["has_unresolved_components"] is True
 
     # Reject unknown claim that smuggles a numeric 0.0 value
@@ -482,11 +483,18 @@ def test_end_to_end_mixed_data_rich_and_evidence_poor_mechanisms(tmp_path: Path)
         provision="Schedule 1 s 51AB",
         option="repeal",
         outcome="budget",
+        units="AUD_billions_npv_7pct",
         evidence_class="measured",
         evidence_grade="C",
         result_type="measured_component",
         value_status="quantified",
         value=0.085,
+        upstream_input_ids=["filing_fee_total_b"],
+        calculation={
+            "transform": "identity",
+            "input_ids": ["filing_fee_total_b"],
+            "display_decimals": 3,
+        },
         scope_label="partial — verified statutory filing fee receipts only",
         publishable_wording="Measured direct filing fee saving of $0.085B (partial component).",
     )
@@ -510,10 +518,33 @@ def test_end_to_end_mixed_data_rich_and_evidence_poor_mechanisms(tmp_path: Path)
     rec = _base_record([data_rich, evidence_poor], assessment_status="research_only", preferred_option="unresolved")
     rdir = tmp_path / "research" / "mixed_pkg"
     rdir.mkdir(parents=True)
+    (rdir / "results.json").write_text(
+        json.dumps(
+            {
+                "inputs": {
+                    "sourced": {
+                        "filing_fee_total_b": {
+                            "low": 0.085,
+                            "central": 0.085,
+                            "high": 0.085,
+                            "unit": "AUD_billions_npv_7pct",
+                            "provenance": {"kind": "sourced", "source_id": "abs_count"},
+                        }
+                    },
+                    "assumptions": {},
+                    "conventions": {},
+                    "structural": {},
+                    "policy": {},
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
     (rdir / "claims.json").write_text(json.dumps(rec, indent=2), encoding="utf-8")
     assert check_research_assessment(rdir, root=tmp_path) == []
     s = summarize_claims_safely(rec["claims"])
     assert s["quantified_ids"] == ["C_rich_fee"]
     assert s["missing_ids"] == ["C_poor_delay"]
-    assert s["quantified_sum_excluding_missing"] == 0.085
+    assert s["counts_by_status"]["quantified"] == 1
+    assert s["counts_by_status"]["unknown"] == 1
     assert s["has_unresolved_components"] is True

@@ -355,7 +355,7 @@ def test_sensitivity_share_supports_new_and_legacy_fields_zero_swing_and_missing
     from core.band import Band
     from core.blocks.monte_carlo import read_sensitivity_share_pct, run_monte_carlo
     from core.templates.base import check_material_evidence_grades
-    from scripts.policy_validator import validate_assumptions
+    from scripts.policy_validator import validate_model_output
 
     # New field preferred over legacy; missing returns None (never 0.0!)
     assert read_sensitivity_share_pct({"normalised_squared_sensitivity_share_pct": 42.5}) == 42.5
@@ -390,7 +390,7 @@ def test_sensitivity_share_supports_new_and_legacy_fields_zero_swing_and_missing
     flags = check_material_evidence_grades(payload_new)
     assert len(flags) == 1 and "squared sensitivity swings" in flags[0]
 
-    val_res = validate_assumptions(
+    val_res = validate_model_output(
         {
             "inputs": {
                 "assumptions": {
