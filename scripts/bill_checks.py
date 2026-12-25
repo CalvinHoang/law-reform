@@ -32,7 +32,7 @@ from scripts.law_tools import extract_docx_structure  # noqa: E402
 
 GATE = "[Gate 21: Bill checks]"
 VALID_ACTIONS = {"repeal", "omit", "substitute", "repeal_and_substitute", "insert", "transitional"}
-VALID_SUBTARGET_KINDS = {"subsection", "paragraph", "subparagraph", "definition", "table_item", "heading"}
+VALID_SUBTARGET_KINDS = {"subsection", "paragraph", "subparagraph", "definition", "table_item", "heading", "note"}
 GENERAL_REG_POWER_RE = re.compile(
     r"^(?:s\s*\d+[A-Z]?(?:\(\d+\))?|the\s+Act|regulation[- ]making\s+power)$", re.I
 )
@@ -124,20 +124,13 @@ def _index_act_nodes(vol_structures: list[dict]) -> tuple[dict[str, dict], list[
     return by_path, all_sections
 
 
-def _locate_sub_target_span(sec_text: str, sub_target: dict) -> tuple[int, int] | None:
-    r"""
-    Locate the character span `(start, end)` of a sub-provision inside a section's body text:
-      - `heading`: line 0 of the section
-      - `subsection`: block starting at `^(id)` (e.g. `(7A)`) until next `^(\d+[A-Z]?)`
-      - `paragraph` / `subparagraph`: line/block starting at `^(id)` (e.g. `(b)`, `(ii)`)
-      - `definition`: paragraph containing `id means` / `id has the meaning` / `id:`
-      - `table_item`: line starting with `id` (table item number)
-    """
+def _find_single_level_spans(sec_text: str, sub_target: dict) -> list[tuple[int, int]]:
+    """Return ALL matching character spans `(start, end)` for one sub_target level."""
     kind = sub_target["kind"]
     sid = str(sub_target["id"]).strip()
     lines = sec_text.splitlines(keepends=True)
     if not lines:
-        return None
+        return []
 
     offsets: list[int] = []
     pos = 0
@@ -146,8 +139,9 @@ def _locate_sub_target_span(sec_text: str, sub_target: dict) -> tuple[int, int] 
         pos += len(ln)
 
     if kind == "heading":
-        return 0, len(lines[0])
+        return [(0, len(lines[0]))]
 
+    matches: list[tuple[int, int]] = []
     if kind == "subsection":
         tok = sid if sid.startswith("(") else f"({sid})"
         start_pat = re.compile(rf"^\s*{re.escape(tok)}(?:\s|$)")
@@ -158,8 +152,8 @@ def _locate_sub_target_span(sec_text: str, sub_target: dict) -> tuple[int, int] 
                 while j < len(lines) and not next_pat.match(_norm_ws(lines[j])):
                     j += 1
                 end = offsets[j] if j < len(lines) else pos
-                return offsets[i], end
-        return None
+                matches.append((offsets[i], end))
+        return matches
 
     if kind in ("paragraph", "subparagraph"):
         tok = sid if sid.startswith("(") else f"({sid})"
@@ -171,8 +165,8 @@ def _locate_sub_target_span(sec_text: str, sub_target: dict) -> tuple[int, int] 
                 while j < len(lines) and not next_pat.match(_norm_ws(lines[j])):
                     j += 1
                 end = offsets[j] if j < len(lines) else pos
-                return offsets[i], end
-        return None
+                matches.append((offsets[i], end))
+        return matches
 
     if kind == "definition":
         def_pat = re.compile(
@@ -186,17 +180,48 @@ def _locate_sub_target_span(sec_text: str, sub_target: dict) -> tuple[int, int] 
                 while j < len(lines) and not next_def_pat.search(_norm_ws(lines[j])) and not re.match(r"^\s*\(\d+[A-Z]*\)", _norm_ws(lines[j])):
                     j += 1
                 end = offsets[j] if j < len(lines) else pos
-                return offsets[i], end
-        return None
+                matches.append((offsets[i], end))
+        return matches
 
     if kind == "table_item":
         item_pat = re.compile(rf"^\s*{re.escape(sid)}(?:\t|\s+)")
         for i, ln in enumerate(lines):
             if item_pat.match(_norm_ws(ln)):
-                return offsets[i], offsets[i] + len(ln)
-        return None
+                matches.append((offsets[i], offsets[i] + len(ln)))
+        return matches
 
-    return None
+    if kind == "note":
+        note_pat = re.compile(rf"^\s*{re.escape(sid)}\s*:", re.I)
+        for i, ln in enumerate(lines):
+            if note_pat.match(_norm_ws(ln)):
+                matches.append((offsets[i], offsets[i] + len(ln)))
+        return matches
+
+    return []
+
+
+def _locate_sub_target_span(sec_text: str, sub_target: dict) -> tuple[int, int] | None:
+    """
+    Locate a unique character span `(start, end)` for a single or nested `sub_target`
+    (supporting `child` chaining, e.g. subsection (2) -> paragraph (a)).
+    Raises `ValueError` if ambiguous (multiple matches at any level).
+    """
+    spans = _find_single_level_spans(sec_text, sub_target)
+    if not spans:
+        return None
+    if len(spans) > 1:
+        raise ValueError(
+            f"Ambiguous sub_target {sub_target.get('kind')} {sub_target.get('id')!r}: "
+            f"matched {len(spans)} locations in section; disambiguate with a parent subsection/paragraph"
+        )
+    s0, e0 = spans[0]
+    child = sub_target.get("child")
+    if isinstance(child, dict):
+        sub_span = _locate_sub_target_span(sec_text[s0:e0], child)
+        if sub_span is None:
+            return None
+        return s0 + sub_span[0], s0 + sub_span[1]
+    return s0, e0
 
 
 def apply_amendments_to_act(
@@ -315,7 +340,12 @@ def apply_amendments_to_act(
                         continue
                     live_sections[tpath]["text"] = cur_text.replace(ot, replacement, 1)
                 else:
-                    span = _locate_sub_target_span(cur_text, sub)
+                    try:
+                        span = _locate_sub_target_span(cur_text, sub)
+                    except ValueError as exc:
+                        errors.append(f"{GATE} Item {inum}: {exc} in {tpath!r}")
+                        failed_count += 1
+                        continue
                     if span is None:
                         errors.append(
                             f"{GATE} Item {inum}: sub_target {sub!r} not found inside {tpath!r}"
@@ -338,7 +368,12 @@ def apply_amendments_to_act(
                     continue
                 ot = _norm_ws(old_text)
                 if sub is not None:
-                    span = _locate_sub_target_span(cur_text, sub)
+                    try:
+                        span = _locate_sub_target_span(cur_text, sub)
+                    except ValueError as exc:
+                        errors.append(f"{GATE} Item {inum}: {exc} in {tpath!r}")
+                        failed_count += 1
+                        continue
                     if span is None:
                         errors.append(f"{GATE} Item {inum}: sub_target {sub!r} not found inside {tpath!r}")
                         failed_count += 1
@@ -391,6 +426,14 @@ def apply_amendments_to_act(
         "applied_count": applied_count,
         "failed_count": failed_count,
         "errors": errors,
+        "application_report": {
+            "applied_count": applied_count,
+            "failed_count": failed_count,
+            "post_patch_section_count": len(live_sections),
+            "repealed_containers": sorted(repealed_container_paths),
+            "repealed_whole_sections": sorted(repealed_whole_section_nums),
+            "coverage_complete": failed_count == 0 and len(errors) == 0,
+        },
     }
 
 
