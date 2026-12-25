@@ -352,8 +352,8 @@ def test_safe_summaries_refuse_incompatible_cca_claims_and_sum_compatible_flows(
 # §3 — Sensitivity description (new field + legacy fallback + zero swing + None)
 # ---------------------------------------------------------------------------
 def test_sensitivity_share_supports_new_and_legacy_fields_zero_swing_and_missing():
-    from core.band import Band
-    from core.blocks.monte_carlo import read_sensitivity_share_pct, run_monte_carlo
+    from core.band import Band, read_sensitivity_share_pct
+    from core.blocks.monte_carlo import run_monte_carlo
     from core.templates.base import check_material_evidence_grades
     from scripts.policy_validator import validate_model_output
 

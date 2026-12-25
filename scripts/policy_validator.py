@@ -17,9 +17,12 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 DEFAULT_OUTPUT = ROOT / "data" / "ndis_model_output.json"
 
 # OIA Environmental Valuation and Uncertainty Guidance Note (2023)
@@ -140,7 +143,7 @@ def validate_model_output(payload: dict) -> dict:
     # Material-assumption rule (Run 1.9e): any assumption > 10% share of squared sensitivity swings
     # must carry a substantive `why_not_derived` explanation (>= 20 chars) documenting
     # what published data was checked and why it could not be derived from primary sources.
-    from core.blocks.monte_carlo import read_sensitivity_share_pct
+    from core.band import read_sensitivity_share_pct
 
     for row in payload.get("economic_impact", {}).get("uncertainty_by_input", []):
         share = read_sensitivity_share_pct(row)

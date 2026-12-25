@@ -367,7 +367,7 @@ def run_gni_bridge(
         seed=mc_seed,
         stability_seeds=stability_seeds,
     )
-    from core.blocks.monte_carlo import read_sensitivity_share_pct
+    from core.band import read_sensitivity_share_pct
 
     oat_rows = mc_res["uncertainty_by_input"]
     assump_shares = [

@@ -181,7 +181,7 @@ def check_material_evidence_grades(payload: dict) -> list[str]:
     Flag only; never alters numbers. Reads `normalised_squared_sensitivity_share_pct`
     with legacy fallback to `variance_share_pct`; skips rows where unavailable.
     """
-    from core.blocks.monte_carlo import read_sensitivity_share_pct
+    from core.band import read_sensitivity_share_pct
 
     flags: list[str] = []
     sourced = payload.get("inputs", {}).get("sourced", {})

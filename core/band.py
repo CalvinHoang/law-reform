@@ -101,6 +101,21 @@ def monte_carlo_summary(samples: list[float], central: float) -> dict:
     }
 
 
+def read_sensitivity_share_pct(row: dict) -> float | None:
+    """
+    Read normalised squared sensitivity share from an OAT row, preferring the descriptive
+    `normalised_squared_sensitivity_share_pct` field and falling back to legacy `variance_share_pct`.
+    Returns None if neither field is present (never substitutes 0.0 for missing data).
+    """
+    if not isinstance(row, dict):
+        return None
+    for key in ("normalised_squared_sensitivity_share_pct", "variance_share_pct"):
+        val = row.get(key)
+        if isinstance(val, (int, float)) and not isinstance(val, bool):
+            return float(val)
+    return None
+
+
 def scale_raw(value: float, factor: float) -> float:
     """Scale a raw extracted source value by its declared unit scale factor."""
     return float(value) * float(factor)

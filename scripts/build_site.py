@@ -920,7 +920,7 @@ def render_package_page(r: dict[str, Any]) -> str:
         )
 
     # Top 6 OAT sensitivity drivers (share of squared sensitivity swings)
-    from core.blocks.monte_carlo import read_sensitivity_share_pct
+    from core.band import read_sensitivity_share_pct
 
     oat = sorted(r["uncertainty_by_input"], key=lambda x: float(x.get("swing_b", 0.0)), reverse=True)[:6]
     max_swing = max((float(x.get("swing_b", 0.0)) for x in oat), default=1.0) or 1.0
