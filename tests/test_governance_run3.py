@@ -117,6 +117,7 @@ BLOCK_INVENTORY: dict[str, tuple[str, tuple[str, ...]]] = {
     "compute_breakeven": ("core/blocks/breakeven.py", ("test_breakeven_known_answer_and_properties",)),
     "compute_breakeven_band": ("core/blocks/breakeven.py", ("test_breakeven_known_answer_and_properties",)),
     # Cohort exit by tier and destination (test-first)
+    "compute_service_reallocation": ("core/blocks/service_reallocation.py", ("test_service_reallocation_known_answer_and_flow_rule",)),
     "compute_cohort_exit": ("core/blocks/cohort_exit.py", ("test_cohort_exit_known_answer_and_destinations",)),
 }
 

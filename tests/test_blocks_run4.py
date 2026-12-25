@@ -558,3 +558,79 @@ def test_cohort_exit_seeded_mutations_fail_known_answer():
     ok, log = _mutation_fails_test(rel, "            carer[t] -= c_b\n", "            carer[t] -= c_b + u_b\n", name)
     assert ok, f"unmet need counted as market output escaped:\n{log}"
 
+
+# NDIS package (test-first): general block `service_reallocation`
+#   Any cut (or rise) in public purchases of a labour-intensive service that the
+#   national accounts measure at cost: disability care, aged care, childcare, hospital
+#   staffing, agency administration. Cutting purchases removes that measured output;
+#   the workers it frees move to other jobs (output ratio, non-participation), normal
+#   turnover absorbs part of each year's new release (a flow, never the stock), the rest
+#   lose output while between jobs, and informal carers who replace paid care by giving
+#   up paid work lose market output. Synthetic cases: a hospital staffing cut and an
+#   aged-care rise; nothing in the block knows about any one program.
+# ============================================================================
+def test_service_reallocation_known_answer_and_flow_rule():
+    from core.blocks.service_reallocation import compute_service_reallocation
+
+    out = compute_service_reallocation(
+        purchase_cut_b=[1.0, 2.0],
+        labour_share=0.5,
+        annual_wage_aud=50_000.0,
+        baseline_workforce=100_000.0,
+        normal_turnover_rate=0.05,
+        destination_output_ratio=0.9,
+        non_participation_share=0.2,
+        transition_years_lost=0.5,
+        informal_substitution_per_dollar=0.1,
+    )
+    # labour cut 0.5, 1.0 -> 10,000 then 20,000 workers released; new release 10,000 a year
+    assert out["workers_released"] == pytest.approx([10_000.0, 20_000.0], abs=1e-6)
+    # turnover absorbs 5% x 100,000 = 5,000 of each year's NEW release (flow, not stock)
+    assert out["displaced_workers"] == pytest.approx([5_000.0, 5_000.0], abs=1e-6)
+    assert out["transition_loss_b"] == pytest.approx([0.125, 0.125], abs=TOL)
+    # output: -cut + non-labour reused (1-L)cut + L cut (1-nilf) ratio - transition
+    assert out["output_delta_b"] == pytest.approx([-0.265, -0.405], abs=TOL)
+    assert out["informal_carer_output_b"] == pytest.approx([-0.1, -0.2], abs=TOL)
+    assert out["measured_service_output_b"] == pytest.approx([-1.0, -2.0], abs=TOL)
+
+    # Pure reallocation (ratio 1, everyone re-employed, no displacement) is output-neutral
+    neutral = compute_service_reallocation(
+        purchase_cut_b=[1.0, 1.0], labour_share=0.7, annual_wage_aud=50_000.0, baseline_workforce=1e6,
+        normal_turnover_rate=0.5, destination_output_ratio=1.0, non_participation_share=0.0,
+        transition_years_lost=1.0, informal_substitution_per_dollar=0.0,
+    )
+    assert neutral["output_delta_b"] == pytest.approx([0.0, 0.0], abs=TOL)
+
+    # A rise in purchases (negative cut) displaces no one; output mirrors the cut case
+    rise = compute_service_reallocation(
+        purchase_cut_b=[-1.0], labour_share=0.5, annual_wage_aud=50_000.0, baseline_workforce=100.0,
+        normal_turnover_rate=0.0, destination_output_ratio=0.9, non_participation_share=0.2,
+        transition_years_lost=0.5, informal_substitution_per_dollar=0.1,
+    )
+    assert rise["displaced_workers"] == [0.0]
+    assert rise["output_delta_b"] == pytest.approx([0.14], abs=TOL)
+    assert rise["informal_carer_output_b"] == pytest.approx([0.1], abs=TOL)
+
+    with pytest.raises(ValueError):
+        compute_service_reallocation(purchase_cut_b=[1.0], labour_share=75.0, annual_wage_aud=1.0, baseline_workforce=1.0,
+                                     normal_turnover_rate=0.1, destination_output_ratio=1.0, non_participation_share=0.0,
+                                     transition_years_lost=0.0, informal_substitution_per_dollar=0.0)
+    with pytest.raises(ValueError):
+        compute_service_reallocation(purchase_cut_b=[1.0], labour_share=0.5, annual_wage_aud=0.0, baseline_workforce=1.0,
+                                     normal_turnover_rate=0.1, destination_output_ratio=1.0, non_participation_share=0.0,
+                                     transition_years_lost=0.0, informal_substitution_per_dollar=0.0)
+    with pytest.raises(ValueError):
+        compute_service_reallocation(purchase_cut_b=[], labour_share=0.5, annual_wage_aud=1.0, baseline_workforce=1.0,
+                                     normal_turnover_rate=0.1, destination_output_ratio=1.0, non_participation_share=0.0,
+                                     transition_years_lost=0.0, informal_substitution_per_dollar=0.0)
+
+
+def test_service_reallocation_seeded_mutations_fail_known_answer():
+    rel = "core/blocks/service_reallocation.py"
+    name = "test_service_reallocation_known_answer_and_flow_rule"
+    ok, log = _mutation_fails_test(rel, "        new_release = released_t - prev_released", "        new_release = released_t", name)
+    assert ok, f"displacing the cumulative stock instead of the yearly flow escaped:\n{log}"
+    ok, log = _mutation_fails_test(rel, "        absorbed = min(max(new_release, 0.0), turnover_capacity)", "        absorbed = 0.0", name)
+    assert ok, f"ignoring normal turnover escaped:\n{log}"
+    ok, log = _mutation_fails_test(rel, "        reused_non_labour_b = cut - labour_b", "        reused_non_labour_b = 0.0", name)
+    assert ok, f"losing non-labour inputs as well as the service escaped:\n{log}"
