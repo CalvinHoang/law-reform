@@ -287,6 +287,19 @@ def check_package(
         errors.extend(check_two_tier_results(results_data, require=require_upgraded))
     errors.extend(check_options_matrix(pkg_dir, mechanisms, root, require=require_upgraded))
     errors.extend(check_critic_log(pkg_dir, require=require_upgraded))
+    claims_path = pkg_dir / "claims.json"
+    if claims_path.exists():
+        from scripts.research_claims import validate_claim_record
+
+        opt_path = pkg_dir / "options.json"
+        opt_data = json.loads(opt_path.read_text(encoding="utf-8")) if opt_path.exists() else None
+        errors.extend(
+            validate_claim_record(
+                json.loads(claims_path.read_text(encoding="utf-8")),
+                results_data=results_data,
+                options_data=opt_data,
+            )
+        )
     attr_errs, attr_warn = check_idea_attrition(pkg_dir, mechanisms)
     errors.extend(attr_errs)
     for w in attr_warn:

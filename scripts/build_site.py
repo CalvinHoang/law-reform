@@ -632,7 +632,7 @@ def discover_packages(root: Path = ROOT) -> list[dict[str, Any]]:
                 "yr10_per_resident_aud": yr10_per_res,
                 "layer_2_label": econ.get(
                     "layer_2_label",
-                    "Conservative 10-year static lower-bound floor (excludes compounding frontier dynamism).",
+                    "10-year static real GNI estimate (partial sourced subtotal unless lower-bound conditions are demonstrated).",
                 ),
                 "uncertainty_by_input": econ.get("uncertainty_by_input", []),
                 "per_clause": res.get("per_clause", []),
@@ -681,7 +681,7 @@ def _page_shell(*, title: str, rel_root: str, body_html: str, extra_js: str = ""
     {body_html}
     <footer>
       <span>Generated deterministically from canonical <code>packages/*/results.json</code> files.</span>
-      <span>Built {built_at} · Conservative 10-year static lower-bound floor</span>
+      <span>Built {built_at} · 10-year static real GNI estimate (scope labelled per package)</span>
     </footer>
   </div>
   {f'<script>{extra_js}</script>' if extra_js else ''}
@@ -802,7 +802,7 @@ def render_index(records: list[dict[str, Any]]) -> str:
       Every proposal below is drafted to Australian Commonwealth Office of Parliamentary Counsel (OPC) standards, backed by SHA-256 hashed primary Acts and ABS/Budget data, and evaluated on one transparent objective: <strong>real Gross National Income per existing resident</strong>.
     </p>
     <div class="floor-note">
-      <strong>Conservative Static Floor:</strong> Every dollar figure on this site is a 10-year static real GNI lower-bound floor (7% real discount rate) computed via auditable building blocks. Compounding long-run growth, capital magnetism, and talent-reallocation upside are documented qualitatively—never fabricated as hockey-stick numbers. Compensation and safety floors sit in severable Optional Modules you can toggle on each law's page.
+      <strong>Evidentiary Scope:</strong> Dollar figures on this site report 10-year static real GNI per existing resident (7% real discount rate) computed via auditable building blocks. Sourced subtotals are partial estimates unless omitted adverse channels are bounded; unquantified effects remain explicitly unresolved rather than coerced to zero. Compensation and safety floors sit in severable Optional Modules you can toggle on each law's page.
     </div>
 
     {slate_section}

@@ -59,7 +59,7 @@
           },
           "selected_option": {
             "type": "string",
-            "enum": ["keep", "narrow", "repeal", "whole_scheme_redesign"]
+            "enum": ["keep", "narrow", "repeal", "whole_scheme_redesign", "unresolved"]
           },
           "selection_reason": { "type": "string", "minLength": 20 }
         }
@@ -112,7 +112,9 @@
             "reversal_cost": { "type": "string", "minLength": 5 }
           }
         },
-        "identified_floor_npv_7pct_b": { "type": "number" },
+        "identified_floor_npv_7pct_b": { "type": ["number", "null"] },
+        "scope_label": { "type": ["string", "null"] },
+        "claim_ids": { "type": "array", "items": { "type": "string" } },
         "scenario_or_breakeven": { "type": "object" },
         "expected_growth_assessment": { "type": "string", "minLength": 15 },
         "dropped_reason": { "type": "string" }

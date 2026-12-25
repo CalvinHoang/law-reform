@@ -57,6 +57,7 @@ FORMATS = {
     "x2": lambda v: f"{v:.2f}x",
     "pct0": lambda v: f"{v * 100:.0f}%",
     "pct1": lambda v: f"{v * 100:.1f}%",
+    "breakeven_pct": lambda v: f"{v * 100:.1f}%",
     "pct2": lambda v: f"{v:.2f}%",
     "pct4": lambda v: f"{v:.4f}%",
     "spct2": lambda v: _signed(round(v, 2), f"{abs(v):.2f}%"),
@@ -123,6 +124,8 @@ def render_template(text: str, results: dict) -> str:
         if fmt not in FORMATS:
             raise RenderError(f"unknown format {fmt!r} in {m.group(0)}")
         val = _resolve(results, ref)
+        if val is None:
+            return "Unknown (unresolved)"
         if fmt != "raw" and not isinstance(val, (int, float)):
             raise RenderError(f"{m.group(0)} resolved to non-number {val!r}")
         return FORMATS[fmt](val)
