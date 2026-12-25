@@ -43,7 +43,7 @@ Insert:
   "subsection 31(3A): Regulations prescribing criteria for skilled visa classes must establish a top skilled wage tier (at least {{p:tier1_wage_threshold_awote_multiple|x2}} AWOTE) and a core skilled wage tier (at least {{p:core_wage_threshold_awote_multiple|x2}} AWOTE), while leaving the Humanitarian program floor unchanged."
 - **Item 2 — section 45 (Application for visa):**
 Insert:
-  "subsection 45(2A): A valid application for a contributory parent visa must be accompanied by an upfront actuarial health and aged-care fiscal contribution of {{p:parent_fiscal_contribution_aud|aud0}}."
+  "subsection 45(2A): A valid application for a contributory parent visa must be accompanied by an upfront actuarial health and aged-care fiscal contribution of {{p:parent_fiscal_contribution_aud|aud0}} for each contributory parent visa grant."
 - **Item 3 — section 140ZM (Nomination training contribution charge):**
   Retain existing SAF charge accounting strictly on Ledger A without double-counting as a Ledger B output gain.
 
