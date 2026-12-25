@@ -170,7 +170,7 @@ def test_fixture3_unsupported_response_in_derived_provenance_omitted_from_inputs
         high=0.40,
         unit="share",
         expires="2030-12-31",
-        rationale="Unsourced behavioural response placeholder.",
+        rationale="Judgement band for behavioural response without a local causal study.",
         no_source_reason="No causal study measures the behavioural response to this provision.",
     )
     downstream = derive("multiply", [official_count, unsupported_resp], unit="AUD_billions")
@@ -471,3 +471,49 @@ def test_closed_evidence_class_enum_rejects_letter_codes_and_lineage_catches_cyc
 
     errs_unk = check_derived_provenance_lineage(cyclic_inputs, declared_inputs_used=["missing_id"], label="test")
     assert any("unknown" in e.lower() for e in errs_unk)
+
+
+def test_end_to_end_mixed_data_rich_and_evidence_poor_mechanisms(tmp_path: Path):
+    """§4: One data-rich measured mechanism and one evidence-poor unresolved mechanism in the same assessment."""
+    from scripts.research_claims import check_research_assessment, summarize_claims_safely
+
+    data_rich = _base_claim(
+        claim_id="C_rich_fee",
+        provision="Schedule 1 s 51AB",
+        option="repeal",
+        outcome="budget",
+        evidence_class="measured",
+        evidence_grade="C",
+        result_type="measured_component",
+        value_status="quantified",
+        value=0.085,
+        scope_label="partial — verified statutory filing fee receipts only",
+        publishable_wording="Measured direct filing fee saving of $0.085B (partial component).",
+    )
+    evidence_poor = _base_claim(
+        claim_id="C_poor_delay",
+        provision="Schedule 1 s 51AB",
+        option="repeal",
+        outcome="gni_per_capita",
+        evidence_class="unsupported",
+        result_type="qualitative_or_unresolved",
+        value_status="unknown",
+        value=None,
+        is_adverse_channel=False,
+        source_locators=[],
+        upstream_input_ids=[],
+        scope_label=None,
+        missing_reason="No Australian causal study identifies the marginal delay cost of mandatory clearance.",
+        next_test="Compare deal completion times and abandonment rates before and after threshold changes.",
+        publishable_wording="Incremental merger delay GNI effect remains unresolved.",
+    )
+    rec = _base_record([data_rich, evidence_poor], assessment_status="research_only", preferred_option="unresolved")
+    rdir = tmp_path / "research" / "mixed_pkg"
+    rdir.mkdir(parents=True)
+    (rdir / "claims.json").write_text(json.dumps(rec, indent=2), encoding="utf-8")
+    assert check_research_assessment(rdir, root=tmp_path) == []
+    s = summarize_claims_safely(rec["claims"])
+    assert s["quantified_ids"] == ["C_rich_fee"]
+    assert s["missing_ids"] == ["C_poor_delay"]
+    assert s["quantified_sum_excluding_missing"] == 0.085
+    assert s["has_unresolved_components"] is True
