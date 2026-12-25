@@ -176,21 +176,25 @@ def check_duplicate_provision_text(provisions: list[dict], *, min_chars: int = 4
 
 def check_material_evidence_grades(payload: dict) -> list[str]:
     """
-    Flag any sourced/derived input contributing >10% of headline variance that
-    is missing an `evidence_grade` in {A, B, C, D} or `evidence_basis`.
-    Flag only; never alters numbers.
+    Flag any sourced/derived input contributing >10% share of squared sensitivity swings
+    that is missing an `evidence_grade` in {A, B, C, D} or `evidence_basis`.
+    Flag only; never alters numbers. Reads `normalised_squared_sensitivity_share_pct`
+    with legacy fallback to `variance_share_pct`; skips rows where unavailable.
     """
+    from core.blocks.monte_carlo import read_sensitivity_share_pct
+
     flags: list[str] = []
     sourced = payload.get("inputs", {}).get("sourced", {})
     for row in payload.get("economic_impact", {}).get("uncertainty_by_input", []):
-        if row.get("kind") in {"sourced", "sourced_range", "derived"} and float(row.get("variance_share_pct", 0.0)) > 10.0:
+        share = read_sensitivity_share_pct(row)
+        if row.get("kind") in {"sourced", "sourced_range", "derived"} and share is not None and share > 10.0:
             name = row["input"]
             prov = sourced.get(name, {}).get("provenance", {})
             grade = prov.get("evidence_grade")
             basis = str(prov.get("evidence_basis") or "").strip()
             if grade not in EVIDENCE_GRADES or len(basis) < 10:
                 flags.append(
-                    f"Material sourced input '{name}' ({row['variance_share_pct']}% > 10% variance) "
+                    f"Material sourced input '{name}' ({share}% > 10% share of squared sensitivity swings) "
                     f"missing valid evidence_grade in {sorted(EVIDENCE_GRADES)} or evidence_basis."
                 )
     return flags

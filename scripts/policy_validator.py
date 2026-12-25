@@ -137,18 +137,21 @@ def validate_model_output(payload: dict) -> dict:
         if pending_re.search(f"{prov.get('rationale', '')} {prov.get('no_source_reason', '')}") and not prov.get("unpublished_document"):
             errors.append(f"Pending-source assumption '{name}' forbidden")
 
-    # Material-assumption rule (Run 1.9e): any assumption > 10% of headline variance
+    # Material-assumption rule (Run 1.9e): any assumption > 10% share of squared sensitivity swings
     # must carry a substantive `why_not_derived` explanation (>= 20 chars) documenting
     # what published data was checked and why it could not be derived from primary sources.
+    from core.blocks.monte_carlo import read_sensitivity_share_pct
+
     for row in payload.get("economic_impact", {}).get("uncertainty_by_input", []):
-        if row.get("kind") == "assumption" and float(row.get("variance_share_pct", 0.0)) > 10.0:
+        share = read_sensitivity_share_pct(row)
+        if row.get("kind") == "assumption" and share is not None and share > 10.0:
             aname = row["input"]
             arec = assumptions.get(aname, {})
             aprov = arec.get("provenance", {})
             wnd = str(aprov.get("why_not_derived") or "").strip()
             if len(wnd) < 20:
                 errors.append(
-                    f"Material assumption '{aname}' ({row['variance_share_pct']}% > 10% of headline variance) "
+                    f"Material assumption '{aname}' ({share}% > 10% share of squared sensitivity swings) "
                     f"missing substantive `why_not_derived` explanation (>= 20 chars)."
                 )
 

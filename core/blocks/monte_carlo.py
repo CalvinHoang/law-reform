@@ -109,6 +109,21 @@ def _sample_draws(
     return vals
 
 
+def read_sensitivity_share_pct(row: dict) -> float | None:
+    """
+    Read normalised squared sensitivity share from an OAT row, preferring the descriptive
+    `normalised_squared_sensitivity_share_pct` field and falling back to legacy `variance_share_pct`.
+    Returns None if neither field is present (never substitutes 0.0 for missing data).
+    """
+    if not isinstance(row, dict):
+        return None
+    for key in ("normalised_squared_sensitivity_share_pct", "variance_share_pct"):
+        val = row.get(key)
+        if isinstance(val, (int, float)) and not isinstance(val, bool):
+            return float(val)
+    return None
+
+
 def run_monte_carlo(
     bands: dict[str, Band],
     evaluator: Callable[[dict[str, float]], float],
@@ -117,6 +132,7 @@ def run_monte_carlo(
     draws: int = CORE_MC_DRAWS,
     seed: int = CORE_MC_SEED,
     stability_seeds: tuple[int, ...] | None = None,
+    include_descriptive_share_field: bool = False,
 ) -> dict:
     """
     Run joint Monte Carlo (uncorrelated + correlated) and OAT uncertainty table
@@ -155,9 +171,12 @@ def run_monte_carlo(
                 "_var": (swing / 2.0) ** 2,
             }
         )
-    tot_var = sum(r["_var"] for r in oat_rows) or 1.0
+    tot_var = sum(r["_var"] for r in oat_rows)
     for r in oat_rows:
-        r["variance_share_pct"] = round(100.0 * r.pop("_var") / tot_var, 1)
+        share = round(100.0 * r.pop("_var") / tot_var, 1) if tot_var > 0.0 else 0.0
+        r["variance_share_pct"] = share
+        if include_descriptive_share_field:
+            r["normalised_squared_sensitivity_share_pct"] = share
     oat_rows.sort(key=lambda r: r["variance_share_pct"], reverse=True)
 
     stab_out: list[dict] = []

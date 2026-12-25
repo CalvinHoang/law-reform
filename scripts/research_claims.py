@@ -1,10 +1,16 @@
 """
-Research Claim Validation, Honest Missing-Evidence Handling & Provenance Lineage
-================================================================================
-Implements `.agents/skills/legislative-fiscal-reform/references/research/implementation.md` §§1-3:
+Research Claim Validation, Authoritative Calculations, Safe Summaries & Provenance Lineage
+==========================================================================================
+Implements `.agents/skills/legislative-fiscal-reform/references/research/implementation.md` §§1-3
+and `.agents/skills/legislative-fiscal-reform/references/research/claim_integrity.md` §§1-4:
   - Closed 6-string `evidence_class` enum (rejects letter codes A-F; preserves A-D `evidence_grade`).
   - Distinct `result_type` and `value_status` (`quantified`, `proven_zero`, `unknown`, `immaterial`,
     `unavailable`) so missing evidence never enters sums, ranks, percentiles, or displays as zero.
+  - Authoritative calculation verification against a small closed registry of named transforms
+    (`identity`, `unit_scale`, `multiply`, `breakeven_share`, `constant_zero`) with dimensional
+    unit checks, benchmark SHA-256 binding, and weakest-premise vs. permitted-use checks.
+  - Safe summaries: `summarize_claims_safely` returns IDs and counts by status only; explicit
+    compatibility-checked subtotals require `compute_additive_subtotal`.
   - Partial subtotal vs. lower-bound enforcement when unsupported adverse channels are excluded.
   - Foreign transfer review / scenario downgrade enforcement.
   - Budget transfer vs. output and clause-overlap reconciliation enforcement.
@@ -17,7 +23,9 @@ Implements `.agents/skills/legislative-fiscal-reform/references/research/impleme
 
 from __future__ import annotations
 
+import hashlib
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any
@@ -69,10 +77,36 @@ VALID_REVIEWER_DECISIONS = ("pending", "accepted", "narrowed", "withdrawn", "unr
 SOURCED_INPUT_BUCKETS = ("sourced", "conventions", "structural", "policy")
 ALL_INPUT_BUCKETS = ("sourced", "conventions", "structural", "policy", "assumptions")
 
+NAMED_TRANSFORMS = ("identity", "unit_scale", "multiply", "breakeven_share", "constant_zero")
+
+# Closed dimensional conversion table: (source_unit, target_unit) -> exact scale factor
+ALLOWED_UNIT_CONVERSIONS: dict[tuple[str, str], float] = {
+    ("AUD_billions_per_event", "AUD_per_filing"): 1_000_000_000.0,
+    ("AUD_billions_per_event", "AUD_per_event"): 1_000_000_000.0,
+    ("AUD_billions_per_event", "AUD_billions_per_event"): 1.0,
+    ("AUD_billions_per_year", "AUD_per_year"): 1_000_000_000.0,
+    ("AUD_billions_per_year", "AUD_millions_per_year"): 1_000.0,
+    ("AUD_billions_per_year", "AUD_billions_per_year"): 1.0,
+    ("AUD_billions_npv_7pct", "AUD_billions_npv_7pct"): 1.0,
+    ("AUD_billions_npv_7pct", "AUD_millions_npv_7pct"): 1_000.0,
+    ("AUD_per_hour", "AUD_per_hour"): 1.0,
+    ("persons", "persons"): 1.0,
+}
+
+NON_ADDITIVE_UNIT_RE = re.compile(r"(?:share|rate|(?<![0-9])pct|percent|per_filing|per_event|per_hour|ratio|(?<![a-z])pp(?![a-z])|index)", re.I)
+BUDGET_INPUT_RE = re.compile(r"(?:resourcing|budget|appropriation|fee|revenue|receipt)", re.I)
+
 LOWER_BOUND_RE = re.compile(r"\b(?:lower[- ]bound|floor\s+on\s+(?:net|all)|conservative\s+floor)\b", re.I)
-FORECAST_RE = re.compile(r"\b(?:forecast|forecasts|forecasted|project|projects|projected|predict|predicts|predicted|expect|expects|expected\s+gain)\b", re.I)
+FORECAST_RE = re.compile(
+    r"\b(?:forecast|forecasts|forecasted|project|projects|projected|predict|predicts|predicted|expect|expects|expected\s+gain)\b",
+    re.I,
+)
 
 GATE = "[Gate 22: research claims]"
+
+
+def _sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def format_breakeven_share_pct(share: float | None) -> str:
@@ -84,27 +118,25 @@ def format_breakeven_share_pct(share: float | None) -> str:
 
 def summarize_claims_safely(claims: list[dict]) -> dict[str, Any]:
     """
-    Aggregate claim statuses without ever coercing `unknown`/`immaterial`/`unavailable` to zero.
-    Preserves `proven_zero` (0.0) separately from missing entries.
+    Return claim IDs and counts by status ONLY (never indiscriminately sums mixed claims).
+    Use `compute_additive_subtotal()` with an explicit compatible additive group for subtotals.
     """
     quantified_ids: list[str] = []
     proven_zero_ids: list[str] = []
     missing_ids: list[str] = []
-    quantified_vals: list[float] = []
+    counts_by_status: dict[str, int] = {s: 0 for s in VALUE_STATUSES}
 
     for c in claims:
         cid = str(c.get("claim_id") or "?")
         vstatus = c.get("value_status")
-        val = c.get("value")
+        if vstatus in counts_by_status:
+            counts_by_status[vstatus] += 1
         if vstatus in MISSING_VALUE_STATUSES or c.get("result_type") == "qualitative_or_unresolved":
             missing_ids.append(cid)
         elif vstatus == "proven_zero":
             proven_zero_ids.append(cid)
-            if isinstance(val, (int, float)) and not isinstance(val, bool):
-                quantified_vals.append(float(val))
-        elif vstatus == "quantified" and isinstance(val, (int, float)) and not isinstance(val, bool):
+        elif vstatus == "quantified":
             quantified_ids.append(cid)
-            quantified_vals.append(float(val))
         else:
             missing_ids.append(cid)
 
@@ -112,8 +144,116 @@ def summarize_claims_safely(claims: list[dict]) -> dict[str, Any]:
         "quantified_ids": quantified_ids,
         "proven_zero_ids": proven_zero_ids,
         "missing_ids": missing_ids,
-        "quantified_sum_excluding_missing": round(sum(quantified_vals), 9) if quantified_vals else None,
+        "counts_by_status": counts_by_status,
         "has_unresolved_components": bool(missing_ids),
+    }
+
+
+def compute_additive_subtotal(claims: list[dict], *, group_id: str | None = None) -> dict[str, Any]:
+    """
+    Prove compatibility before summing a set of claims (or an explicit `additive_group`).
+    Rejects mixed outcomes, options, baselines, units, horizons, price bases, populations,
+    rates/thresholds/baselines/LOO effects, unreconciled overlaps, and mixed scenario/measured types.
+    """
+    selected = [c for c in claims if group_id is None or c.get("additive_group") == group_id]
+    if not selected:
+        return {
+            "ok": False,
+            "subtotal": None,
+            "errors": [f"No claims matched additive_group={group_id!r}"],
+            "included_ids": [],
+            "proven_zero_ids": [],
+            "missing_ids": [],
+            "can_claim_lower_bound": False,
+        }
+
+    errs: list[str] = []
+    included_ids: list[str] = []
+    proven_zero_ids: list[str] = []
+    missing_ids: list[str] = []
+    has_adverse_missing = False
+    values: list[float] = []
+
+    compat_keys: dict[str, set[str]] = {
+        "outcome": set(),
+        "option": set(),
+        "baseline": set(),
+        "units": set(),
+        "horizon": set(),
+        "price_basis": set(),
+        "population": set(),
+    }
+    result_types_seen: set[str] = set()
+
+    for c in selected:
+        cid = str(c.get("claim_id") or "?")
+        vstatus = c.get("value_status")
+        rtype = str(c.get("result_type") or "")
+        units = str(c.get("units") or "")
+
+        if vstatus in MISSING_VALUE_STATUSES or rtype == "qualitative_or_unresolved":
+            missing_ids.append(cid)
+            if c.get("is_adverse_channel"):
+                has_adverse_missing = True
+            continue
+
+        if rtype == "threshold_or_bound":
+            errs.append(f"claim '{cid}' is a threshold_or_bound and cannot be summed")
+        if c.get("is_baseline_envelope"):
+            errs.append(f"claim '{cid}' is a baseline envelope and cannot be summed")
+        if c.get("is_loo"):
+            errs.append(f"claim '{cid}' is a leave-one-out effect and cannot be summed")
+        if NON_ADDITIVE_UNIT_RE.search(units):
+            errs.append(f"claim '{cid}' has non-additive unit {units!r} (rates/shares/per-unit fees cannot be summed)")
+        if (c.get("overlaps_claim_ids") or []) and c.get("reconciled") is not True:
+            errs.append(f"claim '{cid}' has unreconciled overlapping claims {c.get('overlaps_claim_ids')}")
+
+        calc = c.get("calculation") if isinstance(c.get("calculation"), dict) else {}
+        compat_keys["outcome"].add(str(c.get("outcome") or ""))
+        compat_keys["option"].add(str(c.get("option") or ""))
+        compat_keys["baseline"].add(str(c.get("baseline") or ""))
+        compat_keys["units"].add(units)
+        compat_keys["horizon"].add(str(c.get("horizon") or ""))
+        if calc.get("price_basis"):
+            compat_keys["price_basis"].add(str(calc["price_basis"]))
+        if calc.get("population"):
+            compat_keys["population"].add(str(calc["population"]))
+        result_types_seen.add(rtype)
+
+        val = c.get("value")
+        if not isinstance(val, (int, float)) or isinstance(val, bool):
+            errs.append(f"claim '{cid}' has non-numeric value {val!r}")
+            continue
+        if vstatus == "proven_zero":
+            proven_zero_ids.append(cid)
+        included_ids.append(cid)
+        values.append(float(val))
+
+    for field, vals in compat_keys.items():
+        if len(vals) > 1:
+            errs.append(f"incompatible {field} across claims: {sorted(vals)}")
+    if "conditional_model" in result_types_seen and "measured_component" in result_types_seen:
+        errs.append("cannot sum conditional_model claims with measured_component claims in one subtotal")
+
+    if errs:
+        return {
+            "ok": False,
+            "subtotal": None,
+            "errors": errs,
+            "included_ids": included_ids,
+            "proven_zero_ids": proven_zero_ids,
+            "missing_ids": missing_ids,
+            "can_claim_lower_bound": False,
+        }
+
+    return {
+        "ok": True,
+        "subtotal": round(sum(values), 9) if values else None,
+        "errors": [],
+        "included_ids": included_ids,
+        "proven_zero_ids": proven_zero_ids,
+        "missing_ids": missing_ids,
+        "can_claim_lower_bound": not (missing_ids or has_adverse_missing),
     }
 
 
@@ -163,7 +303,6 @@ def _walk_provenance_dict(
         return
 
     if kind == "derived":
-        # 1. Explicit `input_ids` declared on derived provenance
         for uid in prov.get("input_ids") or []:
             uid_s = str(uid)
             if uid_s in stack:
@@ -189,7 +328,6 @@ def _walk_provenance_dict(
                     errors=errors,
                     label=label,
                 )
-        # 2. Nested provenance dicts emitted by `derive()` (`inputs`) and `band_from_bounds()`
         for child in prov.get("inputs") or []:
             if isinstance(child, dict):
                 _walk_provenance_dict(
@@ -262,13 +400,228 @@ def check_derived_provenance_lineage(
     return errs
 
 
+def _resolve_benchmark_results(
+    data: dict,
+    *,
+    results_data: dict | None,
+    root: Path | None,
+) -> tuple[dict | None, list[str]]:
+    """Resolve `benchmark_ref` relative to `root`, verifying file existence and optional SHA-256."""
+    if results_data is not None:
+        return results_data, []
+    bref = data.get("benchmark_ref")
+    if not isinstance(bref, dict) or not bref.get("path"):
+        return None, []
+    base = root if root is not None else ROOT
+    target = (base / str(bref["path"])).resolve()
+    if not target.exists():
+        return None, [f"{GATE} benchmark_ref.path '{bref['path']}' not found relative to {base}"]
+    expected_sha = bref.get("sha256")
+    if expected_sha:
+        actual_sha = _sha256_file(target)
+        if actual_sha != expected_sha:
+            return None, [
+                f"{GATE} benchmark_ref SHA-256 mismatch for '{bref['path']}': "
+                f"expected {expected_sha[:12]}..., actual {actual_sha[:12]}... (stale benchmark digest)"
+            ]
+    try:
+        loaded = json.loads(target.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return None, [f"{GATE} benchmark_ref '{bref['path']}' contains malformed JSON: {exc}"]
+    return loaded, []
+
+
+def _validate_claim_calculation(
+    claim: dict,
+    cid: str,
+    results_inputs: dict,
+) -> list[str]:
+    """Verify a quantified claim's authoritative `calculation` against `results_inputs`."""
+    calc = claim.get("calculation")
+    if not isinstance(calc, dict):
+        return [f"{GATE} claim '{cid}' is quantified and requires an authoritative `calculation` specification"]
+
+    transform = calc.get("transform")
+    if transform not in NAMED_TRANSFORMS:
+        return [f"{GATE} claim '{cid}' has unsupported calculation.transform {transform!r}; allowed: {list(NAMED_TRANSFORMS)}"]
+
+    by_id, assumptions = _index_results_inputs(results_inputs)
+    errs: list[str] = []
+
+    calc_ids = [str(x) for x in (calc.get("input_ids") or [])]
+    up_ids = [str(x) for x in (claim.get("upstream_input_ids") or [])]
+
+    if transform != "constant_zero" and not calc_ids:
+        errs.append(f"{GATE} claim '{cid}' calculation.input_ids must be non-empty for transform '{transform}'")
+
+    # Every calculation input must be declared in upstream_input_ids and exist in results_inputs
+    missing_from_upstream = sorted(set(calc_ids) - set(up_ids))
+    if missing_from_upstream:
+        errs.append(
+            f"{GATE} claim '{cid}' omits calculation input(s) {missing_from_upstream} from upstream_input_ids"
+        )
+
+    assumption_deps: set[str] = set()
+    for uid in calc_ids:
+        if uid not in by_id:
+            errs.append(f"{GATE} claim '{cid}' calculation references unknown input '{uid}'")
+            continue
+        bucket, rec = by_id[uid]
+        if bucket == "assumptions" or uid in assumptions:
+            assumption_deps.add(uid)
+        leaves: set[str] = set()
+        aleaves: set[str] = set()
+        _walk_provenance_dict(
+            rec.get("provenance") or {},
+            by_id,
+            stack=(uid,),
+            leaves=leaves,
+            assumption_leaves=aleaves,
+            errors=errs,
+            label=f"claim[{cid}].{uid}",
+        )
+        assumption_deps.update(aleaves)
+
+    # Weakest-premise vs permitted-use check
+    ev_class = claim.get("evidence_class")
+    rtype = claim.get("result_type")
+    if assumption_deps:
+        if ev_class in ("measured", "local_causal"):
+            errs.append(
+                f"{GATE} claim '{cid}' depends on assumption(s) {sorted(assumption_deps)} "
+                f"so evidence_class cannot be {ev_class!r} (downgrade evidence_class and mark conditional)"
+            )
+        if rtype in ("measured_component", "causal_estimate"):
+            errs.append(
+                f"{GATE} claim '{cid}' depends on assumption(s) {sorted(assumption_deps)} "
+                f"so result_type cannot be {rtype!r} (use conditional_model or threshold_or_bound)"
+            )
+        if not claim.get("is_conditional"):
+            errs.append(
+                f"{GATE} claim '{cid}' depends on assumption(s) {sorted(assumption_deps)} "
+                "and must set is_conditional=true"
+            )
+
+    if errs:
+        return errs
+
+    # Execute authoritative named transform
+    computed: float | None = None
+    claim_units = str(claim.get("units") or "")
+
+    if transform == "constant_zero":
+        computed = 0.0
+    elif transform == "identity":
+        if len(calc_ids) != 1:
+            errs.append(f"{GATE} claim '{cid}' identity transform requires exactly 1 input_id")
+        else:
+            _, rec = by_id[calc_ids[0]]
+            src_unit = str(rec.get("unit") or "")
+            if src_unit and src_unit != claim_units:
+                errs.append(
+                    f"{GATE} claim '{cid}' unit mismatch: input '{calc_ids[0]}' has unit {src_unit!r} "
+                    f"but claim declares {claim_units!r} (use unit_scale for explicit conversions)"
+                )
+            computed = float(rec["central"])
+    elif transform == "unit_scale":
+        if len(calc_ids) != 1:
+            errs.append(f"{GATE} claim '{cid}' unit_scale transform requires exactly 1 input_id")
+        else:
+            _, rec = by_id[calc_ids[0]]
+            src_unit = str(rec.get("unit") or calc.get("source_unit") or "")
+            tgt_unit = str(calc.get("target_unit") or claim_units)
+            if tgt_unit != claim_units:
+                errs.append(f"{GATE} claim '{cid}' calculation.target_unit {tgt_unit!r} != claim.units {claim_units!r}")
+            expected_scale = ALLOWED_UNIT_CONVERSIONS.get((src_unit, tgt_unit))
+            if expected_scale is None:
+                errs.append(
+                    f"{GATE} claim '{cid}' dimensional conversion from {src_unit!r} to {tgt_unit!r} is invalid or unregistered"
+                )
+            else:
+                declared_scale = calc.get("scale")
+                if not isinstance(declared_scale, (int, float)) or not math.isclose(
+                    float(declared_scale), expected_scale, rel_tol=1e-9
+                ):
+                    errs.append(
+                        f"{GATE} claim '{cid}' scale {declared_scale!r} does not match dimensional conversion "
+                        f"{src_unit} -> {tgt_unit} (expected {expected_scale})"
+                    )
+                else:
+                    computed = float(rec["central"]) * expected_scale
+    elif transform == "multiply":
+        prod_val = 1.0
+        for uid in calc_ids:
+            prod_val *= float(by_id[uid][1]["central"])
+        computed = prod_val
+    elif transform == "breakeven_share":
+        from core.blocks.breakeven import compute_breakeven
+
+        exp_id = str(calc.get("exposure_id") or "")
+        harm_id = str(calc.get("harm_id") or "")
+        db_ids = [str(x) for x in (calc.get("direct_benefit_input_ids") or [])]
+        req_all = [x for x in [exp_id, harm_id, *db_ids] if x]
+        missing_decl = sorted(set(req_all) - set(calc_ids))
+        if not exp_id or not harm_id:
+            errs.append(f"{GATE} claim '{cid}' breakeven_share requires exposure_id and harm_id")
+        if missing_decl:
+            errs.append(
+                f"{GATE} claim '{cid}' breakeven_share must declare {missing_decl} in calculation.input_ids and upstream_input_ids"
+            )
+        missing_up = sorted(set(req_all) - set(up_ids))
+        if missing_up:
+            errs.append(f"{GATE} claim '{cid}' breakeven_share omits {missing_up} from upstream_input_ids")
+
+        # Cross-ledger check: subtracting budget/agency resourcing from economic harm requires bridge or hypothetical tag
+        uses_budget_benefit = any(BUDGET_INPUT_RE.search(x) for x in db_ids)
+        has_bridge = (
+            isinstance(calc.get("fiscal_to_income_bridge_note"), str)
+            and len(calc["fiscal_to_income_bridge_note"].strip()) >= 15
+        )
+        if uses_budget_benefit and not (has_bridge or calc.get("hypothetical_arithmetic_only") is True):
+            errs.append(
+                f"{GATE} claim '{cid}' subtracts budget/agency input(s) {db_ids} from economic harm '{harm_id}' "
+                "without a documented fiscal_to_income_bridge_note or hypothetical_arithmetic_only=true"
+            )
+
+        # GVA share is not a per-capita GNI amount
+        if claim_units == "share_of_exposed_value_added" and claim.get("outcome") == "gni_per_capita":
+            if not calc.get("transmission_term_note"):
+                errs.append(
+                    f"{GATE} claim '{cid}' pairs share_of_exposed_value_added with outcome='gni_per_capita' "
+                    "without a transmission_term_note (a GVA share is not a per-capita GNI amount)"
+                )
+
+        if not errs:
+            exposure = float(by_id[exp_id][1]["central"])
+            harm = float(by_id[harm_id][1]["central"])
+            direct_benefit = 1.0 if db_ids else 0.0
+            for did in db_ids:
+                direct_benefit *= float(by_id[did][1]["central"])
+            be_out = compute_breakeven(direct_benefit, harm, exposure)
+            computed = float(be_out["breakeven_wedge_pct"])
+
+    if computed is not None and not errs:
+        claim_val = float(claim["value"])
+        disp_dec = calc.get("display_decimals")
+        target_val = round(computed, int(disp_dec)) if isinstance(disp_dec, int) else computed
+        tol = max(1e-6, 1e-4 * abs(target_val))
+        if abs(claim_val - target_val) > tol:
+            errs.append(
+                f"{GATE} claim '{cid}' recorded value {claim_val!r} does not match authoritative computed value "
+                f"{target_val!r} (unrounded {computed!r}) from {transform}({calc_ids})"
+            )
+
+    return errs
+
+
 def validate_claim_record(
     data: dict,
     *,
     results_data: dict | None = None,
     options_data: dict | None = None,
+    root: Path | None = None,
 ) -> list[str]:
-    """Validate a versioned `claims.json` record against `implementation.md` §§1-3 rules."""
+    """Validate a versioned `claims.json` record against `implementation.md` §§1-3 and `claim_integrity.md` §§1-4."""
     errs: list[str] = []
     if not isinstance(data, dict):
         return [f"{GATE} claims record must be a JSON object"]
@@ -288,8 +641,11 @@ def validate_claim_record(
     if not isinstance(claims, list) or not claims:
         return errs + [f"{GATE} claims must be a non-empty list"]
 
+    resolved_results, ref_errs = _resolve_benchmark_results(data, results_data=results_data, root=root)
+    errs.extend(ref_errs)
+    results_inputs = (resolved_results or {}).get("inputs") if isinstance(resolved_results, dict) else None
+
     seen_ids: set[str] = set()
-    # Track unsupported/missing adverse channels by (option, outcome) for lower-bound enforcement
     excluded_adverse_by_opt: dict[str, list[str]] = {}
     for c in claims:
         if not isinstance(c, dict):
@@ -301,8 +657,6 @@ def validate_claim_record(
         ):
             opt = str(c.get("option") or "")
             excluded_adverse_by_opt.setdefault(opt, []).append(str(c.get("claim_id") or "?"))
-
-    results_inputs = (results_data or {}).get("inputs") if isinstance(results_data, dict) else None
 
     for idx, c in enumerate(claims):
         if not isinstance(c, dict):
@@ -348,7 +702,6 @@ def validate_claim_record(
         wording = str(c.get("publishable_wording") or "")
         scope_label = c.get("scope_label")
 
-        # Value status rules: proven_zero vs missing vs quantified
         if vstatus == "proven_zero":
             if not isinstance(val, (int, float)) or isinstance(val, bool) or abs(float(val)) > 1e-12:
                 errs.append(f"{GATE} claim '{cid}' has value_status='proven_zero' so value must be 0.0, got {val!r}")
@@ -365,7 +718,6 @@ def validate_claim_record(
             if not isinstance(val, (int, float)) or isinstance(val, bool):
                 errs.append(f"{GATE} claim '{cid}' has value_status='quantified' so value must be numeric, got {val!r}")
 
-        # Result-type specific rules
         if rtype == "qualitative_or_unresolved":
             if val is not None:
                 errs.append(f"{GATE} claim '{cid}' (qualitative_or_unresolved) forbids numeric value (must be null)")
@@ -411,7 +763,11 @@ def validate_claim_record(
 
         # Case 6a: Budget transfer counted as output requires reconciliation
         if c.get("is_budget_transfer_only") and outcome in OUTPUT_OUTCOMES:
-            if not (c.get("reconciled") is True and isinstance(c.get("reconciliation_note"), str) and len(c["reconciliation_note"].strip()) >= 10):
+            if not (
+                c.get("reconciled") is True
+                and isinstance(c.get("reconciliation_note"), str)
+                and len(c["reconciliation_note"].strip()) >= 10
+            ):
                 errs.append(
                     f"{GATE} claim '{cid}' counts a budget transfer under output outcome '{outcome}' "
                     "without reconciliation (set reconciled=true with reconciliation_note or move to outcome='budget')"
@@ -420,7 +776,11 @@ def validate_claim_record(
         # Case 6b: Duplicated / overlapping clause benefit requires reconciliation
         overlaps = c.get("overlaps_claim_ids") or []
         if overlaps:
-            if not (c.get("reconciled") is True and isinstance(c.get("reconciliation_note"), str) and len(c["reconciliation_note"].strip()) >= 10):
+            if not (
+                c.get("reconciled") is True
+                and isinstance(c.get("reconciliation_note"), str)
+                and len(c["reconciliation_note"].strip()) >= 10
+            ):
                 errs.append(
                     f"{GATE} claim '{cid}' overlaps claim(s) {overlaps} without reconciliation "
                     "(set reconciled=true with reconciliation_note before publishing affected total)"
@@ -432,27 +792,39 @@ def validate_claim_record(
             if (
                 ev_class in ("descriptive", "unsupported")
                 or not isinstance(pge, dict)
-                or not all(isinstance(pge.get(k), str) and len(pge[k].strip()) >= 10 for k in ("mechanism", "duration_evidence", "fade_out_alternative"))
+                or not all(
+                    isinstance(pge.get(k), str) and len(pge[k].strip()) >= 10
+                    for k in ("mechanism", "duration_evidence", "fade_out_alternative")
+                )
             ):
                 errs.append(
                     f"{GATE} claim '{cid}' quantifies persistent_growth without credible duration evidence "
                     "and fade-out alternative (withhold persistent-growth claim pending evidence)"
                 )
 
-        # Lineage check against results.json inputs when available
-        up_ids = c.get("upstream_input_ids") or []
-        if results_inputs and up_ids:
+        # Authoritative calculation check (claim_integrity.md §1):
+        # A missing local results.json must NEVER silently disable validation of a quantified claim
+        # when root is supplied or a calculation block is present.
+        if vstatus == "quantified" and (isinstance(c.get("calculation"), dict) or root is not None):
+            if results_inputs is None:
+                if not ref_errs:
+                    errs.append(
+                        f"{GATE} claim '{cid}' is quantified but no resolvable local results.json or benchmark_ref "
+                        "was supplied; quantified claims cannot skip calculation verification"
+                    )
+            else:
+                errs.extend(_validate_claim_calculation(c, cid, results_inputs))
+        elif results_inputs and (c.get("upstream_input_ids") or []):
             forbid_assump = rtype == "measured_component"
             errs.extend(
                 check_derived_provenance_lineage(
                     results_inputs,
-                    declared_inputs_used=[str(u) for u in up_ids],
+                    declared_inputs_used=[str(u) for u in c["upstream_input_ids"]],
                     label=f"claim[{cid}]",
                     forbid_assumptions=forbid_assump,
                 )
             )
 
-    # Distinct status check: verified_package cannot have unresolved preferred_option or pending/unresolved claims with no package
     if status == "verified_package":
         if data.get("preferred_option") == "unresolved":
             errs.append(
@@ -470,10 +842,10 @@ def validate_claim_record(
 
 def extract_neutral_claims_for_critic(claims_data: dict) -> dict:
     """
-    Extract neutral empirical fields from `claims.json` for `critic_packet.json` digest.
-    Deliberately strips author selection prose (`preferred_option`) while hashing evidence
-    classes, values, result types, source locators, and limitations so post-review evidence edits
-    invalidate stale critic verdicts.
+    Extract neutral empirical fields and calculation premises from `claims.json` for
+    `critic_packet.json` digest. Strips author selection prose (`preferred_option`) while
+    hashing benchmark_ref, evidence classes, values, calculation premises, and limitations
+    so post-review edits to harms, exposures, or inputs invalidate stale critic verdicts.
     """
     neutral_claims: list[dict] = []
     for c in claims_data.get("claims") or []:
@@ -495,7 +867,12 @@ def extract_neutral_claims_for_critic(claims_data: dict) -> dict:
                 "value_status": c.get("value_status"),
                 "value": c.get("value"),
                 "scope_label": c.get("scope_label"),
+                "is_conditional": c.get("is_conditional"),
+                "is_adverse_channel": c.get("is_adverse_channel"),
+                "is_lower_bound": c.get("is_lower_bound"),
                 "upstream_input_ids": c.get("upstream_input_ids"),
+                "context_input_ids": c.get("context_input_ids"),
+                "calculation": c.get("calculation"),
                 "limitations": c.get("limitations"),
             }
         )
@@ -503,6 +880,7 @@ def extract_neutral_claims_for_critic(claims_data: dict) -> dict:
         "schema_version": claims_data.get("schema_version"),
         "regime": claims_data.get("regime"),
         "assessment_status": claims_data.get("assessment_status"),
+        "benchmark_ref": claims_data.get("benchmark_ref"),
         "baseline": claims_data.get("baseline"),
         "claims": neutral_claims,
     }
@@ -513,9 +891,17 @@ def check_research_assessment(research_dir: Path, *, root: Path = ROOT) -> list[
     claims_path = research_dir / "claims.json"
     if not claims_path.exists():
         return [f"{GATE} Missing claims.json in {research_dir}"]
-    claims_data = json.loads(claims_path.read_text(encoding="utf-8"))
+    try:
+        claims_data = json.loads(claims_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return [f"{GATE} Malformed JSON in {claims_path}: {exc}"]
     res_path = research_dir / "results.json"
-    results_data = json.loads(res_path.read_text(encoding="utf-8")) if res_path.exists() else None
+    results_data = None
+    if res_path.exists():
+        try:
+            results_data = json.loads(res_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            return [f"{GATE} Malformed JSON in {res_path}: {exc}"]
     opt_path = research_dir / "options.json"
     options_data = json.loads(opt_path.read_text(encoding="utf-8")) if opt_path.exists() else None
-    return validate_claim_record(claims_data, results_data=results_data, options_data=options_data)
+    return validate_claim_record(claims_data, results_data=results_data, options_data=options_data, root=root)

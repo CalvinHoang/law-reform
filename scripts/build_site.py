@@ -919,19 +919,22 @@ def render_package_page(r: dict[str, Any]) -> str:
             </tr>"""
         )
 
-    # Top 6 OAT variance drivers
+    # Top 6 OAT sensitivity drivers (share of squared sensitivity swings)
+    from core.blocks.monte_carlo import read_sensitivity_share_pct
+
     oat = sorted(r["uncertainty_by_input"], key=lambda x: float(x.get("swing_b", 0.0)), reverse=True)[:6]
     max_swing = max((float(x.get("swing_b", 0.0)) for x in oat), default=1.0) or 1.0
     tornado_rows = []
     for item in oat:
         sw = float(item.get("swing_b", 0.0))
         pct_w = min(100.0, (sw / max_swing) * 100.0)
-        vshare = float(item.get("variance_share_pct", 0.0))
+        vshare = read_sensitivity_share_pct(item)
+        vshare_str = f"{vshare:.0f}%" if vshare is not None else "—"
         tornado_rows.append(
             f"""<div class="tornado-row">
               <div class="tornado-name">{esc(item.get('input', ''))}</div>
               <div class="tornado-track"><div class="tornado-fill" style="width:{pct_w:.1f}%"></div></div>
-              <div class="num">{fmt_b(sw, signed=False)} <span style="color:var(--ink-muted);font-size:0.75rem;">({vshare:.0f}%)</span></div>
+              <div class="num">{fmt_b(sw, signed=False)} <span style="color:var(--ink-muted);font-size:0.75rem;" title="Share of squared sensitivity swings">({vshare_str})</span></div>
             </div>"""
         )
 

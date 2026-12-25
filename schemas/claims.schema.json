@@ -22,6 +22,15 @@
       "type": "string",
       "enum": ["keep", "narrow", "repeal", "whole_scheme_redesign", "administrative", "unresolved"]
     },
+    "benchmark_ref": {
+      "type": "object",
+      "required": ["path"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "revision": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
     "baseline": {
       "type": "object",
       "required": ["as_of_date", "description"],
@@ -121,6 +130,37 @@
           "upstream_input_ids": {
             "type": "array",
             "items": { "type": "string", "minLength": 1 }
+          },
+          "context_input_ids": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "additive_group": { "type": ["string", "null"] },
+          "is_conditional": { "type": "boolean" },
+          "is_baseline_envelope": { "type": "boolean" },
+          "is_loo": { "type": "boolean" },
+          "calculation": {
+            "type": "object",
+            "required": ["transform"],
+            "properties": {
+              "transform": {
+                "type": "string",
+                "enum": ["identity", "unit_scale", "multiply", "breakeven_share", "constant_zero"]
+              },
+              "input_ids": { "type": "array", "items": { "type": "string" } },
+              "scale": { "type": "number" },
+              "source_unit": { "type": "string" },
+              "target_unit": { "type": "string" },
+              "exposure_id": { "type": "string" },
+              "harm_id": { "type": "string" },
+              "direct_benefit_input_ids": { "type": "array", "items": { "type": "string" } },
+              "hypothetical_arithmetic_only": { "type": "boolean" },
+              "fiscal_to_income_bridge_note": { "type": "string" },
+              "transmission_term_note": { "type": "string" },
+              "display_decimals": { "type": "integer", "minimum": 0 },
+              "price_basis": { "type": "string" },
+              "population": { "type": "string" }
+            }
           },
           "limitations": { "type": "string", "minLength": 5 },
           "reversal_test": { "type": "string", "minLength": 5 },

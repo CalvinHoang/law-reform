@@ -79,5 +79,8 @@ jobs:
       - name: Reproduce archived CCA scenario without publishing it
         run: python research/competition_cca/model.py --check
 
+      - name: Verify registered and discovered research assessments
+        run: python scripts/check_research_assessments.py
+
       - name: Build static citizen web site from canonical results.json
         run: python scripts/build_site.py

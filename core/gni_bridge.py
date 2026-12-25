@@ -367,10 +367,13 @@ def run_gni_bridge(
         seed=mc_seed,
         stability_seeds=stability_seeds,
     )
+    from core.blocks.monte_carlo import read_sensitivity_share_pct
+
     oat_rows = mc_res["uncertainty_by_input"]
-    assump_share = round(
-        sum(r["variance_share_pct"] for r in oat_rows if r["kind"] == "assumption"), 1
-    )
+    assump_shares = [
+        s for r in oat_rows if r["kind"] == "assumption" and (s := read_sensitivity_share_pct(r)) is not None
+    ]
+    assump_share = round(sum(assump_shares), 1) if assump_shares else 0.0
 
     budget_impact = {
         "convention": "Charter of Budget Honesty (static + direct behavioural; no MEB or growth effects)",
