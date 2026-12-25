@@ -6,10 +6,14 @@ Every reform package is compiled into a plain-English static citizen web site ([
 
 ---
 
+## Economic research for agents
+
+Start with the [research guide](.agents/skills/legislative-fiscal-reform/references/research/README.md) after open exploration. Use the [research record](.agents/skills/legislative-fiscal-reform/references/research/record.md) to document evidence, counterfactuals and unresolved effects. A sourced subtotal needs separate justification before it can be called a lower bound. The [engineering brief](.agents/skills/legislative-fiscal-reform/references/research/implementation.md) describes future automation.
+
 ## Two-Layer Architecture
 
 1. **Layer 1 — Strategy & Selection ([`strategy_layer.md`](.agents/skills/legislative-fiscal-reform/references/strategy_layer.md), [`explorer.md`](.agents/skills/legislative-fiscal-reform/references/explorer.md)):** Applies the five-step engineering order (**Question requirements → Delete → Optimise → Accelerate → Automate**) and the **Cowen–Baumol second-order frontier lens** (talent allocation, compounding growth, capital magnetism, institutional norms): start with free brainstorming and test full repeal first for every major part, read and diagnose the whole law before selecting or dropping anything, run a second round of ideas after diagnosis, then compare `keep`, `narrow`, `repeal`, and `whole_scheme_redesign` on expected growth with harm counted.
-2. **Layer 2 — Conservative Static Floor & Bill Compiler (`core/blocks/`, `core/templates/`, `scripts/law_tools.py`, `scripts/check_package.py`):** Evaluates selected reforms through four lenses (**price theory, public finance, public choice, and law and economics**; see [`theory_reference.md`](.agents/skills/legislative-fiscal-reform/references/theory_reference.md)), emits a strictly sourced **10-year static real GNI per existing resident lower-bound floor** (zero fabricated growth-rate hockey sticks), and compiles a collision-audited OPC Bill + severable Optional Module Ledger.
+2. **Layer 2 — Conservative Static Floor & Bill Compiler (`core/blocks/`, `core/templates/`, `scripts/law_tools.py`, `scripts/check_package.py`):** Evaluates selected reforms through four lenses (**price theory, public finance, public choice, and law and economics**; see [`theory_reference.md`](.agents/skills/legislative-fiscal-reform/references/theory_reference.md)), emits a strictly sourced **10-year static real GNI effect per existing resident** (zero fabricated growth-rate hockey sticks), and compiles a collision-audited OPC Bill + severable Optional Module Ledger.
 
 ---
 

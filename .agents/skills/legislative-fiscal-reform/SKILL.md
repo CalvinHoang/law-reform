@@ -15,7 +15,7 @@ description: >-
 This repo is a general engine for reforming any Australian law (Commonwealth, State, or Territory). It separates **Strategy & Selection (Layer 1)** from **Conservative Static Floor & Bill Compilation (Layer 2)** so strict Treasury-grade accounting never traps the engine into median-economist incrementalism:
 
 - **Layer 1 — Strategy & Selection ([`references/strategy_layer.md`](./references/strategy_layer.md), EXPLORE & TRIAGE):** Applies the five-step engineering order (**Question requirements → Delete → Optimise → Accelerate → Automate**) and the **Cowen–Baumol second-order frontier lens** (talent allocation, compounding growth, capital magnetism, institutional norms): start with free brainstorming and test full repeal first for every major part; read and diagnose the whole law before finally selecting or dropping anything; run a second round of ideas after diagnosis; then compare `keep`, `narrow`, `repeal`, and `whole_scheme_redesign` on expected growth with harm counted.
-- **Layer 2 — Conservative Static Floor & Bill Compiler (`core/`, `core/blocks/`, `core/templates/`, `scripts/law_tools.py`, `scripts/check_package.py`):** Evaluates selected reforms through four lenses (**price theory, public finance, public choice, and law and economics**; see [`references/theory_reference.md`](./references/theory_reference.md)), computes a strictly sourced **10-year static real GNI per existing resident lower-bound floor** (zero fabricated growth-rate hockey sticks), and compiles collision-audited Bills + Optional Module Ledgers.
+- **Layer 2 — Conservative Static Floor & Bill Compiler (`core/`, `core/blocks/`, `core/templates/`, `scripts/law_tools.py`, `scripts/check_package.py`):** Evaluates selected reforms through four lenses (**price theory, public finance, public choice, and law and economics**; see [`references/theory_reference.md`](./references/theory_reference.md)), computes a strictly sourced **10-year static real GNI effect per existing resident** (zero fabricated growth-rate hockey sticks), and compiles collision-audited Bills + Optional Module Ledgers.
 
 Each package contains:
 - sourced, hashed inputs (no typed-in numbers);
@@ -153,6 +153,10 @@ $$\text{Leverage Score} = \text{Reach} \times \text{Exposure} \times \text{Restr
 - Always read the **Definitions, Application/Objects, and Transitional** provisions (`mandatory_read_sections`), every `duplicate_sections` mirror hit, every `focus_hits` unit, and every affected subordinate instrument. List all unread units and Register gaps explicitly.
 - Run `scripts/law_tools.py audit` against uncommenced Amending Acts (`packages/<x>/collision_audit.json`) and record every touched section in `packages/<x>/clause_map.json`.
 
+### Stage 1.5 — Economic evidence and identification
+
+Follow [the economic research guide](./references/research/README.md) after open exploration. Record the counterfactual and search plan before choosing estimates. Trace material claims for every option, including keep. Assess GDP, productivity and growth separately. Withhold unsupported numbers. The field name `identified_floor` alone does not establish a lower bound. If mandatory figures cannot be substantiated, complete the research-only handoff in the guide and report unmet checks. Only a fully verified package can claim completion of the pipeline.
+
 ### Stage 2 — Competing Options, Two-Tier Measurement & Pre-Drafting Blind Critic (`options.json`, `critic_log.json`, `diagnosis.md`)
 - **Read first:** [Theory Reference — Price Theory, Public Finance, Public Choice, Law & Economics](./references/theory_reference.md#price-theory) and [Pre-Drafting Blind Critic](./references/blind_critic.md).
 - **Build `config.py` / `model.py` (`evaluate_options`) BEFORE finalising `options.json`:** Calculate each option's `identified_floor_npv_7pct_b` (0% unsourced), `inputs_used`, and `scenario_or_breakeven` (`core/blocks/breakeven.py`) mechanically via `python scripts/evaluate_options.py <x>` -> `options_computed.json` (never type option figures by hand). Choose on expected GNI per existing resident including uncertain upside and two-way durability (never on the floor alone, and never drop an idea solely for thin evidence); explain GDP and productivity effects in words.
@@ -163,7 +167,7 @@ $$\text{Leverage Score} = \text{Reach} \times \text{Exposure} \times \text{Restr
 - **Read first:** [Theory Reference — Objective & Accounting Foundations, Evidence Quality](./references/theory_reference.md#objective-and-accounting-foundations).
 - Every mechanism in `config.py::MECHANISMS` must name a `core/templates/` recipe or `core/blocks/` block, cite valid theory codes, and list explicit `losers`.
 - Every numeric input enters exclusively via `get()`, `convention()`, `assumption()`, or `derive()` (zero unwrapped literals; zero fabricated sources).
-- `packages/<x>/model.py` is the **sole writer** of `packages/<x>/results.json` (with `--check` freshness mode), emitting Ledger A (`budget_impact`), Ledger B (`economic_impact`, explicitly labelled as the conservative 10-year static lower-bound floor, with correlated MC `p10`/`p50`/`p90` & OAT), per-clause LOO with `losers`, `optional_module_ledger`, and `hand_coded_report`.
+- `packages/<x>/model.py` is the **sole writer** of `packages/<x>/results.json` (with `--check` freshness mode), emitting Ledger A (`budget_impact`), Ledger B (`economic_impact`, labelled by evidentiary scope, with a lower bound claimed only when demonstrated, with correlated MC `p10`/`p50`/`p90` & OAT), per-clause LOO with `losers`, `optional_module_ledger`, and `hand_coded_report`.
 
 ### Stage 4 — Structured Amendments (`amendments.json`), Bill & Explanatory Memorandum (`bill.md`, `explanatory_memorandum.md`)
 - **Read first:** [Verification Gates & OPC Checklists](./references/gates_and_checklists.md).
@@ -184,6 +188,8 @@ Spawn **two fresh, zero-history reviewers** (or two explicit, separate passes) g
 - **Pass B — Four-Persona Legal & Market Stress Tester (`MUST-FIX` hard stop on `bill.md`):**
   Test the actual statutory text of `bill.md` as: (1) an **affected citizen**, (2) a **gaming firm / litigant**, (3) a **Federal Court / tribunal**, and (4) **Senate scrutiny counsel**. Flag every Day-1 operational loophole (e.g., unrepealed lawfare standing, trapped startup tax losses, contract-transition litigation, missing cap-clearing/fiduciary rules, visa employer lock-in, or outline-only prose masquerading as OPC text) as **`MUST-FIX`**.
 - **Rule:** Never downgrade a structural or Day-1 legal loophole to `SHOULD-NOTE`. Every `MUST-FIX` item must be fixed in code/Bill/EM and re-verified (`check_package.py --strict` + `model.py --check`) before the run is marked complete.
+
+Complete [the final economic review](./references/research/review.md) on the final files. Record which checks were independent and which were self-checks.
 
 ### Stage 7 — Honest Institutional Handoff Ledger
 Distinguish what is complete and locally checked from external institutional sign-offs required before a live floor vote (PBO/Scheme Actuary microsimulation, dynamic CGE, AGS constitutional clearance, intergovernmental State/Territory consent).
