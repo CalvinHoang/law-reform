@@ -6,7 +6,7 @@
   "benchmark_ref": {
     "path": "research/competition_cca/results.json",
     "revision": "6c47bc3",
-    "sha256": "0d8a7871d2442b50d263b3b9d180be8e4bd23096b7bc1dff1f3cbe8c49764c55"
+    "sha256": "a95a042b80a0e46a58ff6a1258568582c9535fb430384324945c9e999b5e8b2c"
   },
   "baseline": {
     "as_of_date": "2026-12-25",

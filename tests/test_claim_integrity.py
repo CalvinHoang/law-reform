@@ -40,7 +40,7 @@ if str(ROOT) not in sys.path:
 
 
 def _sha256(p: Path) -> str:
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    return hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")).hexdigest()
 
 
 def _make_mini_results(tmp_path: Path) -> tuple[Path, str]:
@@ -531,3 +531,22 @@ def test_critic_digest_changes_on_premise_edit_but_not_on_author_preference(tmp_
     (pkg / "claims.json").write_text(json.dumps(rec_prem), encoding="utf-8")
     _, sha_prem = build_critic_packet(pkg)
     assert sha_prem != sha1
+
+
+def test_benchmark_json_digest_is_identical_across_lf_and_crlf(tmp_path: Path):
+    """Cross-platform regression: Windows CRLF vs Linux LF line endings produce the same benchmark digest."""
+    from scripts.research_claims import _sha256_benchmark_json, validate_claim_record
+
+    res_path, _ = _make_mini_results(tmp_path)
+    lf_bytes = res_path.read_text(encoding="utf-8").replace("\r\n", "\n").encode("utf-8")
+    crlf_bytes = lf_bytes.replace(b"\n", b"\r\n")
+
+    res_path.write_bytes(lf_bytes)
+    sha_lf = _sha256_benchmark_json(res_path)
+
+    res_path.write_bytes(crlf_bytes)
+    sha_crlf = _sha256_benchmark_json(res_path)
+
+    assert sha_lf == sha_crlf
+    rec = _wrap_record([_valid_fee_claim()], "research/bench/results.json", sha_lf)
+    assert validate_claim_record(rec, root=tmp_path) == []

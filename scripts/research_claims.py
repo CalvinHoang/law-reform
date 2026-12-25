@@ -105,8 +105,12 @@ FORECAST_RE = re.compile(
 GATE = "[Gate 22: research claims]"
 
 
-def _sha256_file(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+def _sha256_benchmark_json(path: Path) -> str:
+    """Hash a generated JSON benchmark using canonical LF line endings (cross-platform Windows/Linux).
+    Raw-byte SHA-256 verification for primary-source documents in sources/manifest.json is unaffected."""
+    raw = path.read_bytes()
+    canonical = raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(canonical).hexdigest()
 
 
 def format_breakeven_share_pct(share: float | None) -> str:
@@ -418,7 +422,7 @@ def _resolve_benchmark_results(
         return None, [f"{GATE} benchmark_ref.path '{bref['path']}' not found relative to {base}"]
     expected_sha = bref.get("sha256")
     if expected_sha:
-        actual_sha = _sha256_file(target)
+        actual_sha = _sha256_benchmark_json(target)
         if actual_sha != expected_sha:
             return None, [
                 f"{GATE} benchmark_ref SHA-256 mismatch for '{bref['path']}': "
