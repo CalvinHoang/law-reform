@@ -373,7 +373,13 @@ def band_from_bounds(
     return Band(low=lo, central=cen, high=hi, unit=unit, provenance=prov)
 
 
-def derive(formula: str, inputs: list[Band], *, unit: str) -> Band:
+def derive(
+    formula: str,
+    inputs: list[Band],
+    *,
+    unit: str,
+    input_ids: list[str] | None = None,
+) -> Band:
     """Derive a new Band from existing Bands with recorded formula & provenance."""
     if not inputs:
         raise ValueError("derive() requires at least one Band input")
@@ -397,16 +403,19 @@ def derive(formula: str, inputs: list[Band], *, unit: str) -> Band:
         lo, cen, hi = divide_bands(a, b)
     else:
         raise ValueError(f"Unsupported derive formula: {formula!r}")
+    prov: dict = {
+        "kind": "derived",
+        "formula": formula,
+        "inputs": [b.provenance for b in inputs],
+    }
+    if input_ids is not None:
+        prov["input_ids"] = [str(i) for i in input_ids]
     return Band(
         low=round(lo, 6),
         central=round(cen, 6),
         high=round(hi, 6),
         unit=unit,
-        provenance={
-            "kind": "derived",
-            "formula": formula,
-            "inputs": [b.provenance for b in inputs],
-        },
+        provenance=prov,
     )
 
 

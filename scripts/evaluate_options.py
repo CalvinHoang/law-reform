@@ -84,6 +84,17 @@ def _check_option_inputs_used(
                 f"{g} {label}.inputs_used references unknown input '{name}' "
                 "(must exist in results.json inputs.sourced/conventions/structural/policy)"
             )
+    if not errs:
+        from scripts.research_claims import check_derived_provenance_lineage
+
+        errs.extend(
+            check_derived_provenance_lineage(
+                results_inputs,
+                declared_inputs_used=[str(x) for x in inputs_used],
+                label=label,
+                forbid_assumptions=True,
+            )
+        )
     return errs
 
 

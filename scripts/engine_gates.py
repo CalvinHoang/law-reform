@@ -349,6 +349,17 @@ def check_two_tier_results(results: dict, *, require: bool = False) -> list[str]
                 )
             elif name not in allowed_names:
                 errs.append(f"{g} identified_floor.inputs_used references unknown input '{name}'")
+        if not errs and all_inputs:
+            from scripts.research_claims import check_derived_provenance_lineage
+
+            errs.extend(
+                check_derived_provenance_lineage(
+                    all_inputs,
+                    declared_inputs_used=[str(x) for x in inputs_used],
+                    label="identified_floor",
+                    forbid_assumptions=True,
+                )
+            )
 
     # Item 8: scenario_or_breakeven is REQUIRED alongside identified_floor (cannot be left out)
     scen = econ.get("scenario_or_breakeven")

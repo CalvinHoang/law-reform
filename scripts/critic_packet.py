@@ -66,6 +66,13 @@ def build_critic_packet(pkg_dir: Path) -> tuple[dict, str]:
         packet["economic_impact"] = res.get("economic_impact")
         packet["budget_impact"] = res.get("budget_impact")
 
+    claims_path = pkg_dir / "claims.json"
+    if claims_path.exists():
+        from scripts.research_claims import extract_neutral_claims_for_critic
+
+        claims_data = json.loads(claims_path.read_text(encoding="utf-8"))
+        packet["claims"] = extract_neutral_claims_for_critic(claims_data)
+
     canonical = json.dumps(packet, sort_keys=True, separators=(",", ":")).encode("utf-8")
     digest = hashlib.sha256(canonical).hexdigest()
     return packet, digest
