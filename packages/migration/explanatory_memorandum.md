@@ -268,7 +268,7 @@ Each matter below was detected in the Bill text by `scripts/legal/scrutiny_catal
 
 ### Review of decisions
 
-*Senate standing order 24(1)(a)(iii): rights, liberties or obligations unduly dependent on non-reviewable decisions.* Detected in: Schedule 3.
+*Senate standing order 24(1)(a)(iii): rights, liberties or obligations unduly dependent on non-reviewable decisions.* Detected in: Schedule 2, Schedule 3.
 
 - *Schedule 2:* A visa refused because the contribution is unpaid is refused under the existing criteria, so the existing review pathway applies unchanged; the Bill adds no new non-reviewable decision.
 - *Schedule 3:* When the formula cap is reached, section 86 stops further grants in the year and sections 88 and 89 provide that this is neither a refusal nor a failure to decide. There is therefore no individual decision to review; the applicant's application stays on hand for the next year.
