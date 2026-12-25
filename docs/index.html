@@ -129,14 +129,18 @@
       const fmtB = (v) => (v > 0 ? '+' : v < 0 ? '-' : '') + '$' + Math.abs(v).toLocaleString('en-AU', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + 'B';
       const fmtAud = (v) => (v > 0 ? '+' : v < 0 ? '-' : '') + '$' + Math.round(Math.abs(v)).toLocaleString('en-AU') + '/yr';
       function update() {
-        let f = 0, g = 0, p10 = 0, p90 = 0, res = 0;
+        let f = 0, g = 0, res = 0, count = 0;
+        let singleP10 = null, singleP90 = null;
         for (const cb of toggles) {
           if (!cb.checked) continue;
+          count++;
           f += parseFloat(cb.dataset.fiscal || '0');
           g += parseFloat(cb.dataset.gni || '0');
-          p10 += parseFloat(cb.dataset.p10 || '0');
-          p90 += parseFloat(cb.dataset.p90 || '0');
           res += parseFloat(cb.dataset.res || '0');
+          if (count === 1) {
+            singleP10 = parseFloat(cb.dataset.p10 || '0');
+            singleP90 = parseFloat(cb.dataset.p90 || '0');
+          }
         }
         const elF = document.getElementById('agg-fiscal');
         const elG = document.getElementById('agg-gni');
@@ -144,7 +148,15 @@
         const elR = document.getElementById('agg-res');
         if (elF) { elF.textContent = fmtB(f); elF.className = 'kpi-value ' + (f >= 0 ? 'pos' : 'neg'); }
         if (elG) { elG.textContent = fmtB(g); elG.className = 'kpi-value ' + (g >= 0 ? 'pos' : 'neg'); }
-        if (elB) { elB.textContent = 'P10–P90: ' + fmtB(p10) + ' to ' + fmtB(p90); }
+        if (elB) {
+          if (count === 0) {
+            elB.textContent = 'No packages selected';
+          } else if (count === 1 && singleP10 !== null && singleP90 !== null) {
+            elB.textContent = 'P10–P90: ' + fmtB(singleP10) + ' to ' + fmtB(singleP90);
+          } else {
+            elB.textContent = 'Joint portfolio interval requires joint simulation';
+          }
+        }
         if (elR) { elR.textContent = fmtAud(res); }
       }
       toggles.forEach(cb => cb.addEventListener('change', update));

@@ -581,8 +581,9 @@ def test_build_site_withholds_unreconciled_portfolio_aggregates_and_interactive_
     assert "addEventListener('change', update)" not in html_unrec
     assert "+$5.00B" not in html_unrec
 
-    # Explicitly reconciled disjoint packages -> point sum shown, but summed P10-P90 still withheld!
+    # Explicitly reconciled disjoint packages -> point sum shown, but summed P10-P90 still withheld (both HTML and JS)!
     html_rec = render_index([_pkg_rec("a", 2.0, ["transport"], ["b"]), _pkg_rec("b", 3.0, ["housing"], ["a"])])
     assert "Portfolio Aggregation Withheld" not in html_rec
     assert "+$5.00B" in html_rec
     assert "Joint portfolio interval requires joint simulation" in html_rec
+    assert "p10 +=" not in html_rec and "p90 +=" not in html_rec
