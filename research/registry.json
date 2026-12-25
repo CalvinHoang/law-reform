@@ -13,6 +13,13 @@
       "status": "in_progress",
       "require_claims": true,
       "note": "Live CCA reassessment against frozen benchmark e4a8fc4 / 6c47bc3."
+    },
+    {
+      "id": "competition_cca_part_iva",
+      "path": "research/competition_cca_reassessment/part_iva",
+      "status": "in_progress",
+      "require_claims": true,
+      "note": "First empirical study: Australian merger review (CCA Part IVA) per merger_study.md."
     }
   ]
 }

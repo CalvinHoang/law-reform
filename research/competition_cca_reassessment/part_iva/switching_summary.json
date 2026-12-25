@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "as_of_date": "2026-12-25",
+  "benchmark_ref": {
+    "path": "research/competition_cca/results.json",
+    "sha256": "a95a042b80a0e46a58ff6a1258568582c9535fb430384324945c9e999b5e8b2c"
+  },
+  "statutory_fees_aud": {
+    "waiver_s51ABU": 8300.0,
+    "phase1_notification_s51ABX": 56800.0,
+    "phase2_additional_s7_51": 952000.0,
+    "public_benefit_s51ABZP": 401000.0,
+    "small_business_exemption_s7_50_2": 0.0
+  },
+  "observed_rollout_counts_fy2025_26": {
+    "window": "1 July 2025 - 30 June 2026 (mandatory from 1 January 2026; 6-month mandatory window)",
+    "total_matters": 444,
+    "waiver_applications": 286,
+    "waiver_share_of_matters_pct": 64.4,
+    "waivers_granted": 234,
+    "waivers_rejected": 14,
+    "formal_notifications_total": 158,
+    "voluntary_2025_notifications": 13,
+    "mandatory_window_notifications": 145,
+    "phase1_approved": 115,
+    "phase2_referrals": 6,
+    "open_withdrawn_or_pending": 75,
+    "pct_resolved_within_20_business_days": 92.0,
+    "median_waiver_business_days_range": [
+      11,
+      13
+    ],
+    "median_phase1_business_days_range": [
+      17,
+      18
+    ],
+    "extrapolation_warning": "Incomplete-year mandatory window with 75 open/withdrawn/pending matters; do not extrapolate linearly to steady-state annual totals."
+  },
+  "observed_6m_gross_fee_transfers_aud_m": {
+    "note": "Fiscal transfers (gross fee envelope before small-business exemptions and withdrawals), NOT real resource costs.",
+    "waivers_m": 2.374,
+    "mandatory_phase1_m": 8.236,
+    "phase2_m": 5.712,
+    "gross_6m_total_m": 16.322
+  },
+  "reference_compliance_benchmark_aud_m_per_yr": {
+    "treasury_oia23_06015_option2_rbe_m": 10.8,
+    "historical_cca_benchmark_assumed_delay_wedge_m": 180.0,
+    "note": "Treasury RBE ($10.8m/yr) is a pre-commencement regulatory burden estimate, not a causal ex post measurement."
+  },
+  "switching_grid": [
+    {
+      "assumed_real_compliance_saving_m_per_yr": 5.4,
+      "assumed_real_delay_saving_m_per_yr": 0.0,
+      "max_annual_harm_plus_enforcement_offset_m": 5.4
+    },
+    {
+      "assumed_real_compliance_saving_m_per_yr": 5.4,
+      "assumed_real_delay_saving_m_per_yr": 20.0,
+      "max_annual_harm_plus_enforcement_offset_m": 25.4
+    },
+    {
+      "assumed_real_compliance_saving_m_per_yr": 5.4,
+      "assumed_real_delay_saving_m_per_yr": 50.0,
+      "max_annual_harm_plus_enforcement_offset_m": 55.4
+    },
+    {
+      "assumed_real_compliance_saving_m_per_yr": 5.4,
+      "assumed_real_delay_saving_m_per_yr": 100.0,
+      "max_annual_harm_plus_enforcement_offset_m": 105.4
+    },
+    {
+      "assumed_real_compliance_saving_m_per_yr": 10.8,
+      "assumed_real_delay_saving_m_per_yr": 0.0,
+      "max_annual_harm_plus_enforcement_offset_m": 10.8
+    },
+    {
+      "assumed_real_compliance_saving_m_per_yr": 10.8,
+      "assumed_real_delay_saving_m_per_yr": 20.0,
+      "max_annual_harm_plus_enforcement_offset_m": 30.8
+    },
+    {
+      "assumed_real_compliance_saving_m_per_yr": 10.8,
+      "assumed_real_delay_saving_m_per_yr": 50.0,
+      "max_annual_harm_plus_enforcement_offset_m": 60.8
+    },
+    {
+      "assumed_real_compliance_saving_m_per_yr": 10.8,
+      "assumed_real_delay_saving_m_per_yr": 100.0,
+      "max_annual_harm_plus_enforcement_offset_m": 110.8
+    },
+    {
+      "assumed_real_compliance_saving_m_per_yr": 21.6,
+      "assumed_real_delay_saving_m_per_yr": 0.0,
+      "max_annual_harm_plus_enforcement_offset_m": 21.6
+    },
+    {
+      "assumed_real_compliance_saving_m_per_yr": 21.6,
+      "assumed_real_delay_saving_m_per_yr": 20.0,
+      "max_annual_harm_plus_enforcement_offset_m": 41.6
+    },
+    {
+      "assumed_real_compliance_saving_m_per_yr": 21.6,
+      "assumed_real_delay_saving_m_per_yr": 50.0,
+      "max_annual_harm_plus_enforcement_offset_m": 71.6
+    },
+    {
+      "assumed_real_compliance_saving_m_per_yr": 21.6,
+      "assumed_real_delay_saving_m_per_yr": 100.0,
+      "max_annual_harm_plus_enforcement_offset_m": 121.6
+    },
+    {
+      "assumed_real_compliance_saving_m_per_yr": 40.0,
+      "assumed_real_delay_saving_m_per_yr": 0.0,
+      "max_annual_harm_plus_enforcement_offset_m": 40.0
+    },
+    {
+      "assumed_real_compliance_saving_m_per_yr": 40.0,
+      "assumed_real_delay_saving_m_per_yr": 20.0,
+      "max_annual_harm_plus_enforcement_offset_m": 60.0
+    },
+    {
+      "assumed_real_compliance_saving_m_per_yr": 40.0,
+      "assumed_real_delay_saving_m_per_yr": 50.0,
+      "max_annual_harm_plus_enforcement_offset_m": 90.0
+    },
+    {
+      "assumed_real_compliance_saving_m_per_yr": 40.0,
+      "assumed_real_delay_saving_m_per_yr": 100.0,
+      "max_annual_harm_plus_enforcement_offset_m": 140.0
+    }
+  ]
+}
