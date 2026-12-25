@@ -1,6 +1,6 @@
 # Research record — Competition and Consumer Act 2010 (Reassessment of `e4a8fc4` benchmark, as of 2026-12-25)
 
-> **Status:** `research_only` (`preferred_option: unresolved`). The historical `$3.91 billion` 10-year real GNI NPV at 7% in [`research/competition_cca/results.json`](../competition_cca/results.json) is a **conditional scenario driven 90.0% by five unsupported assumptions**, not an established lower bound or verified forecast. A revised package total is withheld pending empirical identification.
+> **Status:** `research_only` (`preferred_option: unresolved`). The historical `$3.91 billion` 10-year real GNI NPV at 7% in [`research/competition_cca/results.json`](../competition_cca/results.json) is a **conditional scenario where five unsupported assumptions account for 90.0% of the share of squared sensitivity swings**, not an established lower bound or verified forecast. A revised package total is withheld pending empirical identification.
 
 ---
 
@@ -18,9 +18,9 @@
 
 ## Reassessment of all 34 entries in `results.json` → `inputs.assumptions`
 
-Every assumption in [`research/competition_cca/results.json`](../competition_cca/results.json) is mapped below to its schedule, OAT variance share & swing, `evidence_class`, `permitted_result`, and role in harms/correlations/timing.
+Every assumption in [`research/competition_cca/results.json`](../competition_cca/results.json) is mapped below to its schedule, OAT swing and **share of squared sensitivity swings** (normalised squared OAT swings—not a Monte Carlo variance decomposition), `evidence_class`, `permitted_result`, and role in harms/correlations/timing.
 
-| # | Input ID | Band `[low, cen, high]` | Schedule(s) | OAT swing / var share | `evidence_class` | Permitted result | Notes on harms, timing, correlations & next evidence |
+| # | Input ID | Band `[low, cen, high]` | Schedule(s) | OAT swing / squared sensitivity share | `evidence_class` | Permitted result | Notes on harms, timing, correlations & next evidence |
 |---:|---|---|---|---|---|---|---|
 | 1 | `real_borrowing_rate` | `[0.015, 0.02, 0.03]` | All (debt closure) | — (macro closure) | `structural` | `conditional_model` | Long-run CGS real yield band; cross-check against current AOFM/PBO medium-term assumptions. |
 | 2 | `offshore_debt_share` | `[0.45, 0.52, 0.60]` | All (debt closure) | — (macro closure) | `measured` (unhashed) | `conditional_model` | Should be replaced by hashed AOFM/ABS 5302 non-resident CGS share (`get()`). |
@@ -66,7 +66,7 @@ Every assumption in [`research/competition_cca/results.json`](../competition_cca
 | **Schedule 1 — Part IVA Mandatory Merger Control** | `+$0.789B` | `+$0.095B` | Statutory fee rates (`$56.8k` Phase 1, `$952k` Phase 2 from `F2025L00753`), ACCC total resourcing (`$358.3m/yr`), OIA wage (`$91.54/hr`). | Filing volumes, compliance hours, `$180m/yr` delay wedge (`11.8%` var), and `$60m/yr` Type II merger harm (`2.3%` var). | **Unresolved** (conditional scenario only; cannot claim lower bound). |
 | **Schedule 2 — Part IIIA National Access Regime** | `+$1.333B` | `+$0.026B` | Broad ABS Transport GVA (`$134.59B/yr`), NCC total resourcing (`$3.25m/yr`). | Exposed asset share (`40%`, `10.2%` var), `0.70%` price wedge (`30.1%` var), rent split, and `$80m/yr` bottleneck access harm (`3.6%` var). | **Unresolved** (illustrative breakeven threshold: `0.06%` on full transport GVA / `0.14%` on 40% base if harm = `$80m/yr`). |
 | **Schedule 3 — Part IVB Mandatory B2B Codes** | `+$1.788B` | `+$0.131B` | Broad ABS Retail (`$119.28B`) + Agriculture (`$65.10B`) GVA, ACCC total resourcing. | Exposed GVA share (`35%`, `9.5%` var), `0.65%` price wedge (`28.4%` var), transfer vs. resource split, and omitted supplier/franchisee hold-up harm. | **Unresolved** (conditional scenario only; adverse hold-up harm unmodelled). |
-| **Combined total** | **`+$3.910B`** (`P10 $1.95B–P90 $6.17B`) | **`+$0.252B`** | Only unit fee schedules, agency totals, and macro GVA denominators (`$0` verified net GNI total). | **90.0% of total variance** comes from 5 unsupported assumptions (`part_iiia_price_wedge_pct`, `part_ivb_price_wedge_pct`, `merger_delay_wedge_b`, `part_iiia_exposed_gva_share`, `part_ivb_exposed_gva_share`). | **Revised total withheld (`research_only`).** |
+| **Combined total** | **`+$3.910B`** (`P10 $1.95B–P90 $6.17B`) | **`+$0.252B`** | Only unit fee schedules (`$56,800` Phase 1 / `$952,000` Phase 2), agency totals, and macro GVA denominators (`$0` verified net GNI total). | **90.0% share of squared sensitivity swings** comes from 5 unsupported assumptions (`part_iiia_price_wedge_pct`, `part_ivb_price_wedge_pct`, `merger_delay_wedge_b`, `part_iiia_exposed_gva_share`, `part_ivb_exposed_gva_share`). | **Revised total withheld (`research_only`).** |
 
 ---
 
@@ -111,4 +111,4 @@ Use claim IDs in cells. Shared unresolved reasons are listed once below. Never u
 - **Preferred action:** `unresolved` (`assessment_status: research_only`). Do **not** scaffold `packages/competition_cca/` or publish to the citizen website until priority empirical gaps (`CCA_S1_DELAY`, `CCA_S2_WEDGE`, `CCA_S3_WEDGE`, and adverse channels) are resolved.
 - **Reproducibility check:** `python research/competition_cca/model.py --check` verifies the historical `$3.91B` scenario reproduces bit-for-bit from `sources/manifest.json` without claiming empirical validity. `check_research_assessment(Path("research/competition_cca_reassessment"))` validates `claims.json` mechanically.
 - **Independence note:** This reassessment is an automated audit against the frozen `e4a8fc4` benchmark and shared `sources/manifest.json`; independent human/blind economic review is required before promoting any successor into `packages/`.
-- **Release status:** `research_only` — strongest supportable headline is that **90.0% of the historical `$3.91B` CCA benchmark's variance rests on five unsupported assumptions**, leaving the net GNI ranking across `keep`, `narrow`, `repeal`, and `redesign` unresolved pending empirical data.
+- **Release status:** `research_only` — strongest supportable headline is that **five unsupported assumptions account for 90.0% of the share of squared sensitivity swings** in the historical `$3.91B` CCA benchmark, leaving the net GNI ranking across `keep`, `narrow`, `repeal`, and `redesign` unresolved pending empirical data.

@@ -1,0 +1,18 @@
+{
+  "assessments": [
+    {
+      "id": "competition_cca",
+      "path": "research/competition_cca",
+      "status": "frozen_baseline",
+      "require_claims": false,
+      "note": "Historical conditional benchmark (e4a8fc4); checked separately via `python research/competition_cca/model.py --check`."
+    },
+    {
+      "id": "competition_cca_reassessment",
+      "path": "research/competition_cca_reassessment",
+      "status": "in_progress",
+      "require_claims": true,
+      "note": "Live CCA reassessment against frozen benchmark e4a8fc4 / 6c47bc3."
+    }
+  ]
+}

@@ -3,6 +3,11 @@
   "regime": "Competition and Consumer Act 2010 (Cth) — Parts IVA, IIIA, and IVB (Reassessment of e4a8fc4 benchmark)",
   "assessment_status": "research_only",
   "preferred_option": "unresolved",
+  "benchmark_ref": {
+    "path": "research/competition_cca/results.json",
+    "revision": "6c47bc3",
+    "sha256": "0d8a7871d2442b50d263b3b9d180be8e4bd23096b7bc1dff1f3cbe8c49764c55"
+  },
   "baseline": {
     "as_of_date": "2026-12-25",
     "description": "Enacted Competition and Consumer Act 2010 (C2026C00486) including commenced mandatory merger control (Part IVA, F2025L00753), Part IIIA National Access Regime, and Part IVB mandatory industry codes (e.g. F2024L01651), holding 2026-27 Budget Paper No. 4 agency appropriations fixed.",
@@ -32,9 +37,20 @@
       "evidence_grade": "C",
       "result_type": "measured_component",
       "value_status": "quantified",
-      "value": 0.0000568,
-      "scope_label": "partial — statutory Phase 1 filing fee rate ($56,800/deal) only; annual deal volume and net fiscal impact remain unverified",
-      "upstream_input_ids": ["merger_phase1_fee_b", "merger_phase2_fee_b", "accc_total_resourcing_b"],
+      "value": 56800.0,
+      "scope_label": "partial — statutory Phase 1 filing fee rate ($56,800 AUD per filing) only; annual deal volume and net fiscal impact remain unverified",
+      "upstream_input_ids": ["merger_phase1_fee_b"],
+      "context_input_ids": ["merger_phase2_fee_b", "accc_total_resourcing_b"],
+      "calculation": {
+        "transform": "unit_scale",
+        "input_ids": ["merger_phase1_fee_b"],
+        "scale": 1000000000.0,
+        "source_unit": "AUD_billions_per_event",
+        "target_unit": "AUD_per_filing",
+        "display_decimals": 0,
+        "price_basis": "nominal_2025_26",
+        "population": "per_notified_merger"
+      },
       "limitations": "Fee rates are legislated, but annual filing counts (300-550) and ACCC merger admin share (8-16%) are assumptions. Fee elimination is primarily a transfer from applicants to the Commonwealth unless matched by real ACCC resource savings.",
       "reversal_test": "Publish actual 2026-27 ACCC Part IVA notification counts, Phase 2 escalations, and cost-recovery accounts.",
       "reviewer_decision": "accepted",
@@ -104,8 +120,17 @@
       "result_type": "measured_component",
       "value_status": "quantified",
       "value": 134.591,
+      "is_baseline_envelope": true,
       "scope_label": "partial — broad ABS Transport, postal and warehousing GVA denominator only; actual Part IIIA-exposed bottleneck asset base is unverified",
-      "upstream_input_ids": ["gva_transport_b", "ncc_total_resourcing_b"],
+      "upstream_input_ids": ["gva_transport_b"],
+      "context_input_ids": ["ncc_total_resourcing_b"],
+      "calculation": {
+        "transform": "identity",
+        "input_ids": ["gva_transport_b"],
+        "display_decimals": 3,
+        "price_basis": "real_2025_26",
+        "population": "transport_sector_envelope"
+      },
       "limitations": "Sector GVA establishes only an upper-envelope industry size; the benchmark's 40% exposed share (10.2% of total variance) is an assumption not mapped to declared or declaration-eligible facilities.",
       "reversal_test": "Enumerate actual nationally significant facilities subject to Part IIIA vs state-certified access regimes.",
       "reviewer_decision": "accepted",
@@ -204,27 +229,50 @@
     },
     {
       "claim_id": "CCA_S2_BREAKEVEN",
-      "provision": "Schedule 2 — Part IIIA National Access Regime (illustrative switching threshold)",
+      "provision": "Schedule 2 — Part IIIA National Access Regime (hypothetical arithmetic switching threshold)",
       "option": "repeal",
       "baseline": "Current enacted Part IIIA regime",
-      "outcome": "gni_per_capita",
+      "outcome": "real_gdp_level",
       "units": "share_of_exposed_value_added",
       "horizon": "annual_steady_state",
       "source_locators": [
         { "source_id": "abs_5204_table5_gva_by_industry", "locator": "Transport, postal and warehousing GVA = $134.591B" },
         { "source_id": "budget_2026_27_bp4_tables", "locator": "NCC total resourcing = $3.254m/yr" }
       ],
-      "evidence_class": "measured",
+      "evidence_class": "unsupported",
       "result_type": "threshold_or_bound",
       "value_status": "quantified",
       "value": 0.000576,
       "breakeven_share": 0.000576,
-      "scope_label": "conditional threshold on full $134.591B transport GVA assuming $80m/yr harm and $2.44m/yr direct NCC saving",
-      "upstream_input_ids": ["gva_transport_b", "ncc_total_resourcing_b"],
-      "limitations": "Threshold scales inversely with the true exposed asset base (if exposed base is 40% = $53.84B, required share rises to 0.14%; if 10% = $13.46B, required share rises to 0.58%). Does not establish that repeal achieves this lift.",
-      "reversal_test": "Recalculate once actual Part IIIA-exposed asset GVA and bottleneck harm are measured.",
+      "is_conditional": true,
+      "scope_label": "conditional hypothetical arithmetic threshold on full $134.591B transport GVA assuming $80m/yr harm and $2.4405m/yr (75% of NCC budget) direct saving",
+      "upstream_input_ids": [
+        "gva_transport_b",
+        "ncc_total_resourcing_b",
+        "ncc_part_iiia_share",
+        "type2_access_harm_b"
+      ],
+      "calculation": {
+        "transform": "breakeven_share",
+        "input_ids": [
+          "gva_transport_b",
+          "ncc_total_resourcing_b",
+          "ncc_part_iiia_share",
+          "type2_access_harm_b"
+        ],
+        "exposure_id": "gva_transport_b",
+        "harm_id": "type2_access_harm_b",
+        "direct_benefit_input_ids": ["ncc_total_resourcing_b", "ncc_part_iiia_share"],
+        "hypothetical_arithmetic_only": true,
+        "fiscal_to_income_bridge_note": "Hypothetical arithmetic illustration only: treats 75% of NCC nominal budget ($2.4405m) 1:1 as a real resource benefit against assumed $80m harm; real decisions require an explicit fiscal-to-income bridge.",
+        "display_decimals": 6,
+        "price_basis": "real_2025_26",
+        "population": "transport_sector_envelope"
+      },
+      "limitations": "Hypothetical arithmetic illustration only; relies on two unsupported assumptions (ncc_part_iiia_share=0.75, type2_access_harm_b=$80m/yr) and full transport GVA ($134.591B). Does not establish that repeal achieves this lift or that all transport GVA is exposed.",
+      "reversal_test": "Recalculate once actual Part IIIA-exposed asset GVA, real resource benefit, and bottleneck harm are measured.",
       "reviewer_decision": "accepted",
-      "publishable_wording": "Threshold only: if annual bottleneck harm were $80m against $2.44m direct NCC saving, repeal would require a 0.06% net benefit share on full transport GVA (0.14% on a 40% base) to break even."
+      "publishable_wording": "Hypothetical arithmetic threshold only: if annual bottleneck harm were $80m against $2.44m direct NCC saving, repeal would require a 0.06% net benefit share on full transport GVA (0.14% on a 40% base) to break even."
     },
     {
       "claim_id": "CCA_GROWTH_WITHHELD",
