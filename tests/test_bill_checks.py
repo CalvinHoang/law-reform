@@ -196,3 +196,199 @@ def test_item5_acthead5_dot_and_alphanum_sections_plus_same_level_subdivision_ne
     sec_paths = {s["section"]: s["full_path"] for s in vs["sections"]}
     assert "10.01" in sec_paths and "83A-1" in sec_paths
     assert sec_paths["10.01"] == "v1:Part X/Division 1/Subdivision A/s 10.01"
+
+
+def test_full_path_repeal_does_not_merge_duplicate_part_numbers(tmp_path: Path):
+    """Repealing Chapter 4/Part 2 must NOT repeal Chapter 3/Part 2."""
+    docx = _make_styled_docx(
+        tmp_path,
+        "ndis_like.docx",
+        [
+            ("ActHead1", "Chapter 3\u2014Participants"),
+            ("ActHead2", "Part 2\u2014Plans"),
+            ("ActHead5", "33  Matters in participant plans"),
+            ("", "Plan rules."),
+            ("ActHead1", "Chapter 4\u2014Administration"),
+            ("ActHead2", "Part 2\u2014Privacy"),
+            ("ActHead5", "60  Protection of information"),
+            ("", "Privacy rules."),
+        ],
+    )
+    vs = extract_docx_structure(docx, volume_id="vol1")
+    amend = {
+        "short_title": "Test Bill 2026",
+        "long_title": "A Bill to amend Test Act.",
+        "principal_act": "Test Act",
+        "commencement_rows": [{"provisions": "All", "commencement": "Royal Assent"}],
+        "schedules": [
+            {
+                "schedule_id": "1",
+                "title": "Repeal Chapter 4 Part 2",
+                "items": [
+                    {
+                        "item_num": "1",
+                        "target_path": "vol1:Chapter 4/Part 2",
+                        "target_label": "Part 2 of Chapter 4",
+                        "action": "repeal",
+                    }
+                ],
+            }
+        ],
+    }
+    patch = apply_amendments_to_act(amend, [vs])
+    assert patch["errors"] == []
+    assert "60" in patch["repealed_whole_section_nums"]
+    assert "vol1:Chapter 4/Part 2/s 60" not in patch["post_patch_sections"]
+    assert "vol1:Chapter 3/Part 2/s 33" in patch["post_patch_sections"]
+    assert "33" not in patch["repealed_whole_section_nums"]
+
+
+def test_provision_scoped_omit_and_cross_volume_leftover_references(tmp_path: Path):
+    """Reject an omit found only outside s 50A, catch a cross-volume leftover ref in s 80 to s 51ABZZU, and check rendered Part IVA repeal."""
+    v1 = _make_styled_docx(
+        tmp_path,
+        "v1.docx",
+        [
+            ("ActHead2", "Part IVA\u2014Notifications"),
+            ("ActHead5", "51ABZZU  Final notification rule"),
+            ("", "Rule text."),
+            ("ActHead2", "Part IV\u2014Competition"),
+            ("ActHead5", "50A  Offshore acquisitions"),
+            ("", "No cutoff date here."),
+        ],
+    )
+    v2 = _make_styled_docx(
+        tmp_path,
+        "v2.docx",
+        [
+            ("ActHead2", "Part VI\u2014Enforcement"),
+            ("ActHead5", "80  Injunctions"),
+            ("", "Court may grant injunction for section 51ABZZU before 1 January 2026."),
+        ],
+    )
+    s1 = extract_docx_structure(v1, volume_id="vol1")
+    s2 = extract_docx_structure(v2, volume_id="vol2")
+    amend = {
+        "short_title": "Test Bill 2026",
+        "long_title": "A Bill to amend Test Act.",
+        "principal_act": "Test Act",
+        "commencement_rows": [{"provisions": "All", "commencement": "Royal Assent"}],
+        "schedules": [
+            {
+                "schedule_id": "1",
+                "title": "Repeal Part IVA",
+                "items": [
+                    {"item_num": "1", "target_path": "vol1:Part IVA", "target_label": "Part IVA", "action": "repeal"},
+                    {
+                        "item_num": "2",
+                        "target_path": "vol1:Part IV/s 50A",
+                        "target_label": "Section 50A",
+                        "action": "omit",
+                        "old_text": "before 1 January 2026",
+                    },
+                ],
+            }
+        ],
+    }
+    errs = check_amendments_against_act(amend, [s1, s2])
+    # Rejects omit found only outside s 50A (in vol2 s 80), AND catches surviving cross-volume ref in s 80 to s 51ABZZU.
+    assert any("before 1 January 2026" in e and "vol1:Part IV/s 50A" in e for e in errs)
+    assert any("51ABZZU" in e and "vol2:Part VI/s 80" in e for e in errs)
+
+    md = render_bill_from_amendments(amend)
+    assert "Item 1 — Part IVA" in md and "Repeal Part IVA." in md
+
+
+def test_instrument_disclosures_from_amendments_and_s172_general_codes(tmp_path: Path):
+    """Detect missing disclosures for F2025L00753 and the s 172 general-power code F2019L01610."""
+    v1 = _make_styled_docx(
+        tmp_path,
+        "v1.docx",
+        [
+            ("ActHead2", "Part IVA\u2014Notifications"),
+            ("ActHead5", "51ABX  Requirements for notifications"),
+            ("", "Text."),
+        ],
+    )
+    s1 = extract_docx_structure(v1, volume_id="vol1")
+    amend = {
+        "short_title": "Test Bill",
+        "long_title": "Long title",
+        "principal_act": "Act",
+        "commencement_rows": [{"provisions": "All", "commencement": "Royal Assent"}],
+        "schedules": [
+            {
+                "schedule_id": "1",
+                "title": "Repeal Part IVA",
+                "items": [{"item_num": "1", "target_path": "vol1:Part IVA", "target_label": "Part IVA", "action": "repeal"}],
+            }
+        ],
+    }
+    law_index = {
+        "instruments": {
+            "instruments": [
+                {"id": "F2025L00753", "name": "Notification Determination 2025", "affecting_provisions": ["s 51ABP, 51ABX"]},
+                {"id": "F2019L01610", "name": "Industry Codes\u2014Dairy Regulations 2019", "affecting_provisions": ["s 172"]},
+            ]
+        }
+    }
+    errs = check_instrument_disclosures(
+        law_index, "# EM", {}, amendments_data=amend, vol_structures=[s1], require_index=True
+    )
+    assert any("F2025L00753" in e for e in errs)
+    assert any("F2019L01610" in e and "general power" in e for e in errs)
+
+
+def test_zero_loaded_docx_fails(tmp_path: Path):
+    """Fail if no DOCX Act volumes load."""
+    pkg = tmp_path / "packages" / "empty_act"
+    pkg.mkdir(parents=True)
+    (pkg / "amendments.json").write_text(
+        json.dumps({"short_title": "X", "long_title": "Y", "principal_act": "Z", "schedules": []}),
+        encoding="utf-8",
+    )
+    (pkg / "clause_map.json").write_text(json.dumps({"sources": [], "provisions": []}), encoding="utf-8")
+    (tmp_path / "sources").mkdir(parents=True)
+    (tmp_path / "sources" / "manifest.json").write_text(json.dumps({"sources": []}), encoding="utf-8")
+    errs = check_bill_integrity(pkg, root=tmp_path, require=True)
+    assert len(errs) == 1 and "No .docx Act volumes loaded" in errs[0]
+
+
+def test_real_cca_docx_part_iva_repeal_expands_51abzzu_and_finds_leftovers():
+    """On real CCA Vol 1 + Vol 2: verify TOC match, expand Part IVA >= 60 sections incl. 51ABZZU, find >= 10 leftovers."""
+    v1_path = ROOT / "sources" / "raw" / "C2026C00486_cca_2010_vol1.docx"
+    v2_path = ROOT / "sources" / "raw" / "C2026C00486_cca_2010_vol2.docx"
+    if not (v1_path.exists() and v2_path.exists()):
+        pytest.skip("Real CCA .docx volumes not present locally")
+    s1 = extract_docx_structure(v1_path, volume_id="cca_2010_vol1")
+    s2 = extract_docx_structure(v2_path, volume_id="cca_2010_vol2")
+    assert s1["all_levels_match_toc"] is True
+    assert s2["all_levels_match_toc"] is True
+
+    amend = {
+        "short_title": "CCA Merger Repeal Test 2026",
+        "long_title": "Test repeal of Part IVA on real CCA .docx",
+        "principal_act": "Competition and Consumer Act 2010",
+        "commencement_rows": [{"provisions": "All", "commencement": "Royal Assent"}],
+        "schedules": [
+            {
+                "schedule_id": "1",
+                "title": "Repeal Part IVA",
+                "items": [
+                    {
+                        "item_num": "1",
+                        "target_path": "cca_2010_vol1:Chapter 3/Part IVA",
+                        "target_label": "Part IVA",
+                        "action": "repeal",
+                    }
+                ],
+            }
+        ],
+    }
+    patch = apply_amendments_to_act(amend, [s1, s2])
+    assert patch["errors"] == []
+    assert "51ABZZU" in patch["repealed_whole_section_nums"]
+    assert len(patch["repealed_whole_section_nums"]) >= 60
+
+    errs = check_amendments_against_act(amend, [s1, s2])
+    assert len(errs) >= 10
