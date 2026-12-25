@@ -291,7 +291,7 @@ THIN_EVIDENCE_DROP_RE = re.compile(
 WORST_CASE_LABEL_RE = re.compile(r"\b(?:worst[- ]case|lower bound on all harms)\b", re.I)
 
 
-def check_two_tier_results(results: dict, *, require: bool = False) -> list[str]:
+def check_two_tier_results(results: dict, *, require: bool = False, conditional: bool = False) -> list[str]:
     """
     Enforce two-tier reporting in `results.json` (Items 6, 8):
       - `economic_impact.identified_floor`: strictly 0% unsourced inputs (every input in
@@ -312,7 +312,8 @@ def check_two_tier_results(results: dict, *, require: bool = False) -> list[str]
         return [f"{g} economic_impact.identified_floor is required when two-tier reporting is active"]
 
     if not isinstance(floor.get("npv_real_7pct_b"), (int, float)):
-        errs.append(f"{g} identified_floor.npv_real_7pct_b must be numeric")
+        if not (conditional and floor.get("npv_real_7pct_b") is None):
+            errs.append(f"{g} identified_floor.npv_real_7pct_b must be numeric")
 
     for lbl_key in ("label", "description", "note"):
         val = floor.get(lbl_key)
@@ -330,7 +331,7 @@ def check_two_tier_results(results: dict, *, require: bool = False) -> list[str]
         )
 
     inputs_used = floor.get("inputs_used")
-    if not isinstance(inputs_used, list) or not inputs_used:
+    if not isinstance(inputs_used, list) or (not inputs_used and not (conditional and floor.get("npv_real_7pct_b") is None)):
         errs.append(f"{g} identified_floor.inputs_used must list the sourced/policy/convention inputs used")
     else:
         all_inputs = results.get("inputs") or {}
@@ -393,7 +394,7 @@ VALID_SELECTED_OPTIONS = {"keep", "narrow", "repeal", "whole_scheme_redesign"}
 REQUIRED_OPTION_TEXT_FIELDS = ("what_it_costs", "what_it_protects", "dynamic_effects", "expected_growth_assessment")
 
 
-def _check_option_eval(opt: dict, label: str) -> list[str]:
+def _check_option_eval(opt: dict, label: str, *, conditional: bool = False) -> list[str]:
     g = "[Gate 19: options]"
     errs: list[str] = []
     if not isinstance(opt, dict):
@@ -409,7 +410,8 @@ def _check_option_eval(opt: dict, label: str) -> list[str]:
             if not isinstance(dur.get(df), str) or len(dur[df].strip()) < 5:
                 errs.append(f"{g} {label}.durability.{df} is missing or too short")
     if not isinstance(opt.get("identified_floor_npv_7pct_b"), (int, float)):
-        errs.append(f"{g} {label}.identified_floor_npv_7pct_b must be numeric")
+        if not (conditional and opt.get("identified_floor_npv_7pct_b") is None):
+            errs.append(f"{g} {label}.identified_floor_npv_7pct_b must be numeric")
     if not isinstance(opt.get("scenario_or_breakeven"), dict) or not opt["scenario_or_breakeven"]:
         errs.append(f"{g} {label}.scenario_or_breakeven must be a non-empty object")
     dropped = opt.get("dropped_reason")
@@ -426,6 +428,7 @@ def check_options_matrix(
     root: Path | None = None,
     *,
     require: bool = False,
+    conditional: bool = False,
 ) -> list[str]:
     """
     Validate `packages/<x>/options.json` (Items 6, 7, 8, 9, 10):
@@ -478,7 +481,7 @@ def check_options_matrix(
                 if req_opt not in opts:
                     errs.append(f"{g} part '{pid}' is missing required option '{req_opt}'")
                 else:
-                    errs.extend(_check_option_eval(opts[req_opt], f"part[{pid}].{req_opt}"))
+                    errs.extend(_check_option_eval(opts[req_opt], f"part[{pid}].{req_opt}", conditional=conditional))
             sel = p.get("selected_option")
             if sel not in VALID_SELECTED_OPTIONS:
                 errs.append(f"{g} part '{pid}' has invalid selected_option {sel!r}")
@@ -509,7 +512,7 @@ def check_options_matrix(
     if not isinstance(wsr, dict):
         errs.append(f"{g} missing whole_scheme_redesign")
     else:
-        errs.extend(_check_option_eval(wsr, "whole_scheme_redesign"))
+        errs.extend(_check_option_eval(wsr, "whole_scheme_redesign", conditional=conditional))
         if not isinstance(wsr.get("selected"), bool):
             errs.append(f"{g} whole_scheme_redesign.selected must be a boolean")
         else:
@@ -541,7 +544,11 @@ def check_options_matrix(
         except Exception as exc:
             errs.append(f"{g} failed live evaluate_options() from model.py: {exc}")
         else:
-            errs.extend(reconcile_options_against_computed(data, live_comp, results_inputs=results_inputs))
+            errs.extend(
+                reconcile_options_against_computed(
+                    data, live_comp, results_inputs=results_inputs, conditional=conditional
+                )
+            )
             if comp_path.exists():
                 committed_comp = json.loads(comp_path.read_text(encoding="utf-8"))
                 if committed_comp != live_comp:
@@ -556,7 +563,10 @@ def check_options_matrix(
     elif comp_path.exists():
         errs.extend(
             reconcile_options_against_computed(
-                data, json.loads(comp_path.read_text(encoding="utf-8")), results_inputs=results_inputs
+                data,
+                json.loads(comp_path.read_text(encoding="utf-8")),
+                results_inputs=results_inputs,
+                conditional=conditional,
             )
         )
     elif require:

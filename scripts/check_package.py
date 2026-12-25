@@ -245,21 +245,32 @@ def check_package(
                 )
 
     # Gate 5 (single results file: two outputs, per-clause losers table, ranges)
+    # R08: Conditional legislative packages (`package_mode == "conditional_legislative_package"`)
+    # do NOT require fabricated numeric headlines or MC p10/p90, but MUST provide `claims.json`
+    # and still pass EVERY legal, OPC Bill, constitutional, and blind-critic gate!
     res_path = pkg_dir / "results.json"
     results_data: dict | None = None
+    is_conditional = False
     if not res_path.exists():
         errors.append(f"[Gate 5: results file] Missing {res_path.name}")
     else:
         results_data = json.loads(res_path.read_text(encoding="utf-8"))
-        if not isinstance(results_data.get("budget_impact"), dict) or not results_data["budget_impact"]:
-            errors.append("[Gate 5: results file] results.json missing 'budget_impact' output")
-        econ = results_data.get("economic_impact")
-        if not isinstance(econ, dict) or not econ:
-            errors.append("[Gate 5: results file] results.json missing 'economic_impact' output")
-        else:
-            mc = econ.get("gni_npv_7pct_mc") or econ.get("ranges")
-            if not isinstance(mc, dict) or ("p10" not in mc or "p90" not in mc):
-                errors.append("[Gate 5: results file] results.json missing uncertainty ranges (p10/p90)")
+        is_conditional = results_data.get("package_mode") == "conditional_legislative_package"
+        if not is_conditional:
+            if not isinstance(results_data.get("budget_impact"), dict) or not results_data["budget_impact"]:
+                errors.append("[Gate 5: results file] results.json missing 'budget_impact' output")
+            econ = results_data.get("economic_impact")
+            if not isinstance(econ, dict) or not econ:
+                errors.append("[Gate 5: results file] results.json missing 'economic_impact' output")
+            else:
+                mc = econ.get("gni_npv_7pct_mc") or econ.get("ranges")
+                if not isinstance(mc, dict) or ("p10" not in mc or "p90" not in mc):
+                    errors.append("[Gate 5: results file] results.json missing uncertainty ranges (p10/p90)")
+        elif not (pkg_dir / "claims.json").exists():
+            errors.append(
+                "[Gate 5: results file] conditional_legislative_package requires claims.json documenting "
+                "supported components, unresolved effects, and switching conditions"
+            )
         per_clause = results_data.get("per_clause")
         if not isinstance(per_clause, list) or not per_clause:
             errors.append("[Gate 5: results file] results.json missing non-empty 'per_clause' table")
@@ -282,10 +293,11 @@ def check_package(
     if require_upgraded and not (pkg_dir / "law_index.json").exists():
         errors.append("[Gate 6: full-law index] Missing law_index.json (required for every new package)")
     if results_data is not None:
-        errors.extend(check_timeline(results_data))
+        if not (is_conditional and (results_data.get("budget_impact") or {}).get("unquantified")):
+            errors.extend(check_timeline(results_data))
         errors.extend(check_additionality(mechanisms, results_data, root))
-        errors.extend(check_two_tier_results(results_data, require=require_upgraded))
-    errors.extend(check_options_matrix(pkg_dir, mechanisms, root, require=require_upgraded))
+        errors.extend(check_two_tier_results(results_data, require=require_upgraded, conditional=is_conditional))
+    errors.extend(check_options_matrix(pkg_dir, mechanisms, root, require=require_upgraded, conditional=is_conditional))
     errors.extend(check_critic_log(pkg_dir, require=require_upgraded))
     claims_path = pkg_dir / "claims.json"
     if claims_path.exists():

@@ -16,7 +16,7 @@
     "regime": { "type": "string", "minLength": 1 },
     "assessment_status": {
       "type": "string",
-      "enum": ["research_only", "verified_package"]
+      "enum": ["research_only", "conditional_legislative_package", "quantified_legislative_package", "verified_package"]
     },
     "preferred_option": {
       "type": "string",

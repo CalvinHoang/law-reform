@@ -61,12 +61,14 @@ def _check_option_inputs_used(
     inputs_used: object,
     label: str,
     results_inputs: dict | None,
+    *,
+    allow_empty: bool = False,
 ) -> list[str]:
     """Item 6: Enforce 0% unsourced rule on `inputs_used` for every option's floor."""
     g = "[Gate 19: calculated options]"
-    if not isinstance(inputs_used, list) or not inputs_used:
+    if not isinstance(inputs_used, list) or (not inputs_used and not allow_empty):
         return [f"{g} computed {label} must derive non-empty inputs_used"]
-    if not results_inputs:
+    if not inputs_used or not results_inputs:
         return []
     allowed: set[str] = set()
     for b in SOURCED_INPUT_BUCKETS:
@@ -103,6 +105,7 @@ def reconcile_options_against_computed(
     computed: dict,
     *,
     results_inputs: dict | None = None,
+    conditional: bool = False,
 ) -> list[str]:
     """Verify every option's identified_floor, scenario_or_breakeven, and 0%-unsourced inputs_used."""
     g = "[Gate 19: calculated options]"
@@ -123,7 +126,9 @@ def reconcile_options_against_computed(
                 continue
             typed = opt.get("identified_floor_npv_7pct_b")
             calc = copt.get("identified_floor_npv_7pct_b")
-            if not isinstance(calc, (int, float)):
+            if conditional and calc is None and typed is None:
+                pass
+            elif not isinstance(calc, (int, float)):
                 errs.append(f"{g} computed part[{pid}].{opt_name}.identified_floor_npv_7pct_b is missing or non-numeric")
             elif not isinstance(typed, (int, float)) or abs(float(typed) - float(calc)) > TOL:
                 errs.append(
@@ -138,7 +143,14 @@ def reconcile_options_against_computed(
                         f"part[{pid}].{opt_name}.scenario_or_breakeven",
                     )
                 )
-            errs.extend(_check_option_inputs_used(copt.get("inputs_used"), f"part[{pid}].{opt_name}", results_inputs))
+            errs.extend(
+                _check_option_inputs_used(
+                    copt.get("inputs_used"),
+                    f"part[{pid}].{opt_name}",
+                    results_inputs,
+                    allow_empty=conditional and calc is None,
+                )
+            )
 
     c_wsr = computed.get("whole_scheme_redesign")
     wsr = options_data.get("whole_scheme_redesign") or {}
@@ -147,7 +159,9 @@ def reconcile_options_against_computed(
     else:
         typed_w = wsr.get("identified_floor_npv_7pct_b")
         calc_w = c_wsr.get("identified_floor_npv_7pct_b")
-        if not isinstance(calc_w, (int, float)):
+        if conditional and calc_w is None and typed_w is None:
+            pass
+        elif not isinstance(calc_w, (int, float)):
             errs.append(f"{g} computed whole_scheme_redesign.identified_floor_npv_7pct_b is missing or non-numeric")
         elif not isinstance(typed_w, (int, float)) or abs(float(typed_w) - float(calc_w)) > TOL:
             errs.append(
@@ -162,7 +176,14 @@ def reconcile_options_against_computed(
                     "whole_scheme_redesign.scenario_or_breakeven",
                 )
             )
-        errs.extend(_check_option_inputs_used(c_wsr.get("inputs_used"), "whole_scheme_redesign", results_inputs))
+        errs.extend(
+            _check_option_inputs_used(
+                c_wsr.get("inputs_used"),
+                "whole_scheme_redesign",
+                results_inputs,
+                allow_empty=conditional and calc_w is None,
+            )
+        )
     return errs
 
 

@@ -52,7 +52,12 @@ RESULT_TYPES = (
 )
 VALUE_STATUSES = ("quantified", "proven_zero", "unknown", "immaterial", "unavailable")
 MISSING_VALUE_STATUSES = {"unknown", "immaterial", "unavailable"}
-ASSESSMENT_STATUSES = ("research_only", "verified_package")
+ASSESSMENT_STATUSES = (
+    "research_only",
+    "conditional_legislative_package",
+    "quantified_legislative_package",
+    "verified_package",
+)
 VALID_OUTCOMES = (
     "budget",
     "real_gdp_level",

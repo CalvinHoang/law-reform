@@ -616,23 +616,35 @@ def discover_packages(root: Path = ROOT) -> list[dict[str, Any]]:
                     seen_ids.add(sid)
                     cited_sources.append(manifest_by_id[sid])
 
+        is_conditional = res.get("package_mode") == "conditional_legislative_package"
+
+        def _opt_float(d: dict, k: str) -> float | None:
+            v = d.get(k)
+            if v is None:
+                return None if is_conditional else 0.0
+            return float(v)
+
         records.append(
             {
                 "id": p.name,
                 "dir": p,
                 "statute": res.get("statute", p.name),
+                "package_mode": res.get("package_mode", "quantified_legislative_package"),
+                "is_conditional": is_conditional,
                 "layer_1": res.get("layer_1_summary", {}),
-                "fiscal_10yr_b": float(budget_central.get("ten_year_net_nom_b", 0.0)),
-                "gni_npv7_b": float(econ_central.get("npv_real_7pct_b", 0.0)),
-                "gni_npv3_b": float(econ_central.get("npv_real_3pct_b", 0.0)),
-                "gni_npv10_b": float(econ_central.get("npv_real_10pct_b", 0.0)),
-                "gni_p10_b": float(mc.get("p10", 0.0)),
-                "gni_p50_b": float(mc.get("p50", 0.0)),
-                "gni_p90_b": float(mc.get("p90", 0.0)),
+                "fiscal_10yr_b": _opt_float(budget_central, "ten_year_net_nom_b"),
+                "gni_npv7_b": _opt_float(econ_central, "npv_real_7pct_b"),
+                "gni_npv3_b": _opt_float(econ_central, "npv_real_3pct_b"),
+                "gni_npv10_b": _opt_float(econ_central, "npv_real_10pct_b"),
+                "gni_p10_b": _opt_float(mc, "p10"),
+                "gni_p50_b": _opt_float(mc, "p50"),
+                "gni_p90_b": _opt_float(mc, "p90"),
                 "yr10_per_resident_aud": yr10_per_res,
                 "layer_2_label": econ.get(
                     "layer_2_label",
-                    "10-year static real GNI estimate (partial sourced subtotal unless lower-bound conditions are demonstrated).",
+                    "Conditional legislative package — material economic effects remain unresolved."
+                    if is_conditional
+                    else "10-year static real GNI estimate (partial sourced subtotal unless lower-bound conditions are demonstrated).",
                 ),
                 "uncertainty_by_input": econ.get("uncertainty_by_input", []),
                 "per_clause": res.get("per_clause", []),
@@ -648,7 +660,7 @@ def discover_packages(root: Path = ROOT) -> list[dict[str, Any]]:
             }
         )
 
-    records.sort(key=lambda r: r["gni_npv7_b"], reverse=True)
+    records.sort(key=lambda r: r["gni_npv7_b"] if r["gni_npv7_b"] is not None else -1e9, reverse=True)
     return records
 
 
@@ -691,34 +703,48 @@ def _page_shell(*, title: str, rel_root: str, body_html: str, extra_js: str = ""
 
 
 def render_index(records: list[dict[str, Any]]) -> str:
-    tot_fiscal = sum(r["fiscal_10yr_b"] for r in records)
-    tot_gni = sum(r["gni_npv7_b"] for r in records)
-    tot_p10 = sum(r["gni_p10_b"] for r in records)
-    tot_p90 = sum(r["gni_p90_b"] for r in records)
-    tot_per_res = sum(r["yr10_per_resident_aud"] for r in records)
+    quant_records = [r for r in records if not r.get("is_conditional") and r["gni_npv7_b"] is not None]
+    tot_fiscal = sum(r["fiscal_10yr_b"] for r in quant_records if r["fiscal_10yr_b"] is not None)
+    tot_gni = sum(r["gni_npv7_b"] for r in quant_records if r["gni_npv7_b"] is not None)
+    tot_p10 = sum(r["gni_p10_b"] for r in quant_records if r["gni_p10_b"] is not None)
+    tot_p90 = sum(r["gni_p90_b"] for r in quant_records if r["gni_p90_b"] is not None)
+    tot_per_res = sum(r["yr10_per_resident_aud"] for r in quant_records if r["yr10_per_resident_aud"] is not None)
     strict_count = sum(1 for r in records if r["strict_ok"])
 
     if records:
         rows_html = []
         for r in records:
-            badge = (
-                '<span class="badge badge-pass">Strict Gates 1–8 ✓</span>'
-                if r["strict_ok"]
-                else '<span class="badge badge-warn">Draft / Pending Strict</span>'
-            )
+            if r.get("is_conditional"):
+                badge = '<span class="badge badge-warn">Conditional Legislative Package</span>'
+            else:
+                badge = (
+                    '<span class="badge badge-pass">Strict Gates 1–8 ✓</span>'
+                    if r["strict_ok"]
+                    else '<span class="badge badge-warn">Draft / Pending Strict</span>'
+                )
             step = esc(r["layer_1"].get("primary_step", "delete")).upper()
             thesis = esc(r["layer_1"].get("frontier_thesis", ""))
             if len(thesis) > 165:
                 thesis = thesis[:162].rstrip() + "…"
+            dfisc = f"{r['fiscal_10yr_b']:.6f}" if r["fiscal_10yr_b"] is not None else "0.000000"
+            dgni = f"{r['gni_npv7_b']:.6f}" if r["gni_npv7_b"] is not None else "0.000000"
+            dp10 = f"{r['gni_p10_b']:.6f}" if r["gni_p10_b"] is not None else "0.000000"
+            dp90 = f"{r['gni_p90_b']:.6f}" if r["gni_p90_b"] is not None else "0.000000"
+            dres = f"{r['yr10_per_resident_aud']:.6f}" if r["yr10_per_resident_aud"] is not None else "0.000000"
+            gni_cell = (
+                "<strong>Unresolved (conditional)</strong>"
+                if r["gni_npv7_b"] is None
+                else f"<strong>{fmt_b(r['gni_npv7_b'])}</strong><div style=\"font-size:0.76rem;color:var(--ink-muted);\">{fmt_b(r['gni_p10_b'])} to {fmt_b(r['gni_p90_b'])}</div>"
+            )
             rows_html.append(
                 f"""<tr>
                   <td>
-                    <input type="checkbox" class="pkg-toggle" checked
-                      data-fiscal="{r['fiscal_10yr_b']:.6f}"
-                      data-gni="{r['gni_npv7_b']:.6f}"
-                      data-p10="{r['gni_p10_b']:.6f}"
-                      data-p90="{r['gni_p90_b']:.6f}"
-                      data-res="{r['yr10_per_resident_aud']:.6f}"
+                    <input type="checkbox" class="pkg-toggle" {'checked' if not r.get('is_conditional') else 'disabled'}
+                      data-fiscal="{dfisc}"
+                      data-gni="{dgni}"
+                      data-p10="{dp10}"
+                      data-p90="{dp90}"
+                      data-res="{dres}"
                       aria-label="Include {esc(r['id'])}">
                   </td>
                   <td>
@@ -726,12 +752,9 @@ def render_index(records: list[dict[str, Any]]) -> str:
                     <div style="font-size:0.84rem;color:var(--ink-muted);margin-top:4px;">{thesis}</div>
                   </td>
                   <td><span class="badge badge-rent">{step}</span></td>
-                  <td class="num">{fmt_b(r['fiscal_10yr_b'])}</td>
-                  <td class="num">
-                    <strong>{fmt_b(r['gni_npv7_b'])}</strong>
-                    <div style="font-size:0.76rem;color:var(--ink-muted);">{fmt_b(r['gni_p10_b'])} to {fmt_b(r['gni_p90_b'])}</div>
-                  </td>
-                  <td class="num">{fmt_aud(r['yr10_per_resident_aud'])}</td>
+                  <td class="num">{'Unresolved' if r['fiscal_10yr_b'] is None else fmt_b(r['fiscal_10yr_b'])}</td>
+                  <td class="num">{gni_cell}</td>
+                  <td class="num">{'—' if r['yr10_per_resident_aud'] is None else fmt_aud(r['yr10_per_resident_aud'])}</td>
                   <td>{badge}</td>
                 </tr>"""
             )
@@ -967,6 +990,13 @@ def render_package_page(r: dict[str, Any]) -> str:
     else:
         sources_html = "<p style='color:var(--ink-muted);'>See <code>sources/manifest.json</code> in the repository for full SHA-256 verification records.</p>"
 
+    f_cls = "pos" if (r["fiscal_10yr_b"] is not None and r["fiscal_10yr_b"] >= 0) else ("neg" if r["fiscal_10yr_b"] is not None else "")
+    g_cls = "pos" if (r["gni_npv7_b"] is not None and r["gni_npv7_b"] >= 0) else ("neg" if r["gni_npv7_b"] is not None else "")
+    f_disp = "Unresolved (conditional)" if r["fiscal_10yr_b"] is None else fmt_b(r["fiscal_10yr_b"])
+    g_disp = "Unresolved (conditional)" if r["gni_npv7_b"] is None else fmt_b(r["gni_npv7_b"])
+    f_base = f"{r['fiscal_10yr_b']:.6f}" if r["fiscal_10yr_b"] is not None else "0.000000"
+    g_base = f"{r['gni_npv7_b']:.6f}" if r["gni_npv7_b"] is not None else "0.000000"
+
     body = f"""
     <p class="kicker"><a href="../index.html">← Federal Reform Slate</a> · {step} · {badge}</p>
     <h1>{esc(r['statute'])}</h1>
@@ -978,17 +1008,17 @@ def render_package_page(r: dict[str, Any]) -> str:
     <div class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-label">10-Yr Net Fiscal (Ledger A)</div>
-        <div class="kpi-value {'pos' if r['fiscal_10yr_b'] >= 0 else 'neg'}" id="pkg-fiscal" data-base="{r['fiscal_10yr_b']:.6f}">{fmt_b(r['fiscal_10yr_b'])}</div>
+        <div class="kpi-value {f_cls}" id="pkg-fiscal" data-base="{f_base}">{f_disp}</div>
         <div class="kpi-sub" id="pkg-fiscal-delta">Core maximal Bill (0 modules on)</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">10-Yr Real GNI NPV7 (Ledger B)</div>
-        <div class="kpi-value {'pos' if r['gni_npv7_b'] >= 0 else 'neg'}" id="pkg-gni" data-base="{r['gni_npv7_b']:.6f}">{fmt_b(r['gni_npv7_b'])}</div>
-        <div class="kpi-sub">P10–P90: {fmt_b(r['gni_p10_b'])} to {fmt_b(r['gni_p90_b'])}</div>
+        <div class="kpi-value {g_cls}" id="pkg-gni" data-base="{g_base}">{g_disp}</div>
+        <div class="kpi-sub">{'Unresolved pending causal evidence' if r['gni_npv7_b'] is None else f"P10–P90: {fmt_b(r['gni_p10_b'])} to {fmt_b(r['gni_p90_b'])}"}</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Yr-10 Gain / Existing Resident</div>
-        <div class="kpi-value pos">{fmt_aud(r['yr10_per_resident_aud'])}</div>
+        <div class="kpi-value pos">{'—' if r['yr10_per_resident_aud'] is None else fmt_aud(r['yr10_per_resident_aud'])}</div>
         <div class="kpi-sub">Real annual level lift</div>
       </div>
       <div class="kpi-card">
