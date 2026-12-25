@@ -61,11 +61,13 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             BASE=$(git merge-base HEAD origin/${{ github.base_ref }})
+            # Check each commit separately: the PR diff lumps a test-only commit with the next one.
+            python scripts/check_test_governance.py --range "$BASE"
           else
             BASE=$(git rev-parse HEAD~1 2>/dev/null || echo "")
-          fi
-          if [ -n "$BASE" ]; then
-            python scripts/check_test_governance.py --base "$BASE"
+            if [ -n "$BASE" ]; then
+              python scripts/check_test_governance.py --base "$BASE"
+            fi
           fi
 
       - name: Verify Run 3 step reports and anti-bypass analysis

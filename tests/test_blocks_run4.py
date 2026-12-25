@@ -471,3 +471,90 @@ def test_structural_levers_seeded_mutations_fail_known_answer():
     assert ok, f"dropping the lower-tier cost escaped:\n{log}"
     ok, log = _mutation_fails_test(rel, "    vol = max(0.0, 1.0 - eps * p)", "    vol = 1.0", "test_structural_price_setting_known_answer")
     assert ok, f"ignoring the supply response escaped:\n{log}"
+
+
+# ============================================================================
+# cohort_exit: who leaves a program and where they go (test-first)
+# ============================================================================
+# General: any eligibility tightening, time limit, means test or narrower scheme boundary.
+# The synthetic program below has a low-need and a high-need tier; nothing names a scheme.
+def _cohort_exit_tiers() -> list[dict]:
+    return [
+        {
+            "name": "low_need", "persons": 1000.0, "program_cost_per_person_aud": 20_000.0,
+            "no_further_need_share": 0.6, "funded_alternative_share": 0.3, "family_care_share": 0.1, "unmet_share": 0.0,
+            "alternative_cost_per_person_aud": 5_000.0, "alternative_cth_share": 0.5,
+            "carer_output_loss_per_person_aud": 10_000.0,
+        },
+        {
+            "name": "high_need", "persons": 100.0, "program_cost_per_person_aud": 150_000.0,
+            "no_further_need_share": 0.0, "funded_alternative_share": 0.5, "family_care_share": 0.3, "unmet_share": 0.2,
+            "alternative_cost_per_person_aud": 80_000.0, "alternative_cth_share": 0.0,
+            "carer_output_loss_per_person_aud": 30_000.0, "unmet_welfare_loss_per_person_aud": 50_000.0,
+        },
+    ]
+
+
+def test_cohort_exit_known_answer_and_destinations():
+    from core.blocks.cohort_exit import compute_cohort_exit
+
+    out = compute_cohort_exit(tiers=_cohort_exit_tiers(), ramp_path=[0.5, 1.0])
+    # Full year: program 1000*20k + 100*150k = $35M; alternative 1000*.3*5k + 100*.5*80k = $5.5M;
+    # Commonwealth pays half the low-need alternative ($0.75M), none of the high-need one.
+    assert out["program_saving_b"] == pytest.approx([0.0175, 0.035], abs=TOL)
+    assert out["alternative_cost_b"] == pytest.approx([0.00275, 0.0055], abs=TOL)
+    assert out["cth_net_saving_b"] == pytest.approx([0.017125, 0.03425], abs=TOL)
+    assert out["state_cost_b"] == pytest.approx([0.002375, 0.00475], abs=TOL)
+    assert out["measured_services_change_b"] == pytest.approx([-0.01475, -0.0295], abs=TOL)
+    # Carer loss is per person who moves to family care (100*10k + 30*30k = $1.9M), not per dollar saved.
+    assert out["carer_output_b"] == pytest.approx([-0.00095, -0.0019], abs=TOL)
+    # Unmet need is a non-market loss on its own channel (20 people * $50k).
+    assert out["unmet_need_welfare_b"] == pytest.approx([-0.0005, -0.001], abs=TOL)
+    assert out["persons_by_destination"]["no_further_need_share"] == pytest.approx([300.0, 600.0], abs=TOL)
+    assert out["persons_by_destination"]["unmet_share"] == pytest.approx([10.0, 20.0], abs=TOL)
+    assert [t["name"] for t in out["by_tier"]] == ["low_need", "high_need"]
+
+    # Removing people who no longer need the service costs nothing elsewhere: every share may be 0.
+    none_needed = dict(_cohort_exit_tiers()[0], no_further_need_share=1.0, funded_alternative_share=0.0, family_care_share=0.0)
+    quiet = compute_cohort_exit(tiers=[none_needed], ramp_path=[1.0])
+    assert quiet["state_cost_b"] == pytest.approx([0.0], abs=TOL)
+    assert quiet["carer_output_b"] == pytest.approx([0.0], abs=TOL)
+    assert quiet["cth_net_saving_b"] == pytest.approx([0.02], abs=TOL)
+
+    # A persons_path tier is used as given, not ramped again.
+    path_tier = dict(_cohort_exit_tiers()[0])
+    path_tier.pop("persons")
+    path_tier["persons_path"] = [1000.0, 1000.0]
+    pathed = compute_cohort_exit(tiers=[path_tier], ramp_path=[0.5, 1.0])
+    assert pathed["program_saving_b"] == pytest.approx([0.02, 0.02], abs=TOL)
+
+    bad_sum = dict(_cohort_exit_tiers()[0], unmet_share=0.1)
+    with pytest.raises(ValueError):
+        compute_cohort_exit(tiers=[bad_sum], ramp_path=[1.0])  # destinations must add to 1
+    no_alt_cost = {k: v for k, v in _cohort_exit_tiers()[0].items() if k != "alternative_cost_per_person_aud"}
+    with pytest.raises(ValueError):
+        compute_cohort_exit(tiers=[no_alt_cost], ramp_path=[1.0])  # used destination needs its cost
+    no_carer = {k: v for k, v in _cohort_exit_tiers()[0].items() if k != "carer_output_loss_per_person_aud"}
+    with pytest.raises(ValueError):
+        compute_cohort_exit(tiers=[no_carer], ramp_path=[1.0])
+    with pytest.raises(ValueError):
+        compute_cohort_exit(tiers=[dict(_cohort_exit_tiers()[0], carer_rate_per_dollar=0.3)], ramp_path=[1.0])  # unknown key
+    with pytest.raises(ValueError):
+        compute_cohort_exit(tiers=_cohort_exit_tiers(), ramp_path=[])
+
+
+def test_cohort_exit_seeded_mutations_fail_known_answer():
+    rel = "core/blocks/cohort_exit.py"
+    name = "test_cohort_exit_known_answer_and_destinations"
+    ok, log = _mutation_fails_test(
+        rel,
+        "            c_b = n * s_fam * carer_loss / AUD_PER_BILLION",
+        "            c_b = p_b * s_fam",
+        name,
+    )
+    assert ok, f"carer loss charged per dollar saved escaped:\n{log}"
+    ok, log = _mutation_fails_test(rel, "            cth[t] += p_b - a_b * cth_share", "            cth[t] += p_b", name)
+    assert ok, f"ignoring the Commonwealth share of the alternative escaped:\n{log}"
+    ok, log = _mutation_fails_test(rel, "            carer[t] -= c_b\n", "            carer[t] -= c_b + u_b\n", name)
+    assert ok, f"unmet need counted as market output escaped:\n{log}"
+

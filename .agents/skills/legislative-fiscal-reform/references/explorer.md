@@ -34,7 +34,7 @@ Treat compensation, safety floors, and fiscal caps as separate optional schedule
 
 ## Structural Levers (cover every one)
 Red tape is one lever of five. For each lever below, give at least one idea, or say in one paragraph why the lever cannot apply to this law:
-1. **Eligibility and scheme boundary** (`eligibility_boundary`): who is in the program and who is served by a lower-cost tier, a mainstream service, a capped grant or a cash payment instead.
+1. **Eligibility and scheme boundary** (`eligibility_boundary`): who is in the program and who is served by a lower-cost tier, a mainstream service, a capped grant or a cash payment instead. Size it with `cohort_exit`: say which tiers leave and, for each, what share no longer needs the service, moves to a funded alternative, falls back on family care, or goes without. Do not assume most leavers still need the same care, or that none do; state the split and its range.
 2. **Pricing and tendering** (`pricing_and_tendering`): how prices are set (formula from external data, competitive tender, reference pricing, regional benchmarks) instead of negotiated or cost-plus.
 3. **Growth caps and automatic triggers** (`growth_cap`): a statutory cap on program growth with a trigger that adjusts prices, budgets or eligibility when the cap binds.
 4. **Delivery model** (`delivery_model`): who provides the service and how it is commissioned (block funding, shared supports, mainstream agencies, State delivery, digital default).

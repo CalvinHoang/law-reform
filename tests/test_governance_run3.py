@@ -6,7 +6,7 @@ Frozen test suite enforcing Run 3 (revised) working rules:
      with a seeded failure for an untested public block function.
   2. Location-based Recipe Rule over EVERY file under `core/` except:
        - `core/blocks/*.py` (governed by `BLOCK_INVENTORY`),
-       - `INFRASTRUCTURE_EXEMPTIONS` (`core/band.py` only — operator overloading for `core.derive()`),
+       - `INFRASTRUCTURE_EXEMPTIONS` (`core/band.py` only â€” operator overloading for `core.derive()`),
        - `LEGACY_EXEMPTIONS` (`core/templates/spending_change.py`, `core/gni_bridge.py`).
   3. Frozen unit tests for all existing 3b public helpers in `core/blocks/` so every inventoried
      public block function has a frozen test calling it.
@@ -116,6 +116,8 @@ BLOCK_INVENTORY: dict[str, tuple[str, tuple[str, ...]]] = {
     # Two-tier breakeven block (Commit 2)
     "compute_breakeven": ("core/blocks/breakeven.py", ("test_breakeven_known_answer_and_properties",)),
     "compute_breakeven_band": ("core/blocks/breakeven.py", ("test_breakeven_known_answer_and_properties",)),
+    # Cohort exit by tier and destination (test-first)
+    "compute_cohort_exit": ("core/blocks/cohort_exit.py", ("test_cohort_exit_known_answer_and_destinations",)),
 }
 
 
