@@ -33,22 +33,22 @@
         <div class="kpi-grid">
           <div class="kpi-card">
             <div class="kpi-label">10-Yr Net Fiscal (Ledger A)</div>
-            <div class="kpi-value pos" id="agg-fiscal">+$10.57B</div>
+            <div class="kpi-value pos" id="agg-fiscal">+$10.82B</div>
             <div class="kpi-sub">Charter of Budget Honesty (nom.)</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">10-Yr Real GNI Floor (Ledger B)</div>
-            <div class="kpi-value pos" id="agg-gni">+$2.61B</div>
-            <div class="kpi-sub" id="agg-band">P10–P90: +$1.64B to +$7.33B</div>
+            <div class="kpi-value pos" id="agg-gni">+$6.52B</div>
+            <div class="kpi-sub" id="agg-band">P10–P90: +$3.59B to +$13.50B</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Yr-10 Gain / Existing Resident</div>
-            <div class="kpi-value pos" id="agg-res">+$18/yr</div>
+            <div class="kpi-value pos" id="agg-res">+$44/yr</div>
             <div class="kpi-sub">Real annual GNI level lift</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Strict Gate Status</div>
-            <div class="kpi-value">0 / 1</div>
+            <div class="kpi-value">1 / 2</div>
             <div class="kpi-sub">OPC Bill + SHA-256 + AST gates</div>
           </div>
         </div>
@@ -72,6 +72,28 @@
             </thead>
             <tbody>
               <tr>
+                  <td>
+                    <input type="checkbox" class="pkg-toggle" checked
+                      data-fiscal="0.251868"
+                      data-gni="3.909770"
+                      data-p10="1.950000"
+                      data-p90="6.172000"
+                      data-res="25.408808"
+                      aria-label="Include competition_cca">
+                  </td>
+                  <td>
+                    <a href="packages/competition_cca.html"><strong>Competition and Consumer Act 2010 (Cth) (Compilation No. 168, C2026C00486)</strong></a>
+                    <div style="font-size:0.84rem;color:var(--ink-muted);margin-top:4px;"></div>
+                  </td>
+                  <td><span class="badge badge-rent">DELETE</span></td>
+                  <td class="num">+$0.25B</td>
+                  <td class="num">
+                    <strong>+$3.91B</strong>
+                    <div style="font-size:0.76rem;color:var(--ink-muted);">+$1.95B to +$6.17B</div>
+                  </td>
+                  <td class="num">+$25/yr</td>
+                  <td><span class="badge badge-pass">Strict Gates 1–8 ✓</span></td>
+                </tr><tr>
                   <td>
                     <input type="checkbox" class="pkg-toggle" checked
                       data-fiscal="10.566774"

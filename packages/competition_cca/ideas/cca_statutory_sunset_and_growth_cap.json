@@ -1,0 +1,14 @@
+{
+  "idea_id": "cca_statutory_sunset_and_growth_cap",
+  "provision": "Competition and Consumer Act 2010 (Cth) Part IVB (s 51AE), Part VIIA (s 95G), and Part II (ACCC appropriations and functions)",
+  "step": "automate",
+  "mechanism": "Insert a cross-cutting statutory sunset and automatic growth-cap trigger into the CCA: (1) every Part IVB industry code, Part IVBA/IVBB designation, and Part VIIA price-monitoring direction automatically sunsets after 3 years unless re-enacted by primary Act of Parliament rather than disallowable regulation; and (2) cap real ACCC non-enforcement regulatory and monitoring appropriation growth at CPI minus 1% per year, with an automatic statutory trigger halting new market inquiries and discretionary monitoring whenever the cap binds.",
+  "second_order_channel": "Breaks the regulatory ratchet whereby temporary political inquiries (airlines, fuel, supermarkets, gas) harden into permanent compliance divisions; forces institutional prioritisation so ACCC talent concentrates on hard-core cartels and genuine market-power abuses rather than perpetual sector surveillance.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 1.0,
+  "gni_high_b": 10.0,
+  "biggest_uncertainty": "Risk that future parliaments circumvent the sunsetting and growth-cap rules through omnibus extension bills or by shifting price-monitoring and code functions to non-CCA agencies.",
+  "lever": "growth_cap",
+  "budget_low_b": 0.35,
+  "budget_high_b": 1.1
+}

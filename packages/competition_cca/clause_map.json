@@ -1,0 +1,269 @@
+{
+  "package": "competition_cca",
+  "principal_act": "Competition and Consumer Act 2010 (Cth) (Compilation No. 168, C2026C00486)",
+  "effective_date": "2026-10-27",
+  "sources": [
+    "cca_2010_vol1",
+    "cca_2010_vol2",
+    "cca_amend_utp_2026",
+    "cca_amend_gas_2026",
+    "f2025l00753_es",
+    "f2024l01651_es",
+    "pc_national_access_regime_2013",
+    "pc_ncp_modelling_2024",
+    "budget_2026_27_bp4_tables",
+    "budget_2026_27_bp4_fin",
+    "budget_2026_27_bp2",
+    "budget_2026_27_bp1_bs2",
+    "abs_5204_table5_gva_by_industry",
+    "abs_erp_australia_q",
+    "oia_rbm_framework_2026",
+    "oia_cost_benefit_analysis_2023",
+    "murphy_2025_ttpi_wp10",
+    "tran_wende_2017_wp652",
+    "twp2015_01_cao_et_al_2015"
+  ],
+  "provisions": [
+    {
+      "section": "50",
+      "source_id": "cca_2010_vol1",
+      "line": 5072,
+      "heading": "Prohibition of acquisitions that would result in a substantial lessening of competition",
+      "what_it_does": "Prohibits a corporation or person from directly or indirectly acquiring shares or assets if the acquisition would have the effect, or be likely to have the effect, of substantially lessening competition in any Australian market; subsection 50(5B) currently disapplies section 50 to notified acquisitions under Part IVA.",
+      "who_it_affects": "Acquiring and target corporations, investors, startups, private equity, and consumers across all Australian markets.",
+      "reform_role": "Schedule 1 repeals subsection 50(5B) so section 50 ex post judicial merger enforcement applies across all acquisitions once Part IVA is repealed.",
+      "collision_status": "Clear (zero collisions with C2026A00064 or C2026A00121)."
+    },
+    {
+      "section": "50A",
+      "source_id": "cca_2010_vol1",
+      "line": 5107,
+      "heading": "Acquisitions that occur outside Australia before 1 January 2026",
+      "what_it_does": "Empowers the Australian Competition Tribunal to make a declaration where an offshore acquisition of a controlling interest substantially lessens competition in an Australian market, currently limited to acquisitions before 1 January 2026.",
+      "who_it_affects": "Multinational acquirers and Australian subsidiaries involved in offshore M&A.",
+      "reform_role": "Schedule 1 removes the 1 January 2026 sunset cutoff so offshore acquisitions affecting Australian markets remain subject to ex post Tribunal review after Part IVA repeal.",
+      "collision_status": "Clear (zero collisions with C2026A00064 or C2026A00121)."
+    },
+    {
+      "section": "51ABA",
+      "source_id": "cca_2010_vol1",
+      "line": 5180,
+      "heading": "Simplified outline of this Part",
+      "what_it_does": "Introduces Part IVA (Notification of acquisitions), which establishes the mandatory and suspensory administrative merger clearance regime administered by the ACCC from 1 January 2026.",
+      "who_it_affects": "All businesses undertaking acquisitions above statutory revenue, transaction-value, or designated-class thresholds.",
+      "reform_role": "Schedule 1 repeals Part IVA in full (sections 51ABA to 51ABZZU), deleting mandatory ex ante merger notification, statutory stays, and administrative merger fees.",
+      "collision_status": "Clear (zero collisions with C2026A00064 or C2026A00121)."
+    },
+    {
+      "section": "51ABE",
+      "source_id": "cca_2010_vol1",
+      "line": 5240,
+      "heading": "When acquisitions are stayed",
+      "what_it_does": "Imposes a statutory suspensory stay prohibiting notified or notifiable acquisitions from being put into effect until the ACCC makes a final determination and review periods expire.",
+      "who_it_affects": "Merging firms, startup founders seeking liquidity exits, lenders, and acquirers.",
+      "reform_role": "Repealed as part of full Part IVA repeal in Schedule 1, eliminating statutory deal-delay holds and gun-jumping voidness.",
+      "collision_status": "Clear."
+    },
+    {
+      "section": "51ABO",
+      "source_id": "cca_2010_vol1",
+      "line": 5367,
+      "heading": "When acquisitions are required to be notified",
+      "what_it_does": "Mandates prior notification to the ACCC of acquisitions put into effect on or after 1 January 2026 that meet Ministerial thresholds (s 51ABP) or designated classes (s 51ABQ).",
+      "who_it_affects": "All corporate acquirers meeting the $200m/$50m, $250m transaction-value, $500m very-large-group, or major-supermarket thresholds.",
+      "reform_role": "Repealed as part of full Part IVA repeal in Schedule 1.",
+      "collision_status": "Clear."
+    },
+    {
+      "section": "51ABP",
+      "source_id": "cca_2010_vol1",
+      "line": 5378,
+      "heading": "Notification thresholds",
+      "what_it_does": "Empowers the Minister to determine monetary and cumulative acquisition thresholds requiring mandatory ACCC notification (exercised via F2025L00753).",
+      "who_it_affects": "Acquirers and targets across all industries.",
+      "reform_role": "Repealed as part of full Part IVA repeal in Schedule 1, lapsing F2025L00753.",
+      "collision_status": "Clear."
+    },
+    {
+      "section": "51ABQ",
+      "source_id": "cca_2010_vol1",
+      "line": 5395,
+      "heading": "Classes of acquisitions that are required to be notified",
+      "what_it_does": "Empowers the Minister to designate specific classes of acquisitions (such as major supermarket acquisitions) for mandatory ACCC notification regardless of general thresholds.",
+      "who_it_affects": "Designated sector participants and their counterparties.",
+      "reform_role": "Repealed as part of full Part IVA repeal in Schedule 1.",
+      "collision_status": "Clear."
+    },
+    {
+      "section": "51ABX",
+      "source_id": "cca_2010_vol1",
+      "line": 5495,
+      "heading": "Requirements for notifications",
+      "what_it_does": "Prescribes formal filing contents, mandatory document production, and statutory Phase 1 filing fees ($56,800 under F2025L00753) for notified acquisitions.",
+      "who_it_affects": "Notifying corporate acquirers and advisors.",
+      "reform_role": "Repealed as part of full Part IVA repeal in Schedule 1.",
+      "collision_status": "Clear."
+    },
+    {
+      "section": "51ABZJ",
+      "source_id": "cca_2010_vol1",
+      "line": 5720,
+      "heading": "Phase 2 review—when notifications are subject to phase 2 review",
+      "what_it_does": "Empowers the ACCC to escalate notified acquisitions to in-depth Phase 2 administrative review with extended statutory timelines and a $952,000 additional filing fee.",
+      "who_it_affects": "Complex or contested merger parties.",
+      "reform_role": "Repealed as part of full Part IVA repeal in Schedule 1.",
+      "collision_status": "Clear."
+    },
+    {
+      "section": "88",
+      "source_id": "cca_2010_vol2",
+      "line": 6249,
+      "heading": "Commission may grant authorisations",
+      "what_it_does": "Empowers the ACCC to grant voluntary authorisations for conduct under Part IV; subsection 88(1A) closed voluntary merger authorisation applications after 30 June 2025.",
+      "who_it_affects": "Businesses seeking voluntary certainty for potentially contentious mergers on public-benefit or non-SLC grounds.",
+      "reform_role": "Schedule 1 repeals subsection 88(1A), restoring voluntary Part VII merger authorisation alongside ex post s 50 judicial enforcement.",
+      "collision_status": "Clear."
+    },
+    {
+      "section": "44AA",
+      "source_id": "cca_2010_vol1",
+      "line": 2250,
+      "heading": "Objects of Part",
+      "what_it_does": "States the objects of Part IIIA (National Access Regime): promoting economically efficient operation, use of and investment in infrastructure services and a consistent framework for access regulation.",
+      "who_it_affects": "Infrastructure owners (rail, ports, pipelines, airports), access seekers, the NCC, and the ACCC.",
+      "reform_role": "Schedule 2 repeals Part IIIA in full (sections 44AA to 44ZZR), abolishing forced third-party infrastructure access declaration and ACCC access arbitration while preserving existing contracts and transitional declarations in Schedule 4.",
+      "collision_status": "Clear (zero collisions with C2026A00064 or C2026A00121)."
+    },
+    {
+      "section": "44G",
+      "source_id": "cca_2010_vol1",
+      "line": 2439,
+      "heading": "Criteria for the Council recommending declaration of a service",
+      "what_it_does": "Sets the statutory declaration criteria the National Competition Council must apply when recommending whether a private infrastructure service should be declared for forced third-party access.",
+      "who_it_affects": "Vertically integrated infrastructure owners, third-party access seekers, and the NCC.",
+      "reform_role": "Repealed as part of Part IIIA repeal in Schedule 2.",
+      "collision_status": "Clear."
+    },
+    {
+      "section": "44H",
+      "source_id": "cca_2010_vol1",
+      "line": 2524,
+      "heading": "Designated Minister may declare a service",
+      "what_it_does": "Empowers the designated Minister, on receiving an NCC recommendation, to declare an infrastructure service and trigger compulsory ACCC-arbitrated third-party access.",
+      "who_it_affects": "Major transport, port, rail, and utility infrastructure owners and access seekers.",
+      "reform_role": "Repealed as part of Part IIIA repeal in Schedule 2.",
+      "collision_status": "Clear."
+    },
+    {
+      "section": "51ACA",
+      "source_id": "cca_2010_vol1",
+      "line": 6334,
+      "heading": "Definitions",
+      "what_it_does": "Defines 'applicable industry code' to include mandatory industry codes and voluntary industry codes, and defines 'mandatory industry code' for Part IVB.",
+      "who_it_affects": "Participants in franchising, food and grocery, dairy, horticulture, oil, sugar, and wheat port industries.",
+      "reform_role": "Schedule 3 omits mandatory industry codes from section 51ACA so Part IVB applies exclusively to voluntary opt-in industry codes.",
+      "collision_status": "Clear."
+    },
+    {
+      "section": "51ACB",
+      "source_id": "cca_2010_vol1",
+      "line": 6360,
+      "heading": "Contravention of industry codes",
+      "what_it_does": "Prohibits a corporation, in trade or commerce, from contravening an applicable industry code.",
+      "who_it_does_not_affect": "Unchanged in text; once section 51ACA limits applicable industry codes to voluntary opt-in codes, section 51ACB enforces only voluntary commitments.",
+      "who_it_affects": "Corporations that voluntarily elect to be bound by a prescribed voluntary industry code.",
+      "reform_role": "Operates post-reform solely on voluntary opt-in industry codes, eliminating mandatory B2B contracting mandates while preserving intact s 46 and ACL remedies.",
+      "collision_status": "Clear."
+    },
+    {
+      "section": "51AE",
+      "source_id": "cca_2010_vol1",
+      "line": 6538,
+      "heading": "Regulations relating to industry codes",
+      "what_it_does": "Empowers regulations to prescribe mandatory or voluntary industry codes (s 51AE(1)(b)) and attach civil pecuniary penalties up to $10m / 3x benefit / 10% turnover for franchising, food and grocery, and petroleum codes (ss 51AE(2)-(2A)).",
+      "who_it_affects": "Retailers, wholesalers, franchisors, franchisees, and agricultural/fuel supply-chain firms.",
+      "reform_role": "Schedule 3 amends s 51AE(1)(b) to remove the power to declare mandatory industry codes and repeals ss 51AE(2AA), (2A) and (2B), ending mandatory B2B code prescription and civil penalties while keeping voluntary codes and s 51AE(2) available.",
+      "collision_status": "Clear."
+    },
+    {
+      "section": "90",
+      "source_id": "cca_2010_vol2",
+      "line": 6305,
+      "heading": "Determination of applications for authorisations",
+      "what_it_does": "Governs ACCC determinations on Part VII authorisations; subsection 90(16) prohibits the ACCC from granting a merger authorisation on or after 1 January 2026.",
+      "who_it_affects": "Merging corporations seeking voluntary Part VII merger authorisation.",
+      "reform_role": "Schedule 1 Item 5 repeals subsection 90(16) so restored section 88 voluntary merger authorisations can be legally granted on Day 1.",
+      "collision_status": "Clear."
+    },
+    {
+      "section": "45AV",
+      "source_id": "cca_2010_vol1",
+      "line": 4636,
+      "heading": "Purportedly putting acquisitions into effect",
+      "what_it_does": "Opens Division 1A of Part IV (sections 45AV to 45AZB), establishing gun-jumping prohibitions, notification-breach liability, condition-breach liability, and automatic voidness for Part IVA acquisitions.",
+      "who_it_affects": "Acquiring and target corporations subject to Part IVA.",
+      "reform_role": "Schedule 1 Item 6 repeals Division 1A of Part IV in full alongside Part IVA so no orphaned gun-jumping prohibitions remain.",
+      "collision_status": "Clear."
+    },
+    {
+      "section": "77D",
+      "source_id": "cca_2010_vol2",
+      "line": 5351,
+      "heading": "Orders relating to void acquisitions",
+      "what_it_does": "Empowers Federal Court orders relating to acquisitions declared void under Division 1A of Part IV (paired with sections 76(4AA) and 77E).",
+      "who_it_affects": "Parties to acquisitions formerly voided under Part IVA/Division 1A.",
+      "reform_role": "Repealed in Schedule 1 Item 7 as consequential to repealing Part IVA and Division 1A of Part IV.",
+      "collision_status": "Clear."
+    },
+    {
+      "section": "80AD",
+      "source_id": "cca_2010_vol2",
+      "line": 5569,
+      "heading": "Injunctions if acquisition determinations made on the basis of false or misleading information",
+      "what_it_does": "Provides Part IVA-specific injunction remedies for false or misleading acquisition determinations.",
+      "who_it_affects": "Notifying merger parties.",
+      "reform_role": "Repealed in Schedule 1 Item 7 as consequential to repealing Part IVA.",
+      "collision_status": "Clear."
+    },
+    {
+      "section": "81B",
+      "source_id": "cca_2010_vol2",
+      "line": 5617,
+      "heading": "Divestiture etc. if acquisition determinations made on false etc. information or conditions not complied with",
+      "what_it_does": "Provides Part IVA-specific divestiture remedies for breach of Part IVA determination conditions.",
+      "who_it_affects": "Notifying merger parties.",
+      "reform_role": "Repealed in Schedule 1 Item 7 as consequential to repealing Part IVA (general section 81 divestiture remains intact).",
+      "collision_status": "Clear."
+    },
+    {
+      "section": "100A",
+      "source_id": "cca_2010_vol2",
+      "line": 7754,
+      "heading": "Applications for review",
+      "what_it_does": "Opens Divisions 1A and 1B of Part IX (sections 100A to 100ZD), governing Tribunal review of Part IVA acquisition determinations.",
+      "who_it_affects": "Merger parties seeking Tribunal review of Part IVA decisions.",
+      "reform_role": "Repealed in Schedule 1 Item 7 as consequential to repealing Part IVA (Part IX Division 1 review of section 88 authorisations remains intact).",
+      "collision_status": "Clear."
+    },
+    {
+      "section": "44B",
+      "source_id": "cca_2010_vol1",
+      "line": 2254,
+      "heading": "Definitions",
+      "what_it_does": "Defines terms for Part IIIA including State/Territory energy law definitions relied on by sections 44ZZM, 44ZZMAA, 44ZZMA, 44ZZMB and 44ZZR.",
+      "who_it_affects": "National Energy Law participants, the AER, ACCC, and Australian Competition Tribunal.",
+      "reform_role": "Preserved by Schedule 2 Item 1 strictly to the extent necessary for Division 8 energy-law provisions (sections 44ZZM to 44ZZR) so National Electricity/Gas/Energy Retail Laws are unaffected.",
+      "collision_status": "Clear."
+    },
+    {
+      "section": "29O",
+      "source_id": "cca_2010_vol1",
+      "line": 1727,
+      "heading": "Annual report",
+      "what_it_does": "Requires the National Competition Council President to report annually on Part IIIA declaration applications and decisions (sections 44F, 44M, 44CA, 44V).",
+      "who_it_affects": "National Competition Council.",
+      "reform_role": "Amended by Schedule 2 Item 2 to remove obsolete Part IIIA annual reporting duties while preserving NCP reporting.",
+      "collision_status": "Clear."
+    }
+  ]
+}

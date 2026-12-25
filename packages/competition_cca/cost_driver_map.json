@@ -1,0 +1,113 @@
+{
+  "package": "competition_cca",
+  "statute": "Competition and Consumer Act 2010 (Cth) (Compilation No. 168, C2026C00486)",
+  "scope": "Mandatory suspensory merger control (Part IVA), National Access Regime forced third-party infrastructure access (Part IIIA), and mandatory B2B industry codes (Part IVB).",
+  "annual_spend": {
+    "source_id": "budget_2026_27_bp4_tables",
+    "line": 4590,
+    "quoted_figure": "358,271",
+    "scale": 1e-06,
+    "value_b": 0.358271,
+    "note": "ACCC total 2026-27 agency resourcing ($358,271 thousand, incl. $342,394k Appropriation Bill No. 1, $1,100k equity injection, $14,757k external revenue) after AER separation on 1 July 2026."
+  },
+  "drivers": [
+    {
+      "driver": "ACCC direct departmental resourcing administering CCA competition, merger, access and code regimes",
+      "figure": {
+        "source_id": "budget_2026_27_bp4_tables",
+        "line": 4590,
+        "quoted_figure": "358,271",
+        "scale": 1e-06,
+        "value_b": 0.358271
+      }
+    },
+    {
+      "driver": "National Competition Council (NCC) resourcing for Part IIIA declaration recommendations",
+      "figure": {
+        "source_id": "budget_2026_27_bp4_tables",
+        "line": 4764,
+        "quoted_figure": "3,254",
+        "scale": 1e-06,
+        "value_b": 0.003254
+      }
+    },
+    {
+      "driver": "Transport, postal and warehousing GVA exposed to Part IIIA forced third-party access declarations and investment chilling",
+      "figure": {
+        "source_id": "abs_5204_table5_gva_by_industry",
+        "line": 77,
+        "quoted_figure": "134591",
+        "scale": 0.001,
+        "value_b": 134.591
+      }
+    },
+    {
+      "driver": "Retail trade GVA exposed to Part IVB mandatory B2B industry codes (Food and Grocery, Franchising, Fuel)",
+      "figure": {
+        "source_id": "abs_5204_table5_gva_by_industry",
+        "line": 77,
+        "quoted_figure": "119282",
+        "scale": 0.001,
+        "value_b": 119.282
+      }
+    },
+    {
+      "driver": "Agriculture, forestry and fishing GVA exposed to Part IVB mandatory B2B codes (Dairy, Horticulture, Sugar, Wheat Port)",
+      "figure": {
+        "source_id": "abs_5204_table5_gva_by_industry",
+        "line": 77,
+        "quoted_figure": "65095",
+        "scale": 0.001,
+        "value_b": 65.095
+      }
+    },
+    {
+      "driver": "Electricity, gas, water and waste services GVA exposed to Part IIIA access and Part IVBB gas regulation",
+      "figure": {
+        "source_id": "abs_5204_table5_gva_by_industry",
+        "line": 77,
+        "quoted_figure": "63801",
+        "scale": 0.001,
+        "value_b": 63.801
+      }
+    },
+    {
+      "driver": "Part IVA mandatory suspensory merger Phase 1 statutory notification fee per filing (s 51ABX(2))",
+      "figure": {
+        "source_id": "f2025l00753_es",
+        "line": 713,
+        "quoted_figure": "56,800",
+        "scale": 1e-09,
+        "value_b": 5.68e-05
+      }
+    },
+    {
+      "driver": "Part IVA mandatory suspensory merger Phase 2 additional statutory fee per in-depth review (s 51ABZJ(4))",
+      "figure": {
+        "source_id": "f2025l00753_es",
+        "line": 722,
+        "quoted_figure": "952,000",
+        "scale": 1e-09,
+        "value_b": 0.000952
+      }
+    }
+  ],
+  "booked_measures": [
+    {
+      "source_id": "budget_2026_27_bp2",
+      "line": 6236,
+      "description": "2026-27 Budget measure 'Promoting Fair Competition and Protecting Consumers': $100.0m over four years ($20.1m/yr ongoing) including $67.7m for ACCC enforcement capacity, $12.7m NASC, $9.0m UTP/consumer guarantees/cash distribution, $6.6m product safety, and $4.0m NEM Inquiry, offset by $164.2m penalty revenue over two years from 2028-29."
+    },
+    {
+      "source_id": "budget_2026_27_bp2",
+      "line": 5745,
+      "description": "2026-27 Budget measure 'Supporting Transport Priorities': $4.5m over four years from 2026-27 for the ACCC to continue monitoring competitiveness in the domestic airline sector including prices, costs and profit."
+    },
+    {
+      "source_id": "budget_2026_27_bp2",
+      "line": 3231,
+      "description": "2026-27 Budget measure 'Fuel Security': doubled maximum CCA/ACL penalties from $50m to $100m, tasked ACCC with weekly public fuel price reporting, and flagged legislation to streamline ACCC authorisation and class exemption powers."
+    }
+  ],
+  "ambition_note": "The Competition and Consumer Act 2010 is primarily a market-conduct and regulatory statute rather than a transfer program: direct ACCC/NCC agency spend is $0.36B/year ($3.6B over 10 years), whereas the primary economic cost sits in off-budget compliance burdens, merger delay/chilling wedges, Part IIIA infrastructure investment hold-up across $134.6B+ of transport/utility GVA, and Part IVB B2B contracting rigidity across $184.4B+ of retail and agricultural GVA. Repealing Part IVA mandatory suspensory filings also forgoes statutory merger filing fees (~$0.03B/yr) while reducing ACCC merger-assessment and NCC Part IIIA appropriations, so the net Budget effect is small relative to the off-budget GNI gain."
+}

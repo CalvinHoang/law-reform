@@ -1,0 +1,14 @@
+{
+  "idea_id": "repeal_part_iiia_national_access_regime",
+  "provision": "Competition and Consumer Act 2010 (Cth) Part IIIA (ss 44AA-44ZZR)",
+  "step": "delete",
+  "mechanism": "Repeal Part IIIA (National Access Regime) in full and abolish the National Competition Council (NCC), removing the statutory boundary that exposes private and commercialised railways, ports, pipelines, and bulk terminals across $134.6B+ of transport and $63.8B+ of utility GVA to forced third-party access declarations and ACCC arbitrations, relying instead on commercial contracting and general s 46 misuse of market power remedies.",
+  "second_order_channel": "Eliminates asymmetric regulatory expropriation risk on sunk capital, unlocking greenfield private investment in heavy-haul rail, port terminals, and utility infrastructure; shifts infrastructure owners from decade-long declaration litigation and defensive under-building to capacity expansion and productivity growth.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 3.0,
+  "gni_high_b": 22.0,
+  "biggest_uncertainty": "Magnitude of monopoly bottleneck hold-up in vertically integrated rail and port corridors if third-party access seekers cannot invoke statutory declaration, versus the dynamic greenfield investment unlocked by secure property rights.",
+  "lever": "eligibility_boundary",
+  "budget_low_b": 0.03,
+  "budget_high_b": 0.15
+}

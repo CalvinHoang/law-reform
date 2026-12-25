@@ -1,0 +1,14 @@
+{
+  "idea_id": "codes_repeal_part_ivb_b2b",
+  "provision": "Competition and Consumer Act 2010 (Cth) Part IVB (ss 51ACA-51AEA)",
+  "step": "delete",
+  "mechanism": "Repeal Part IVB in its entirety, abolishing all seven mandatory B2B industry codes (Franchising, Food and Grocery, Dairy, Horticulture, Oil, Sugar, and Wheat Port) and the ministerial code-making power under s 51AE. Commercial B2B contracting reverts to general contract law, unconscionable conduct (ACL s 21), and misuse of market power (s 46), eliminating prescriptive disclosure cycles, termination rigidities, compulsory dispute-resolution bureaucracy, and ACCC code audits across $184.4B/yr of exposed retail and agricultural GVA.",
+  "second_order_channel": "Reallocates founder, franchisor, processor, and supermarket commercial talent from bespoke code-compliance engineering and lobby-driven code rent-seeking back into supply-chain innovation, vertical coordination, and multi-site scaling; breaks the institutional norm of enacting sector-specific B2B protectionism whenever commodity or retail margins tighten.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 4.0,
+  "gni_high_b": 25.0,
+  "biggest_uncertainty": "Whether repealing mandatory B2B codes increases bilateral hold-up or private contract litigation in concentrated agricultural and franchising supply chains enough to partially offset contracting-flexibility and compliance savings.",
+  "lever": "red_tape",
+  "budget_low_b": 0.15,
+  "budget_high_b": 0.6
+}
