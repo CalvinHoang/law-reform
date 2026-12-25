@@ -52,6 +52,12 @@ RESULT_TYPES = (
 )
 VALUE_STATUSES = ("quantified", "proven_zero", "unknown", "immaterial", "unavailable")
 MISSING_VALUE_STATUSES = {"unknown", "immaterial", "unavailable"}
+EVIDENCE_GAP_TYPES = (
+    "genuinely_unavailable",
+    "available_uncollected",
+    "requires_original_empirical_analysis",
+    "amenable_to_bounds_or_switching",
+)
 ASSESSMENT_STATUSES = (
     "research_only",
     "conditional_legislative_package",
@@ -102,7 +108,7 @@ ALLOWED_UNIT_CONVERSIONS: dict[tuple[str, str], float] = {
 NON_ADDITIVE_UNIT_RE = re.compile(r"(?:share|rate|(?<![0-9])pct|percent|per_filing|per_event|per_hour|ratio|(?<![a-z])pp(?![a-z])|index)", re.I)
 BUDGET_INPUT_RE = re.compile(r"(?:resourcing|budget|appropriation|fee|revenue|receipt)", re.I)
 
-LOWER_BOUND_RE = re.compile(r"\b(?:lower[- ]bound|floor\s+on\s+(?:net|all)|conservative\s+floor)\b", re.I)
+LOWER_BOUND_RE = re.compile(r"(?<!\bno )(?<!\bnot a )\b(?:lower[- ]bound|floor\s+on\s+(?:net|all)|conservative\s+floor)\b", re.I)
 FORECAST_RE = re.compile(
     r"\b(?:forecast|forecasts|forecasted|project|projects|projected|predict|predicts|predicted|expect|expects|expected\s+gain)\b",
     re.I,
@@ -936,6 +942,43 @@ def validate_claim_record(
                 errs.append(f"{GATE} claim '{cid}' ({vstatus}) requires a substantive missing_reason (>= 10 chars)")
             if not isinstance(c.get("next_test"), str) or len(c["next_test"].strip()) < 10:
                 errs.append(f"{GATE} claim '{cid}' ({vstatus}) requires a substantive next_test (>= 10 chars)")
+            gap_type = c.get("evidence_gap_type")
+            if gap_type is not None:
+                if gap_type not in EVIDENCE_GAP_TYPES:
+                    errs.append(
+                        f"{GATE} claim '{cid}' has invalid evidence_gap_type {gap_type!r}; "
+                        f"expected one of {list(EVIDENCE_GAP_TYPES)}"
+                    )
+                else:
+                    ex_log = c.get("exhaustion_log")
+                    if not isinstance(ex_log, list) or not ex_log:
+                        errs.append(
+                            f"{GATE} claim '{cid}' ({gap_type}) requires a non-empty exhaustion_log listing "
+                            "the specific public sources, registers, or datasets checked"
+                        )
+                    if gap_type == "available_uncollected":
+                        barrier = str(c.get("access_barrier") or "").strip()
+                        if len(barrier) < 15:
+                            errs.append(
+                                f"{GATE} claim '{cid}' has evidence_gap_type='available_uncollected' without a "
+                                "documented access_barrier (>= 15 chars); collect publicly available evidence "
+                                "rather than exiting early as unresolved"
+                            )
+                    elif gap_type == "amenable_to_bounds_or_switching":
+                        sw = c.get("switching_or_bound_analysis")
+                        if not isinstance(sw, (dict, str)) or (isinstance(sw, str) and len(sw.strip()) < 15) or (isinstance(sw, dict) and not sw):
+                            errs.append(
+                                f"{GATE} claim '{cid}' is marked amenable_to_bounds_or_switching and must include "
+                                "a defensible switching_or_bound_analysis"
+                            )
+                    elif gap_type in ("genuinely_unavailable", "requires_original_empirical_analysis"):
+                        sw = c.get("switching_or_bound_analysis")
+                        why_no = str(c.get("why_no_switching_bound") or "").strip()
+                        if not sw and len(why_no) < 15:
+                            errs.append(
+                                f"{GATE} claim '{cid}' ({gap_type}) must either provide switching_or_bound_analysis "
+                                "or explain precisely in why_no_switching_bound (>= 15 chars) why no switching bound can be established"
+                            )
         elif vstatus == "quantified":
             if not isinstance(val, (int, float)) or isinstance(val, bool):
                 errs.append(f"{GATE} claim '{cid}' has value_status='quantified' so value must be numeric, got {val!r}")

@@ -190,6 +190,11 @@ def _make_valid_synthetic_package(tmp_path: Path, pkg_name: str = "demo_pkg") ->
                     {"section": "10", "heading": "Definitions", "effect": "Defines eligibility"},
                     {"section": "20", "heading": "Payment rate", "effect": "Sets rate"},
                 ],
+                "external_dependency_audit": {
+                    "coverage_status": "no_dependencies_found_within_coverage",
+                    "searched_corpora": ["sources/manifest.json (synthetic test corpus)"],
+                    "dependencies": [],
+                },
             },
             indent=2,
         ),
@@ -363,7 +368,15 @@ def _make_valid_synthetic_package(tmp_path: Path, pkg_name: str = "demo_pkg") ->
         {"id": "C-4", "category": "missed_bigger_reform", "target": "core_part", "objection": "Confirm whether whole-scheme redesign yields larger dynamic gains."},
     ]
     (pkg_dir / "critic_objections.json").write_text(
-        json.dumps({"critic_blind_to_author_argument": True, "packet_sha256": pkt_sha, "objections": c_objs}, indent=2),
+        json.dumps(
+            {
+                "critic_blind_to_author_argument": True,
+                "packet_sha256": pkt_sha,
+                "independent_ranking": {"core_part": ["narrow", "repeal", "keep"]},
+                "objections": c_objs,
+            },
+            indent=2,
+        ),
         encoding="utf-8",
     )
     (pkg_dir / "author_responses.json").write_text(

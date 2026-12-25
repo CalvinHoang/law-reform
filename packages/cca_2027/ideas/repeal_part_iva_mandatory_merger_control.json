@@ -3,12 +3,13 @@
   "provision": "Competition and Consumer Act 2010 (Cth) Part IVA (ss 51AB-51ABZZT) & Part IX (merger review)",
   "step": "delete",
   "mechanism": "Full repeal of the Part IVA mandatory suspensory pre-merger notification regime (commenced 1 January 2026), including turnover/transaction thresholds, serial-acquisition lookbacks, supermarket call-ins, user-pays filing fees ($56,800 Phase 1; up to $1.595m Phase 2), statutory waiting periods, and Part IX administrative merger review. Revert to voluntary informal clearance with ex-post Federal Court enforcement under s 50 against actual substantial lessening of competition (notify/ex-post over permit).",
-  "second_order_channel": "Reallocates corporate legal, investment banking, and executive talent from mandatory pre-deal regulatory queuing back to capital deployment, faster venture/private-equity exit liquidity, and reallocating underperforming assets to higher-productivity owners—boosting capital magnetism and scale-up velocity.",
+  "second_order_channel": "Reallocates corporate legal, investment banking, and executive talent from mandatory pre-deal regulatory queuing back to capital deployment, faster venture/private-equity exit liquidity, and reallocating underperforming assets to higher-productivity owners\u2014boosting capital magnetism and scale-up velocity.",
   "rough_gni_sign": "positive",
-  "gni_low_b": 1.5,
-  "gni_high_b": 14.0,
   "biggest_uncertainty": "Whether deleting mandatory pre-merger screening allows a meaningful number of undetected anti-competitive serial acquisitions that materially raise consumer markups, versus the deadweight delay and chilled-deal cost across thousands of benign transactions.",
   "lever": "red_tape",
-  "budget_low_b": -0.6,
-  "budget_high_b": 0.4
+  "estimate_basis": "unquantified",
+  "potential_scale": "large",
+  "uncertainty_level": "high",
+  "affected_population": "Australian businesses, investors, and consumers regulated under the CCA 2010",
+  "evidence_needed": "Australian administrative microdata and causal empirical evaluation of compliance costs vs Type II competition harm"
 }

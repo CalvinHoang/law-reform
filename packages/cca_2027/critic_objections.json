@@ -1,49 +1,76 @@
 {
-  "package": "cca_2027",
-  "packet_sha256": "caa10a6ba9f63fd36a66554a496e15562d35a6992be573e32fd9201f00c0532d",
   "critic_blind_to_author_argument": true,
+  "packet_sha256": "98832ff886b73fd79d8ce6b1cce6da75aef8dc44b29e342e0ea3dc4125464826",
+  "independent_ranking": {
+    "part_iva_mergers": [
+      "narrow",
+      "keep",
+      "repeal"
+    ],
+    "part_ivba_and_part_v": [
+      "narrow",
+      "keep",
+      "repeal"
+    ],
+    "part_ivbb_gas": [
+      "narrow",
+      "keep",
+      "repeal"
+    ],
+    "part_iiia_and_part_iv_rpm": [
+      "keep",
+      "narrow",
+      "repeal"
+    ]
+  },
   "objections": [
     {
       "id": "OBJ_1",
       "category": "leading_option",
-      "target": "part_iva_mergers:narrow (ss 51ABRC, 51ABU, 51ABV(5))",
-      "objection": "The proposed Part IVA narrowing—combining a statutory safe harbour for 'non-overlapping' acquisitions (s 51ABRC) bounded by a static 20% market-share screen, a zero-fee waiver (s 51ABU), and a hard 15-business-day deemed waiver (s 51ABV(5))—materially understates three distinct Type II and fiscal risks. First, a 'non-overlapping' safe harbour with a 20% market-share screen systematically exempts killer/nascent-competitor acquisitions (where the target has near-zero current revenue or operates in an adjacent/emerging market), conglomerate/ecosystem acquisitions by dominant digital or retail platforms, and vertical bottleneck acquisitions where national share is under 20% but local/regional or critical-input share is dominant; because parties self-assess overlap and market definition, strategic market-definition broadening will let anticompetitive deals bypass notification entirely. Second, a hard 15-business-day deemed waiver without an express statutory stop-the-clock for incomplete filings invites strategic document dumps or pre-holiday lodgements that foreclose ACCC market inquiries with customers and rivals. Third, abolishing the $8,300 cost-recovery waiver fee shifts screening costs onto general taxpayers within an already reduced ACCC envelope ($358.271m in 2026-27 vs $456.992m in 2025-26 per budget_2026_27_bp4_tables L4590-4591), while the package withholds any quantified comparison of private compliance savings against residual Type II harm (identified_floor_npv_7pct_b: null)."
+      "target": "part_iva_mergers:narrow",
+      "objection": "The statutory safe harbour (s 51ABRC) and 15-business-day deemed waiver (s 51ABV) substitute contested market-definition criteria ('horizontal non-overlap' and '20% upstream/downstream market share') for bright-line revenue tests. This invites self-assessment gaming via gerrymandered market definitions and creates material Type II risks for nascent/killer acquisitions (zero current horizontal overlap) and conglomerate/ecosystem tying. A 15-business-day deemed waiver with only a single 5-day stop-the-clock is too short for the ACCC to test third-party vertical-foreclosure claims or audit complex 'connected entity' control structures (F2025L00753 s 1-5), while a 'knowing/reckless void-ab-initio' safeguard sets a high post-completion evidentiary bar."
     },
     {
       "id": "OBJ_2",
       "category": "leading_option",
-      "target": "part_ivbb_gas:narrow (repeal of s 53T(2) wholesale gas price-cap authority)",
-      "objection": "Repealing s 53T(2) alone suffers from a severe two-sided design flaw visible directly in CCA Vol 1 and the enacted Domestic Gas Reservation (Consequential Amendments) Act 2026 (C2026A00121). On the downside, because ministerial emergency price orders under s 53M(6)-(8) already sunsetted 12 months after commencement, repealing s 53T(2) permanently strips the executive of any rapid statutory wholesale price-ceiling tool during an acute east-coast gas supply shock (such as an LNG netback spike or Bass Strait/pipeline outage); the Domestic Gas Reservation Act 2026 is a volume-reservation mechanism (whose Customs export-control repeal does not even commence until 1 January 2028, cca_amend_gas_2026.txt L50-52) and does not cap spot prices during sudden infrastructure or winter demand shocks. On the upside, repealing only s 53T(2) fails to achieve its stated goal of eliminating sovereign-risk premia from price regulation: s 53P ('rules regulating gas market conduct') is expressly not limited by s 53T (see s 53ZF), s 53W(2)(j)(iv) still authorises compulsory arbitration fixing 'terms (including terms relating to price)', and Schedule 2 Part 2 of C2026A00121 (commencing 1 July 2027) already repeals the Gas Market Code's price-cap/reasonable-price divisions (items 7(p)-(q), 27, 54) while simultaneously inserting s 32(ga)(ii) requiring good-faith assessment of whether 'the price and other terms, were fair and reasonable'. Thus, repealing s 53T(2) sacrifices emergency shock insurance while leaving backdoor statutory price control and sovereign risk intact."
+      "target": "part_ivbb_gas:narrow",
+      "objection": "Primary-source audit of the enacted Domestic Gas Reservation (Consequential Amendments) Act 2026 (C2026A00121, cca_amend_gas_2026.txt Sch 2 Pt 2, commencing 1 July 2027) shows Parliament has ALREADY repealed the Gas Market Code's 'price cap Order', 'reasonable price', Division 2 of Part 4, and Part 8 (L402-407, L463-466, L529-530), while simultaneously inserting s 32(ga) (L468-471) requiring good-faith assessment of whether 'the price and other terms, were fair and reasonable' alongside the quantitative Domestic Supply Obligation (DSO) and AER production baselines (ss 53WA-53WB). Consequently, repealing s 53T(2) removes only a dormant regulation-making power, not an active post-July-2027 price cap; the claimed reduction in upstream sovereign-risk premia is likely negligible while DSO and s 32(ga) price scrutiny remain in force, and an express prohibition overriding ss 53P and 53ZF risks unintended legal friction with s 32(ga) and s 57A(2)(d) ('domestically competitive terms') enforcement."
     },
     {
       "id": "OBJ_3",
       "category": "leading_option",
-      "target": "part_ivba_and_part_v:repeal (repeal of Part IVBA News Media Bargaining Code)",
-      "objection": "While Part V (2014 carbon tax price reduction obligation) is genuinely spent, bundling the full repeal of Part IVBA relies on an unverified assumption that the enacted 2026 News Bargaining Charge Act (2.75% charge on digital ad revenue >$250m) fully supersedes it. The 2026 News Bargaining Charge Act is neither hashed in sources/extracted/ nor cited in claims.json source_locators. Moreover, treating 'zero designations in 2021-2026' as proof that Part IVBA is redundant commits a classic deterrence-equilibrium fallacy: the credible threat of ministerial designation and compulsory final-offer arbitration is precisely what induced major digital platforms to strike voluntary commercial deals without formal designation. A flat statutory revenue charge/offset operates through a fundamentally different fiscal mechanism than a bargaining-arbitration backstop; repealing Part IVBA without verifying the exact scope, sunset, and offset mechanics of the 2026 Act risks eliminating a zero-fiscal-cost deterrence backstop for an explicitly immaterial welfare effect (value_status: 'immaterial')."
+      "target": "part_iiia_and_part_iv_rpm:keep",
+      "objection": "Bundling Part IIIA (national infrastructure access) and s 48 / Part VIII (per se resale price maintenance) into one decision unit obscures distinct economic trade-offs. Retaining per se RPM rests heavily on a single US retail scanner study (MacKay & Smith 2014) while downplaying pro-competitive RPM efficiencies (curbing pre-sale service free-riding and supporting new brand entry) and the upfront legal/delay costs of Part VII notification for smaller suppliers. On Part IIIA, citing NCC's $3.254m/yr direct budget (budget_2026_27_bp4_tables.txt L4764, up 93% from $1.684m estimated actual in 2025-26 at L4765) understates the true economic cost, which is private litigation and potential investment deterrence on vertically integrated rail and port infrastructure."
     },
     {
       "id": "OBJ_4",
       "category": "status_quo",
       "target": "part_iva_mergers:keep",
-      "objection": "Retaining the status quo under Part IVA and F2025L00753 is indefensible on productivity grounds. Even without a point GNI estimate, a mandatory suspensory regime that captures ~67% benign/non-overlapping transactions forces businesses to pay $8,300+ in statutory fees plus substantially larger unmeasured legal, economic, and deal-delay costs on routine corporate restructures, commercial leases, and venture exits, entrenching Baumol talent misallocation across M&A lawyers and ACCC case teams. There is zero empirical evidence in the packet that mandatory pre-merger screening of zero-overlap acquisitions delivers any positive consumer welfare benefit. Relying on a discretionary Treasury Q1 2027 Threshold Review of a revocable ministerial instrument (F2025L00753) rather than statutory guardrails leaves the regime exposed to perpetual regulatory creep and political reversal."
+      "objection": "No empirical evidence demonstrates that charging $8,300 per waiver (plus unmeasured private advisory and deal-delay costs) on benign zero-overlap acquisitions delivers net consumer-welfare or GNI gains. Notably, F2025L00753 was enacted without an Office of Impact Analysis RIS (f2025l00753_es.txt L42: OIA23-06015 agreed an impact analysis was not required) and exempts Part 6 notification forms from parliamentary disallowance (L27). Relying on revocable ministerial adjustments under Treasury's Q1 2027 Threshold Review rather than primary statutory guardrails entrenches regulatory creep, slows capital reallocation and venture/PE exits, and diverts scarce legal and economic talent into low-value compliance."
     },
     {
       "id": "OBJ_5",
       "category": "status_quo",
-      "target": "part_iiia_and_part_iv_rpm:keep (selected option)",
-      "objection": "The package gives 'keep' a free pass on both Part IIIA (National Access Regime / NCC) and Part IV s 48 / Part VIII (per se Resale Price Maintenance) without Australian empirical evidence demonstrating net productivity benefits. First, budget_2026_27_bp4_tables.txt (L4762-4765) shows NCC resourcing nearly doubled in a single year—from $1.684m in 2025-26 to $3.254m in 2026-27 (+93.2%)—yet the packet relies on a 13-year-old Productivity Commission report (2013) without auditing recent declaration volumes, whether post-2017 s 44CA criteria have rendered the regime moribund or litigation-prone, or whether Part IIIA chills greenfield private infrastructure investment. Second, retaining per se illegality for RPM forces every pro-competitive vertical pricing arrangement (e.g., preventing dealer free-riding on pre-sale technical service or showroom investment) to incur the cost and delay of a Part VII notification, relying solely on a single US post-Leegin study rather than any Australian evidence that per se prohibition outperforms a structured rule-of-reason or market-share safe harbour."
+      "target": "part_ivba_and_part_v:keep",
+      "objection": "Retaining 480+ lines of wholly spent 2014 carbon-tax provisions (ss 60AA, 60B, 60C-60K) and dead Part VI cross-references imposes pure statutory clutter with zero active protective value. Furthermore, keeping all of Part IVBA intact (not only under keep, but also under narrow) leaves in place the dormant ministerial designation, mandatory bargaining, and final-offer arbitration powers even though the enacted News Journalism Payments Act 2026 s 7 (news_journalism_payments_2026.txt L232-251, L292-295) requires ONLY s 52G registration and s 52A definitions. Retaining dual coercive bargaining powers alongside the new 2.75% News Media Bargaining Charge entrenches incumbent media rent-seeking without empirical proof of net GNI benefits."
     },
     {
       "id": "OBJ_6",
       "category": "source_fit",
-      "target": "f2025l00753_es, budget_2026_27_bp4_tables, unhashed '~67% over-capture' claim, and foreign Wollmann (2019) / MacKay & Smith (2014) transfers",
-      "objection": "The evidentiary base exhibits a sharp external-validity and scope-fit mismatch across both hashed and unhashed sources. First, the only quantified numbers in claims.json are statutory fee transfers from f2025l00753_es ($8,300 waiver, $56,800 Phase 1, $401,000 public benefit, $952,000 Phase 2 in nominal 2025-26 AUD) and aggregate agency envelopes from budget_2026_27_bp4_tables (ACCC $358.271m, NCC $3.254m). As f2025l00753_es L42 admits, the Office of Impact Analysis waived any impact analysis (OIA23-06015), so the Determination ES contains zero data on filing volumes, compliance hours, or real resource costs; likewise, aggregate ACCC/NCC envelopes do not isolate the marginal administrative cost of Part IVA waivers, Part IVBB gas, or Part IIIA. Second, the headline '~67% over-capture' statistic driving the Part IVA diagnosis has no hashed source locator anywhere in claims.json. Third, the two decisive Type II harm anchors used to veto repeal of Part IVA (Wollmann 2019) and repeal/narrowing of per se RPM (MacKay & Smith 2014) are unhashed US empirical studies (2000 US HSR threshold amendment and 2007 US Leegin state-law variation) whose external validity to Australia's pre-2026 voluntary informal merger regime (backed by FIRB referrals and s 50 injunctions) and Australia's Part VII RPM notification pathway is never tested. Treating unhashed foreign studies as binding vetoes while withholding all Australian GNI quantification creates an asymmetric evidentiary standard."
+      "target": "part_iva_mergers:keep_and_narrow",
+      "objection": "The options matrix cites '~67% over-captured waiver applications' under part_iva_mergers:keep, yet no hashed primary source in critic_packet.json or f2025l00753_es.txt substantiates this 67% waiver figure (the only '67 per cent' in f2025l00753_es.txt L93 is Coles and Woolworths' national supermarket share). Unsourced statistics must either be verified via a hashed primary source or removed. In addition, every part and option has identified_floor_npv_7pct_b = null, with only per-event fee transfers ($8,300; $56,800) and agency budgets ($358.271m ACCC; $3.254m NCC) quantified; without even a transparent filing-volume and compliance-cost breakeven check, the package cannot demonstrate economic materiality relative to legislative bandwidth."
     },
     {
       "id": "OBJ_7",
+      "category": "source_fit",
+      "target": "part_iva_mergers_and_part_iiia_rpm",
+      "objection": "Key deterrence conclusions rely on unhashed US causal studies whose external validity to Australia's 2026 statutory baseline is unaudited: Wollmann (2019) analyses the 2000 US HSR Act threshold jump ($15m to $50m USD) in a judicial merger system rather than Australia's 2026 administrative suspensory regime, and MacKay & Smith (2014) analyses the 2007 US Leegin shift rather than Australia's hybrid per-se-plus-Part-VII-notification RPM regime. Separately, citing ACCC's 2026-27 resourcing ($358.271m, budget_2026_27_bp4_tables.txt L4590) and NCC's ($3.254m, L4764) without noting the 2025-26 estimated actuals ($456.992m for ACCC post-AER separation at L4591; $1.684m for NCC at L4765, a 93% YoY jump) omits material baseline context."
+    },
+    {
+      "id": "OBJ_8",
       "category": "missed_bigger_reform",
-      "target": "CCA Vol 1-2 structural bottlenecks: Part IV s 51(1) state-authorised statutory exemptions & s 51(2)(b) employment non-compete carve-out; Part IVB mandatory industry codes; Part IVD Consumer Data Right",
-      "objection": "By focusing legislative effort on spent 2014 carbon tax text (Part V), an unused bargaining code (Part IVBA), a leaky gas price-cap subsection (s 53T(2)), and an $8,300 merger waiver fee, the package misses far larger growth-lifting structural reforms already located inside the hashed CCA Volumes 1-2. Specifically: (1) Part IV s 51(1) (cca_2010_vol1.txt L5141-5178) shields state-legislated monopolies, licensing cartels, and statutory supply restrictions from competition law—even though s 51(1C)(f) already empowers the Commonwealth to override state exemptions by regulation—and s 51(2)(b) (L5185) explicitly carves out employment restraint-of-trade/non-compete clauses from Part IV scrutiny, directly suppressing labour mobility, wage growth, and productivity (a flagship pillar of the 2024 Productivity Commission National Competition Policy agenda in pc_ncp_modelling_2024.txt); (2) Part IVB (mandatory industry codes across franchising, grocery, dairy, horticulture, motor vehicles) and Part IVD (the high-compliance-cost, low-uptake Consumer Data Right regime) represent the CCA's largest active engines of regulatory creep and compliance deadweight, yet neither is even evaluated in options.json. Reforming s 51(1)/s 51(2)(b) or imposing statutory sunsetting/cost-benefit gates on Part IVB codes and Part IVD CDR offers orders-of-magnitude higher expected GNI per existing resident than the proposed package."
+      "target": "whole_package",
+      "objection": "The package yields zero quantified GNI floor and settles for marginal statutory housekeeping while bypassing much higher-leverage competition reforms within the CCA: (1) narrowing, delaying, or repealing the newly enacted Competition and Consumer Amendment (Unfair Trading Practices) Act 2026 (C2026A00064, commencing 1 July 2027), which poses far larger economy-wide compliance and litigation costs than an $8,300 merger waiver fee; (2) pruning Part IVBA's unused designation and forced-arbitration divisions while preserving only s 52A/52G registration for the 2026 News Journalism Payments Act; (3) reforming Part IVA's prohibitive $952,000 Phase 2 fee and $401,000 public-benefit fee (f2025l00753_es.txt L657, L661) and subjecting Part 6 notification forms to parliamentary disallowance; (4) repealing the archaic Part X international liner shipping cartel immunity (repeatedly recommended by the PC and Harper Review); and (5) addressing the newly inserted Gas Market Code s 32(ga) 'fair and reasonable' price hook rather than only dormant s 53T(2)."
     }
   ]
 }

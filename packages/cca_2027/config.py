@@ -62,40 +62,36 @@ MECHANISMS: list[dict[str, Any]] = [
         ),
     },
     {
-        "id": "repeal_part_ivba_and_part_v",
+        "id": "repeal_spent_part_v_carbon_tax",
         "part_id": "part_ivba_and_part_v",
-        "idea_ids": ["repeal_part_ivba_news_media_bargaining_code", "repeal_part_viia_prices_surveillance_and_part_v_legacy"],
-        "clause_unit": "Schedule 2 — Repeal of Spent Part V Carbon Tax Provisions and Redundant Part IVBA",
-        "title": "Repeal of Spent Carbon Tax Price Provisions (Part V ss 60AA, 60B, 60C-60K) and Superseded News Media Bargaining Code (Part IVBA)",
+        "idea_ids": ["repeal_part_viia_prices_surveillance_and_part_v_legacy"],
+        "clause_unit": "Schedule 2 — Repeal of Spent Part V Carbon Tax Provisions",
+        "title": "Repeal of Spent Carbon Tax Price Provisions (Part V ss 60AA, 60B, 60C-60K) While Preserving Part IVBA and Part V Division 5",
         "recipe": "entry_barrier",
         "blocks": ["compliance_cost"],
-        "sections": ["2B", "5", "6", "60A", "75B", "76", "77A", "80", "80A", "82", "83", "84", "85", "86C", "87", "155", "155AAA"],
+        "sections": ["6", "60A", "75B", "76", "77A", "80", "80A", "82", "83", "84", "85", "86C", "87", "155AAA"],
         "theory_codes": ["M1", "M2", "M6", "M8", "D1", "D2", "D3"],
         "step": "delete",
         "lever": "eligibility_boundary",
         "losers": [
             {
-                "group": "Ministerial executive discretion",
-                "mechanism": "Removes unused Part IVBA designation power alongside the enacted 2026 News Bargaining Charge Act",
+                "group": "None (wholly spent historical statutory text)",
+                "mechanism": "Deleting dead 2014 carbon-tax repeal provisions (ss 60AA, 60B, 60C-60K) while preserving Part IVBA (for News Journalism Payments Act 2026 s 7) and Part V Division 5 (for Part XICA s 153N) imposes zero loss of active protection",
             },
         ],
         "additionality": {
             "booked_sources": ["budget_2026_27_bp4_tables"],
-            "search_terms": ["News Media", "Carbon tax"],
+            "search_terms": ["Carbon tax", "Part V"],
             "overlap": "none",
             "reason": (
-                "2026-27 Budget Paper No. 4 books no fiscal saving from repealing spent Part V or redundant Part IVBA; "
-                "Schedule 2 leaves the separate News Bargaining Charge Act 2026 completely untouched so there is zero "
-                "overlap with any booked Commonwealth revenue measure."
+                "2026-27 Budget Paper No. 4 books no fiscal saving from repealing spent Part V carbon-tax provisions; "
+                "Schedule 2 preserves Part IVBA intact so there is zero collision with the News Journalism Payments Act 2026 (C2026A00075 s 7)."
             ),
         },
         "market_failure_test": (
-            "Part V Divisions 2, 2A, 2B, 2C, 3 and 4 (ss 60C-60K) are wholly spent following the 2014 carbon tax repeal "
-            "and address zero live market failure (cca_2010_vol2 L4657-L5140); Division 5 (ss 60L-60R) and Division 1 "
-            "definitions are preserved because Part XICA s 153N incorporates Division 5 of Part V by reference for "
-            "electricity market misconduct infringement notices (cca_2010_vol3). Part IVBA (ss 52A-52ZZS) recorded zero "
-            "formal designations from 2021 to 2026 and has been superseded by the enacted 2026 News Bargaining Incentive / "
-            "Charge Act; retaining unused designation discretion creates pure state-failure overhang (cca_2010_vol1 L6605-L7404)."
+            "Part V ss 60AA, 60B, and 60C-60K are wholly spent following the 2014 carbon tax repeal and address zero live "
+            "market failure (cca_2010_vol2 L4657-L5140). Both Part V Division 5 (ss 60L-60R, incorporated by Part XICA s 153N) "
+            "and Part IVBA (ss 52A, 52G, 52J, incorporated by News Journalism Payments Act 2026 s 7, C2026A00075) are preserved intact."
         ),
     },
     {

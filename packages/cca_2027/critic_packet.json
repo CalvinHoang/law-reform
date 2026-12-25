@@ -1,5 +1,5 @@
 {
-  "packet_sha256": "caa10a6ba9f63fd36a66554a496e15562d35a6992be573e32fd9201f00c0532d",
+  "packet_sha256": "98832ff886b73fd79d8ce6b1cce6da75aef8dc44b29e342e0ea3dc4125464826",
   "packet": {
     "package": "cca_2027",
     "regime_scope": {
@@ -41,7 +41,6 @@
           "51ABU",
           "51ABV"
         ],
-        "selected_option": "narrow",
         "options": {
           "keep": {
             "what_it_costs": "Retains $8,300 waiver fee and $56,800 Phase 1 fee (f2025l00753_es L652-653) plus unmeasured private legal/advisory compliance costs and deal delays across ~67% over-captured waiver applications.",
@@ -110,8 +109,6 @@
         "part_id": "part_ivba_and_part_v",
         "title": "Part IVBA (News Media Bargaining Code) & Part V Carbon Tax Provisions (ss 60AA, 60B, 60C-60K)",
         "sections": [
-          "2B",
-          "5",
           "6",
           "60A",
           "75B",
@@ -125,15 +122,13 @@
           "85",
           "86C",
           "87",
-          "155",
           "155AAA"
         ],
-        "selected_option": "repeal",
         "options": {
           "keep": {
-            "what_it_costs": "Retains 480+ lines of spent 2014 carbon tax law (Part V) and unused arbitrary ministerial designation threat (Part IVBA) alongside the enacted 2026 News Bargaining Charge Act.",
-            "what_it_protects": "Zero active protection from spent Part V; redundant backstop from Part IVBA (zero designations in 2021-2026).",
-            "dynamic_effects": "Maintains statutory clutter and arbitrary designation overhang on digital investment.",
+            "what_it_costs": "Retains 480+ lines of wholly spent 2014 carbon tax law (ss 60AA, 60B, 60C-60K) and obsolete Part VI cross-references.",
+            "what_it_protects": "Preserves active Part IVBA registration machinery (ss 52A, 52G, 52J) required by News Journalism Payments Act 2026 s 7 and Part V Division 5 required by Part XICA s 153N.",
+            "dynamic_effects": "Maintains dead statutory clutter in Part V and Part VI without incremental benefit over Narrow.",
             "durability": {
               "likelihood_to_last": "Medium \u2014 dead statutes persist by inertia.",
               "reversal_cost": "Low \u2014 clean repeal at any time."
@@ -145,33 +140,15 @@
             ],
             "scenario_or_breakeven": {
               "status": "unresolved",
-              "reason": "Retains spent Part V and redundant Part IVBA regulatory overhang."
+              "reason": "Retains spent 2014 carbon-tax provisions (ss 60AA, 60B, 60C-60K) alongside active Part IVBA registration machinery."
             }
           },
           "narrow": {
-            "what_it_costs": "Leaves obsolete statutory machinery in place without removing dead code or redundant designation risk.",
-            "what_it_protects": "No incremental protection over the enacted 2026 News Bargaining Charge Act.",
-            "dynamic_effects": "Negligible improvement over Keep.",
-            "durability": {
-              "likelihood_to_last": "Low \u2014 half-measures on spent statutes invite later clean-up.",
-              "reversal_cost": "Low \u2014 easily repealed later."
-            },
-            "identified_floor_npv_7pct_b": null,
-            "scope_label": "unquantified_conditional",
-            "claim_ids": [
-              "CCA_PART_IVBA_PART_V_REPEAL_REAL_GNI_UNRESOLVED"
-            ],
-            "scenario_or_breakeven": {
-              "status": "unresolved",
-              "reason": "Partial retention of spent or superseded Parts yields no protective benefit."
-            }
-          },
-          "repeal": {
             "what_it_costs": "Zero loss of active economic or consumer protection; transitional Schedule 4 saves any pre-commencement accrued rights.",
-            "what_it_protects": "Eliminates spent Part V and redundant Part IVBA ministerial designation overhang without disturbing the separate 2026 News Bargaining Charge Act.",
-            "dynamic_effects": "Improves statutory clarity, cuts legal search/compliance overhead, and removes arbitrary designation risk.",
+            "what_it_protects": "Preserves Part IVBA intact (protecting News Journalism Payments Act 2026 s 7 eligibility under s 52G and s 52A definitions) and Part V Division 5 intact (protecting Part XICA s 153N electricity infringement notices) while repealing spent carbon-tax sections 60AA, 60B and 60C-60K.",
+            "dynamic_effects": "Improves statutory clarity and removes dead Part VI penalty cross-references with zero external-statute collision.",
             "durability": {
-              "likelihood_to_last": "High \u2014 spent carbon tax law and superseded code have no constituency for re-enactment.",
+              "likelihood_to_last": "High \u2014 spent carbon tax law has no constituency for re-enactment.",
               "reversal_cost": "High \u2014 would require fresh primary legislation."
             },
             "identified_floor_npv_7pct_b": null,
@@ -181,7 +158,25 @@
             ],
             "scenario_or_breakeven": {
               "status": "conditional_qualitative",
-              "reason": "Deletes spent Part V carbon-tax provisions (ss 60AA, 60B, 60C-60K, preserving Division 5 for s 153N) and redundant Part IVBA (superseded by 2026 News Bargaining Charge Act) at zero loss of active protection."
+              "reason": "Deletes spent Part V carbon-tax provisions (ss 60AA, 60B, 60C-60K) while preserving Part IVBA (required by News Journalism Payments Act 2026 s 7, C2026A00075) and Part V Division 5 (required by Part XICA s 153N)."
+            }
+          },
+          "repeal": {
+            "what_it_costs": "Directly breaks section 7 of the enacted News Journalism Payments Act 2026 (C2026A00075), which requires registration under CCA s 52G (Part IVBA) and incorporates s 52A definitions and s 52J(1) requirements.",
+            "what_it_protects": "Deletes both spent Part V and Part IVBA ministerial designation powers.",
+            "dynamic_effects": "Creates immediate statutory breakdown in the enacted 2026 News Journalism Payments Scheme.",
+            "durability": {
+              "likelihood_to_last": "Low \u2014 would require immediate emergency amending legislation to restore news business registration.",
+              "reversal_cost": "High \u2014 breaks cross-Act eligibility machinery."
+            },
+            "identified_floor_npv_7pct_b": null,
+            "scope_label": "unquantified_conditional",
+            "claim_ids": [
+              "CCA_PART_IVBA_PART_V_REPEAL_REAL_GNI_UNRESOLVED"
+            ],
+            "scenario_or_breakeven": {
+              "status": "unresolved_statutory_collision",
+              "reason": "Full repeal of Part IVBA breaks section 7 of the enacted News Journalism Payments Act 2026 (C2026A00075), which requires registration under CCA s 52G and definitions in s 52A."
             }
           }
         }
@@ -192,7 +187,6 @@
         "sections": [
           "53T"
         ],
-        "selected_option": "narrow",
         "options": {
           "keep": {
             "what_it_costs": "Retains executive power under s 53T(2) to impose wholesale gas price ceilings/reasonable-price caps, sustaining sovereign-risk premia on upstream gas exploration and development.",
@@ -258,7 +252,6 @@
           "48",
           "96"
         ],
-        "selected_option": "keep",
         "options": {
           "keep": {
             "what_it_costs": "NCC resourcing of $3.254m/yr (budget_2026_27_bp4_tables L4764) plus minor RPM notification costs for legitimate pro-competitive vertical pricing.",
@@ -320,7 +313,6 @@
     ],
     "whole_scheme_redesign": {
       "title": "Clean-Sheet Competition Act & Statutory ACCC Resourcing Cap",
-      "selected": false,
       "what_it_costs": "Requires rewriting Parts X, XIB, XIC, XI, XII and Schedule 2 ACL and renegotiating the Competition Principles Agreement with all States and Territories.",
       "what_it_protects": "Consolidates core market-power, merger, and access law into a single modern statute with automatic sunsetting of sector codes.",
       "dynamic_effects": "Potentially large long-run institutional simplification, but high transition litigation uncertainty during statutory replacement.",
@@ -395,7 +387,7 @@
             ],
             "scenario_or_breakeven": {
               "status": "unresolved",
-              "reason": "Retains spent Part V and redundant Part IVBA regulatory overhang."
+              "reason": "Retains spent 2014 carbon-tax provisions (ss 60AA, 60B, 60C-60K) alongside active Part IVBA registration machinery."
             }
           },
           "narrow": {
@@ -405,8 +397,8 @@
               "accc_total_resourcing_2026_27_b"
             ],
             "scenario_or_breakeven": {
-              "status": "unresolved",
-              "reason": "Partial retention of spent or superseded Parts yields no protective benefit."
+              "status": "conditional_qualitative",
+              "reason": "Deletes spent Part V carbon-tax provisions (ss 60AA, 60B, 60C-60K) while preserving Part IVBA (required by News Journalism Payments Act 2026 s 7, C2026A00075) and Part V Division 5 (required by Part XICA s 153N)."
             }
           },
           "repeal": {
@@ -416,8 +408,8 @@
               "accc_total_resourcing_2026_27_b"
             ],
             "scenario_or_breakeven": {
-              "status": "conditional_qualitative",
-              "reason": "Deletes spent Part V carbon-tax provisions (ss 60AA, 60B, 60C-60K, preserving Division 5 for s 153N) and redundant Part IVBA (superseded by 2026 News Bargaining Charge Act) at zero loss of active protection."
+              "status": "unresolved_statutory_collision",
+              "reason": "Full repeal of Part IVBA breaks section 7 of the enacted News Journalism Payments Act 2026 (C2026A00075), which requires registration under CCA s 52G and definitions in s 52A."
             }
           }
         },
@@ -507,50 +499,6 @@
         }
       }
     },
-    "economic_impact": {
-      "unquantified": true,
-      "status": "conditional_legislative_package",
-      "gni_npv_7pct_b": null,
-      "gdp_level_effect": "unknown",
-      "productivity_effect": "unknown",
-      "persistent_growth_effect": "unknown",
-      "identified_floor": {
-        "npv_real_7pct_b": null,
-        "unsourced_input_share": 0.0,
-        "inputs_used": [
-          "merger_waiver_fee_aud",
-          "merger_phase1_fee_aud",
-          "accc_total_resourcing_2026_27_b",
-          "ncc_total_resourcing_2026_27_b"
-        ],
-        "scope_label": "conditional_unquantified_no_fabricated_floor"
-      },
-      "scenario_or_breakeven": [
-        {
-          "name": "part_iva_non_overlapping_calibration_conditional",
-          "status": "qualitative_and_conditional_only",
-          "harm_accounted": true,
-          "harm_range_b": null,
-          "reversal_condition": "Reverses if Treasury 2027 Merger Review microdata shows >5% of non-overlapping deals exempted under the 20% vertical screen generate material vertical foreclosure harm, or if private compliance savings per waiver are negligible."
-        }
-      ],
-      "reason": "Real GNI, GDP, productivity, and persistent-growth point estimates are withheld per Stage 1.5 evidence rules because hashed Australian empirical measurements of private merger-waiver compliance hours, deal-delay opportunity costs, vertical-merger Type II harm, and east-coast gas supply elasticity are unavailable. See claims.json and research.md."
-    },
-    "budget_impact": {
-      "unquantified": true,
-      "status": "conditional_legislative_package",
-      "measured_fee_transfers": {
-        "merger_waiver_fee_aud": 8300.0,
-        "merger_phase1_fee_aud": 56800.0,
-        "merger_public_benefit_fee_aud": 401000.0,
-        "merger_phase2_fee_aud": 952000.0
-      },
-      "measured_baseline_envelopes_2026_27_b": {
-        "accc_total_resourcing_2026_27_b": 0.358271,
-        "ncc_total_resourcing_2026_27_b": 0.003254
-      },
-      "reason": "Total 10-year fiscal effect is withheld because the exact share of future Part IVA filings qualifying under the non-overlapping safe harbour (s 51ABRC) and zero-fee waiver (s 51ABU) requires Treasury/ACCC microdata not hashed in sources/manifest.json."
-    },
     "claims": {
       "schema_version": "1.0",
       "regime": "Competition and Consumer Act 2010 (Cth) (cca_2027)",
@@ -558,7 +506,7 @@
       "benchmark_ref": {
         "path": "packages/cca_2027/results.json",
         "revision": "f117112",
-        "sha256": "3e1fd6e8fc5a8557207283cb7ab4b2aa0461075123d81d18d4a46b4bdc1d4fd5"
+        "sha256": "e2bf231fceb8d8a93961683bc087d8ef9e827b56edd91c6aa4ad17c0fe0a74f9"
       },
       "baseline": {
         "as_of_date": "2026-12-25",
@@ -789,20 +737,20 @@
         },
         {
           "claim_id": "CCA_PART_IVBA_PART_V_REPEAL_REAL_GNI_UNRESOLVED",
-          "provision": "CCA Part IVBA (ss 52A-52ZZS) & Part V carbon-tax provisions (ss 60AA, 60B, 60C-60K)",
-          "option": "repeal",
+          "provision": "CCA Part V carbon-tax provisions (ss 60AA, 60B, 60C-60K; preserving Part IVBA for C2026A00075 s 7 and Part V Div 5 for s 153N)",
+          "option": "narrow",
           "baseline": "2026-12-25",
           "outcome": "welfare",
           "units": "qualitative_direction",
           "horizon": "10_year_real_npv",
           "source_locators": [
             {
-              "source_id": "cca_2010_vol1",
-              "locator": "sources/extracted/cca_2010_vol1.txt L6605-L7404"
-            },
-            {
               "source_id": "cca_2010_vol2",
               "locator": "sources/extracted/cca_2010_vol2.txt L4657-L5140"
+            },
+            {
+              "source_id": "news_journalism_payments_2026",
+              "locator": "sources/extracted/news_journalism_payments_2026.txt L188, L232-251, L292-294 (s 7 requires CCA s 52G registration)"
             }
           ],
           "evidence_class": "descriptive",
@@ -817,7 +765,7 @@
           "upstream_input_ids": null,
           "context_input_ids": null,
           "calculation": null,
-          "limitations": "Part V carbon-tax provisions (ss 60AA, 60B, 60C-60K) are wholly spent (2014 carbon tax repeal) while Division 5 (ss 60L-60R) is preserved for Part XICA s 153N; Part IVBA had zero designations in 2021-2026 and is superseded by the 2026 News Bargaining Charge Act."
+          "limitations": "Part V carbon-tax provisions (ss 60AA, 60B, 60C-60K) are wholly spent (2014 carbon tax repeal) while Division 5 (ss 60L-60R) is preserved for Part XICA s 153N; Part IVBA is preserved intact because News Journalism Payments Act 2026 s 7 relies on s 52G registration and s 52A definitions."
         },
         {
           "claim_id": "CCA_PERSISTENT_GROWTH_UNRESOLVED",
@@ -845,7 +793,7 @@
           "upstream_input_ids": null,
           "context_input_ids": null,
           "calculation": null,
-          "limitations": "No causal Australian evidence establishes a permanent TFP growth-rate shift from calibrating merger waivers or repealing unused price-cap/bargaining powers."
+          "limitations": "No causal Australian evidence establishes a permanent TFP growth-rate shift from calibrating merger waivers or repealing unused price-cap powers."
         }
       ]
     }

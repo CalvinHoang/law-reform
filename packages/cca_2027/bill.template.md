@@ -1,6 +1,6 @@
 # Competition and Consumer Amendment (Merger Calibration and Deregulation) Bill 2027
 
-**A Bill for an Act to amend the *Competition and Consumer Act 2010* to calibrate mandatory acquisition notifications, repeal spent and redundant provisions, and remove wholesale gas price-cap authority, and for related purposes**
+**A Bill for an Act to amend the *Competition and Consumer Act 2010* to calibrate mandatory acquisition notifications, repeal spent carbon tax provisions, and remove wholesale gas price-cap authority, and for related purposes**
 
 The Parliament of Australia enacts:
 

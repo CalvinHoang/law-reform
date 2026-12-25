@@ -91,21 +91,24 @@ def evaluate_options(*, root: Path = ROOT) -> dict[str, Any]:
                     None,
                     "unquantified_conditional",
                     ["accc_total_resourcing_2026_27_b"],
-                    {"status": "unresolved", "reason": "Retains spent Part V and redundant Part IVBA regulatory overhang."},
+                    {"status": "unresolved", "reason": "Retains spent 2014 carbon-tax provisions (ss 60AA, 60B, 60C-60K) alongside active Part IVBA registration machinery."},
                 ),
                 "narrow": _opt(
                     None,
                     "unquantified_conditional",
                     ["accc_total_resourcing_2026_27_b"],
-                    {"status": "unresolved", "reason": "Partial retention of spent or superseded Parts yields no protective benefit."},
+                    {
+                        "status": "conditional_qualitative",
+                        "reason": "Deletes spent Part V carbon-tax provisions (ss 60AA, 60B, 60C-60K) while preserving Part IVBA (required by News Journalism Payments Act 2026 s 7, C2026A00075) and Part V Division 5 (required by Part XICA s 153N).",
+                    },
                 ),
                 "repeal": _opt(
                     None,
                     "unquantified_conditional",
                     ["accc_total_resourcing_2026_27_b"],
                     {
-                        "status": "conditional_qualitative",
-                        "reason": "Deletes spent Part V carbon-tax provisions (ss 60AA, 60B, 60C-60K, preserving Division 5 for s 153N) and redundant Part IVBA (superseded by 2026 News Bargaining Charge Act) at zero loss of active protection.",
+                        "status": "unresolved_statutory_collision",
+                        "reason": "Full repeal of Part IVBA breaks section 7 of the enacted News Journalism Payments Act 2026 (C2026A00075), which requires registration under CCA s 52G and definitions in s 52A.",
                     },
                 ),
             },

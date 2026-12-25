@@ -694,6 +694,19 @@ def check_critic_log(pkg_dir: Path, *, require: bool = False) -> list[str]:
                 f"{g} Stale critic sign-off: options or numbers changed after review "
                 f"(critic reviewed {verd_sha}, current packet is {live_sha}); fresh critic sign-off required"
             )
+        if meta.get("mode") == "split":
+            ir = meta.get("independent_ranking")
+            opts_data = json.loads((pkg_dir / "options.json").read_text(encoding="utf-8"))
+            part_ids = [p.get("part_id") for p in (opts_data.get("parts") or []) if isinstance(p, dict) and p.get("part_id")]
+            if not isinstance(ir, dict) or not ir:
+                errs.append(
+                    f"{g} Split blind critic must record `independent_ranking` in critic_objections.json "
+                    "ranking options per part before seeing the author's recommendation"
+                )
+            else:
+                for pid in part_ids:
+                    if pid not in ir:
+                        errs.append(f"{g} independent_ranking is missing part '{pid}'")
 
     if not isinstance(objs, list) or not objs:
         return errs + [f"{g} objections must be a non-empty list"]

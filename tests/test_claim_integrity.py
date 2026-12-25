@@ -550,3 +550,76 @@ def test_benchmark_json_digest_is_identical_across_lf_and_crlf(tmp_path: Path):
     assert sha_lf == sha_crlf
     rec = _wrap_record([_valid_fee_claim()], "research/bench/results.json", sha_lf)
     assert validate_claim_record(rec, root=tmp_path) == []
+
+
+def test_evidence_exhaustion_taxonomy_rejects_premature_unresolved_exits():
+    """Workstream 5: reject uncollected public evidence without access barrier and missing switching bounds."""
+    from scripts.research_claims import validate_claim_record
+
+    base = {
+        "schema_version": "1.0",
+        "regime": "Test Regime",
+        "assessment_status": "conditional_legislative_package",
+        "preferred_option": "narrow",
+        "baseline": {"as_of_date": "2026-12-25", "description": "Current law."},
+        "claims": [],
+    }
+    # 1. available_uncollected without access_barrier MUST FAIL
+    rec_uncollected = {
+        **base,
+        "claims": [
+            {
+                "claim_id": "C_UNCOLL",
+                "provision": "s 10",
+                "option": "narrow",
+                "baseline": "2026-12-25",
+                "outcome": "gni_per_capita",
+                "units": "AUD_billions_npv_7pct",
+                "horizon": "10_year_real_npv",
+                "source_locators": [],
+                "evidence_class": "unsupported",
+                "result_type": "qualitative_or_unresolved",
+                "value_status": "unknown",
+                "value": None,
+                "limitations": "Not yet fetched.",
+                "reversal_test": "Check register data.",
+                "missing_reason": "Public register counts were not collected yet.",
+                "next_test": "Download the public register counts.",
+                "evidence_gap_type": "available_uncollected",
+                "exhaustion_log": ["Checked summary press release only"],
+                "reviewer_decision": "pending",
+                "publishable_wording": "Effect is unquantified.",
+            }
+        ],
+    }
+    errs1 = validate_claim_record(rec_uncollected)
+    assert any("available_uncollected" in e for e in errs1), errs1
+
+    # 2. amenable_to_bounds_or_switching without switching_or_bound_analysis MUST FAIL
+    rec_no_switch = {
+        **base,
+        "claims": [
+            {
+                **rec_uncollected["claims"][0],
+                "claim_id": "C_NOSWITCH",
+                "evidence_gap_type": "amenable_to_bounds_or_switching",
+            }
+        ],
+    }
+    errs2 = validate_claim_record(rec_no_switch)
+    assert any("switching_or_bound_analysis" in e for e in errs2), errs2
+
+    # 3. genuinely_unavailable with exhaustion_log + why_no_switching_bound PASSES cleanly
+    rec_ok = {
+        **base,
+        "claims": [
+            {
+                **rec_uncollected["claims"][0],
+                "claim_id": "C_OK",
+                "evidence_gap_type": "genuinely_unavailable",
+                "exhaustion_log": ["Checked ACCC public register, ABS Cat 8165.0, and Treasury 2026 consultation papers"],
+                "why_no_switching_bound": "Both private compliance hours and vertical foreclosure probabilities lack empirical bounds.",
+            }
+        ],
+    }
+    assert validate_claim_record(rec_ok) == []

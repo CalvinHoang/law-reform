@@ -5,10 +5,11 @@
   "mechanism": "Repeal the per se prohibition on Resale Price Maintenance (s 48 and Part VIII) and shift vertical price restraints to a substantial-lessening-of-competition standard; introduce bright-line market-share safe harbours (e.g., below 40% share) and an explicit pro-competitive efficiency and innovation defence into s 46 misuse of market power.",
   "second_order_channel": "Unlocks efficient vertical distribution, service-intensive retail models, and aggressive pro-competitive bundling and discounting by scaling firms without defensive legal structuring or fear of per se RPM liability.",
   "rough_gni_sign": "positive",
-  "gni_low_b": 1.5,
-  "gni_high_b": 8.0,
   "biggest_uncertainty": "Balance between pro-competitive retail service investment and inter-brand competition gains versus any localised retail price increases if minimum RPM facilitates upstream coordination.",
   "lever": "eligibility_boundary",
-  "budget_low_b": 0.05,
-  "budget_high_b": 0.5
+  "estimate_basis": "unquantified",
+  "potential_scale": "medium",
+  "uncertainty_level": "high",
+  "affected_population": "Australian businesses, investors, and consumers regulated under the CCA 2010",
+  "evidence_needed": "Australian administrative microdata and causal empirical evaluation of compliance costs vs Type II competition harm"
 }

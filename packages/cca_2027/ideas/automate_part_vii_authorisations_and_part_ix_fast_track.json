@@ -3,12 +3,13 @@
   "provision": "Competition and Consumer Act 2010 (Cth) Part VII (ss 88-95) & Part IX (ss 101-110)",
   "step": "automate",
   "mechanism": "Replace discretionary ACCC pre-approval queues for Part VII authorisations and collective bargaining/exclusive dealing notifications with formulaic statutory block exemptions (automatic notify-and-proceed safe harbours for R&D consortia, joint ventures, and SME buying groups under published market-share/HHI thresholds), backed by strict 60-day deemed-approval clocks and streamlined Part IX Australian Competition Tribunal merits review.",
-  "second_order_channel": "Accelerates collaborative R&D, joint energy/infrastructure procurement, and SME scale economies by replacing multi-month discretionary regulatory queues with predictable formula-based digital filings—cutting firm-state touchpoints sharply.",
+  "second_order_channel": "Accelerates collaborative R&D, joint energy/infrastructure procurement, and SME scale economies by replacing multi-month discretionary regulatory queues with predictable formula-based digital filings\u2014cutting firm-state touchpoints sharply.",
   "rough_gni_sign": "positive",
-  "gni_low_b": 1.0,
-  "gni_high_b": 3.5,
   "biggest_uncertainty": "Risk of borderline horizontal collaborations exploiting automated market-share self-certification versus the speed and transaction-cost gains for legitimate joint ventures and SMEs.",
   "lever": "red_tape",
-  "budget_low_b": 0.05,
-  "budget_high_b": 0.25
+  "estimate_basis": "unquantified",
+  "potential_scale": "medium",
+  "uncertainty_level": "high",
+  "affected_population": "Australian businesses, investors, and consumers regulated under the CCA 2010",
+  "evidence_needed": "Australian administrative microdata and causal empirical evaluation of compliance costs vs Type II competition harm"
 }

@@ -7,8 +7,6 @@
     "provision",
     "mechanism",
     "rough_gni_sign",
-    "gni_low_b",
-    "gni_high_b",
     "biggest_uncertainty"
   ],
   "additionalProperties": false,
@@ -39,6 +37,19 @@
       "type": "string",
       "minLength": 5
     },
+    "affected_population": {
+      "type": "string",
+      "minLength": 3
+    },
+    "potential_scale": {
+      "type": "string",
+      "enum": [
+        "small",
+        "medium",
+        "large",
+        "transformative"
+      ]
+    },
     "rough_gni_sign": {
       "type": "string",
       "enum": [
@@ -47,15 +58,34 @@
         "uncertain"
       ]
     },
+    "uncertainty_level": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "biggest_uncertainty": {
+      "type": "string",
+      "minLength": 5
+    },
+    "evidence_needed": {
+      "type": "string",
+      "minLength": 5
+    },
+    "estimate_basis": {
+      "type": "string",
+      "enum": [
+        "substantiated",
+        "unquantified"
+      ]
+    },
     "gni_low_b": {
       "type": "number"
     },
     "gni_high_b": {
       "type": "number"
-    },
-    "biggest_uncertainty": {
-      "type": "string",
-      "minLength": 5
     },
     "lever": {
       "type": "string",

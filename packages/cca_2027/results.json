@@ -293,12 +293,10 @@
       "value_status": "unknown"
     },
     {
-      "mechanism_id": "repeal_part_ivba_and_part_v",
-      "clause_unit": "Schedule 2 \u2014 Repeal of Spent Part V Carbon Tax Provisions and Redundant Part IVBA",
-      "title": "Repeal of Spent Carbon Tax Price Provisions (Part V ss 60AA, 60B, 60C-60K) and Superseded News Media Bargaining Code (Part IVBA)",
+      "mechanism_id": "repeal_spent_part_v_carbon_tax",
+      "clause_unit": "Schedule 2 \u2014 Repeal of Spent Part V Carbon Tax Provisions",
+      "title": "Repeal of Spent Carbon Tax Price Provisions (Part V ss 60AA, 60B, 60C-60K) While Preserving Part IVBA and Part V Division 5",
       "sections": [
-        "2B",
-        "5",
         "6",
         "60A",
         "75B",
@@ -312,14 +310,13 @@
         "85",
         "86C",
         "87",
-        "155",
         "155AAA"
       ],
       "recipe": "entry_barrier",
       "losers": [
         {
-          "group": "Ministerial executive discretion",
-          "mechanism": "Removes unused Part IVBA designation power alongside the enacted 2026 News Bargaining Charge Act"
+          "group": "None (wholly spent historical statutory text)",
+          "mechanism": "Deleting dead 2014 carbon-tax repeal provisions (ss 60AA, 60B, 60C-60K) while preserving Part IVBA (for News Journalism Payments Act 2026 s 7) and Part V Division 5 (for Part XICA s 153N) imposes zero loss of active protection"
         }
       ],
       "gni_npv_7pct_b": null,

@@ -2,13 +2,14 @@
   "idea_id": "clean_sheet_competition_act_and_accc_statutory_cap",
   "provision": "Competition and Consumer Act 2010 (Cth) Parts I-IX (Clean-Sheet Consolidation & Statutory Cap)",
   "step": "accelerate",
-  "mechanism": "Clean-sheet repeal and replacement of CCA Volumes 1-2 with a lean, principles-based Competition Act retaining only hard-core cartel prohibitions, court-enforced abuse-of-dominance and ex-post merger law (with optional fast-track clearance), and automated formulaic block exemptions—deleting Parts IIIA, IVA, IVB, IVBA, IVBB, IVC, IVD, IVE, IVF, V, VIIA, and VIII—paired with a statutory real-resourcing cap on the ACCC (indexed to real GDP minus a 2% annual efficiency dividend) and automatic 5-year sunset triggers on any remaining ministerial rules.",
+  "mechanism": "Clean-sheet repeal and replacement of CCA Volumes 1-2 with a lean, principles-based Competition Act retaining only hard-core cartel prohibitions, court-enforced abuse-of-dominance and ex-post merger law (with optional fast-track clearance), and automated formulaic block exemptions\u2014deleting Parts IIIA, IVA, IVB, IVBA, IVBB, IVC, IVD, IVE, IVF, V, VIIA, and VIII\u2014paired with a statutory real-resourcing cap on the ACCC (indexed to real GDP minus a 2% annual efficiency dividend) and automatic 5-year sunset triggers on any remaining ministerial rules.",
   "second_order_channel": "Breaks the institutional ratchet of regulatory accretion where every sector controversy spawns a new CCA Part and ACCC division; establishes a stable, low-friction market-economy norm that attracts global capital and reallocates thousands of legal, compliance, and executive FTEs into tradable frontier production.",
   "rough_gni_sign": "positive",
-  "gni_low_b": 8.0,
-  "gni_high_b": 65.0,
   "biggest_uncertainty": "Systemic general-equilibrium response of business investment, M&A productivity, and energy/infrastructure capital formation versus potential competition-enforcement gaps during the transition to a lean judicial-enforcement model.",
   "lever": "growth_cap",
-  "budget_low_b": 1.5,
-  "budget_high_b": 12.0
+  "estimate_basis": "unquantified",
+  "potential_scale": "large",
+  "uncertainty_level": "high",
+  "affected_population": "Australian businesses, investors, and consumers regulated under the CCA 2010",
+  "evidence_needed": "Australian administrative microdata and causal empirical evaluation of compliance costs vs Type II competition harm"
 }

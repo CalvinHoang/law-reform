@@ -126,6 +126,11 @@ def _build_qualitative_conditional_package(tmp_path: Path, pkg_name: str = "synt
             {
                 "sources": ["synth_act_2020", "budget_2026_27_bp2"],
                 "provisions": [{"section": "10", "source_id": "synth_act_2020", "summary": "Mandatory pre-approval permit"}],
+                "external_dependency_audit": {
+                    "coverage_status": "no_dependencies_found_within_coverage",
+                    "searched_corpora": ["sources/manifest.json (synthetic test corpus)"],
+                    "dependencies": [],
+                },
             },
             indent=2,
         ),
@@ -505,7 +510,15 @@ def _build_qualitative_conditional_package(tmp_path: Path, pkg_name: str = "synt
         for i in range(1, 5)
     ]
     (pkg / "critic_objections.json").write_text(
-        json.dumps({"critic_blind_to_author_argument": True, "packet_sha256": pkt_sha, "objections": objs}, indent=2),
+        json.dumps(
+            {
+                "critic_blind_to_author_argument": True,
+                "packet_sha256": pkt_sha,
+                "independent_ranking": {"Part II": ["narrow", "repeal", "keep"]},
+                "objections": objs,
+            },
+            indent=2,
+        ),
         encoding="utf-8",
     )
     (pkg / "author_responses.json").write_text(json.dumps({"responses": resps}, indent=2), encoding="utf-8")

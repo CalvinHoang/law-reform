@@ -1249,6 +1249,27 @@
       "volume_number": 0,
       "total_volumes": 1,
       "title_id": "C2026A00121"
+    },
+    {
+      "id": "news_journalism_payments_2026",
+      "title": "News Journalism Payments Act 2026 (Cth) (C2026A00075) (Comp 0, C2026A00075)",
+      "register_id": "C2026A00075",
+      "jurisdiction": "cth",
+      "source_url": "https://api.prod.legislation.gov.au/v1/documents/find(registerId='C2026A00075',type='Primary',format='Word',uniqueTypeNumber=0,volumeNumber=0,rectificationVersionNumber=0)",
+      "local_path": "sources/raw/C2026A00075_news_journalism_payments_2026.docx",
+      "extracted_path": "sources/extracted/news_journalism_payments_2026.txt",
+      "sha256": "4a420c8181300f5ce03c3a44e69ec22667ec7b43c90f191ea96ad647a891e250",
+      "size_bytes": 219210,
+      "effective_date": "2026-07-01",
+      "ingested_at": "2026-12-25T14:00:42.605622+00:00",
+      "update_mode": "auto",
+      "release_cadence": "ad_hoc_amendment",
+      "reference_period": "2026-07-01",
+      "next_expected_release": "2027-07-01",
+      "max_age_months": 24.0,
+      "volume_number": 0,
+      "total_volumes": 1,
+      "title_id": "C2026A00075"
     }
   ],
   "extractor_versions": {

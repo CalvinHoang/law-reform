@@ -81,23 +81,39 @@ def validate_idea_card(card: dict) -> list[str]:
         and float(card["gni_low_b"]) > float(card["gni_high_b"])
     ):
         errors.append(f"gni_low_b ({card['gni_low_b']}) must be <= gni_high_b ({card['gni_high_b']})")
+    if (
+        isinstance(card.get("budget_low_b"), (int, float))
+        and isinstance(card.get("budget_high_b"), (int, float))
+        and float(card["budget_low_b"]) > float(card["budget_high_b"])
+    ):
+        errors.append(f"budget_low_b ({card['budget_low_b']}) must be <= budget_high_b ({card['budget_high_b']})")
     return errors
 
 
 def is_high_variance(card: dict) -> bool:
     """
-    Compute high-variance strictly from `gni_low_b` and `gni_high_b` (never self-labelled):
-    True when the range crosses zero OR when high >= 5x low (same sign, non-zero).
+    Compute high-variance deterministically (never self-labelled):
+      - When numeric `gni_low_b` and `gni_high_b` are supplied: True if range crosses zero
+        OR high >= 5x low (same sign, non-zero).
+      - When exploratory qualitative fields are used without numeric ranges: True if
+        `rough_gni_sign == "uncertain"` OR (`uncertainty_level == "high"` and
+        `potential_scale in {"large", "transformative"}`).
     """
-    low = float(card["gni_low_b"])
-    high = float(card["gni_high_b"])
-    if low < 0.0 < high:
+    if isinstance(card.get("gni_low_b"), (int, float)) and isinstance(card.get("gni_high_b"), (int, float)):
+        low = float(card["gni_low_b"])
+        high = float(card["gni_high_b"])
+        if low < 0.0 < high:
+            return True
+        if low > 0.0 and high >= 5.0 * low:
+            return True
+        if high < 0.0 and abs(low) >= 5.0 * abs(high):
+            return True
+        if low == 0.0 and high != 0.0:
+            return True
+        return False
+    if card.get("rough_gni_sign") == "uncertain":
         return True
-    if low > 0.0 and high >= 5.0 * low:
-        return True
-    if high < 0.0 and abs(low) >= 5.0 * abs(high):
-        return True
-    if low == 0.0 and high != 0.0:
+    if card.get("uncertainty_level") == "high" and card.get("potential_scale") in {"large", "transformative"}:
         return True
     return False
 

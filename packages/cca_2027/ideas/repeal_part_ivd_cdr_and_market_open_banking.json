@@ -2,13 +2,14 @@
   "idea_id": "repeal_part_ivd_cdr_and_market_open_banking",
   "provision": "Competition and Consumer Act 2010 (Cth) Part IVD (ss 56AA-56GD)",
   "step": "replace_with_market",
-  "mechanism": "Repeal Part IVD's centrally mandated Consumer Data Right regime—abolishing bespoke ACCC/OAIC/DSB accreditation gatekeeping, mandatory sector designations (energy, non-bank lending), and prescriptive API compliance regimes—and replace with voluntary market-led open-API standards backed by general Privacy Act portability rights.",
+  "mechanism": "Repeal Part IVD's centrally mandated Consumer Data Right regime\u2014abolishing bespoke ACCC/OAIC/DSB accreditation gatekeeping, mandatory sector designations (energy, non-bank lending), and prescriptive API compliance regimes\u2014and replace with voluntary market-led open-API standards backed by general Privacy Act portability rights.",
   "second_order_channel": "Frees scarce software engineering, cybersecurity, and fintech compliance talent from maintaining low-adoption statutory API specifications so they can build frontier financial and energy products, replacing state-directed data plumbing with market-tested commercial APIs.",
   "rough_gni_sign": "uncertain",
-  "gni_low_b": -2.0,
-  "gni_high_b": 6.0,
   "biggest_uncertainty": "Whether incumbent banks and energy retailers would degrade API access without statutory compulsion (reducing consumer switching and fintech entry) more than the cumulative deadweight compliance and engineering cost of maintaining Part IVD.",
   "lever": "delivery_model",
-  "budget_low_b": 0.3,
-  "budget_high_b": 1.2
+  "estimate_basis": "unquantified",
+  "potential_scale": "large",
+  "uncertainty_level": "high",
+  "affected_population": "Australian businesses, investors, and consumers regulated under the CCA 2010",
+  "evidence_needed": "Australian administrative microdata and causal empirical evaluation of compliance costs vs Type II competition harm"
 }

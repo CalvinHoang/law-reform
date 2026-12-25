@@ -72,7 +72,20 @@ def test_item1_and_4_bill_md_contradicting_amendments_and_instruction_text_overr
         json.dumps({"sources": [{"id": "v1", "register_id": "C2026C00001", "local_path": "sources/raw/v1.docx"}]}),
         encoding="utf-8",
     )
-    (pkg / "clause_map.json").write_text(json.dumps({"sources": ["v1"], "provisions": []}), encoding="utf-8")
+    (pkg / "clause_map.json").write_text(
+        json.dumps(
+            {
+                "sources": ["v1"],
+                "provisions": [],
+                "external_dependency_audit": {
+                    "coverage_status": "no_dependencies_found_within_coverage",
+                    "searched_corpora": ["sources/manifest.json"],
+                    "dependencies": [],
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
     (pkg / "law_index.json").write_text(json.dumps({"instruments": {"instruments": []}}), encoding="utf-8")
 
     amend = {

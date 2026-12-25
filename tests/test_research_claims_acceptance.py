@@ -426,7 +426,14 @@ def test_fixture9_changed_evidence_after_review_invalidates_critic_verdicts(tmp_
         for i in range(1, 5)
     ]
     (pkg / "critic_objections.json").write_text(
-        json.dumps({"critic_blind_to_author_argument": True, "packet_sha256": sha_v1, "objections": objs}),
+        json.dumps(
+            {
+                "critic_blind_to_author_argument": True,
+                "packet_sha256": sha_v1,
+                "independent_ranking": {"Part IV": ["narrow", "repeal", "keep"]},
+                "objections": objs,
+            }
+        ),
         encoding="utf-8",
     )
     (pkg / "author_responses.json").write_text(json.dumps({"responses": resps}), encoding="utf-8")

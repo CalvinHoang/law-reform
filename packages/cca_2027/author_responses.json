@@ -1,41 +1,44 @@
 {
-  "package": "cca_2027",
-  "packet_sha256": "cec4457598c08aa6187733186fbd041a5795a53bc1c33b270eb2cdb21f54aae7",
   "responses": [
     {
       "id": "OBJ_1",
       "author_action": "changed_option",
-      "author_response": "Accepted as a substantive legislative drafting improvement for Schedule 1: (1) proposed s 51ABRC will exclude acquisitions exceeding the $250m transaction-value threshold (preventing nascent/killer acquisitions from self-certifying out of notification) and preserve ACCC post-completion s 50 enforcement plus anti-avoidance lookback; (2) proposed s 51ABV(5)-(7) will include a statutory stop-the-clock where the ACCC issues a written notice within 5 business days that a waiver application is materially incomplete, and render any deemed waiver void ab initio if obtained via a false or misleading non-overlap declaration; (3) ACCC fee-revenue offset sits in Optional Module `opt_mod_accc_appropriation_offset` and a mandatory 2029 review sits in `opt_mod_2029_statutory_review`. Residual uncertainty over exact private compliance vs. vertical Type II magnitudes remains honestly unquantified (`conditional_legislative_package`)."
+      "author_response": "Substantive statutory safeguards are embedded directly in Schedule 1: s 51ABRC tests horizontal and vertical overlap against both the target and other principal parties, caps safe-harbour eligibility at $250m aggregated over 3 years, includes a dedicated anti-avoidance subsection (s 51ABRC(4)), preserves bottleneck call-in (s 51ABQ) and post-completion s 50 enforcement, aligns s 51ABU(4A) zero-fee eligibility with s 51ABRC(1)(a)-(c), and pairs the 15-business-day deemed waiver with a single 5-day stop-the-clock and knowing/reckless void-ab-initio invalidation (ss 51ABV(7)-(9)). Residual sub-$250m vertical/ecosystem Type II risk and the knowing/reckless evidentiary bar are acknowledged honestly as policy trade-offs for publication in the EM alongside Optional Module opt_mod_2029_statutory_review."
     },
     {
       "id": "OBJ_2",
-      "author_action": "changed_option",
-      "author_response": "Accepted as a major statutory drafting fix for Schedule 3: the critic rightly identified that repealing s 53T(2) alone is leaky because s 53ZF prevents s 53T from limiting s 53P. Schedule 3 will therefore BOTH repeal s 53T(2) AND insert an express statutory prohibition (proposed s 53T(2), overriding ss 53P and 53ZF) that a gas market code must not set a maximum price, minimum price, or fixed price for a gas commodity, while leaving AER Domestic Gas Reservation baseline powers (ss 53WA-53WB enacted by C2026A00121) intact. The residual trade-off regarding acute emergency spot-price shock insurance prior to full 2028 reservation operation is acknowledged honestly as a policy trade-off."
+      "author_action": "deferred",
+      "author_response": "Acknowledged: C2026A00121 Schedule 2 Part 2 already repeals the Gas Market Code price-cap divisions from 1 July 2027 while inserting s 32(ga) 'fair and reasonable' good-faith price scrutiny. Schedule 3 therefore acts as a primary-statute backstop preventing future re-imposition of code price caps via s 53T(2)/s 53P/s 53ZF while leaving s 53W(2)(j)(iv) arbitration and C2026A00121 s 32(ga) untouched; we welcome publishing OBJ_2 in full in the Explanatory Memorandum so Parliament sees the narrow incremental scope of Schedule 3."
     },
     {
       "id": "OBJ_3",
       "author_action": "deferred",
-      "author_response": "Acknowledged: the 2026 News Bargaining Charge Act is not hashed in sources/manifest.json, and we cannot empirically disprove that Part IVBA's unused designation threat contributed to 2021-2023 voluntary deals. We retain Schedule 2's repeal of Part IVBA (with Schedule 4 savings for accrued rights) because the 2026 News Bargaining Incentive now operates as the active statutory mechanism, and we welcome publishing OBJ_3 as an unresolved objection in the Explanatory Memorandum so Parliament can verify alignment with the unhashed 2026 Charge Act prior to enactment."
+      "author_response": "Acknowledged: Part IIIA and s 48/Part VIII per se RPM involve distinct trade-offs, NCC resourcing rose 93% YoY ($1.684m to $3.254m), and Australian causal evidence on RPM vs a market-share safe harbour is unavailable. We retain both pending local empirical evidence and welcome publishing OBJ_3 in the Explanatory Memorandum."
     },
     {
       "id": "OBJ_4",
       "author_action": "rebutted_with_evidence",
-      "author_response": "Agreed — this reinforces our rejection of `keep` for Part IVA. Relying solely on Treasury's Q1 2027 administrative review of F2025L00753 leaves low durability (revocable by ministerial instrument) and cannot enact a statutory 15-business-day deemed waiver or statutory fee prohibition in s 51ABU."
+      "author_response": "Agreed — this directly supports rejecting part_iva_mergers:keep in favour of Schedule 1's primary statutory guardrails (ss 51ABRC, 51ABU(4A), 51ABV(7)-(9)) rather than relying on revocable ministerial adjustments to F2025L00753."
     },
     {
       "id": "OBJ_5",
-      "author_action": "rebutted_with_evidence",
-      "author_response": "Retaining Part IIIA/NCC and per se RPM (s 48/s 96) is supported by hashed PC Inquiry Report No. 66 (pc_national_access_regime_2013) and the 2017 post-Harper narrowing of s 44CA; even after the BP4 increase from $1.684m to $3.254m, NCC resourcing is under 1% of ACCC resourcing ($358.271m) and protects multi-billion-dollar export rail/port bottlenecks. For RPM, Part VII notification already permits pro-competitive vertical pricing, whereas MacKay & Smith (2014) provides causal DiD evidence of higher retail prices when per se illegality is repealed. We acknowledge the absence of local Australian post-2017 RPM causal studies."
+      "author_action": "changed_option",
+      "author_response": "Schedule 2 adopts part_ivba_and_part_v:narrow, repealing all 480+ lines of spent carbon-tax text (ss 60AA, 60B, 60C-60K) while preserving Part IVBA intact so News Journalism Payments Act 2026 s 7 (s 52G registration and s 52A definitions) operates without risk. Pruning Part IVBA's unused designation/arbitration divisions while retaining Divisions 1 and 3 is a viable follow-on refinement deferred to Stage 2 pending formal Treasury/ACMA verification of the News Media Bargaining Charge Act 2026."
     },
     {
       "id": "OBJ_6",
       "author_action": "deferred",
-      "author_response": "Fully acknowledged: this is precisely why we selected `conditional_legislative_package` with ZERO fabricated GNI, GDP, productivity, or Monte Carlo numbers. All hashed BP4 and F2025L00753 figures are labelled strictly as fiscal transfers or baseline envelopes (`is_budget_transfer_only: true`, `is_baseline_envelope: true`), all web-sourced operational/foreign figures are logged as `manual_unverified` in observations.json, and all real GNI/GDP/productivity claims are withheld as `unknown` pending Treasury's 2027 Merger Threshold Review microdata."
+      "author_response": "Acknowledged: the ~67% Year-1 waiver share is logged strictly as manual_unverified commentary (not a hashed primary source), and real GNI/GDP/productivity point estimates are withheld under conditional_legislative_package. We added an explicit per-waiver switching inequality (C_priv > p_harm * H, excluding the $8,300 fiscal transfer) in claims.json and welcome publishing OBJ_6 in full in the EM."
     },
     {
       "id": "OBJ_7",
       "author_action": "deferred",
-      "author_response": "Acknowledged as a high-leverage future reform agenda: Part IV s 51(1) state-authorised statutory exemptions and s 51(2)(b) employment non-compete clauses (highlighted in PC NCP 2024) are materially larger economy-wide productivity levers than Part V/IVBA clean-up. They are deferred from this Bill because repealing s 51(1) exemptions implicates State/Territory legislative sovereignty and intergovernmental Competition Principles Agreement consent, and s 51(2)(b) non-compete reform interacts directly with Fair Work Act 2009 workplace law (outside CCA scope). We welcome publishing OBJ_7 in the Explanatory Memorandum as a priority Stage 2 legislative agenda."
+      "author_response": "Acknowledged: Wollmann (2019) and MacKay & Smith (2014) are unhashed US causal studies whose Australian external validity has not been econometrically tested against Australia's 2026 Part IVA and Part VII regimes, and BP4 2025-26 estimated actuals ($456.992m ACCC, $1.684m NCC) provide important baseline context. We refined the Wollmann wording and welcome publishing OBJ_7 in full in the EM."
+    },
+    {
+      "id": "OBJ_8",
+      "author_action": "deferred",
+      "author_response": "Acknowledged as a high-leverage Stage 2 agenda: Unfair Trading Practices Act 2026 (C2026A00064), surgical pruning of Part IVBA designation/arbitration divisions, Part IVA Phase 2/public-benefit fees and Part 6 disallowance, Part X liner shipping cartel immunity, and Gas Market Code s 32(ga) are materially larger reforms outside this narrow conditional Bill. We welcome publishing OBJ_8 in full in the EM as priority follow-on work."
     }
   ]
 }

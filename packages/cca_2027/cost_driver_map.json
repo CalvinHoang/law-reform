@@ -1,80 +1,47 @@
 {
-  "act": "Competition and Consumer Act 2010 (Cth) (Compilation No. 168, C2026C00486, Vols 1-2: Parts I-IX)",
-  "as_of_date": "2026-12-25",
-  "annual_spend": {
-    "label": "ACCC 2026-27 Total Agency Resourcing (post-AER separation)",
-    "source_id": "budget_2026_27_bp4_tables",
-    "line": 4590,
-    "quoted_figure": "358,271",
-    "scale": 1e-6,
-    "value_b": 0.358271
-  },
-  "drivers": [
+  "package": "cca_2027",
+  "law_kind": "regulatory",
+  "economic_constraints": [
     {
-      "driver": "Part IVA mandatory merger notification waiver and Phase 1 filing fees (ss 51ABA-51ABZZT & F2025L00753)",
+      "constraint": "Mandatory suspensory pre-merger notification over-capture on non-overlapping acquisitions (Part IVA)",
+      "affected_population_or_market": "Australian corporate acquirers, venture/PE investors, commercial property and M&A markets",
+      "mechanism": "Broad monetary thresholds in Part IVA and F2025L00753 force non-overlapping deals with zero horizontal market-power risk to pay $8,300+ statutory waiver fees plus unmeasured private legal/economic compliance costs and deal-completion delays.",
       "figure": {
         "source_id": "f2025l00753_es",
         "line": 652,
         "quoted_figure": "8,300",
-        "scale": 1e-9,
-        "value_b": 0.0000083
-      },
-      "lever_relevance": "red_tape"
+        "scale": 1e-09,
+        "value_b": 8.3e-06
+      }
     },
     {
-      "driver": "Part IVA Phase 1 acquisition notification fee per filing (F2025L00753 s 7-50(1) item 2)",
-      "figure": {
-        "source_id": "f2025l00753_es",
-        "line": 653,
-        "quoted_figure": "56,800",
-        "scale": 1e-9,
-        "value_b": 0.0000568
-      },
-      "lever_relevance": "red_tape"
+      "constraint": "Statutory wholesale gas price-cap authority and sovereign-risk overhang (Part IVBB s 53T(2))",
+      "affected_population_or_market": "East-coast upstream gas producers, commercial gas contracting, and industrial gas users",
+      "mechanism": "Executive regulation-making power to set fixed or maximum wholesale gas prices compresses long-term contracting flexibility and raises sovereign-risk premia on upstream gas CAPEX despite the transition to the 2026 Domestic Gas Reservation Scheme."
     },
     {
-      "driver": "ACCC departmental appropriation enforcing Parts IV, IVA, IVB, IVBA, IVBB, IVD, IVF, VIIA",
-      "figure": {
-        "source_id": "budget_2026_27_bp4_tables",
-        "line": 4590,
-        "quoted_figure": "358,271",
-        "scale": 1e-6,
-        "value_b": 0.358271
-      },
-      "lever_relevance": "delivery_model"
+      "constraint": "State-authorised statutory monopolies and employment non-compete carve-outs (Part IV ss 51(1), 51(2)(b))",
+      "affected_population_or_market": "Domestic regulated service markets and Australian labour mobility across industries",
+      "mechanism": "Broad statutory exemptions shield state-legislated licensing restrictions and employment restraint-of-trade clauses from Part IV competition scrutiny, suppressing entry, wage growth, and labour reallocation."
     },
     {
-      "driver": "Part IIA / Part IIIA National Competition Council bottleneck access administration",
-      "figure": {
-        "source_id": "budget_2026_27_bp4_tables",
-        "line": 4764,
-        "quoted_figure": "3,254",
-        "scale": 1e-6,
-        "value_b": 0.003254
-      },
-      "lever_relevance": "eligibility_boundary"
+      "constraint": "Spent historical carbon-tax price-exploitation provisions remaining on the statute book (Part V ss 60AA, 60B, 60C-60K)",
+      "affected_population_or_market": "Australian energy suppliers, legal advisers, and Federal Court enforcement provisions in Part VI",
+      "mechanism": "Dead 2014 carbon-tax repeal prohibitions and substantiation offences add statutory clutter and obsolete Part VI penalty cross-references without protecting any active market."
     }
   ],
   "booked_measures": [
     {
       "source_id": "budget_2026_27_bp4_tables",
       "line": 4590,
-      "description": "ACCC 2026-27 total agency resourcing ($358.271m post-AER separation on 1 July 2026)."
+      "description": "2026-27 Budget Paper No. 4 baseline ACCC agency resourcing of $358.271m (post-AER separation; operating budget context only, not a proxy for regulatory significance)."
     },
     {
       "source_id": "budget_2026_27_bp4_tables",
       "line": 4764,
-      "description": "NCC 2026-27 total agency resourcing ($3.254m)."
-    },
-    {
-      "source_id": "f2025l00753_es",
-      "line": 652,
-      "description": "Mandatory Part IVA merger notification regime and F2025L00753 statutory fee schedule ($8,300 waiver; $56,800 Phase 1)."
-    },
-    {
-      "source_id": "cca_amend_gas_2026",
-      "line": 1,
-      "description": "Domestic Gas Reservation (Consequential Amendments) Act 2026 (C2026A00121, assented 2 Dec 2026)."
+      "description": "2026-27 Budget Paper No. 4 baseline National Competition Council resourcing of $3.254m supporting Part IIIA."
     }
-  ]
+  ],
+  "levers": {},
+  "ambition_note": "Schedule 1 and Schedule 3 directly reform structural eligibility boundaries (s 51ABRC safe harbour) and wholesale price-setting authority (s 53T(2) express prohibition). Larger economy-wide levers inside CCA Vols 1-2—specifically Part IV s 51(1) state-authorised statutory exemptions and s 51(2)(b) employment non-compete carve-outs—require State/Territory Competition Principles Agreement consent or Fair Work Act coordination and are documented as Stage 2 priorities."
 }

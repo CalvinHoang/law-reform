@@ -69,7 +69,15 @@ def _write_split_critic(pkg: Path, packet_sha: str, *, unresolved_id: str | None
         for o in objs
     ]
     (pkg / "critic_objections.json").write_text(
-        json.dumps({"critic_blind_to_author_argument": True, "packet_sha256": packet_sha, "objections": objs}, indent=2),
+        json.dumps(
+            {
+                "critic_blind_to_author_argument": True,
+                "packet_sha256": packet_sha,
+                "independent_ranking": {"core": ["narrow", "repeal", "keep"]},
+                "objections": objs,
+            },
+            indent=2,
+        ),
         encoding="utf-8",
     )
     (pkg / "author_responses.json").write_text(json.dumps({"responses": resps}, indent=2), encoding="utf-8")
@@ -131,3 +139,35 @@ def test_critic_gate_catches_stale_hash_and_crit10_substring_trick(tmp_path: Pat
     (pkg2 / "explanatory_memorandum.md").write_text("# EM\nSee CRIT-1.\n", encoding="utf-8")
     errs_partial = check_critic_log(pkg2, require=True)
     assert any("must publish full objection" in e for e in errs_partial)
+
+
+def test_critic_packet_invariant_to_author_selection_and_requires_independent_ranking(tmp_path: Path):
+    """Allowlist invariance: flipping author selection leaves blind packet & SHA-256 byte-for-byte identical."""
+    pkg = tmp_path / "pkg_inv"
+    pkg.mkdir()
+    sha1 = _write_options(pkg, floor_b=0.20)
+    pkt1, _ = build_critic_packet(pkg)
+    raw1 = json.dumps(pkt1)
+    assert "selected_option" not in raw1
+    assert "selection_reason" not in raw1
+    assert "expected_growth_assessment" not in raw1
+    assert '"selected"' not in raw1
+
+    # Mutate author selection and persuasive prose only (no evidence/number change)
+    opt = json.loads((pkg / "options.json").read_text(encoding="utf-8"))
+    opt["parts"][0]["selected_option"] = "keep"
+    opt["parts"][0]["selection_reason"] = "COMPLETELY DIFFERENT AUTHOR REASON"
+    opt["whole_scheme_redesign"]["selected"] = True
+    (pkg / "options.json").write_text(json.dumps(opt, indent=2), encoding="utf-8")
+
+    pkt2, sha2 = build_critic_packet(pkg)
+    assert pkt2 == pkt1
+    assert sha2 == sha1
+
+    # Missing independent_ranking in split critic mode MUST fail Gate 20
+    _write_split_critic(pkg, sha2, unresolved_id=None)
+    co = json.loads((pkg / "critic_objections.json").read_text(encoding="utf-8"))
+    del co["independent_ranking"]
+    (pkg / "critic_objections.json").write_text(json.dumps(co, indent=2), encoding="utf-8")
+    errs = check_critic_log(pkg, require=True)
+    assert any("independent_ranking" in e for e in errs), errs

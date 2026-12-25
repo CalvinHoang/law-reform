@@ -8,6 +8,7 @@
     "cca_2010_vol4",
     "cca_amend_gas_2026",
     "cca_amend_utp_2026",
+    "news_journalism_payments_2026",
     "f2025l00753_es",
     "budget_2026_27_bp4_tables",
     "pc_national_access_regime_2013",
@@ -15,15 +16,13 @@
     "oia_cost_benefit_analysis_2023"
   ],
   "provisions": [
-    {"section": "2B", "volume": "cca_2010_vol1", "action": "omit_consequential", "schedule": "Schedule 2"},
-    {"section": "5", "volume": "cca_2010_vol1", "action": "omit_consequential", "schedule": "Schedule 2"},
     {"section": "6", "volume": "cca_2010_vol1", "action": "omit_consequential", "schedule": "Schedule 2"},
-    {"section": "60A", "volume": "cca_2010_vol2", "action": "omit_consequential", "schedule": "Schedule 2"},
     {"section": "51ABRB", "volume": "cca_2010_vol1", "action": "insert_after", "schedule": "Schedule 1"},
     {"section": "51ABRC", "volume": "cca_2010_vol1", "action": "insert", "schedule": "Schedule 1"},
     {"section": "51ABU", "volume": "cca_2010_vol1", "action": "amend", "schedule": "Schedule 1"},
     {"section": "51ABV", "volume": "cca_2010_vol1", "action": "amend", "schedule": "Schedule 1"},
     {"section": "53T", "volume": "cca_2010_vol1", "action": "repeal_subsection_2", "schedule": "Schedule 3"},
+    {"section": "60A", "volume": "cca_2010_vol2", "action": "omit_consequential", "schedule": "Schedule 2"},
     {"section": "75B", "volume": "cca_2010_vol2", "action": "omit_consequential", "schedule": "Schedule 2"},
     {"section": "76", "volume": "cca_2010_vol2", "action": "omit_consequential", "schedule": "Schedule 2"},
     {"section": "77A", "volume": "cca_2010_vol2", "action": "omit_consequential", "schedule": "Schedule 2"},
@@ -35,101 +34,56 @@
     {"section": "85", "volume": "cca_2010_vol2", "action": "omit_consequential", "schedule": "Schedule 2"},
     {"section": "86C", "volume": "cca_2010_vol2", "action": "omit_consequential", "schedule": "Schedule 2"},
     {"section": "87", "volume": "cca_2010_vol2", "action": "omit_consequential", "schedule": "Schedule 2"},
-    {"section": "155", "volume": "cca_2010_vol3", "action": "omit_consequential", "schedule": "Schedule 2"},
     {"section": "155AAA", "volume": "cca_2010_vol3", "action": "omit_consequential", "schedule": "Schedule 2"}
   ],
+  "external_dependency_audit": {
+    "coverage_status": "verified_dependencies",
+    "searched_corpora": [
+      "sources/manifest.json (all hashed Commonwealth Acts and legislative instruments)",
+      "News Journalism Payments Act 2026 (C2026A00075)",
+      "Domestic Gas Reservation (Consequential Amendments) Act 2026 (C2026A00121)",
+      "Competition and Consumer Amendment (Unfair Trading Practices) Act 2026 (C2026A00064)"
+    ],
+    "dependencies": [
+      {
+        "source_id": "news_journalism_payments_2026",
+        "register_id": "C2026A00075",
+        "provision": "s 7 (Eligible corporation), s 4 (definitions), s 27 (citing CCA Part IVBA, ss 52A, 52G, 52J)",
+        "disposition": "explicitly_not_repealed",
+        "reason": "Cross-Act dependency verification confirmed that section 7 of the News Journalism Payments Act 2026 requires registration under CCA s 52G (Part IVBA) and relies on s 52A definitions; Part IVBA is therefore preserved intact and excluded from Schedule 2."
+      },
+      {
+        "source_id": "cca_amend_gas_2026",
+        "register_id": "C2026A00121",
+        "provision": "Part IVBB ss 53WA, 53WB (AER Domestic Gas Reservation baseline powers)",
+        "disposition": "preserved_provision",
+        "reason": "Schedule 3 repeals only s 53T(2) wholesale price-cap authority with an express saving for ss 53WA and 53WB so the Domestic Gas Reservation Act 2026 operates without collision."
+      }
+    ]
+  },
   "reference_exceptions": [
-    {
-      "target": "Part IVBA",
-      "path": "cca_2010_vol4:Schedule 2/Part 9/s 310",
-      "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."
-    },
-    {
-      "target": "60AA",
-      "path": "cca_2010_vol4:Schedule 2/Part 9/s 310",
-      "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."
-    },
-    {
-      "target": "60B",
-      "path": "cca_2010_vol4:Schedule 2/Part 9/s 310",
-      "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."
-    },
-    {
-      "target": "60C",
-      "path": "cca_2010_vol4:Schedule 2/Part 9/s 310",
-      "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."
-    },
-    {
-      "target": "60CA",
-      "path": "cca_2010_vol4:Schedule 2/Part 9/s 310",
-      "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."
-    },
-    {
-      "target": "60D",
-      "path": "cca_2010_vol4:Schedule 2/Part 9/s 310",
-      "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."
-    },
-    {
-      "target": "60E",
-      "path": "cca_2010_vol4:Schedule 2/Part 9/s 310",
-      "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."
-    },
-    {
-      "target": "60F",
-      "path": "cca_2010_vol4:Schedule 2/Part 9/s 310",
-      "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."
-    },
-    {
-      "target": "60FA",
-      "path": "cca_2010_vol4:Schedule 2/Part 9/s 310",
-      "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."
-    },
-    {
-      "target": "60FB",
-      "path": "cca_2010_vol4:Schedule 2/Part 9/s 310",
-      "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."
-    },
-    {
-      "target": "60FC",
-      "path": "cca_2010_vol4:Schedule 2/Part 9/s 310",
-      "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."
-    },
-    {
-      "target": "60FD",
-      "path": "cca_2010_vol4:Schedule 2/Part 9/s 310",
-      "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."
-    },
-    {
-      "target": "60FE",
-      "path": "cca_2010_vol4:Schedule 2/Part 9/s 310",
-      "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."
-    },
-    {
-      "target": "60G",
-      "path": "cca_2010_vol4:Schedule 2/Part 9/s 310",
-      "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."
-    },
-    {
-      "target": "60H",
-      "path": "cca_2010_vol4:Schedule 2/Part 9/s 310",
-      "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."
-    },
-    {
-      "target": "60J",
-      "path": "cca_2010_vol4:Schedule 2/Part 9/s 310",
-      "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."
-    },
-    {
-      "target": "60K",
-      "path": "cca_2010_vol4:Schedule 2/Part 9/s 310",
-      "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."
-    }
+    {"target": "60AA", "path": "cca_2010_vol4:Schedule 2/Part 9/s 310", "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."},
+    {"target": "60B", "path": "cca_2010_vol4:Schedule 2/Part 9/s 310", "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."},
+    {"target": "60C", "path": "cca_2010_vol4:Schedule 2/Part 9/s 310", "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."},
+    {"target": "60CA", "path": "cca_2010_vol4:Schedule 2/Part 9/s 310", "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."},
+    {"target": "60D", "path": "cca_2010_vol4:Schedule 2/Part 9/s 310", "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."},
+    {"target": "60E", "path": "cca_2010_vol4:Schedule 2/Part 9/s 310", "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."},
+    {"target": "60F", "path": "cca_2010_vol4:Schedule 2/Part 9/s 310", "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."},
+    {"target": "60FA", "path": "cca_2010_vol4:Schedule 2/Part 9/s 310", "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."},
+    {"target": "60FB", "path": "cca_2010_vol4:Schedule 2/Part 9/s 310", "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."},
+    {"target": "60FC", "path": "cca_2010_vol4:Schedule 2/Part 9/s 310", "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."},
+    {"target": "60FD", "path": "cca_2010_vol4:Schedule 2/Part 9/s 310", "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."},
+    {"target": "60FE", "path": "cca_2010_vol4:Schedule 2/Part 9/s 310", "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."},
+    {"target": "60G", "path": "cca_2010_vol4:Schedule 2/Part 9/s 310", "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."},
+    {"target": "60H", "path": "cca_2010_vol4:Schedule 2/Part 9/s 310", "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."},
+    {"target": "60J", "path": "cca_2010_vol4:Schedule 2/Part 9/s 310", "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."},
+    {"target": "60K", "path": "cca_2010_vol4:Schedule 2/Part 9/s 310", "reason": "Compilation Endnotes (Amendment History table appended after s 310 in Volume 4) are non-operative historical metadata."}
   ],
   "subordinate_instruments_disclosed": [
     {
       "id": "F2025L00753",
       "name": "Competition and Consumer (Notification of Acquisitions) Determination 2025",
-      "impact": "Consequentially affected by Schedule 1 (new s 51ABRC safe harbour and s 51ABU(4A) prohibition on waiver fees for non-overlapping acquisitions); Treasurer to align Part 2 and s 7-50(1) item 1 prior to commencement."
+      "impact": "Consequentially affected by Schedule 1 (new s 51ABRC safe harbour and s 51ABU(4A) prohibition on waiver fees for qualifying non-overlapping acquisitions); Treasurer to align Part 2 and s 7-50(1) item 1 prior to commencement."
     },
     {
       "id": "F2023L00994",
@@ -139,7 +93,7 @@
     {
       "id": "F1996B01420",
       "name": "Competition and Consumer Regulations 2010",
-      "impact": "Reviewed; no operative Part V or Part IVBA substantive regulations require primary amendment beyond transitional savings in Schedule 4."
+      "impact": "Reviewed; no operative Part V carbon-tax substantive regulations require primary amendment beyond transitional savings in Schedule 4."
     }
   ]
 }

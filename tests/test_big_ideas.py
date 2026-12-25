@@ -43,19 +43,28 @@ def base_map() -> dict:
     }
 
 
-def card(iid: str, lever: str, gni_low=1.0, gni_high=4.0, b_low=10.0, b_high=40.0) -> dict:
-    return {
+def card(iid: str, lever: str, gni_low=1.0, gni_high=4.0, b_low=10.0, b_high=40.0, substantiated: bool = True) -> dict:
+    out = {
         "idea_id": iid,
         "provision": "s 24",
         "mechanism": "A structural change to the program boundary.",
+        "affected_population": "Affected program participants",
+        "potential_scale": "large",
         "rough_gni_sign": "positive",
-        "gni_low_b": gni_low,
-        "gni_high_b": gni_high,
+        "uncertainty_level": "medium",
         "biggest_uncertainty": "Take-up of the alternative",
+        "evidence_needed": "Administrative take-up panel",
         "lever": lever,
-        "budget_low_b": b_low,
-        "budget_high_b": b_high,
     }
+    if substantiated:
+        out["estimate_basis"] = "substantiated"
+        out["gni_low_b"] = gni_low
+        out["gni_high_b"] = gni_high
+        out["budget_low_b"] = b_low
+        out["budget_high_b"] = b_high
+    else:
+        out["estimate_basis"] = "unquantified"
+    return out
 
 
 @pytest.fixture()
@@ -137,14 +146,63 @@ def test_uncovered_lever_fails_unless_reasoned(pkg: Path):
     assert run(pkg)[0] == []
 
 
-def test_card_without_lever_or_budget_range_fails(pkg: Path):
-    c = card("i0", "eligibility_boundary")
-    del c["lever"], c["budget_low_b"]
-    (pkg / "ideas" / "i0.json").write_text(json.dumps(c), encoding="utf-8")
+def test_card_without_lever_fails_and_unquantified_exploratory_card_passes(pkg: Path):
+    # Retired requirement: speculative budget_low_b/gni_low_b are no longer required on unsourced exploration.
+    # Preserved substantive protection: lever coverage is still required, and unquantified cards cannot smuggle numbers.
+    c_no_lever = card("i0", "eligibility_boundary", substantiated=False)
+    del c_no_lever["lever"]
+    (pkg / "ideas" / "i0.json").write_text(json.dumps(c_no_lever), encoding="utf-8")
     rewrite(pkg, "cost_driver_map.json", base_map())
     errs = run(pkg)[0]
     assert any("'i0' has no lever" in e for e in errs)
-    assert any("'i0' needs a rough ten-year Budget range" in e for e in errs)
+
+    c_qual = card("i0", "eligibility_boundary", substantiated=False)
+    (pkg / "ideas" / "i0.json").write_text(json.dumps(c_qual), encoding="utf-8")
+    rewrite(pkg, "cost_driver_map.json", base_map())
+    assert run(pkg)[0] == []
+
+    # Speculative numbers on an unquantified card are rejected
+    c_smuggled = dict(c_qual, gni_low_b=1.0, gni_high_b=5.0)
+    (pkg / "ideas" / "i0.json").write_text(json.dumps(c_smuggled), encoding="utf-8")
+    rewrite(pkg, "cost_driver_map.json", base_map())
+    assert any("must not carry speculative numeric ranges" in e for e in run(pkg)[0])
+
+
+def test_regulatory_law_uses_economic_constraints_not_agency_spend(tmp_path: Path):
+    (tmp_path / "sources" / "extracted").mkdir(parents=True)
+    (tmp_path / "sources" / "extracted" / "pbs.txt").write_text(SOURCE_TEXT, encoding="utf-8")
+    (tmp_path / "sources" / "manifest.json").write_text(
+        json.dumps({"sources": [{"id": "pbs", "title": "PBS", "extracted_path": "sources/extracted/pbs.txt"}]}),
+        encoding="utf-8",
+    )
+    p = tmp_path / "packages" / "reg_demo"
+    (p / "ideas").mkdir(parents=True)
+    for i, lever in enumerate(LEVERS):
+        (p / "ideas" / f"i{i}.json").write_text(json.dumps(card(f"i{i}", lever, substantiated=False)), encoding="utf-8")
+    (p / "gate_log.jsonl").write_text("", encoding="utf-8")
+    reg_map = {
+        "law_kind": "regulatory",
+        "economic_constraints": [
+            {"constraint": "Mandatory pre-merger delay on zero-overlap deals", "affected_population_or_market": "Corporate acquirers", "mechanism": "Delays capital reallocation and consumes legal resources."},
+            {"constraint": "Statutory wholesale price-cap overhang", "affected_population_or_market": "Upstream gas producers", "mechanism": "Increases sovereign risk premia and chills upstream CAPEX."},
+            {"constraint": "State-authorised competition exemptions", "affected_population_or_market": "Regulated domestic markets", "mechanism": "Shields statutory monopolies from entry and price competition."},
+        ],
+        "booked_measures": [{"source_id": "pbs", "line": 6, "description": "Claim growth moderated through new eligibility assessment"}],
+        "levers": {},
+    }
+    rewrite(p, "cost_driver_map.json", reg_map)
+    mechs_structural = [{"id": "m0", "clause_unit": "Schedule 1", "idea_ids": ["i0"], "lever": "eligibility_boundary"}]
+    assert check_ambition(p, mechs_structural, {"per_clause": [{"clause_unit": "Schedule 1", "gni_npv_7pct_central_b": None}]}, root=tmp_path)[0] == []
+
+    # Setting annual_spend on a regulatory law is rejected (no agency-budget proxy)
+    bad_map = dict(reg_map, annual_spend=fig(2, "50,000", 0.001, 50.0))
+    rewrite(p, "cost_driver_map.json", bad_map)
+    assert any("must not set annual_spend" in e for e in check_ambition(p, mechs_structural, {}, root=tmp_path)[0])
+
+    # Red-tape-only mechanisms on a regulatory law require ambition_note
+    rewrite(p, "cost_driver_map.json", reg_map)
+    mechs_rt = [{"id": "m4", "clause_unit": "Schedule 1", "idea_ids": ["i4"], "lever": "red_tape"}]
+    assert any("drafts only red_tape mechanisms" in e for e in check_ambition(p, mechs_rt, {}, root=tmp_path)[0])
 
 
 def test_drop_for_lack_of_evidence_fails(pkg: Path):

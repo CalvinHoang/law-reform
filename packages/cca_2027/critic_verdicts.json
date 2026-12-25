@@ -1,49 +1,55 @@
 {
   "package": "cca_2027",
-  "packet_sha256": "caa10a6ba9f63fd36a66554a496e15562d35a6992be573e32fd9201f00c0532d",
+  "packet_sha256": "98832ff886b73fd79d8ce6b1cce6da75aef8dc44b29e342e0ea3dc4125464826",
   "published_unresolved_ids": [
     "OBJ_1",
     "OBJ_2",
     "OBJ_3",
     "OBJ_5",
     "OBJ_6",
-    "OBJ_7"
+    "OBJ_7",
+    "OBJ_8"
   ],
   "verdicts": [
     {
       "id": "OBJ_1",
       "critic_verdict": "unresolved",
-      "critic_verdict_reason": "The refreshed packet incorporates genuine drafting improvements—the target-overlap test, 20% vertical screen, $250m 3-year cumulative value cap, dedicated anti-avoidance rule, aligned s 51ABU(4A), and ss 51ABV(7)-(9) single 5-day stop-the-clock with knowing/reckless void-ab-initio safeguard—which materially mitigate large killer-acquisition and document-dump risks. However, three core objections still stand: (1) sub-$250m nascent-competitor, conglomerate/ecosystem, and local/regional vertical bottleneck acquisitions remain exposed to self-assessed non-overlap and market-definition broadening (and a knowing/reckless standard is harder to establish than objective inaccuracy); (2) offsetting forgone $8,300 waiver fees within a reduced ACCC envelope ($358.271m) remains relegated to an optional module rather than the base package; and (3) private compliance savings versus residual Type II harm remain unquantified (`identified_floor_npv_7pct_b: null`)."
+      "critic_verdict_reason": "Schedule 1's existing safeguards ($250m 3-year cap, s 51ABRC(4) anti-avoidance, s 51ABQ call-in, 5-day stop-the-clock, knowing/reckless void-ab-initio) bound but do not eliminate self-assessed market-definition gaming, sub-$250m nascent/killer-acquisition and ecosystem-tying Type II risk, or the high post-completion evidentiary bar. The author honestly acknowledges these as live policy trade-offs; the objection stands and must be published in the EM."
     },
     {
       "id": "OBJ_2",
       "critic_verdict": "unresolved",
-      "critic_verdict_reason": "The refreshed packet's express prohibition in s 53T(2) overriding ss 53P and 53ZF closes the direct code price-cap loophole, but does not resolve the remainder of the two-sided design flaw. First, s 53W(2)(j)(iv) compulsory price arbitration and C2026A00121's s 32(ga)(ii) 'fair and reasonable' price assessment remain unaddressed, preserving backdoor price-control sovereign risk. Second, as the author candidly acknowledges, repealing s 53T(2) permanently removes rapid wholesale spot-price shock insurance prior to full 2028 Domestic Gas Reservation operation and during acute pipeline or supply outages."
+      "critic_verdict_reason": "Author explicitly deferred. Because C2026A00121 Schedule 2 Part 2 already repeals the Gas Market Code price-cap divisions from 1 July 2027 while inserting s 32(ga) 'fair and reasonable' price scrutiny alongside the DSO, repealing s 53T(2) is only a narrow primary-statute backstop whose marginal sovereign-risk impact and interaction with s 32(ga)/s 57A(2)(d) remain unquantified. Must be published in the EM."
     },
     {
       "id": "OBJ_3",
       "critic_verdict": "unresolved",
-      "critic_verdict_reason": "While narrowing the Part V repeal to ss 60AA, 60B, and 60C-60K (preserving Division 5 for s 153N) is a sound technical fix, the Part IVBA objection remains unresolved and was deferred for publication in the Explanatory Memorandum. The 2026 News Bargaining Charge Act remains unhashed in `sources/extracted/` and absent from `claims.json` `source_locators`, and the deterrence-equilibrium risk—that repealing Part IVBA eliminates a zero-fiscal-cost bargaining backstop for an explicitly `immaterial` welfare gain—remains untested."
+      "critic_verdict_reason": "Author explicitly deferred. Bundling Part IIIA and s 48/Part VIII per se RPM obscures distinct economic trade-offs, local Australian causal evidence on RPM vs a market-share safe harbour is absent, and NCC's direct budget ($3.254m, up 93% YoY from $1.684m) does not capture private litigation or infrastructure investment-deterrence costs. Must be published in the EM."
     },
     {
       "id": "OBJ_4",
       "critic_verdict": "resolved",
-      "critic_verdict_reason": "The objection attacked `part_iva_mergers:keep`, and the package already rejects `keep` in favour of statutory narrowing (`narrow`) codified in primary legislation rather than relying on a revocable ministerial instrument (F2025L00753). The separate source-fit defect of the unhashed '~67% over-capture' statistic is tracked under OBJ_6."
+      "critic_verdict_reason": "The objection attacked part_iva_mergers:keep (the status quo); the package rejects keep in favour of Schedule 1's primary statutory guardrails (ss 51ABRC, 51ABU(4A), 51ABV(7)-(9)), directly meeting the objection."
     },
     {
       "id": "OBJ_5",
       "critic_verdict": "unresolved",
-      "critic_verdict_reason": "Repeating the 2013 Productivity Commission report and noting that NCC resourcing ($3.254m) is under 1% of ACCC resourcing does not explain the +93.2% single-year NCC budget jump ($1.684m to $3.254m) or audit post-2017 Part IIIA declaration activity, litigation costs, or greenfield infrastructure investment effects. Likewise, retaining per se RPM illegality relies solely on an unhashed US study (MacKay & Smith 2014) without Australian empirical evidence or evaluation of a market-share safe harbour as an alternative to Part VII notification burdens."
+      "critic_verdict_reason": "Adopting narrow resolves the spent 2014 carbon-tax clutter (ss 60AA, 60B, 60C-60K), but the second substantive limb of OBJ_5—retaining Part IVBA's unused ministerial designation, mandatory bargaining, and final-offer arbitration divisions alongside the 2.75% News Media Bargaining Charge when News Journalism Payments Act 2026 s 7 requires only s 52A/52G registration—was explicitly deferred to Stage 2. Because that limb remains unmet, OBJ_5 stays unresolved and must be published in the EM."
     },
     {
       "id": "OBJ_6",
       "critic_verdict": "unresolved",
-      "critic_verdict_reason": "Author deferred. While withholding fabricated GNI/GDP/productivity numbers (`conditional_legislative_package`) and refining the Wollmann (2019) phrasing are methodologically sound, the core source-fit and asymmetric-evidence objections still stand in the refreshed packet: the '~67% over-captured waiver applications' figure driving the Part IVA diagnosis remains unhashed, and unhashed foreign studies (Wollmann 2019; MacKay & Smith 2014) continue to function as decisive vetoes (`unresolved_adverse_type2`) without external-validity testing against Australian pre-2026 merger institutions or Part VII RPM notifications."
+      "critic_verdict_reason": "Author explicitly deferred. The ~67% Year-1 waiver over-capture figure remains unverified by any hashed primary source, and identified_floor_npv_7pct_b remains null across all parts without a filing-volume and compliance-cost materiality check (a symbolic switching inequality does not supply empirical volume or cost bounds). Must be published in the EM."
     },
     {
       "id": "OBJ_7",
       "critic_verdict": "unresolved",
-      "critic_verdict_reason": "Author deferred and welcomed publication as a priority Stage 2 agenda. While State sovereignty (s 51(1)) and Fair Work Act interaction (s 51(2)(b)) explain deferral of those two levers, they remain materially larger productivity reforms inside the CCA; moreover, with all 4 CCA volumes now hashed, the response still does not address why squarely Commonwealth-controlled Part IVB mandatory industry codes and Part IVD Consumer Data Right were omitted entirely from `options.json`."
+      "critic_verdict_reason": "Author explicitly deferred. Wollmann (2019) and MacKay & Smith (2014) remain unhashed US studies without econometric validation against Australia's 2026 Part IVA and Part VII regimes, and BP4 2025-26 estimated actuals ($456.992m ACCC, $1.684m NCC) remain essential context for interpreting the agency baselines. Must be published in the EM."
+    },
+    {
+      "id": "OBJ_8",
+      "critic_verdict": "unresolved",
+      "critic_verdict_reason": "Author explicitly deferred all five higher-leverage CCA reforms (Unfair Trading Practices Act 2026 C2026A00064, surgical pruning of Part IVBA designation/arbitration divisions, Part IVA Phase 2/public-benefit fees and Part 6 disallowance, Part X liner shipping cartel immunity, and Gas Market Code s 32(ga)) to Stage 2. Must be published in the EM so Parliament sees the narrow scope of this Bill."
     }
   ]
 }
