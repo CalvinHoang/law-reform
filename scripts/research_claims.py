@@ -107,6 +107,54 @@ FORECAST_RE = re.compile(
     r"\b(?:forecast|forecasts|forecasted|project|projects|projected|predict|predicts|predicted|expect|expects|expected\s+gain)\b",
     re.I,
 )
+UNQUALIFIED_CONSTITUTIONAL_RE = re.compile(
+    r"\b(?:constitutionally\s+valid|guaranteed\s+valid|no\s+constitutional\s+risk|constitutionally\s+certain)\b",
+    re.I,
+)
+
+
+def check_constitutional_claims(record: dict) -> list[str]:
+    """
+    R10: Reject unsupported claims of constitutional validity (failure-injection #22).
+    Any unqualified constitutional-validity assertion requires documented primary_authority,
+    strongest_challenge, and residual_uncertainty.
+    """
+    errs: list[str] = []
+    if not isinstance(record, dict):
+        return [f"{GATE} constitutional record must be a dict"]
+    text = str(record.get("assessment") or record.get("summary") or "")
+    if UNQUALIFIED_CONSTITUTIONAL_RE.search(text):
+        has_auth = bool(record.get("primary_authority"))
+        has_chal = isinstance(record.get("strongest_challenge"), str) and len(record["strongest_challenge"].strip()) >= 15
+        has_unc = isinstance(record.get("residual_uncertainty"), str) and len(record["residual_uncertainty"].strip()) >= 15
+        if not (has_auth and has_chal and has_unc):
+            errs.append(
+                f"{GATE} unsupported claim of constitutional validity: must document primary_authority, "
+                "strongest_challenge (>= 15 chars), and residual_uncertainty (>= 15 chars)"
+            )
+    return errs
+
+
+def check_review_independence(review_meta: dict) -> list[str]:
+    """
+    R13: Reject author self-review represented as independent review (failure-injection #21).
+    """
+    errs: list[str] = []
+    if not isinstance(review_meta, dict):
+        return [f"{GATE} review metadata must be a dict"]
+    claims_indep = bool(review_meta.get("independent_review")) or review_meta.get("reviewer_independence") == "independent_zero_history"
+    is_self = bool(review_meta.get("is_self_check")) or review_meta.get("reviewer_independence") == "author_self_check"
+    same_actor = (
+        bool(review_meta.get("author_id"))
+        and bool(review_meta.get("reviewer_id"))
+        and str(review_meta["author_id"]).strip().lower() == str(review_meta["reviewer_id"]).strip().lower()
+    )
+    if claims_indep and (is_self or same_actor):
+        errs.append(
+            f"{GATE} author self-review cannot be represented as independent_review "
+            "(mark is_self_check=true and independent_review=false)"
+        )
+    return errs
 
 GATE = "[Gate 22: research claims]"
 

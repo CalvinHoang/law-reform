@@ -90,18 +90,6 @@ No schedule is contingent on intergovernmental agreement, so no intergovernmenta
 
 ## Notes on clauses
 
-**Section 1 — Short title**
-
-Gives the Act its short title, so it can be cited as the Migration Amendment Act once enacted.
-
-**Section 2 — Commencement**
-
-The Act commences on 1 July 2027, the start of a financial year, because grant caps, the payroll match and the parent contribution are administered by financial year. A later Royal Assent moves commencement to the start of the next financial year rather than part-way through a year, and no saving is costed before commencement.
-
-**Section 3 — Schedules**
-
-Gives the Schedules effect: each Schedule item amends the Migration Act or Regulations as it states.
-
 ### Schedule 1 — Top-Tier Labour Market Testing Exemption & Automated STP Verification
 
 *Modelled effect (leave one out):* ten-year Budget -$0.27B; GNI present value +$0.398B. *Who loses:* Migration agents and LMT recruitment intermediaries.
@@ -280,7 +268,7 @@ Each matter below was detected in the Bill text by `scripts/legal/scrutiny_catal
 
 ### Review of decisions
 
-*Senate standing order 24(1)(a)(iii): rights, liberties or obligations unduly dependent on non-reviewable decisions.* Detected in: Schedule 2, Schedule 3.
+*Senate standing order 24(1)(a)(iii): rights, liberties or obligations unduly dependent on non-reviewable decisions.* Detected in: Schedule 3.
 
 - *Schedule 2:* A visa refused because the contribution is unpaid is refused under the existing criteria, so the existing review pathway applies unchanged; the Bill adds no new non-reviewable decision.
 - *Schedule 3:* When the formula cap is reached, section 86 stops further grants in the year and sections 88 and 89 provide that this is neither a refusal nor a failure to decide. There is therefore no individual decision to review; the applicant's application stays on hand for the next year.
@@ -308,7 +296,6 @@ Each matter below was detected in the Bill text by `scripts/legal/scrutiny_catal
 
 | Unit | Decision | Review | Justification |
 |---|---|---|---|
-| Bill sections | No new or changed decision | — | The short title, commencement and Schedules provisions create no power and no decision about any person; commencement is fixed by date, not by Proclamation or ministerial choice. |
 | Schedule 1 | Approval of a top-tier nomination without labour market testing | Merits review | A refusal to approve a nomination remains a reviewable migration decision under Part 5 to the same extent as now; the item removes an evidentiary step, not a review right. |
 | Schedule 2 | Refusal of a contributory parent visa for non-payment of the contribution | Merits review | Refusal for failing a criterion is reviewed on the same basis as any other refusal of that visa; non-payment is an objective fact, so review will rarely change the outcome but remains available. |
 | Schedule 3 | Application of the formula cap to a non-skilled temporary visa application | No review | There is no individual decision: once the published cap is reached, section 86 bars further grants for the year, and sections 88 and 89 keep the application on hand without refusal. The applicant loses only time, not the application, and the cap itself is computed from published data anyone can check, so merits review would have nothing to correct. |

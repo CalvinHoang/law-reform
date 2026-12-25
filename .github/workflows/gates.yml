@@ -73,8 +73,8 @@ jobs:
       - name: Verify Run 3 step reports and anti-bypass analysis
         run: python scripts/check_run_reports.py
 
-      - name: Run package gate on every non-legacy package (Gates 1-17, results freshness + single writer)
-        run: python scripts/check_package.py --all
+      - name: Run strict package gate on every non-legacy package (Gates 1-21, OPC Bill/EM, freshness + single writer)
+        run: python scripts/check_package.py --all --strict
 
       - name: Reproduce archived CCA scenario without publishing it
         run: python research/competition_cca/model.py --check
