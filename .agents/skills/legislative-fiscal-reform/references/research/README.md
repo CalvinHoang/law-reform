@@ -7,7 +7,7 @@
 | After Stage 1 | Copy [the research record](record.md) to `packages/<x>/research.md` for a viable package. Fix the question and search plan before selecting estimates. | Dated plan and amendments |
 | Stage 2 | Apply [the evidence rules](evidence.md) to every material link. Use [the methods guide](methods.md) to choose a method. | Study register, rejected evidence, claim decisions and option comparison |
 | Before drafting | Use the existing [blind critic](../blind_critic.md) and generated packet. Keep this record and author judgments outside the blind review. | Existing critic files and author responses |
-| Stages 3–6.5 | Reconcile the final legal text and model. Run [the replication review](review.md) on final files as a separate check. | Findings and corrections in the record |
+| Stages 3–6.5 | Reconcile the final legal text and model. In Pass A, run [the replication review](review.md) alongside the five structural checks. | Findings and corrections in the record |
 | Stage 7 | Hand over the record, decision, uncertainties, reversal conditions and outstanding research. | Explicit status for each result |
 
 See [the migration audit](example.md) for a worked case and [the engineering brief](implementation.md) for the next software changes. Keep these out of isolated exploration.

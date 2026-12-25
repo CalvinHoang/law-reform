@@ -184,7 +184,7 @@ A traceable source is not the same as a credible one; the workflow grades the ev
 | D | Grey literature, consultancy or advocacy | Industry submissions claiming savings or costs |
 
 - **Where grades apply:** every sourced input above 10% of the headline’s uncertainty. Each grade records its basis: the study design, quoted from the source.
-- **What grades do:** flag only. They never change a number; they show which material inputs rest on weak evidence and where research effort should go.
+- **What grades do:** `evidence_grade` describes input sources. In `core/blocks/discount.py`, grade D forces the sign label to `sign unknown` without changing the numerical estimate. Record [claim evidence](research/evidence.md) separately as `evidence_class`.
 - **Several studies:** the range comes from their spread; the central value is justified on method, recency and relevance, not by averaging one paper’s alternative calibrations.
 - **Context of a quote:** the quote must be the authors’ own estimate, not a figure they cite from another study. The 24c MEB once used was KPMG’s estimate cited inside a Treasury paper, not the Treasury authors’ own.
 - **Transferability:** results from other countries or programs carry a note on why they should, or may not, apply here.

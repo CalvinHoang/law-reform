@@ -8,13 +8,13 @@ This is a proposed development sequence. The Markdown record works today. The ma
 
 ### 1. Represent missing evidence honestly
 
-Inspect `schemas/options.schema.json`, `scripts/engine_gates.py` (18–20), `scripts/evaluate_options.py`, `scripts/check_package.py` and both renderers. Design a versioned claim record joining provision, option, baseline, outcome, units, horizon, source locators, evidence class, permitted result, limitations, reversal test and reviewer decision. Keep evidence class distinct from result type.
+Inspect `schemas/options.schema.json`, `scripts/engine_gates.py` (18–20), `scripts/evaluate_options.py`, `scripts/check_package.py` and both renderers. Design a versioned claim record joining provision, option, baseline, outcome, units, horizon, source locators, evidence class, permitted result, limitations, reversal test and reviewer decision. Use the six [evidence class](evidence.md) strings as the closed `evidence_class` enum. Reject letter codes here. Preserve the existing A–D `evidence_grade` for inputs and keep result type separate.
 
 Allow measured components, causal estimates, conditional models, thresholds and qualitative findings. For each define required and forbidden fields. Distinguish a proven zero from unknown, immaterial and unavailable. Require reasons and a next test for missing effects. Do not let missing values enter sums, ranks, percentiles or default displays as zero. Preserve a partial subtotal with a scope label. A complete research assessment and verified legislative package must have distinct statuses.
 
 ### 2. Establish lineage and challenge
 
-Trace actual dependencies through `core/data_entry.py`, transformations, recipes and option calculations. Compare recorded dependencies to observed ones. Test branches, policy values, conversions and hidden denominators. Require explicit review of unsupported transformations that software cannot inspect. A hash or automated classifier cannot certify identification.
+Declare upstream input IDs on claims and derived values. Walk the nested provenance already emitted by `derive()` in `core/data_entry.py`. Resolve leaf IDs and compare their union for each option’s identified component with `inputs_used`. Flag unknown IDs, cycles and mismatches. Retain `core/blocks/recipe_rule.py` for arithmetic restrictions. Avoid runtime taint tracking and general Python dataflow analysis. Review custom code and omissions from both declarations manually. A hash or automated classifier cannot certify identification.
 
 Keep selection prose out of `scripts/critic_packet.py`. If adding neutral empirical extracts, include their content in the digest and test stale verdict rejection. Retain separate critic and author ownership. Recheck disclosures in the memorandum and citizen site.
 
@@ -24,7 +24,7 @@ Keep selection prose out of `scripts/critic_packet.py`. If adding neutral empiri
 |---|---|
 | No credible quantitative effect for any option | Research report succeeds with explicit gaps. No synthetic floor or forced numeric winner |
 | Verified zero incremental fee versus unknown uptake | Preserve zero for the fee change and unknown for uptake |
-| Official exposure count × unsupported response omitted from declared inputs | Reject the downstream central claim and preserve the count |
+| Unsupported response present in derived provenance but omitted from `inputs_used` | Reject the downstream central claim and preserve the count |
 | Unsupported adverse effect excluded from a sourced subtotal | Reject lower-bound wording. Keep the subtotal labelled partial |
 | Valid foreign study applied to a different treatment | Require transfer review or downgrade to a scenario |
 | Budget transfer counted as output, or duplicated clause benefit | Require reconciliation before publishing the affected total |
@@ -34,6 +34,14 @@ Keep selection prose out of `scripts/critic_packet.py`. If adding neutral empiri
 
 ### 4. Demonstrate readiness
 
-Restore coverage lost in the Bill test rewrite, run strict package checks in CI and report any existing failures separately. Test one data-rich mechanism and one evidence-poor mechanism in the same package, then a different regime. Use [the historical review](review.md) before claiming predictive accuracy. Retain negative findings.
+In `tests/test_bill_checks.py`, compare [the five earlier tests](https://github.com/CalvinHoang/law-reform/blob/a6fc418/tests/test_bill_checks.py) with [the rewrite](https://github.com/CalvinHoang/law-reform/commit/3fb07f1). Preserve the new tests and restore missing assertions against the current API.
+
+- Repealing Chapter 4 Part 2 leaves Chapter 3 Part 2 intact.
+- Reject an omit found only outside s 50A and catch a surviving cross-volume reference in s 80 to s 51ABZZU. Check the rendered Part IVA repeal.
+- Detect missing disclosures for F2025L00753 and the s 172 general-power code F2019L01610.
+- Fail if no DOCX Act volumes load.
+- On the original real CCA fixture, check both volumes against their contents tables, expand Part IVA to at least 60 sections including s 51ABZZU and detect at least 10 surviving references. Revalidate counts if the compilation changes.
+
+Run strict package checks in CI and report any existing failures separately. Test one data-rich mechanism and one evidence-poor mechanism in the same package, then a different regime. Use [the historical review](review.md) before claiming predictive accuracy. Retain negative findings.
 
 Run the repository's pytest suite, strict package checks, source verification, explorer isolation and site build. Inspect generated pages for misleading fallbacks. Record exact commands, skipped checks and reproducibility limits. Avoid new aggregate scores. The success criterion is whether a reader can trace and challenge each published claim.

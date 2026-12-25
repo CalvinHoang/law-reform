@@ -1,6 +1,6 @@
 # Final economic replication and challenge
 
-Use after the pre-drafting blind critic. This reviewer sees the final record, legislation, data, model and outputs. Identify any prior involvement. Label a self-check as such. Do not represent it as independent replication.
+Use during Stage 6.5 Pass A alongside its five structural checks. This reviewer sees the final record, legislation, data, model and outputs. Identify any prior involvement. Label a self-check as such. Do not represent it as independent replication.
 
 ## Reviewer assignment
 

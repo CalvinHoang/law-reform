@@ -180,6 +180,8 @@ Follow [the economic research guide](./references/research/README.md) after open
 ### Stage 6.5 — Mandatory Dual Blind Zero-History Adversarial Review *(Hard Stop)*
 Spawn **two fresh, zero-history reviewers** (or two explicit, separate passes) given **ONLY the final files on disk**:
 - **Pass A — Economic & Structural Auditor (`MUST-FIX` hard stop):**
+  Run [the final economic review](./references/research/review.md) and all five checks below in this single pass. Record which checks were independent and which were self-checks.
+
   1. **Impossible physical or construction lead times** (e.g., booking Year-1 output from multi-year infrastructure/nuclear buildout without a lead-time ramp).
   2. **Omitted first-order statutory or tax-system interactions** (e.g., ignoring Australian dividend imputation / franking-credit clawback on corporate rate cuts).
   3. **Cross-package base double-counting** (e.g., applying a sector wedge to an industry GVA base that overlaps another active package without deducting the overlap).
@@ -188,8 +190,6 @@ Spawn **two fresh, zero-history reviewers** (or two explicit, separate passes) g
 - **Pass B — Four-Persona Legal & Market Stress Tester (`MUST-FIX` hard stop on `bill.md`):**
   Test the actual statutory text of `bill.md` as: (1) an **affected citizen**, (2) a **gaming firm / litigant**, (3) a **Federal Court / tribunal**, and (4) **Senate scrutiny counsel**. Flag every Day-1 operational loophole (e.g., unrepealed lawfare standing, trapped startup tax losses, contract-transition litigation, missing cap-clearing/fiduciary rules, visa employer lock-in, or outline-only prose masquerading as OPC text) as **`MUST-FIX`**.
 - **Rule:** Never downgrade a structural or Day-1 legal loophole to `SHOULD-NOTE`. Every `MUST-FIX` item must be fixed in code/Bill/EM and re-verified (`check_package.py --strict` + `model.py --check`) before the run is marked complete.
-
-Complete [the final economic review](./references/research/review.md) on the final files. Record which checks were independent and which were self-checks.
 
 ### Stage 7 — Honest Institutional Handoff Ledger
 Distinguish what is complete and locally checked from external institutional sign-offs required before a live floor vote (PBO/Scheme Actuary microsimulation, dynamic CGE, AGS constitutional clearance, intergovernmental State/Territory consent).

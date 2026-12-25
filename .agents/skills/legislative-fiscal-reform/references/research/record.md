@@ -27,7 +27,7 @@ Copy once per investigation. Replace brackets, duplicate rows as needed and stat
 - Option, provision, mechanism ID and affected population — […]
 - Legal obligation → implementation → behaviour → resource change → outcome — [link component claim IDs]
 - Input names, transformations, formula, denominator, time and output key — […]
-- Evidence IDs, class per use and identification assumptions — […]
+- Evidence IDs, `evidence_class` per use and identification assumptions — […]
 - Australian transfer comparison, rejected parameters and reasons — […]
 - Strongest rival explanation, missing harm and missing upside — […]
 - Permitted result type, exact publishable wording and prohibited inference — […]
@@ -45,11 +45,22 @@ Copy once per investigation. Replace brackets, duplicate rows as needed and stat
 
 ## Outcome coverage
 
-For each option give each outcome a row. Cover budget, real GDP, GDP per capita, output per hour, multifactor productivity, GNI per capita, incumbent income, persistent growth, welfare and distribution. Use “unresolved” or “immaterial” with reasons where necessary.
+Use claim IDs in cells. Each claim supplies units, horizon, result type and model path or gap. Reuse an ID for a shared conclusion. Define shared unresolved or immaterial reasons once below. Never use a blank or zero for missing evidence.
 
-| Option / metric | Claim IDs | Result type and model path or gap | Horizon and units | What changes the conclusion? |
-|---|---|---|---|---|
-| […] | […] | […] | […] | […] |
+| Metric | Keep | Narrow | Repeal | Redesign | Administrative |
+|---|---|---|---|---|---|
+| Budget | […] | […] | […] | […] | […] |
+| Real GDP level | […] | […] | […] | […] | […] |
+| GDP per capita | […] | […] | […] | […] | […] |
+| Output per hour | […] | […] | […] | […] | […] |
+| Multifactor productivity | […] | […] | […] | […] | […] |
+| GNI per capita | […] | […] | […] | […] | […] |
+| Incumbent income | […] | […] | […] | […] | […] |
+| Persistent growth | […] | […] | […] | […] | […] |
+| Welfare | […] | […] | […] | […] | […] |
+| Distribution | […] | […] | […] | […] | […] |
+
+Shared reasons — [ID, affected cells, reason and next evidence needed]
 
 ## Decision and independent checks
 

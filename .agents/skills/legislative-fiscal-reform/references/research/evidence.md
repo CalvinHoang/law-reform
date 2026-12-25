@@ -16,16 +16,16 @@ Check original pages, tables, columns, samples, units, uncertainty and identifyi
 
 ## Classify evidence for each use
 
-These internal labels describe different jobs. Never average them into a score.
+Use `evidence_class` for the support behind each claim in context. Keep [input grades](../theory_reference.md) in `evidence_grade` (A–D). A source can establish a measured count while leaving a causal response unsupported. Never convert between fields or average them into a score.
 
-| Class | Support | Maximum use after review |
+| `evidence_class` | Support | Maximum use after review |
 |---|---|---|
-| A | Verified count, price, legal rate or identity | Baseline or mechanical component at explicit quantities |
-| B | Credible local causal design | Effect for supported population, margin and period |
-| C | Causal evidence transferred across settings | Conditional estimate with justified transfer |
-| D | Calibrated or estimated structural relationship | Conditional model with independent validation and explicit restrictions |
-| E | Descriptive association, analogy or theory | Mechanism, or direction if competing channels permit |
-| F | Unsupported judgment | Unknown in a threshold or research question |
+| `measured` | Verified count, price, legal rate or identity | Baseline or mechanical component at explicit quantities |
+| `local_causal` | Credible local causal design | Effect for supported population, margin and period |
+| `transferred_causal` | Causal evidence transferred across settings | Conditional estimate with justified transfer |
+| `structural` | Calibrated or estimated structural relationship | Conditional model with independent validation and explicit restrictions |
+| `descriptive` | Descriptive association, analogy or theory | Mechanism, or direction if competing channels permit |
+| `unsupported` | Unsupported judgment | Unknown in a threshold or research question |
 
 A legislated price is a policy choice. Its actuarial adequacy, collection, demand response and incremental receipts are separate claims. A convention supplies no behavioural evidence.
 
