@@ -624,6 +624,18 @@ def discover_packages(root: Path = ROOT) -> list[dict[str, Any]]:
                 return None if is_conditional else 0.0
             return float(v)
 
+        pmeta = res.get("portfolio_meta") if isinstance(res.get("portfolio_meta"), dict) else {}
+        touched_provs: list[str] = []
+        if clause_map_path.exists():
+            try:
+                cm = json.loads(clause_map_path.read_text(encoding="utf-8"))
+                statute_key = str(res.get("statute", p.name))
+                for sec in cm.get("provisions", []):
+                    if sec.get("section") is not None:
+                        touched_provs.append(f"{statute_key}:s {sec['section']}")
+            except Exception:
+                pass
+
         records.append(
             {
                 "id": p.name,
@@ -631,6 +643,17 @@ def discover_packages(root: Path = ROOT) -> list[dict[str, Any]]:
                 "statute": res.get("statute", p.name),
                 "package_mode": res.get("package_mode", "quantified_legislative_package"),
                 "is_conditional": is_conditional,
+                "portfolio_entry": {
+                    "id": p.name,
+                    "gni_npv7_b": _opt_float(econ_central, "npv_real_7pct_b"),
+                    "exposed_sectors": pmeta.get("exposed_sectors") or [p.name],
+                    "populations": pmeta.get("populations") or [],
+                    "touched_provisions": pmeta.get("touched_provisions") or touched_provs,
+                    "counterfactual": pmeta.get("counterfactual") or "",
+                    "price_basis": pmeta.get("price_basis") or "",
+                    "horizon": pmeta.get("horizon") or "",
+                    "reconciled_with": pmeta.get("reconciled_with") or [],
+                },
                 "layer_1": res.get("layer_1_summary", {}),
                 "fiscal_10yr_b": _opt_float(budget_central, "ten_year_net_nom_b"),
                 "gni_npv7_b": _opt_float(econ_central, "npv_real_7pct_b"),
@@ -703,13 +726,64 @@ def _page_shell(*, title: str, rel_root: str, body_html: str, extra_js: str = ""
 
 
 def render_index(records: list[dict[str, Any]]) -> str:
+    from scripts.portfolio_reconcile import reconcile_portfolio
+
     quant_records = [r for r in records if not r.get("is_conditional") and r["gni_npv7_b"] is not None]
-    tot_fiscal = sum(r["fiscal_10yr_b"] for r in quant_records if r["fiscal_10yr_b"] is not None)
-    tot_gni = sum(r["gni_npv7_b"] for r in quant_records if r["gni_npv7_b"] is not None)
-    tot_p10 = sum(r["gni_p10_b"] for r in quant_records if r["gni_p10_b"] is not None)
-    tot_p90 = sum(r["gni_p90_b"] for r in quant_records if r["gni_p90_b"] is not None)
-    tot_per_res = sum(r["yr10_per_resident_aud"] for r in quant_records if r["yr10_per_resident_aud"] is not None)
     strict_count = sum(1 for r in records if r["strict_ok"])
+
+    portfolio_entries = [
+        r.get("portfolio_entry")
+        or {
+            "id": r["id"],
+            "gni_npv7_b": r.get("gni_npv7_b"),
+            "exposed_sectors": r.get("exposed_sectors") or [],
+            "populations": r.get("populations") or [],
+            "touched_provisions": r.get("touched_provisions") or [],
+            "counterfactual": r.get("counterfactual") or "",
+            "price_basis": r.get("price_basis") or "",
+            "horizon": r.get("horizon") or "",
+            "reconciled_with": r.get("reconciled_with") or [],
+        }
+        for r in records
+    ]
+    portfolio = reconcile_portfolio(portfolio_entries) if len(records) > 1 else None
+
+    # Withhold multi-package aggregate totals whenever portfolio reconciliation fails OR any pair
+    # of quantified packages lacks explicit cross-package reconciliation, OR when no quantified
+    # packages exist (e.g., all conditional).
+    unreconciled_multi = False
+    if len(records) > 1:
+        if portfolio is not None and not portfolio["ok"]:
+            unreconciled_multi = True
+        elif len(quant_records) > 1:
+            rec_pairs = {
+                frozenset([str(e["id"]), str(o)])
+                for e in portfolio_entries
+                for o in (e.get("reconciled_with") or [])
+            }
+            for i in range(len(quant_records)):
+                for j in range(i + 1, len(quant_records)):
+                    if frozenset([str(quant_records[i]["id"]), str(quant_records[j]["id"])]) not in rec_pairs:
+                        unreconciled_multi = True
+
+    withhold_aggregate = unreconciled_multi or (len(quant_records) == 0)
+    allow_interactive_sum = (len(records) == 1 and not withhold_aggregate) or (
+        len(records) > 1 and not withhold_aggregate and len(quant_records) == len(records)
+    )
+
+    tot_fiscal = None if withhold_aggregate else sum(r["fiscal_10yr_b"] for r in quant_records if r["fiscal_10yr_b"] is not None)
+    tot_gni = None if withhold_aggregate else sum(r["gni_npv7_b"] for r in quant_records if r["gni_npv7_b"] is not None)
+    tot_p10 = (
+        quant_records[0]["gni_p10_b"]
+        if (not withhold_aggregate and len(quant_records) == 1)
+        else None
+    )
+    tot_p90 = (
+        quant_records[0]["gni_p90_b"]
+        if (not withhold_aggregate and len(quant_records) == 1)
+        else None
+    )
+    tot_per_res = None if withhold_aggregate else sum(r["yr10_per_resident_aud"] for r in quant_records if r["yr10_per_resident_aud"] is not None)
 
     if records:
         rows_html = []
@@ -736,10 +810,11 @@ def render_index(records: list[dict[str, Any]]) -> str:
                 if r["gni_npv7_b"] is None
                 else f"<strong>{fmt_b(r['gni_npv7_b'])}</strong><div style=\"font-size:0.76rem;color:var(--ink-muted);\">{fmt_b(r['gni_p10_b'])} to {fmt_b(r['gni_p90_b'])}</div>"
             )
+            cb_attr = "checked" if (allow_interactive_sum and not r.get("is_conditional")) else "disabled"
             rows_html.append(
                 f"""<tr>
                   <td>
-                    <input type="checkbox" class="pkg-toggle" {'checked' if not r.get('is_conditional') else 'disabled'}
+                    <input type="checkbox" class="pkg-toggle" {cb_attr}
                       data-fiscal="{dfisc}"
                       data-gni="{dgni}"
                       data-p10="{dp10}"
@@ -758,21 +833,47 @@ def render_index(records: list[dict[str, Any]]) -> str:
                   <td>{badge}</td>
                 </tr>"""
             )
+        agg_f_cls = "pos" if (tot_fiscal is not None and tot_fiscal >= 0) else ("neg" if tot_fiscal is not None else "")
+        agg_g_cls = "pos" if (tot_gni is not None and tot_gni >= 0) else ("neg" if tot_gni is not None else "")
+        agg_f_txt = "Withheld" if tot_fiscal is None else fmt_b(tot_fiscal)
+        agg_g_txt = "Withheld" if tot_gni is None else fmt_b(tot_gni)
+        agg_band_txt = (
+            "Withheld (unreconciled portfolio)"
+            if withhold_aggregate
+            else (
+                f"P10–P90: {fmt_b(tot_p10)} to {fmt_b(tot_p90)}"
+                if (tot_p10 is not None and tot_p90 is not None)
+                else "Joint portfolio interval requires joint simulation"
+            )
+        )
+        agg_res_txt = "Withheld" if tot_per_res is None else fmt_aud(tot_per_res)
+        portfolio_notice = ""
+        if unreconciled_multi:
+            reasons = (portfolio or {}).get("conflicts") or [
+                "Cross-package overlaps and interactions have not been reconciled; aggregate totals and interactive sums are withheld."
+            ]
+            portfolio_notice = (
+                '<div class="floor-note" id="portfolio-withheld-note">'
+                "<strong>Portfolio Aggregation Withheld:</strong> "
+                + esc("; ".join(reasons))
+                + "</div>"
+            )
         slate_section = f"""
+        {portfolio_notice}
         <div class="kpi-grid">
           <div class="kpi-card">
             <div class="kpi-label">10-Yr Net Fiscal (Ledger A)</div>
-            <div class="kpi-value {'pos' if tot_fiscal >= 0 else 'neg'}" id="agg-fiscal">{fmt_b(tot_fiscal)}</div>
+            <div class="kpi-value {agg_f_cls}" id="agg-fiscal">{agg_f_txt}</div>
             <div class="kpi-sub">Charter of Budget Honesty (nom.)</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">10-Yr Real GNI Floor (Ledger B)</div>
-            <div class="kpi-value {'pos' if tot_gni >= 0 else 'neg'}" id="agg-gni">{fmt_b(tot_gni)}</div>
-            <div class="kpi-sub" id="agg-band">P10–P90: {fmt_b(tot_p10)} to {fmt_b(tot_p90)}</div>
+            <div class="kpi-label">10-Yr Real GNI Estimate (Ledger B)</div>
+            <div class="kpi-value {agg_g_cls}" id="agg-gni">{agg_g_txt}</div>
+            <div class="kpi-sub" id="agg-band">{agg_band_txt}</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Yr-10 Gain / Existing Resident</div>
-            <div class="kpi-value pos" id="agg-res">{fmt_aud(tot_per_res)}</div>
+            <div class="kpi-value {'pos' if tot_per_res is not None else ''}" id="agg-res">{agg_res_txt}</div>
             <div class="kpi-sub">Real annual GNI level lift</div>
           </div>
           <div class="kpi-card">
@@ -784,7 +885,7 @@ def render_index(records: list[dict[str, Any]]) -> str:
 
         <h2>Federal Reform Slate</h2>
         <p style="color:var(--ink-muted);font-size:0.92rem;margin-top:-6px;">
-          Toggle packages on or off to recalculate the combined conservative floor. Click any Act to inspect its OPC Exposure Draft Bill, Optional Module toggles, losers table, and SHA-256 source ledger.
+          {'Interactive portfolio totals are disabled until cross-package overlaps are reconciled. ' if not allow_interactive_sum else ''}Click any Act to inspect its OPC Exposure Draft Bill, Optional Module toggles, losers table, and SHA-256 source ledger.
         </p>
         <div class="table-wrap">
           <table>
@@ -851,7 +952,7 @@ def render_index(records: list[dict[str, Any]]) -> str:
     </div>
     """
 
-    js = """
+    js = "" if not allow_interactive_sum else """
     (function() {
       const toggles = Array.from(document.querySelectorAll('.pkg-toggle'));
       if (!toggles.length) return;

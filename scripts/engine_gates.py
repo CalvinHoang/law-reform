@@ -457,9 +457,12 @@ def check_options_matrix(
         if scope.get("law_kind") not in {"spending", "tax", "regulatory", "mixed"}:
             errs.append(f"{g} regime_scope.law_kind must be one of spending/tax/regulatory/mixed")
         pbase = scope.get("primary_base")
-        if not isinstance(pbase, dict) or not pbase.get("source_id") or not isinstance(pbase.get("value_b"), (int, float)):
+        if not isinstance(pbase, dict) or not pbase.get("source_id") or (
+            not isinstance(pbase.get("value_b"), (int, float))
+            and not (conditional and pbase.get("value_b") is None)
+        ):
             errs.append(f"{g} regime_scope.primary_base must specify label, numeric value_b, and source_id")
-        elif root is not None:
+        elif root is not None and isinstance(pbase.get("value_b"), (int, float)):
             man = _manifest(root)
             if man:
                 from scripts.ambition import check_sourced_figure

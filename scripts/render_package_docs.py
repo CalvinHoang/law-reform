@@ -70,6 +70,8 @@ ALLOWED_NUMBER_PATTERNS = (
     re.compile(r"\b(?:Act|Acts|Regulations|Regulation|Bill|Rules|Determination)\s+(?:19|20)\d{2}\b"),
     # Federal Register of Legislation identifiers
     re.compile(r"\b[CF]\d{4}[A-Z]\d{5}\b"),
+    # Australian law report citations (e.g. (2006) 229 CLR 1, [2012] HCA 43)
+    re.compile(r"(?:\(\d{4}\)|\[\d{4}\])\s+\d+\s+(?:CLR|HCA|FCA|FCAFC|ALJR|FCR)\s+\d+\b"),
     # Section / provision references, including lists like "sections 140E, 140GB and 140GBA"
     re.compile(
         r"\b(?:sections?|subsections?|ss?|paragraphs?|subparagraphs?|Schedules?|Parts?|Divisions?|Subdivisions?|items?|regulations?|r)\.?\s+"

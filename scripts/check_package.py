@@ -404,7 +404,11 @@ def check_package(
             has_verbatim_op = bool(
                 re.search(r'Omit\s+"[^"]+"', bill_txt)
                 or re.search(r'Insert:\s*\n\s+"', bill_txt)
-                or re.search(r"Repeal\s+(?:section|the section|subsection|subparagraph|paragraph)", bill_txt, re.I)
+                or re.search(
+                    r"Repeal\s+(?:(?:the\s+)?(?:section|subsection|subparagraph|paragraph|Part|Division|Schedule|definition))",
+                    bill_txt,
+                    re.I,
+                )
             )
             if not has_verbatim_op:
                 errors.append("[Gate 7: OPC bill] bill.md lacks verbatim OPC amendatory text (Omit \"...\", quoted Insert:, or Repeal clause)")

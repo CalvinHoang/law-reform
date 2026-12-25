@@ -371,9 +371,27 @@ def compute_delivery_path(
 
 def compute_financial_impact(results: dict, delivery: dict) -> dict:
     """Financial impact statement figures, all from the package's results payload."""
+    is_cond_unquant = (
+        results.get("package_mode") == "conditional_legislative_package"
+        and bool((results.get("budget_impact") or {}).get("unquantified"))
+    )
     central = (results.get("budget_impact") or {}).get("central") or {}
     series = central.get(ANNUAL_SERIES_KEY)
     if not isinstance(series, list) or not series:
+        if is_cond_unquant:
+            return {
+                "unquantified": True,
+                "years": [],
+                "forward_estimates_years": FORWARD_ESTIMATES_YEARS,
+                "forward_estimates_net_b": None,
+                "ten_year_net_b": None,
+                "other_ten_year_lines": [],
+                "schedules": [],
+                "contingent_ten_year_b": None,
+                "unconditional_ten_year_b": None,
+                "contingent_note": "Financial impact is unquantified (conditional legislative package; see claims.json).",
+                "modules": [],
+            }
         raise ValueError(f"budget_impact.central.{ANNUAL_SERIES_KEY} (annual net Budget series) is missing")
     years = [{"year": i + 1, "net_b": v} for i, v in enumerate(series)]
     fe = sum(series[:FORWARD_ESTIMATES_YEARS])
@@ -514,6 +532,16 @@ def render_financial_impact(results: dict) -> str:
     fi = results.get("financial_impact")
     if not fi:
         raise ValueError("results.json has no financial_impact; call scripts.bill_parts.annotate_results in build_results")
+    if fi.get("unquantified"):
+        return "\n".join(
+            [
+                "## Financial impact statement",
+                "",
+                fi.get("contingent_note")
+                or "Financial impact is unquantified (conditional legislative package; see `claims.json`).",
+                "",
+            ]
+        )
     years = fi["years"]
     lines = ["## Financial impact statement", ""]
     lines.append(
@@ -1110,7 +1138,10 @@ def check_bill_parts(pkg_name: str, *, root: Path = ROOT) -> list[str]:
     res_p = pkg_dir / "results.json"
     results = _load_json(res_p) if res_p.exists() else {}
     cmap = _load_json(pkg_dir / "clause_map.json") if (pkg_dir / "clause_map.json").exists() else {}
-    bill = parse_bill(bill_tpl.read_text(encoding="utf-8"))
+    bill_src_text = bill_tpl.read_text(encoding="utf-8")
+    if "{{part:amendment_schedules}}" in bill_src_text and (pkg_dir / "bill.md").exists():
+        bill_src_text = (pkg_dir / "bill.md").read_text(encoding="utf-8")
+    bill = parse_bill(bill_src_text)
     if not bill["schedules"]:
         errs.append(f"{GATE} bill.template.md has no '## Schedule N' headings")
     errs += _bare_numbers_in_parts(parts)
