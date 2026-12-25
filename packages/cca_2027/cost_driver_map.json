@@ -1,0 +1,80 @@
+{
+  "act": "Competition and Consumer Act 2010 (Cth) (Compilation No. 168, C2026C00486, Vols 1-2: Parts I-IX)",
+  "as_of_date": "2026-12-25",
+  "annual_spend": {
+    "label": "ACCC 2026-27 Total Agency Resourcing (post-AER separation)",
+    "source_id": "budget_2026_27_bp4_tables",
+    "line": 4590,
+    "quoted_figure": "358,271",
+    "scale": 1e-6,
+    "value_b": 0.358271
+  },
+  "drivers": [
+    {
+      "driver": "Part IVA mandatory merger notification waiver and Phase 1 filing fees (ss 51ABA-51ABZZT & F2025L00753)",
+      "figure": {
+        "source_id": "f2025l00753_es",
+        "line": 652,
+        "quoted_figure": "8,300",
+        "scale": 1e-9,
+        "value_b": 0.0000083
+      },
+      "lever_relevance": "red_tape"
+    },
+    {
+      "driver": "Part IVA Phase 1 acquisition notification fee per filing (F2025L00753 s 7-50(1) item 2)",
+      "figure": {
+        "source_id": "f2025l00753_es",
+        "line": 653,
+        "quoted_figure": "56,800",
+        "scale": 1e-9,
+        "value_b": 0.0000568
+      },
+      "lever_relevance": "red_tape"
+    },
+    {
+      "driver": "ACCC departmental appropriation enforcing Parts IV, IVA, IVB, IVBA, IVBB, IVD, IVF, VIIA",
+      "figure": {
+        "source_id": "budget_2026_27_bp4_tables",
+        "line": 4590,
+        "quoted_figure": "358,271",
+        "scale": 1e-6,
+        "value_b": 0.358271
+      },
+      "lever_relevance": "delivery_model"
+    },
+    {
+      "driver": "Part IIA / Part IIIA National Competition Council bottleneck access administration",
+      "figure": {
+        "source_id": "budget_2026_27_bp4_tables",
+        "line": 4764,
+        "quoted_figure": "3,254",
+        "scale": 1e-6,
+        "value_b": 0.003254
+      },
+      "lever_relevance": "eligibility_boundary"
+    }
+  ],
+  "booked_measures": [
+    {
+      "source_id": "budget_2026_27_bp4_tables",
+      "line": 4590,
+      "description": "ACCC 2026-27 total agency resourcing ($358.271m post-AER separation on 1 July 2026)."
+    },
+    {
+      "source_id": "budget_2026_27_bp4_tables",
+      "line": 4764,
+      "description": "NCC 2026-27 total agency resourcing ($3.254m)."
+    },
+    {
+      "source_id": "f2025l00753_es",
+      "line": 652,
+      "description": "Mandatory Part IVA merger notification regime and F2025L00753 statutory fee schedule ($8,300 waiver; $56,800 Phase 1)."
+    },
+    {
+      "source_id": "cca_amend_gas_2026",
+      "line": 1,
+      "description": "Domestic Gas Reservation (Consequential Amendments) Act 2026 (C2026A00121, assented 2 Dec 2026)."
+    }
+  ]
+}

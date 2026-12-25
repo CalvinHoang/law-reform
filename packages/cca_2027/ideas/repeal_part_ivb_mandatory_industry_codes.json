@@ -1,0 +1,14 @@
+{
+  "idea_id": "repeal_part_ivb_mandatory_industry_codes",
+  "provision": "Competition and Consumer Act 2010 (Cth) Part IVB (ss 51ACA-51AE)",
+  "step": "delete",
+  "mechanism": "Full repeal of Part IVB and all mandatory sector-specific industry codes (Food & Grocery Code 2024, Franchising, Dairy, Horticulture, Oilcode, and Wheat Port), removing statutory B2B contract-term micromanagement, mandatory compliance audits, and code-specific civil penalties. Rely on general contract law, unconscionable conduct remedies, and core Part IV competition law.",
+  "second_order_channel": "Stops diverting grocery, franchise, port, and agribusiness management into bespoke B2B compliance bureaucracy and incumbent-supplier rent-seeking; restores flexible vertical contracting and supply-chain innovation without attempting redistribution through commercial regulation.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 1.0,
+  "gni_high_b": 7.5,
+  "biggest_uncertainty": "Magnitude of hold-up or monopsony-power losses among small agricultural suppliers and franchisees in the absence of statutory code templates compared with compliance and vertical-rigidity savings across the supply chain.",
+  "lever": "red_tape",
+  "budget_low_b": 0.1,
+  "budget_high_b": 0.5
+}

@@ -166,6 +166,10 @@ def render_with_parts(text: str, results: dict, *, pkg_dir: Path) -> str:
                 if not amend_path.exists():
                     raise RenderError("part amendment_schedules requires packages/<x>/amendments.json")
                 out.append(render_schedules_from_amendments(json.loads(amend_path.read_text(encoding="utf-8"))))
+            elif pname == "unresolved_critic_objections":
+                from scripts.critic_packet import render_unresolved_section
+
+                out.append(render_unresolved_section(pkg_dir))
             else:
                 out.append(render_part(pname, pkg_dir=pkg_dir, results=results))
         except (ValueError, KeyError, StopIteration) as exc:

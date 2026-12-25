@@ -1,0 +1,402 @@
+{
+  "package": "cca_2027",
+  "package_mode": "conditional_legislative_package",
+  "as_of_date": "2026-12-25",
+  "baseline_note": "Dated 2026-12-25 baseline incorporating CCA Compilation No. 168 (all 4 volumes hashed, C2026C00486; substantive scope Parts IVA, IVBA, IVBB, V with consequential Part XII amendments), Part IVA mandatory merger regime (effective 1 Jan 2026, F2025L00753 fees), 2026-27 BP4 ACCC ($0.358271B) and NCC ($0.003254B) resourcing, enacted Unfair Trading Practices Act 2026 (commencing 1 Jul 2027), Domestic Gas Reservation (Consequential Amendments) Act 2026 (assented 2 Dec 2026), and 2026 News Bargaining Charge Act.",
+  "inputs": {
+    "sourced": {
+      "merger_waiver_fee_aud": {
+        "low": 8300.0,
+        "central": 8300.0,
+        "high": 8300.0,
+        "unit": "AUD_per_event",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "f2025l00753_es",
+          "source_sha256": "728b5406a8275e25590c50d1241f3ed79206237ab9bf42365360cedd5f918622",
+          "reference_period": "2025-07-01",
+          "location": {
+            "type": "regex",
+            "pattern": "prescribes a fee of \\$([0-9,]+) to apply for a notification waiver",
+            "group": 1
+          },
+          "quoted_figure": "prescribes a fee of $8,300 to apply for a notification waiver"
+        }
+      },
+      "merger_phase1_fee_aud": {
+        "low": 56800.0,
+        "central": 56800.0,
+        "high": 56800.0,
+        "unit": "AUD_per_event",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "f2025l00753_es",
+          "source_sha256": "728b5406a8275e25590c50d1241f3ed79206237ab9bf42365360cedd5f918622",
+          "reference_period": "2025-07-01",
+          "location": {
+            "type": "regex",
+            "pattern": "prescribes a fee of \\$([0-9,]+) to notify a proposed acquisition",
+            "group": 1
+          },
+          "quoted_figure": "prescribes a fee of $56,800 to notify a proposed acquisition"
+        }
+      },
+      "merger_public_benefit_fee_aud": {
+        "low": 401000.0,
+        "central": 401000.0,
+        "high": 401000.0,
+        "unit": "AUD_per_event",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "f2025l00753_es",
+          "source_sha256": "728b5406a8275e25590c50d1241f3ed79206237ab9bf42365360cedd5f918622",
+          "reference_period": "2025-07-01",
+          "location": {
+            "type": "regex",
+            "pattern": "prescribes a fee of \\$([0-9,]+) to make a public benefit application",
+            "group": 1
+          },
+          "quoted_figure": "prescribes a fee of $401,000 to make a public benefit application"
+        }
+      },
+      "merger_phase2_fee_aud": {
+        "low": 952000.0,
+        "central": 952000.0,
+        "high": 952000.0,
+        "unit": "AUD_per_event",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "f2025l00753_es",
+          "source_sha256": "728b5406a8275e25590c50d1241f3ed79206237ab9bf42365360cedd5f918622",
+          "reference_period": "2025-07-01",
+          "location": {
+            "type": "regex",
+            "pattern": "prescribes an additional fee of \\$([0-9,]+) to be paid by the notifying party",
+            "group": 1
+          },
+          "quoted_figure": "prescribes an additional fee of $952,000 to be paid by the notifying party"
+        }
+      },
+      "accc_total_resourcing_2026_27_b": {
+        "low": 0.358271,
+        "central": 0.358271,
+        "high": 0.358271,
+        "unit": "AUD_billions_per_year",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "budget_2026_27_bp4_tables",
+          "source_sha256": "ca5e9b60c3c215eadcf64861ea16a8217261a0c858297acffce834698bde52ed",
+          "reference_period": "2026-05-12",
+          "location": {
+            "type": "regex",
+            "pattern": "Total\\s+342,394\\s+1,100\\s+14,757\\s+-\\s+-\\s+-\\s+-\\s+-\\s+20\\s+([0-9,]+)",
+            "group": 1,
+            "scale": 1e-06
+          },
+          "quoted_figure": "Total 342,394 1,100 14,757 - - - - - 20 358,271"
+        }
+      },
+      "ncc_total_resourcing_2026_27_b": {
+        "low": 0.003254,
+        "central": 0.003254,
+        "high": 0.003254,
+        "unit": "AUD_billions_per_year",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "budget_2026_27_bp4_tables",
+          "source_sha256": "ca5e9b60c3c215eadcf64861ea16a8217261a0c858297acffce834698bde52ed",
+          "reference_period": "2026-05-12",
+          "location": {
+            "type": "regex",
+            "pattern": "National\\s+Competition Council\\s+Outcome 1\\s+([0-9,]+)",
+            "group": 1,
+            "scale": 1e-06
+          },
+          "quoted_figure": "National \nCompetition Council \n                    \nOutcome 1 3,254"
+        }
+      }
+    },
+    "conventions": {
+      "real_discount_rate": {
+        "low": 0.07,
+        "central": 0.07,
+        "high": 0.07,
+        "unit": "rate",
+        "provenance": {
+          "kind": "convention",
+          "source_id": "oia_cost_benefit_analysis_2023",
+          "source_sha256": "84691ca74b61295fffa1a37a1f680855771c78c9adcae3c200e0bc2880de278b",
+          "reference_period": "2023-08-01",
+          "location": {
+            "type": "regex",
+            "pattern": "annual real discount rate of (\\d+) per cent",
+            "group": 1,
+            "scale": 0.01,
+            "occurrence": 0
+          },
+          "quoted_figure": "annual real discount rate of 7 per cent",
+          "name": "real_discount_rate",
+          "rationale": "OIA Cost-Benefit Analysis Guidance Note (2023) central real discount rate."
+        }
+      }
+    },
+    "policy": {
+      "commencement_date": {
+        "low": 740163.0,
+        "central": 740163.0,
+        "high": 740163.0,
+        "unit": "date_ordinal",
+        "provenance": {
+          "kind": "policy",
+          "name": "commencement_date",
+          "enacted_by": "Section 2 (commencement table, item 2)",
+          "rationale": "Aligns commencement with the 2027-28 financial year and Treasury's 2027 Merger Threshold Review.",
+          "iso_date": "2027-07-01"
+        }
+      },
+      "statutory_deemed_waiver_business_days": {
+        "low": 15.0,
+        "central": 15.0,
+        "high": 15.0,
+        "unit": "business_days",
+        "provenance": {
+          "kind": "policy",
+          "name": "statutory_deemed_waiver_business_days",
+          "enacted_by": "Schedule 1, item 3 (proposed s 51ABV(7))",
+          "rationale": "Automatic deemed waiver for non-overlapping acquisitions if ACCC does not object within 15 business days."
+        }
+      },
+      "statutory_stop_clock_business_days": {
+        "low": 5.0,
+        "central": 5.0,
+        "high": 5.0,
+        "unit": "business_days",
+        "provenance": {
+          "kind": "policy",
+          "name": "statutory_stop_clock_business_days",
+          "enacted_by": "Schedule 1, item 3 (proposed s 51ABV(8))",
+          "rationale": "Window for ACCC to issue a written incompleteness notice stopping the 15-business-day deemed waiver clock."
+        }
+      },
+      "non_overlapping_vertical_share_screen": {
+        "low": 0.2,
+        "central": 0.2,
+        "high": 0.2,
+        "unit": "share",
+        "provenance": {
+          "kind": "policy",
+          "name": "non_overlapping_vertical_share_screen",
+          "enacted_by": "Schedule 1, item 1 (proposed s 51ABRC)",
+          "rationale": "20% upstream/downstream market share screen for automatic non-overlapping acquisition safe harbour."
+        }
+      },
+      "safe_harbour_transaction_value_cap_m": {
+        "low": 250.0,
+        "central": 250.0,
+        "high": 250.0,
+        "unit": "AUD_millions",
+        "provenance": {
+          "kind": "policy",
+          "name": "safe_harbour_transaction_value_cap_m",
+          "enacted_by": "Schedule 1, item 1 (proposed s 51ABRC(1)(c))",
+          "rationale": "Excludes acquisitions above $250 million transaction value from self-assessed safe harbour to deter killer acquisitions."
+        }
+      }
+    },
+    "structural": {},
+    "assumptions": {}
+  },
+  "budget_impact": {
+    "unquantified": true,
+    "status": "conditional_legislative_package",
+    "measured_fee_transfers": {
+      "merger_waiver_fee_aud": 8300.0,
+      "merger_phase1_fee_aud": 56800.0,
+      "merger_public_benefit_fee_aud": 401000.0,
+      "merger_phase2_fee_aud": 952000.0
+    },
+    "measured_baseline_envelopes_2026_27_b": {
+      "accc_total_resourcing_2026_27_b": 0.358271,
+      "ncc_total_resourcing_2026_27_b": 0.003254
+    },
+    "reason": "Total 10-year fiscal effect is withheld because the exact share of future Part IVA filings qualifying under the non-overlapping safe harbour (s 51ABRC) and zero-fee waiver (s 51ABU) requires Treasury/ACCC microdata not hashed in sources/manifest.json."
+  },
+  "economic_impact": {
+    "unquantified": true,
+    "status": "conditional_legislative_package",
+    "gni_npv_7pct_b": null,
+    "gdp_level_effect": "unknown",
+    "productivity_effect": "unknown",
+    "persistent_growth_effect": "unknown",
+    "identified_floor": {
+      "npv_real_7pct_b": null,
+      "unsourced_input_share": 0.0,
+      "inputs_used": [
+        "merger_waiver_fee_aud",
+        "merger_phase1_fee_aud",
+        "accc_total_resourcing_2026_27_b",
+        "ncc_total_resourcing_2026_27_b"
+      ],
+      "scope_label": "conditional_unquantified_no_fabricated_floor"
+    },
+    "scenario_or_breakeven": [
+      {
+        "name": "part_iva_non_overlapping_calibration_conditional",
+        "status": "qualitative_and_conditional_only",
+        "harm_accounted": true,
+        "harm_range_b": null,
+        "reversal_condition": "Reverses if Treasury 2027 Merger Review microdata shows >5% of non-overlapping deals exempted under the 20% vertical screen generate material vertical foreclosure harm, or if private compliance savings per waiver are negligible."
+      }
+    ],
+    "reason": "Real GNI, GDP, productivity, and persistent-growth point estimates are withheld per Stage 1.5 evidence rules because hashed Australian empirical measurements of private merger-waiver compliance hours, deal-delay opportunity costs, vertical-merger Type II harm, and east-coast gas supply elasticity are unavailable. See claims.json and research.md."
+  },
+  "additionality": {
+    "booked_measures_checked": [
+      "2026-27 Budget ACCC resourcing ($358.271m post-AER separation)",
+      "2026-27 Budget NCC resourcing ($3.254m)",
+      "Enacted Part IVA mandatory merger regime & F2025L00753 fees",
+      "Enacted Domestic Gas Reservation (Consequential Amendments) Act 2026 (C2026A00121)",
+      "Enacted Competition and Consumer Amendment (Unfair Trading Practices) Act 2026 (C2026A00064)",
+      "Enacted 2026 News Bargaining Charge Act / Incentive"
+    ],
+    "double_counting_avoided": true,
+    "notes": "Zero booked fiscal savings are double-counted; Schedule 3 leaves ss 53WA-53WB gas reservation baseline powers untouched."
+  },
+  "per_clause": [
+    {
+      "mechanism_id": "part_iva_non_overlapping_calibration",
+      "clause_unit": "Schedule 1 \u2014 Part IVA Merger Calibration",
+      "title": "Part IVA Non-Overlapping Acquisition Safe Harbour, Zero-Fee Waiver & 15-Day Deemed Waiver",
+      "sections": [
+        "51ABRB",
+        "51ABRC",
+        "51ABU",
+        "51ABV"
+      ],
+      "recipe": "compliance_burden",
+      "losers": [
+        {
+          "group": "Commonwealth Consolidated Revenue Fund",
+          "mechanism": "Forgone $8,300 waiver fee receipts on non-overlapping deals (fiscal transfer)"
+        },
+        {
+          "group": "Competition law and economic advisory firms",
+          "mechanism": "Reduced billable hours preparing mandatory waiver applications on zero-overlap transactions"
+        },
+        {
+          "group": "ACCC fee-funded administrative processing",
+          "mechanism": "Lower fee-recovered workload allocated to routine non-overlapping waivers"
+        }
+      ],
+      "gni_npv_7pct_b": null,
+      "budget_10yr_b": null,
+      "value_status": "unknown"
+    },
+    {
+      "mechanism_id": "repeal_part_ivba_and_part_v",
+      "clause_unit": "Schedule 2 \u2014 Repeal of Spent Part V Carbon Tax Provisions and Redundant Part IVBA",
+      "title": "Repeal of Spent Carbon Tax Price Provisions (Part V ss 60AA, 60B, 60C-60K) and Superseded News Media Bargaining Code (Part IVBA)",
+      "sections": [
+        "2B",
+        "5",
+        "6",
+        "60A",
+        "75B",
+        "76",
+        "77A",
+        "80",
+        "80A",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86C",
+        "87",
+        "155",
+        "155AAA"
+      ],
+      "recipe": "entry_barrier",
+      "losers": [
+        {
+          "group": "Ministerial executive discretion",
+          "mechanism": "Removes unused Part IVBA designation power alongside the enacted 2026 News Bargaining Charge Act"
+        }
+      ],
+      "gni_npv_7pct_b": null,
+      "budget_10yr_b": null,
+      "value_status": "unknown"
+    },
+    {
+      "mechanism_id": "repeal_part_ivbb_price_cap_power",
+      "clause_unit": "Schedule 3 \u2014 Repeal of Wholesale Gas Price-Cap Authority",
+      "title": "Repeal of Wholesale Gas Price-Cap Authority (s 53T(2)) with Express Prohibition Overriding ss 53P and 53ZF While Preserving AER Reservation Baselines",
+      "sections": [
+        "53T"
+      ],
+      "recipe": "entry_barrier",
+      "losers": [
+        {
+          "group": "Ministerial executive authority",
+          "mechanism": "Removes statutory power to re-impose wholesale gas price caps under a gas market code"
+        },
+        {
+          "group": "Short-run east-coast industrial gas buyers",
+          "mechanism": "Exposed to any acute spot-price spike not mitigated by the 2026 Domestic Gas Reservation Act"
+        }
+      ],
+      "gni_npv_7pct_b": null,
+      "budget_10yr_b": null,
+      "value_status": "unknown"
+    }
+  ],
+  "optional_module_ledger": [
+    {
+      "module_id": "opt_mod_accc_appropriation_offset",
+      "title": "Optional Schedule: Consolidated Revenue Offset for Forgone ACCC Waiver Fee Receipts",
+      "default_enabled": false,
+      "gni_npv_cost_b": null,
+      "fiscal_cost_10yr_b": null,
+      "risk_addressed": "Ensures ACCC Phase 1/2 horizontal merger enforcement capacity is not inadvertently reduced by abolishing the $8,300 fee on non-overlapping waivers."
+    },
+    {
+      "module_id": "opt_mod_2029_statutory_review",
+      "title": "Optional Schedule: Mandatory 2029 Independent Statutory Review of s 51ABRC Safe Harbour",
+      "default_enabled": false,
+      "gni_npv_cost_b": null,
+      "fiscal_cost_10yr_b": null,
+      "risk_addressed": "Monitors vertical-foreclosure Type II risk under the 20% screen and adjusts thresholds if empirical stealth consolidation emerges."
+    }
+  ],
+  "hand_coded_report": {
+    "bare_empirical_literals": 0,
+    "derived_values_typed_in_markdown": 0
+  },
+  "delivery_path": {
+    "consent_provisions_found": [
+      {
+        "source_id": "cca_2010_vol2",
+        "section": "56AS",
+        "heading": "Participating government entities of a State or Territory\u2014declaration",
+        "kind": "affected_jurisdiction",
+        "label": null,
+        "requirement": "(2)However, the Minister must not do so unless the Minister is satisfied that the State or Territory has agreed to the entity participating under this Part\u00a0in those capacities.",
+        "governed_count": 0
+      }
+    ],
+    "schedules": [],
+    "contingent_schedules": []
+  },
+  "financial_impact": {
+    "unquantified": true,
+    "years": [],
+    "forward_estimates_years": 4,
+    "forward_estimates_net_b": null,
+    "ten_year_net_b": null,
+    "other_ten_year_lines": [],
+    "schedules": [],
+    "contingent_ten_year_b": null,
+    "unconditional_ten_year_b": null,
+    "contingent_note": "Financial impact is unquantified (conditional legislative package; see claims.json).",
+    "modules": []
+  }
+}

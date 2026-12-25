@@ -1,0 +1,14 @@
+{
+  "idea_id": "reform_part_iv_rpm_and_s46_effects_safe_harbours",
+  "provision": "Competition and Consumer Act 2010 (Cth) Part IV (ss 46, 48) & Part VIII (ss 96-100)",
+  "step": "optimise",
+  "mechanism": "Repeal the per se prohibition on Resale Price Maintenance (s 48 and Part VIII) and shift vertical price restraints to a substantial-lessening-of-competition standard; introduce bright-line market-share safe harbours (e.g., below 40% share) and an explicit pro-competitive efficiency and innovation defence into s 46 misuse of market power.",
+  "second_order_channel": "Unlocks efficient vertical distribution, service-intensive retail models, and aggressive pro-competitive bundling and discounting by scaling firms without defensive legal structuring or fear of per se RPM liability.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 1.5,
+  "gni_high_b": 8.0,
+  "biggest_uncertainty": "Balance between pro-competitive retail service investment and inter-brand competition gains versus any localised retail price increases if minimum RPM facilitates upstream coordination.",
+  "lever": "eligibility_boundary",
+  "budget_low_b": 0.05,
+  "budget_high_b": 0.5
+}

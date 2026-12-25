@@ -814,7 +814,17 @@ def _scrutiny_triggers(bill: dict) -> dict[str, dict[str, str]]:
 
 
 def render_part(name: str, *, pkg_dir: Path, results: dict) -> str:
-    bill = parse_bill((pkg_dir / "bill.template.md").read_text(encoding="utf-8"))
+    bill_src_text = (pkg_dir / "bill.template.md").read_text(encoding="utf-8")
+    if "{{part:amendment_schedules}}" in bill_src_text:
+        amend_p = pkg_dir / "amendments.json"
+        if amend_p.exists():
+            from scripts.bill_checks import render_schedules_from_amendments
+
+            sched_md = render_schedules_from_amendments(json.loads(amend_p.read_text(encoding="utf-8")))
+            bill_src_text = bill_src_text.replace("{{part:amendment_schedules}}", sched_md)
+        elif (pkg_dir / "bill.md").exists():
+            bill_src_text = (pkg_dir / "bill.md").read_text(encoding="utf-8")
+    bill = parse_bill(bill_src_text)
     parts = _load_json(pkg_dir / PARTS_FILE) if (pkg_dir / PARTS_FILE).exists() else {}
     cmap = _load_json(pkg_dir / "clause_map.json")
     if name == "financial_impact":
@@ -1126,7 +1136,8 @@ def check_bill_parts(pkg_name: str, *, root: Path = ROOT) -> list[str]:
     for m in PART_MARKERS:
         if m not in markers:
             errs.append(f"{GATE} explanatory_memorandum.template.md lacks the {{{{part:{m}}}}} marker")
-    for m in markers - set(PART_MARKERS):
+    allowed_markers = set(PART_MARKERS) | {"unresolved_critic_objections"}
+    for m in markers - allowed_markers:
         errs.append(f"{GATE} explanatory_memorandum.template.md has unknown part marker {m}")
     p = pkg_dir / PARTS_FILE
     if not p.exists():

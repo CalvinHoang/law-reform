@@ -1,0 +1,14 @@
+{
+  "idea_id": "repeal_part_ivc_and_part_ive_sector_mandates",
+  "provision": "Competition and Consumer Act 2010 (Cth) Part IVC (Payment surcharges) & Part IVE (Motor vehicle info sharing)",
+  "step": "delete",
+  "mechanism": "Repeal Part IVC's statutory ban on excessive payment surcharges (relying on upfront total-price transparency and RBA payment-system oversight rather than ACCC merchant surcharge policing) and repeal Part IVE's mandatory motor vehicle service and repair information-sharing regime (leaving diagnostic data licensing to commercial contracts and general s 46 competition law).",
+  "second_order_channel": "Eliminates bespoke micro-regulatory regimes, industry-adviser bureaucracies, and compliance touchpoints across retail merchants and automotive OEMs, reinforcing the norm that sector-specific market frictions do not warrant permanent CCA Parts.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 0.3,
+  "gni_high_b": 1.2,
+  "biggest_uncertainty": "Whether independent automotive repairers would face meaningfully higher diagnostic access costs without Part IVE, offsetting compliance and licensing-friction savings.",
+  "lever": "pricing_and_tendering",
+  "budget_low_b": 0.03,
+  "budget_high_b": 0.15
+}

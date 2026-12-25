@@ -1,0 +1,2364 @@
+{
+  "register_id": "C2026C00486",
+  "title_id": "C2004A00109",
+  "act_name": "Competition and Consumer Act 2010",
+  "cache_timestamp": "2026-12-24T00:04:34.575255+00:00",
+  "collections_scanned": [
+    "LegislativeInstrument",
+    "NotifiableInstrument"
+  ],
+  "instrument_count": 235,
+  "instruments": [
+    {
+      "id": "F1996B00357",
+      "name": "Australian Competition and Consumer Commission (Allowances) Regulations",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 172"
+      ]
+    },
+    {
+      "id": "F1996B01420",
+      "name": "Competition and Consumer Regulations 2010",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 172"
+      ]
+    },
+    {
+      "id": "F1997B01840",
+      "name": "Trade Practices (Consumer Product Safety Standards) Regulations 1979",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 172"
+      ]
+    },
+    {
+      "id": "F1997B02219",
+      "name": "Trade Practices (Removal of Exceptions) Regulations",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 172"
+      ]
+    },
+    {
+      "id": "F2005B01049",
+      "name": "Trade Practices Act 1974 - Consumer Protection Notice No. 9 of 2004 - Consumer Product Safety Standard: Portable Fire Extinguishers: Aerosol Type",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "sch 2"
+      ]
+    },
+    {
+      "id": "F2005B01053",
+      "name": "Trade Practices Act 1974 - Consumer Protection Notice No. 6 of 2004 - Consumer Product Safety Standard: Pedal Bicycles: Safety Requirements",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "sch 2"
+      ]
+    },
+    {
+      "id": "F2005B01055",
+      "name": "Trade Practices Act 1974 - Consumer Protection Notice No. 1 of 2003 - Consumer Product Safety Standard: Bunk Beds",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "sch 2"
+      ]
+    },
+    {
+      "id": "F2005B01068",
+      "name": "Trade Practices Act 1974 - Consumer Protection Notice No. 9 of 1997 - Consumer Product Safety Standard: Exercise Cycles",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "sch 2"
+      ]
+    },
+    {
+      "id": "F2007L01895",
+      "name": "Consumer Product Safety Standard for Prams and Strollers",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "sch 2"
+      ]
+    },
+    {
+      "id": "F2008B00402",
+      "name": "Prices Surveillance Act 1983 - Direction No. 17 - Container Stevedoring Services",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95ZF"
+      ]
+    },
+    {
+      "id": "F2008L00651",
+      "name": "Trade Practices (Consumer Product Safety Standard) (Hot Water Bottles) Regulations 2008",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 172(1), 65C(1) and 65C(2)"
+      ]
+    },
+    {
+      "id": "F2008L03475",
+      "name": "Trade Practices (Consumer Product Safety Standard) (Reduced Fire Risk Cigarettes) Regulations 2008",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 172(1), para 65C(1)(a), s 65(2)"
+      ]
+    },
+    {
+      "id": "F2009L00223",
+      "name": "Trade Practices Act 1974 - Consumer Protection Notice No. 1 of 2009 - Consumer Product Safety Standard: Lead and Certain Elements in Children's Toys",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "sch 2"
+      ]
+    },
+    {
+      "id": "F2009L02165",
+      "name": "Trade Practices (Consumer Product Safety Standard) (Treadmills) Regulations 2009",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 172(1)"
+      ]
+    },
+    {
+      "id": "F2010L00295",
+      "name": "Trade Practices Act 1974 - Consumer Protection Notice No. 1 of 2010 - Consumer Product Safety Standard: Vehicle Jacks",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "sch 2"
+      ]
+    },
+    {
+      "id": "F2010L01930",
+      "name": "Trade Practices (Consumer Product Safety Standard - Corded Internal Window Coverings) Regulations 2010",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 172(1)"
+      ]
+    },
+    {
+      "id": "F2010L03061",
+      "name": "Trade Practices Act 1974 - Consumer Protection Notice No. 28 of 2010 - Consumer Product Safety Standard: Movable Soccer Goals",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "sch 2"
+      ]
+    },
+    {
+      "id": "F2010L03279",
+      "name": "Trade Practices Act 1974 - Consumer Protection Notice No. 4 of 2009 - Unsafe Goods Notice",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 65C(7)"
+      ]
+    },
+    {
+      "id": "F2010L03281",
+      "name": "Trade Practices Act 1974 - Consumer Protection Notice No. 25 of 2009 - Declaration that toy-like novelty cigarette lighters are unsafe goods",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 65C(5)"
+      ]
+    },
+    {
+      "id": "F2010L03282",
+      "name": "Trade Practices Act 1974 - Consumer Protection Notice No. 6 of 2010 - Declaration that certain goods containing more than 1% diethylhexyl phthalate (DEHP) are unsafe goods",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 65C(5)"
+      ]
+    },
+    {
+      "id": "F2010L03293",
+      "name": "Trade Practices Act 1974 - Consumer Protection Notice - Notice of Permanent Ban",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 65C(7)"
+      ]
+    },
+    {
+      "id": "F2010L03295",
+      "name": "Trade Practices Act 1974 - Consumer Protection Notice No. 17 of 1993 - Imposition of a Permanent Ban on Goods",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 65C(7)"
+      ]
+    },
+    {
+      "id": "F2010L03296",
+      "name": "Trade Practices Act 1974 - Consumer Protection Notice No. 7 of 2002 - Permanent Ban on Goods",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 65C(7)"
+      ]
+    },
+    {
+      "id": "F2010L03297",
+      "name": "Trade Practices Act 1974 - Consumer Protection Notice No. 7 of 2003 - Permanent Ban on Goods",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 65C(7)"
+      ]
+    },
+    {
+      "id": "F2010L03298",
+      "name": "Trade Practices Act 1974 - Consumer Protection Notice No. 2 of 2004 - Permanent Ban on Goods",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 65C(7)"
+      ]
+    },
+    {
+      "id": "F2010L03299",
+      "name": "Trade Practices Act 1974 - Consumer Protection Notice No. 4 of 2010 - Permanent Ban on Goods",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 65C(7)"
+      ]
+    },
+    {
+      "id": "F2010L03300",
+      "name": "Trade Practices Act 1974 - Consumer Protection Notice No. 18 of 2010 - Permanent Ban on Goods",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 65C(7)"
+      ]
+    },
+    {
+      "id": "F2011L00192",
+      "name": "Competition and Consumer Act 2010 - Consumer Protection Notice No. 11 of 2011 - Permanent ban on children's products containing more than 1% diethylhexyl phthalate (DEHP)",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 114(1)(a) of sch 2"
+      ]
+    },
+    {
+      "id": "F2011L00220",
+      "name": "Competition and Consumer Act 2010 - Consumer Protection Notice No. 12 of 2011 - Permanent ban on combustible candle holders",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 114(1)(a) of sch 2"
+      ]
+    },
+    {
+      "id": "F2011L00222",
+      "name": "Competition and Consumer Act 2010 - Consumer Protection Notice No. 13 of 2011 - Permanent ban on inflatable toys, novelties and furniture containing beads",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 114(1)(a) of sch 2"
+      ]
+    },
+    {
+      "id": "F2011L00223",
+      "name": "Competition and Consumer Act 2010 - Consumer Protection Notice No. 16 of 2011 - Permanent ban on pools and spas with unsafe design features",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 114(1)(a) of sch 2"
+      ]
+    },
+    {
+      "id": "F2011L00225",
+      "name": "Competition and Consumer Act 2010 - Consumer Protection Notice No. 15 of 2011 - Permanent ban on novelty cigarettes",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 114(1)(a) of sch 2"
+      ]
+    },
+    {
+      "id": "F2011L00227",
+      "name": "Competition and Consumer Act 2010 - Consumer Protection Notice No. 17 of 2011 - Permanent ban on sky lanterns",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 114(1)(a) of sch 2"
+      ]
+    },
+    {
+      "id": "F2011L00228",
+      "name": "Competition and Consumer Act 2010 - Consumer Protection Notice No. 18 of 2011 - Permanent ban on toy-like novelty cigarette lighters",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 114(1)(a) of sch 2"
+      ]
+    },
+    {
+      "id": "F2011L00229",
+      "name": "Competition and Consumer Act 2010 - Consumer Protection Notice No. 19 of 2011 - Permanent ban on undeclared knives or cutters in art, craft and stationery sets",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 114(1)(a) of sch 2"
+      ]
+    },
+    {
+      "id": "F2011L00230",
+      "name": "Competition and Consumer Act 2010 - Consumer Protection Notice No. 20 of 2011 - Permanent ban on yo-yo water balls",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 114(1)(a) of sch 2"
+      ]
+    },
+    {
+      "id": "F2012L01271",
+      "name": "Competition and Consumer Act 2010 - Monitoring of the Prices, Costs and Profits Relating to the Supply of Aeronautical Services and Facilities at Specified Airports in Australia",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95ZF"
+      ]
+    },
+    {
+      "id": "F2012L01274",
+      "name": "Competition and Consumer Act 2010 - Monitoring of the Prices, Costs and Profits Relating to the Supply of Car Parking Services at Specified Airports in Australia",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95ZF"
+      ]
+    },
+    {
+      "id": "F2012L02171",
+      "name": "Competition and Consumer Act 2010 - Consumer Protection Notice No. 5 of 2012 - Imposition of Permanent Ban on Small, High Powered Magnets",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 114(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2013L00049",
+      "name": "Consumer Goods (Portable Swimming Pools) Safety Standard 2013",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2013L00190",
+      "name": "Competition and Consumer Act 2010 - Consumer Protection Notice No. 1 of 2013 - Safety Standard: Baby Walkers",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2014L00363",
+      "name": "Competition and Consumer (Corded Internal Window Coverings) Safety Standard 2014",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2014L01252",
+      "name": "Competition and Consumer Act 2010 - Consumer Protection Notice No. 3 of 2014 - Safety Standard: Child Restraint Systems for use in Motor Vehicles",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 105(1)"
+      ]
+    },
+    {
+      "id": "F2014L01587",
+      "name": "Consumer Goods (Bean Bags) Safety Standard 2014",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104(1)"
+      ]
+    },
+    {
+      "id": "F2016L00357",
+      "name": "Australian Consumer Law Imposition of Interim Ban on Hoverboards that do not meet Specific Safety Requirements",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 109(1)(a) of sch 2"
+      ]
+    },
+    {
+      "id": "F2016L00528",
+      "name": "Country of Origin Food Labelling Information Standard 2016",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 134 of sch 2"
+      ]
+    },
+    {
+      "id": "F2016L00797",
+      "name": "Competition and Consumer Act 2010 - Consumer Protection Notice No. 5 of 2016 - Extension of the Ban Period for the Interim Ban on Hoverboards that do not meet Specific Safety Requirements",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 111(2) of Sch 2"
+      ]
+    },
+    {
+      "id": "F2016L01028",
+      "name": "Competition and Consumer Act 2010 - Consumer Protection Notice No. 6 of 2016 - Extension of the Extended Ban Period for the Interim Ban on Hoverboards that do not meet Specific Safety Requirements",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 111(6) of sch 2"
+      ]
+    },
+    {
+      "id": "F2016L01926",
+      "name": "Corporations and Other Legislation Amendment (Insolvency Law Reform) Regulation 2016",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 139G"
+      ]
+    },
+    {
+      "id": "F2017L00223",
+      "name": "Competition and Consumer (Industry Codes\u2014Oil) Regulations 2017",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 51AE, 172"
+      ]
+    },
+    {
+      "id": "F2017L00236",
+      "name": "Australian Consumer Law Imposition of interim ban on Certain Decorative Alcohol Fuelled Devices",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 109(1)(b) of sch 2"
+      ]
+    },
+    {
+      "id": "F2017L00302",
+      "name": "Competition and Consumer (Industry Codes\u2014Horticulture) Regulations 2017",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 172"
+      ]
+    },
+    {
+      "id": "F2017L00382",
+      "name": "Consumer Goods (Elastic luggage straps) Safety Standard 2017",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2017L00387",
+      "name": "Competition and Consumer (Industry Code\u2014Sugar) Regulations 2017",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 51AE"
+      ]
+    },
+    {
+      "id": "F2017L00452",
+      "name": "Consumer Goods (Children\u2019s Nightwear and Limited Daywear and Paper Patterns for Children\u2019s Nightwear) Safety Standard 2017",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104 and 105"
+      ]
+    },
+    {
+      "id": "F2017L00474",
+      "name": "Australian Consumer Law (Free Range Egg Labelling) Information Standard 2017",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 134 of sch 2"
+      ]
+    },
+    {
+      "id": "F2017L00516",
+      "name": "Consumer Goods (Babies\u2019 Dummies and Dummy Chains) Safety Standard 2017",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104(1)"
+      ]
+    },
+    {
+      "id": "F2017L00518",
+      "name": "Extension of the Ban Period for the Interim Ban on Certain Decorative Alcohol Fuelled Devices",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 111(2) of sch 2"
+      ]
+    },
+    {
+      "id": "F2017L00664",
+      "name": "Further extension of the ban period for the interim ban on certain decorative alcohol fuelled devices",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 111(6) of sch 2"
+      ]
+    },
+    {
+      "id": "F2017L00909",
+      "name": "Consumer Goods (Decorative Alcohol Fuelled Devices) Safety Standard 2017",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2017L01077",
+      "name": "Competition and Consumer (Inland Terminals) Declaration 2017",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 10.02A(1)"
+      ]
+    },
+    {
+      "id": "F2017L01112",
+      "name": "Guidelines relating to deferral of arbitrations and backdating of determinations under Part IIIA of the Competition and Consumer Act 2010",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "pt lllA"
+      ]
+    },
+    {
+      "id": "F2017L01391",
+      "name": "Consumer Goods (Sunglasses and Fashion Spectacles) Safety Standard 2017",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "sch 2 (s 104, 105)"
+      ]
+    },
+    {
+      "id": "F2017L01394",
+      "name": "Consumer Goods (Baby Bath Aids) Safety Standard 2017",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "sch 2 (s 104(1))"
+      ]
+    },
+    {
+      "id": "F2017L01559",
+      "name": "Consumer Goods (Portable Ramps for Vehicles) Safety Standard 2017",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104 and 105"
+      ]
+    },
+    {
+      "id": "F2017L01560",
+      "name": "Consumer Goods (Motor Vehicle Recovery Straps) Safety Standard 2017",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104"
+      ]
+    },
+    {
+      "id": "F2017L01563",
+      "name": "Consumer Goods (Vehicle Support Stands) Safety Standard 2017",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104 and 105"
+      ]
+    },
+    {
+      "id": "F2017L01656",
+      "name": "Consumer Goods (Trolley Jacks) Safety Standard 2017",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "sch 2 (s 104, 105)"
+      ]
+    },
+    {
+      "id": "F2017L01657",
+      "name": "Consumer Goods (Basketball Rings and Backboards) Safety Standard 2017",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "sch 2 (s 104(1))"
+      ]
+    },
+    {
+      "id": "F2017L01662",
+      "name": "Consumer Goods (Swimming and Flotation Aids) Safety Standard 2017",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104(1)"
+      ]
+    },
+    {
+      "id": "F2018L00165",
+      "name": "Consumer Goods (Motor Vehicles With Affected Takata Airbag Inflators and Specified Spare Parts) Recall Notice 2018",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 122 of sch 2"
+      ]
+    },
+    {
+      "id": "F2018L00593",
+      "name": "Competition and Consumer (Designated Shipper Bodies) Declaration 2018",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 10.03"
+      ]
+    },
+    {
+      "id": "F2018L00659",
+      "name": "Consumer Goods (Self-balancing Scooters) Safety Standard 2018",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2018L01013",
+      "name": "Competition and Consumer (Airservices Australia Prices Surveillance) Declaration 2018",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95X(1) and (2)"
+      ]
+    },
+    {
+      "id": "F2018L01826",
+      "name": "Monitoring of the prices, costs and profits relating to the supply of certain feminine hygiene products",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95ZE"
+      ]
+    },
+    {
+      "id": "F2018N00176",
+      "name": "Competition and Consumer (FOAS Declaration) Extension 2018",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 15ALA(4)"
+      ]
+    },
+    {
+      "id": "F2018N00177",
+      "name": "Competition and Consumer (FTAS Declaration) Extension 2018",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 152ALA(4)"
+      ]
+    },
+    {
+      "id": "F2018N00178",
+      "name": "Competition and Consumer (LSS Declaration) Extension 2018",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 152ALA(4)"
+      ]
+    },
+    {
+      "id": "F2018N00179",
+      "name": "Competition and Consumer (WLR Declaration) Extension 2018",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 152ALA(4)"
+      ]
+    },
+    {
+      "id": "F2018N00180",
+      "name": "Competition and Consumer (LCS Declaration) Extension 2018",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 152ALA(4)"
+      ]
+    },
+    {
+      "id": "F2018N00181",
+      "name": "Competition and Consumer (ULLS Declaration) Extension 2018",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 152ALA(4)"
+      ]
+    },
+    {
+      "id": "F2019L00132",
+      "name": "Consumer Goods (Disposable Cigarette Lighters) Safety Standard 2019",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2019L00530",
+      "name": "Competition and Consumer (Industry Code\u2014Electricity Retail) Regulations 2019",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "para 44AH(b), s 51AE and 172"
+      ]
+    },
+    {
+      "id": "F2019L01038",
+      "name": "Competition and Consumer (Price Inquiry\u2014Water Markets in the Murray-Darling Basin) Direction 2019",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95H(1)"
+      ]
+    },
+    {
+      "id": "F2019L01153",
+      "name": "Consumer Data Right (Authorised Deposit-Taking Institutions) Designation 2019",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 56AC(2)"
+      ]
+    },
+    {
+      "id": "F2019L01321",
+      "name": "Consumer Goods (Quad Bikes) Safety Standard 2019",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2019L01328",
+      "name": "Competition and Consumer (Price Inquiry\u2014Home Loans) Direction 2019",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95H(1)"
+      ]
+    },
+    {
+      "id": "F2019L01610",
+      "name": "Competition and Consumer (Industry Codes\u2014Dairy) Regulations 2019",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 172"
+      ]
+    },
+    {
+      "id": "F2019L01633",
+      "name": "Consumer Goods (Miniature Motorbikes) Safety Standard 2019",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "sch 2, s 104"
+      ]
+    },
+    {
+      "id": "F2019N00096",
+      "name": "Competition and Consumer (Price Inquiry\u2014Home Loans) Instrument 2019",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95L"
+      ]
+    },
+    {
+      "id": "F2020L00094",
+      "name": "Competition and Consumer (Consumer Data Right) Rules 2020",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Rules",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 56BA"
+      ]
+    },
+    {
+      "id": "F2020L00129",
+      "name": "Competition and Consumer (Price Inquiry\u2014Digital Advertising Services) Direction 2020",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "95H(1)"
+      ]
+    },
+    {
+      "id": "F2020L00130",
+      "name": "Competition and Consumer (Price Inquiry\u2014Digital Platforms) Direction 2020",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95H(1)"
+      ]
+    },
+    {
+      "id": "F2020L00687",
+      "name": "Consumer Goods (Projectile Toys) Safety Standard 2020",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2020L00833",
+      "name": "Consumer Data Right (Energy Sector) Designation 2020",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 56AC(2)"
+      ]
+    },
+    {
+      "id": "F2020L01074",
+      "name": "Consumer Goods (Toys Containing Magnets) Safety Standard 2020",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2020L01103",
+      "name": "Competition and Consumer (Price Inquiry\u2014 Perishable Agricultural Goods) Direction 2020",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95H"
+      ]
+    },
+    {
+      "id": "F2020L01334",
+      "name": "Competition and Consumer (Class Exemption\u2014Collective Bargaining) Determination 2020",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95AA"
+      ]
+    },
+    {
+      "id": "F2020L01469",
+      "name": "Consumer Goods (Cosmetics) Information Standard 2020",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "sch 2 (s 134(1))"
+      ]
+    },
+    {
+      "id": "F2020L01656",
+      "name": "Consumer Goods (Products Containing Button/Coin Batteries) Safety Standard 2020",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2020L01657",
+      "name": "Consumer Goods (Products Containing Button/Coin Batteries) Information Standard 2020",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 134(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2020L01658",
+      "name": "Consumer Goods (Button/Coin Batteries) Safety Standard 2020",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2020L01659",
+      "name": "Consumer Goods (Button/Coin Batteries) Information Standard 2020",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 134(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2020L01688",
+      "name": "Competition and Consumer (Consumer Data Right) Amendment Rules (No. 3) 2020",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Rules",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 56BA"
+      ]
+    },
+    {
+      "id": "F2020N00008",
+      "name": "Competition and Consumer (Price Inquiry \u2013 Water Markets in the Murray-Darling Basin) Instrument 2019",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95L"
+      ]
+    },
+    {
+      "id": "F2020N00019",
+      "name": "Competition and Consumer (Price Inquiry\u2014Digital Advertising Services) Instrument 2020",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95L"
+      ]
+    },
+    {
+      "id": "F2020N00020",
+      "name": "Competition and Consumer (Price Inquiry \u2013 Digital Platforms) Instrument 2020",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95L"
+      ]
+    },
+    {
+      "id": "F2020N00114",
+      "name": "Competition and Consumer (Price Inquiry\u2014Perishable Agricultural Goods) Instrument 2020",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95L"
+      ]
+    },
+    {
+      "id": "F2021L01017",
+      "name": "Competition and Consumer (Industry Codes\u2014Unit Pricing) Regulations 2021",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 51AE, 172"
+      ]
+    },
+    {
+      "id": "F2021L01392",
+      "name": "Competition and Consumer (Consumer Data Right) Amendment Rules (No. 1) 2021",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Rules",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 56BA"
+      ]
+    },
+    {
+      "id": "F2021L01464",
+      "name": "Competition and Consumer (Motor Vehicle Service and Repair Information Sharing Scheme) Rules 2021",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Rules",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 57GE"
+      ]
+    },
+    {
+      "id": "F2021L01844",
+      "name": "Consumer Goods (Portable Non-aerosol Fire Extinguishers) Safety Standard 2021",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2021N00038",
+      "name": "Competition and Consumer (Data Standards Body) Appointment 2021",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 56FJ"
+      ]
+    },
+    {
+      "id": "F2021N00115",
+      "name": "National Competition Council - Part-Time Councillor - Reappointment 2021",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 29C(2)"
+      ]
+    },
+    {
+      "id": "F2021N00172",
+      "name": "Australian Competition Tribunal \u2013 President \u2013 Reappointment 2021",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 30(3)"
+      ]
+    },
+    {
+      "id": "F2021N00194",
+      "name": "Competition and Consumer (Data Standards Chair) Appointment (No. 1) 2021",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 56FG(1)"
+      ]
+    },
+    {
+      "id": "F2021N00201",
+      "name": "Australian Competition Tribunal \u2013 Part-time Members \u2013 Reappointments 2021",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 30(3)"
+      ]
+    },
+    {
+      "id": "F2021N00238",
+      "name": "Competition and Consumer (Industry Code\u2014Port Terminal Access (Bulk Wheat))(ADM Trading Australia Pty Ltd, Port Pirie) Determination 2021",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "para 51AE(1D)(b)(i)"
+      ]
+    },
+    {
+      "id": "F2021N00240",
+      "name": "Competition and Consumer (Australian Competition Tribunal Registrar) Appointment (No. 1) 2021",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 44(2)"
+      ]
+    },
+    {
+      "id": "F2021N00287",
+      "name": "Competition and Consumer (Consumer Data Right\u2014Recognised External Dispute Resolution Schemes) Instrument 2021",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 56DA"
+      ]
+    },
+    {
+      "id": "F2021N00288",
+      "name": "Competition and Consumer (Australian Competition Tribunal Members) Appointment (No. 2) 2021",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 30(3)"
+      ]
+    },
+    {
+      "id": "F2021N00295",
+      "name": "Australian Competition and Consumer Commission \u2013 Full-Time Member \u2013 Appointment 2021",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 7(2)"
+      ]
+    },
+    {
+      "id": "F2021N00306",
+      "name": "National Competition Council \u2013 Part-time Councillor \u2013 Reappointment (No. 2) 2021",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 29C(2)"
+      ]
+    },
+    {
+      "id": "F2021N00310",
+      "name": "Competition and Consumer (Australian Competition Tribunal Deputy Registrar) Appointment (No. 1) 2021",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 44(2)"
+      ]
+    },
+    {
+      "id": "F2021N00311",
+      "name": "Competition and Consumer (Australian Competition Tribunal Deputy Registrar) Appointment (No. 2) 2021",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 44(2)"
+      ]
+    },
+    {
+      "id": "F2021N00312",
+      "name": "Competition and Consumer (Australian Competition Tribunal Deputy Registrar) Appointment (No. 3) 2021",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 44(2)"
+      ]
+    },
+    {
+      "id": "F2021N00313",
+      "name": "Competition and Consumer (Australian Competition Tribunal Deputy Registrar) Appointment (No. 4) 2021",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 44(2)"
+      ]
+    },
+    {
+      "id": "F2021N00316",
+      "name": "Competition and Consumer (National Competition Council President) (No. 1) Appointment 2021",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 29E"
+      ]
+    },
+    {
+      "id": "F2021N00318",
+      "name": "Australian Competition and Consumer Commission \u2013 Full-Time Chairperson \u2013 Appointment (No. 1) 2021",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 7(2)"
+      ]
+    },
+    {
+      "id": "F2022L00030",
+      "name": "Competition and Consumer (Price Monitoring\u2014General Insurance Policies) Direction 2022",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95ZE(1), 95ZH(1)"
+      ]
+    },
+    {
+      "id": "F2022L00068",
+      "name": "Consumer Data Right (Telecommunications Sector) Designation 2022",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 56AC(2)"
+      ]
+    },
+    {
+      "id": "F2022L00475",
+      "name": "Competition and Consumer (Australian Consumer Law\u2014Electronic Ticket Resale Service) Information Standard 2022",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 134 of sch 2"
+      ]
+    },
+    {
+      "id": "F2022L01421",
+      "name": "Competition and Consumer (Price Inquiry\u2014Child Care) Direction 2022",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95H(1), 95J(6), 95K(1)"
+      ]
+    },
+    {
+      "id": "F2022L01522",
+      "name": "Consumer Data Right (Non-Bank Lenders) Designation 2022",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 56AC(2)"
+      ]
+    },
+    {
+      "id": "F2022N00043",
+      "name": "National Competition Council \u2013 Part-Time Council President \u2013 Reappointment (No. 1) 2022",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 29C(2)"
+      ]
+    },
+    {
+      "id": "F2022N00081",
+      "name": "Competition and Consumer (Consumer Data Right\u2014Participating Victorian Government entity) Declaration 2022",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 56AS(1)"
+      ]
+    },
+    {
+      "id": "F2022N00100",
+      "name": "Australian Competition and Consumer Commission (Acting Chairperson) Appointment (No. 1) 2022",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "para 11(2)(a)"
+      ]
+    },
+    {
+      "id": "F2022N00104",
+      "name": "Competition and Consumer (Industry Code\u2014Port Terminal Access (Bulk Wheat))(Port of Portland Pty Limited, Portland) Determination 2022",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 51AE(1D)(b)(i)"
+      ]
+    },
+    {
+      "id": "F2022N00170",
+      "name": "Australian Competition and Consumer Commission \u2013 Full-time Acting Member and Deputy Chairperson \u2013 Reappointment (No. 1) 2022",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 7(2), 10(1)"
+      ]
+    },
+    {
+      "id": "F2022N00237",
+      "name": "Australian Competition and Consumer Commission \u2013 Full-time Member and Deputy Chairperson \u2013 Appointment and Reappointment (No. 1) 2022",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 7(2) and 10(1)"
+      ]
+    },
+    {
+      "id": "F2022N00298",
+      "name": "Australian Competition and Consumer Commission (Acting Chairperson) Appointment (No. 2) 2022",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "para 11(2)(a)"
+      ]
+    },
+    {
+      "id": "F2022N00303",
+      "name": "Competition and Consumer (Industry Code\u2014Port Terminal Access (Bulk Wheat))(Bulk Cargo Services Pty Ltd, Pinkenba) Determination 2022",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "para 51AE(1D)(b)(i)"
+      ]
+    },
+    {
+      "id": "F2022N00304",
+      "name": "Competition and Consumer (Industry Code\u2014Port Terminal Access (Bulk Wheat))(Wagner Corporation Pty Ltd, Pinkenba) Determination 2022",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "para 51AE(1D)(b)(i)"
+      ]
+    },
+    {
+      "id": "F2022N00307",
+      "name": "Competition and Consumer (Australian Competition Tribunal Acting President) Appointment (No. 1) 2022",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 34(1)"
+      ]
+    },
+    {
+      "id": "F2022N00325",
+      "name": "Australian Competition and Consumer Commission (Associate Member) Appointment (No. 1) 2022",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 8A(1), (3)"
+      ]
+    },
+    {
+      "id": "F2022N00326",
+      "name": "Australian Competition and Consumer Commission (Associate Member) Appointment (No. 3) 2022",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 8A(1), (3)"
+      ]
+    },
+    {
+      "id": "F2022N00327",
+      "name": "Australian Competition and Consumer Commission (Associate Member) Appointment (No. 2) 2022",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 8A(1), (3)"
+      ]
+    },
+    {
+      "id": "F2023L00038",
+      "name": "Consumer Goods (Non-refillable Helium Cylinders) Safety Standard 2022",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2023L00106",
+      "name": "Competition and Consumer (Price Inquiry\u2014Retail Deposit Products) Direction 2023",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95H(1), 95J(6), 95K(1)"
+      ]
+    },
+    {
+      "id": "F2023L00994",
+      "name": "Competition and Consumer (Gas Market Code) Regulations 2023",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 172"
+      ]
+    },
+    {
+      "id": "F2023L01185",
+      "name": "Consumer Goods (Toys for Children up to and including 36 Months of Age) Safety Standard 2023",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2023L01187",
+      "name": "Consumer Goods (Care Labelling) Information Standard 2023",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 134(1) of Sch 2"
+      ]
+    },
+    {
+      "id": "F2023L01470",
+      "name": "Competition and Consumer (Price Monitoring\u2014Domestic Air Passenger Transport) Direction 2023",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95ZE(1) and 95ZH(1)"
+      ]
+    },
+    {
+      "id": "F2023N00005",
+      "name": "Competition and Consumer (Price Inquiry\u2014Child Care) Instrument 2023",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": []
+    },
+    {
+      "id": "F2023N00035",
+      "name": "Competition and Consumer (Data Standards Chair) Appointment (No. 1) 2023",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 56FG(1)"
+      ]
+    },
+    {
+      "id": "F2023N00058",
+      "name": "Australian Competition Tribunal \u2013 Part-Time President, Deputy Presidents and Members \u2013 Appointment (No. 1) 2023",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 30(3)"
+      ]
+    },
+    {
+      "id": "F2023N00068",
+      "name": "Competition and Consumer (Price Inquiry\u2014Retail Deposit Products) Instrument 2023",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95L(1)"
+      ]
+    },
+    {
+      "id": "F2023N00137",
+      "name": "Australian Competition and Consumer Commission \u2013 Full-time Member and Deputy Chairperson \u2013Reappointment (No. 1) 2023",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 7(2) and 10(1)"
+      ]
+    },
+    {
+      "id": "F2023N00227",
+      "name": "Australian Competition and Consumer Commission (Acting Chairperson) Appointment (No. 2) 2023",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "para 11(2)(a)"
+      ]
+    },
+    {
+      "id": "F2023N00318",
+      "name": "Australian Competition and Consumer Commission (Acting Chairperson) Appointment (No. 3) 2023",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "para 11(2)(a)"
+      ]
+    },
+    {
+      "id": "F2023N00572",
+      "name": "Australian Competition and Consumer Commission (Acting Chairperson) Appointment (No. 5) 2023",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "para 11(2)(a)"
+      ]
+    },
+    {
+      "id": "F2023N00600",
+      "name": "National Competition Council \u2013 Part-time Councillor \u2013 Reappointment (No. 1) 2023",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 29C(2)"
+      ]
+    },
+    {
+      "id": "F2023N00626",
+      "name": "Competition and Consumer (Consumer Data Right\u2014Data Standards Advisory Committee) Amendment Instrument 2023",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "para 56FH(2)(a)"
+      ]
+    },
+    {
+      "id": "F2024L00132",
+      "name": "Competition and Consumer (Price Inquiry\u2014Supermarkets) Direction 2024",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95H(1), 95J(6), 95K(1)"
+      ]
+    },
+    {
+      "id": "F2024L00362",
+      "name": "Consumer Goods (Bicycle Helmets) Safety Standard 2024",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2024L00494",
+      "name": "Competition and Consumer (Designated Complaints) Determination 2024",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 154ZZ"
+      ]
+    },
+    {
+      "id": "F2024L00512",
+      "name": "Consumer Goods (Toppling Furniture) Information Standard 2024",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 134(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2024L00537",
+      "name": "Corporations and Competition (CS Services) Instrument 2024",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 153ZEF(1)"
+      ]
+    },
+    {
+      "id": "F2024L00891",
+      "name": "Consumer Goods (Infant Sleep Products) Safety Standard 2024",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 104(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2024L00892",
+      "name": "Consumer Goods (Infant Products) Information Standard 2024",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 134(1) of sch 2"
+      ]
+    },
+    {
+      "id": "F2024L01605",
+      "name": "Competition and Consumer (Industry Codes\u2014Franchising) Regulations 2024",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 51AE"
+      ]
+    },
+    {
+      "id": "F2024L01651",
+      "name": "Competition and Consumer (Industry Codes\u2014Food and Grocery) Regulations 2024",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 51AE, 172(1)"
+      ]
+    },
+    {
+      "id": "F2024N00175",
+      "name": "National Competition Council \u2013 Three Part-time Councillors \u2013 Appointments and Reappointment (No. 1) 2024",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 29C(2)"
+      ]
+    },
+    {
+      "id": "F2024N00208",
+      "name": "Competition and Consumer (Consumer Data Right\u2014Data Standards Advisory Committee) Appointment 2024",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "para 56FH(2)(a)"
+      ]
+    },
+    {
+      "id": "F2024N00245",
+      "name": "Competition and Consumer (Australian Competition Tribunal Acting President) Appointment (No. 1) 2024",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 34(1)"
+      ]
+    },
+    {
+      "id": "F2024N00246",
+      "name": "Competition and Consumer (Australian Competition Tribunal Deputy Registrar) Appointment (No. 1) 2024",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 44(2)"
+      ]
+    },
+    {
+      "id": "F2024N00249",
+      "name": "Competition and Consumer (Price Inquiry\u2014Supermarkets) Instrument 2024",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95L"
+      ]
+    },
+    {
+      "id": "F2024N00364",
+      "name": "Competition and Consumer (Designated Complaints) (Treasury) Delegations 2024",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 154ZY"
+      ]
+    },
+    {
+      "id": "F2024N00365",
+      "name": "Competition and Consumer (Designated Complaints\u2014Approval of Designated Complainants) (Approved Forms) Instrument 2024",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 154ZP"
+      ]
+    },
+    {
+      "id": "F2024N00368",
+      "name": "Australian Competition and Consumer Commission (Acting Chairperson) Appointments (No. 1) 2024",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "para 11(2)(a)"
+      ]
+    },
+    {
+      "id": "F2024N00468",
+      "name": "Australian Competition and Consumer Commission (Associate Member) Appointment (No. 1) 2024",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 8A(1), (3)"
+      ]
+    },
+    {
+      "id": "F2024N00469",
+      "name": "Australian Competition and Consumer Commission (Associate Member) Appointment (No. 2) 2024",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 8A(1) and (3)"
+      ]
+    },
+    {
+      "id": "F2024N00477",
+      "name": "Competition and Consumer (Consumer Data Right\u2014Participating Tasmanian Government Entity) Declaration 2024",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 56AS"
+      ]
+    },
+    {
+      "id": "F2024N00540",
+      "name": "Australian Competition and Consumer Commission \u2013 Full-time Member \u2013 Appointment (No. 1) 2024",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 7(2)"
+      ]
+    },
+    {
+      "id": "F2024N00541",
+      "name": "Australian Competition and Consumer Commission (Associate Member) Appointment (No. 3) 2024",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 8A(1) and (3)"
+      ]
+    },
+    {
+      "id": "F2024N00597",
+      "name": "Australian Competition and Consumer Commission (Acting Chairperson) Appointment (No. 1) 2024",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "para 11(2)(a)"
+      ]
+    },
+    {
+      "id": "F2024N00841",
+      "name": "Australian Competition Tribunal \u2013 Part-time Member \u2013 Appointments (No. 1) 2024",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 30(3)"
+      ]
+    },
+    {
+      "id": "F2024N00991",
+      "name": "Australian Competition and Consumer Commission (Associate Member) Appointment (No. 4) 2024",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 8A(1) and (3)"
+      ]
+    },
+    {
+      "id": "F2024N01080",
+      "name": "Australian Competition Tribunal \u2013 Part-time Member \u2013 Appointment (No. 1) 2024",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 30(3)"
+      ]
+    },
+    {
+      "id": "F2024N01081",
+      "name": "Australian Competition Tribunal \u2013 Part-time Member \u2013 Appointment (No. 2) 2024",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 30(3)"
+      ]
+    },
+    {
+      "id": "F2024N01090",
+      "name": "Competition and Consumer (Australian Competition and Consumer Commission\u2014Standing Acting Arrangements) Appointment 2024",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 11(2)"
+      ]
+    },
+    {
+      "id": "F2024N01169",
+      "name": "Competition and Consumer (Data Standards Chair) Appointment (No. 1) 2024",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 56GF(1)"
+      ]
+    },
+    {
+      "id": "F2025L00751",
+      "name": "Competition and Consumer (Australian Consumer Law\u2014Country of Origin Information for Seafood for Immediate Consumption) Information Standard 2025",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "sch 2 (s 134(1))"
+      ]
+    },
+    {
+      "id": "F2025L00753",
+      "name": "Competition and Consumer (Notification of Acquisitions) Determination 2025",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 51ABP, 51ABQ, 51ABS(6), 51ABY(5), 51ABZQ(5), 51ABZZI(6), 100A(3), 100C(2), 100D(2), 51ABU(3), 51ABX(2), 51ABZA(3), 51ABZC(3), 51ABZO(3), 51ABZP(3), 51ABZS(3), 51ABZU(3), 51ABZJ(4)"
+      ]
+    },
+    {
+      "id": "F2025L01011",
+      "name": "Competition and Consumer (Price Inquiry\u2014Electricity) Direction 2025",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95H(1)"
+      ]
+    },
+    {
+      "id": "F2025L01012",
+      "name": "Competition and Consumer (Price Inquiry\u2014Natural Gas) Direction 2025",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95H(1)"
+      ]
+    },
+    {
+      "id": "F2025L01078",
+      "name": "Competition and Consumer (Price Notifications\u2014Australia Post Letter Services) Declaration 2025",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95X"
+      ]
+    },
+    {
+      "id": "F2025L01580",
+      "name": "Competition and Consumer (Industry Codes\u2014Cash Acceptance) Regulations 2025",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 172"
+      ]
+    },
+    {
+      "id": "F2025L01598",
+      "name": "Competition and Consumer (Price Monitoring\u2014Petroleum Fuels) Direction 2025",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95ZE(1), 95ZH(1)"
+      ]
+    },
+    {
+      "id": "F2025L01603",
+      "name": "Competition and Consumer (Notification of Acquisitions) Amendment (2025 Measures No. 1) Determination 2025",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 51ABP, 51ABQ, 51ABRA, 51ABS(6), 51ABU(3), 51ABV(3), 51ABZZI(6), 100C(2), 112(2)"
+      ]
+    },
+    {
+      "id": "F2025L01604",
+      "name": "Competition and Consumer (Notification of Acquisitions\u2014Forms) Determination 2025",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 51ABY(5), 51ABZQ(5)"
+      ]
+    },
+    {
+      "id": "F2025N00203",
+      "name": "National Competition Council (Acting President) Appointment (No. 1) 2025",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 29E"
+      ]
+    },
+    {
+      "id": "F2025N00523",
+      "name": "Competition and Consumer (Motor Vehicle Service and Repair Information Scheme Adviser) Appointment 2025",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 57FA(2)"
+      ]
+    },
+    {
+      "id": "F2025N00633",
+      "name": "Competition and Consumer (Consumer Data Right\u2014Data Standards Advisory Committee) Appointment 2025",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "para 56FH(2)(a)"
+      ]
+    },
+    {
+      "id": "F2025N00666",
+      "name": "National Competition Council \u2013 Council President and Councillors \u2013 Appointment and Reappointments (No. 1) 2025",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 29C(2)"
+      ]
+    },
+    {
+      "id": "F2025N00785",
+      "name": "Competition and Consumer (Price Inquiry\u2014Electricity) Instrument 2025",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95L(1)"
+      ]
+    },
+    {
+      "id": "F2025N00786",
+      "name": "Competition and Consumer (Price Inquiry\u2014Natural Gas) Instrument 2025",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95L(1)"
+      ]
+    },
+    {
+      "id": "F2025N00810",
+      "name": "Australian Competition and Consumer Commission \u2013 Member \u2013 Appointment (No. 1) 2025",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 7(2)"
+      ]
+    },
+    {
+      "id": "F2025N00984",
+      "name": "Australian Competition and Consumer Commission \u2013 Members \u2013 Appointment and Reappointment (No. 1) 2025",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 7(2)"
+      ]
+    },
+    {
+      "id": "F2025N00985",
+      "name": "Competition and Consumer (Data Standards Chair) Appointment (No. 1) 2025",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 56FG(1)"
+      ]
+    },
+    {
+      "id": "F2026L00610",
+      "name": "Consumer Goods (Baby Bottle Self-feeding Devices) Permanent Ban 2026",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "sch 2 (s 114(1))"
+      ]
+    },
+    {
+      "id": "F2026L00627",
+      "name": "Competition and Consumer (Scams Prevention Framework\u2014Regulated Sectors) Designation 2026",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 58AC(1), 58AD, 58ED(1)"
+      ]
+    },
+    {
+      "id": "F2026L00685",
+      "name": "Competition and Consumer (Scams Prevention Framework\u2014External Dispute Resolution) Authorisation 2026",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "para 58DB(1)(a)"
+      ]
+    },
+    {
+      "id": "F2026L00753",
+      "name": "Competition and Consumer (Price Notifications\u2014Aeronautical Services to NSW Regional Airlines) Declaration 2026",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95X"
+      ]
+    },
+    {
+      "id": "F2026L00754",
+      "name": "Competition and Consumer (Prices Surveillance\u2014Aeronautical Services to NSW Regional Airlines) Direction 2026",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95ZH"
+      ]
+    },
+    {
+      "id": "F2026L00769",
+      "name": "Competition and Consumer (Exceptional Circumstances) (No. 1) Declaration 2026",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95AE(1)"
+      ]
+    },
+    {
+      "id": "F2026L00797",
+      "name": "Consumer Goods (Aquatic Toys) Safety Standard 2026",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 140K, sch 2 (s 104(1))"
+      ]
+    },
+    {
+      "id": "F2026L00832",
+      "name": "Competition and Consumer (Exceptional Circumstances Class Exemption\u2014Global Supply Chain Disruptions) Determination (No. 1) 2026",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95AC"
+      ]
+    },
+    {
+      "id": "F2026L01140",
+      "name": "Competition and Consumer (Scams Prevention Framework) Rules 2026",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 58GE"
+      ]
+    },
+    {
+      "id": "F2026L01239",
+      "name": "Competition and Consumer (Industry Code\u2014Bulk Wheat) Regulations 2026",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 172(1)"
+      ]
+    },
+    {
+      "id": "F2026L01672",
+      "name": "Competition and Consumer Amendment (Service of Documents) Regulations 2026",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 172"
+      ]
+    },
+    {
+      "id": "F2026L01726",
+      "name": "Competition and Consumer (Industry Codes\u2014Dairy) Amendment (Second Dairy Code Review) Regulations 2026",
+      "collection": "LegislativeInstrument",
+      "sub_collection": "Regulations",
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 51AE, 172"
+      ]
+    },
+    {
+      "id": "F2026L01727",
+      "name": "Competition and Consumer (Price Monitoring\u2014Domestic Air Passenger Transport) Amendment Direction 2026",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95ZE(1), 95ZH(1)"
+      ]
+    },
+    {
+      "id": "F2026L01747",
+      "name": "Competition and Consumer (Exceptional Circumstances\u2014Cyber Incidents) Declaration 2026",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "para 95AE(1)(a), (b)"
+      ]
+    },
+    {
+      "id": "F2026L01772",
+      "name": "Competition and Consumer (Scams Prevention Framework\u2014SPF Codes) Instrument 2026",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 58CB"
+      ]
+    },
+    {
+      "id": "F2026L01776",
+      "name": "Competition and Consumer (Scams Prevention Framework\u2014SPF Codes) Amendment (Banking Code) Instrument 2026",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 58CB"
+      ]
+    },
+    {
+      "id": "F2026L01777",
+      "name": "Competition and Consumer (Scams Prevention Framework\u2014SPF Codes) Amendment (Telecommunications Sector Code) Instrument 2026",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 58CB"
+      ]
+    },
+    {
+      "id": "F2026L01778",
+      "name": "Competition and Consumer (Scams Prevention Framework\u2014SPF Codes) Amendment (Digital Platforms Code) Instrument 2026",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 58CB"
+      ]
+    },
+    {
+      "id": "F2026L01785",
+      "name": "Competition and Consumer (Exceptional Circumstances) (No. 1) Amendment (No. 2) Declaration 2026",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95AE, 95AF"
+      ]
+    },
+    {
+      "id": "F2026L01801",
+      "name": "Competition and Consumer (Exceptional Circumstances Class Exemption\u2014Cyber Incidents) Determination 2026",
+      "collection": "LegislativeInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 95AC"
+      ]
+    },
+    {
+      "id": "F2026N00097",
+      "name": "National Competition Council \u2013 Council President and Councillors \u2013 Appointments and Reappointments (No. 1) 2026",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 29C(2)"
+      ]
+    },
+    {
+      "id": "F2026N00192",
+      "name": "Australian Competition Tribunal \u2013Deputy Presidents \u2013 Appointment (No. 1) 2026",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 30(3)"
+      ]
+    },
+    {
+      "id": "F2026N00391",
+      "name": "Competition and Consumer (Scams Prevention Framework\u2014Code) Delegations 2026",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 58CD"
+      ]
+    },
+    {
+      "id": "F2026N00536",
+      "name": "Competition and Consumer (Australian Competition Tribunal Registrar and Deputy Registrars) Appointments (No. 1) 2026",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 44(2)"
+      ]
+    },
+    {
+      "id": "F2026N00879",
+      "name": "Australian Competition and Consumer Commission \u2013 Chairperson \u2013 Reappointment (No. 1) 2026",
+      "collection": "NotifiableInstrument",
+      "sub_collection": null,
+      "is_in_force": true,
+      "affecting_provisions": [
+        "s 7(2)"
+      ]
+    }
+  ],
+  "gaps": [
+    "Scanned all in-force Commonwealth LegislativeInstrument and NotifiableInstrument records via authorisedBy. State/Territory subordinate instruments, non-legislative administrative directions not registered on FRL, and instruments with missing authorisedBy metadata on FRL are outside this scan."
+  ]
+}

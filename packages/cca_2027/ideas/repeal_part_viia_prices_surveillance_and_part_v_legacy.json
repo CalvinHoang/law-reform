@@ -1,0 +1,14 @@
+{
+  "idea_id": "repeal_part_viia_prices_surveillance_and_part_v_legacy",
+  "provision": "Competition and Consumer Act 2010 (Cth) Part VIIA (ss 95A-95ZN) & Part V (Carbon tax legacy)",
+  "step": "delete",
+  "mechanism": "Full repeal of Part VIIA—abolishing ministerial price inquiries, ongoing price monitoring, and price-notification declarations (covering airports, stevedoring, fuel, and supermarkets)—and complete repeal of dead-letter Part V carbon-tax price-reduction provisions.",
+  "second_order_channel": "Ends recurring politicised price-shaming inquiries that chill long-horizon capital investment in aviation, ports, and retail logistics, reallocating ACCC and corporate executive bandwidth from defensive inquiry cycles to productive operations.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 0.6,
+  "gni_high_b": 2.4,
+  "biggest_uncertainty": "Whether removing Part VIIA price monitoring leads to higher aeronautical or stevedoring charges at monopoly gateways that exceed the investment and compliance gains.",
+  "lever": "red_tape",
+  "budget_low_b": 0.1,
+  "budget_high_b": 0.4
+}

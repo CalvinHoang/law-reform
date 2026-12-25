@@ -1,0 +1,555 @@
+{
+  "short_title": "Competition and Consumer Amendment (Merger Calibration and Deregulation) Bill 2027",
+  "long_title": "A Bill for an Act to amend the Competition and Consumer Act 2010 to calibrate mandatory acquisition notifications, repeal spent and redundant provisions, and remove wholesale gas price-cap authority, and for related purposes",
+  "principal_act": "Competition and Consumer Act 2010",
+  "commencement_rows": [
+    {
+      "provisions": "1. Sections 1 to 3 and anything in this Act not elsewhere covered by this table",
+      "commencement": "The day this Act receives the Royal Assent.",
+      "details": ""
+    },
+    {
+      "provisions": "2. Schedules 1 to 4",
+      "commencement": "The later of 1 July 2027 and the day after this Act receives the Royal Assent.",
+      "details": ""
+    }
+  ],
+  "schedules": [
+    {
+      "schedule_id": "1",
+      "title": "Part IVA merger calibration",
+      "part_id": "part_iva_mergers",
+      "is_transitional": false,
+      "items": [
+        {
+          "item_num": "1",
+          "target_path": "cca_2010_vol1:Chapter 3/Part IVA/Division 2/Subdivision A/s 51ABRB",
+          "target_label": "After section 51ABRB",
+          "action": "insert",
+          "new_text": "51ABRC  Statutory safe harbour for non-overlapping acquisitions\n(1) Despite sections 51ABO, 51ABP and 51ABQ, an acquisition is not required to be notified under this Part if all of the following conditions are satisfied at the contract date (or, if there is no contract, the date the acquisition is proposed or put into effect):\n(a) no principal party to the acquisition, and no connected entity of a principal party, supplies or acquires goods or services in Australia that are substitutable for, or otherwise competitive with, goods or services supplied or acquired in Australia by the target, a connected entity of the target, another principal party, or a connected entity of another principal party;\n(b) where any principal party (or connected entity of a principal party) supplies or acquires goods or services upstream or downstream of the target (or a connected entity of the target) or another principal party (or connected entity) in Australia, the share of the relevant upstream Australian market held by the upstream party and its connected entities does not exceed 20%, and the share of the relevant downstream Australian market held by the downstream party and its connected entities does not exceed 20%;\n(c) the greater of the consideration for the acquisition and the market value of the shares or assets being acquired—aggregated with the consideration or market value of all other acquisitions by any principal party or its connected entities of shares or assets in the same or related Australian markets during the preceding 3 years—does not exceed $250 million (or such higher indexed amount as is determined by legislative instrument under section 51ABP).\n(2) Subsection (1) does not apply to an acquisition that is in a class of acquisitions determined under section 51ABQ specifically by reference to a designated bottleneck infrastructure facility.\n(3) To avoid doubt, this section does not affect the application of section 50 (prohibition of acquisitions that would result in a substantial lessening of competition) to an acquisition that is put into effect without notification.\n(4) For the purposes of subsection (1), if a person enters into or carries out a scheme for the purpose, or for purposes that include a purpose, of enabling subsection (1) to apply to an acquisition (including by splitting an acquisition into multiple transactions), subsection (1) does not apply to the acquisition.\n(5) In this section, connected entity has the same meaning as in the legislative instrument in force under section 51ABP."
+        },
+        {
+          "item_num": "2",
+          "target_path": "cca_2010_vol1:Chapter 3/Part IVA/Division 2/Subdivision C/s 51ABU",
+          "target_label": "After subsection 51ABU(4)",
+          "sub_target": {
+            "kind": "subsection",
+            "id": "(4)"
+          },
+          "action": "insert",
+          "new_text": "(4A) Despite subsection (4), an instrument made under subsection (3) must not require the payment of a fee for a notification waiver application if the application is accompanied by a written declaration—made by an officer (within the meaning of the Corporations Act 2001) of the applicant, or by the applicant if the applicant is an individual—that the acquisition satisfies paragraphs 51ABRC(1)(a), (b) and (c) (disregarding any scheme mentioned in subsection 51ABRC(4))."
+        },
+        {
+          "item_num": "3",
+          "target_path": "cca_2010_vol1:Chapter 3/Part IVA/Division 2/Subdivision C/s 51ABV",
+          "target_label": "At the end of section 51ABV",
+          "sub_target": {
+            "kind": "subsection",
+            "id": "(6)"
+          },
+          "action": "insert",
+          "new_text": "(7) If a notification waiver application accompanied by a declaration mentioned in subsection 51ABU(4A) is made and the Commission has not made a determination under subsection (1) of this section before the end of 15 business days after the day the application is received, the Commission is taken, at the end of that period, to have made a determination under paragraph (1)(a) that the acquisition is not required to be notified.\n(8) Subsection (7) does not apply if, within 5 business days after receiving the application, the Commission gives the applicant a written notice stating that the application is materially incomplete and specifying the missing information required under subsection 51ABU(3); in that case, the 15-business-day period starts on the day the specified information is received by the Commission. The Commission may give only one notice under this subsection in relation to the application.\n(9) A deemed determination under subsection (7) is void ab initio if the declaration mentioned in subsection 51ABU(4A) was false or misleading in a material particular, knowing it to be false or misleading or being reckless as to whether it is false or misleading, and Division 1B of Part IV (including sections 45AW, 45AY, 45AZA and 45AZB), section 50 and Part VI (including remedial orders under sections 77D and 77E) apply as if no waiver had been granted."
+        }
+      ]
+    },
+    {
+      "schedule_id": "2",
+      "title": "Repeal of spent Part V carbon tax provisions and redundant Part IVBA",
+      "part_id": "part_ivba_and_part_v",
+      "is_transitional": false,
+      "items": [
+        {
+          "item_num": "1",
+          "target_path": "cca_2010_vol1:Chapter 1/Part I/s 2B",
+          "target_label": "Paragraph 2B(1)(aaa)",
+          "sub_target": {"kind": "paragraph", "id": "(aaa)"},
+          "action": "repeal"
+        },
+        {
+          "item_num": "2",
+          "target_path": "cca_2010_vol1:Chapter 1/Part I/s 5",
+          "target_label": "Paragraph 5(1)(aa)",
+          "sub_target": {"kind": "paragraph", "id": "(aa)"},
+          "action": "repeal"
+        },
+        {
+          "item_num": "3",
+          "target_path": "cca_2010_vol1:Chapter 1/Part I/s 5",
+          "target_label": "Paragraph 5(1)(f)",
+          "sub_target": {"kind": "subsection", "id": "(1)"},
+          "action": "omit",
+          "old_text": "(aa), "
+        },
+        {
+          "item_num": "4",
+          "target_path": "cca_2010_vol1:Chapter 1/Part I/s 6",
+          "target_label": "Subparagraph 6(2)(b)(ia)",
+          "sub_target": {"kind": "paragraph", "id": "(ia)"},
+          "action": "repeal"
+        },
+        {
+          "item_num": "5",
+          "target_path": "cca_2010_vol1:Chapter 4/Part IVBA",
+          "target_label": "Part IVBA",
+          "action": "repeal"
+        },
+        {
+          "item_num": "6",
+          "target_path": "cca_2010_vol2:Chapter 4/Part V/Division 1/s 60AA",
+          "target_label": "Section 60AA",
+          "action": "repeal"
+        },
+        {
+          "item_num": "7",
+          "target_path": "cca_2010_vol2:Chapter 4/Part V/Division 1/s 60A",
+          "target_label": "Section 60A (definition of applicable compliance period)",
+          "action": "omit",
+          "old_text": "applicable compliance period, for a carbon tax removal substantiation notice, has the meaning given by subsection 60FC(2)."
+        },
+        {
+          "item_num": "8",
+          "target_path": "cca_2010_vol2:Chapter 4/Part V/Division 1/s 60A",
+          "target_label": "Section 60A (definitions of carbon tax removal substantiation notice and statement)",
+          "action": "omit",
+          "old_text": "carbon tax removal substantiation notice has the meaning given by subsection 60FA(3).\ncarbon tax removal substantiation statement has the meaning given by subsection 60FD(3)."
+        },
+        {
+          "item_num": "9",
+          "target_path": "cca_2010_vol2:Chapter 4/Part V/Division 1/s 60A",
+          "target_label": "Section 60A (definition of engages in price exploitation in relation to the carbon tax repeal)",
+          "action": "omit",
+          "old_text": "engages in price exploitation in relation to the carbon tax repeal: see section 60C."
+        },
+        {
+          "item_num": "10",
+          "target_path": "cca_2010_vol2:Chapter 4/Part V/Division 1/s 60A",
+          "target_label": "Section 60A (definition of infringement notice provision)",
+          "action": "substitute",
+          "old_text": "infringement notice provision means section 60C or 60K.",
+          "new_text": "infringement notice provision means a provision to which Division 5 applies (including under section 153N)."
+        },
+        {
+          "item_num": "11",
+          "target_path": "cca_2010_vol2:Chapter 4/Part V/Division 1/s 60B",
+          "target_label": "Section 60B",
+          "action": "repeal"
+        },
+        {
+          "item_num": "12",
+          "target_path": "cca_2010_vol2:Chapter 4/Part V/Division 2/s 60C",
+          "target_label": "Section 60C",
+          "action": "repeal"
+        },
+        {
+          "item_num": "13",
+          "target_path": "cca_2010_vol2:Chapter 4/Part V/Division 2/s 60CA",
+          "target_label": "Section 60CA",
+          "action": "repeal"
+        },
+        {
+          "item_num": "14",
+          "target_path": "cca_2010_vol2:Chapter 4/Part V/Division 2/s 60D",
+          "target_label": "Section 60D",
+          "action": "repeal"
+        },
+        {
+          "item_num": "15",
+          "target_path": "cca_2010_vol2:Chapter 4/Part V/Division 2/s 60E",
+          "target_label": "Section 60E",
+          "action": "repeal"
+        },
+        {
+          "item_num": "16",
+          "target_path": "cca_2010_vol2:Chapter 4/Part V/Division 2/s 60F",
+          "target_label": "Section 60F",
+          "action": "repeal"
+        },
+        {
+          "item_num": "17",
+          "target_path": "cca_2010_vol2:Chapter 4/Part V/Division 2A/s 60FA",
+          "target_label": "Section 60FA",
+          "action": "repeal"
+        },
+        {
+          "item_num": "18",
+          "target_path": "cca_2010_vol2:Chapter 4/Part V/Division 2A/s 60FB",
+          "target_label": "Section 60FB",
+          "action": "repeal"
+        },
+        {
+          "item_num": "19",
+          "target_path": "cca_2010_vol2:Chapter 4/Part V/Division 2A/s 60FC",
+          "target_label": "Section 60FC",
+          "action": "repeal"
+        },
+        {
+          "item_num": "20",
+          "target_path": "cca_2010_vol2:Chapter 4/Part V/Division 2B/s 60FD",
+          "target_label": "Section 60FD",
+          "action": "repeal"
+        },
+        {
+          "item_num": "21",
+          "target_path": "cca_2010_vol2:Chapter 4/Part V/Division 2C/s 60FE",
+          "target_label": "Section 60FE",
+          "action": "repeal"
+        },
+        {
+          "item_num": "22",
+          "target_path": "cca_2010_vol2:Chapter 4/Part V/Division 3/s 60G",
+          "target_label": "Section 60G",
+          "action": "repeal"
+        },
+        {
+          "item_num": "23",
+          "target_path": "cca_2010_vol2:Chapter 4/Part V/Division 3/s 60H",
+          "target_label": "Section 60H",
+          "action": "repeal"
+        },
+        {
+          "item_num": "24",
+          "target_path": "cca_2010_vol2:Chapter 4/Part V/Division 3/s 60J",
+          "target_label": "Section 60J",
+          "action": "repeal"
+        },
+        {
+          "item_num": "25",
+          "target_path": "cca_2010_vol2:Chapter 4/Part V/Division 4/s 60K",
+          "target_label": "Section 60K",
+          "action": "repeal"
+        },
+        {
+          "item_num": "26",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 1/s 75B",
+          "target_label": "Subsection 75B(1)",
+          "sub_target": {"kind": "subsection", "id": "(1)"},
+          "action": "substitute",
+          "old_text": "Part IV, IVB, IVBA, IVBB or IVE, or of section 55B, subsection 56BN(1), 56BO(1) or 56BU(1), section 56BZA, 56BZB or 56BZC, subsection 56BZD(1) or 56BZI(1), section 56BZJ, 60C, 60K or 92",
+          "new_text": "Part IV, IVB, IVBB or IVE, or of section 55B, subsection 56BN(1), 56BO(1) or 56BU(1), section 56BZA, 56BZB or 56BZC, subsection 56BZD(1) or 56BZI(1), section 56BZJ or 92"
+        },
+        {
+          "item_num": "27",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 2/s 76",
+          "target_label": "Subparagraph 76(1)(a)(iaa)",
+          "sub_target": {"kind": "paragraph", "id": "(iaa)"},
+          "action": "repeal"
+        },
+        {
+          "item_num": "28",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 2/s 76",
+          "target_label": "Subparagraph 76(1)(a)(ii)",
+          "sub_target": {"kind": "subsection", "id": "(1)"},
+          "action": "omit",
+          "old_text": "section 60C;"
+        },
+        {
+          "item_num": "29",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 2/s 76",
+          "target_label": "Subsection 76(1A) table (items 5, 6 and 7)",
+          "sub_target": {"kind": "subsection", "id": "(1A)"},
+          "action": "omit",
+          "old_text": "5\na provision of Division 4 of Part IVBA\n6,000 penalty units\n$500,000\n6\nsection 52ZC, 52ZH, 52ZS or 52ZZE\nthe greater of the amounts mentioned in subsection (1B)\n$2,500,000\n7\nany provision of Part IVBA not covered by items 5 and 6 of this table\n600 penalty units\n$500,000"
+        },
+        {
+          "item_num": "30",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 2/s 76",
+          "target_label": "Subsection 76(1A) table (item 8)",
+          "sub_target": {"kind": "subsection", "id": "(1A)"},
+          "action": "substitute",
+          "old_text": "section 55B, 60C or 60K",
+          "new_text": "section 55B"
+        },
+        {
+          "item_num": "31",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 2/s 76",
+          "target_label": "Subsection 76(1B)",
+          "sub_target": {"kind": "subsection", "id": "(1B)"},
+          "action": "substitute",
+          "old_text": "items 1, 3, 6, 7A, 7C, 7D and 13",
+          "new_text": "items 1, 3, 7A, 7C, 7D and 13"
+        },
+        {
+          "item_num": "32",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 2/s 76",
+          "target_label": "Paragraph 76(1B)(c)",
+          "sub_target": {"kind": "subsection", "id": "(1B)"},
+          "action": "substitute",
+          "old_text": "item 3, 6, 7A, 7C or 7D",
+          "new_text": "item 3, 7A, 7C or 7D"
+        },
+        {
+          "item_num": "33",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 2/s 76",
+          "target_label": "Subsection 76(4A)",
+          "sub_target": {"kind": "subsection", "id": "(4A)"},
+          "action": "repeal"
+        },
+        {
+          "item_num": "34",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 2/s 77A",
+          "target_label": "Subsection 77A(3) (definition of civil liability)",
+          "action": "substitute",
+          "old_text": "a provision of Part IV or Part V.",
+          "new_text": "a provision of Part IV."
+        },
+        {
+          "item_num": "35",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 5/s 80",
+          "target_label": "Subparagraph 80(1)(a)(iiaa)",
+          "sub_target": {"kind": "paragraph", "id": "(iiaa)"},
+          "action": "repeal"
+        },
+        {
+          "item_num": "36",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 5/s 80",
+          "target_label": "Subparagraph 80(1)(a)(iii)",
+          "sub_target": {"kind": "subsection", "id": "(1)"},
+          "action": "omit",
+          "old_text": "section 60C;"
+        },
+        {
+          "item_num": "37",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 5/s 80",
+          "target_label": "Subsection 80(1A)",
+          "sub_target": {"kind": "subsection", "id": "(1A)"},
+          "action": "substitute",
+          "old_text": "section 50, 60C or 60K.",
+          "new_text": "section 50."
+        },
+        {
+          "item_num": "38",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 5/s 80A",
+          "target_label": "Section 80A",
+          "action": "repeal"
+        },
+        {
+          "item_num": "39",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 5/s 82",
+          "target_label": "Paragraph 82(1)(a)",
+          "sub_target": {"kind": "subsection", "id": "(1)"},
+          "action": "substitute",
+          "old_text": "a provision of Part IV, IVB, IVBA, IVBB or IVE; or",
+          "new_text": "a provision of Part IV, IVB, IVBB or IVE; or"
+        },
+        {
+          "item_num": "40",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 5/s 83",
+          "target_label": "Subparagraph 83(1)(a)(i)",
+          "sub_target": {"kind": "subsection", "id": "(1)"},
+          "action": "substitute",
+          "old_text": "a provision of Part IV, IVB, IVBA, IVBB or IVE; or",
+          "new_text": "a provision of Part IV, IVB, IVBB or IVE; or"
+        },
+        {
+          "item_num": "41",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 5/s 84",
+          "target_label": "Paragraph 84(1)(b)",
+          "sub_target": {"kind": "subsection", "id": "(1)"},
+          "action": "substitute",
+          "old_text": "Part IVB, IVBA, IVBB or IVE, section 55B, Part V",
+          "new_text": "Part IVB, IVBB or IVE, section 55B"
+        },
+        {
+          "item_num": "42",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 5/s 84",
+          "target_label": "Paragraph 84(3)(b)",
+          "sub_target": {"kind": "subsection", "id": "(3)"},
+          "action": "substitute",
+          "old_text": "Part IVB, IVBA, IVBB or IVE, section 55B, Part V",
+          "new_text": "Part IVB, IVBB or IVE, section 55B"
+        },
+        {
+          "item_num": "43",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 5/s 85",
+          "target_label": "Paragraph 85(1)(aa)",
+          "sub_target": {"kind": "paragraph", "id": "(aa)"},
+          "action": "repeal"
+        },
+        {
+          "item_num": "44",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 5/s 86C",
+          "target_label": "Paragraph 86C(2)(a)",
+          "sub_target": {"kind": "subsection", "id": "(2)"},
+          "action": "substitute",
+          "old_text": "except in the case of contravening conduct that relates to section 60C or 60K or Part IVE—a community service order;",
+          "new_text": "except in the case of contravening conduct that relates to Part IVE—a community service order;"
+        },
+        {
+          "item_num": "45",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 5/s 86C",
+          "target_label": "Subsection 86C(4) (definition of contravening conduct)",
+          "sub_target": {"kind": "subsection", "id": "(4)"},
+          "action": "substitute",
+          "old_text": "contravenes Part IV, IVB, IVBA, IVBB or IVE, section 55B, subsection 56BN(1), 56BO(1) or 56BU(1), section 56BZA, 56BZB or 56BZC, subsection 56BZD(1) or 56BZI(1), section 56BZJ, 60C, 60K or 92",
+          "new_text": "contravenes Part IV, IVB, IVBB or IVE, section 55B, subsection 56BN(1), 56BO(1) or 56BU(1), section 56BZA, 56BZB or 56BZC, subsection 56BZD(1) or 56BZI(1), section 56BZJ or 92"
+        },
+        {
+          "item_num": "46",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 5/s 87",
+          "target_label": "Subsection 87(1)",
+          "sub_target": {"kind": "subsection", "id": "(1)"},
+          "action": "substitute",
+          "old_text": "Part IV, Division 2 of Part IVB, or Part IVBA or IVE, or of section 55B, subsection 56BO(1) or 56BU(1), section 56BZA, 56BZB or 56BZC, subsection 56BZD(1), section 56BZJ, 60C or 60K,",
+          "new_text": "Part IV, Division 2 of Part IVB, or Part IVE, or of section 55B, subsection 56BO(1) or 56BU(1), section 56BZA, 56BZB or 56BZC, subsection 56BZD(1) or section 56BZJ,"
+        },
+        {
+          "item_num": "47",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 5/s 87",
+          "target_label": "Paragraph 87(1A)(a)",
+          "sub_target": {"kind": "subsection", "id": "(1A)"},
+          "action": "substitute",
+          "old_text": "Division 2 of Part IVB, Part IVBA or IVE, subsection 56BN(1), 56BO(1) or 56BU(1), section 56BZA, 56BZB or 56BZC, subsection 56BZD(1) or 56BZI(1), section 56BZJ, 60C or 60K,",
+          "new_text": "Division 2 of Part IVB or Part IVE, subsection 56BN(1), 56BO(1) or 56BU(1), section 56BZA, 56BZB or 56BZC, subsection 56BZD(1) or 56BZI(1), section 56BZJ,"
+        },
+        {
+          "item_num": "48",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 5/s 87",
+          "target_label": "Subsection 87(1C)",
+          "sub_target": {"kind": "subsection", "id": "(1C)"},
+          "action": "substitute",
+          "old_text": "Part IV, Division 2 of Part IVB, Part IVBA or IVE, subsection 56BN(1), 56BO(1) or 56BU(1), section 56BZA, 56BZB or 56BZC, subsection 56BZD(1) or 56BZI(1), section 56BZJ, 60C or 60K,",
+          "new_text": "Part IV, Division 2 of Part IVB or Part IVE, subsection 56BN(1), 56BO(1) or 56BU(1), section 56BZA, 56BZB or 56BZC, subsection 56BZD(1) or 56BZI(1), section 56BZJ,"
+        },
+        {
+          "item_num": "49",
+          "target_path": "cca_2010_vol3:Chapter 8/Part XII/s 155",
+          "target_label": "Paragraph 155(2)(ib)",
+          "sub_target": {"kind": "paragraph", "id": "(ib)"},
+          "action": "repeal"
+        },
+        {
+          "item_num": "50",
+          "target_path": "cca_2010_vol3:Chapter 8/Part XII/s 155",
+          "target_label": "Subsection 155(9AB)",
+          "sub_target": {"kind": "subsection", "id": "(9AB)"},
+          "action": "repeal"
+        },
+        {
+          "item_num": "51",
+          "target_path": "cca_2010_vol3:Chapter 8/Part XII/s 155AAA",
+          "target_label": "Subsection 155AAA(21) (paragraph (ba) of the definition of protected information)",
+          "action": "omit",
+          "old_text": "information that was obtained by the Commission under paragraph 60FD(2)(b) or section 60FA or 60H; or"
+        },
+        {
+          "item_num": "52",
+          "target_path": "cca_2010_vol2:Chapter 4/Part V/Division 1/s 60A",
+          "target_label": "Section 60A (definition of regulated goods)",
+          "action": "omit",
+          "old_text": "regulated goods: see section 60B."
+        },
+        {
+          "item_num": "53",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 2/s 76",
+          "target_label": "Subparagraph 76(1)(a)(iia)",
+          "sub_target": {"kind": "subsection", "id": "(1)"},
+          "action": "omit",
+          "old_text": "section 60K;"
+        },
+        {
+          "item_num": "54",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 2/s 76",
+          "target_label": "Heading to subsection 76(4A)",
+          "action": "omit",
+          "old_text": "Specified provisions of Part IVBA"
+        },
+        {
+          "item_num": "55",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 5/s 80",
+          "target_label": "Subparagraph 80(1)(a)(iv)",
+          "sub_target": {"kind": "subsection", "id": "(1)"},
+          "action": "omit",
+          "old_text": "section 60K;"
+        },
+        {
+          "item_num": "56",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 5/s 82",
+          "target_label": "Paragraph 82(1)(b)",
+          "sub_target": {"kind": "subsection", "id": "(1)"},
+          "action": "substitute",
+          "old_text": "section 55B, 60C or 60K; or",
+          "new_text": "section 55B; or"
+        },
+        {
+          "item_num": "57",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 5/s 83",
+          "target_label": "Subparagraph 83(1)(a)(ii)",
+          "sub_target": {"kind": "subsection", "id": "(1)"},
+          "action": "substitute",
+          "old_text": "section 55B, 60C or 60K; or",
+          "new_text": "section 55B; or"
+        },
+        {
+          "item_num": "58",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 5/s 86C",
+          "target_label": "Paragraph 86C(2)(b)",
+          "sub_target": {"kind": "subsection", "id": "(2)"},
+          "action": "substitute",
+          "old_text": "except in the case of contravening conduct that relates to section 60C or 60K or Part IVE—a probation order",
+          "new_text": "except in the case of contravening conduct that relates to Part IVE—a probation order"
+        },
+        {
+          "item_num": "59",
+          "target_path": "cca_2010_vol2:Chapter 5/Part VI/Division 5/s 87",
+          "target_label": "Paragraph 87(1A)(b)",
+          "sub_target": {"kind": "subsection", "id": "(1A)"},
+          "action": "substitute",
+          "old_text": "Division 2 of Part IVB, Part IVBA or IVE, subsection 56BN(1), 56BO(1) or 56BU(1), section 56BZA, 56BZB or 56BZC, subsection 56BZD(1) or 56BZI(1), section 56BZJ, 60C or 60K,",
+          "new_text": "Division 2 of Part IVB or Part IVE, subsection 56BN(1), 56BO(1) or 56BU(1), section 56BZA, 56BZB or 56BZC, subsection 56BZD(1) or 56BZI(1), section 56BZJ,"
+        }
+      ]
+    },
+    {
+      "schedule_id": "3",
+      "title": "Repeal of wholesale gas price-cap authority",
+      "part_id": "part_ivbb_gas",
+      "is_transitional": false,
+      "items": [
+        {
+          "item_num": "1",
+          "target_path": "cca_2010_vol1:Chapter 4/Part IVBB/Division 2/Subdivision B/s 53T",
+          "target_label": "Subsection 53T(2)",
+          "sub_target": {"kind": "subsection", "id": "(2)"},
+          "action": "repeal_and_substitute",
+          "new_text": "\t(2)\tDespite sections 53P and 53ZF, a gas market code must not include rules setting a price, a maximum price, a minimum price, or a maximum and a minimum price at which a gas market participant offers to supply or acquire, agrees to supply or acquire, or supplies or acquires a gas commodity. To avoid doubt, this subsection does not limit the making of rules under section 53WA or 53WB for the purposes of the Domestic Gas Reservation Act 2026.\n"
+        },
+        {
+          "item_num": "2",
+          "target_path": "cca_2010_vol1:Chapter 4/Part IVBB/Division 2/Subdivision B/s 53T",
+          "target_label": "Subsection 53T(3)",
+          "sub_target": {"kind": "subsection", "id": "(3)"},
+          "action": "omit",
+          "old_text": " or (2)"
+        }
+      ]
+    },
+    {
+      "schedule_id": "4",
+      "title": "Application, saving and transitional provisions",
+      "is_transitional": true,
+      "items": [
+        {
+          "item_num": "1",
+          "target_path": "Transitional",
+          "target_label": "Application of Schedule 1 (Part IVA merger calibration)",
+          "action": "transitional",
+          "new_text": "(1) Section 51ABRC of the Competition and Consumer Act 2010, as inserted by Schedule 1 to this Act, applies in relation to an acquisition whose contract date (or, if there is no contract, the date the acquisition is proposed or put into effect) occurs on or after the commencement of that Schedule.\n(2) Subsections 51ABU(4A) and 51ABV(7) to (9) of that Act, as inserted by Schedule 1 to this Act, apply in relation to a notification waiver application received by the Commission on or after the commencement of that Schedule."
+        },
+        {
+          "item_num": "2",
+          "target_path": "Transitional",
+          "target_label": "Saving of accrued rights and pending proceedings under repealed Part IVBA and Part V carbon tax provisions",
+          "action": "transitional",
+          "new_text": "(1) Despite the repeals and amendments made by Schedule 2 to this Act, Part IVBA, sections 60AA, 60B and 60C to 60K, Part VI and sections 155 and 155AAA of the Competition and Consumer Act 2010, as in force immediately before the commencement of that Schedule, continue to apply on and after that commencement in relation to any right, privilege, obligation, liability, investigation or court proceeding accrued or instituted before that commencement.\n(2) Nothing in Schedule 2 affects the operation of Division 5 of Part V of the Competition and Consumer Act 2010 (including its application via section 153N) or the News Bargaining Charge Act 2026 or any agreement made for the purposes of that Act."
+        },
+        {
+          "item_num": "3",
+          "target_path": "Transitional",
+          "target_label": "Saving of non-price-cap provisions of the Gas Market Code",
+          "action": "transitional",
+          "new_text": "(1) On and after the commencement of Schedule 3 to this Act, any provision of the Competition and Consumer (Gas Market Code) Regulations 2023 that sets a price, maximum price, or minimum price for a gas commodity ceases to have effect.\n(2) All other provisions of those Regulations, including Part 7A (Domestic gas reservation scheme) and transparency, reporting and record-keeping rules, continue in force as if made under the Competition and Consumer Act 2010 as amended by Schedule 3 to this Act."
+        }
+      ]
+    }
+  ]
+}

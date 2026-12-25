@@ -1,0 +1,14 @@
+{
+  "idea_id": "repeal_part_ivbb_gas_price_controls_and_reservation",
+  "provision": "Competition and Consumer Act 2010 (Cth) Part IVBB (ss 53ZZ-53ZZZI)",
+  "step": "delete",
+  "mechanism": "Full repeal of Part IVBB, abolishing the Gas Market Code 2023, wholesale gas price caps, ministerial reasonable-pricing powers, and statutory domestic gas reservation enforcement (including the 2026 consequential amendments). Restore market-clearing wholesale gas pricing linked to international LNG netback with transparent spot and forward contracting, leaving any targeted household energy relief to direct tax-transfer payments (Kaplow-Shavell).",
+  "second_order_channel": "Eliminates sovereign-risk premia on upstream Australian energy exploration and development, unlocks stalled east-coast gas supply and firming generation needed for industrial, manufacturing, and AI/data-centre load growth, and replaces ministerial exemption lobbying with price discovery.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 4.0,
+  "gni_high_b": 28.0,
+  "biggest_uncertainty": "Elasticity of new east-coast upstream gas supply to sovereign-risk removal versus short-run transitional wholesale price spikes faced by domestic industrial gas users before new supply comes online.",
+  "lever": "pricing_and_tendering",
+  "budget_low_b": 0.5,
+  "budget_high_b": 6.0
+}

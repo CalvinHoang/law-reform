@@ -1,0 +1,167 @@
+{
+  "package": "cca_2027",
+  "package_mode": "conditional_legislative_package",
+  "parts": {
+    "part_iva_mergers": {
+      "keep": {
+        "identified_floor_npv_7pct_b": null,
+        "scope_label": "unquantified_conditional",
+        "inputs_used": [
+          "merger_waiver_fee_aud",
+          "merger_phase1_fee_aud"
+        ],
+        "scenario_or_breakeven": {
+          "status": "unresolved",
+          "waiver_fee_aud": 8300.0,
+          "reason": "Private compliance resource cost and counterfactual deal deterrence unmeasured in hashed sources."
+        }
+      },
+      "narrow": {
+        "identified_floor_npv_7pct_b": null,
+        "scope_label": "unquantified_conditional",
+        "inputs_used": [
+          "merger_waiver_fee_aud",
+          "statutory_deemed_waiver_business_days",
+          "non_overlapping_vertical_share_screen",
+          "safe_harbour_transaction_value_cap_m"
+        ],
+        "scenario_or_breakeven": {
+          "status": "conditional_qualitative",
+          "waiver_fee_removed_aud": 8300.0,
+          "reason": "Abolishes $8,300 fee transfer and reduces private compliance/delay on non-overlapping deals while preserving horizontal merger deterrence; real GNI magnitude withheld pending Treasury 2027 Review microdata."
+        }
+      },
+      "repeal": {
+        "identified_floor_npv_7pct_b": null,
+        "scope_label": "unquantified_conditional",
+        "inputs_used": [
+          "merger_waiver_fee_aud",
+          "merger_phase1_fee_aud"
+        ],
+        "scenario_or_breakeven": {
+          "status": "unresolved_adverse_type2",
+          "reason": "Wollmann (2019) provides US causal DiD evidence indicating that raising/removing mandatory notification thresholds sharply reduces horizontal merger enforcement; unquantified Type II harm dominates."
+        }
+      }
+    },
+    "part_ivba_and_part_v": {
+      "keep": {
+        "identified_floor_npv_7pct_b": null,
+        "scope_label": "unquantified_conditional",
+        "inputs_used": [
+          "accc_total_resourcing_2026_27_b"
+        ],
+        "scenario_or_breakeven": {
+          "status": "unresolved",
+          "reason": "Retains spent Part V and redundant Part IVBA regulatory overhang."
+        }
+      },
+      "narrow": {
+        "identified_floor_npv_7pct_b": null,
+        "scope_label": "unquantified_conditional",
+        "inputs_used": [
+          "accc_total_resourcing_2026_27_b"
+        ],
+        "scenario_or_breakeven": {
+          "status": "unresolved",
+          "reason": "Partial retention of spent or superseded Parts yields no protective benefit."
+        }
+      },
+      "repeal": {
+        "identified_floor_npv_7pct_b": null,
+        "scope_label": "unquantified_conditional",
+        "inputs_used": [
+          "accc_total_resourcing_2026_27_b"
+        ],
+        "scenario_or_breakeven": {
+          "status": "conditional_qualitative",
+          "reason": "Deletes spent Part V carbon-tax provisions (ss 60AA, 60B, 60C-60K, preserving Division 5 for s 153N) and redundant Part IVBA (superseded by 2026 News Bargaining Charge Act) at zero loss of active protection."
+        }
+      }
+    },
+    "part_ivbb_gas": {
+      "keep": {
+        "identified_floor_npv_7pct_b": null,
+        "scope_label": "unquantified_conditional",
+        "inputs_used": [
+          "accc_total_resourcing_2026_27_b"
+        ],
+        "scenario_or_breakeven": {
+          "status": "unresolved",
+          "reason": "Retains s 53T(2) wholesale gas price-cap authority."
+        }
+      },
+      "narrow": {
+        "identified_floor_npv_7pct_b": null,
+        "scope_label": "unquantified_conditional",
+        "inputs_used": [
+          "accc_total_resourcing_2026_27_b"
+        ],
+        "scenario_or_breakeven": {
+          "status": "conditional_qualitative",
+          "reason": "Repeals s 53T(2) wholesale price-cap power and inserts an express prohibition overriding ss 53P and 53ZF while preserving AER Domestic Gas Reservation baseline powers (ss 53WA-53WB)."
+        }
+      },
+      "repeal": {
+        "identified_floor_npv_7pct_b": null,
+        "scope_label": "unquantified_conditional",
+        "inputs_used": [
+          "accc_total_resourcing_2026_27_b"
+        ],
+        "scenario_or_breakeven": {
+          "status": "unresolved_statutory_collision",
+          "reason": "Full repeal of Part IVBB collides directly with enacted Domestic Gas Reservation (Consequential Amendments) Act 2026."
+        }
+      }
+    },
+    "part_iiia_and_part_iv_rpm": {
+      "keep": {
+        "identified_floor_npv_7pct_b": null,
+        "scope_label": "unquantified_conditional",
+        "inputs_used": [
+          "ncc_total_resourcing_2026_27_b"
+        ],
+        "scenario_or_breakeven": {
+          "status": "conditional_qualitative",
+          "ncc_resourcing_2026_27_b": 0.003254,
+          "reason": "Retained: PC (2013) supports Part IIIA bottleneck access at $3.254m/yr NCC cost; MacKay & Smith (2014) DiD shows repealing per se RPM raised retail prices."
+        }
+      },
+      "narrow": {
+        "identified_floor_npv_7pct_b": null,
+        "scope_label": "unquantified_conditional",
+        "inputs_used": [
+          "ncc_total_resourcing_2026_27_b"
+        ],
+        "scenario_or_breakeven": {
+          "status": "unresolved",
+          "reason": "Part IIIA was already narrowed via post-Harper s 44CA criteria in 2017."
+        }
+      },
+      "repeal": {
+        "identified_floor_npv_7pct_b": null,
+        "scope_label": "unquantified_conditional",
+        "inputs_used": [
+          "ncc_total_resourcing_2026_27_b"
+        ],
+        "scenario_or_breakeven": {
+          "status": "unresolved_adverse_type2",
+          "reason": "Unmitigated bottleneck hold-up (Part IIIA) and higher retail prices (MacKay & Smith 2014 on RPM)."
+        }
+      }
+    }
+  },
+  "whole_scheme_redesign": {
+    "identified_floor_npv_7pct_b": null,
+    "scope_label": "unquantified_conditional",
+    "inputs_used": [
+      "accc_total_resourcing_2026_27_b",
+      "ncc_total_resourcing_2026_27_b"
+    ],
+    "scenario_or_breakeven": {
+      "status": "deferred_out_of_scope",
+      "accc_resourcing_2026_27_b": 0.358271,
+      "reason": "Full clean-sheet CCA rewrite across Parts X-XII and Schedule 2 ACL requires CFFR intergovernmental consent and State/Territory ACL alignment beyond this Bill's substantive scope."
+    }
+  }
+}

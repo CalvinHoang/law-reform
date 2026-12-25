@@ -1,0 +1,327 @@
+{
+  "package": "cca_2027",
+  "regime_scope": {
+    "law_kind": "regulatory",
+    "primary_base": {
+      "label": "ACCC 2026-27 Total Agency Resourcing (post-AER separation)",
+      "value_b": 0.358271,
+      "source_id": "budget_2026_27_bp4_tables",
+      "line": 4590,
+      "quoted_figure": "358,271",
+      "scale": 1e-6
+    },
+    "booked_measures": [
+      {
+        "measure": "Part IVA mandatory suspensory merger notification regime (effective 1 Jan 2026) and F2025L00753 fees",
+        "source_id": "f2025l00753_es"
+      },
+      {
+        "measure": "2026-27 Budget Paper No. 4 ACCC ($358.271m) and NCC ($3.254m) resourcing",
+        "source_id": "budget_2026_27_bp4_tables"
+      },
+      {
+        "measure": "Domestic Gas Reservation (Consequential Amendments) Act 2026 (C2026A00121, assented 2 Dec 2026)",
+        "source_id": "cca_amend_gas_2026"
+      },
+      {
+        "measure": "Competition and Consumer Amendment (Unfair Trading Practices) Act 2026 (C2026A00064, commences 1 Jul 2027)",
+        "source_id": "cca_amend_utp_2026"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "part_id": "part_iva_mergers",
+      "title": "Part IVA — Mandatory Notification of Acquisitions",
+      "sections": ["51ABRB", "51ABRC", "51ABU", "51ABV"],
+      "options": {
+        "keep": {
+          "what_it_costs": "Retains $8,300 waiver fee and $56,800 Phase 1 fee (f2025l00753_es L652-653) plus unmeasured private legal/advisory compliance costs and deal delays across ~67% over-captured waiver applications.",
+          "what_it_protects": "Maintains mandatory suspensory screening against horizontal stealth consolidation (Wollmann 2019).",
+          "dynamic_effects": "Perpetuates Baumol talent drain into routine zero-overlap waiver filings and adds friction to corporate restructures and venture exits.",
+          "durability": {
+            "likelihood_to_last": "Low — Treasury already announced an early Q1 2027 Threshold Review due to Year-1 over-capture.",
+            "reversal_cost": "Low — ministerial instrument F2025L00753 can be amended without primary legislation."
+          },
+          "identified_floor_npv_7pct_b": null,
+          "scope_label": "unquantified_conditional",
+          "claim_ids": ["CCA_WAIVER_FEE_TRANSFER", "CCA_PHASE1_FEE_TRANSFER", "CCA_PART_IVA_REAL_GNI_UNRESOLVED"],
+          "scenario_or_breakeven": {
+            "status": "unresolved",
+            "waiver_fee_aud": 8300.0,
+            "reason": "Private compliance resource cost and counterfactual deal deterrence unmeasured in hashed sources."
+          },
+          "expected_growth_assessment": "Inferior to Narrow: imposes deadweight compliance friction on non-overlapping deals without incremental horizontal deterrence."
+        },
+        "narrow": {
+          "what_it_costs": "Forgone Commonwealth waiver fee receipts ($8,300/filing transfer) on non-overlapping deals; residual vertical-foreclosure Type II risk bounded by horizontal non-overlap against the target, 20% upstream/downstream market-share screen, $250m 3-year cumulative value cap, dedicated anti-avoidance rule, and ministerial bottleneck call-in.",
+          "what_it_protects": "Preserves mandatory suspensory screening and full fee/review machinery for all horizontal and large vertical acquisitions, respecting Wollmann (2019) deterrence.",
+          "dynamic_effects": "Eliminates pre-transaction state touchpoints (2 to 0) on non-overlapping acquisitions via statutory safe harbour (s 51ABRC), zero-fee waiver (s 51ABU(4A)), and 15-business-day deemed waiver with single 5-day stop-the-clock and knowing/reckless void-ab-initio safeguard (ss 51ABV(7)-(9)), speeding capital reallocation.",
+          "durability": {
+            "likelihood_to_last": "High — codified in primary statute (ss 51ABRC, 51ABU, 51ABV) rather than revocable ministerial instrument.",
+            "reversal_cost": "Medium — requires Parliamentary amendment to restore fees or remove deemed waiver."
+          },
+          "identified_floor_npv_7pct_b": null,
+          "scope_label": "unquantified_conditional",
+          "claim_ids": ["CCA_WAIVER_FEE_TRANSFER", "CCA_PART_IVA_REAL_GNI_UNRESOLVED"],
+          "scenario_or_breakeven": {
+            "status": "conditional_qualitative",
+            "waiver_fee_removed_aud": 8300.0,
+            "reason": "Abolishes $8,300 fee transfer and reduces private compliance/delay on non-overlapping deals while preserving horizontal merger deterrence; real GNI magnitude withheld pending Treasury 2027 Review microdata."
+          },
+          "expected_growth_assessment": "Expected positive real GNI, GDP, and productivity direction by cutting Type I over-capture while preserving horizontal deterrence; magnitude withheld pending Treasury 2027 Review microdata."
+        },
+        "repeal": {
+          "what_it_costs": "Wollmann (2019) causal DiD evidence shows abolishing mandatory pre-merger notification causes horizontal merger enforcement to collapse and triggers endogenous stealth consolidation.",
+          "what_it_protects": "Eliminates all mandatory merger filing fees, waiting periods, and private notification compliance costs.",
+          "dynamic_effects": "Higher market concentration in local/regional markets risks higher markups, lower productivity dispersion, and reduced entry.",
+          "durability": {
+            "likelihood_to_last": "Low — acute local concentration scandals would trigger rapid re-enactment.",
+            "reversal_cost": "High — rebuilding mandatory merger infrastructure and unwinding consummated stealth mergers is costly."
+          },
+          "identified_floor_npv_7pct_b": null,
+          "scope_label": "unquantified_conditional",
+          "claim_ids": ["CCA_WAIVER_FEE_TRANSFER", "CCA_PHASE1_FEE_TRANSFER", "CCA_PART_IVA_REAL_GNI_UNRESOLVED"],
+          "scenario_or_breakeven": {
+            "status": "unresolved_adverse_type2",
+            "reason": "Wollmann (2019) provides US causal DiD evidence indicating that raising/removing mandatory notification thresholds sharply reduces horizontal merger enforcement; unquantified Type II harm dominates."
+          },
+          "expected_growth_assessment": "Rejected due to strong causal evidence of unmitigated Type II stealth-consolidation harm."
+        }
+      },
+      "selected_option": "narrow",
+      "selection_reason": "Narrow directly eliminates the documented ~67% Year-1 over-capture of zero-overlap waiver deals via primary statutory safe harbour, zero-fee waiver, and 15-day deemed waiver while preserving horizontal merger deterrence supported by Wollmann (2019)."
+    },
+    {
+      "part_id": "part_ivba_and_part_v",
+      "title": "Part IVBA (News Media Bargaining Code) & Part V Carbon Tax Provisions (ss 60AA, 60B, 60C-60K)",
+      "sections": ["2B", "5", "6", "60A", "75B", "76", "77A", "80", "80A", "82", "83", "84", "85", "86C", "87", "155", "155AAA"],
+      "options": {
+        "keep": {
+          "what_it_costs": "Retains 480+ lines of spent 2014 carbon tax law (Part V) and unused arbitrary ministerial designation threat (Part IVBA) alongside the enacted 2026 News Bargaining Charge Act.",
+          "what_it_protects": "Zero active protection from spent Part V; redundant backstop from Part IVBA (zero designations in 2021-2026).",
+          "dynamic_effects": "Maintains statutory clutter and arbitrary designation overhang on digital investment.",
+          "durability": {
+            "likelihood_to_last": "Medium — dead statutes persist by inertia.",
+            "reversal_cost": "Low — clean repeal at any time."
+          },
+          "identified_floor_npv_7pct_b": null,
+          "scope_label": "unquantified_conditional",
+          "claim_ids": ["CCA_PART_IVBA_PART_V_REPEAL_REAL_GNI_UNRESOLVED"],
+          "scenario_or_breakeven": {
+            "status": "unresolved",
+            "reason": "Retains spent Part V and redundant Part IVBA regulatory overhang."
+          },
+          "expected_growth_assessment": "Strictly dominated by Repeal on statutory hygiene and institutional norms."
+        },
+        "narrow": {
+          "what_it_costs": "Leaves obsolete statutory machinery in place without removing dead code or redundant designation risk.",
+          "what_it_protects": "No incremental protection over the enacted 2026 News Bargaining Charge Act.",
+          "dynamic_effects": "Negligible improvement over Keep.",
+          "durability": {
+            "likelihood_to_last": "Low — half-measures on spent statutes invite later clean-up.",
+            "reversal_cost": "Low — easily repealed later."
+          },
+          "identified_floor_npv_7pct_b": null,
+          "scope_label": "unquantified_conditional",
+          "claim_ids": ["CCA_PART_IVBA_PART_V_REPEAL_REAL_GNI_UNRESOLVED"],
+          "scenario_or_breakeven": {
+            "status": "unresolved",
+            "reason": "Partial retention of spent or superseded Parts yields no protective benefit."
+          },
+          "expected_growth_assessment": "Dominated by full Repeal of both spent/superseded Parts."
+        },
+        "repeal": {
+          "what_it_costs": "Zero loss of active economic or consumer protection; transitional Schedule 4 saves any pre-commencement accrued rights.",
+          "what_it_protects": "Eliminates spent Part V and redundant Part IVBA ministerial designation overhang without disturbing the separate 2026 News Bargaining Charge Act.",
+          "dynamic_effects": "Improves statutory clarity, cuts legal search/compliance overhead, and removes arbitrary designation risk.",
+          "durability": {
+            "likelihood_to_last": "High — spent carbon tax law and superseded code have no constituency for re-enactment.",
+            "reversal_cost": "High — would require fresh primary legislation."
+          },
+          "identified_floor_npv_7pct_b": null,
+          "scope_label": "unquantified_conditional",
+          "claim_ids": ["CCA_PART_IVBA_PART_V_REPEAL_REAL_GNI_UNRESOLVED"],
+          "scenario_or_breakeven": {
+            "status": "conditional_qualitative",
+            "reason": "Deletes spent Part V carbon-tax provisions (ss 60AA, 60B, 60C-60K, preserving Division 5 for s 153N) and redundant Part IVBA (superseded by 2026 News Bargaining Charge Act) at zero loss of active protection."
+          },
+          "expected_growth_assessment": "Clean, zero-downside deregulatory deletion; real GNI effect immaterial/unquantified."
+        }
+      },
+      "selected_option": "repeal",
+      "selection_reason": "Part V carbon-tax divisions (ss 60AA, 60B, 60C-60K) are wholly spent while Division 5 (ss 60L-60R) is preserved for Part XICA s 153N; Part IVBA had zero designations in 2021-2026 and is superseded by the enacted 2026 News Bargaining Charge Act."
+    },
+    {
+      "part_id": "part_ivbb_gas",
+      "title": "Part IVBB — Gas Market (s 53T(2) Wholesale Price-Cap Authority)",
+      "sections": ["53T"],
+      "options": {
+        "keep": {
+          "what_it_costs": "Retains executive power under s 53T(2) to impose wholesale gas price ceilings/reasonable-price caps, sustaining sovereign-risk premia on upstream gas exploration and development.",
+          "what_it_protects": "Retains rapid executive price-cap tool in extreme spot-price spikes.",
+          "dynamic_effects": "Chills long-horizon upstream CAPEX and compresses flexible commercial contracting.",
+          "durability": {
+            "likelihood_to_last": "Low — Dec 2025 Gas Market Review already recommended phasing out the $12/GJ cap.",
+            "reversal_cost": "Low — regulations can vary or repeal caps."
+          },
+          "identified_floor_npv_7pct_b": null,
+          "scope_label": "unquantified_conditional",
+          "claim_ids": ["CCA_PART_IVBB_PRICE_CAP_REAL_GNI_UNRESOLVED"],
+          "scenario_or_breakeven": {
+            "status": "unresolved",
+            "reason": "Retains s 53T(2) wholesale gas price-cap authority."
+          },
+          "expected_growth_assessment": "Inferior to Narrow because retaining unused statutory price-cap authority perpetuates upstream investment uncertainty."
+        },
+        "narrow": {
+          "what_it_costs": "Removes ministerial power to re-impose wholesale gas price caps under a gas market code; short-run spike exposure handled via Domestic Gas Reservation Act 2026.",
+          "what_it_protects": "Preserves Part IVBB transparency, reporting, good-faith rules, and AER Domestic Gas Reservation baseline powers (ss 53WA-53WB enacted by C2026A00121).",
+          "dynamic_effects": "Reduces sovereign-risk premia on east-coast upstream gas investment by removing statutory price-cap authority while avoiding collision with the 2026 Domestic Gas Reservation Act.",
+          "durability": {
+            "likelihood_to_last": "High — aligns primary statute with the Dec 2025 Gas Market Review's transition away from price caps.",
+            "reversal_cost": "High — requires Parliamentary enactment to restore wholesale price controls."
+          },
+          "identified_floor_npv_7pct_b": null,
+          "scope_label": "unquantified_conditional",
+          "claim_ids": ["CCA_PART_IVBB_PRICE_CAP_REAL_GNI_UNRESOLVED"],
+          "scenario_or_breakeven": {
+            "status": "conditional_qualitative",
+            "reason": "Repeals s 53T(2) wholesale price-cap power and inserts an express prohibition overriding ss 53P and 53ZF while preserving AER Domestic Gas Reservation baseline powers (ss 53WA-53WB)."
+          },
+          "expected_growth_assessment": "Expected positive investment and productivity direction via reduced regulatory price-cap risk; magnitude withheld pending east-coast gas supply elasticity estimation."
+        },
+        "repeal": {
+          "what_it_costs": "Directly collides with and breaks the enacted Domestic Gas Reservation (Consequential Amendments) Act 2026 (C2026A00121), which vests AER gas production baseline powers in Part IVBB (ss 53WA-53WB).",
+          "what_it_protects": "Eliminates all Part IVBB gas market code regulation.",
+          "dynamic_effects": "Creates severe legal uncertainty and statutory incoherence across the Domestic Gas Reservation Act 2026.",
+          "durability": {
+            "likelihood_to_last": "Low — cannot operate coherently without repealing the separate Domestic Gas Reservation Act 2026 (not in manifest).",
+            "reversal_cost": "High — requires re-legislating gas reservation mechanics."
+          },
+          "identified_floor_npv_7pct_b": null,
+          "scope_label": "unquantified_conditional",
+          "claim_ids": ["CCA_PART_IVBB_PRICE_CAP_REAL_GNI_UNRESOLVED"],
+          "scenario_or_breakeven": {
+            "status": "unresolved_statutory_collision",
+            "reason": "Full repeal of Part IVBB collides directly with enacted Domestic Gas Reservation (Consequential Amendments) Act 2026."
+          },
+          "expected_growth_assessment": "Rejected due to direct statutory collision with enacted 2026 Domestic Gas Reservation Act."
+        }
+      },
+      "selected_option": "narrow",
+      "selection_reason": "Repealing s 53T(2) removes distortionary wholesale gas price-cap authority in line with the Dec 2025 Gas Market Review while preserving ss 53WA-53WB so there is zero collision with the enacted 2026 Domestic Gas Reservation Act."
+    },
+    {
+      "part_id": "part_iiia_and_part_iv_rpm",
+      "title": "Part IIIA (National Access Regime / NCC) & Part IV s 48 / Part VIII (Per Se Resale Price Maintenance)",
+      "sections": ["44CA", "48", "96"],
+      "options": {
+        "keep": {
+          "what_it_costs": "NCC resourcing of $3.254m/yr (budget_2026_27_bp4_tables L4764) plus minor RPM notification costs for legitimate pro-competitive vertical pricing.",
+          "what_it_protects": "Protects downstream competition against natural-monopoly rail/port bottleneck hold-up (PC 2013 Report No. 66) and prevents retail price increases documented under rule-of-reason RPM (MacKay & Smith 2014).",
+          "dynamic_effects": "Supports downstream entry in bulk export logistics and preserves retail price competition.",
+          "durability": {
+            "likelihood_to_last": "High — post-Harper s 44CA criteria and per se RPM with Part VII notification pathway are settled law.",
+            "reversal_cost": "Medium — statutory repeal required."
+          },
+          "identified_floor_npv_7pct_b": null,
+          "scope_label": "unquantified_conditional",
+          "claim_ids": ["CCA_NCC_RESOURCING_BASELINE"],
+          "scenario_or_breakeven": {
+            "status": "conditional_qualitative",
+            "ncc_resourcing_2026_27_b": 0.003254,
+            "reason": "Retained: PC (2013) supports Part IIIA bottleneck access at $3.254m/yr NCC cost; MacKay & Smith (2014) DiD shows repealing per se RPM raised retail prices."
+          },
+          "expected_growth_assessment": "Best supported option: retains empirically validated bottleneck access and RPM consumer-price protections at minimal fiscal cost."
+        },
+        "narrow": {
+          "what_it_costs": "Risks weakening s 44CA declaration criteria that were already tightened in 2017 following PC (2013) and Harper Review.",
+          "what_it_protects": "Minimal incremental administrative savings given NCC budget is only $3.254m/yr.",
+          "dynamic_effects": "Negligible upside relative to legal re-litigation risk.",
+          "durability": {
+            "likelihood_to_last": "Medium — re-opens settled post-Harper jurisprudence.",
+            "reversal_cost": "Low — statutory amendment."
+          },
+          "identified_floor_npv_7pct_b": null,
+          "scope_label": "unquantified_conditional",
+          "claim_ids": ["CCA_NCC_RESOURCING_BASELINE"],
+          "scenario_or_breakeven": {
+            "status": "unresolved",
+            "reason": "Part IIIA was already narrowed via post-Harper s 44CA criteria in 2017."
+          },
+          "expected_growth_assessment": "Unnecessary given 2017 post-Harper narrowing and tiny $3.254m/yr NCC cost."
+        },
+        "repeal": {
+          "what_it_costs": "Exposes bulk export rail/port users to unmitigated monopoly hold-up (PC 2013) and risks higher retail prices and lower consumer welfare (MacKay & Smith 2014 post-Leegin DiD).",
+          "what_it_protects": "Saves at most $3.254m/yr in NCC resourcing and eliminates RPM notification filings.",
+          "dynamic_effects": "Higher logistics rents and retail markups reduce real household purchasing power and export competitiveness.",
+          "durability": {
+            "likelihood_to_last": "Low — monopoly access disputes and retail price spikes would drive re-regulation.",
+            "reversal_cost": "High — rebuilding certified state access regimes and NCC expertise."
+          },
+          "identified_floor_npv_7pct_b": null,
+          "scope_label": "unquantified_conditional",
+          "claim_ids": ["CCA_NCC_RESOURCING_BASELINE"],
+          "scenario_or_breakeven": {
+            "status": "unresolved_adverse_type2",
+            "reason": "Unmitigated bottleneck hold-up (Part IIIA) and higher retail prices (MacKay & Smith 2014 on RPM)."
+          },
+          "expected_growth_assessment": "Rejected on contradictory empirical evidence (MacKay & Smith 2014; PC 2013)."
+        }
+      },
+      "selected_option": "keep",
+      "selection_reason": "Empirically contradicted repeal candidates: PC (2013) supports Part IIIA bottleneck access at $3.254m/yr NCC cost, and MacKay & Smith (2014) post-Leegin DiD shows repealing per se RPM increased retail prices and reduced consumer welfare."
+    }
+  ],
+  "whole_scheme_redesign": {
+    "title": "Clean-Sheet Competition Act & Statutory ACCC Resourcing Cap",
+    "selected": false,
+    "what_it_costs": "Requires rewriting Parts X, XIB, XIC, XI, XII and Schedule 2 ACL and renegotiating the Competition Principles Agreement with all States and Territories.",
+    "what_it_protects": "Consolidates core market-power, merger, and access law into a single modern statute with automatic sunsetting of sector codes.",
+    "dynamic_effects": "Potentially large long-run institutional simplification, but high transition litigation uncertainty during statutory replacement.",
+    "durability": {
+      "likelihood_to_last": "Uncertain — depends on unanimous CFFR intergovernmental agreement.",
+      "reversal_cost": "High — full statutory replacement."
+    },
+    "identified_floor_npv_7pct_b": null,
+    "scope_label": "unquantified_conditional",
+    "claim_ids": ["CCA_ACCC_RESOURCING_BASELINE", "CCA_NCC_RESOURCING_BASELINE"],
+    "scenario_or_breakeven": {
+      "status": "deferred_out_of_scope",
+      "accc_resourcing_2026_27_b": 0.358271,
+      "reason": "Full clean-sheet CCA rewrite across Parts X-XII and Schedule 2 ACL requires CFFR intergovernmental consent and State/Territory ACL alignment beyond this Bill's substantive scope."
+    },
+    "expected_growth_assessment": "Deferred: exceeds this Bill's substantive Commonwealth scope and requires multi-jurisdictional intergovernmental renegotiation."
+  },
+  "uncompared_parts": [
+    {"part": "Chapter 1/Part I", "reason": "Preliminary definitions and application provisions (ss 2B, 5, 6 amended consequentially in Schedule 2)."},
+    {"part": "Chapter 1/Part II", "reason": "ACCC institutional establishment; resourcing baseline ($358.271m) evaluated under whole_scheme_redesign."},
+    {"part": "Chapter 1/Part IIA", "reason": "NCC establishment; evaluated jointly under part_iiia_and_part_iv_rpm."},
+    {"part": "Chapter 1/Part III", "reason": "Australian Competition Tribunal establishment; merits review preserved unchanged."},
+    {"part": "Chapter 1/Part IIIAA", "reason": "Australian Energy Regulator; separated statutorily on 1 July 2026 under AER Separation Act 2025."},
+    {"part": "Chapter 2/Part IIIA", "reason": "National Access Regime; compared explicitly under part_iiia_and_part_iv_rpm."},
+    {"part": "Chapter 3/Part IV", "reason": "Core restrictive trade practices (cartels, s 46, s 48 RPM); RPM compared under part_iiia_and_part_iv_rpm; s 51(1) state exemptions deferred to Stage 2."},
+    {"part": "Chapter 3/Part IVA", "reason": "Mandatory notification of acquisitions; compared explicitly under part_iva_mergers."},
+    {"part": "Chapter 4/Part IVB", "reason": "Mandatory industry codes (Food & Grocery Code commenced Apr 2025); lacks post-commencement empirical data, deferred to Stage 2."},
+    {"part": "Chapter 4/Part IVBA", "reason": "News media bargaining code; compared explicitly under part_ivba_and_part_v."},
+    {"part": "Chapter 4/Part IVBB", "reason": "Gas market code; compared explicitly under part_ivbb_gas."},
+    {"part": "Chapter 4/Part IVC", "reason": "Payment surcharges; small macroeconomic leverage, deferred."},
+    {"part": "Chapter 4/Part IVD", "reason": "Consumer Data Right; mid-2024-2026 action-initiation reset without hashed switching/cost microdata, deferred to Stage 2."},
+    {"part": "Chapter 4/Part IVE", "reason": "Motor vehicle repair info sharing; small macroeconomic leverage, deferred."},
+    {"part": "Chapter 4/Part IVF", "reason": "Scams Prevention Framework; newly enacted without operational data, deferred."},
+    {"part": "Chapter 4/Part V", "reason": "Spent carbon tax price reduction obligation; compared explicitly under part_ivba_and_part_v."},
+    {"part": "Chapter 5/Part VI", "reason": "Enforcement and remedies; consequential cross-reference clean-up in Schedule 2."},
+    {"part": "Chapter 5/Part VIA", "reason": "Proportionate liability for misleading conduct; core civil liability framework retained."},
+    {"part": "Chapter 5/Part VIB", "reason": "Death/personal injury damages; core tort cap framework retained."},
+    {"part": "Chapter 6/Part VII", "reason": "Authorisations and notifications; retained to allow pro-competitive RPM/conduct notifications."},
+    {"part": "Chapter 6/Part VIIA", "reason": "Light-handed prices surveillance (airports, fuel, stevedoring); retained as low-cost transparency tool."},
+    {"part": "Chapter 6/Part VIII", "reason": "Resale price maintenance definitions (s 96); compared explicitly under part_iiia_and_part_iv_rpm."},
+    {"part": "Chapter 6/Part IX", "reason": "Australian Competition Tribunal review; merits review preserved unchanged."}
+  ],
+  "package_coherence": {
+    "overlaps_checked": true,
+    "conflicts_checked": true,
+    "summary": "All three selected schedules (Schedule 1 Part IVA calibration, Schedule 2 Part V carbon-tax divisions & Part IVBA repeal with Part XII consequential clean-up, Schedule 3 s 53T(2) gas price-cap prohibition) are mutually disjoint, produce zero cross-reference collisions across all four CCA volumes, preserve Part V Division 5 for Part XICA s 153N, and have zero collisions with enacted 2026 amending Acts (C2026A00064 and C2026A00121)."
+  }
+}

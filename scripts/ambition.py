@@ -160,9 +160,10 @@ def check_ambition(pkg_dir: Path, mechanisms: list[dict], results: dict, root: P
         if not ids or not row:
             continue
         low = min(float(cards[i]["gni_low_b"]) for i in ids)
-        if row.get("gni_npv_7pct_central_b", 0.0) < low and _words(m.get("fidelity_note")) < 25:
+        gni_val = row.get("gni_npv_7pct_central_b")
+        if isinstance(gni_val, (int, float)) and gni_val < low and _words(m.get("fidelity_note")) < 25:
             errs.append(
-                f"{g15} mechanism '{m.get('id')}' is modelled at {row.get('gni_npv_7pct_central_b'):.3f}B GNI, below its idea "
+                f"{g15} mechanism '{m.get('id')}' is modelled at {gni_val:.3f}B GNI, below its idea "
                 f"card's low end ({low}B); add a fidelity_note saying which channel was not modelled or why the idea shrank"
             )
 

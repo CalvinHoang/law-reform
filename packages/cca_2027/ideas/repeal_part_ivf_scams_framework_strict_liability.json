@@ -1,0 +1,14 @@
+{
+  "idea_id": "repeal_part_ivf_scams_framework_strict_liability",
+  "provision": "Competition and Consumer Act 2010 (Cth) Part IVF (ss 58AA-58ZZZL)",
+  "step": "replace_with_market",
+  "mechanism": "Repeal Part IVF's prescriptive cross-sector Scams Prevention Framework—deleting multi-regulator sector codes, mandatory operational reporting, and bespoke EDR overlays across banks, telcos, and digital platforms—and replace with a lean, self-executing statutory fraud-liability rule allocating loss to the lowest-cost avoider with clear technical safe harbours (e.g., confirmation-of-payee) enforced ex-post.",
+  "second_order_channel": "Shifts bank, telco, and platform engineering effort from box-ticking multi-agency compliance reporting toward high-ROI technical fraud prevention, while avoiding payment-friction and communications throttling that slow digital commerce.",
+  "rough_gni_sign": "uncertain",
+  "gni_low_b": -1.5,
+  "gni_high_b": 5.5,
+  "biggest_uncertainty": "Whether outcome-based liability safe harbours achieve equal or better scam-loss reduction than prescriptive cross-sector intelligence-sharing mandates across banks, telcos, and platforms.",
+  "lever": "delivery_model",
+  "budget_low_b": 0.2,
+  "budget_high_b": 0.8
+}

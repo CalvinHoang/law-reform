@@ -1,0 +1,14 @@
+{
+  "idea_id": "repeal_part_ivba_news_media_bargaining_code",
+  "provision": "Competition and Consumer Act 2010 (Cth) Part IVBA (ss 52A-52ZZS)",
+  "step": "delete",
+  "mechanism": "Full repeal of Part IVBA mandatory bargaining and final-offer arbitration compelling designated digital platforms to pay registered Australian news businesses for content links and snippets. Eliminates ministerial designation brinkmanship and implicit cross-subsidisation via regulation; any public-interest journalism funding should be transparent on-budget expenditure rather than an off-budget platform levy.",
+  "second_order_channel": "Removes sovereign-risk deterrence to global search, social, and AI product launches in Australia, eliminates rent-seeking by legacy media incumbents, and avoids taxing intermediate digital distribution inputs (Diamond-Mirrlees).",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 0.5,
+  "gni_high_b": 5.0,
+  "biggest_uncertainty": "Size of long-run AI and digital-platform product-availability and investment gains in Australia versus any reduction in local journalism output if commercial deals lapse.",
+  "lever": "pricing_and_tendering",
+  "budget_low_b": 0.02,
+  "budget_high_b": 0.25
+}

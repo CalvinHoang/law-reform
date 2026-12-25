@@ -1,0 +1,452 @@
+{
+  "notes_on_clauses": {
+    "Section 1": {
+      "explanation": "Provides the short title of the Act: the Competition and Consumer Amendment (Merger Calibration and Deregulation) Act 2027."
+    },
+    "Section 2": {
+      "explanation": "Formal sections one to three commence on Royal Assent. Schedules one to four commence on the later of {{p:commencement_date|date}} and the day after Royal Assent, avoiding any retrospective commencement risk while aligning with the new financial year and Treasury Merger Threshold Review."
+    },
+    "Section 3": {
+      "explanation": "Gives operative effect to the Schedules amending the Competition and Consumer Act 2010."
+    },
+    "Schedule 1": {
+      "overview": "Calibrates the mandatory suspensory merger notification regime in Part IVA to eliminate empirically observed over-capture of non-overlapping commercial acquisitions while preserving horizontal merger deterrence, target-overlap testing, and anti-avoidance safeguards.",
+      "items": {
+        "Item 1": {
+          "explanation": "Inserts section 51ABRC after section 51ABRB, creating a statutory safe harbour for non-overlapping acquisitions tested at the contract date (or proposed/completion date if non-contractual) where no principal party (or connected entity) competes horizontally in Australia with the target (or its connected entities) or another principal party, neither upstream nor downstream market share exceeds {{p:non_overlapping_vertical_share_screen|pct0}}, and three-year cumulative acquisition value does not exceed ${{p:safe_harbour_transaction_value_cap_m|int}} million. Preserves section 50 enforcement, designated bottleneck call-in under section 51ABQ, and includes a dedicated anti-avoidance subsection.",
+          "reason": "Eliminates state touchpoints and compliance waste on zero-overlap transactions while protecting against horizontal stealth consolidation, deal-splitting, and nascent or killer acquisitions (M1, D3)."
+        },
+        "Item 2": {
+          "explanation": "Inserts subsection 51ABU(4A) after subsection 51ABU(4), prohibiting a ministerial instrument under subsection 51ABU(3) from requiring payment of a notification waiver fee (currently {{r:inputs.sourced.merger_waiver_fee_aud.central|aud0}}) where an officer (or individual applicant) declares the acquisition satisfies paragraphs 51ABRC(1)(a), (b) and (c) disregarding avoidance schemes.",
+          "reason": "Removes a fiscal cost-recovery transfer charged on over-captured non-overlapping commercial deals while aligning zero-fee eligibility with the safe harbour's vertical share and value safeguards (M6, D3)."
+        },
+        "Item 3": {
+          "explanation": "Inserts subsections 51ABV(7) to 51ABV(9) at the end of section 51ABV after subsection 51ABV(6), establishing a {{p:statutory_deemed_waiver_business_days|int}}-business-day deemed waiver for qualifying non-overlapping applications, a single {{p:statutory_stop_clock_business_days|int}}-business-day written stop-the-clock notice for materially incomplete filings, and void-ab-initio invalidation for knowing or reckless false declarations invoking Division 1B of Part IV, section 50 and Part VI.",
+          "reason": "Replaces open-ended administrative waiting queues with an automatic statutory deadline while deterring incomplete or reckless filings without trapping innocent third parties (D1, D3)."
+        }
+      }
+    },
+    "Schedule 2": {
+      "overview": "Repeals wholly spent carbon-tax provisions in Part V (section 60AA, section 60B, and section 60C to section 60K) while preserving Division five (infringement notices incorporated by section 153N of Part XICA), and repeals redundant Part IVBA (News Media Bargaining Code, superseded by the enacted News Bargaining Charge Act 2026) together with all consequential cross-references across Parts I, V, VI, and XII.",
+      "items": {
+        "Item 1": {
+          "explanation": "Repeals paragraph 2B(1)(aaa) of the Competition and Consumer Act 2010, removing the provision that bound the Crown in right of the States and Territories to Part IVBA whenever carrying on a business, consequential on the full repeal of Part IVBA.",
+          "reason": "Eliminates a dead Crown-binding cross-reference to repealed Part IVBA without altering State or Territory obligations under active Parts IV, XIB or XICA (M1, D2)."
+        },
+        "Item 2": {
+          "explanation": "Repeals paragraph 5(1)(aa) of the Act, removing the extended extraterritorial application of Part IVBA to conduct engaged in outside Australia by Australian citizens, residents, or corporations carrying on business locally, consequential on repealing Part IVBA.",
+          "reason": "Removes redundant extraterritorial reach for a repealed digital bargaining code while preserving extraterritorial competition enforcement under Parts IV, IVE and XI (M1, D2)."
+        },
+        "Item 3": {
+          "explanation": "Amends paragraph 5(1)(f) of the Act to omit the dangling cross-reference to repealed paragraph 5(1)(aa) from the ancillary extraterritorial application clause, keeping section 5 syntactically clean.",
+          "reason": "Prevents a broken internal paragraph citation inside subsection 5(1) following the repeal of paragraph 5(1)(aa) in Item two (D2)."
+        },
+        "Item 4": {
+          "explanation": "Repeals subparagraph 6(2)(b)(ia) of the Act, which extended Part V (other than Division five) to non-corporate persons trading in interstate or overseas commerce, consequential on repealing the spent carbon tax price-exploitation provisions in sections 60C to 60K.",
+          "reason": "Cleans up non-corporate constitutional extension language tied exclusively to spent carbon tax prohibitions while preserving Division five infringement machinery (M1, D2)."
+        },
+        "Item 5": {
+          "explanation": "Repeals Part IVBA (the News Media and Digital Platforms Mandatory Bargaining Code) in its entirety from Chapter four of the Act, following Parliament enacting the separate News Bargaining Charge Act 2026 and zero ministerial designations ever having been made.",
+          "reason": "Deletes unused ministerial designation overhang and compulsory-arbitration code text that has been superseded by an active statutory revenue-offset mechanism (M1, D2, D3)."
+        },
+        "Item 6": {
+          "explanation": "Repeals section 60AA of the Competition and Consumer Act 2010, which set out statutory objects strictly for the spent carbon-tax repeal price reduction obligations repealed by this Schedule.",
+          "reason": "Removes an orphaned statutory objects clause whose substantive carbon-tax obligations no longer exist anywhere in Part V (M1, D2)."
+        },
+        "Item 7": {
+          "explanation": "Omits the spent definition of applicable compliance period from section 60A in Division one of Part V, because that term referred solely to subsection 60FC(2) regarding carbon tax removal substantiation notices repealed by this Schedule.",
+          "reason": "Prunes an orphaned carbon-tax compliance definition from section 60A while retaining active infringement-notice definitions needed by section 153N (M1, D2)."
+        },
+        "Item 8": {
+          "explanation": "Omits the spent definitions of carbon tax removal substantiation notice and carbon tax removal substantiation statement from section 60A, consequential on repealing sections 60FA and 60FD under which those transitional notices and statements operated.",
+          "reason": "Clears obsolete transitional carbon-tax terminology from Part V Division one so section 60A remains legible for active Part XICA electricity infringement notices (M1, D2)."
+        },
+        "Item 9": {
+          "explanation": "Omits the spent definition of engages in price exploitation in relation to the carbon tax repeal from section 60A, consequential on the repeal of section 60C which defined that historical price-exploitation prohibition.",
+          "reason": "Eliminates a dangling definitional pointer to repealed section 60C without disturbing active Part V Division five infringement procedures (M1, D2)."
+        },
+        "Item 10": {
+          "explanation": "Substitutes the definition of infringement notice provision in section 60A so that it refers to a provision to which Division five of Part V applies (including under section 153N of Part XICA), replacing the obsolete reference to sections 60C and 60K.",
+          "reason": "Preserves full statutory continuity for ACCC electricity-market infringement notices under Part XICA section 153N after repealing spent carbon-tax offences (D2, D3)."
+        },
+        "Item 11": {
+          "explanation": "Repeals section 60B of the Competition and Consumer Act 2010, which defined regulated goods and conferred a spent Ministerial instrument power exclusively for historical carbon-tax repeal price monitoring.",
+          "reason": "Deletes an orphaned ministerial legislative-instrument power tied solely to repealed carbon-tax price monitoring (M1, D2)."
+        },
+        "Item 12": {
+          "explanation": "Repeals section 60C of the Act, which prohibited price exploitation in relation to the historical carbon tax repeal during the transitional period and has no remaining prospective operation across any Australian market.",
+          "reason": "Deletes a wholly spent transitional price-control prohibition that ceased to have practical effect after the carbon-tax repeal transition ended (M1, D2)."
+        },
+        "Item 13": {
+          "explanation": "Repeals section 60CA of the Act, which imposed a special pecuniary penalty for failure to pass on carbon-tax cost savings under repealed section 60C and has zero prospective application today.",
+          "reason": "Removes a spent penalty multiplier tied to historical carbon-tax repeal compliance, simplifying the statute book with zero enforcement loss (M1, D2)."
+        },
+        "Item 14": {
+          "explanation": "Repeals section 60D of the Act, which empowered the Commission to issue formal written notices to entities considered to have engaged in carbon-tax price exploitation under section 60C.",
+          "reason": "Clears spent administrative notice machinery associated exclusively with the historical carbon-tax transition while preserving accrued pre-commencement matters (M1, D2)."
+        },
+        "Item 15": {
+          "explanation": "Repeals section 60E of the Act, which authorised the Commission to issue preventative notices specifying maximum prices to aid prevention of carbon-tax price exploitation under section 60C.",
+          "reason": "Eliminates dormant administrative price-warning powers that were enacted solely for the temporary carbon-tax repeal monitoring window (M1, D2)."
+        },
+        "Item 16": {
+          "explanation": "Repeals section 60F of the Act, which contained a constitutional acquisition-of-property safety valve applying strictly to Division two carbon-tax price-exploitation notices under sections 60C to 60E.",
+          "reason": "Removes a spent constitutional read-down clause that has no subject matter once sections 60C to 60E are repealed (M1, D2)."
+        },
+        "Item 17": {
+          "explanation": "Repeals section 60FA of the Act, which empowered the Commission to issue carbon tax removal substantiation notices requiring suppliers of regulated goods to explain pricing changes after carbon-tax repeal.",
+          "reason": "Deletes spent compulsory information-demand powers tied exclusively to the historical carbon-tax repeal period, reducing statutory clutter (M1, D2)."
+        },
+        "Item 18": {
+          "explanation": "Repeals section 60FB of the Act, which governed applications to extend the statutory compliance period for answering carbon tax removal substantiation notices issued under repealed section 60FA.",
+          "reason": "Removes procedural extension rules that exist solely to administer repealed section 60FA substantiation notices (M1, D2)."
+        },
+        "Item 19": {
+          "explanation": "Repeals section 60FC of the Act, which established offences and compliance obligations for responding to carbon tax removal substantiation notices issued under repealed section 60FA.",
+          "reason": "Eliminates spent compliance offences whose triggering substantiation notices can no longer be validly issued (M1, D2)."
+        },
+        "Item 20": {
+          "explanation": "Repeals section 60FD of the Act, which required electricity, natural gas and synthetic greenhouse gas suppliers to lodge carbon tax removal substantiation statements with the Commission.",
+          "reason": "Removes spent historical reporting mandates on energy suppliers that were fulfilled during the carbon-tax repeal period (M1, D2)."
+        },
+        "Item 21": {
+          "explanation": "Repeals section 60FE of the Act, which required energy suppliers to prepare and communicate carbon-tax cost-saving statements to customers following the carbon-tax repeal.",
+          "reason": "Deletes spent customer-billing disclosure obligations tied to the historical carbon-tax repeal transition (M1, D2)."
+        },
+        "Item 22": {
+          "explanation": "Repeals section 60G of the Act, which authorised the Commission to conduct dedicated price monitoring in relation to the carbon-tax repeal across regulated goods.",
+          "reason": "Eliminates obsolete price-monitoring powers specific to the carbon-tax repeal while leaving general Part VIIA price surveillance untouched (M1, D2)."
+        },
+        "Item 23": {
+          "explanation": "Repeals section 60H of the Act, which conferred supplementary information-gathering powers on the Commission solely to support carbon-tax repeal price monitoring under section 60G.",
+          "reason": "Clears redundant compulsory-notice powers that have no ongoing function once carbon-tax price monitoring under section 60G is repealed (M1, D2)."
+        },
+        "Item 24": {
+          "explanation": "Repeals section 60J of the Act, which required the Commission to submit quarterly written reports to the Minister on carbon-tax repeal price monitoring conducted under section 60G.",
+          "reason": "Deletes spent ministerial reporting obligations whose underlying monitoring regime expired after the carbon-tax repeal transition (M1, D2)."
+        },
+        "Item 25": {
+          "explanation": "Repeals section 60K of the Act, which prohibited false or misleading representations about the effect of the carbon-tax repeal on prices, duplicating general Australian Consumer Law misleading-conduct prohibitions.",
+          "reason": "Removes a spent sector-specific misrepresentation offence while leaving general Australian Consumer Law consumer protections fully intact (M1, D2)."
+        },
+        "Item 26": {
+          "explanation": "Amends subsection 75B(1) of the Act to omit references to Part IVBA and sections 60C and 60K from the accessorial liability definition for Part VI enforcement proceedings.",
+          "reason": "Updates accessorial-liability cross-references in Part VI so they accurately reflect the repeal of Part IVBA and spent carbon-tax sections (D2)."
+        },
+        "Item 27": {
+          "explanation": "Repeals subparagraph 76(1)(a)(iaa) of the Act, removing civil pecuniary penalty jurisdiction over specified Part IVBA bargaining-code provisions consequential on repealing Part IVBA.",
+          "reason": "Eliminates an orphaned pecuniary-penalty trigger for repealed Part IVBA without affecting any active competition or consumer penalty provisions (D2)."
+        },
+        "Item 28": {
+          "explanation": "Omits subparagraphs 76(1)(a)(ii) and (iia) from subsection 76(1) of the Act, removing civil pecuniary penalty jurisdiction for repealed carbon-tax sections 60C and 60K.",
+          "reason": "Removes dead pecuniary-penalty references to repealed sections 60C and 60K from the core Federal Court civil penalty gateway (D2)."
+        },
+        "Item 29": {
+          "explanation": "Omits items five, six and seven from the pecuniary penalty table in subsection 76(1A) of the Act, which set maximum penalty caps exclusively for contraventions of Division four of repealed Part IVBA and sections 52ZC, 52ZH, 52ZS and 52ZZE.",
+          "reason": "Cleans repealed Part IVBA penalty rows out of the subsection 76(1A) statutory penalty table while leaving all other table items untouched (D2)."
+        },
+        "Item 30": {
+          "explanation": "Amends item eight of the pecuniary penalty table in subsection 76(1A) of the Act to omit references to repealed sections 60C and 60K while preserving the active penalty row for section 55B.",
+          "reason": "Retains active civil pecuniary penalties for section 55B while excising spent carbon-tax section references from the subsection 76(1A) table (D2)."
+        },
+        "Item 31": {
+          "explanation": "Amends subsection 76(1B) of the Competition and Consumer Act 2010 to omit the dangling cross-reference to repealed item six of the subsection 76(1A) pecuniary penalty table.",
+          "reason": "Prevents subsection 76(1B) from citing deleted Part IVBA penalty table item six while preserving all active table references (D2)."
+        },
+        "Item 32": {
+          "explanation": "Amends paragraph 76(1B)(c) of the Competition and Consumer Act 2010 to omit the matching dangling cross-reference to repealed item six in the benefit-based penalty formula.",
+          "reason": "Keeps the three-times-benefit penalty calculation in paragraph 76(1B)(c) aligned with the cleaned subsection 76(1A) table (D2)."
+        },
+        "Item 33": {
+          "explanation": "Omits subsection 76(4A) and its heading from section 76 of the Act, which enumerated the specific Part IVBA provisions attracting civil pecuniary penalties under repealed subparagraph 76(1)(a)(iaa).",
+          "reason": "Removes the now-redundant list of Part IVBA civil-penalty provisions from section 76 following full repeal of Part IVBA (D2)."
+        },
+        "Item 34": {
+          "explanation": "Amends the definition of civil liability in subsection 77A(3) of the Act to omit the dead reference to Part V, because no Part V provision remains subject to section 76 pecuniary penalties.",
+          "reason": "Aligns the Part VI corporate indemnification prohibition in section 77A with active Part IV civil pecuniary penalty provisions (D2)."
+        },
+        "Item 35": {
+          "explanation": "Repeals subparagraph 80(1)(a)(iiaa) of the Competition and Consumer Act 2010, removing Federal Court injunctive-relief jurisdiction over contraventions of repealed Part IVBA from section 80.",
+          "reason": "Maintains statutory precision in section 80 injunction powers by removing the cross-reference to repealed Part IVBA (D2)."
+        },
+        "Item 36": {
+          "explanation": "Omits subparagraphs 80(1)(a)(iii) and (iv) from subsection 80(1) of the Act, removing injunctive-relief jurisdiction for repealed carbon-tax sections 60C and 60K.",
+          "reason": "Deletes dead injunctive-relief triggers for repealed sections 60C and 60K while preserving all active Part IV and consumer injunction powers (D2)."
+        },
+        "Item 37": {
+          "explanation": "Amends subsection 80(1A) of the Act to omit references to repealed sections 60C and 60K while preserving the Commission-only injunction standing rule for section 50 merger contraventions.",
+          "reason": "Protects section 50 merger injunction standing while removing spent carbon-tax references from subsection 80(1A) (D2)."
+        },
+        "Item 38": {
+          "explanation": "Repeals section 80A of the Competition and Consumer Act 2010 in full, removing special Federal Court injunction powers linked exclusively to the repealed carbon-tax price-exploitation provisions.",
+          "reason": "Removes an obsolete standalone injunction section that has no remaining operational subject matter anywhere in Australian competition law (M1, D2)."
+        },
+        "Item 39": {
+          "explanation": "Amends subsection 82(1) of the Act to omit references to Part IVBA and sections 60C and 60K from the statutory private right of action for damages under Part VI.",
+          "reason": "Keeps private damages actions in section 82 aligned with operative Parts IV, IVB, IVBB, IVE and section 55B (D2)."
+        },
+        "Item 40": {
+          "explanation": "Amends subsection 83(1) of the Act to omit references to Part IVBA and sections 60C and 60K from evidentiary findings-of-fact provisions in follow-on proceedings.",
+          "reason": "Ensures follow-on evidentiary rules in section 83 reference only active statutory prohibitions after Schedule 2 repeals (D2)."
+        },
+        "Item 41": {
+          "explanation": "Amends paragraph 84(1)(b) regarding directors, employees and agents of a body corporate to omit repealed Part IVBA and spent Part V while preserving section 55B, Part IVB, Part IVBB and Part IVE attribution.",
+          "reason": "Maintains accurate corporate-conduct attribution in subsection 84(1) now that no substantive Part V contraventions remain (D2)."
+        },
+        "Item 42": {
+          "explanation": "Amends paragraph 84(3)(b) governing vicarious state-of-mind attribution for natural persons and unincorporated entities to excise repealed Part IVBA and spent Part V while retaining section 55B coverage.",
+          "reason": "Keeps non-corporate attribution in subsection 84(3) consistent with the repeal of Part IVBA and spent Part V prohibitions (D2)."
+        },
+        "Item 43": {
+          "explanation": "Repeals paragraph 85(1)(aa) of the Act, removing the special honest-and-reasonable-mistake defence provision applying solely to contraventions of repealed sections 60C and 60K.",
+          "reason": "Clears a spent statutory defence paragraph whose underlying carbon-tax contraventions are repealed by this Schedule (D2)."
+        },
+        "Item 44": {
+          "explanation": "Amends paragraphs 86C(2)(a) and (b) of the Act to omit carve-out references to repealed sections 60C and 60K from non-punitive community service and probation order rules.",
+          "reason": "Updates non-punitive order carve-outs in subsection 86C(2) to retain only the active Part IVE exception (D2)."
+        },
+        "Item 45": {
+          "explanation": "Amends the definition of contravening conduct in subsection 86C(4) of the Act to omit references to repealed Part IVBA and sections 60C and 60K.",
+          "reason": "Aligns the scope of non-punitive orders under section 86C with operative competition and consumer law provisions (D2)."
+        },
+        "Item 46": {
+          "explanation": "Amends subsection 87(1) of the Act to omit references to repealed Part IVBA and sections 60C and 60K from general remedial compensation orders in Part VI proceedings.",
+          "reason": "Removes dead cross-references from subsection 87(1) remedial orders while preserving full compensation powers for active contraventions (D2)."
+        },
+        "Item 47": {
+          "explanation": "Amends paragraphs 87(1A)(a) and (b) of the Act to omit references to repealed Part IVBA and sections 60C and 60K from standalone and Commission-representative compensation applications.",
+          "reason": "Ensures standalone and representative compensation gateways in subsection 87(1A) cite only operative statutory provisions (D2)."
+        },
+        "Item 48": {
+          "explanation": "Amends subsection 87(1C) of the Act to omit references to repealed Part IVBA and sections 60C and 60K from proceedings initiated independently of other Part VI actions.",
+          "reason": "Completes consequential clean-up across section 87 so no dangling references to repealed provisions remain (D2)."
+        },
+        "Item 49": {
+          "explanation": "Repeals paragraph 155(2)(ib) of the Act, removing the reference to a designated digital platform matter from the Commission general compulsory information-gathering power in section 155.",
+          "reason": "Aligns Volume three compulsory investigative powers in section 155 with the repeal of Part IVBA (D2)."
+        },
+        "Item 50": {
+          "explanation": "Repeals subsection 155(9AB) of the Competition and Consumer Act 2010, which defined designated digital platform matter exclusively by reference to functions and powers under repealed Part IVBA.",
+          "reason": "Removes the orphaned section 155 definition tied solely to Part IVBA so Volume three contains zero broken cross-references (D2)."
+        },
+        "Item 51": {
+          "explanation": "Omits paragraph (ba) of the definition of protected information in subsection 155AAA(21) of the Act, removing the spent reference to information gathered under repealed carbon-tax sections 60FA, 60FD and 60H.",
+          "reason": "Cleans up Volume three confidentiality definitions in section 155AAA while Schedule 4 preserves confidentiality for any historical pre-commencement records (D2)."
+        },
+        "Item 52": {
+          "explanation": "Omits the spent definition of regulated goods from section 60A in Division one of Part V, consequential on the repeal of section 60B which defined regulated goods exclusively for historical carbon-tax monitoring.",
+          "reason": "Eliminates the final dangling carbon-tax cross-reference inside section 60A so Division one stays clean for active Part XICA infringement notices (D2)."
+        },
+        "Item 53": {
+          "explanation": "Omits the reference to repealed section 60K from subparagraph 76(1)(a)(iia) in subsection 76(1) of the Act, completing the removal of spent carbon-tax pecuniary penalty gateways.",
+          "reason": "Ensures subsection 76(1) no longer confers Federal Court pecuniary penalty jurisdiction over repealed carbon-tax misrepresentation section 60K (D2)."
+        },
+        "Item 54": {
+          "explanation": "Omits the orphaned heading 'Specified provisions of Part IVBA' immediately above repealed subsection 76(4A) in section 76 of the Competition and Consumer Act 2010.",
+          "reason": "Removes the leftover Part IVBA subheading inside section 76 so no stray reference to repealed Part IVBA remains (D2)."
+        },
+        "Item 55": {
+          "explanation": "Omits the reference to repealed section 60K from subparagraph 80(1)(a)(iv) in subsection 80(1) of the Act, removing dead injunctive-relief jurisdiction over spent carbon-tax misrepresentations.",
+          "reason": "Completes the consequential clean-up of subsection 80(1) injunction triggers following the repeal of section 60K (D2)."
+        },
+        "Item 56": {
+          "explanation": "Amends paragraph 82(1)(b) of the Act to omit references to repealed sections 60C and 60K while preserving private damages actions for contraventions of section 55B.",
+          "reason": "Keeps private damages standing in paragraph 82(1)(b) focused exclusively on active section 55B after Schedule 2 repeals (D2)."
+        },
+        "Item 57": {
+          "explanation": "Amends subparagraph 83(1)(a)(ii) of the Act to omit references to repealed sections 60C and 60K while preserving follow-on evidentiary findings of fact for section 55B.",
+          "reason": "Ensures subparagraph 83(1)(a)(ii) follow-on evidentiary rules point solely to active section 55B (D2)."
+        },
+        "Item 58": {
+          "explanation": "Amends paragraph 86C(2)(b) of the Act governing probation orders to omit the obsolete carve-out for repealed sections 60C and 60K while preserving the active Part IVE exception.",
+          "reason": "Aligns non-punitive probation-order carve-outs in paragraph 86C(2)(b) with operative statutory provisions (D2)."
+        },
+        "Item 59": {
+          "explanation": "Amends paragraph 87(1A)(b) governing Commission-representative compensation applications to omit references to repealed Part IVBA and sections 60C and 60K while preserving section 56BZJ and active Parts.",
+          "reason": "Ensures Commission-representative compensation powers in paragraph 87(1A)(b) cite only operative competition and consumer provisions (D2)."
+        }
+      }
+    },
+    "Schedule 3": {
+      "overview": "Repeals statutory wholesale gas price-cap authority in subsection 53T(2) and inserts an express statutory prohibition overriding sections 53P and 53ZF, while preserving AER Domestic Gas Reservation baseline powers in sections 53WA and 53WB.",
+      "items": {
+        "Item 1": {
+          "explanation": "Repeals subsection 53T(2) of the Act and substitutes an express statutory prohibition overriding sections 53P and 53ZF so that a gas market code must not set a price, maximum price, minimum price, or price band for a gas commodity, while expressly saving sections 53WA and 53WB for the Domestic Gas Reservation Act 2026.",
+          "reason": "Removes executive wholesale price-control authority that chills upstream east-coast gas investment while maintaining zero statutory collision with the enacted Domestic Gas Reservation framework (M1, M2, M5, M8, D2)."
+        },
+        "Item 2": {
+          "explanation": "Amends subsection 53T(3) of the Act to omit the consequential cross-reference to repealed subsection 53T(2), leaving subsection 53T(3) operating cleanly on non-price supply terms governed by subsection 53T(1).",
+          "reason": "Ensures subsection 53T(3) enforcement rules no longer point to the repealed price-cap head of power in subsection 53T(2) (D2)."
+        }
+      }
+    },
+    "Schedule 4": {
+      "overview": "Provides strictly prospective application on commencement for Schedule 1, explicit saving of pre-commencement accrued rights and proceedings under repealed Part IVBA and Part V carbon-tax provisions, and preservation of non-price-cap provisions of the Gas Market Code Regulations 2023.",
+      "items": {
+        "Item 1": {
+          "explanation": "Provides prospective application rules for Schedule 1 so that proposed section 51ABRC applies to acquisitions whose contract date (or proposed/completion date if non-contractual) occurs on or after commencement, and proposed subsections 51ABU(4A) and 51ABV(7) to 51ABV(9) apply to waiver applications received on or after commencement.",
+          "reason": "Guarantees bright-line legal certainty for commercial transactions and pending ACCC filings straddling commencement without retrospective disruption (C2, D3)."
+        },
+        "Item 2": {
+          "explanation": "Saves all pre-commencement rights, privileges, obligations, liabilities, investigations and court proceedings accrued or instituted under repealed Part IVBA, sections 60AA, 60B and 60C to 60K, Part VI and sections 155 and 155AAA before commencement, and confirms that Division five of Part V (including section 153N) and the News Bargaining Charge Act 2026 remain unaffected.",
+          "reason": "Prevents retrospective extinguishment of accrued causes of action (avoiding section 51(xxxi) acquisition-of-property risk) and protects active electricity-market infringement powers (C2, C3)."
+        },
+        "Item 3": {
+          "explanation": "Provides that on and after commencement of Schedule 3, any price-cap provision in the Competition and Consumer (Gas Market Code) Regulations 2023 ceases to have effect, while Part 7A (Domestic gas reservation scheme) and all transparency, reporting and record-keeping rules continue in force.",
+          "reason": "Aligns subordinate gas-code regulations seamlessly with amended section 53T(2) without interrupting domestic gas reservation or market-transparency compliance (C2, D2)."
+        }
+      }
+    }
+  },
+  "human_rights": {
+    "conclusion": "compatible",
+    "conclusion_reasoning": "The Bill is compatible with the human rights and freedoms recognised or declared in the international instruments listed in section 3 of the Human Rights (Parliamentary Scrutiny) Act 2011 because it narrows corporate merger notification obligations, repeals wholly spent carbon-tax provisions and redundant digital bargaining code text, removes wholesale gas price-cap authority, creates no new personal-information collection powers, imposes no new criminal or strict-liability penalties, and expressly saves all pre-commencement accrued legal rights and judicial review safeguards in Schedule 4.",
+    "overview": "Prepared in accordance with Part 3 of the Human Rights (Parliamentary Scrutiny) Act 2011. The Bill is compatible with the human rights and freedoms recognised or declared in the international instruments listed in section 3 of that Act because it reduces corporate regulatory filing obligations, deletes spent or redundant statutory provisions, and preserves all accrued legal rights and consumer protections.",
+    "schedules": {
+      "Schedule 1": {
+        "engaged": [
+          {
+            "right": "fair_hearing",
+            "effect": "promotes",
+            "analysis": "Proposed subsections 51ABV(7) to 51ABV(9) require written reasons specifying missing items for a single stop-the-clock notice, require knowing or reckless falsity before voiding a deemed waiver, and leave any resulting Division 1B of Part IV or Part VI proceeding subject to full Federal Court judicial process and remedial orders under sections 77D and 77E."
+          },
+          {
+            "right": "effective_remedy",
+            "effect": "promotes",
+            "analysis": "Proposed subsection 51ABV(9) expressly preserves Federal Court remedial orders under sections 77D and 77E alongside Part IX Tribunal merits review and ADJR judicial review so affected parties and innocent third parties retain full access to effective judicial remedies."
+          }
+        ],
+        "not_engaged": [
+          {
+            "right": "presumption_of_innocence",
+            "reason": "Proposed subsection 51ABV(9) creates no new criminal offence, no strict-liability penalty, and no reversed evidential burden; it requires proof of knowing or reckless material falsity before existing Division 1B of Part IV and Part VI civil penalties apply in the Federal Court."
+          },
+          {
+            "right": "social_security",
+            "reason": "The reference to payment in proposed subsection 51ABU(4A) concerns exclusively abolishing a corporate merger waiver fee and has zero connection to social security payments or individual welfare entitlements."
+          },
+          {
+            "right": "privacy",
+            "reason": "Schedule 1 reduces mandatory corporate merger filings and creates no new personal-information collection powers."
+          }
+        ]
+      },
+      "Schedule 2": {
+        "engaged": [],
+        "not_engaged": [
+          {
+            "right": "presumption_of_innocence",
+            "reason": "Schedule 2 repeals spent carbon-tax offences and redundant Part IVBA civil penalty provisions rather than creating any new offence, strict liability, or reversed burden of proof."
+          },
+          {
+            "right": "privacy",
+            "reason": "References to consumer data rules in consequential Part VI amendments leave existing Part IVD privacy safeguards untouched and omit a spent carbon-tax category from section 155AAA while Schedule 4 preserves historical confidentiality."
+          },
+          {
+            "right": "expulsion_of_aliens",
+            "reason": "The word removal appears solely in the repealed statutory phrase carbon tax removal substantiation notice in section 60A and has zero connection to migration or expulsion of non-citizens."
+          },
+          {
+            "right": "freedom_from_exploitation_and_abuse",
+            "reason": "The phrase price exploitation in repealed section 60A and section 60C refers strictly to commercial pricing conduct after the carbon-tax repeal and does not engage human exploitation or abuse protections."
+          }
+        ]
+      },
+      "Schedule 3": {
+        "engaged": [],
+        "not_engaged": [
+          {
+            "right": "adequate_standard_of_living",
+            "reason": "Schedule 3 aligns primary statute with the Commonwealth transition from wholesale gas price caps to the Domestic Gas Reservation Scheme; household energy assistance remains funded directly through the tax-transfer system."
+          }
+        ]
+      },
+      "Schedule 4": {
+        "engaged": [
+          {
+            "right": "fair_hearing",
+            "effect": "promotes",
+            "analysis": "Item two of Schedule 4 expressly saves all pre-commencement accrued rights, pending investigations, and court proceedings so no litigant loses access to existing judicial remedies or procedural fairness during statutory transition."
+          }
+        ],
+        "not_engaged": [
+          {
+            "right": "no_retrospective_criminal_law",
+            "reason": "All substantive amendments in Schedules 1 to 3 operate strictly prospectively from commencement (the later of {{p:commencement_date|date}} and the day after Royal Assent), and Schedule 4 creates no retrospective criminal liability."
+          },
+          {
+            "right": "privacy",
+            "reason": "Item three of Schedule 4 preserves existing Gas Market Code reporting and record-keeping rules without expanding personal-information collection."
+          }
+        ]
+      }
+    }
+  },
+  "scrutiny": {
+    "issues": {
+      "delegated_legislation": [
+        {
+          "units": ["Schedule 1", "Schedule 2", "Schedule 3", "Schedule 4"],
+          "response": "The Bill reduces executive discretion across all four Schedules: Schedule 1 codifies the non-overlapping safe harbour, fee prohibition, and {{p:statutory_deemed_waiver_business_days|int}}-business-day deemed waiver in primary statute while referencing existing section 51ABP legislative instruments for indexation and definitions; Schedule 2 removes unused Part IVBA ministerial designation powers and orphaned section 60B powers; Schedule 3 strips the regulation-making power to set wholesale gas price caps; and Schedule 4 preserves existing non-price-cap Gas Market Code regulations without creating new delegated law-making powers."
+        }
+      ],
+      "fees_and_charges": [
+        {
+          "units": ["Schedule 1", "Schedule 4"],
+          "response": "Neither Schedule 1 nor Schedule 4 imposes any tax, levy, or fee. Schedule 1 abolishes the existing {{r:inputs.sourced.merger_waiver_fee_aud.central|aud0}} waiver fee for qualifying non-overlapping acquisitions, and Schedule 4 item two expressly confirms that the separate News Bargaining Charge Act 2026 is untouched. The Bill appropriates no funds from the Consolidated Revenue Fund."
+        }
+      ],
+      "offences_and_penalties": [
+        {
+          "units": ["Schedule 1", "Schedule 2"],
+          "response": "The Bill creates no new criminal offences and no new strict-liability civil penalties. Schedule 1 subsection 51ABV(9) voids a deemed waiver only if a signed declaration was knowingly or recklessly false in a material particular, restoring ordinary Division 1B of Part IV and Part VI Federal Court civil penalty adjudication; Schedule 2 repeals spent carbon-tax offences and redundant Part IVBA penalty provisions."
+        }
+      ],
+      "privacy_and_information": [
+        {
+          "units": ["Schedule 1", "Schedule 2"],
+          "response": "Proposed subsection 51ABV(8) in Schedule 1 authorises the Commission solely to issue one written notice specifying missing commercial transaction details required under subsection 51ABU(3) for a voluntary waiver application; Schedule 2 item 51 omits spent carbon-tax records from section 155AAA while Schedule 4 preserves historical confidentiality, conferring no new personal-information collection or surveillance powers."
+        }
+      ],
+      "retrospectivity": [
+        {
+          "units": ["Schedule 4"],
+          "response": "Commencement on the later of {{p:commencement_date|date}} and the day after Royal Assent ensures zero retrospective commencement risk, and Schedule 4 expressly saves pre-commencement accrued rights, liabilities, investigations, and proceedings so there is zero retrospective impairment of accrued legal positions."
+        }
+      ]
+    },
+    "review_rights": {
+      "Bill sections": {
+        "no_decision_reason": "Sections one to three establish only the short title, prospective commencement fallback on the later of {{p:commencement_date|date}} and the day after Royal Assent, and operative effect of the Schedules without conferring any administrative decision-making power."
+      },
+      "Schedule 1": {
+        "decisions": [
+          {
+            "decision": "ACCC written notice that a non-overlapping waiver application is materially incomplete (s 51ABV(8))",
+            "review": "judicial_review_only",
+            "justification": "Single procedural clock-stopping notice requiring written reasons specifying missing commercial information required under subsection 51ABU(3) before the statutory deemed-waiver period begins; merits review of a procedural incompleteness notice would frustrate rapid commercial deal certainty, while any substantive refusal of a waiver or merger determination remains fully subject to existing Part IX Tribunal merits review and ADJR judicial review pathways."
+          }
+        ]
+      },
+      "Schedule 2": {
+        "no_decision_reason": "Repeals spent carbon-tax provisions in sections 60AA, 60B and 60C to 60K, redundant Part IVBA, and consequential cross-references without creating any new administrative decision-making power."
+      },
+      "Schedule 3": {
+        "no_decision_reason": "Repeals ministerial regulation-making authority to impose wholesale gas price caps under subsection 53T(2) without creating any new administrative decision-making power or restricting existing review rights."
+      },
+      "Schedule 4": {
+        "no_decision_reason": "Sets self-executing prospective application and saving rules for statutory transition while preserving all existing judicial and Tribunal merits review rights for pre-commencement proceedings."
+      }
+    }
+  },
+  "delivery_path": {
+    "dispositions": {},
+    "other_intergovernmental_dependencies": [
+      {
+        "units": ["Schedule 2"],
+        "dependency": "Section 2B binds the Crown in right of the States and Territories in respect of Part IVBA.",
+        "treatment": "Repealing paragraph 2B(1)(aaa) reduces Commonwealth statutory obligations on State and Territory Crowns and requires no intergovernmental agreement or State referral."
+      }
+    ]
+  }
+}

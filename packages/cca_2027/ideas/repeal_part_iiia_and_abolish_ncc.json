@@ -1,0 +1,14 @@
+{
+  "idea_id": "repeal_part_iiia_and_abolish_ncc",
+  "provision": "Competition and Consumer Act 2010 (Cth) Part IIIA (ss 44AA-44ZZR), Part IIA (NCC) & Part IX",
+  "step": "delete",
+  "mechanism": "Repeal the Part IIIA National Access Regime and abolish the National Competition Council (Part IIA) and associated Part IX Tribunal declaration appeals. Restrict third-party access obligations strictly to upfront concession or lease covenants agreed at privatisation or public-land tender, eliminating ex-post declaration and ACCC arbitration over privately built vertically integrated rail, port, and export infrastructure.",
+  "second_order_channel": "Removes multi-year regulatory hold-up and asymmetric truncation of upside returns on capital-intensive transport and bulk-export infrastructure—unlocking private greenfield investment and long-run trade productivity.",
+  "rough_gni_sign": "uncertain",
+  "gni_low_b": -3.0,
+  "gni_high_b": 9.0,
+  "biggest_uncertainty": "Net trade-off between higher greenfield infrastructure investment from removing regulatory expropriation risk versus potential monopoly-pricing deadweight losses at legacy privately owned bottleneck ports and rail corridors.",
+  "lever": "eligibility_boundary",
+  "budget_low_b": 0.05,
+  "budget_high_b": 0.4
+}
