@@ -38,13 +38,14 @@ pip install -e ".[dev]"
 
 # Run the core local checks used by CI
 python -m pytest -q
-python scripts/check_package.py --all
+python scripts/check_package.py --all --strict
 python research/competition_cca/model.py --check
+python scripts/check_research_assessments.py
 python scripts/ingest_sources.py --verify
 python scripts/build_site.py
 ```
 
-The [CI workflow](.github/workflows/gates.yml) runs the standard package check. Run `python scripts/check_package.py --all --strict` separately for the additional checks. The migration draft currently fails Gate 7. A green CI run does not establish strict drafting readiness.
+The [CI workflow](.github/workflows/gates.yml) enforces `--all --strict` on every non-legacy package, verifies registered and discovered research assessments (`scripts/check_research_assessments.py`), and checks reproducibility of the frozen CCA benchmark. Three completion paths are supported: **quantified legislative package**, **conditional legislative package** (complete OPC Bill + strict legal/critic checks without fabricated economic numbers), and **research-only assessment** (`research/<x>/`).
 
 Open [`docs/index.html`](docs/index.html) in any browser to inspect the generated citizen web site (GitHub Pages ready from `main` → `/docs`).
 
