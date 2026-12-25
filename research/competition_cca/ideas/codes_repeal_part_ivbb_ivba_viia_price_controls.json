@@ -1,0 +1,14 @@
+{
+  "idea_id": "codes_repeal_part_ivbb_ivba_viia_price_controls",
+  "provision": "Competition and Consumer Act 2010 (Cth) Part IVBA (ss 52A-52ZZS), Part IVBB (ss 53-53ZZN), and Part VIIA (ss 95A-95ZK)",
+  "step": "delete",
+  "mechanism": "Repeal Part IVBB (Gas Market Code reasonable-pricing caps and supply-commitment rules), Part IVBA (News Media and Digital Platforms Mandatory Bargaining Code), and Part VIIA (Prices Surveillance, price notifications, and ministerial price inquiries/monitoring covering airlines, fuel, and airports). Replaces administered price caps, compulsory final-offer arbitration, and political price-jawboning with market price discovery and standard s 46 competition enforcement across $63.8B/yr of utilities GVA plus digital, fuel, and aviation markets.",
+  "second_order_channel": "Eliminates sovereign regulatory risk that chills upstream East Coast gas exploration, domestic energy supply investment, and digital/AI product launches in Australia; shifts corporate and policy focus away from political rent-extraction via ministerial designations toward capacity expansion and productivity competition.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 5.0,
+  "gni_high_b": 45.0,
+  "biggest_uncertainty": "Elasticity of domestic East Coast gas supply investment and downstream industrial energy prices to repealing Part IVBB price caps versus short-run spot price volatility before new supply comes online.",
+  "lever": "pricing_and_tendering",
+  "budget_low_b": 0.1,
+  "budget_high_b": 0.45
+}

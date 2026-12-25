@@ -1,0 +1,14 @@
+{
+  "idea_id": "codes_eligibility_sme_opt_in_boundary",
+  "provision": "Competition and Consumer Act 2010 (Cth) Part IVB (ss 51AE, 51AEB) and Part IVBA (s 52E)",
+  "step": "replace_with_market",
+  "mechanism": "Question and sharply narrow the statutory eligibility boundary of all B2B industry and bargaining codes: delete mandatory code coverage for all mid-to-large B2B counterparties (commercial growers, multi-unit franchisees, fuel resellers, and major media groups) and restrict residual code protections strictly to micro-enterprises (annual turnover under $2m) contracting with a counterparty over $1b, converting standard code terms for everyone else into a voluntary opt-in statutory safe-harbour contract.",
+  "second_order_channel": "Stops sophisticated commercial firms and scaled franchise operators from weaponising statutory small-business codes to renegotiate commercial risk ex post, restoring contract sanctity and encouraging capital allocation into scaled agricultural processing and retail franchise networks.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 1.5,
+  "gni_high_b": 6.0,
+  "biggest_uncertainty": "Whether commercial suppliers or franchisees bunch below the $2m turnover threshold or split corporate entities to retain code eligibility, creating a compliance cliff and organisational fragmentation.",
+  "lever": "eligibility_boundary",
+  "budget_low_b": 0.05,
+  "budget_high_b": 0.25
+}

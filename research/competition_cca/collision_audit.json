@@ -1,0 +1,73 @@
+{
+  "principal_act": "Competition and Consumer Act 2010 (Cth) (Compilation No. 168, C2026C00486)",
+  "target_sections_vol1": [
+    "29B",
+    "44AA",
+    "44G",
+    "44H",
+    "50",
+    "50A",
+    "51ABA",
+    "51ABE",
+    "51ABO",
+    "51ABP",
+    "51ABQ",
+    "51ABX",
+    "51ABZJ",
+    "51ACA",
+    "51AD",
+    "51AE"
+  ],
+  "target_sections_vol2": [
+    "88"
+  ],
+  "missing_targets_vol1": [
+    "51AD"
+  ],
+  "missing_targets_vol2": [],
+  "section_start_lines_vol1": {
+    "29B": 1629,
+    "44AA": 2250,
+    "44G": 2439,
+    "44H": 2524,
+    "50": 5072,
+    "50A": 5107,
+    "51ABA": 5215,
+    "51ABE": 5260,
+    "51ABO": 5367,
+    "51ABP": 5378,
+    "51ABQ": 5387,
+    "51ABX": 5576,
+    "51ABZJ": 5780,
+    "51ACA": 6334,
+    "51AE": 6538
+  },
+  "section_start_lines_vol2": {
+    "88": 6249
+  },
+  "uncommenced_collisions": {
+    "cca_amend_utp_2026": [],
+    "cca_amend_gas_2026": [
+      {
+        "schedule": "Schedule 2",
+        "part": "Part 3",
+        "title": "Gas EOIs",
+        "commencement": "uncommenced",
+        "line_range": [
+          434,
+          534
+        ],
+        "touched_sections": [
+          {
+            "section": "50",
+            "lines": [
+              517
+            ],
+            "hit_count": 1
+          }
+        ]
+      }
+    ]
+  },
+  "collision_summary": "Zero substantive collisions with uncommenced C2026A00064 (UTP, Schedule 2 ACL only) or C2026A00121 (Gas Reservation, AER confidentiality s 44AH/44AAF and Part IVBB Gas Market Code only; Part IVBB was excluded in Stage 0 triage)."
+}

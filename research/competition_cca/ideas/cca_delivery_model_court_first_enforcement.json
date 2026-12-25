@@ -1,0 +1,14 @@
+{
+  "idea_id": "cca_delivery_model_court_first_enforcement",
+  "provision": "Competition and Consumer Act 2010 (Cth) Part II (ss 6A-29), Part IVB (ss 51ACB-51AE), and Part VII (ss 88-95)",
+  "step": "delete",
+  "mechanism": "Restructure the CCA delivery model by deleting the ACCC's administrative code-supervision, price-monitoring, market-study, and ex-ante authorisation/notification gatekeeping functions, narrowing the agency to a lean, court-first prosecutor of hard-core cartels (Part IV Div 1), s 46 misuse of market power, and deceptive conduct before the Federal Court. Devolve routine B2B and consumer disputes to general State civil courts and tribunals, and replace Part VII ex-ante authorisations with published statutory block exemptions and notify-only safe harbours.",
+  "second_order_channel": "Eliminates the institutional conflict of a single agency acting as rule-advocate, price monitor, administrative gatekeeper, and prosecutor; shifts corporate culture from seeking informal ACCC blessing ('regulator-first') toward commercial experimentation governed by predictable judicial precedent.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 3.0,
+  "gni_high_b": 18.0,
+  "biggest_uncertainty": "Whether shifting from ACCC administrative clearances and code resolution to Federal Court litigation raises private legal costs or uncertainty in borderline competition matters before judicial safe-harbour precedents stabilise.",
+  "lever": "delivery_model",
+  "budget_low_b": 0.8,
+  "budget_high_b": 1.8
+}

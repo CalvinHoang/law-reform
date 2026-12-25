@@ -1,0 +1,14 @@
+{
+  "idea_id": "repeal_part_iva_mandatory_merger_control",
+  "provision": "Competition and Consumer Act 2010 (Cth) Part IVA (ss 51ABA-51ABZZU)",
+  "step": "delete",
+  "mechanism": "Repeal Part IVA mandatory suspensory administrative merger control and its $56,800 Phase 1 (s 51ABX(2)) and $952,000 Phase 2 (s 51ABZJ(4)) statutory filing fees, restoring a pure ex-post Federal Court enforcement model under s 50 where acquisitions proceed by default without state pre-approval, standstills, or administrative gatekeeping.",
+  "second_order_channel": "Reallocates founders, executives, M&A lawyers, and economists from administrative clearance theatre to productive capital allocation and scaling; restores a liquid exit market for Australian startups and mid-cap firms, boosting venture capital formation and frontier risk-taking.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 2.5,
+  "gni_high_b": 18.0,
+  "biggest_uncertainty": "Whether reverting to ex-post Federal Court s 50 enforcement allows a small number of genuinely anti-competitive horizontal acquisitions to consummate and persist before litigation unwinds them, offsetting deal-velocity and exit-market gains.",
+  "lever": "red_tape",
+  "budget_low_b": -0.1,
+  "budget_high_b": 0.6
+}

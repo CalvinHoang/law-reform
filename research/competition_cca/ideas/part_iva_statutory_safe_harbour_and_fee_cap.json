@@ -1,0 +1,14 @@
+{
+  "idea_id": "part_iva_statutory_safe_harbour_and_fee_cap",
+  "provision": "Competition and Consumer Act 2010 (Cth) Part IVA (ss 51ABA-51ABZJ) & s 51ABX",
+  "step": "accelerate",
+  "mechanism": "If mandatory notification is not fully repealed, impose a statutory growth cap on Part IVA's jurisdictional footprint and review duration: lift notification thresholds fivefold indexed to nominal GDP, trigger an automatic threshold ratchet whenever annual filings exceed 50 transactions, enforce a hard 20-business-day deemed-clearance clock with zero stop-the-clock extensions, and cap ACCC merger-control expenditure and filing fees at a fixed real ceiling.",
+  "second_order_channel": "Prevents regulatory bracket creep from pulling mid-market acquisitions and serial roll-ups into suspensory review, forcing the ACCC to triage strictly to systemic horizontal consolidations while preserving deal certainty and entrepreneurial exit velocity.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 1.5,
+  "gni_high_b": 5.0,
+  "biggest_uncertainty": "Whether an automatic filing-volume ratchet and hard 20-day deemed-clearance clock induces strategic bunching of complex transactions or pushes the ACCC to launch premature court challenges on borderline deals.",
+  "lever": "growth_cap",
+  "budget_low_b": -0.15,
+  "budget_high_b": 0.25
+}

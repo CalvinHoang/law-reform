@@ -76,5 +76,8 @@ jobs:
       - name: Run package gate on every non-legacy package (Gates 1-17, results freshness + single writer)
         run: python scripts/check_package.py --all
 
+      - name: Reproduce archived CCA scenario without publishing it
+        run: python research/competition_cca/model.py --check
+
       - name: Build static citizen web site from canonical results.json
         run: python scripts/build_site.py

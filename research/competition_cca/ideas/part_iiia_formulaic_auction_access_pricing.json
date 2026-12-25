@@ -1,0 +1,14 @@
+{
+  "idea_id": "part_iiia_formulaic_auction_access_pricing",
+  "provision": "Competition and Consumer Act 2010 (Cth) Part IIIA Div 3 (ss 44V-44ZZCA)",
+  "step": "automate",
+  "mechanism": "For any legacy state-privatised bottleneck infrastructure where statutory access obligations survive deletion, repeal ACCC bilateral negotiate-arbitrate determinations (ss 44V-44X) and replace them with automated secondary capacity auctions and a published external-benchmark price formula (indexed to market bond-yield WACC plus CPI-X), eliminating bespoke regulatory asset base (RAB) litigation and cost-plus gaming.",
+  "second_order_channel": "Replaces adversarial regulatory rent-seeking and RAB gold-plating with transparent price discovery and market clearing of scarce rail and port slots, directing constrained export and freight capacity to the highest-productivity users.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 0.8,
+  "gni_high_b": 6.5,
+  "biggest_uncertainty": "Whether formulaic external-benchmark pricing and capacity auctions misprice lumpy maintenance and expansion capex on heterogeneous Australian bulk-commodity networks, causing either under-investment or windfall rents.",
+  "lever": "pricing_and_tendering",
+  "budget_low_b": 0.02,
+  "budget_high_b": 0.12
+}

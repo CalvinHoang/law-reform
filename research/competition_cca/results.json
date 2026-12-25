@@ -1,0 +1,1784 @@
+{
+  "package": "competition_cca",
+  "statute": "Competition and Consumer Act 2010 (Cth) (Compilation No. 168, C2026C00486)",
+  "layer2_floor_label": "Conservative 10-year static real GNI per existing resident lower-bound floor (excludes Cowen-Baumol second-order dynamism, venture-exit liquidity, and capital-magnetism compounding).",
+  "budget_impact": {
+    "central": {
+      "net_fiscal_nom_saving_b": [
+        0.0,
+        0.02429169219,
+        0.025141901416649997,
+        0.026021867966232744,
+        0.026932633345050888,
+        0.027875275512127665,
+        0.02885091015505213,
+        0.029860692010478952,
+        0.030905816230845713,
+        0.03198751979892531
+      ],
+      "ten_year_net_nom_b": 0.2518683086253634
+    }
+  },
+  "economic_impact": {
+    "central": {
+      "gni_level_delta_b": [
+        0.0,
+        0.3868947192096017,
+        0.5482376760663599,
+        0.7093488411843505,
+        0.7096522664557566,
+        0.7099586519737131,
+        0.7102680266186742,
+        0.7105804195528542,
+        0.7108958602229776,
+        0.7112143783630533
+      ],
+      "gni_per_existing_resident_aud": [
+        0.0,
+        13.822180497833996,
+        19.58631053373708,
+        25.34215959010729,
+        25.352999745479654,
+        25.36394565846541,
+        25.374998360846153,
+        25.38615889446963,
+        25.397428311347973,
+        25.408807673756836
+      ],
+      "npv_real_3pct_b": 4.915883668356855,
+      "npv_real_7pct_b": 3.9097696779203703,
+      "npv_real_10pct_b": 3.329196946086215
+    },
+    "gni_npv_7pct_mc": {
+      "p10": 1.95,
+      "p50": 3.809,
+      "central": 3.91,
+      "p90": 6.172
+    },
+    "gni_npv_7pct_mc_uncorrelated": {
+      "p10": 2.126,
+      "p50": 3.82,
+      "central": 3.91,
+      "p90": 5.909
+    },
+    "declared_correlations": {
+      "part_iiia_price_wedge_pct__part_ivb_price_wedge_pct": 0.35,
+      "type2_merger_harm_b__type2_access_harm_b": 0.4
+    },
+    "uncertainty_by_input": [
+      {
+        "input": "part_iiia_price_wedge_pct",
+        "kind": "assumption",
+        "npv7_at_low_b": 2.911,
+        "npv7_at_high_b": 5.161,
+        "swing_b": 2.25,
+        "variance_share_pct": 30.1
+      },
+      {
+        "input": "part_ivb_price_wedge_pct",
+        "kind": "assumption",
+        "npv7_at_low_b": 2.957,
+        "npv7_at_high_b": 5.139,
+        "swing_b": 2.182,
+        "variance_share_pct": 28.4
+      },
+      {
+        "input": "merger_delay_wedge_b",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.389,
+        "npv7_at_high_b": 4.795,
+        "swing_b": 1.406,
+        "variance_share_pct": 11.8
+      },
+      {
+        "input": "part_iiia_exposed_gva_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.255,
+        "npv7_at_high_b": 4.564,
+        "swing_b": 1.309,
+        "variance_share_pct": 10.2
+      },
+      {
+        "input": "part_ivb_exposed_gva_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.405,
+        "npv7_at_high_b": 4.668,
+        "swing_b": 1.263,
+        "variance_share_pct": 9.5
+      },
+      {
+        "input": "type2_access_harm_b",
+        "kind": "assumption",
+        "npv7_at_low_b": 4.17,
+        "npv7_at_high_b": 3.389,
+        "swing_b": 0.781,
+        "variance_share_pct": 3.6
+      },
+      {
+        "input": "type2_merger_harm_b",
+        "kind": "assumption",
+        "npv7_at_low_b": 4.118,
+        "npv7_at_high_b": 3.493,
+        "swing_b": 0.625,
+        "variance_share_pct": 2.3
+      },
+      {
+        "input": "ramp_lr_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.566,
+        "npv7_at_high_b": 4.082,
+        "swing_b": 0.515,
+        "variance_share_pct": 1.6
+      },
+      {
+        "input": "part_ivb_rent_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 4.09,
+        "npv7_at_high_b": 3.73,
+        "swing_b": 0.36,
+        "variance_share_pct": 0.8
+      },
+      {
+        "input": "part_ivb_rent_dissipation",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.757,
+        "npv7_at_high_b": 4.063,
+        "swing_b": 0.306,
+        "variance_share_pct": 0.6
+      },
+      {
+        "input": "ramp_sr_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.772,
+        "npv7_at_high_b": 4.047,
+        "swing_b": 0.275,
+        "variance_share_pct": 0.4
+      },
+      {
+        "input": "part_iiia_rent_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.998,
+        "npv7_at_high_b": 3.777,
+        "swing_b": 0.221,
+        "variance_share_pct": 0.3
+      },
+      {
+        "input": "merger_hours_before",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.843,
+        "npv7_at_high_b": 4.01,
+        "swing_b": 0.167,
+        "variance_share_pct": 0.2
+      },
+      {
+        "input": "part_iiia_rent_dissipation",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.812,
+        "npv7_at_high_b": 3.993,
+        "swing_b": 0.182,
+        "variance_share_pct": 0.2
+      },
+      {
+        "input": "meb_rate",
+        "kind": "derived",
+        "npv7_at_low_b": 3.893,
+        "npv7_at_high_b": 3.923,
+        "swing_b": 0.03,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "annual_notified_mergers",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.882,
+        "npv7_at_high_b": 3.952,
+        "swing_b": 0.07,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "phase2_merger_count",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.919,
+        "npv7_at_high_b": 3.897,
+        "swing_b": 0.022,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "merger_hours_after",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.919,
+        "npv7_at_high_b": 3.894,
+        "swing_b": 0.025,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "merger_touchpoints_before",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.91,
+        "npv7_at_high_b": 3.91,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "merger_touchpoints_after",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.91,
+        "npv7_at_high_b": 3.91,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "accc_merger_admin_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.886,
+        "npv7_at_high_b": 3.933,
+        "swing_b": 0.047,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "part_iiia_elast_sr",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.91,
+        "npv7_at_high_b": 3.91,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "part_iiia_elast_lr",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.908,
+        "npv7_at_high_b": 3.912,
+        "swing_b": 0.003,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "part_iiia_pass_through",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.91,
+        "npv7_at_high_b": 3.91,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "ncc_part_iiia_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.909,
+        "npv7_at_high_b": 3.911,
+        "swing_b": 0.002,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "part_ivb_elast_sr",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.91,
+        "npv7_at_high_b": 3.91,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "part_ivb_elast_lr",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.908,
+        "npv7_at_high_b": 3.912,
+        "swing_b": 0.003,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "part_ivb_pass_through",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.91,
+        "npv7_at_high_b": 3.91,
+        "swing_b": 0.0,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "accc_code_admin_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.902,
+        "npv7_at_high_b": 3.92,
+        "swing_b": 0.017,
+        "variance_share_pct": 0.0
+      },
+      {
+        "input": "unbooked_accc_code_admin_share",
+        "kind": "assumption",
+        "npv7_at_low_b": 3.906,
+        "npv7_at_high_b": 3.912,
+        "swing_b": 0.006,
+        "variance_share_pct": 0.0
+      }
+    ],
+    "seed_stability": [
+      {
+        "seed": 101,
+        "p10": 1.964,
+        "p50": 3.908,
+        "central": 3.91,
+        "p90": 6.576
+      },
+      {
+        "seed": 202,
+        "p10": 1.802,
+        "p50": 3.928,
+        "central": 3.91,
+        "p90": 6.382
+      }
+    ]
+  },
+  "per_clause": [
+    {
+      "clause_unit": "Schedule 1 \u2014 Repeal Part IVA Mandatory Suspensory Merger Control",
+      "budget_10yr_net_nom_b": 0.095,
+      "gni_npv_7pct_central_b": 0.789,
+      "losers": [
+        {
+          "group": "Specialist merger-clearance legal and economic advisory firms",
+          "class": "rent",
+          "mechanism": "Loss of mandatory Part IVA Phase 1 and Phase 2 notification filing and discovery fees"
+        },
+        {
+          "group": "Customers in concentrated markets exposed to residual unchallenged mergers",
+          "class": "can_adjust",
+          "mechanism": "Residual Type II risk where an anticompetitive merger slips past ex post s 50 enforcement (explicitly bounded in GNI)"
+        }
+      ],
+      "gni_npv_7pct_mc": {
+        "p10": 0.129,
+        "p50": 0.733,
+        "central": 0.789,
+        "p90": 1.538
+      },
+      "sections": [
+        "45AV",
+        "50",
+        "50A",
+        "51ABA",
+        "51ABE",
+        "51ABO",
+        "51ABP",
+        "51ABQ",
+        "51ABX",
+        "51ABZJ",
+        "77D",
+        "80AD",
+        "81B",
+        "88",
+        "90",
+        "100A"
+      ]
+    },
+    {
+      "clause_unit": "Schedule 2 \u2014 Repeal Part IIIA National Access Regime",
+      "budget_10yr_net_nom_b": 0.026,
+      "gni_npv_7pct_central_b": 1.333,
+      "losers": [
+        {
+          "group": "Third-party infrastructure access seekers relying on compulsory Part IIIA arbitration",
+          "class": "can_adjust",
+          "mechanism": "Loss of statutory option to seek forced below-commercial third-party access declarations; must negotiate commercially or rely on s 46"
+        },
+        {
+          "group": "Regulatory access-litigation advisors and consultants",
+          "class": "rent",
+          "mechanism": "Elimination of protracted NCC, Ministerial, and Tribunal declaration litigation"
+        }
+      ],
+      "gni_npv_7pct_mc": {
+        "p10": -0.026,
+        "p50": 1.095,
+        "central": 1.333,
+        "p90": 2.525
+      },
+      "sections": [
+        "29O",
+        "44AA",
+        "44B",
+        "44G",
+        "44H"
+      ]
+    },
+    {
+      "clause_unit": "Schedule 3 \u2014 Repeal Part IVB Mandatory B2B Industry Codes",
+      "budget_10yr_net_nom_b": 0.131,
+      "gni_npv_7pct_central_b": 1.788,
+      "losers": [
+        {
+          "group": "Franchisees and suppliers benefitting from mandatory code-prescribed contracting rents",
+          "class": "can_adjust",
+          "mechanism": "Transition from mandatory B2B statutory code terms to voluntary opt-in codes, contract law, s 46, and ACL unconscionable conduct remedies"
+        },
+        {
+          "group": "Code compliance and mediation intermediaries",
+          "class": "rent",
+          "mechanism": "Reduced mandatory disclosure, audit, and statutory code-mediation demand"
+        }
+      ],
+      "gni_npv_7pct_mc": {
+        "p10": 0.821,
+        "p50": 1.815,
+        "central": 1.788,
+        "p90": 3.155
+      },
+      "sections": [
+        "51ACA",
+        "51ACB",
+        "51AE"
+      ]
+    }
+  ],
+  "per_clause_interaction_residual_gni_b": -0.00023,
+  "module_ledger": [
+    {
+      "module": "mod_1_merger_megadeal_safe_harbour",
+      "label": "Optional Module 1 \u2014 Mega-Merger Safe Harbour (>$500m threshold & $50k fee cap)",
+      "default": "off",
+      "budget_10yr_change_b": -0.02375,
+      "gni_npv_7pct_change_b": -0.19725,
+      "risk_addressed": "Type II risk of undetected mega-mergers (>$500m) if Parliament prefers ex ante screening of the largest deals."
+    },
+    {
+      "module": "mod_2_part_iiia_formulaic_bottleneck_access",
+      "label": "Optional Module 2 \u2014 Formulaic Bottleneck Access Pricing (monopoly ports/rail)",
+      "default": "off",
+      "budget_10yr_change_b": -0.0078,
+      "gni_npv_7pct_change_b": -0.3999,
+      "risk_addressed": "Residual natural-monopoly refusal-to-deal risk at single-owner export ports or regional rail bottlenecks."
+    },
+    {
+      "module": "mod_3_micro_enterprise_code_safe_harbour",
+      "label": "Optional Module 3 \u2014 Micro-Enterprise (<$2m) Voluntary Code Safe Harbour",
+      "default": "off",
+      "budget_10yr_change_b": -0.01965,
+      "gni_npv_7pct_change_b": -0.2682,
+      "risk_addressed": "Hardship or dispute-resolution transition risk for micro-enterprise (<$2m) franchisees and primary producers."
+    }
+  ],
+  "timeline": {
+    "as_of": "2026-12-24",
+    "commencement": "2027-07-01",
+    "window_start": "2026-07-01",
+    "fy_labels": [
+      "2026-27",
+      "2027-28",
+      "2028-29",
+      "2029-30",
+      "2030-31",
+      "2031-32",
+      "2032-33",
+      "2033-34",
+      "2034-35",
+      "2035-36"
+    ],
+    "in_force": [
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "diagnostics": {
+    "existing_residents": 27990860.0,
+    "population_delta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "aggregate_gni_delta_b": [
+      0.0,
+      0.3868947192096017,
+      0.5482376760663599,
+      0.7093488411843505,
+      0.7096522664557566,
+      0.7099586519737131,
+      0.7102680266186742,
+      0.7105804195528542,
+      0.7108958602229776,
+      0.7112143783630533
+    ],
+    "fiscal_real_b": [
+      0.0,
+      0.02369921189268293,
+      0.023930423716026175,
+      0.024163891264475212,
+      0.02439963654510424,
+      0.02463768177969062,
+      0.024878049406809554,
+      0.025120762083949155,
+      0.025365842689646225,
+      0.025613314325642768
+    ],
+    "meb_gni_b": [
+      0.0,
+      0.004993174705370912,
+      0.005041888604935506,
+      0.0050910777620568285,
+      0.0051407468133939675,
+      0.005190900440841714,
+      0.005241543371971877,
+      0.0052926803804789185,
+      0.005344316286629933,
+      0.0053964559577190045
+    ],
+    "offshore_interest_b": [
+      0.0,
+      0.0002464718036839025,
+      0.0004953482103305747,
+      0.0007466526794811169,
+      0.001000408899550201,
+      0.0012566407900589836,
+      0.0015153725038898028,
+      0.0017766284295628741,
+      0.0020404331935351947,
+      0.002306811662521879
+    ]
+  },
+  "micro_diagnostics": {
+    "s1_touchpoints_delta": -3.25,
+    "s1_compliance_saving_steady_b": 0.024532720000000004,
+    "s1_forgone_p1_fees_yr_b": 0.02272,
+    "s1_forgone_p2_fees_yr_b": 0.011424,
+    "s1_accc_admin_saving_yr_b": 0.04299252,
+    "s1_type2_merger_harm_yr_b": 0.06,
+    "s2_exposed_transport_gva_b": 53.836400000000005,
+    "s2_harberger_dwl_lr_b": 0.0007254454900000002,
+    "s2_dissipated_rent_gain_b": 0.05181753500000001,
+    "s2_undissipated_rent_transfer_b": 0.042396165,
+    "s2_type2_access_harm_yr_b": 0.08,
+    "s3_exposed_retail_ag_gva_b": 64.53195,
+    "s3_harberger_dwl_lr_b": 0.0008179424662499998,
+    "s3_dissipated_rent_gain_b": 0.0660645838125,
+    "s3_undissipated_rent_transfer_b": 0.0807456024375,
+    "s3_accc_code_saving_net_yr_b": 0.012181214000000001
+  },
+  "inputs": {
+    "conventions": {
+      "oia_r_low": {
+        "low": 0.03,
+        "central": 0.03,
+        "high": 0.03,
+        "unit": "annual_real_rate",
+        "provenance": {
+          "kind": "convention",
+          "source_id": "oia_cost_benefit_analysis_2023",
+          "source_sha256": "84691ca74b61295fffa1a37a1f680855771c78c9adcae3c200e0bc2880de278b",
+          "reference_period": "2023-08-01",
+          "location": {
+            "type": "regex",
+            "pattern": "The discount rates are (\\d+) per\\s+cent, 7 per\\s+cent and 10 per\\s+cent",
+            "scale": 0.01
+          },
+          "quoted_figure": "The discount rates are 3 per cent, 7 per \ncent and 10 per cent",
+          "name": "oia_real_discount_low",
+          "rationale": "OIA CBA Guidance Note lower sensitivity real discount rate (3%)."
+        }
+      },
+      "oia_r_central": {
+        "low": 0.07,
+        "central": 0.07,
+        "high": 0.07,
+        "unit": "annual_real_rate",
+        "provenance": {
+          "kind": "convention",
+          "source_id": "oia_cost_benefit_analysis_2023",
+          "source_sha256": "84691ca74b61295fffa1a37a1f680855771c78c9adcae3c200e0bc2880de278b",
+          "reference_period": "2023-08-01",
+          "location": {
+            "type": "regex",
+            "pattern": "The discount rates are 3 per\\s+cent, (\\d+) per\\s+cent and 10 per\\s+cent",
+            "scale": 0.01
+          },
+          "quoted_figure": "The discount rates are 3 per cent, 7 per \ncent and 10 per cent",
+          "name": "oia_real_discount_central",
+          "rationale": "OIA CBA Guidance Note central real discount rate (7%)."
+        }
+      },
+      "oia_r_high": {
+        "low": 0.1,
+        "central": 0.1,
+        "high": 0.1,
+        "unit": "annual_real_rate",
+        "provenance": {
+          "kind": "convention",
+          "source_id": "oia_cost_benefit_analysis_2023",
+          "source_sha256": "84691ca74b61295fffa1a37a1f680855771c78c9adcae3c200e0bc2880de278b",
+          "reference_period": "2023-08-01",
+          "location": {
+            "type": "regex",
+            "pattern": "The discount rates are 3 per\\s+cent, 7 per\\s+cent and (\\d+) per\\s+cent",
+            "scale": 0.01
+          },
+          "quoted_figure": "The discount rates are 3 per cent, 7 per \ncent and 10 per cent",
+          "name": "oia_real_discount_high",
+          "rationale": "OIA CBA Guidance Note upper sensitivity real discount rate (10%)."
+        }
+      }
+    },
+    "sourced": {
+      "existing_residents": {
+        "low": 27990860.0,
+        "central": 27990860.0,
+        "high": 27990860.0,
+        "unit": "persons",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "abs_erp_australia_q",
+          "source_sha256": "8601202cbf8c035d09f83bcc31abf211091b7c1e3f00436d549764e72d0e28c7",
+          "reference_period": "2026-06-30",
+          "location": {
+            "type": "abs_csv_latest",
+            "scale": 1.0
+          },
+          "quoted_figure": "2026-Q2:27990860"
+        }
+      },
+      "oia_hourly_wage": {
+        "low": 91.54,
+        "central": 91.54,
+        "high": 91.54,
+        "unit": "AUD_per_hour",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "oia_rbm_framework_2026",
+          "source_sha256": "646848f921eff3a80f6366f1eb03dec61254a3a6f0190877f19e51f640c74ac8",
+          "reference_period": "2026-06-01",
+          "location": {
+            "type": "regex",
+            "pattern": "scaled up rate of \\$(\\d+\\.\\d+) per hour"
+          },
+          "quoted_figure": "scaled up rate of $91.54 per hour"
+        }
+      },
+      "cpi": {
+        "low": 0.025,
+        "central": 0.025,
+        "high": 0.025,
+        "unit": "annual_rate",
+        "provenance": {
+          "kind": "derived",
+          "formula": "sum",
+          "inputs": [
+            {
+              "kind": "sourced",
+              "source_id": "budget_2026_27_bp1_bs2",
+              "source_sha256": "fb1897f0d9a177fbdd47dd3cf9156f7d44b32487755e8918a939c386724b4677",
+              "reference_period": "2026-05-12",
+              "location": {
+                "type": "regex",
+                "pattern": "Consumer price index\\(e\\)\\s+2\\.1\\s+5\\s+(\\d+)\\s+1/2",
+                "scale": 0.01
+              },
+              "quoted_figure": "Consumer price index(e) 2.1 5     2 1/2"
+            },
+            {
+              "kind": "sourced",
+              "source_id": "budget_2026_27_bp1_bs2",
+              "source_sha256": "fb1897f0d9a177fbdd47dd3cf9156f7d44b32487755e8918a939c386724b4677",
+              "reference_period": "2026-05-12",
+              "location": {
+                "type": "regex",
+                "pattern": "Consumer price index\\(e\\)\\s+2\\.1\\s+5\\s+2\\s+(\\d+)/2",
+                "scale": 0.005
+              },
+              "quoted_figure": "Consumer price index(e) 2.1 5     2 1/2"
+            }
+          ]
+        }
+      },
+      "wpi_growth": {
+        "low": 0.035,
+        "central": 0.035,
+        "high": 0.035,
+        "unit": "annual_rate",
+        "provenance": {
+          "kind": "derived",
+          "formula": "sum",
+          "inputs": [
+            {
+              "kind": "sourced",
+              "source_id": "budget_2026_27_bp1_bs2",
+              "source_sha256": "fb1897f0d9a177fbdd47dd3cf9156f7d44b32487755e8918a939c386724b4677",
+              "reference_period": "2026-05-12",
+              "location": {
+                "type": "regex",
+                "pattern": "Wage price index\\(f\\)\\s+3\\.4\\s+3 1/4\\s+(\\d+) 1/2",
+                "scale": 0.01
+              },
+              "quoted_figure": "Wage price index(f) 3.4 3 1/4 3 1/2"
+            },
+            {
+              "kind": "sourced",
+              "source_id": "budget_2026_27_bp1_bs2",
+              "source_sha256": "fb1897f0d9a177fbdd47dd3cf9156f7d44b32487755e8918a939c386724b4677",
+              "reference_period": "2026-05-12",
+              "location": {
+                "type": "regex",
+                "pattern": "Wage price index\\(f\\)\\s+3\\.4\\s+3 1/4\\s+3 (\\d+)/2",
+                "scale": 0.005
+              },
+              "quoted_figure": "Wage price index(f) 3.4 3 1/4 3 1/2"
+            }
+          ]
+        }
+      },
+      "meb_rate": {
+        "low": 0.16,
+        "central": 0.34,
+        "high": 0.48,
+        "unit": "dollars_dwl_per_dollar_revenue",
+        "provenance": {
+          "kind": "derived",
+          "formula": "cao2015_low_0.16_tw2017_murphy2025_central_0.34_murphy2025_high_0.48",
+          "low_provenance": {
+            "kind": "sourced",
+            "source_id": "twp2015_01_cao_et_al_2015",
+            "source_sha256": "8bc4d02caac56a5584f252cc5cbfd4d3191be45eace392b251445d325d8b4663",
+            "reference_period": "2015-04-01",
+            "location": {
+              "type": "regex",
+              "pattern": "\\(that is, personal income\\) is (\\d+) cents",
+              "scale": 0.01
+            },
+            "quoted_figure": "(that is, personal income) is 16 cents"
+          },
+          "high_provenance": {
+            "kind": "sourced",
+            "source_id": "murphy_2025_ttpi_wp10",
+            "source_sha256": "ae17de96084e7c1a98f8c6938810361a136360bbf5a2772fa46b01da4c414c8a",
+            "reference_period": "2025-08-01",
+            "location": {
+              "type": "regex",
+              "pattern": "tax surcharge, which has an MEB of (\\d+) per cent",
+              "scale": 0.01
+            },
+            "quoted_figure": "tax surcharge, which has an MEB of 48 per cent"
+          },
+          "central_provenance": {
+            "kind": "sourced",
+            "source_id": "tran_wende_2017_wp652",
+            "source_sha256": "734c226dc2856f6f7adc084866ce5f83253d14b28aad0924f2d2e689fe556190",
+            "reference_period": "2017-08-01",
+            "location": {
+              "type": "regex",
+              "pattern": "compared to (\\d+) cents and 24 cents for the personal income",
+              "occurrence": 0,
+              "scale": 0.01
+            },
+            "quoted_figure": "compared to 34 cents and 24 cents for the personal income"
+          },
+          "cross_check_provenance": {
+            "kind": "sourced",
+            "source_id": "murphy_2025_ttpi_wp10",
+            "source_sha256": "ae17de96084e7c1a98f8c6938810361a136360bbf5a2772fa46b01da4c414c8a",
+            "reference_period": "2025-08-01",
+            "location": {
+              "type": "regex",
+              "pattern": "income levy, which has an MEB of (\\d+) per cent",
+              "scale": 0.01
+            },
+            "quoted_figure": "income levy, which has an MEB of 34 per cent"
+          }
+        }
+      },
+      "accc_total_resourcing_b": {
+        "low": 0.358271,
+        "central": 0.358271,
+        "high": 0.358271,
+        "unit": "AUD_billions_per_year",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "budget_2026_27_bp4_tables",
+          "source_sha256": "ca5e9b60c3c215eadcf64861ea16a8217261a0c858297acffce834698bde52ed",
+          "reference_period": "2026-05-12",
+          "location": {
+            "type": "regex",
+            "pattern": "Total 342,394 1,100 14,757 - - - - - 20 ([\\d,]+)",
+            "scale": 1e-06
+          },
+          "quoted_figure": "Total 342,394 1,100 14,757 - - - - - 20 358,271"
+        }
+      },
+      "ncc_total_resourcing_b": {
+        "low": 0.003254,
+        "central": 0.003254,
+        "high": 0.003254,
+        "unit": "AUD_billions_per_year",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "budget_2026_27_bp4_tables",
+          "source_sha256": "ca5e9b60c3c215eadcf64861ea16a8217261a0c858297acffce834698bde52ed",
+          "reference_period": "2026-05-12",
+          "location": {
+            "type": "regex",
+            "pattern": "Competition Council[\\s\\S]{0,120}?Total ([\\d,]+) - - - - - - - -",
+            "scale": 1e-06
+          },
+          "quoted_figure": "Competition Council \n                    \nOutcome 1 3,254 - - - - - - - - 3,254 \n1,684 - - - - - - - - 1,684 \nTotal 3,254 - - - - - - - -"
+        }
+      },
+      "merger_phase1_fee_b": {
+        "low": 5.6800000000000005e-05,
+        "central": 5.6800000000000005e-05,
+        "high": 5.6800000000000005e-05,
+        "unit": "AUD_billions_per_event",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "f2025l00753_es",
+          "source_sha256": "728b5406a8275e25590c50d1241f3ed79206237ab9bf42365360cedd5f918622",
+          "reference_period": "2025-07-01",
+          "location": {
+            "type": "regex",
+            "pattern": "prescribes a fee of \\$([\\d,]+) to notify a proposed acquisition",
+            "scale": 1e-09
+          },
+          "quoted_figure": "prescribes a fee of $56,800 to notify a proposed acquisition"
+        }
+      },
+      "merger_phase2_fee_b": {
+        "low": 0.000952,
+        "central": 0.000952,
+        "high": 0.000952,
+        "unit": "AUD_billions_per_event",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "f2025l00753_es",
+          "source_sha256": "728b5406a8275e25590c50d1241f3ed79206237ab9bf42365360cedd5f918622",
+          "reference_period": "2025-07-01",
+          "location": {
+            "type": "regex",
+            "pattern": "prescribes an additional fee of \\$([\\d,]+) to be paid by the notifying party",
+            "scale": 1e-09
+          },
+          "quoted_figure": "prescribes an additional fee of $952,000 to be paid by the notifying party"
+        }
+      },
+      "gva_transport_b": {
+        "low": 134.591,
+        "central": 134.591,
+        "high": 134.591,
+        "unit": "AUD_billions_per_year",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "abs_5204_table5_gva_by_industry",
+          "source_sha256": "2d101a52ac9b2cf3f9e853fa3369cb1d8f21f93cdaf26de2ed9ac40e9ed5ce08",
+          "reference_period": "2026-06-30",
+          "location": {
+            "type": "csv_cell",
+            "row": 77,
+            "col": 119,
+            "row_contains": "2026-06-01",
+            "scale": 0.001,
+            "expected_classification": "ANZSIC"
+          },
+          "quoted_figure": "R77C119:2026-06-01 00:00:00=134591"
+        }
+      },
+      "gva_retail_b": {
+        "low": 119.282,
+        "central": 119.282,
+        "high": 119.282,
+        "unit": "AUD_billions_per_year",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "abs_5204_table5_gva_by_industry",
+          "source_sha256": "2d101a52ac9b2cf3f9e853fa3369cb1d8f21f93cdaf26de2ed9ac40e9ed5ce08",
+          "reference_period": "2026-06-30",
+          "location": {
+            "type": "csv_cell",
+            "row": 77,
+            "col": 117,
+            "row_contains": "2026-06-01",
+            "scale": 0.001,
+            "expected_classification": "ANZSIC"
+          },
+          "quoted_figure": "R77C117:2026-06-01 00:00:00=119282"
+        }
+      },
+      "gva_agriculture_b": {
+        "low": 65.095,
+        "central": 65.095,
+        "high": 65.095,
+        "unit": "AUD_billions_per_year",
+        "provenance": {
+          "kind": "sourced",
+          "source_id": "abs_5204_table5_gva_by_industry",
+          "source_sha256": "2d101a52ac9b2cf3f9e853fa3369cb1d8f21f93cdaf26de2ed9ac40e9ed5ce08",
+          "reference_period": "2026-06-30",
+          "location": {
+            "type": "csv_cell",
+            "row": 77,
+            "col": 111,
+            "row_contains": "2026-06-01",
+            "scale": 0.001,
+            "expected_classification": "ANZSIC"
+          },
+          "quoted_figure": "R77C111:2026-06-01 00:00:00=65095"
+        }
+      },
+      "gva_retail_ag_b": {
+        "low": 184.377,
+        "central": 184.377,
+        "high": 184.377,
+        "unit": "AUD_billions_per_year",
+        "provenance": {
+          "kind": "derived",
+          "formula": "sum",
+          "inputs": [
+            {
+              "kind": "sourced",
+              "source_id": "abs_5204_table5_gva_by_industry",
+              "source_sha256": "2d101a52ac9b2cf3f9e853fa3369cb1d8f21f93cdaf26de2ed9ac40e9ed5ce08",
+              "reference_period": "2026-06-30",
+              "location": {
+                "type": "csv_cell",
+                "row": 77,
+                "col": 117,
+                "row_contains": "2026-06-01",
+                "scale": 0.001,
+                "expected_classification": "ANZSIC"
+              },
+              "quoted_figure": "R77C117:2026-06-01 00:00:00=119282"
+            },
+            {
+              "kind": "sourced",
+              "source_id": "abs_5204_table5_gva_by_industry",
+              "source_sha256": "2d101a52ac9b2cf3f9e853fa3369cb1d8f21f93cdaf26de2ed9ac40e9ed5ce08",
+              "reference_period": "2026-06-30",
+              "location": {
+                "type": "csv_cell",
+                "row": 77,
+                "col": 111,
+                "row_contains": "2026-06-01",
+                "scale": 0.001,
+                "expected_classification": "ANZSIC"
+              },
+              "quoted_figure": "R77C111:2026-06-01 00:00:00=65095"
+            }
+          ]
+        }
+      }
+    },
+    "structural": {
+      "zero_exact": {
+        "low": 0.0,
+        "central": 0.0,
+        "high": 0.0,
+        "unit": "structural",
+        "provenance": {
+          "kind": "structural",
+          "name": "zero_exact",
+          "reason": "Exact zero for non-applicable cap/licence fields and zero population delta."
+        }
+      },
+      "one_exact": {
+        "low": 1.0,
+        "central": 1.0,
+        "high": 1.0,
+        "unit": "structural",
+        "provenance": {
+          "kind": "structural",
+          "name": "one_exact",
+          "reason": "Exact unit frequency (one compliance cycle per notified acquisition)."
+        }
+      }
+    },
+    "assumptions": {
+      "real_borrowing_rate": {
+        "low": 0.015,
+        "central": 0.02,
+        "high": 0.03,
+        "unit": "annual_real_rate",
+        "provenance": {
+          "kind": "assumption",
+          "name": "real_borrowing_rate",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Real 10-year Australian Government bond yield band for long-run debt servicing.",
+          "no_source_reason": "Forward real CGS yields over 10 years are a macro parameter band rather than a single statutory figure."
+        }
+      },
+      "offshore_debt_share": {
+        "low": 0.45,
+        "central": 0.52,
+        "high": 0.6,
+        "unit": "share",
+        "provenance": {
+          "kind": "assumption",
+          "name": "offshore_debt_share",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Non-resident share of Commonwealth Government Securities on issue (AOFM historical band).",
+          "no_source_reason": "Future non-resident CGS holding share varies with global capital flows; banded around recent AOFM averages."
+        }
+      },
+      "debt_deferral_years": {
+        "low": 5.0,
+        "central": 10.0,
+        "high": 15.0,
+        "unit": "years",
+        "provenance": {
+          "kind": "assumption",
+          "name": "debt_deferral_years",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Assumed horizon over which debt reduction avoids future distortionary taxation.",
+          "no_source_reason": "Long-run fiscal consolidation timing is a standard public-finance modelling judgement."
+        }
+      },
+      "annual_notified_mergers": {
+        "low": 300.0,
+        "central": 400.0,
+        "high": 550.0,
+        "unit": "deals_per_year",
+        "provenance": {
+          "kind": "assumption",
+          "name": "annual_notified_mergers",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Expected annual mandatory merger notifications under F2025L00753 ($200m/$50m, $250m transaction, $500m group, and supermarket thresholds).",
+          "no_source_reason": "Mandatory regime commenced 1 January 2026; full-year realised notification volume is not yet published in an audited annual report."
+        }
+      },
+      "phase2_merger_count": {
+        "low": 6.0,
+        "central": 12.0,
+        "high": 20.0,
+        "unit": "deals_per_year",
+        "provenance": {
+          "kind": "assumption",
+          "name": "phase2_merger_count",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Annual notified mergers escalated to Phase 2 in-depth review attracting the $952,000 fee.",
+          "no_source_reason": "First full year of Phase 2 escalations under Part IVA is still underway; wide range reflects ~2-4% escalation rate."
+        }
+      },
+      "merger_hours_before": {
+        "low": 450.0,
+        "central": 750.0,
+        "high": 1200.0,
+        "unit": "hours_per_deal",
+        "provenance": {
+          "kind": "assumption",
+          "name": "merger_hours_before",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Combined executive, internal legal, and external economic/legal compliance hours per mandatory Part IVA filing (including Division 3 document production).",
+          "no_source_reason": "OIA RBM framework supplies the hourly wage ($91.54/hr) but does not publish firm-level hours under the 2026 mandatory merger forms."
+        }
+      },
+      "merger_hours_after": {
+        "low": 40.0,
+        "central": 80.0,
+        "high": 150.0,
+        "unit": "hours_per_deal",
+        "provenance": {
+          "kind": "assumption",
+          "name": "merger_hours_after",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Residual self-assessment and voluntary informal/s 88 clearance hours per transaction after repealing Part IVA.",
+          "no_source_reason": "Counterfactual voluntary self-assessment time varies widely between benign deals (near zero) and borderline deals."
+        }
+      },
+      "merger_touchpoints_before": {
+        "low": 2.5,
+        "central": 3.5,
+        "high": 5.0,
+        "unit": "touchpoints_per_deal",
+        "provenance": {
+          "kind": "assumption",
+          "name": "merger_touchpoints_before",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Formal pre-notification, Phase 1 filing, information requests, and statutory stay clearances per deal under Part IVA (D3).",
+          "no_source_reason": "Operational touchpoint counts per deal are not published as a single official series."
+        }
+      },
+      "merger_touchpoints_after": {
+        "low": 0.1,
+        "central": 0.25,
+        "high": 0.5,
+        "unit": "touchpoints_per_deal",
+        "provenance": {
+          "kind": "assumption",
+          "name": "merger_touchpoints_after",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Average state touchpoints per deal post-repeal (zero for ~80-90% of benign deals; voluntary s 88 or ex post s 50 inquiry only for borderline deals).",
+          "no_source_reason": "Post-repeal voluntary interaction rate depends on firm risk appetite under restored s 50."
+        }
+      },
+      "accc_merger_admin_share": {
+        "low": 0.08,
+        "central": 0.12,
+        "high": 0.16,
+        "unit": "share_of_accc_budget",
+        "provenance": {
+          "kind": "assumption",
+          "name": "accc_merger_admin_share",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Share of ACCC total resourcing ($358.3m) dedicated to Part IVA mandatory merger assessment, register operation, and Phase 1/2 teams.",
+          "no_source_reason": "Budget Paper No. 4 reports ACCC Outcome 1 total resourcing without disaggregating the Merger Investigations Branch line item."
+        }
+      },
+      "merger_delay_wedge_b": {
+        "low": 0.08,
+        "central": 0.18,
+        "high": 0.35,
+        "unit": "AUD_billions_per_year",
+        "provenance": {
+          "kind": "assumption",
+          "name": "merger_delay_wedge_b",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Direct static economic cost of statutory suspensory deal delays (30-120 business days) and aborted benign small/mid-cap acquisitions.",
+          "no_source_reason": "No official Treasury/ABS dataset directly measures realised deal-delay synergy loss under the 2026 regime; conservatively banded."
+        }
+      },
+      "type2_merger_harm_b": {
+        "low": 0.02,
+        "central": 0.06,
+        "high": 0.14,
+        "unit": "AUD_billions_per_year",
+        "provenance": {
+          "kind": "assumption",
+          "name": "type2_merger_harm_b",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Bounded Type II residual competition-harm offset: deadweight loss from any anticompetitive mergers that slip past ex post s 50/50A enforcement.",
+          "no_source_reason": "Counterfactual Type II enforcement leakage under restored s 50 is unobservable and must be explicitly bounded rather than assumed zero."
+        }
+      },
+      "part_iiia_exposed_gva_share": {
+        "low": 0.25,
+        "central": 0.4,
+        "high": 0.55,
+        "unit": "share_of_transport_gva",
+        "provenance": {
+          "kind": "assumption",
+          "name": "part_iiia_exposed_gva_share",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Share of ABS Transport, postal and warehousing GVA ($134.59B) in capital-intensive rail, port, pipeline, and airport infrastructure exposed to Part IIIA declaration risk.",
+          "no_source_reason": "ABS 5204 Table 5 aggregates road, air, rail, pipeline, and storage services; exact Part IIIA-contestable asset share is banded."
+        }
+      },
+      "part_iiia_price_wedge_pct": {
+        "low": 0.003,
+        "central": 0.007,
+        "high": 0.012,
+        "unit": "share_of_price",
+        "provenance": {
+          "kind": "assumption",
+          "name": "part_iiia_price_wedge_pct",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Implicit cost-of-capital and declaration-litigation wedge imposed by Part IIIA asymmetric access risk on exposed infrastructure GVA.",
+          "no_source_reason": "PC (2013) documents multi-hundred-million-dollar dispute costs and investment chilling qualitatively without a single economy-wide percentage wedge."
+        }
+      },
+      "part_iiia_elast_sr": {
+        "low": 0.1,
+        "central": 0.2,
+        "high": 0.35,
+        "unit": "elasticity",
+        "provenance": {
+          "kind": "assumption",
+          "name": "part_iiia_elast_sr",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "M2 short-run (Year 1) infrastructure output/utilisation elasticity to lower regulatory hurdle rates.",
+          "no_source_reason": "Short-run infrastructure supply is capital-inelastic; banded conservatively."
+        }
+      },
+      "part_iiia_elast_lr": {
+        "low": 0.35,
+        "central": 0.55,
+        "high": 0.85,
+        "unit": "elasticity",
+        "provenance": {
+          "kind": "assumption",
+          "name": "part_iiia_elast_lr",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "M2 long-run infrastructure capacity and investment elasticity after Part IIIA repeal.",
+          "no_source_reason": "Long-run infrastructure investment elasticity varies across rail, port, and logistics projects."
+        }
+      },
+      "part_iiia_rent_share": {
+        "low": 0.15,
+        "central": 0.25,
+        "high": 0.4,
+        "unit": "share_of_wedge",
+        "provenance": {
+          "kind": "assumption",
+          "name": "part_iiia_rent_share",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Share of the Part IIIA wedge representing contestable access-rent transfers rather than pure real resource/capital-delay cost.",
+          "no_source_reason": "Decomposition between pure resource cost and rent transfer is an industrial-organisation judgement."
+        }
+      },
+      "part_iiia_rent_dissipation": {
+        "low": 0.35,
+        "central": 0.55,
+        "high": 0.72,
+        "unit": "share_of_rent",
+        "provenance": {
+          "kind": "assumption",
+          "name": "part_iiia_rent_dissipation",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "M8 Posner-Tullock share of Part IIIA access rents dissipated in multi-year NCC, Tribunal, and Federal Court litigation.",
+          "no_source_reason": "Rent dissipation shares cannot be observed directly; banded inside (0, 1) per theory_reference.md."
+        }
+      },
+      "part_iiia_pass_through": {
+        "low": 0.3,
+        "central": 0.5,
+        "high": 0.8,
+        "unit": "share_passed_to_consumers",
+        "provenance": {
+          "kind": "assumption",
+          "name": "part_iiia_pass_through",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "M3 central pass-through rate for infrastructure cost reductions (entry_barrier also reports 0/50/100%).",
+          "no_source_reason": "Pass-through across bulk freight and logistics chains varies by contract structure."
+        }
+      },
+      "ncc_part_iiia_share": {
+        "low": 0.55,
+        "central": 0.75,
+        "high": 0.9,
+        "unit": "share_of_ncc_budget",
+        "provenance": {
+          "kind": "assumption",
+          "name": "ncc_part_iiia_share",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Share of NCC resourcing ($3.25m/yr) attributable to Part IIIA declaration work (retaining residual NCP IGA functions).",
+          "no_source_reason": "BP4 reports total NCC Outcome 1 resourcing without splitting Part IIIA vs NCP IGA spend."
+        }
+      },
+      "type2_access_harm_b": {
+        "low": 0.03,
+        "central": 0.08,
+        "high": 0.18,
+        "unit": "AUD_billions_per_year",
+        "provenance": {
+          "kind": "assumption",
+          "name": "type2_access_harm_b",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Bounded Type II residual bottleneck-access harm offset: deadweight loss from any monopoly refusal-to-deal not addressed by s 46 or bilateral contracting.",
+          "no_source_reason": "Counterfactual refusal-to-deal harm without Part IIIA is unobservable and must be explicitly bounded."
+        }
+      },
+      "part_ivb_exposed_gva_share": {
+        "low": 0.25,
+        "central": 0.35,
+        "high": 0.5,
+        "unit": "share_of_retail_ag_gva",
+        "provenance": {
+          "kind": "assumption",
+          "name": "part_ivb_exposed_gva_share",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Share of combined ABS Retail ($119.28B) and Agriculture ($65.10B) GVA governed by mandatory Part IVB codes (Franchising, Food & Grocery, Dairy, Horticulture, Fuel).",
+          "no_source_reason": "ABS 5204 Table 5 reports ANZSIC division totals rather than code-specific turnover shares."
+        }
+      },
+      "part_ivb_price_wedge_pct": {
+        "low": 0.003,
+        "central": 0.0065,
+        "high": 0.011,
+        "unit": "share_of_price",
+        "provenance": {
+          "kind": "assumption",
+          "name": "part_ivb_price_wedge_pct",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Implicit contracting rigidity, legal compliance, and $10m-penalty risk-aversion wedge imposed by mandatory Part IVB B2B codes.",
+          "no_source_reason": "Treasury/OIA code statements assess individual codes qualitatively ('low impact'); combined economy-wide B2B rigidity wedge is banded conservatively."
+        }
+      },
+      "part_ivb_elast_sr": {
+        "low": 0.15,
+        "central": 0.25,
+        "high": 0.4,
+        "unit": "elasticity",
+        "provenance": {
+          "kind": "assumption",
+          "name": "part_ivb_elast_sr",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "M2 short-run retail/supply-chain elasticity to removal of mandatory B2B code rigidities.",
+          "no_source_reason": "Short-run contract renegotiation is staggered across multi-year franchise and grocery supply agreements."
+        }
+      },
+      "part_ivb_elast_lr": {
+        "low": 0.4,
+        "central": 0.6,
+        "high": 0.9,
+        "unit": "elasticity",
+        "provenance": {
+          "kind": "assumption",
+          "name": "part_ivb_elast_lr",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "M2 long-run supply-chain and franchising expansion elasticity.",
+          "no_source_reason": "Long-run B2B supply elasticity varies across grocery, franchising, and agricultural sub-sectors."
+        }
+      },
+      "part_ivb_rent_share": {
+        "low": 0.2,
+        "central": 0.35,
+        "high": 0.5,
+        "unit": "share_of_wedge",
+        "provenance": {
+          "kind": "assumption",
+          "name": "part_ivb_rent_share",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Share of the Part IVB wedge that represents pure bargaining-rent transfer (excluded from GNI) vs real compliance/contracting deadweight cost.",
+          "no_source_reason": "Split between contracting-efficiency loss and intra-chain rent transfer is a structural IO judgement."
+        }
+      },
+      "part_ivb_rent_dissipation": {
+        "low": 0.25,
+        "central": 0.45,
+        "high": 0.65,
+        "unit": "share_of_rent",
+        "provenance": {
+          "kind": "assumption",
+          "name": "part_ivb_rent_dissipation",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "M8 Posner-Tullock share of Part IVB code rents dissipated in lobbying, mandatory mediation, and compliance overhead.",
+          "no_source_reason": "Rent dissipation shares are banded inside (0, 1) per theory_reference.md."
+        }
+      },
+      "part_ivb_pass_through": {
+        "low": 0.35,
+        "central": 0.55,
+        "high": 0.85,
+        "unit": "share_passed_to_consumers",
+        "provenance": {
+          "kind": "assumption",
+          "name": "part_ivb_pass_through",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "M3 central pass-through rate in competitive retail and grocery supply chains.",
+          "no_source_reason": "Retail pass-through varies by category; entry_barrier also emits 0/50/100% sensitivities."
+        }
+      },
+      "accc_code_admin_share": {
+        "low": 0.025,
+        "central": 0.04,
+        "high": 0.06,
+        "unit": "share_of_accc_budget",
+        "provenance": {
+          "kind": "assumption",
+          "name": "accc_code_admin_share",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Share of ACCC total resourcing ($358.3m) spent administering mandatory Part IVB B2B codes.",
+          "no_source_reason": "BP4 reports ACCC Outcome 1 total without breaking out Part IVB code-administration staffing."
+        }
+      },
+      "unbooked_accc_code_admin_share": {
+        "low": 0.7,
+        "central": 0.85,
+        "high": 0.95,
+        "unit": "share",
+        "provenance": {
+          "kind": "assumption",
+          "name": "unbooked_accc_code_admin_share",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Gate 12 additionality netting factor: share of ACCC Part IVB code savings not already offset by BP2 2026-27 ACCC reprioritisation (lines 6236-6259).",
+          "no_source_reason": "BP2 does not publish an itemised breakdown of ACCC internal reprioritisation across statutory parts."
+        }
+      },
+      "ramp_sr_share": {
+        "low": 0.35,
+        "central": 0.5,
+        "high": 0.65,
+        "unit": "share",
+        "provenance": {
+          "kind": "assumption",
+          "name": "ramp_sr_share",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "M2 Year-1 behavioural adjustment share after commencement (transitional contracts and deal pipelines adjust gradually).",
+          "no_source_reason": "First-year adjustment pace across multi-year B2B contracts and M&A pipelines is a behavioural band."
+        }
+      },
+      "ramp_lr_share": {
+        "low": 0.85,
+        "central": 0.95,
+        "high": 1.0,
+        "unit": "share",
+        "provenance": {
+          "kind": "assumption",
+          "name": "ramp_lr_share",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "M2 steady-state long-run realisation share of static deregulation gains.",
+          "no_source_reason": "Long-run realisation share is bounded below or equal to 1.0 to reflect residual friction."
+        }
+      },
+      "corr_wedges_iiia_ivb": {
+        "low": 0.15,
+        "central": 0.35,
+        "high": 0.55,
+        "unit": "correlation",
+        "provenance": {
+          "kind": "assumption",
+          "name": "corr_wedges_iiia_ivb",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Positive correlation between Part IIIA and Part IVB regulatory-wedge magnitudes (shared economy-wide regulatory burden).",
+          "no_source_reason": "Cross-regime regulatory-wedge correlation is a Monte Carlo modelling assumption."
+        }
+      },
+      "corr_type2_merger_access": {
+        "low": 0.2,
+        "central": 0.4,
+        "high": 0.6,
+        "unit": "correlation",
+        "provenance": {
+          "kind": "assumption",
+          "name": "corr_type2_merger_access",
+          "source_class": "generic_prior",
+          "expires": "2028-12-31",
+          "rationale": "Positive correlation between Type II residual merger harm and Type II residual access harm (shared ex post enforcement effectiveness).",
+          "no_source_reason": "Cross-regime enforcement effectiveness correlation is a Monte Carlo modelling assumption."
+        }
+      }
+    },
+    "policy": {
+      "costing_date": {
+        "low": 739974.0,
+        "central": 739974.0,
+        "high": 739974.0,
+        "unit": "date_ordinal",
+        "provenance": {
+          "kind": "policy",
+          "name": "costing_date",
+          "enacted_by": "Package costing reference date",
+          "rationale": "Costing reference date for the Competition and Consumer Amendment (Dynamic Markets and Deregulation) Bill 2026.",
+          "iso_date": "2026-12-24"
+        }
+      },
+      "commencement_date": {
+        "low": 740163.0,
+        "central": 740163.0,
+        "high": 740163.0,
+        "unit": "date_ordinal",
+        "provenance": {
+          "kind": "policy",
+          "name": "commencement_date",
+          "enacted_by": "Clause 2 Commencement Table (Schedules 1 to 4)",
+          "rationale": "Commences 1 July 2027 (start of FY 2027-28) to provide six months transitional notice for in-flight merger notifications, Part IIIA access users, and Part IVB code participants.",
+          "iso_date": "2027-07-01"
+        }
+      },
+      "review_years": {
+        "low": 5.0,
+        "central": 5.0,
+        "high": 5.0,
+        "unit": "years",
+        "provenance": {
+          "kind": "policy",
+          "name": "review_years",
+          "enacted_by": "Clause 4 Statutory Review",
+          "rationale": "Statutory post-implementation review five years after commencement."
+        }
+      },
+      "transitional_sunset_years": {
+        "low": 3.0,
+        "central": 3.0,
+        "high": 3.0,
+        "unit": "years",
+        "provenance": {
+          "kind": "policy",
+          "name": "transitional_sunset_years",
+          "enacted_by": "Schedule 4 Transitional & Savings",
+          "rationale": "Existing Part IIIA declarations and access undertakings expire no later than three years after commencement unless earlier expiring."
+        }
+      },
+      "part_iva_original_commencement_date": {
+        "low": 739617.0,
+        "central": 739617.0,
+        "high": 739617.0,
+        "unit": "date_ordinal",
+        "provenance": {
+          "kind": "policy",
+          "name": "part_iva_original_commencement_date",
+          "enacted_by": "Schedule 1 Item 3 (section 50A heading amendment)",
+          "rationale": "Original 1 January 2026 date inserted into the heading of section 50A by C2024A00137, omitted on repeal of Part IVA.",
+          "iso_date": "2026-01-01"
+        }
+      },
+      "clearance_immunity_months": {
+        "low": 12.0,
+        "central": 12.0,
+        "high": 12.0,
+        "unit": "months",
+        "provenance": {
+          "kind": "policy",
+          "name": "clearance_immunity_months",
+          "enacted_by": "Schedule 4 Item 1 (Part IVA clearance transitional immunity)",
+          "rationale": "Saved Part IVA clearance determinations remain exempt from section 50 for twelve months after commencement subject to any conditions imposed."
+        }
+      },
+      "fiscal_closure_tax_cut_share": {
+        "low": 0.0,
+        "central": 0.0,
+        "high": 0.0,
+        "unit": "share",
+        "provenance": {
+          "kind": "policy",
+          "name": "fiscal_closure_tax_cut_share",
+          "enacted_by": "Standard fiscal closure convention",
+          "rationale": "Net fiscal savings are allocated 100% to Commonwealth net debt reduction."
+        }
+      },
+      "fiscal_closure_debt_repay_share": {
+        "low": 1.0,
+        "central": 1.0,
+        "high": 1.0,
+        "unit": "share",
+        "provenance": {
+          "kind": "policy",
+          "name": "fiscal_closure_debt_repay_share",
+          "enacted_by": "Standard fiscal closure convention",
+          "rationale": "Net fiscal savings reduce Commonwealth net debt (MEB via deferred future taxes + offshore interest saved)."
+        }
+      },
+      "fiscal_closure_spending_share": {
+        "low": 0.0,
+        "central": 0.0,
+        "high": 0.0,
+        "unit": "share",
+        "provenance": {
+          "kind": "policy",
+          "name": "fiscal_closure_spending_share",
+          "enacted_by": "Standard fiscal closure convention",
+          "rationale": "Zero net fiscal savings recycled into new spending."
+        }
+      },
+      "mod1_megadeal_retained_share": {
+        "low": 0.25,
+        "central": 0.25,
+        "high": 0.25,
+        "unit": "share",
+        "provenance": {
+          "kind": "policy",
+          "name": "mod1_megadeal_retained_share",
+          "enacted_by": "Optional Module 1 \u2014 Mega-Merger Safe Harbour (off by default)",
+          "rationale": "If switched on, retains mandatory filing for the top 25% of mega-deals (>$500m), foregoing 25% of Schedule 1 compliance/efficiency gains."
+        }
+      },
+      "mod2_bottleneck_retained_share": {
+        "low": 0.3,
+        "central": 0.3,
+        "high": 0.3,
+        "unit": "share",
+        "provenance": {
+          "kind": "policy",
+          "name": "mod2_bottleneck_retained_share",
+          "enacted_by": "Optional Module 2 \u2014 Formulaic Bottleneck Access (off by default)",
+          "rationale": "If switched on, retains formulaic access pricing on 30% of exposed monopoly port/rail GVA, foregoing 30% of Schedule 2 efficiency gains."
+        }
+      },
+      "mod3_micro_code_retained_share": {
+        "low": 0.15,
+        "central": 0.15,
+        "high": 0.15,
+        "unit": "share",
+        "provenance": {
+          "kind": "policy",
+          "name": "mod3_micro_code_retained_share",
+          "enacted_by": "Optional Module 3 \u2014 Micro-Enterprise Code Safe Harbour (off by default)",
+          "rationale": "If switched on, retains a mandatory micro-enterprise (<$2m) dispute safe harbour covering 15% of Schedule 3 code compliance scope."
+        }
+      }
+    }
+  },
+  "hand_coded_report": [
+    {
+      "item": "scale_product (single multiplication of a sourced GVA/budget base by an exposed share or deal count)",
+      "reason": "Packages cannot multiply two floats outside registered CLAUSE_SAVING_FUNCS; single-operation scaling converts ABS industry GVA and BP4 agency totals to regime-exposed bases.",
+      "proposed_general_work": "Support optional exposure_share scaling directly inside entry_barrier and compliance_burden."
+    },
+    {
+      "item": "net_difference (single subtraction of forgone statutory filing fees or Type II harm offset)",
+      "reason": "Nets forgone Part IVA statutory filing fees against ACCC merger-admin savings and subtracts bounded Type II residual competition harm from deal-delay gains.",
+      "proposed_general_work": "Add an explicit optional type2_harm_offset_b input to entry_barrier and fee_offset_b to compliance_burden."
+    }
+  ],
+  "delivery_path": {
+    "consent_provisions_found": [
+      {
+        "source_id": "cca_2010_vol2",
+        "section": "56AS",
+        "heading": "Participating government entities of a State or Territory\u2014declaration",
+        "kind": "affected_jurisdiction",
+        "label": null,
+        "requirement": "(2)However, the Minister must not do so unless the Minister is satisfied that the State or Territory has agreed to the entity participating under this Part\u00a0in those capacities.",
+        "governed_count": 0
+      }
+    ],
+    "schedules": [
+      {
+        "schedule": "Schedule 1",
+        "heading": "Repeal of Mandatory Suspensory Merger Control (Part IVA)",
+        "hits": [],
+        "contingent": false,
+        "contingent_on": [],
+        "consultation_required": []
+      },
+      {
+        "schedule": "Schedule 2",
+        "heading": "Repeal of the National Access Regime (Part IIIA)",
+        "hits": [],
+        "contingent": false,
+        "contingent_on": [],
+        "consultation_required": []
+      },
+      {
+        "schedule": "Schedule 3",
+        "heading": "Repeal of Mandatory Business-to-Business Industry Codes (Part IVB)",
+        "hits": [],
+        "contingent": false,
+        "contingent_on": [],
+        "consultation_required": []
+      },
+      {
+        "schedule": "Schedule 4",
+        "heading": "Transitional and Savings Provisions",
+        "hits": [],
+        "contingent": false,
+        "contingent_on": [],
+        "consultation_required": []
+      }
+    ],
+    "contingent_schedules": []
+  },
+  "financial_impact": {
+    "years": [
+      {
+        "year": 1,
+        "net_b": 0.0
+      },
+      {
+        "year": 2,
+        "net_b": 0.02429169219
+      },
+      {
+        "year": 3,
+        "net_b": 0.025141901416649997
+      },
+      {
+        "year": 4,
+        "net_b": 0.026021867966232744
+      },
+      {
+        "year": 5,
+        "net_b": 0.026932633345050888
+      },
+      {
+        "year": 6,
+        "net_b": 0.027875275512127665
+      },
+      {
+        "year": 7,
+        "net_b": 0.02885091015505213
+      },
+      {
+        "year": 8,
+        "net_b": 0.029860692010478952
+      },
+      {
+        "year": 9,
+        "net_b": 0.030905816230845713
+      },
+      {
+        "year": 10,
+        "net_b": 0.03198751979892531
+      }
+    ],
+    "forward_estimates_years": 4,
+    "forward_estimates_net_b": 0.07545546157288274,
+    "ten_year_net_b": 0.2518683086253634,
+    "other_ten_year_lines": [],
+    "schedules": [
+      {
+        "schedule": "Schedule 1",
+        "clause_unit": "Schedule 1 \u2014 Repeal Part IVA Mandatory Suspensory Merger Control",
+        "budget_10yr_net_nom_b": 0.095,
+        "gni_npv_7pct_central_b": 0.789,
+        "contingent": false,
+        "contingent_on": []
+      },
+      {
+        "schedule": "Schedule 2",
+        "clause_unit": "Schedule 2 \u2014 Repeal Part IIIA National Access Regime",
+        "budget_10yr_net_nom_b": 0.026,
+        "gni_npv_7pct_central_b": 1.333,
+        "contingent": false,
+        "contingent_on": []
+      },
+      {
+        "schedule": "Schedule 3",
+        "clause_unit": "Schedule 3 \u2014 Repeal Part IVB Mandatory B2B Industry Codes",
+        "budget_10yr_net_nom_b": 0.131,
+        "gni_npv_7pct_central_b": 1.788,
+        "contingent": false,
+        "contingent_on": []
+      }
+    ],
+    "contingent_ten_year_b": 0.0,
+    "unconditional_ten_year_b": 0.2518683086253634,
+    "contingent_note": "Contingent amounts are each schedule's leave-one-out ten-year Budget effect; with interactions between schedules they need not add to the package total.",
+    "modules": [
+      {
+        "module": "mod_1_merger_megadeal_safe_harbour",
+        "label": "Optional Module 1 \u2014 Mega-Merger Safe Harbour (>$500m threshold & $50k fee cap)",
+        "default": "off",
+        "budget_10yr_change_b": -0.02375,
+        "gni_npv_7pct_change_b": -0.19725
+      },
+      {
+        "module": "mod_2_part_iiia_formulaic_bottleneck_access",
+        "label": "Optional Module 2 \u2014 Formulaic Bottleneck Access Pricing (monopoly ports/rail)",
+        "default": "off",
+        "budget_10yr_change_b": -0.0078,
+        "gni_npv_7pct_change_b": -0.3999
+      },
+      {
+        "module": "mod_3_micro_enterprise_code_safe_harbour",
+        "label": "Optional Module 3 \u2014 Micro-Enterprise (<$2m) Voluntary Code Safe Harbour",
+        "default": "off",
+        "budget_10yr_change_b": -0.01965,
+        "gni_npv_7pct_change_b": -0.2682
+      }
+    ]
+  }
+}

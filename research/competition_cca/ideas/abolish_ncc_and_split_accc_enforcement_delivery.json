@@ -1,0 +1,14 @@
+{
+  "idea_id": "abolish_ncc_and_split_accc_enforcement_delivery",
+  "provision": "Competition and Consumer Act 2010 (Cth) Part II (ss 6A-29) & Part IIA (ss 29A-29O)",
+  "step": "delete",
+  "mechanism": "Abolish the National Competition Council (Part IIA) and strip the ACCC (Part II) of all administrative adjudicative, price-monitoring, market-study, and sector-code functions, leaving a lean prosecutorial competition agency that must prove harm before the Federal Court while devolving consumer-law administration and generic market monitoring to State/Territory fair trading agencies and open digital public-data feeds.",
+  "second_order_channel": "Eliminates the institutional conflict of a single agency acting simultaneously as investigator, rule-maker, price monitor, and administrative judge; shifts Australia's competition norm from regulatory jawboning and inquiries toward predictable, court-tested rule of law, lowering sovereign regulatory risk premia.",
+  "rough_gni_sign": "positive",
+  "gni_low_b": 1.8,
+  "gni_high_b": 5.5,
+  "biggest_uncertainty": "Whether splitting prosecutorial competition enforcement from consumer-protection and market-inquiry functions reduces informational synergies in detecting cartels or shifts some administrative fiscal cost onto State fair-trading agencies.",
+  "lever": "delivery_model",
+  "budget_low_b": 0.6,
+  "budget_high_b": 1.8
+}
