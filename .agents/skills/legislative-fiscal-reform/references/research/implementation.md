@@ -4,7 +4,7 @@
 
 > Make it possible to complete rigorous research on any law even when no credible GDP estimate exists. Preserve meaningful numeric checks for quantified claims. Start with the fixtures below. Deliver one end-to-end example before extending the modelling library.
 
-This is a proposed development sequence. The Markdown record works today. The machine checks below are future work. Preserve legacy fixtures and the current ranking objective unless explicitly changed.
+**Current handoff after `d9cb474`.** Start with [claim integrity and CI](claim_integrity.md) and [the Part IVA empirical study](merger_study.md). The first claims schema, provenance checks, critic digest, acceptance fixtures and CCA reassessment now exist. The sections below retain the original requirements for regression testing. Preserve legacy fixtures and the current ranking objective unless explicitly changed.
 
 ### Primary benchmark — Competition and Consumer Act
 
@@ -44,7 +44,7 @@ Keep selection prose out of `scripts/critic_packet.py`. If adding neutral empiri
 
 ### 4. Demonstrate readiness
 
-In `tests/test_bill_checks.py`, compare [the five earlier tests](https://github.com/CalvinHoang/law-reform/blob/a6fc418/tests/test_bill_checks.py) with [the rewrite](https://github.com/CalvinHoang/law-reform/commit/3fb07f1). Preserve the new tests and restore missing assertions against the current API.
+In `tests/test_bill_checks.py`, compare [the five earlier tests](https://github.com/CalvinHoang/law-reform/blob/a6fc418/tests/test_bill_checks.py) with [the rewrite](https://github.com/CalvinHoang/law-reform/commit/3fb07f1). The missing coverage was restored in `06e6ce7`. Preserve the following behaviours as the API evolves.
 
 - Repealing Chapter 4 Part 2 leaves Chapter 3 Part 2 intact.
 - Reject an omit found only outside s 50A and catch a surviving cross-volume reference in s 80 to s 51ABZZU. Check the rendered Part IVA repeal.

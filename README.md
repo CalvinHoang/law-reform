@@ -12,7 +12,7 @@ The [Competition and Consumer Act benchmark](research/competition_cca/README.md)
 
 For program eligibility changes, see [cohort exit modelling](docs/run_reports/run6_cohort_exit.md) and [service reallocation](core/blocks/service_reallocation.py). When using both, assign lost carer output to one calculation only.
 
-Start with the [research guide](.agents/skills/legislative-fiscal-reform/references/research/README.md) after open exploration. Use the [research record](.agents/skills/legislative-fiscal-reform/references/research/record.md) to document evidence, counterfactuals and unresolved effects. A sourced subtotal needs separate justification before it can be called a lower bound. The [engineering brief](.agents/skills/legislative-fiscal-reform/references/research/implementation.md) describes future automation.
+Start with the [research guide](.agents/skills/legislative-fiscal-reform/references/research/README.md) after open exploration. Use the [research record](.agents/skills/legislative-fiscal-reform/references/research/record.md) to document evidence, counterfactuals and unresolved effects. A sourced subtotal needs separate justification before it can be called a lower bound. The [engineering brief](.agents/skills/legislative-fiscal-reform/references/research/implementation.md) tracks the first implementation. Next, [verify claim integrity](.agents/skills/legislative-fiscal-reform/references/research/claim_integrity.md) and [investigate merger review](.agents/skills/legislative-fiscal-reform/references/research/merger_study.md).
 
 ## Two-Layer Architecture
 
