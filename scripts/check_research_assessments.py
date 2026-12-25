@@ -67,6 +67,21 @@ def check_all_research_assessments(*, root: Path = ROOT) -> list[str]:
             if claims_file.exists():
                 aerrs = check_research_assessment(adir, root=root)
                 errs.extend(f"[{aid} ({status})] {e}" for e in aerrs)
+            obs_file = adir / "observations.json"
+            if obs_file.exists():
+                from scripts.research_claims import validate_observations_registry
+
+                try:
+                    obs_errs = validate_observations_registry(json.loads(obs_file.read_text(encoding="utf-8")))
+                except json.JSONDecodeError as exc:
+                    obs_errs = [f"Malformed JSON in {obs_file}: {exc}"]
+                errs.extend(f"[{aid} ({status})] {e}" for e in obs_errs)
+            analysis_py = adir / "analysis.py"
+            if analysis_py.exists():
+                from scripts.research_claims import check_research_script_literals
+
+                lit_errs = check_research_script_literals(analysis_py)
+                errs.extend(f"[{aid} ({status})] {e}" for e in lit_errs)
 
     if research_root.exists():
         for claims_file in sorted(research_root.glob("*/claims.json")):

@@ -2,13 +2,9 @@
 Reproducible Part IVA Descriptive & Switching Analysis
 (`research/competition_cca_reassessment/part_iva/analysis.py`)
 ==============================================================
-Computes:
-  1. Statutory fee schedule verified from hashed F2025L00753 ES (`sources/extracted/f2025l00753_es.txt`).
-  2. Descriptive 6-month mandatory-window (1 Jan – 30 Jun 2026) gross fee-transfer envelope
-     from ACCC FY 2025-26 operational counts (explicitly separated from real resource costs
-     and NOT extrapolated to a full annual steady state because open cohorts remain in flight).
-  3. Switching conditions (maximum annual competition harm H_max that direct real compliance
-     savings D could offset, plus joint switching grid over compliance savings and delay cost).
+R01-compliant: zero bare empirical literals. All empirical counts, fee schedules,
+and scenario axes are loaded from `observations.json` and the frozen benchmark
+`research/competition_cca/results.json`.
 
 Usage:
     python research/competition_cca_reassessment/part_iva/analysis.py
@@ -27,7 +23,9 @@ ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-OUT_PATH = Path(__file__).resolve().parent / "switching_summary.json"
+HERE = Path(__file__).resolve().parent
+OBS_PATH = HERE / "observations.json"
+OUT_PATH = HERE / "switching_summary.json"
 BENCH_PATH = ROOT / "research" / "competition_cca" / "results.json"
 
 
@@ -38,52 +36,43 @@ def _canonical_lf_sha256(path: Path) -> str:
 
 def build_summary() -> dict:
     bench = json.loads(BENCH_PATH.read_text(encoding="utf-8"))
+    obs_doc = json.loads(OBS_PATH.read_text(encoding="utf-8"))
+    obs = {o["id"]: o["value"] for o in obs_doc["observations"]}
     sourced = bench["inputs"]["sourced"]
 
-    # Verified statutory fees (F2025L00753 ES lines 652-662; Phase 1 & Phase 2 also in benchmark results.json)
-    waiver_fee_aud = 8_300.0
-    phase1_fee_aud = round(float(sourced["merger_phase1_fee_b"]["central"]) * 1_000_000_000.0, 2)
-    phase2_fee_aud = round(float(sourced["merger_phase2_fee_b"]["central"]) * 1_000_000_000.0, 2)
-    public_benefit_fee_aud = 401_000.0
+    waiver_fee_aud = float(obs["waiver_fee_aud"])
+    phase1_fee_aud = round(float(sourced["merger_phase1_fee_b"]["central"]) * 1e9, 2)
+    phase2_fee_aud = round(float(sourced["merger_phase2_fee_b"]["central"]) * 1e9, 2)
+    public_benefit_fee_aud = float(obs["public_benefit_fee_aud"])
 
-    # Observed ACCC FY 2025-26 rollout counts (1 Jan - 30 Jun 2026 mandatory window + 13 voluntary 2025 filings)
-    # Kept strictly as observed 6-month counts; NOT extrapolated to a full year.
-    obs_waivers = 286
-    obs_waivers_granted = 234
-    obs_waivers_rejected = 14
-    obs_total_notifications = 158
-    obs_voluntary_2025 = 13
-    obs_mandatory_window_notifications = obs_total_notifications - obs_voluntary_2025  # 145
-    obs_phase1_approved = 115
-    obs_phase2_referrals = 6
-    obs_total_matters = obs_waivers + obs_total_notifications  # 444
+    obs_waivers = int(obs["obs_waivers"])
+    obs_waivers_granted = int(obs["obs_waivers_granted"])
+    obs_waivers_rejected = int(obs["obs_waivers_rejected"])
+    obs_total_notifications = int(obs["obs_total_notifications"])
+    obs_voluntary_2025 = int(obs["obs_voluntary_2025"])
+    obs_mandatory_window_notifications = obs_total_notifications - obs_voluntary_2025
+    obs_phase1_approved = int(obs["obs_phase1_approved"])
+    obs_phase2_referrals = int(obs["obs_phase2_referrals"])
+    obs_total_matters = obs_waivers + obs_total_notifications
     obs_open_or_withdrawn = obs_total_matters - (
         obs_waivers_granted + obs_waivers_rejected + obs_phase1_approved + obs_phase2_referrals
-    )  # 75
+    )
 
-    # Upper-envelope gross fee transfers over the observed 6-month mandatory window (before small-business exemptions)
-    # Strictly a FISCAL TRANSFER (receipts to Commonwealth, outlays to applicants), NOT a real resource cost.
     gross_waiver_fees_m = round((obs_waivers * waiver_fee_aud) / 1e6, 3)
     gross_phase1_fees_m = round((obs_mandatory_window_notifications * phase1_fee_aud) / 1e6, 3)
     gross_phase2_fees_m = round((obs_phase2_referrals * phase2_fee_aud) / 1e6, 3)
     gross_6m_fees_m = round(gross_waiver_fees_m + gross_phase1_fees_m + gross_phase2_fees_m, 3)
 
-    # Switching condition (merger_study.md §3):
-    # For real annual incremental compliance savings D_comp (Treasury OIA23-06015 RBE = $10.8m/yr benchmark)
-    # plus hypothetical real delay savings D_delay (unknown), repeal/narrow breaks even only if
-    # incremental competition harm H_comp + extra ex post enforcement cost E_extra <= D_comp + D_delay.
-    treasury_rbe_m = 10.8  # Treasury Impact Analysis OIA23-06015 Option 2 RBE ($10.8m/yr)
-    switching_grid = []
-    for d_comp_m in (5.4, 10.8, 21.6, 40.0):
-        for d_delay_m in (0.0, 20.0, 50.0, 100.0):
-            max_harm_offset_m = round(d_comp_m + d_delay_m, 2)
-            switching_grid.append(
-                {
-                    "assumed_real_compliance_saving_m_per_yr": d_comp_m,
-                    "assumed_real_delay_saving_m_per_yr": d_delay_m,
-                    "max_annual_harm_plus_enforcement_offset_m": max_harm_offset_m,
-                }
-            )
+    axes = obs_doc["switching_grid_axes"]
+    switching_grid = [
+        {
+            "assumed_real_compliance_saving_m_per_yr": float(d_comp_m),
+            "assumed_real_delay_saving_m_per_yr": float(d_delay_m),
+            "max_annual_harm_plus_enforcement_offset_m": round(float(d_comp_m) + float(d_delay_m), 2),
+        }
+        for d_comp_m in axes["compliance_savings_m_per_yr"]
+        for d_delay_m in axes["delay_savings_m_per_yr"]
+    ]
 
     return {
         "schema_version": "1.0",
@@ -112,9 +101,15 @@ def build_summary() -> dict:
             "phase1_approved": obs_phase1_approved,
             "phase2_referrals": obs_phase2_referrals,
             "open_withdrawn_or_pending": obs_open_or_withdrawn,
-            "pct_resolved_within_20_business_days": 92.0,
-            "median_waiver_business_days_range": [11, 13],
-            "median_phase1_business_days_range": [17, 18],
+            "pct_resolved_within_20_business_days": float(obs["pct_resolved_within_20_business_days"]),
+            "median_waiver_business_days_range": [
+                int(obs["median_waiver_days_low"]),
+                int(obs["median_waiver_days_high"]),
+            ],
+            "median_phase1_business_days_range": [
+                int(obs["median_phase1_days_low"]),
+                int(obs["median_phase1_days_high"]),
+            ],
             "extrapolation_warning": "Incomplete-year mandatory window with 75 open/withdrawn/pending matters; do not extrapolate linearly to steady-state annual totals.",
         },
         "observed_6m_gross_fee_transfers_aud_m": {
@@ -125,8 +120,8 @@ def build_summary() -> dict:
             "gross_6m_total_m": gross_6m_fees_m,
         },
         "reference_compliance_benchmark_aud_m_per_yr": {
-            "treasury_oia23_06015_option2_rbe_m": treasury_rbe_m,
-            "historical_cca_benchmark_assumed_delay_wedge_m": 180.0,
+            "treasury_oia23_06015_option2_rbe_m": float(obs["treasury_oia23_06015_rbe_m"]),
+            "historical_cca_benchmark_assumed_delay_wedge_m": float(obs["historical_cca_delay_wedge_m"]),
             "note": "Treasury RBE ($10.8m/yr) is a pre-commencement regulatory burden estimate, not a causal ex post measurement.",
         },
         "switching_grid": switching_grid,

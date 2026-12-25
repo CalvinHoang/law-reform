@@ -23,6 +23,7 @@ and `.agents/skills/legislative-fiscal-reform/references/research/claim_integrit
 
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import math
@@ -103,6 +104,170 @@ FORECAST_RE = re.compile(
 )
 
 GATE = "[Gate 22: research claims]"
+
+INPUT_ROLES = (
+    "empirical_observation",
+    "estimated_causal_parameter",
+    "structural_parameter",
+    "policy_choice",
+    "reporting_convention",
+    "mathematical_constant",
+    "scenario_parameter",
+    "derived_result",
+)
+VALID_VERIFICATION_STATUSES = (
+    "independently_verified",
+    "automated_hashed",
+    "manual_unverified",
+    "restricted_unavailable",
+)
+VALID_PERIOD_KINDS = ("calendar_year", "financial_year", "partial_year", "transition_window", "multi_year", "point_in_time")
+VALID_STOCK_FLOW = ("stock", "flow", "rate", "ratio")
+RESEARCH_ALLOWED_CONSTANTS = {0, 1, 2, 10, 100, 1000, 1e3, 1e6, 1e9, 0.0, 1.0, 2.0, 100.0, 1e-6, 1e-9, 1e-12}
+
+
+def check_research_script_literals(script_path: Path) -> list[str]:
+    """
+    R01: AST guard for research analysis scripts (`research/**/analysis.py`).
+    Rejects bare empirical numeric literals while allowing controlled mathematical/unit
+    constants ({0, 1, 2, 10, 100, 1000, 1e6, 1e9}), round(..., ndigits), range(...),
+    subscripts, json.dumps(indent=...), Path.parents[...], and main() exit codes.
+    """
+    src = script_path.read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    exempt_ids: set[int] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            fname = node.func.id if isinstance(node.func, ast.Name) else (
+                node.func.attr if isinstance(node.func, ast.Attribute) else None
+            )
+            if fname == "round" and len(node.args) == 2:
+                exempt_ids.add(id(node.args[1]))
+            elif fname == "range":
+                for a in node.args:
+                    exempt_ids.add(id(a))
+            elif fname == "dumps":
+                for kw in node.keywords:
+                    if kw.arg == "indent":
+                        exempt_ids.add(id(kw.value))
+            elif fname == "enumerate":
+                for kw in node.keywords:
+                    if kw.arg == "start":
+                        exempt_ids.add(id(kw.value))
+        elif isinstance(node, ast.Subscript):
+            for sub in ast.walk(node.slice):
+                exempt_ids.add(id(sub))
+        elif isinstance(node, ast.FunctionDef) and node.name == "main":
+            for sub in ast.walk(node):
+                if isinstance(sub, ast.Return) and isinstance(sub.value, ast.Constant) and isinstance(sub.value.value, int):
+                    exempt_ids.add(id(sub.value))
+
+    errs: list[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
+            if id(node) in exempt_ids:
+                continue
+            if node.value not in RESEARCH_ALLOWED_CONSTANTS:
+                errs.append(
+                    f"{GATE} {script_path.name} line {node.lineno}: bare empirical numeric literal {node.value!r} "
+                    "(load observations from observations.json / hashed manifest instead)"
+                )
+    return errs
+
+
+def validate_observations_registry(data: dict) -> list[str]:
+    """
+    R01 & R02: Validate structured empirical observations (`observations.json`).
+    Requires source_id, publisher, document_version, locator, observation_window, population,
+    unit, input_role, extraction_method, and verification_status; forbids manual_unverified
+    extractions from claiming independently_verified status.
+    """
+    errs: list[str] = []
+    if not isinstance(data, dict):
+        return [f"{GATE} observations registry must be a JSON object"]
+    obs_list = data.get("observations")
+    if not isinstance(obs_list, list) or not obs_list:
+        return [f"{GATE} observations registry must contain a non-empty 'observations' list"]
+    seen: set[str] = set()
+    for idx, obs in enumerate(obs_list):
+        if not isinstance(obs, dict):
+            errs.append(f"{GATE} observations[{idx}] must be an object")
+            continue
+        oid = str(obs.get("id") or f"#{idx}")
+        if oid in seen:
+            errs.append(f"{GATE} duplicate observation id '{oid}'")
+        seen.add(oid)
+        role = obs.get("input_role")
+        if role not in INPUT_ROLES:
+            errs.append(f"{GATE} observation '{oid}' has invalid input_role {role!r}; expected one of {list(INPUT_ROLES)}")
+        vstatus = obs.get("verification_status")
+        if vstatus not in VALID_VERIFICATION_STATUSES:
+            errs.append(f"{GATE} observation '{oid}' has invalid verification_status {vstatus!r}")
+        if obs.get("extraction_method") == "manual_unverified" and vstatus == "independently_verified":
+            errs.append(
+                f"{GATE} observation '{oid}' uses extraction_method='manual_unverified' "
+                "and cannot claim verification_status='independently_verified'"
+            )
+        if role in ("empirical_observation", "estimated_causal_parameter", "policy_choice"):
+            for req in ("source_id", "publisher", "document_version", "locator", "unit"):
+                if not isinstance(obs.get(req), str) or not obs[req].strip():
+                    errs.append(f"{GATE} observation '{oid}' ({role}) missing required field '{req}'")
+            if vstatus != "restricted_unavailable" and obs.get("value") is None:
+                errs.append(f"{GATE} observation '{oid}' missing numeric value (use verification_status='restricted_unavailable' if unavailable)")
+    return errs
+
+
+def check_period_cohort_compatibility(
+    claims: list[dict],
+    *,
+    require_same_group_compatibility: bool = False,
+) -> list[str]:
+    """
+    R03: Enforce period, population, and cohort consistency across claims.
+    Rejects unsupported annualisation of partial-year data, unreconciled overlapping cohorts,
+    and stock-vs-flow or denominator mismatches within the same additive group.
+    """
+    errs: list[str] = []
+    by_group: dict[str, list[tuple[str, dict]]] = {}
+    for c in claims:
+        if not isinstance(c, dict):
+            continue
+        cid = str(c.get("claim_id") or "?")
+        pc = c.get("period_cohort")
+        if not isinstance(pc, dict):
+            continue
+        pkind = pc.get("period_kind")
+        if pkind and pkind not in VALID_PERIOD_KINDS:
+            errs.append(f"{GATE} claim '{cid}' has invalid period_cohort.period_kind {pkind!r}")
+        sof = pc.get("stock_or_flow")
+        if sof and sof not in VALID_STOCK_FLOW:
+            errs.append(f"{GATE} claim '{cid}' has invalid period_cohort.stock_or_flow {sof!r}")
+        if pc.get("is_partial_year") and pc.get("annualised"):
+            just = str(pc.get("annualisation_justification") or "").strip()
+            if len(just) < 15:
+                errs.append(
+                    f"{GATE} claim '{cid}' annualises partial-year data ({pc.get('start_date')}..{pc.get('end_date')}) "
+                    "without a substantive annualisation_justification (>= 15 chars)"
+                )
+        if (pc.get("overlaps_cohort_ids") or []) and pc.get("cohort_reconciled") is not True:
+            errs.append(
+                f"{GATE} claim '{cid}' overlaps cohort(s) {pc.get('overlaps_cohort_ids')} without cohort_reconciled=true"
+            )
+        grp = c.get("additive_group")
+        if grp:
+            by_group.setdefault(str(grp), []).append((cid, pc))
+
+    if require_same_group_compatibility or by_group:
+        for grp, items in by_group.items():
+            if len(items) < 2:
+                continue
+            for field in ("stock_or_flow", "denominator_unit", "geographic_scope"):
+                vals = {str(pc.get(field)) for _, pc in items if pc.get(field)}
+                if len(vals) > 1:
+                    errs.append(
+                        f"{GATE} additive_group '{grp}' mixes incompatible period_cohort.{field}: {sorted(vals)}"
+                    )
+    return errs
 
 
 def _sha256_benchmark_json(path: Path) -> str:
@@ -735,6 +900,16 @@ def validate_claim_record(
                 errs.append(
                     f"{GATE} claim '{cid}' (threshold_or_bound) must never be described as a forecast: {wording!r}"
                 )
+        elif rtype == "causal_estimate":
+            if ev_class in ("descriptive", "unsupported"):
+                errs.append(
+                    f"{GATE} claim '{cid}' cannot have result_type='causal_estimate' with evidence_class={ev_class!r} "
+                    "(descriptive statistics cannot establish causal proof)"
+                )
+
+        # R03: Period & cohort checks on individual claims
+        if isinstance(c.get("period_cohort"), dict):
+            errs.extend(check_period_cohort_compatibility([c]))
 
         # Case 4: Unsupported adverse effect excluded -> reject lower-bound wording
         opt = str(c.get("option") or "")
