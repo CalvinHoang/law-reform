@@ -32,7 +32,12 @@ Each package contains:
 - NDIS (`packages/ndis/`), `core/templates/spending_change.py`, and `core/gni_bridge.py` are legacy: they predate the block design and are retained strictly as the engine regression baseline. All new packages must use `core/blocks/` (including `flows_to_gni`) and block-based recipes in `core/templates/`. No new code may copy legacy modules.
 
 ### When asked to "reform law X"
-Create `packages/<x>/` using `python scripts/law_tools.py skeleton <x>`, then follow the unified **Operational Pipeline** below alongside the Run 5 mechanical requirements (cost-driver map, `policy()`, `timeline`, `render_package_docs.py`, `bill_parts.json`, Gates 1–17). Never special-case a package inside `core/` or `core/templates/`. Before reporting, run `python scripts/check_package.py --strict <x>` and require it to pass alongside Dual Blind Review (Stage 6.5).
+For a new investigation, start in `research/<x>/` outside package discovery. Through Stage 1.5, use that directory for the package-relative paths below, including the cost-driver map, ideas, law index and research record. Use explicit output paths where supported. Defer package-only commands until scaffolding. If an exploratory range lacks a defensible basis, keep the candidate in the research record and flag the missing range instead of fabricating a card.
+
+At Stage 1.5 choose the handoff based on the available evidence.
+
+- **Research only.** If required option figures cannot be substantiated, keep the assessment in `research/<x>/`. Complete feasible comparisons, legal analysis and review. Report gaps, checks not run and the evidence needed to proceed at Stage 7. Do not create a dummy package or claim verification.
+- **Legislative package.** When the required inputs can be supported, run `python scripts/law_tools.py skeleton <x>` for a new package and carry the research files into `packages/<x>/`. Preserve existing packages and benchmarks. Run deferred checks before Stage 2. Follow the pipeline through Stage 7, including `python scripts/check_package.py --strict <x>` and Stage 6.5 before claiming completion. Never special-case a package inside `core/` or `core/templates/`.
 
 #### Key Engine Requirements (Gates 1–21)
 - **Full-law loading & indexing (`scripts/law_tools.py fetch-act`, `instruments`, `index`, Gate 6):** Dynamically discover and fetch EVERY volume of the principal Act from the Register (never hardcode volume counts), enumerate in-force subordinate instruments (`instruments`), and build `law_index.json` (`index`) so Definitions, Application/Objects, and Transitional provisions are ALWAYS read even without a search hit, duplicate sections across volumes/Schedules are caught, and all unread units & Register gaps are stated explicitly.
@@ -153,7 +158,7 @@ $$\text{Leverage Score} = \text{Reach} \times \text{Exposure} \times \text{Restr
 - Always read the **Definitions, Application/Objects, and Transitional** provisions (`mandatory_read_sections`), every `duplicate_sections` mirror hit, every `focus_hits` unit, and every affected subordinate instrument. List all unread units and Register gaps explicitly.
 - Run `scripts/law_tools.py audit` against uncommenced Amending Acts (`packages/<x>/collision_audit.json`) and record every touched section in `packages/<x>/clause_map.json`.
 
-For eligibility changes, use `core/blocks/cohort_exit.py` to split each tier between no further need, funded alternatives, family care and unmet need. Support destination shares with evidence or show conditional scenarios. When modelling service reallocation, count lost carer output only once.
+For eligibility changes, use `core/blocks/cohort_exit.py` to split each tier between no further need, funded alternatives, family care and unmet need. Support destination shares with evidence or show conditional scenarios. For changes to purchased services, use `core/blocks/service_reallocation.py` where applicable to model worker transitions and output. Count lost carer output only once across both blocks.
 
 ### Stage 1.5 — Economic evidence and identification
 

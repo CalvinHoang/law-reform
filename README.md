@@ -25,7 +25,7 @@ Start with the [research guide](.agents/skills/legislative-fiscal-reform/referen
 
 - **Sourced, hashed inputs:** Zero bare numeric literals in package code (enforced via AST). Every input enters via `get()` (SHA-256 primary source), `convention()`, `derive()`, or an explicitly banded `assumption()`.
 - **Two separated ledgers:** Charter of Budget Honesty nominal fiscal impact (Ledger A) and real GNI per existing resident (Ledger B) with correlated Monte Carlo `p10`/`p50`/`p90` and one-at-a-time sensitivity drivers.
-- **Executable strict gates (`--strict`, Gates 1–8):** Provenance, theory codes, four-lens diagnosis, recipe rule, results schema, SHA-256 source & clause-map audit, OPC Bill/EM structural floor, and `model.py --check` freshness.
+- **Package checks (Gates 1–21, where applicable)** cover inputs, modelling, legislative coverage, options, critic records and amendment integrity. Strict mode adds Bill and memorandum structure checks, model freshness via `model.py --check` and idea-card validation. Legacy coverage varies.
 - **OPC-grade Exposure Draft Bill & Explanatory Memorandum:** One maximal Bill plus severable Optional Modules (compensation, transition, safety floors — off by default).
 - **Plain-English citizen web page:** Rendered deterministically into `docs/` via `python scripts/build_site.py`.
 
@@ -36,12 +36,15 @@ Start with the [research guide](.agents/skills/legislative-fiscal-reform/referen
 ```powershell
 pip install -e ".[dev]"
 
-# Run the full verification suite
+# Run the core local checks used by CI
 python -m pytest -q
-python scripts/check_package.py --all --strict
+python scripts/check_package.py --all
+python research/competition_cca/model.py --check
 python scripts/ingest_sources.py --verify
 python scripts/build_site.py
 ```
+
+The [CI workflow](.github/workflows/gates.yml) runs the standard package check. Run `python scripts/check_package.py --all --strict` separately for the additional checks. The migration draft currently fails Gate 7. A green CI run does not establish strict drafting readiness.
 
 Open [`docs/index.html`](docs/index.html) in any browser to inspect the generated citizen web site (GitHub Pages ready from `main` → `/docs`).
 
@@ -49,19 +52,17 @@ Open [`docs/index.html`](docs/index.html) in any browser to inspect the generate
 
 ## Building a New Reform Package ("Reform Law X")
 
-1. Scaffold `packages/<x>/` with `python scripts/law_tools.py skeleton <x>`.
-2. Follow the unified pipeline in [`.agents/skills/legislative-fiscal-reform/SKILL.md`](.agents/skills/legislative-fiscal-reform/SKILL.md) (Stage -1 EXPLORE → Stage 0 Layer 1 Triage → Stages 1–5 → Stage 6.5 Dual Blind Review → Stage 7 Handoff).
-3. **Never special-case a package inside `core/` or `core/templates/`.**
-4. Require `python scripts/check_package.py --strict <x>` (Gates 1–8) to pass, then rebuild the site with `python scripts/build_site.py`.
+1. Follow the [reform skill](.agents/skills/legislative-fiscal-reform/SKILL.md) from open exploration through Stage 1.5 in `research/<x>/`. Record the baseline and supporting evidence.
+2. If mandatory estimates remain unsupported, deliver a research assessment with unresolved effects and next tests. Leave it outside package discovery.
+3. For a viable new package, run `python scripts/law_tools.py skeleton <x>`, transfer the research files and complete the remaining stages. Never special-case a package in the shared engine.
+4. Require `python scripts/check_package.py --strict <x>` and both Stage 6.5 reviews before reporting completion. Rebuild the site after corrections.
 
 ### Reusable One-Shot `/goal` Prompt Template
 
 ```text
-/goal Follow .agents/skills/legislative-fiscal-reform/SKILL.md and references/strategy_layer.md end-to-end to build one production-ready, Delete-first Federal reform package from scratch for `packages/<pkg>/` (<Act Name> — <core bottleneck>).
+/goal Follow .agents/skills/legislative-fiscal-reform/SKILL.md for <Act Name> and <core bottleneck>. Start in research/<pkg>/. Explore repeal and alternatives independently. At Stage 1.5 choose the evidence-supported route. If required figures cannot be supported, deliver the research-only assessment with gaps and next tests. Never fabricate sources or figures.
 
-Hard rules:
-- Zero changes to `core/` or `core/templates/`; never edit frozen tests; never fabricate sources.
-- Must pass `python scripts/check_package.py --strict <pkg>` (Gates 1–8), Stage 6.5 Dual Blind Zero-History Review (Pass A Economic/Structural Auditor + Pass B Four-Persona Legal/Market Stress Tester with zero unresolved `MUST-FIX` items), `python scripts/ingest_sources.py --verify`, `python scripts/build_site.py`, and `python -m pytest -q`.
+For a viable package, complete the legislative workflow in packages/<pkg>/. Preserve shared engine code and frozen tests. Require python scripts/check_package.py --strict <pkg>, Stage 6.5 Pass A and Pass B with no unresolved MUST-FIX items, python scripts/ingest_sources.py --verify, python scripts/build_site.py and python -m pytest -q.
 ```
 
 ---
@@ -74,7 +75,7 @@ Hard rules:
 | `core/blocks/` | Independently tested economic building blocks (`harberger_dwl`, `rent_split`, `flows_to_gni`, `monte_carlo`, `per_clause`, `recipe_rule`, etc.) |
 | `core/templates/` | Pure law-agnostic mechanism recipes (`tax_change`, `entry_barrier`, `compliance_burden`, `transfer_change`, legacy `spending_change`) |
 | `scripts/law_tools.py` | Mechanical FRL Act fetcher, SHA-256 hasher, section splitter, cross-reference & collision auditor, and package scaffolder |
-| `scripts/check_package.py` | Executable Gates 1–8 verifier (`--strict` enforced in CI) |
+| `scripts/check_package.py` | Package verification through Gate 21 where applicable. CI runs `--all`. Release checks add `--strict`. |
 | `scripts/build_site.py` | Zero-dependency static HTML citizen web site generator (`docs/index.html` + `docs/packages/*.html`) |
 | `.agents/skills/legislative-fiscal-reform/` | Reusable operational skill (`SKILL.md`), `strategy_layer.md`, canonical `theory_reference.md`, isolated `explorer.md`, and OPC checklists |
 | `packages/` | Law-specific reform packages (`packages/ndis/` is retained as the legacy engine regression baseline) |

@@ -6,6 +6,16 @@
 
 This is a proposed development sequence. The Markdown record works today. The machine checks below are future work. Preserve legacy fixtures and the current ranking objective unless explicitly changed.
 
+### Primary benchmark — Competition and Consumer Act
+
+Preserve [the original benchmark](../../../../../research/competition_cca/README.md) under `research/competition_cca/`. Run `python research/competition_cca/model.py --check` before and after the work. Keep the reassessment in `research/competition_cca_reassessment/` until it qualifies for a separate package. Never overwrite the baseline or feed its recommendation to isolated explorers.
+
+1. Reassess all 34 entries in `results.json` → `inputs.assumptions`. Link each input to its affected schedules, evidence, sensitivity and permitted use. Include harms, correlations and timing. Prioritise the Part IIIA and IVB price effects and merger delay costs.
+2. Reconcile the original $3.91 billion ten-year real GNI NPV at 7% with the revised evidence by schedule. Distinguish supported components, conditional scenarios, switching values and unresolved effects. Explain any unreconciled gap. Withhold a revised total if necessary.
+3. Compare keeping, narrowing, repealing and redesigning each regime on a common baseline. Record what would reverse each choice. An unresolved ranking is acceptable. Success means the reasoning is reproducible regardless of which option wins.
+
+For a second regime involving eligibility or purchased care, reuse `core/blocks/cohort_exit.py` for destinations and `core/blocks/service_reallocation.py` for displaced workers and output where applicable. Test that any lost carer output enters only once.
+
 ### 1. Represent missing evidence honestly
 
 Inspect `schemas/options.schema.json`, `scripts/engine_gates.py` (18–20), `scripts/evaluate_options.py`, `scripts/check_package.py` and both renderers. Design a versioned claim record joining provision, option, baseline, outcome, units, horizon, source locators, evidence class, permitted result, limitations, reversal test and reviewer decision. Use the six [evidence class](evidence.md) strings as the closed `evidence_class` enum. Reject letter codes here. Preserve the existing A–D `evidence_grade` for inputs and keep result type separate.
@@ -42,6 +52,6 @@ In `tests/test_bill_checks.py`, compare [the five earlier tests](https://github.
 - Fail if no DOCX Act volumes load.
 - On the original real CCA fixture, check both volumes against their contents tables, expand Part IVA to at least 60 sections including s 51ABZZU and detect at least 10 surviving references. Revalidate counts if the compilation changes.
 
-Run strict package checks in CI and report any existing failures separately. Test one data-rich mechanism and one evidence-poor mechanism in the same package, then a different regime. Use [the historical review](review.md) before claiming predictive accuracy. Retain negative findings.
+CI currently runs `check_package.py --all`. Before enforcing `--strict` across all packages, document and resolve the existing migration Bill failures without weakening the checks. Test one data-rich mechanism and one evidence-poor mechanism in the same package, then a different regime. Use [the historical review](review.md) before claiming predictive accuracy. Retain negative findings.
 
 Run the repository's pytest suite, strict package checks, source verification, explorer isolation and site build. Inspect generated pages for misleading fallbacks. Record exact commands, skipped checks and reproducibility limits. Avoid new aggregate scores. The success criterion is whether a reader can trace and challenge each published claim.
